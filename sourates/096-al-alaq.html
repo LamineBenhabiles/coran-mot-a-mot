@@ -8,6 +8,7 @@
 <script src="../assets/couleurs.js"></script>
 <script src="../assets/juz.js"></script>
 <script src="../assets/lecture.js"></script>
+<script src="../assets/extras.js"></script>
 <script src="../assets/decoupage.js"></script>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
@@ -178,8 +179,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")close();
  const o=$("sheet").classList.contains("open");
  if(e.key==="ArrowLeft"){o&&sel>=0?(sel<D[cur].w.length-1&&word(sel+1)):go(cur+1)}
  if(e.key==="ArrowRight"){o&&sel>=0?(sel>0&&word(sel-1)):go(cur-1)}});
-let sx0=null;$("page").addEventListener("touchstart",e=>{sx0=e.touches[0].clientX},{passive:true});
-$("page").addEventListener("touchend",e=>{if(sx0==null)return;const dx=e.changedTouches[0].clientX-sx0;sx0=null;if(Math.abs(dx)>70)go(cur+(dx>0?1:-1))});
+
 (()=>{const on=document.getElementById("ccOn"),lg=document.getElementById("ccLeg"),le=document.getElementById("legende");
  const sync=()=>on.setAttribute("aria-pressed",!document.documentElement.classList.contains("sans-couleurs"));sync();
  on.onclick=()=>{basculerCouleurs();sync()};

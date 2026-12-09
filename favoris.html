@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mes favoris · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/lecture.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
+.fv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
+.fv .h{display:flex;align-items:center;gap:8px}.fv .h b{flex:1;color:var(--red);font-size:14px}
+.fv .h button{border:0;background:none;color:#d6264b;font-size:22px;cursor:pointer;min-width:40px;min-height:40px}
+.fv .a{direction:rtl;text-align:right;font:400 calc(23px * var(--tx,1))/2.1 "Amiri Quran",Amiri,serif;margin:4px 0}
+.fv .f{color:var(--mut);font-size:14px}
+.fv .l{display:block;margin-top:8px;border:0;background:none;color:var(--red);font:14px Literata,serif;cursor:pointer;padding:6px 0}
+.vide{text-align:center;color:var(--mut);padding:30px 10px}.vide b{font-size:40px;display:block;color:#d6264b}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+</style></head><body><main>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets"><a href="./">Sourates</a><a href="themes.html">Thèmes</a><a href="annonces.html">Annonces</a><a href="vocabulaire.html">Mots</a><a class="on" href="favoris.html" aria-label="Mes favoris">❤️</a></nav>
+<div id="liste"></div>
+<p class="note">Touche ♡ en haut à droite de la carte d'un verset pour l'ajouter ici. Tes favoris restent sur ce téléphone.</p>
+</main>
+<script src="sourates.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+const get=()=>{try{return JSON.parse(localStorage.getItem("favoris"))||[]}catch(e){return[]}};
+function aff(){const L=get(),el=document.getElementById("liste");
+ if(!L.length){el.innerHTML='<div class="vide"><b>♡</b>Aucun verset en favori pour l\'instant.</div>';return}
+ el.innerHTML=`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} · verset ${f.v}</b><button data-x="${i}" title="Retirer des favoris">♥</button></div><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}
+aff();
+document.addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x){const L=get();L.splice(+x.dataset.x,1);try{localStorage.setItem("favoris",JSON.stringify(L))}catch(_){}aff();return}
+ const l=e.target.closest("[data-i]");if(l){const f=get()[+l.dataset.i];lecture.ouvrir(f.s,f.v,P[f.s].page+(f.s===1?"#lire":""))}});
+</script>
+</body></html>
