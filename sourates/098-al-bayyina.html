@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sourate Al-Bayyina mot à mot</title>
+<meta name="claude:search" content="Lecteur de la sourate Al-Bayyina (98) verset par verset, en arabe vocalisé. On touche un mot pour ouvrir une fiche avec sa traduction française, sa racine et une explication simple en français et en arabe. Navigation précédent, suivant et grille des 8 versets, pensée pour le téléphone. Un lexique coranique mot à mot.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/couleurs.css">
+<script src="../assets/couleurs.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mot à mot">
+<style>
+/* VOICE: calme, recueilli, comme un carnet de lecture
+   IDEA: une page de mushaf avec une fiche de lexique qui glisse du bas
+   PICTURE: le verset en grand, chaque mot touchable sur un fond craie
+   COLOUR and TYPE: craie, encre, rouge de rubrique ; Amiri Quran pour l'arabe, Literata pour le français
+   LAYOUT: une colonne, verset au centre, navigation au pouce en bas, fiche en tiroir */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--hi:light-dark(#f3dcd3,#4a2620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{max-width:720px;margin:0 auto;padding:22px 18px 6px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:22px;font-weight:600;line-height:1.1}
+h1 span{font-family:Amiri,serif;color:var(--red);font-size:30px;margin-inline-start:6px}
+.sub{color:var(--mut);font-size:13px}
+main{max-width:720px;margin:0 auto;padding:6px 14px}
+.page{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 16px 20px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(60,30,10,.35)}
+.vnum{display:flex;justify-content:center;margin-bottom:6px}
+.vnum b{font:600 13px Literata,serif;color:var(--red);border:1px solid var(--red);border-radius:99px;padding:2px 12px}
+.ar{direction:rtl;text-align:center;font-family:"Amiri Quran",Amiri,serif;font-size:clamp(30px,8vw,42px);line-height:2.3;margin:6px 0 4px}
+.w{display:inline;padding:0;margin:0;border-radius:6px;cursor:pointer;border:0;background:none;color:inherit;font:inherit;line-height:inherit;transition:background .15s}
+.w:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.w.on{background:var(--hi);color:var(--red)}
+.end{font-family:Amiri,serif;color:var(--red);font-size:.8em;padding:0 4px}
+.hint{text-align:center;color:var(--mut);font-size:13px;margin:0 0 10px}
+.tr{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.tr summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
+.tr p{margin:6px 0 0;font-size:17px}
+.tr small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
+.chip{direction:ltr;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 10px;font:14px Literata,serif;cursor:pointer;text-align:center;min-height:44px}
+.chip i{display:block;font-style:normal;font-family:Amiri,serif;font-size:19px;direction:rtl;line-height:1.3}
+.chip.on{border-color:var(--red);color:var(--red)}
+nav.bar{position:fixed;inset:auto 0 0 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:5}
+nav.bar button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Literata,serif;padding:0 16px;cursor:pointer}
+nav.bar .go{flex:0 0 auto;min-width:96px;color:var(--red)}
+nav.bar .pn{flex:1;max-width:220px}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.scrim{position:fixed;inset:0;background:rgba(20,10,5,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;border-top:1px solid var(--line);padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;z-index:10;max-width:720px;margin:0 auto}
+.sheet.open{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.sx{position:absolute;top:10px;inset-inline-end:12px;width:44px;height:44px;border-radius:99px;border:0;background:none;color:var(--mut);font-size:26px;cursor:pointer}
+.big{direction:rtl;text-align:center;font-family:"Amiri Quran",Amiri,serif;font-size:46px;line-height:1.9;color:var(--red);margin:4px 0 0}
+.translit{text-align:center;color:var(--mut);font-style:italic;font-size:15px}
+.fr{text-align:center;font-size:21px;font-weight:600;margin:6px 0 16px}
+.row{border-top:1px solid var(--line);padding:12px 0}
+.lab{font-size:13px;color:var(--mut);margin-bottom:2px}
+.root{font-family:Amiri,serif;font-size:30px;direction:rtl;letter-spacing:.35em;color:var(--ink)}
+.rm{font-size:15px;color:var(--mut)}
+.sense{font-size:17px;margin:0}
+.arm{direction:rtl;text-align:right;font-family:Amiri,serif;font-size:23px;line-height:1.7;margin:6px 0 0}
+.occ{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.occ button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:4px 10px;min-height:40px;font:14px Literata,serif;cursor:pointer}
+.occ button i{font-style:normal;font-family:Amiri,serif;font-size:18px}
+.mov{display:flex;gap:10px;margin-top:14px}
+.mov button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:15px Literata,serif;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:6px}
+.grid button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:600 16px Literata,serif;cursor:pointer}
+.grid button.cur{background:var(--red);border-color:var(--red);color:var(--card)}
+.grid button.seen{border-color:var(--mut)}
+h2{font-size:19px;margin:6px 0 4px}
+.src{max-width:720px;margin:18px auto 0;padding:0 18px;color:var(--mut);font-size:13px}
+.src a{color:var(--red)}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;margin:0 auto;max-width:720px;padding:14px 18px 0}.home:hover{color:var(--red)}
+.trv{margin:14px 2px 0;padding-top:12px;border-top:1px solid var(--line)}.trv p{margin:0 0 6px;font-size:17px;line-height:1.6}.trv small{color:var(--mut);font-size:12px}.trv a{color:var(--red)}
+</style></head><body>
+<a class="home" href="../">‹ Toutes les sourates</a>
+<header><h1>Sourate Al-Bayyina <span>البينة</span></h1><div class="sub">98 · 8 versets</div></header>
+<div class="cc" id="cc"><button id="ccOn" aria-pressed="true">🎨 Couleurs</button><button id="ccLeg" aria-expanded="false">Que veulent dire les couleurs ?</button></div>
+<div class="legende" id="legende" hidden></div>
+<main>
+<article class="page" id="page">
+<div class="vnum"><b id="vn">Verset 1</b></div>
+<div class="ar" id="ar" aria-live="polite"></div>
+<p class="hint">Touche un mot pour l'expliquer.</p>
+<div class="trv"><p id="tr"></p><small>Traduction de Muhammad Hamidullah, telle que publiée sur <a id="trl" href="https://quran.com/98/1" target="_blank" rel="noopener">quran.com</a>.</small></div>
+</article>
+</main>
+<p class="src">Texte arabe, translittération et traduction du verset : <a href="https://quran.com/98">quran.com</a>. La traduction de chaque mot est une adaptation française du mot à mot de quran.com. Les racines et les explications sont données d'après la grammaire arabe, pour aider à comprendre ; on peut les vérifier en touchant le mot sur quran.com.</p>
+<nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 8</button><button class="pn" id="next">Suivant ›</button></nav>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script>
+const D=[{"n": 1, "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs, ne cesseront pas de mécroire jusqu’à ce que leur vienne la Preuve évidente :", "w": [{"a": "لَمْ", "t": "lam", "f": "ne… pas", "r": "", "s": "« lam » = ne… pas (passé).", "m": "لم : حرف نفي"}, {"a": "يَكُنِ", "t": "yakuni", "f": "étaient", "r": "كون", "s": "Être.", "m": "يكن"}, {"a": "ٱلَّذِينَ", "t": "alladhīna", "f": "ceux qui", "r": "", "s": "« alladhîna » = ceux qui.", "m": "الذين"}, {"a": "كَفَرُوا۟", "t": "kafarū", "f": "ont mécru, ont nié", "r": "كفر", "s": "Couvrir, renier la vérité.", "m": "كفروا : جحدوا"}, {"a": "مِنْ", "t": "min", "f": "de", "r": "", "s": "« min » = de.", "m": "من : حرف جر"}, {"a": "أَهْلِ", "t": "ahli", "f": "les gens", "r": "أهل", "s": "Les gens de.", "m": "أهل"}, {"a": "ٱلْكِتَـٰبِ", "t": "l-kitābi", "f": "du Livre", "r": "كتب", "s": "Les gens du Livre : juifs et chrétiens.", "m": "الكتاب : التوراة والإنجيل"}, {"a": "وَٱلْمُشْرِكِينَ", "t": "wal-mush'rikīna", "f": "et les associateurs", "r": "شرك", "s": "Ceux qui donnent des associés à Allah.", "m": "والمشركين : عبدة الأوثان"}, {"a": "مُنفَكِّينَ", "t": "munfakkīna", "f": "s'arrêter, se séparer", "r": "فكك", "s": "Quitter, se détacher.", "m": "منفكين : منتهين"}, {"a": "حَتَّىٰ", "t": "ḥattā", "f": "jusqu'à ce que", "r": "", "s": "« ḥattâ » = jusqu'à ce que.", "m": "حتى"}, {"a": "تَأْتِيَهُمُ", "t": "tatiyahumu", "f": "leur vienne", "r": "أتي", "s": "Venir.", "m": "تأتيهم"}, {"a": "ٱلْبَيِّنَةُ", "t": "l-bayinatu", "f": "la preuve claire", "r": "بين", "s": "Une preuve évidente : le Prophète ﷺ.", "m": "البينة : الحجة الواضحة"}]}, {"n": 2, "fr": "un Messager, de la part d’Allah, qui leur récite des feuilles purifiées,", "w": [{"a": "رَسُولٌۭ", "t": "rasūlun", "f": "un messager", "r": "رسل", "s": "Un envoyé.", "m": "رسول : محمد ﷺ"}, {"a": "مِّنَ", "t": "mina", "f": "de", "r": "", "s": "« mina » = de.", "m": "من"}, {"a": "ٱللَّهِ", "t": "l-lahi", "f": "d'Allah", "r": "", "s": "Le nom propre d'Allah, le seul Dieu digne d'adoration.", "m": "الله : علم على الرب المعبود بحق", "c": "allah"}, {"a": "يَتْلُوا۟", "t": "yatlū", "f": "qui récite", "r": "تلو", "s": "Lire, réciter.", "m": "يتلو : يقرأ"}, {"a": "صُحُفًۭا", "t": "ṣuḥufan", "f": "des feuilles", "r": "صحف", "s": "Des pages écrites.", "m": "صحفا : أوراقا"}, {"a": "مُّطَهَّرَةًۭ", "t": "muṭahharatan", "f": "purifiées", "r": "طهر", "s": "Pures, sans erreur.", "m": "مطهرة : منزهة"}]}, {"n": 3, "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.", "w": [{"a": "فِيهَا", "t": "fīhā", "f": "là, en elle", "r": "", "s": "« fîhâ » = en elle.", "m": "فيها"}, {"a": "كُتُبٌۭ", "t": "kutubun", "f": "des écrits", "r": "كتب", "s": "Des écrits, des prescriptions.", "m": "كتب : أحكام"}, {"a": "قَيِّمَةٌۭ", "t": "qayyimatun", "f": "droits, justes", "r": "قوم", "s": "Droit et juste.", "m": "قيمة : مستقيمة"}]}, {"n": 4, "fr": "Et ceux à qui le Livre a été donné ne se sont divisés qu’après que la preuve leur fut venue.", "w": [{"a": "وَمَا", "t": "wamā", "f": "et ne… pas", "r": "", "s": "« wa mâ » = et ne… pas.", "m": "وما"}, {"a": "تَفَرَّقَ", "t": "tafarraqa", "f": "se sont divisés", "r": "فرق", "s": "Se séparer en groupes.", "m": "تفرق : اختلف"}, {"a": "ٱلَّذِينَ", "t": "alladhīna", "f": "ceux qui", "r": "", "s": "« alladhîna » = ceux qui.", "m": "الذين"}, {"a": "أُوتُوا۟", "t": "ūtū", "f": "ont reçu", "r": "أتي", "s": "Recevoir.", "m": "أوتوا : أعطوا"}, {"a": "ٱلْكِتَـٰبَ", "t": "l-kitāba", "f": "l'Écriture", "r": "كتب", "s": "Le Livre révélé.", "m": "الكتاب"}, {"a": "إِلَّا", "t": "illā", "f": "sauf", "r": "", "s": "« illâ » = sauf.", "m": "إلا"}, {"a": "مِنۢ", "t": "min", "f": "de", "r": "", "s": "« min » = de.", "m": "من"}, {"a": "بَعْدِ", "t": "baʿdi", "f": "après", "r": "بعد", "s": "Après.", "m": "بعد"}, {"a": "مَا", "t": "mā", "f": "que", "r": "", "s": "« mâ » = que.", "m": "ما : مصدرية"}, {"a": "جَآءَتْهُمُ", "t": "jāathumu", "f": "leur est venue", "r": "جيأ", "s": "Venir.", "m": "جاءتهم"}, {"a": "ٱلْبَيِّنَةُ", "t": "l-bayinatu", "f": "la preuve claire", "r": "بين", "s": "Une preuve évidente : le Prophète ﷺ.", "m": "البينة : الحجة الواضحة"}]}, {"n": 5, "fr": "Il ne leur a été commandé, cependant, que d’adorer Allah, Lui vouant un culte exclusif, d’accomplir la prière (As-Salât) et d’acquitter l'aumône (Az-Zakât). Et voilà la religion de droiture.", "w": [{"a": "وَمَآ", "t": "wamā", "f": "et ne… pas", "r": "", "s": "« wa mâ » = et ne… pas.", "m": "وما : نافية"}, {"a": "أُمِرُوٓا۟", "t": "umirū", "f": "il leur a été ordonné", "r": "أمر", "s": "Recevoir un ordre.", "m": "أمروا"}, {"a": "إِلَّا", "t": "illā", "f": "sauf", "r": "", "s": "« illâ » = sauf.", "m": "إلا"}, {"a": "لِيَعْبُدُوا۟", "t": "liyaʿbudū", "f": "d'adorer", "r": "عبد", "s": "Adorer.", "m": "ليعبدوا"}, {"a": "ٱللَّهَ", "t": "l-laha", "f": "Allah", "r": "", "s": "Le nom propre d'Allah.", "m": "الله", "c": "allah"}, {"a": "مُخْلِصِينَ", "t": "mukh'liṣīna", "f": "sincères", "r": "خلص", "s": "Purs : ils font tout pour Allah seul.", "m": "مخلصين : لا يشركون"}, {"a": "لَهُ", "t": "lahu", "f": "à Lui", "r": "", "s": "« lahu » = à Lui.", "m": "له"}, {"a": "ٱلدِّينَ", "t": "l-dīna", "f": "le culte", "r": "دين", "s": "La religion, l'adoration.", "m": "الدين : العبادة"}, {"a": "حُنَفَآءَ", "t": "ḥunafāa", "f": "en croyants purs (ḥunafâ')", "r": "حنف", "s": "Qui se détourne du faux vers la vérité, comme Abraham.", "m": "حنفاء : مائلين عن الشرك"}, {"a": "وَيُقِيمُوا۟", "t": "wayuqīmū", "f": "et d'accomplir", "r": "قوم", "s": "Faire tenir debout : prier bien.", "m": "ويقيموا : يؤدوا"}, {"a": "ٱلصَّلَوٰةَ", "t": "l-ṣalata", "f": "la prière", "r": "صلو", "s": "La prière.", "m": "الصلاة"}, {"a": "وَيُؤْتُوا۟", "t": "wayu'tū", "f": "et de donner", "r": "أتي", "s": "Donner.", "m": "ويؤتوا : يعطوا"}, {"a": "ٱلزَّكَوٰةَ ۚ", "t": "l-zakata", "f": "l'aumône", "r": "زكو", "s": "La zakât.", "m": "الزكاة"}, {"a": "وَذَٰلِكَ", "t": "wadhālika", "f": "et voilà", "r": "", "s": "« wa dhâlika » = et cela.", "m": "وذلك"}, {"a": "دِينُ", "t": "dīnu", "f": "la religion", "r": "دين", "s": "La religion.", "m": "دين"}, {"a": "ٱلْقَيِّمَةِ", "t": "l-qayimati", "f": "droite", "r": "قوم", "s": "Droite.", "m": "القيمة : المستقيمة"}]}, {"n": 6, "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs iront au feu de l’Enfer, pour y demeurer éternellement. De toute la création, ce sont eux les pires.", "w": [{"a": "إِنَّ", "t": "inna", "f": "certes", "r": "", "s": "« inna » = certes.", "m": "إن"}, {"a": "ٱلَّذِينَ", "t": "alladhīna", "f": "ceux qui", "r": "", "s": "« alladhîna » = ceux qui.", "m": "الذين"}, {"a": "كَفَرُوا۟", "t": "kafarū", "f": "ont mécru, ont nié", "r": "كفر", "s": "Couvrir, renier la vérité.", "m": "كفروا : جحدوا"}, {"a": "مِنْ", "t": "min", "f": "de", "r": "", "s": "« min » = de.", "m": "من : حرف جر"}, {"a": "أَهْلِ", "t": "ahli", "f": "les gens", "r": "أهل", "s": "Les gens de.", "m": "أهل"}, {"a": "ٱلْكِتَـٰبِ", "t": "l-kitābi", "f": "du Livre", "r": "كتب", "s": "Les gens du Livre : juifs et chrétiens.", "m": "الكتاب : التوراة والإنجيل"}, {"a": "وَٱلْمُشْرِكِينَ", "t": "wal-mush'rikīna", "f": "et les associateurs", "r": "شرك", "s": "Ceux qui donnent des associés à Allah.", "m": "والمشركين : عبدة الأوثان"}, {"a": "فِى", "t": "fī", "f": "dans", "r": "", "s": "« fî » = dans.", "m": "في"}, {"a": "نَارِ", "t": "nāri", "f": "le feu", "r": "نور", "s": "Le feu.", "m": "نار", "c": "enfer"}, {"a": "جَهَنَّمَ", "t": "jahannama", "f": "de l'Enfer (Jahannam)", "r": "", "s": "Jahannam : nom de l'Enfer.", "m": "جهنم", "c": "enfer"}, {"a": "خَـٰلِدِينَ", "t": "khālidīna", "f": "pour l'éternité", "r": "خلد", "s": "Pour toujours.", "m": "خالدين : ماكثين أبدا"}, {"a": "فِيهَآ ۚ", "t": "fīhā", "f": "là", "r": "", "s": "« fîhâ » = en elle.", "m": "فيها"}, {"a": "أُو۟لَـٰٓئِكَ", "t": "ulāika", "f": "ceux-là", "r": "", "s": "« ulâ'ika » = ceux-là.", "m": "أولئك"}, {"a": "هُمْ", "t": "hum", "f": "eux", "r": "", "s": "« hum » = eux.", "m": "هم"}, {"a": "شَرُّ", "t": "sharru", "f": "les pires", "r": "شرر", "s": "Le pire.", "m": "شر"}, {"a": "ٱلْبَرِيَّةِ", "t": "l-bariyati", "f": "des créatures", "r": "برأ", "s": "Les créatures.", "m": "البرية : الخليقة"}]}, {"n": 7, "fr": "Quant à ceux qui croient et accomplissent les bonnes œuvres, ce sont les meilleurs de toute la création.", "w": [{"a": "إِنَّ", "t": "inna", "f": "certes", "r": "", "s": "« inna » = certes.", "m": "إن"}, {"a": "ٱلَّذِينَ", "t": "alladhīna", "f": "ceux qui", "r": "", "s": "« alladhîna » = ceux qui.", "m": "الذين"}, {"a": "ءَامَنُوا۟", "t": "āmanū", "f": "ont cru", "r": "أمن", "s": "Croire.", "m": "آمنوا"}, {"a": "وَعَمِلُوا۟", "t": "waʿamilū", "f": "et ont fait", "r": "عمل", "s": "Faire.", "m": "وعملوا"}, {"a": "ٱلصَّـٰلِحَـٰتِ", "t": "l-ṣāliḥāti", "f": "les bonnes œuvres", "r": "صلح", "s": "Les bonnes actions.", "m": "الصالحات"}, {"a": "أُو۟لَـٰٓئِكَ", "t": "ulāika", "f": "ceux-là", "r": "", "s": "« ulâ'ika » = ceux-là.", "m": "أولئك"}, {"a": "هُمْ", "t": "hum", "f": "eux", "r": "", "s": "« hum » = eux.", "m": "هم"}, {"a": "خَيْرُ", "t": "khayru", "f": "les meilleurs", "r": "خير", "s": "Les meilleurs.", "m": "خير"}, {"a": "ٱلْبَرِيَّةِ", "t": "l-bariyati", "f": "des créatures", "r": "برأ", "s": "Les créatures.", "m": "البرية : الخليقة"}]}, {"n": 8, "fr": "Leur récompense auprès d’Allah sera les Jardins de séjour, sous lesquels coulent les ruisseaux, pour y demeurer éternellement. Allah les agrée et ils L’agréent. Telle sera [la récompense] de celui qui craint son Seigneur.", "w": [{"a": "جَزَآؤُهُمْ", "t": "jazāuhum", "f": "leur récompense", "r": "جزي", "s": "La récompense.", "m": "جزاؤهم : ثوابهم", "c": "paradis"}, {"a": "عِندَ", "t": "ʿinda", "f": "auprès de", "r": "", "s": "« ʿinda » = auprès de.", "m": "عند"}, {"a": "رَبِّهِمْ", "t": "rabbihim", "f": "de leur Seigneur", "r": "ربب", "s": "Leur Rabb.", "m": "ربهم", "c": "allah"}, {"a": "جَنَّـٰتُ", "t": "jannātu", "f": "les jardins", "r": "جنن", "s": "Les jardins du Paradis.", "m": "جنات", "c": "paradis"}, {"a": "عَدْنٍۢ", "t": "ʿadnin", "f": "de séjour éternel (ʿAdn)", "r": "عدن", "s": "Rester, demeurer.", "m": "عدن : إقامة", "c": "paradis"}, {"a": "تَجْرِى", "t": "tajrī", "f": "coulent", "r": "جري", "s": "Couler.", "m": "تجري"}, {"a": "مِن", "t": "min", "f": "de", "r": "", "s": "« min » = de.", "m": "من"}, {"a": "تَحْتِهَا", "t": "taḥtihā", "f": "sous eux", "r": "تحت", "s": "Sous.", "m": "تحتها"}, {"a": "ٱلْأَنْهَـٰرُ", "t": "l-anhāru", "f": "les rivières", "r": "نهر", "s": "Les rivières.", "m": "الأنهار"}, {"a": "خَـٰلِدِينَ", "t": "khālidīna", "f": "pour l'éternité", "r": "خلد", "s": "Pour toujours.", "m": "خالدين : ماكثين أبدا"}, {"a": "فِيهَآ", "t": "fīhā", "f": "là", "r": "", "s": "« fîhâ » = en elle.", "m": "فيها"}, {"a": "أَبَدًۭا ۖ", "t": "abadan", "f": "pour toujours", "r": "أبد", "s": "Pour toujours.", "m": "أبدا"}, {"a": "رَّضِىَ", "t": "raḍiya", "f": "est satisfait", "r": "رضو", "s": "Être content.", "m": "رضي"}, {"a": "ٱللَّهُ", "t": "l-lahu", "f": "Allah", "r": "", "s": "Le nom propre d'Allah.", "m": "الله", "c": "allah"}, {"a": "عَنْهُمْ", "t": "ʿanhum", "f": "d'eux", "r": "", "s": "« ʿanhum » = d'eux.", "m": "عنهم"}, {"a": "وَرَضُوا۟", "t": "waraḍū", "f": "et ils sont satisfaits", "r": "رضو", "s": "Être content.", "m": "ورضوا"}, {"a": "عَنْهُ ۚ", "t": "ʿanhu", "f": "de Lui", "r": "", "s": "« ʿanhu » = de Lui.", "m": "عنه"}, {"a": "ذَٰلِكَ", "t": "dhālika", "f": "celui-là, cela", "r": "", "s": "« dhâlika » = celui-là, voilà.", "m": "ذلك : اسم إشارة"}, {"a": "لِمَنْ", "t": "liman", "f": "pour celui qui", "r": "", "s": "« li man » = pour qui.", "m": "لمن"}, {"a": "خَشِىَ", "t": "khashiya", "f": "a craint", "r": "خشي", "s": "Craindre avec respect.", "m": "خاف"}, {"a": "رَبَّهُۥ", "t": "rabbahu", "f": "son Seigneur", "r": "ربب", "s": "Son Rabb, celui qui prend soin de lui.", "m": "ربه : خالقه ومدبر أمره", "c": "allah"}]}];
+{
+const RM={"أبد": "éternité", "أتي": "venir, donner", "أمر": "affaire, ordre", "أمن": "sécurité, foi", "أهل": "famille, gens", "برأ": "créer", "بعد": "être loin", "بين": "entre", "تحت": "dessous", "تلو": "suivre, réciter", "جري": "couler", "جزي": "récompense", "جنن": "couvrir, jardin", "جيأ": "venir", "حنف": "pencher vers le vrai", "خشي": "craindre", "خلد": "éternité", "خلص": "pur, sincère", "خير": "bien", "دين": "religion, rétribution", "ربب": "Seigneur, élever", "رسل": "envoyer", "رضو": "être satisfait", "زكو": "pureté, croissance", "شرر": "mal", "شرك": "associer", "صحف": "feuille", "صلح": "être bon", "صلو": "prière, lien", "طهر": "pureté", "عبد": "servir, adorer", "عدن": "demeurer", "عمل": "agir", "فرق": "séparer, groupe", "فكك": "détacher", "قوم": "se lever ; peuple", "كتب": "écrire", "كفر": "couvrir, nier", "كون": "être, devenir, lieu", "نهر": "rivière", "نور": "lumière ; feu"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+let cur=0,sel=-1,seen=new Set();
+try{const s=+localStorage.getItem("s98-v");if(s>=1&&s<=8)cur=s-1;JSON.parse(localStorage.getItem("s98-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
+const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));
+function save(){try{localStorage.setItem("s98-v",cur+1);localStorage.setItem("s98-seen",JSON.stringify([...seen]))}catch(e){}}
+function render(){
+ const v=D[cur];seen.add(cur+1);save();
+ $("vn").textContent="Verset "+v.n;$("go").textContent=v.n+" / 8";
+ $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${esc(w.a)}</button>`).join(" ")+` <span class="end">﴿${AD(v.n)}﴾</span>`;
+ $("tr").textContent=v.fr;$("trl").href="https://quran.com/98/"+v.n;
+ $("prev").disabled=cur===0;$("next").disabled=cur===7;
+}
+function go(i,w){cur=Math.max(0,Math.min(7,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
+function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").scrollTop=0;$("sx").focus({preventScroll:true})}
+function close(){$("sheet").classList.remove("open");$("scrim").classList.remove("open");sel=-1;render()}
+function word(i){
+ sel=i;render();const v=D[cur],w=v.w[i];
+ let h=`<div class="big${w.c?" c-"+w.c:""}">${esc(w.a)}</div><div class="translit">${esc(w.t||"")}</div><div class="fr">${esc(w.f)}</div>${w.c&&self.COULEURS&&COULEURS[w.c]?`<div style="text-align:center"><span class="tag${COULEURS[w.c].souligne?" u":""}" style="background:var(${COULEURS[w.c].var})">${esc(COULEURS[w.c].nom)}</span></div>`:""}`;
+ if(w.r){
+  const o=(occ[w.r]||[]).filter(([a,b])=>!(a===cur&&b===i));
+  h+=`<div class="row"><div class="lab">Racine</div><div class="root">${esc([...w.r].join(" "))}</div><div class="rm">Idée de base : ${esc(RM[w.r]||"")}</div></div>`;
+  h+=`<div class="row"><div class="lab">Signification</div><p class="sense">${esc(w.s)}</p><p class="arm">${esc(w.m)}</p></div>`;
+  if(o.length)h+=`<div class="row"><div class="lab">Même racine ailleurs dans la sourate (${o.length})</div><div class="occ">${o.map(([a,b])=>`<button data-v="${a}" data-w="${b}"><i>${esc(D[a].w[b].a)}</i> · v. ${a+1}</button>`).join("")}</div></div>`;
+ }else{
+  h+=`<div class="row"><div class="lab">Racine</div><div class="rm">Pas de racine : c'est un petit mot de liaison (particule, pronom) ou un nom propre.</div></div><div class="row"><div class="lab">Signification</div><p class="sense">${esc(w.s)}</p><p class="arm">${esc(w.m)}</p></div>`;
+ }
+ h+=`<div class="mov"><button data-m="-1"${i===0?" disabled":""}>‹ Mot précédent</button><button data-m="1"${i===v.w.length-1?" disabled":""}>Mot suivant ›</button></div>`;
+ open(h);
+}
+function grid(){
+ open(`<h2>Aller au verset</h2><div class="grid">${D.map((v,i)=>`<button data-g="${i}" class="${i===cur?"cur":seen.has(i+1)?"seen":""}">${i+1}</button>`).join("")}</div>`);
+}
+$("ar").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)word(+b.dataset.i)});
+$("sb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.g!=null){close();go(+b.dataset.g)}
+ else if(b.dataset.v!=null){go(+b.dataset.v,+b.dataset.w)}
+ else if(b.dataset.m){word(sel+ +b.dataset.m)}});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);$("go").onclick=grid;
+$("scrim").onclick=close;$("sx").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close();
+ const o=$("sheet").classList.contains("open");
+ if(e.key==="ArrowLeft"){o&&sel>=0?(sel<D[cur].w.length-1&&word(sel+1)):go(cur+1)}
+ if(e.key==="ArrowRight"){o&&sel>=0?(sel>0&&word(sel-1)):go(cur-1)}});
+let sx0=null;$("page").addEventListener("touchstart",e=>{sx0=e.touches[0].clientX},{passive:true});
+$("page").addEventListener("touchend",e=>{if(sx0==null)return;const dx=e.changedTouches[0].clientX-sx0;sx0=null;if(Math.abs(dx)>70)go(cur+(dx>0?1:-1))});
+(()=>{const on=document.getElementById("ccOn"),lg=document.getElementById("ccLeg"),le=document.getElementById("legende");
+ const sync=()=>on.setAttribute("aria-pressed",!document.documentElement.classList.contains("sans-couleurs"));sync();
+ on.onclick=()=>{basculerCouleurs();sync()};
+ lg.onclick=()=>{le.hidden=!le.hidden;lg.setAttribute("aria-expanded",!le.hidden);lg.textContent=le.hidden?"Que veulent dire les couleurs ?":"Cacher la légende"};
+ if(!D.some(v=>v.w.some(w=>w.c)))document.getElementById("cc").hidden=true})();
+document.getElementById("legende").innerHTML=Object.entries(self.COULEURS||{}).filter(([k])=>D.some(v=>v.w.some(w=>w.c===k))).map(([k,c])=>`<span><i class="${c.souligne?"u":""}" style="background:var(${c.var})"></i>${c.nom}</span>`).join("");
+render();
+}
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("../sw.js",{scope:"../",updateViaCache:"none"}).then(r=>r.update());let rl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl){rl=false;location.reload()}})}</script>
+</body></html>
