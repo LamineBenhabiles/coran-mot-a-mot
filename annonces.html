@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bonne nouvelle et avertissement · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/lecture.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:6px;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 10px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:15px}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
+.choix{display:grid;gap:10px}
+.choix button{display:flex;gap:12px;align-items:center;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px 16px;font:15px/1.4 Literata,serif;cursor:pointer;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
+.choix button .e{font-size:26px}.choix button b{display:block;font-size:18px}.choix button small{color:var(--mut);font-size:13px}
+.choix button .ar{font:400 22px Amiri,serif;white-space:nowrap;color:var(--red);margin-inline-start:auto}
+.choix button[aria-pressed=true]{border-color:var(--red);outline:2px solid var(--red)}
+#lect{margin-top:18px}
+.carte{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
+.ref{display:flex;align-items:baseline;gap:8px;color:var(--mut);font-size:13px}.ref b{color:var(--red);font-size:15px;flex:1}
+.va{direction:rtl;text-align:right;font:400 calc(26px * var(--tx,1))/2.2 "Amiri Quran",Amiri,serif;margin:10px 0}
+.va .b{color:var(--c-paradis);font-weight:700}.va .a{color:var(--c-enfer);font-weight:700}
+.vf{color:var(--ink);font-size:15px;line-height:1.6;border-top:1px solid var(--line);padding-top:10px}
+.nav{display:flex;gap:8px;margin-top:12px}
+.nav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:44px;font:14px Literata,serif;cursor:pointer}
+.nav button.p{background:var(--red);border-color:var(--red);color:var(--card);font-weight:600}
+.ouv{display:block;width:100%;margin-top:8px;border:0;background:none;color:var(--red);font:14px Literata,serif;cursor:pointer;min-height:40px}
+details.reg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:14px 0 0;font-size:14px}
+details.reg summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mut)}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+</style></head><body><main>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets"><a href="./">📖 Sourates</a><a href="themes.html">🗂️ Thèmes</a><a class="on" href="annonces.html">🌿 Annonces</a></nav>
+<p class="note" style="margin-top:0">Le Coran présente le Prophète comme <span style="font-family:Amiri,serif;font-size:1.2em">بَشِيرًا وَنَذِيرًا</span>, « annonciateur de bonne nouvelle et avertisseur ». Choisis ce que tu veux lire.</p>
+<div class="choix">
+<button data-k="bn" aria-pressed="false"><span class="e">🌿</span><span><b>La bonne nouvelle</b><small id="n-bn"></small></span><span class="ar">بشارة</span></button>
+<button data-k="av" aria-pressed="false"><span class="e">⚠️</span><span><b>L'avertissement</b><small id="n-av"></small></span><span class="ar">نذارة</span></button>
+<button data-k="deux" aria-pressed="false"><span class="e">⚖️</span><span><b>Les deux ensemble</b><small id="n-deux"></small></span><span class="ar" style="font-size:18px">بشارة ونذارة</span></button>
+</div>
+<section id="lect"></section>
+<details class="reg"><summary>Comment ces listes sont faites</summary>
+<p>Aucun verset n'est classé par interprétation : seuls les mots du verset comptent.</p>
+<p>🌿 <b>Bonne nouvelle</b> : un mot de la racine ب ش ر au sens de « bonne nouvelle », un mot vert du site (Paradis, jardins, récompense), le pardon (غ ف ر), la miséricorde (ر ح م, sauf les noms d'Allah), la réussite (ف و ز، ف ل ح).</p>
+<p>⚠️ <b>Avertissement</b> : un mot de la racine ن ذ ر (avertir), un mot orange du site (Enfer, feu, châtiment, malheur).</p>
+<p>⚖️ <b>Les deux ensemble</b> : les versets qui ont des mots des deux listes. Ils ne sont pas répétés dans les deux autres.</p>
+<p>Les mots qui ont fait entrer le verset sont en <b style="color:var(--c-paradis)">vert</b> ou en <b style="color:var(--c-enfer)">orange</b>.</p></details>
+</main>
+<script src="sourates.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+const NOM={bn:"🌿 La bonne nouvelle",av:"⚠️ L'avertissement",deux:"⚖️ Les deux ensemble"};
+const L={};let K=null,I=0;
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+Promise.all(["bn","av","deux"].map(k=>fetch("annonces/"+k+".json").then(r=>r.json()).then(d=>{L[k]=d;document.getElementById("n-"+k).textContent=d.length+" versets"}))).then(()=>{const h=location.hash.slice(1);if(L[h])choisir(h,false)});
+function choisir(k,scroll=true){K=k;I=Math.min(+(get("annonce-"+k)||0),L[k].length-1);history.replaceState(null,"","#"+k);
+ document.querySelectorAll(".choix button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));montrer();if(scroll)document.getElementById("lect").scrollIntoView({behavior:"smooth",block:"start"})}
+function montrer(){const x=L[K][I];set("annonce-"+K,I);const s=x[0];
+ document.getElementById("lect").innerHTML=`<div class="carte"><div class="ref"><b>${esc(NOM[K])}</b><span>${I+1} / ${L[K].length}</span></div>
+ <div class="ref" style="margin-top:6px"><span>${s}. ${esc(P[s]?P[s].fr:"")} · verset ${x[1]}</span></div>
+ <div class="va">${x[4].map((w,i)=>x[2].includes(i)?`<span class="b">${esc(w)}</span>`:x[3].includes(i)?`<span class="a">${esc(w)}</span>`:esc(w)).join(" ")}</div>
+ <div class="vf">${esc(x[5])}</div>
+ <div class="nav"><button id="prec">‹ Précédent</button><button id="hasard">🎲 Au hasard</button><button id="suiv" class="p">Suivant ›</button></div>
+ <button class="ouv" id="ouv">Lire dans la sourate ›</button></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest(".choix button");if(b){choisir(b.dataset.k);return}
+ if(!K)return;const n=L[K].length;
+ if(e.target.closest("#prec")){I=(I-1+n)%n;montrer()}
+ else if(e.target.closest("#suiv")){I=(I+1)%n;montrer()}
+ else if(e.target.closest("#hasard")){I=Math.floor(Math.random()*n);montrer()}
+ else if(e.target.closest("#ouv")){const x=L[K][I];lecture.ouvrir(x[0],x[1],P[x[0]].page+(x[0]===1?"#lire":""))}});
+</script>
+</body></html>
