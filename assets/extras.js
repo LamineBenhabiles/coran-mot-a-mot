@@ -78,7 +78,7 @@
   }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); if (nouv) sajda(); };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); if (nouv) { sajda(); rahman(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   function sajda() {
     var c = document.getElementById("page"); if (!c) return;
@@ -90,6 +90,35 @@
     o.innerHTML = '<span class="sg">۩</span><span class="ar2">آية سجدة</span><b>Verset de prosternation</b><p>Le signe ۩ marque, dans le moṣḥaf, un verset où le lecteur se prosterne (sujûd at-tilâwa).</p><small>Touche pour lire le verset</small>';
     o.addEventListener("click", function (e) { e.stopPropagation(); o.classList.add("out"); setTimeout(function () { o.remove(); }, 400); });
     c.appendChild(o);
+  }
+
+  // Ar-Raḥmân : le mot garde une lueur rose, et à l'arrivée sur le verset quelques cœurs montent
+  function estRahman(t) { return t.replace(/[^ء-غف-يٱ]/g, "").slice(-4) === "رحمن"; }
+  (function () {
+    var st = document.createElement("style");
+    st.textContent = "#ar .w.rh{text-shadow:0 0 14px #ff7aa8,0 0 4px #ff9ec0;color:light-dark(#c2185b,#ff9ec0)}" +
+      ":root[data-theme=kenzy] #ar .w.rh{color:#ff8fb3}" +
+      ".coeurs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6;border-radius:inherit}" +
+      ".coeurs i{position:absolute;bottom:-30px;font-style:normal;color:#ff6f9f;text-shadow:0 0 8px #ffb3cd;opacity:0;animation:cMonte 2.2s ease-out forwards}" +
+      "@keyframes cMonte{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.95}100%{transform:translateY(-62vh) translateX(var(--dx)) scale(1.1);opacity:0}}" +
+      "@media (prefers-reduced-motion:reduce){.coeurs{display:none}}";
+    document.head.appendChild(st);
+    var go2 = function () { var ar = document.getElementById("ar"); if (!ar) return;
+    var marque = function () { ar.querySelectorAll(".w").forEach(function (b) { var o = estRahman(b.textContent); if (b.classList.contains("rh") !== o) b.classList.toggle("rh", o); }); };
+    new MutationObserver(marque).observe(ar, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }); marque(); };
+    if (document.getElementById("ar")) go2(); else document.addEventListener("DOMContentLoaded", go2);
+  })();
+  function rahman() {
+    var x = verset(), c = document.getElementById("page");
+    if (!c || !x || !x.w.some(function (w) { return estRahman(w.a); })) return;
+    var z = document.createElement("div"); z.className = "coeurs";
+    for (var k = 0; k < 12; k++) {
+      var i = document.createElement("i"); i.textContent = "♥";
+      i.style.left = (8 + Math.random() * 84) + "%"; i.style.fontSize = (14 + Math.random() * 16) + "px";
+      i.style.animationDelay = (Math.random() * .9) + "s"; i.style.setProperty("--dx", (Math.random() * 60 - 30) + "px");
+      z.appendChild(i);
+    }
+    c.appendChild(z); setTimeout(function () { z.remove(); }, 3400);
   }
   // ligne du haut (de droite à gauche) : ḥizb, juz’, sourate, verset
   var NOM = null;
