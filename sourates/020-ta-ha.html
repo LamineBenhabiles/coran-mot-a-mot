@@ -108,7 +108,7 @@ h2{font-size:19px;margin:6px 0 4px}
 <div class="page face" id="fAr">
 <div class="vnum"><b id="vn">Verset 1</b></div>
 <div class="ar" id="ar" aria-live="polite"></div>
-<button class="ecoute" id="ecoute" type="button" aria-pressed="false">▶ Écouter</button>
+<button class="ecoute" id="ecoute" type="button" aria-pressed="false">▶ Écouter la sourate</button>
 <p class="hint">Touche un mot pour l'expliquer · ↻ Français</p>
 </div>
 <div class="page face dos" id="fFr" aria-hidden="true">
@@ -142,7 +142,7 @@ function render(){
  $("prev").disabled=cur===0&&part===0;{const fin=cur===134&&last,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":last?"Suivant ›":"Suite ›";b.classList.toggle("fin",fin);}
 }
 function retourner(x){const f=$("flip"),inv=x??!f.classList.contains("inv");f.classList.toggle("inv",inv);$("fFr").setAttribute("aria-hidden",!inv);$("fAr").setAttribute("aria-hidden",inv);if(x==null){const r=$("page").getBoundingClientRect();if(r.top<0)window.scrollTo({top:scrollY+r.top-12,behavior:"smooth"})}}
-function go(i,w,p){part=p??0;self.lecture&&lecture.stop();retourner(!!(self.frDabord&&frDabord()));cur=Math.max(0,Math.min(134,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
+function go(i,w,p){part=p??0;retourner(!!(self.frDabord&&frDabord()));cur=Math.max(0,Math.min(134,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
 function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").scrollTop=0;$("sx").focus({preventScroll:true})}
 function close(){$("sheet").classList.remove("open");$("scrim").classList.remove("open");sel=-1;render()}
 function word(i){

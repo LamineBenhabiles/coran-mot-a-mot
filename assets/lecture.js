@@ -107,22 +107,23 @@
     },
     // ouvrir une sourate à un verset précis
     ouvrir: function (s, v, page) { set(cle(s) + "-v", v); location.href = page; },
-    // écouter un verset (récitation de Mishary Alafasy, fichiers de quran.com)
+    // écouter la sourate entière (récitation de Saad Al-Ghâmidî, fichiers de coran-en-ligne.com) ;
+    // la lecture continue quand on change de verset.
     ecouter: function (s, v, btn) {
-      if (audio && !audio.paused) { lecture.stop(); return; }
-      lecture.stop();
-      var z = function (n) { return ("00" + n).slice(-3); };
-      audio = new Audio("https://verses.quran.com/Alafasy/mp3/" + z(s) + z(v) + ".mp3");
       bouton = btn;
-      var maj = function (on) { if (bouton) { bouton.setAttribute("aria-pressed", on); bouton.textContent = on ? "■ Arrêter" : "▶ Écouter"; } };
-      audio.onended = function () { maj(false); };
-      audio.onerror = function () { maj(false); toast("Écoute impossible : il faut une connexion internet."); };
+      if (audio && audioS === s) { if (audio.paused) { audio.play(); maj(true); } else { audio.pause(); maj(false); } return; }
+      lecture.stop(); bouton = btn;
+      audio = new Audio("https://www.coran-en-ligne.com/player/coran/Saad-Alghamdi/" + GH[s - 1]); audioS = s;
+      audio.onended = function () { maj(false); audio = null; };
+      audio.onerror = function () { maj(false); audio = null; toast("Écoute impossible : il faut une connexion internet."); };
       maj(true);
       audio.play().catch(function () { maj(false); });
     },
-    stop: function () { if (audio) { audio.pause(); audio = null; } if (bouton) { bouton.setAttribute("aria-pressed", "false"); bouton.textContent = "▶ Écouter"; } }
+    stop: function () { if (audio) { audio.pause(); audio = null; } maj(false); }
   };
-  var audio = null, bouton = null;
+  var audio = null, audioS = 0, bouton = null;
+  function maj(on) { if (bouton) { bouton.setAttribute("aria-pressed", on); bouton.textContent = on ? "❚❚ Pause" : "▶ Écouter la sourate"; } }
+  var GH = ["001-Al-Fatiha-Prologue.mp3", "002-Al-Baqarah-La-vache.mp3", "003-Al-Imran-La-famille-d-Imran.mp3", "004-An-Nisa-Les-femmes.mp3", "005-Al-Maidah-La-table-servie.mp3", "006-Al-Anam-Les-bestiaux.mp3", "007-Al-Araf.mp3", "008-Al-Anfal-Le-butin.mp3", "009-At-Tawbah-Le-repentir.mp3", "010-Yunus-Jonas.mp3", "011-Hud.mp3", "012-Yusuf-Joseph.mp3", "013-Ar-Raad-Le-tonnerre.mp3", "014-Ibrahim-Abraham.mp3", "015-Al-Hijr.mp3", "016-An-Nahl-Les-abeilles.mp3", "017-Al-Isra-Le-voyage-nocturne.mp3", "018-Al-Kahf-La-caverne.mp3", "019-Maryam-Marie.mp3", "020-Ta-Ha.mp3", "021-Al-Anbiya-Les-prophetes.mp3", "022-Al-Hajj-Le-pelerinage.mp3", "023-Al-Muminune-Les-croyants.mp3", "024-An-Nur-La-lumiere.mp3", "025-Al-Furqane-Le-discernement.mp3", "026-As-Shuaraa-Les-poetes.mp3", "027-An-Naml-Les-fourmis.mp3", "028-Al-Qasas-Le-recit.mp3", "029-Al-Ankabut-L-araignee.mp3", "030-Ar-Rum-Les-romains.mp3", "031-Luqman.mp3", "032-As-Sajda-La-prosternation.mp3", "033-Al-Ahzab-Les-coalises.mp3", "034-Saba.mp3", "035-Fatir-Le-Createur.mp3", "036-Ya-Sin.mp3", "037-As-Saffat-Les-ranges.mp3", "038-Sad.mp3", "039-Az-Zumar-Les-groupes.mp3", "040-Gafir-Le-pardonneur.mp3", "041-Fussilat-Les-versets-detailles.mp3", "042-Achoura-La-consultation.mp3", "043-Azzukhruf-L-ornement.mp3", "044-Ad-Dukhan-La-fumee.mp3", "045-Al-Jathya-L-agenouillee.mp3", "046-Al-Ahqaf.mp3", "047-Muhammad.mp3", "048-Al-Fath-La-victoire-eclatante.mp3", "049-Al-Hujurat-Les-appartements.mp3", "050-Qaf.mp3", "051-Ad-Dariyat-Qui-eparpillent.mp3", "052-At-Tur.mp3", "053-An-Najm-L-etoile.mp3", "054-Al-Qamar-La-lune.mp3", "055-Ar-Rahman-Le-Tout-Misericordieux.mp3", "056-Al-Waqi-a-L-evenement.mp3", "057-Al-Hadid-Le-fer.mp3", "058-Al-Mujadalah-La-discussion.mp3", "059-Al-Hasr-L-exode.mp3", "060-Al-Mumtahanah-L-eprouvee.mp3", "061-As-Saff-Le-rang.mp3", "062-Al-Jumua-Le-vendredi.mp3", "063-Al-Munafiqun-Les-hypocrites.mp3", "064-At-Tagabun-La-grande-perte.mp3", "065-At-Talaq-Le-divorce.mp3", "066-At-Tahrim-L-interdiction.mp3", "067-Al-Mulk-La-royaute.mp3", "068-Al-Qalam-La-plume.mp3", "069-Al-Haqqah-Celle-qui-montre-la-verite.mp3", "070-Al-Maarij-Les-voies-d-ascension.mp3", "071-Nuh-Noe.mp3", "072-Al-Jinn-Les-djinns.mp3", "073-Al-Muzzamil-L-enveloppe.mp3", "074-Al-Muddattir-Le-revetu-d-un-manteau.mp3", "075-Al-Qiyamah-La-resurrection.mp3", "076-Al-Insan-L-homme.mp3", "077-Al-Mursalate-Les-envoyes.mp3", "078-An-Naba-La-nouvelle.mp3", "079-An-Naziate-Les-anges-qui-arrachent-les-ames.mp3", "080-Abasa-Il-s-est-renfrogne.mp3", "081-At-Takwir-L-obscurcissement.mp3", "082-Al-Infitar-La-rupture.mp3", "083-Al-Mutaffifine-Les-fraudeurs.mp3", "084-Al-Insiqaq-La-dechirure.mp3", "085-Al-Buruj-Les-constellations.mp3", "086-At-Tariq-L-astre-nocturne.mp3", "087-Al-Ala-Le-Tres-Haut.mp3", "088-Al-Gasiyah-L-enveloppante.mp3", "089-Al-Fajr-L-aube.mp3", "090-Al-Balad-La-cite.mp3", "091-Ach-Chams-Le-soleil.mp3", "092-Al-Layl-La-nuit.mp3", "093-Ad-Duha-Le-jour-montant.mp3", "094-As-Sarh-L-ouverture.mp3", "095-At-Tin-Le-figuier.mp3", "096-Al-Alaq-L-adherence.mp3", "097-Al-Qadr-La-Destinee.mp3", "098-Al-Bayyinah-La-preuve.mp3", "099-Az-Zalzalah-La-secousse.mp3", "100-Al-Adiyate-Les-coursiers.mp3", "101-Al-Qariah-Le-fracas.mp3", "102-At-Takatur-La-course-aux-richesses.mp3", "103-Al-Asr-Le-temps.mp3", "104-Al-Humazah-Les-calomniateurs.mp3", "105-Al-Fil-L-elephant.mp3", "106-Qoraish.mp3", "107-Al-Maun-L-ustensile.mp3", "108-Al-Kawtar-L-abondance.mp3", "109-Al-Kafirune-Les-infideles.mp3", "110-An-Nasr-Les-secours.mp3", "111-Al-Masad-Les-fibres.mp3", "112-Al-Ihlas-Le-monotheisme-pur.mp3", "113-Al-Falaq-L-aube-naissante.mp3", "114-An-Nas-Les-hommes.mp3"];
   // Longs versets (plus de 40 mots) : coupés en morceaux aux signes d'arrêt du muṣḥaf (ۖ ۗ ۚ ۛ ۘ ۙ), 12 mots au moins par morceau.
   self.morceaux = function (ws) {
     if (ws.length <= 40) return [[0, ws.length]];
