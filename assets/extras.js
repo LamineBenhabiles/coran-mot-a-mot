@@ -3,20 +3,38 @@
   var get = function (k, d) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? d : x; } catch (e) { return d; } };
   var set = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   var S = 0, V = 0;
+  // mesure réelle : le morceau d'arabe tient-il sur la carte sans descendre ?
+  var clone = null;
+  function dispo() {
+    var pg = document.getElementById("page"), nav = document.querySelector("nav.bar"), cs = getComputedStyle(document.getElementById("fAr") || pg);
+    var top = pg.getBoundingClientRect().top + scrollY, bas = (nav ? nav.offsetTop || (innerHeight - nav.offsetHeight) : innerHeight) - 14;
+    if (nav && getComputedStyle(nav).position === "fixed") bas = innerHeight - nav.offsetHeight - 14;
+    return { h: bas - top, pad: parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) };
+  }
+  self.MESURE = function (ws) {
+    var ar = document.getElementById("ar"), pg = document.getElementById("page"); if (!ar || !pg || !ar.clientWidth) return null;
+    if (!clone) { clone = document.createElement("div"); clone.className = ar.className; clone.setAttribute("aria-hidden", "true"); clone.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;height:auto"; clone.id = "mesure-ar"; document.body.appendChild(clone); }
+    var cs = getComputedStyle(ar);
+    clone.style.width = ar.clientWidth + "px"; clone.style.font = cs.font; clone.style.lineHeight = cs.lineHeight; clone.style.direction = "rtl"; clone.style.textAlign = cs.textAlign; clone.style.wordSpacing = cs.wordSpacing; clone.style.margin = "0"; clone.style.padding = "0";
+    var hint = document.querySelector("#fAr .hint"), d = dispo();
+    var H = d.h - d.pad - (hint ? hint.offsetHeight + 10 : 40) - 4;
+    return { tient: function (a, b) { clone.textContent = ws.slice(a, b).map(function (x) { return x.a; }).join(" ") + " ﴿١٢٣﴾"; return clone.offsetHeight <= H - parseFloat(cs.marginTop) - parseFloat(cs.marginBottom); } };
+  };
   var st = document.createElement("style");
   st.textContent =
     ".carte{position:relative}" +
     "body>header,main>header,header:has(h1){display:none}.vnum{display:none!important}#jz.haut{display:none!important}" +
-    ".carte .page{padding-bottom:66px!important;padding-top:58px!important}" +
+    ".carte .page{padding-bottom:66px!important;padding-top:72px!important}" +
     "#ligne{position:absolute;top:12px;left:12px;right:12px;z-index:3;display:flex;direction:rtl;justify-content:center;gap:6px;flex-wrap:wrap;pointer-events:none}" +
-    "#ligne .tg{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;height:38px;padding:0 8px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:10px;background:color-mix(in srgb,var(--red) 6%,transparent);line-height:1;position:relative}" +
-    "#ligne .tg i{font:normal 10px/1 Amiri,serif;color:var(--mut);margin-bottom:3px}#ligne .tg b{font:600 15px/1 Literata,serif;color:var(--red);white-space:nowrap}" +
-    "#ligne .tg.so b{font:700 17px/1 Amiri,serif}#ligne .tg.vs{background:var(--red);border-color:var(--red)}#ligne .tg.vs b,#ligne .tg.vs i{color:var(--card)}" +
+    "#ligne .tg{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:50px;padding:0 10px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:10px;background:color-mix(in srgb,var(--red) 6%,transparent);line-height:1;position:relative}" +
+    "#ligne .tg i{font:normal 13px/1 Amiri,serif;color:var(--mut);margin-bottom:4px}#ligne .tg b{font:600 20px/1 Literata,serif;color:var(--red);white-space:nowrap}" +
+    "#ligne .tg.so b{font:700 22px/1 Amiri,serif}#ligne .tg.vs{background:var(--red);border-color:var(--red)}#ligne .tg.vs b,#ligne .tg.vs i{color:var(--card)}" +
     "#ligne .tg.deb{outline:2px solid var(--red);outline-offset:1px}" +
     "#ligne .tg s{position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--red) 60%,transparent);background:conic-gradient(var(--red) var(--q),var(--card) 0)}" +
     "html.sans-reperes #ligne .rp{display:none}" +
     ".flip:not(.inv) .face:not(.dos),.flip.inv .face.dos{min-height:var(--hc,0px);justify-content:center}" +
     "#coeur{position:absolute;bottom:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
+    "#ecoute{display:none!important}#son{position:absolute;bottom:12px;right:112px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#son[aria-pressed=true]{color:var(--card);background:var(--red);border-color:var(--red)}" +
     "#partage{position:absolute;bottom:12px;right:62px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
     "#coeur[aria-pressed=true]{color:#d6264b;border-color:#d6264b}" +
     "#coeur.pop{animation:cpop .35s}@keyframes cpop{50%{transform:scale(1.35)}}" +
@@ -164,12 +182,29 @@
     pg.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
     pg.addEventListener("click", function (e) { e.stopPropagation(); partager(); });
     c.appendChild(pg);
+    var sn = document.createElement("button"); sn.id = "son"; sn.type = "button"; sn.title = "Écouter le verset"; sn.setAttribute("aria-label", "Écouter le verset"); sn.setAttribute("aria-pressed", "false");
+    var IC = { off: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>', on: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>' };
+    sn.innerHTML = IC.off;
+    var proxy = { setAttribute: function (k, v) { sn.setAttribute(k, v); sn.innerHTML = String(v) === "true" ? IC.on : IC.off; }, set textContent(x) {} };
+    sn.addEventListener("click", function (e) { e.stopPropagation(); if (self.lecture && S) lecture.ecouter(S, V, proxy); });
+    c.appendChild(sn);
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
+    // si un morceau sans signe d'arrêt ne tient pas, on réduit un peu l'arabe (jamais sous 22 px) plutôt que de faire descendre
+    var arE = document.getElementById("ar"), navE = document.querySelector("nav.bar"), ajuste = false;
+    var ajuster = function () {
+      if (ajuste || !arE) return; ajuste = true;
+      arE.style.fontSize = "";
+      var fs = parseFloat(getComputedStyle(arE).fontSize), lim = (navE ? navE.getBoundingClientRect().top : innerHeight) - 10;
+      while (c.getBoundingClientRect().bottom > lim && fs > 22) { fs -= 2; arE.style.setProperty("font-size", fs + "px", "important"); }
+      ajuste = false;
+    };
+    // une fois les polices arabes chargées, on refait le découpage avec les vraies mesures
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(function () { try { if (typeof go === "function") go(cur, undefined, 0); } catch (e) {} }, 50); });
+    if (arE && self.MutationObserver) new MutationObserver(function () { requestAnimationFrame(ajuster); }).observe(arE, { childList: true });
     var vn = document.getElementById("vn"); if (vn && self.MutationObserver) new MutationObserver(ligne).observe(vn, { childList: true, characterData: true, subtree: true });
     // la carte remplit au moins l'écran (entre le haut de la carte et la barre du bas)
     var taille = function () {
-      var nav = document.querySelector("nav.bar"), r = c.getBoundingClientRect(), top = r.top + scrollY;
-      var h = innerHeight - top - (nav ? nav.offsetHeight : 0) - 14;
+      var d = dispo(), h = d.h;
       c.style.setProperty("--hc", Math.max(260, h) + "px");
     };
     taille(); addEventListener("resize", taille); setTimeout(taille, 400);

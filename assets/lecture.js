@@ -147,12 +147,15 @@
     stop: function () { if (audio) { audio.pause(); audio = null; } if (bouton) { bouton.setAttribute("aria-pressed", "false"); bouton.textContent = "▶ Écouter"; } }
   };
   var audio = null, bouton = null;
-  // Longs versets (plus de 40 mots) : coupés en morceaux aux signes d'arrêt du muṣḥaf (ۖ ۗ ۚ ۛ ۘ ۙ), 12 mots au moins par morceau.
+  // Longs versets : coupés en cartes aux signes d'arrêt du muṣḥaf (ۖ ۗ ۚ ۛ ۘ ۙ), autant de mots que l'écran en affiche sans descendre.
   self.morceaux = function (ws) {
-    if (ws.length <= 40) return [[0, ws.length]];
-    var M = [], d = 0;
+    var m = self.MESURE && self.MESURE(ws);
+    var tient = m ? m.tient : function (a, b) { return b - a <= 40; };
+    if (tient(0, ws.length)) return [[0, ws.length]];
+    var M = [], d = 0, last = -1;
     for (var i = 0; i < ws.length; i++) {
-      if (i + 1 - d >= 12 && /[\u06D6-\u06DB]/.test(ws[i].a) && ws.length - (i + 1) >= 6) { M.push([d, i + 1]); d = i + 1; }
+      if (!tient(d, i + 1) && last >= d + 2) { M.push([d, last + 1]); d = last + 1; }
+      if (/[\u06D6-\u06DB]/.test(ws[i].a) && ws.length - (i + 1) >= 3) last = i;
     }
     M.push([d, ws.length]);
     return M;
