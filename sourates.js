@@ -8,6 +8,7 @@ self.SOURATES = [
   { n: 93, fr: "Aḍ-Ḍuḥâ", ar: "الضحى", versets: 11, page: "sourates/093-ad-duha.html" },
   { n: 94, fr: "Ash-Sharḥ", ar: "الشرح", versets: 8, page: "sourates/094-ash-sharh.html" },
   { n: 95, fr: "At-Tîn", ar: "التين", versets: 8, page: "sourates/095-at-tin.html" },
+  { n: 96, fr: "Al-ʿAlaq", ar: "العلق", versets: 19, page: "sourates/096-al-alaq.html" },
   { n: 97, fr: "Al-Qadr", ar: "القدر", versets: 5, page: "sourates/097-al-qadr.html" },
   { n: 98, fr: "Al-Bayyina", ar: "البينة", versets: 8, page: "sourates/098-al-bayyina.html" },
   { n: 99, fr: "Az-Zalzala", ar: "الزلزلة", versets: 8, page: "sourates/099-az-zalzala.html" },
