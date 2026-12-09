@@ -85,7 +85,8 @@ h2{font-size:19px;margin:6px 0 4px}
 </style></head><body>
 <a class="home" href="../">‹ Toutes les sourates</a>
 <header><h1>Sourate Al-Fâtiha <span>الفاتحة</span></h1><div class="sub">1 · 7 versets</div></header>
-<div class="legende" id="legende"></div>
+<div class="cc" id="cc"><button id="ccOn" aria-pressed="true">🎨 Couleurs</button><button id="ccLeg" aria-expanded="false">Que veulent dire les couleurs ?</button></div>
+<div class="legende" id="legende" hidden></div>
 <main>
 <article class="page" id="page">
 <div class="vnum"><b id="vn">Verset 1</b></div>
@@ -149,6 +150,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")close();
  if(e.key==="ArrowRight"){o&&sel>=0?(sel>0&&word(sel-1)):go(cur-1)}});
 let sx0=null;$("page").addEventListener("touchstart",e=>{sx0=e.touches[0].clientX},{passive:true});
 $("page").addEventListener("touchend",e=>{if(sx0==null)return;const dx=e.changedTouches[0].clientX-sx0;sx0=null;if(Math.abs(dx)>70)go(cur+(dx>0?1:-1))});
+(()=>{const on=document.getElementById("ccOn"),lg=document.getElementById("ccLeg"),le=document.getElementById("legende");
+ const sync=()=>on.setAttribute("aria-pressed",!document.documentElement.classList.contains("sans-couleurs"));sync();
+ on.onclick=()=>{basculerCouleurs();sync()};
+ lg.onclick=()=>{le.hidden=!le.hidden;lg.setAttribute("aria-expanded",!le.hidden);lg.textContent=le.hidden?"Que veulent dire les couleurs ?":"Cacher la légende"};
+ if(!D.some(v=>v.w.some(w=>w.c)))document.getElementById("cc").hidden=true})();
 document.getElementById("legende").innerHTML=Object.entries(self.COULEURS||{}).filter(([k])=>D.some(v=>v.w.some(w=>w.c===k))).map(([k,c])=>`<span><i class="${c.souligne?"u":""}" style="background:var(${c.var})"></i>${c.nom}</span>`).join("");
 render();
 }

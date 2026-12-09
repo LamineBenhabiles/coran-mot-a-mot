@@ -8,3 +8,10 @@ self.COULEURS = {
   jour:     { nom: "Jour dernier", var: "--c-jour" },
   ordre:    { nom: "Ordre d'Allah", var: "--c-ordre", souligne: true },
 };
+// Couleurs activées ou non (mémorisé sur le téléphone, pour tout le site).
+try { if (localStorage.getItem("couleurs") === "non") document.documentElement.classList.add("sans-couleurs"); } catch (e) {}
+self.basculerCouleurs = function () {
+  const off = document.documentElement.classList.toggle("sans-couleurs");
+  try { localStorage.setItem("couleurs", off ? "non" : "oui"); } catch (e) {}
+  return !off;
+};
