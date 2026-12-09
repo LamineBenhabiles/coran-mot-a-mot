@@ -4,6 +4,7 @@
 self.SOURATES = [
   { n: 1, fr: "Al-Fâtiha", ar: "الفاتحة", versets: 7, page: "sourates/001-al-fatiha.html" },
   { n: 19, fr: "Maryam", ar: "مَرْيَم", versets: 98, page: "sourates/019-maryam.html" },
+  { n: 30, fr: "Ar-Rûm", ar: "الروم", versets: 60, page: "sourates/030-ar-rum.html" },
   { n: 31, fr: "Luqmân", ar: "لقمان", versets: 34, page: "sourates/031-luqman.html" },
   { n: 32, fr: "As-Sajda", ar: "السجدة", versets: 30, page: "sourates/032-as-sajda.html" },
   { n: 33, fr: "Al-Aḥzâb", ar: "الأحزاب", versets: 73, page: "sourates/033-al-ahzab.html" },
