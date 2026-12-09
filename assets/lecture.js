@@ -7,6 +7,11 @@
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   // ---- Mode sombre ----
+  // Repères juz’ / ḥizb : cachés sauf si on les active
+  function reperes() { return get("reperes") === "oui"; }
+  if (!reperes()) R.classList.add("sans-reperes");
+  self.basculerReperes = function () { var on = !reperes(); set("reperes", on ? "oui" : "non"); R.classList.toggle("sans-reperes", !on); majRep(); };
+  function majRep() { var b = document.getElementById("rep"); if (b) { b.textContent = "۞ Juz’ et Ḥizb"; b.setAttribute("aria-pressed", reperes()); } }
   var t = get("theme");
   if (t === "dark" || t === "light") R.dataset.theme = t;
   function sombre() { return R.dataset.theme ? R.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
@@ -21,7 +26,8 @@
   css.textContent =
     ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}" +
     ".cc{flex-wrap:wrap}" +
-    "#theme[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card);font-weight:600}#theme[aria-pressed=true]::after{content:\" ✓\"}" +
+    "html.sans-reperes .jz{display:none}" +
+    "#rep[aria-pressed=true],#theme[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card);font-weight:600}#rep[aria-pressed=true]::after,#theme[aria-pressed=true]::after{content:\" ✓\"}" +
     ".jz{text-align:center;color:var(--mut);font-size:13px;margin:-2px 0 4px}" +
     ".jz b{display:inline-block;margin-top:4px;color:var(--red);font-weight:600}" +
     ".toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:10px 16px;font:600 15px Literata,serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);max-width:90vw;text-align:center}" +
@@ -86,6 +92,7 @@
         if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
         el.innerHTML = txt + (deb ? "<br><b>" + deb + "</b>" : "");
       }
+      if (!reperes()) return;
       if (!avantJ && fini(J)) toast("✓ Juz’ " + p.j + " lu en entier");
       else if (!avantH && fini(H)) toast("✓ Ḥizb " + p.h + " lu en entier");
     },
@@ -98,5 +105,7 @@
     if (!b && cc) { b = document.createElement("button"); b.id = "theme"; b.type = "button"; cc.appendChild(b); cc.hidden = false; }
     if (b) b.onclick = self.basculerTheme;
     majTheme();
+    if (cc && !document.getElementById("rep")) { var r = document.createElement("button"); r.id = "rep"; r.type = "button"; r.onclick = self.basculerReperes; cc.appendChild(r); }
+    majRep();
   });
 })();
