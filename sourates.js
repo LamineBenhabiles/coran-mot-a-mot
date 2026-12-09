@@ -5,4 +5,4 @@ self.SOURATES = [
   { n: 50, fr: "Qâf", ar: "قٓ", versets: 45, page: "sourates/050-qaf.html" },
 ];
 // Changer ce numéro à chaque mise à jour pour que les téléphones téléchargent la nouvelle version.
-self.VERSION = "2026-12-09-1";
+self.VERSION = "2026-12-09-2";
