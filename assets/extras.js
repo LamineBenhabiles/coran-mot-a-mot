@@ -8,6 +8,7 @@
     ".carte{position:relative}" +
     ".flip:not(.inv) .face:not(.dos),.flip.inv .face.dos{min-height:var(--hc,0px);justify-content:center}" +
     "#coeur{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
+    "#partage{position:absolute;top:10px;inset-inline-start:10px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
     "#coeur[aria-pressed=true]{color:#d6264b;border-color:#d6264b}" +
     "#coeur.pop{animation:cpop .35s}@keyframes cpop{50%{transform:scale(1.35)}}" +
     ".carte.gl-g{animation:glg .25s}.carte.gl-d{animation:gld .25s}" +
@@ -42,6 +43,54 @@
   }
   var vu0 = self.lecture && lecture.vu;
   if (vu0) lecture.vu = function (s, v) { S = s; V = v; vu0.apply(this, arguments); majCoeur(); };
+
+  // ---- partager le verset (image : arabe, français, référence)
+  function verset() { try { return D.find(function (y) { return y.n === V; }); } catch (e) { return null; } }
+  function lignes(ctx, txt, max) {
+    var mots = txt.split(/\s+/), L = [], l = "";
+    mots.forEach(function (m) { var e = l ? l + " " + m : m; if (ctx.measureText(e).width > max && l) { L.push(l); l = m; } else l = e; });
+    if (l) L.push(l); return L;
+  }
+  function image(x, nom) {
+    var W = 1080, P = 80, c = document.createElement("canvas"), ctx = c.getContext("2d");
+    var ar = x.w.map(function (w) { return w.a; }).join(" ") + " ﴿" + String(V).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }) + "﴾";
+    ctx.font = '64px "Amiri Quran", Amiri, serif'; var LA = lignes(ctx, ar, W - 2 * P);
+    ctx.font = '38px Literata, Georgia, serif'; var LF = lignes(ctx, x.fr, W - 2 * P);
+    var H = P + 70 + LA.length * 128 + 50 + LF.length * 56 + 60 + 90 + P;
+    c.width = W; c.height = H;
+    ctx.fillStyle = "#f6f1e7"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#fffdf8"; ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--pt-b").indexOf("#") >= 0 ? "#a3261c" : "#a3261c"; ctx.lineWidth = 4;
+    var r = 36, bx = 30, by = 30, bw = W - 60, bh = H - 60;
+    ctx.beginPath(); ctx.moveTo(bx + r, by); ctx.arcTo(bx + bw, by, bx + bw, by + bh, r); ctx.arcTo(bx + bw, by + bh, bx, by + bh, r); ctx.arcTo(bx, by + bh, bx, by, r); ctx.arcTo(bx, by, bx + bw, by, r); ctx.closePath(); ctx.fill(); ctx.stroke();
+    var y = P + 40;
+    ctx.fillStyle = "#a3261c"; ctx.font = '600 34px Literata, Georgia, serif'; ctx.textAlign = "center"; ctx.direction = "ltr";
+    ctx.fillText(nom + " · verset " + V, W / 2, y); y += 50;
+    ctx.fillStyle = "#231c15"; ctx.font = '64px "Amiri Quran", Amiri, serif'; ctx.direction = "rtl"; ctx.textAlign = "center";
+    LA.forEach(function (l) { y += 128; ctx.fillText(l, W / 2, y - 30); });
+    y += 30; ctx.strokeStyle = "#e3d8c6"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(P + 60, y); ctx.lineTo(W - P - 60, y); ctx.stroke(); y += 20;
+    ctx.fillStyle = "#4a3f33"; ctx.font = '38px Literata, Georgia, serif'; ctx.direction = "ltr";
+    LF.forEach(function (l) { y += 56; ctx.fillText(l, W / 2, y); });
+    ctx.fillStyle = "#76695a"; ctx.font = '26px Literata, Georgia, serif';
+    ctx.fillText("Traduction : M. Hamidullah (quran.com) · Le Coran mot à mot", W / 2, H - P);
+    return c;
+  }
+  function partager() {
+    var x = verset(); if (!x) return;
+    var h1 = document.querySelector("h1"), nom = h1 ? (h1.childNodes[0].textContent || h1.textContent).trim() : "Sourate " + S;
+    var texte = x.w.map(function (w) { return w.a; }).join(" ") + "\n\n" + x.fr + "\n\n" + nom + " (" + S + ":" + V + ")";
+    var url = location.origin + location.pathname;
+    var fin = function () {
+      var c = image(x, nom);
+      c.toBlob(function (b) {
+        var f = new File([b], "verset-" + S + "-" + V + ".png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: nom + " (" + S + ":" + V + ")" }).catch(function () {});
+        else if (navigator.share) navigator.share({ text: texte, url: url }).catch(function () {});
+        else { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }
+      }, "image/png");
+    };
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('64px "Amiri Quran"'), document.fonts.load('38px Literata')]).then(fin, fin); else fin();
+  }
+  
 
   // ---- fête
   function fete() {
@@ -86,6 +135,10 @@
     var b = document.createElement("button"); b.id = "coeur"; b.type = "button"; b.textContent = "♡";
     b.addEventListener("click", function (e) { e.stopPropagation(); basculer(); });
     c.appendChild(b); majCoeur();
+    var pg = document.createElement("button"); pg.id = "partage"; pg.type = "button"; pg.title = "Partager le verset"; pg.setAttribute("aria-label", "Partager le verset");
+    pg.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+    pg.addEventListener("click", function (e) { e.stopPropagation(); partager(); });
+    c.appendChild(pg);
     // la carte remplit au moins l'écran (entre le haut de la carte et la barre du bas)
     var taille = function () {
       var nav = document.querySelector("nav.bar"), r = c.getBoundingClientRect(), top = r.top + scrollY;
