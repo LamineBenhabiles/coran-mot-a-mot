@@ -11,6 +11,16 @@ Il s'installe sur l'écran d'accueil du téléphone comme une appli et marche sa
 |---|---|---|---|
 | 19 | Maryam | 98 | `sourates/019-maryam.html` |
 | 50 | Qâf | 45 | `sourates/050-qaf.html` |
+| 105 | Al-Fîl | 5 | `sourates/105-al-fil.html` |
+| 106 | Quraych | 4 | `sourates/106-quraych.html` |
+| 107 | Al-Mâʿûn | 7 | `sourates/107-al-maoun.html` |
+| 108 | Al-Kawthar | 3 | `sourates/108-al-kawthar.html` |
+| 109 | Al-Kâfirûn | 6 | `sourates/109-al-kafiroun.html` |
+| 110 | An-Naṣr | 3 | `sourates/110-an-nasr.html` |
+| 111 | Al-Masad | 5 | `sourates/111-al-masad.html` |
+| 112 | Al-Ikhlâṣ | 4 | `sourates/112-al-ikhlas.html` |
+| 113 | Al-Falaq | 5 | `sourates/113-al-falaq.html` |
+| 114 | An-Nâs | 6 | `sourates/114-an-nas.html` |
 
 ## Organisation
 

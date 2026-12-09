@@ -4,6 +4,16 @@
 self.SOURATES = [
   { n: 19, fr: "Maryam", ar: "مَرْيَم", versets: 98, page: "sourates/019-maryam.html" },
   { n: 50, fr: "Qâf", ar: "قٓ", versets: 45, page: "sourates/050-qaf.html" },
+  { n: 105, fr: "Al-Fîl", ar: "الفيل", versets: 5, page: "sourates/105-al-fil.html" },
+  { n: 106, fr: "Quraych", ar: "قريش", versets: 4, page: "sourates/106-quraych.html" },
+  { n: 107, fr: "Al-Mâʿûn", ar: "الماعون", versets: 7, page: "sourates/107-al-maoun.html" },
+  { n: 108, fr: "Al-Kawthar", ar: "الكوثر", versets: 3, page: "sourates/108-al-kawthar.html" },
+  { n: 109, fr: "Al-Kâfirûn", ar: "الكافرون", versets: 6, page: "sourates/109-al-kafiroun.html" },
+  { n: 110, fr: "An-Naṣr", ar: "النصر", versets: 3, page: "sourates/110-an-nasr.html" },
+  { n: 111, fr: "Al-Masad", ar: "المسد", versets: 5, page: "sourates/111-al-masad.html" },
+  { n: 112, fr: "Al-Ikhlâṣ", ar: "الإخلاص", versets: 4, page: "sourates/112-al-ikhlas.html" },
+  { n: 113, fr: "Al-Falaq", ar: "الفلق", versets: 5, page: "sourates/113-al-falaq.html" },
+  { n: 114, fr: "An-Nâs", ar: "الناس", versets: 6, page: "sourates/114-an-nas.html" },
 ];
 
 
