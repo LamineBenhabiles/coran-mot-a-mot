@@ -1,4 +1,4 @@
-/* Balayer pour changer de verset, cœur pour les favoris, fête en fin de sourate */
+/* Balayer (droite = suivant, gauche = précédent) pour changer de verset, cœur pour les favoris, fête en fin de sourate */
 (function () {
   var get = function (k, d) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? d : x; } catch (e) { return d; } };
   var set = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -100,10 +100,10 @@
       var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
       if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.6 || Date.now() - t0 > 800) return;
       var sh = document.getElementById("sheet"); if (sh && sh.classList.contains("open")) return;
-      var btn = document.getElementById(dx < 0 ? "next" : "prev");
+      var btn = document.getElementById(dx > 0 ? "next" : "prev"); // sens du moṣḥaf : vers la droite = suivant
       if (!btn || btn.disabled) return;
       btn.click();
-      if (!btn.classList.contains("fin")) { c.classList.remove("gl-g", "gl-d"); void c.offsetWidth; c.classList.add(dx < 0 ? "gl-g" : "gl-d"); }
+      if (!btn.classList.contains("fin")) { c.classList.remove("gl-g", "gl-d"); void c.offsetWidth; c.classList.add(dx > 0 ? "gl-d" : "gl-g"); }
     });
   });
 })();
