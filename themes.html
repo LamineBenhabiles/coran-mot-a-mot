@@ -42,6 +42,7 @@ details.so summary b{flex:1;font-weight:600;font-size:15px}details.so summary sm
 .vs{display:block;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:10px 14px;cursor:pointer;font:15px/1.6 Literata,serif}
 .vs .n{color:var(--red);font-size:13px;font-weight:600}
 .vs .a{display:block;direction:rtl;text-align:right;font:400 calc(23px * var(--tx,1))/2.1 "Amiri Quran",Amiri,serif;margin:2px 0}
+.vs .su{font-style:normal;font-size:.8em;color:var(--mut,#888);border:1px solid currentColor;border-radius:8px;padding:0 6px;margin-left:6px}
 .vs .a mark{background:none;color:var(--red)}
 .vs .f{display:block;color:var(--mut);font-size:14px}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
@@ -50,7 +51,7 @@ details.so summary b{flex:1;font-weight:600;font-size:15px}details.so summary sm
 <nav class="onglets"><a href="./">📖 Sourates</a><a class="on" href="themes.html">🗂️ Thèmes</a></nav>
 <div id="liste"></div>
 <section id="th"></section>
-<p class="note">Un verset apparaît dans un thème s'il contient un des mots retenus pour ce thème (touche « Comment ce thème est fait » pour voir lesquels). Aucun verset n'est ajouté par interprétation.</p>
+<p class="note">Un verset apparaît dans un thème s'il contient un des mots retenus pour ce thème (touche « Comment ce thème est fait » pour voir lesquels). Les versets qui n'ont aucun de ces mots sont rattachés au passage où ils se trouvent (« suite du passage »), pour que chaque verset soit dans au moins un thème. Aucun verset n'est ajouté par interprétation.</p>
 </main>
 <script src="sourates.js"></script>
 <script>
@@ -66,11 +67,11 @@ function ouvrir(id,scroll=true){
  const th=document.getElementById("th");th.innerHTML='<p class="cpt">Chargement…</p>';
  fetch("themes/"+id+".json").then(r=>r.json()).then(t=>{T=t;history.replaceState(null,"","#"+id);
   const parS={};t.v.forEach(x=>(parS[x[0]]=parS[x[0]]||[]).push(x));const nS=Object.keys(parS).length;
-  const reg=t.regle.map(r=>r.t==="racine"?`mots de la racine ${r.r.map(x=>[...x].join(" ")).join(" ou ")}${r.sens?" dont le sens contient « "+esc(r.sens.replace(/\|/g," » ou « "))+" »":""}${r.exclu?" (sauf « "+esc(r.exclu.replace(/\|/g," », « "))+" »)":""}`:r.t==="couleur"?"mots de la couleur « "+esc((self.COULEURS&&COULEURS[r.c]?COULEURS[r.c].nom:r.c))+" » du site":"le nom propre « "+esc(r.m.replace(/\\b/g,"").replace(/\|/g," » ou « "))+" »").join(" ; ");
+  const reg=t.regle.map(r=>r.t==="racine"?`mots de la racine ${r.r.map(x=>[...x].join(" ")).join(" ou ")}${r.sens?" dont le sens contient « "+esc(r.sens.replace(/\|/g," » ou « "))+" »":""}${r.exclu?" (sauf « "+esc(r.exclu.replace(/\|/g," », « "))+" »)":""}`:r.t==="couleur"?"mots de la couleur « "+esc((self.COULEURS&&COULEURS[r.c]?COULEURS[r.c].nom:r.c))+" » du site":r.t==="lettres"?"les lettres isolées qui ouvrent 29 sourates (الم، المص، الر، المر، كهيعص، طه، طسم، طس، يس، ص، حم، عسق، ق، ن)":r.t==="sens"?"les mots dont le sens contient « "+esc(r.m.replace(/\\\(|\\\)|\?/g,"").replace(/\|/g," » ou « "))+" »":"le nom propre « "+esc(r.m.replace(/\\b/g,"").replace(/\|/g," » ou « "))+" »").join(" ; ");
   th.innerHTML=`<div class="tt"><h3>${t.e} ${esc(t.nom)}</h3><button id="ferme">Fermer ×</button></div><p class="cpt"><b>${t.v.length}</b> verset${t.v.length>1?"s":""} dans <b>${nS}</b> sourate${nS>1?"s":""}</p>
-  <details class="reg"><summary>Comment ce thème est fait</summary><p>Sont retenus : ${reg}.</p><p>${t.nmots} forme${t.nmots>1?"s":""} différente${t.nmots>1?"s":""}${t.nmots>60?", dont les 60 plus fréquentes":""} :</p><div class="mots">${t.mots.map(m=>`<span><b>${esc(m[0])}</b>×${m[1]}</span>`).join("")}</div></details>`+
+  <details class="reg"><summary>Comment ce thème est fait</summary><p>Sont retenus : ${reg}.</p>${t.suite?`<p>${t.suite} verset${t.suite>1?"s":""} marqué${t.suite>1?"s":""} « suite du passage » ne contien${t.suite>1?"nent":"t"} aucun de ces mots : ${t.suite>1?"ils sont":"il est"} rattaché${t.suite>1?"s":""} au verset précédent de la même sourate (ou au suivant s'il ouvre la sourate), pour que chaque verset du Coran soit dans au moins un thème.</p>`:""}<p>${t.nmots} forme${t.nmots>1?"s":""} différente${t.nmots>1?"s":""}${t.nmots>60?", dont les 60 plus fréquentes":""} :</p><div class="mots">${t.mots.map(m=>`<span><b>${esc(m[0])}</b>×${m[1]}</span>`).join("")}</div></details>`+
   Object.keys(parS).map(Number).sort((a,b)=>a-b).map(s=>`<details class="so" data-s="${s}"${nS<=3?" open":""}><summary><b>${s}. ${esc(P[s]?P[s].fr:"")}</b><small>${parS[s].length}</small></summary></details>`).join("");
-  th.querySelectorAll("details.so").forEach(d=>{const f=()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;d.insertAdjacentHTML("beforeend",parS[d.dataset.s].map(x=>`<button class="vs" data-s="${x[0]}" data-v="${x[1]}"><span class="n">Verset ${x[1]}</span><span class="a">${x[3].map((w,i)=>x[2].includes(i)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(x[4])}</span></button>`).join(""))}};d.addEventListener("toggle",f);f()});
+  th.querySelectorAll("details.so").forEach(d=>{const f=()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;d.insertAdjacentHTML("beforeend",parS[d.dataset.s].map(x=>`<button class="vs" data-s="${x[0]}" data-v="${x[1]}"><span class="n">Verset ${x[1]}${x[5]?' <i class="su">suite du passage</i>':""}</span><span class="a">${x[3].map((w,i)=>x[2].includes(i)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(x[4])}</span></button>`).join(""))}};d.addEventListener("toggle",f);f()});
   if(scroll)th.scrollIntoView({behavior:"smooth"});
  }).catch(()=>{th.innerHTML='<p class="cpt">Thème introuvable.</p>'});
 }
