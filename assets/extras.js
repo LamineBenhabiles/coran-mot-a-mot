@@ -93,6 +93,8 @@
   }
 
   // Ar-Raḥmân : le mot garde une lueur rose, et à l'arrivée sur le verset quelques cœurs montent
+  // Le mot Allah (الله, لله, بالله, والله, تالله, اللهم…) : en or, reflet fixe
+  function estAllah(t) { return /^[وفبتأك]{0,2}(الله|لله)م?$/.test(t.replace(/[^\u0621-\u063A\u0641-\u064A\u0671]/g, "").replace(/\u0671/g, "ا")); }
   function estRahman(t) { return t.replace(/[^ء-غف-يٱ]/g, "").slice(-4) === "رحمن"; }
   (function () {
     var st = document.createElement("style");
@@ -101,11 +103,16 @@
       ".coeurs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6;border-radius:inherit}" +
       ".coeurs i{position:absolute;bottom:-30px;font-style:normal;color:#ff6f9f;text-shadow:0 0 8px #ffb3cd;opacity:0;animation:cMonte 2.2s ease-out forwards}" +
       "@keyframes cMonte{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.95}100%{transform:translateY(-62vh) translateX(var(--dx)) scale(1.1);opacity:0}}" +
-      "@media (prefers-reduced-motion:reduce){.coeurs{display:none}}";
+      "@media (prefers-reduced-motion:reduce){.coeurs{display:none}}" +
+      "#ar .w.al:not(.on),#sheet .big.al{background:linear-gradient(170deg,light-dark(#7a5806,#f3d77a) 10%,light-dark(#c99a1c,#fff3c4) 45%,light-dark(#8a6a10,#d4af37) 80%);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 2px light-dark(rgba(201,154,28,.35),rgba(247,224,138,.45)))}" +
+      ":root[data-theme=kenzy] #ar .w.al:not(.on),:root[data-theme=kenzy] #sheet .big.al{background-image:linear-gradient(170deg,#f3d77a 10%,#fff3c4 45%,#e0b83e 80%)}" +
+      "#sheet:has(.big.al) .tag{background:linear-gradient(135deg,#8a6a10,#d4af37,#b8860b)!important}";
     document.head.appendChild(st);
     var go2 = function () { var ar = document.getElementById("ar"); if (!ar) return;
-    var marque = function () { ar.querySelectorAll(".w").forEach(function (b) { var o = estRahman(b.textContent); if (b.classList.contains("rh") !== o) b.classList.toggle("rh", o); }); };
-    new MutationObserver(marque).observe(ar, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }); marque(); };
+    var marque = function () { ar.querySelectorAll(".w").forEach(function (b) { var o = estRahman(b.textContent); if (b.classList.contains("rh") !== o) b.classList.toggle("rh", o); var g = estAllah(b.textContent); if (b.classList.contains("al") !== g) b.classList.toggle("al", g); }); };
+    new MutationObserver(marque).observe(ar, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }); marque();
+    var sh = document.getElementById("sheet");
+    if (sh) { var m2 = function () { var g = sh.querySelector(".big"); if (g) { var o = estAllah(g.textContent); if (g.classList.contains("al") !== o) g.classList.toggle("al", o); } }; new MutationObserver(m2).observe(sh, { childList: true, subtree: true }); } };
     if (document.getElementById("ar")) go2(); else document.addEventListener("DOMContentLoaded", go2);
   })();
   function rahman() {
