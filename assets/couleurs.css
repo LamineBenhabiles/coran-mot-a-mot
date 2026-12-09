@@ -1,8 +1,20 @@
 /* Code couleur du site. Pour ajouter une catégorie : une ligne ici et une ligne dans couleurs.js. */
-:root{--c-allah:light-dark(#1d5fb4,#8ab8f5)}
+:root{
+ --c-allah:light-dark(#1d5fb4,#8ab8f5);
+ --c-personne:light-dark(#7b3fa0,#c99be8);
+ --c-paradis:light-dark(#2e7d4f,#6cc28f);
+ --c-enfer:light-dark(#c2560f,#f2a062);
+ --c-jour:light-dark(#9a720c,#e3c15c);
+ --c-ordre:light-dark(#231c15,#efe6d6)}
 .w.c-allah,.big.c-allah{color:var(--c-allah)}
-.w.c-allah.on{color:var(--c-allah)}
+.w.c-personne,.big.c-personne{color:var(--c-personne)}
+.w.c-paradis,.big.c-paradis{color:var(--c-paradis)}
+.w.c-enfer,.big.c-enfer{color:var(--c-enfer)}
+.w.c-jour,.big.c-jour{color:var(--c-jour)}
+.w.c-ordre,.big.c-ordre{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em;text-decoration-skip-ink:none}
 .legende{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;max-width:720px;margin:2px auto 8px;padding:0 18px;font-size:13px;color:var(--mut)}
 .legende span{display:inline-flex;align-items:center;gap:6px}
 .legende i{width:12px;height:12px;border-radius:99px;display:inline-block}
+.legende i.u{width:16px;height:0;border-radius:0;border-bottom:2px solid currentColor;background:none!important}
 .tag{display:inline-block;margin:6px 0 0;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
+.tag.u{background:none!important;color:inherit;border:1px solid currentColor}

@@ -60,8 +60,15 @@ Références du projet : quran.com et coran-en-ligne.com.
 
 Les mots sont colorés selon leur catégorie. La légende s'affiche en haut de chaque sourate.
 
-| Couleur | Catégorie | Mots concernés |
+| Couleur | Catégorie | Exemples |
 |---|---|---|
-| Bleu | Nom d'Allah | Allah, Ar-Raḥmân, Ar-Raḥîm, Rabb (Seigneur), Mâlik, Malik, Ilâh, Al-Aḥad, Aṣ-Ṣamad, Ḥafiyy, Tawwâb |
+| Bleu | Nom d'Allah | Allah, Ar-Raḥmân, Ar-Raḥîm, Rabb, Mâlik, Ilâh, Al-Aḥad, Aṣ-Ṣamad |
+| Violet | Prophète ou personne nommée | Maryam, Zacharie, Ibrâhîm, Mûsâ, Thamûd, Quraych, Abû Lahab |
+| Vert | Paradis et récompense | Al-Janna, les jardins de ʿAdn, la récompense, « entrez-y en paix » |
+| Orange | Enfer et châtiment | Jahannam, le feu, le châtiment, le malheur (wayl), la menace |
+| Ocre | Jour dernier | le Jour du Jugement, l'Heure, la résurrection, la Trompe, le Cri |
+| Souligné | Ordre d'Allah | dis, adore, prie, glorifie, patiente, demande pardon |
+
+Ce code s'applique à toutes les sourates, y compris celles qui seront ajoutées.
 
 Pour ajouter une catégorie : une ligne dans `assets/couleurs.css` (la couleur), une dans `assets/couleurs.js` (le nom), et marquer les mots avec `"c": "nom-de-la-categorie"` dans la page de la sourate.

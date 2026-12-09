@@ -121,7 +121,7 @@ function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("s
 function close(){$("sheet").classList.remove("open");$("scrim").classList.remove("open");sel=-1;render()}
 function word(i){
  sel=i;render();const v=D[cur],w=v.w[i];
- let h=`<div class="big${w.c?" c-"+w.c:""}">${esc(w.a)}</div><div class="translit">${esc(w.t||"")}</div><div class="fr">${esc(w.f)}</div>${w.c&&self.COULEURS&&COULEURS[w.c]?`<div style="text-align:center"><span class="tag" style="background:var(${COULEURS[w.c].var})">${esc(COULEURS[w.c].nom)}</span></div>`:""}`;
+ let h=`<div class="big${w.c?" c-"+w.c:""}">${esc(w.a)}</div><div class="translit">${esc(w.t||"")}</div><div class="fr">${esc(w.f)}</div>${w.c&&self.COULEURS&&COULEURS[w.c]?`<div style="text-align:center"><span class="tag${COULEURS[w.c].souligne?" u":""}" style="background:var(${COULEURS[w.c].var})">${esc(COULEURS[w.c].nom)}</span></div>`:""}`;
  if(w.r){
   const o=(occ[w.r]||[]).filter(([a,b])=>!(a===cur&&b===i));
   h+=`<div class="row"><div class="lab">Racine</div><div class="root">${esc([...w.r].join(" "))}</div><div class="rm">Idée de base : ${esc(RM[w.r]||"")}</div></div>`;
@@ -149,7 +149,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")close();
  if(e.key==="ArrowRight"){o&&sel>=0?(sel>0&&word(sel-1)):go(cur-1)}});
 let sx0=null;$("page").addEventListener("touchstart",e=>{sx0=e.touches[0].clientX},{passive:true});
 $("page").addEventListener("touchend",e=>{if(sx0==null)return;const dx=e.changedTouches[0].clientX-sx0;sx0=null;if(Math.abs(dx)>70)go(cur+(dx>0?1:-1))});
-document.getElementById("legende").innerHTML=Object.entries(self.COULEURS||{}).filter(([k])=>D.some(v=>v.w.some(w=>w.c===k))).map(([k,c])=>`<span><i style="background:var(${c.var})"></i>${c.nom}</span>`).join("");
+document.getElementById("legende").innerHTML=Object.entries(self.COULEURS||{}).filter(([k])=>D.some(v=>v.w.some(w=>w.c===k))).map(([k,c])=>`<span><i class="${c.souligne?"u":""}" style="background:var(${c.var})"></i>${c.nom}</span>`).join("");
 render();
 }
 </script>
