@@ -5,8 +5,6 @@ self.SOURATES = [
   { n: 50, fr: "Qâf", ar: "قٓ", versets: 45, page: "sourates/050-qaf.html" },
 ];
 
-// Changer ce numéro à chaque mise à jour pour que les téléphones téléchargent la nouvelle version.
-self.VERSION = "2026-12-09-3";
 
 // Les 114 sourates : numéro, nom, nom arabe, nombre de versets (source : quran.com).
 self.CHAPITRES = [

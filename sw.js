@@ -1,6 +1,8 @@
 // Permet au site de marcher sans internet une fois ouvert une première fois.
-importScripts("sourates.js");
-const CACHE = "mot-a-mot-" + self.VERSION;
+// Changer ce numéro à chaque mise à jour du site.
+const VERSION = "2026-12-09-4";
+importScripts("sourates.js?v=" + VERSION);
+const CACHE = "mot-a-mot-" + VERSION;
 const FILES = [
   "./", "index.html", "sourates.js", "manifest.webmanifest", "assets/fonts.css",
   "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/maskable-512.png", "assets/icons/apple-touch-icon.png",
@@ -27,11 +29,18 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// Pages et listes : on prend d'abord la version en ligne (toujours à jour),
+// et la copie gardée seulement sans internet. Polices et icônes : la copie gardée d'abord.
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(res => {
-    const copy = res.clone();
-    caches.open(CACHE).then(c => c.put(e.request, copy));
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  const fixe = url.pathname.includes("/assets/");
+  const enLigne = () => fetch(e.request, { cache: "no-cache" }).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return res;
-  })));
+  });
+  const garde = () => caches.match(e.request, { ignoreSearch: true });
+  e.respondWith(fixe
+    ? garde().then(r => r || enLigne())
+    : enLigne().catch(() => garde().then(r => r || caches.match("index.html"))));
 });

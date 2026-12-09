@@ -69,6 +69,6 @@ document.getElementById("parts").innerHTML=
  PARTIES.map((p,i)=>part(`${i+1}. ${p.titre}`,`${p.a-p.de+1} sourates, de ${nom(p.de)} (${p.de}) à ${nom(p.a)} (${p.a}).`,range(p.de,p.a),range(p.de,p.a).some(n=>DISPO[n]))).join("");
 let ev;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;inst.style.display="block"});
 inst.onclick=()=>{if(ev){ev.prompt();ev=null;inst.style.display="none"}};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update());let rl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl){rl=false;location.reload()}})}
 </script>
 </body></html>

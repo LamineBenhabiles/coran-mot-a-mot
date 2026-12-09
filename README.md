@@ -27,7 +27,7 @@ sw.js                 ce qui permet au site de marcher sans internet
 
 1. Déposer la page dans `sourates/`, nommée avec le numéro sur 3 chiffres (ex. `020-taha.html`), en reprenant l'en-tête de `050-qaf.html` (lien vers les polices, le manifeste et l'icône, et la ligne `serviceWorker` à la fin).
 2. Ajouter une ligne dans `sourates.js`.
-3. Changer `VERSION` dans `sourates.js` pour que les téléphones prennent la mise à jour.
+3. Changer `VERSION` en haut de `sw.js` pour que la copie hors ligne soit renouvelée (les pages en ligne sont de toute façon toujours à jour).
 
 ## Essayer sur l'ordinateur
 
