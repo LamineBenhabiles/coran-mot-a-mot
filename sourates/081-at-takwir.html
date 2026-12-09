@@ -84,18 +84,28 @@ h2{font-size:19px;margin:6px 0 4px}
 @media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
 .home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;margin:0 auto;max-width:720px;padding:14px 18px 0}.home:hover{color:var(--red)}
 .trv{margin:14px 2px 0;padding-top:12px;border-top:1px solid var(--line)}.trv p{margin:0 0 6px;font-size:17px;line-height:1.6}.trv small{color:var(--mut);font-size:12px}.trv a{color:var(--red)}
+.carte{perspective:1400px}.flip{display:grid;transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;cursor:pointer}.flip.inv{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;justify-content:flex-start;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face.dos{transform:rotateY(180deg)}
+.dos .trv{border-top:0;margin-top:8px;padding-top:0;text-align:center}.dos .trv p{font-size:clamp(19px,5vw,23px);line-height:1.7;margin-bottom:12px}.dos .hint{margin:16px 0 0}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}}
 </style></head><body>
 <a class="home" href="../">‹ Toutes les sourates</a>
 <header><h1>Sourate At-Takwîr <span>التكوير</span></h1><div class="sub">81 · 29 versets</div></header>
 <div class="cc" id="cc"><button id="ccOn" aria-pressed="true">🎨 Couleurs</button><button id="ccLeg" aria-expanded="false">Que veulent dire les couleurs ?</button></div>
 <div class="legende" id="legende" hidden></div>
 <main>
-<article class="page" id="page">
+<article class="carte" id="page"><div class="flip" id="flip">
+<div class="page face" id="fAr">
 <div class="vnum"><b id="vn">Verset 1</b></div>
 <div class="ar" id="ar" aria-live="polite"></div>
-<p class="hint">Touche un mot pour l'expliquer.</p>
+<p class="hint">Touche un mot pour l'expliquer · ↻ Français</p>
+</div>
+<div class="page face dos" id="fFr" aria-hidden="true">
+<div class="vnum"><b id="vn2">Verset 1 · Français</b></div>
 <div class="trv"><p id="tr"></p><small>Traduction de Muhammad Hamidullah, telle que publiée sur <a id="trl" href="https://quran.com/81/1" target="_blank" rel="noopener">quran.com</a>.</small></div>
-</article>
+<p class="hint">↻ Arabe</p>
+</div>
+</div></article>
 </main>
 <p class="src">Texte arabe, translittération et traduction du verset : <a href="https://quran.com/81">quran.com</a>. La traduction de chaque mot est une adaptation française du mot à mot de quran.com. Les racines et les explications sont données d'après la grammaire arabe, pour aider à comprendre ; on peut les vérifier en touchant le mot sur quran.com.</p>
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 29</button><button class="pn" id="next">Suivant ›</button></nav>
@@ -116,10 +126,11 @@ function render(){
  const v=D[cur];seen.add(cur+1);save();self.lecture&&lecture.vu(81,v.n);
  $("vn").textContent="Verset "+v.n;$("go").textContent=v.n+" / 29";
  $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${esc(w.a)}</button>`).join(" ")+` <span class="end">﴿${AD(v.n)}﴾</span>`;
- $("tr").textContent=v.fr;$("trl").href="https://quran.com/81/"+v.n;
+ $("tr").textContent=v.fr;$("vn2").textContent="Verset "+v.n+" · Français";$("trl").href="https://quran.com/81/"+v.n;
  $("prev").disabled=cur===0;{const fin=cur===28,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":"Suivant ›";b.classList.toggle("fin",fin);}
 }
-function go(i,w){cur=Math.max(0,Math.min(28,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
+function retourner(x){const f=$("flip"),inv=x??!f.classList.contains("inv");f.classList.toggle("inv",inv);$("fFr").setAttribute("aria-hidden",!inv);$("fAr").setAttribute("aria-hidden",inv);if(x==null){const r=$("page").getBoundingClientRect();if(r.top<0)window.scrollTo({top:scrollY+r.top-12,behavior:"smooth"})}}
+function go(i,w){retourner(false);cur=Math.max(0,Math.min(28,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
 function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").scrollTop=0;$("sx").focus({preventScroll:true})}
 function close(){$("sheet").classList.remove("open");$("scrim").classList.remove("open");sel=-1;render()}
 function word(i){
@@ -139,6 +150,7 @@ function word(i){
 function grid(){
  open(`<h2>Aller au verset</h2><div class="grid">${D.map((v,i)=>`<button data-g="${i}" class="${i===cur?"cur":seen.has(i+1)?"seen":""}">${i+1}</button>`).join("")}</div>`);
 }
+$("flip").addEventListener("click",e=>{if(e.target.closest(".w,a,button"))return;retourner()});
 $("ar").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)word(+b.dataset.i)});
 $("sb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.g!=null){close();go(+b.dataset.g)}

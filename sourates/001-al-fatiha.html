@@ -107,7 +107,7 @@ body.dec main,body.dec nav.bar,body.dec #cc,body.dec .legende,body.dec .src,body
 body.dec{padding-bottom:24px}
 body:not(.dec) .intro{display:none}
 .carte{perspective:1400px}.flip{display:grid;transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;cursor:pointer}.flip.inv{transform:rotateY(180deg)}
-.face{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face.dos{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center}
+.face{grid-area:1/1;display:flex;flex-direction:column;justify-content:flex-start;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face.dos{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center}
 .dos .trv{border-top:0;margin-top:8px;padding-top:0;text-align:center}.dos .trv p{font-size:clamp(19px,5vw,23px);line-height:1.7;margin-bottom:12px}.dos .hint{margin:16px 0 0}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}}
 </style></head><body>
@@ -137,12 +137,12 @@ body:not(.dec) .intro{display:none}
 <div class="page face" id="fAr">
 <div class="vnum"><b id="vn">Verset 1</b></div>
 <div class="ar" id="ar" aria-live="polite"></div>
-<p class="hint">Touche un mot pour l'expliquer.<br>Touche ailleurs sur la carte pour voir le verset en français ↻</p>
+<p class="hint">Touche un mot pour l'expliquer · ↻ Français</p>
 </div>
 <div class="page face dos" id="fFr" aria-hidden="true">
 <div class="vnum"><b id="vn2">Verset 1 · Français</b></div>
 <div class="trv"><p id="tr"></p><small>Traduction de Muhammad Hamidullah, telle que publiée sur <a id="trl" href="https://quran.com/1/1" target="_blank" rel="noopener">quran.com</a>.</small></div>
-<p class="hint">Touche la carte pour revenir à l'arabe ↻</p>
+<p class="hint">↻ Arabe</p>
 </div>
 </div></article>
 </main>
@@ -168,7 +168,7 @@ function render(){
  $("tr").textContent=v.fr;$("vn2").textContent="Verset "+v.n+" · Français";$("trl").href="https://quran.com/1/"+v.n;
  $("prev").disabled=cur===0;{const fin=cur===6,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":"Suivant ›";b.classList.toggle("fin",fin);}
 }
-function retourner(x){const f=$("flip"),inv=x??!f.classList.contains("inv");f.classList.toggle("inv",inv);$("fFr").setAttribute("aria-hidden",!inv);$("fAr").setAttribute("aria-hidden",inv)}
+function retourner(x){const f=$("flip"),inv=x??!f.classList.contains("inv");f.classList.toggle("inv",inv);$("fFr").setAttribute("aria-hidden",!inv);$("fAr").setAttribute("aria-hidden",inv);if(x==null){const r=$("page").getBoundingClientRect();if(r.top<0)window.scrollTo({top:scrollY+r.top-12,behavior:"smooth"})}}
 function go(i,w){retourner(false);cur=Math.max(0,Math.min(6,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
 function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").scrollTop=0;$("sx").focus({preventScroll:true})}
 function close(){$("sheet").classList.remove("open");$("scrim").classList.remove("open");sel=-1;render()}
