@@ -9,6 +9,7 @@ Il s'installe sur l'écran d'accueil du téléphone comme une appli et marche sa
 
 | N° | Sourate | Versets | Page |
 |---|---|---|---|
+| 19 | Maryam | 98 | `sourates/019-maryam.html` |
 | 50 | Qâf | 45 | `sourates/050-qaf.html` |
 
 ## Organisation
