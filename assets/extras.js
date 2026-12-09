@@ -22,7 +22,9 @@
   };
   var st = document.createElement("style");
   st.textContent =
-    ".carte{position:relative}" +
+    ".carte{position:relative;touch-action:manipulation}" +
+    "#gcoeur{position:absolute;left:50%;top:45%;z-index:6;font-size:110px;color:#e0264b;pointer-events:none;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:gc .8s ease-out forwards;text-shadow:0 8px 30px rgba(224,38,75,.45)}" +
+    "@keyframes gc{25%{transform:translate(-50%,-50%) scale(1.1);opacity:1}60%{transform:translate(-50%,-50%) scale(.95);opacity:1}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}" +
     "body>header,main>header,header:has(h1){display:none}.vnum{display:none!important}#jz.haut{display:none!important}" +
     ".carte .page{padding-bottom:66px!important;padding-top:72px!important}" +
     "#ligne{position:absolute;top:12px;left:12px;right:12px;z-index:3;display:flex;direction:rtl;justify-content:center;gap:6px;flex-wrap:wrap;pointer-events:none}" +
@@ -134,6 +136,24 @@
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('64px "Amiri Quran"'), document.fonts.load('38px Literata')]).then(fin, fin); else fin();
   }
   
+
+  // ---- double toucher sur la carte = favori ; toucher simple = retourner (après un court délai)
+  var laisse = false, minuteur = null;
+  document.addEventListener("click", function (e) {
+    if (laisse) return;
+    var fl = e.target.closest && e.target.closest("#flip");
+    if (!fl || e.target.closest(".w,.fw,button,a")) return;
+    e.stopPropagation(); e.preventDefault();
+    if (minuteur) { clearTimeout(minuteur); minuteur = null; if (!estFav()) basculer(); var g = document.createElement("div"); g.id = "gcoeur"; g.textContent = "♥"; var old = document.getElementById("gcoeur"); if (old) old.remove(); document.getElementById("page").appendChild(g); setTimeout(function () { g.remove(); }, 900); return; }
+    var cible = e.target;
+    minuteur = setTimeout(function () { minuteur = null; laisse = true; cible.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); laisse = false; }, 260);
+  }, true);
+  // toucher n'importe où sur la fiche d'un mot la ferme (sauf liens et boutons)
+  document.addEventListener("click", function (e) {
+    var sh = e.target.closest && e.target.closest("#sheet");
+    if (!sh || e.target.closest("a,button,summary,input")) return;
+    var x = document.getElementById("sx"); if (x) x.click();
+  });
 
   // ---- fête
   function fete() {
