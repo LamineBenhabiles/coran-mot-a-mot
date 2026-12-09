@@ -1,0 +1,45 @@
+# Le Coran mot à mot
+
+Site pour lire le Coran verset par verset et toucher chaque mot pour voir sa traduction, sa racine et une explication simple.
+Il s'installe sur l'écran d'accueil du téléphone comme une appli et marche sans internet après la première ouverture.
+
+**Statut : privé.** Le site n'est pas encore en ligne pour tout le monde.
+
+## Sourates disponibles
+
+| N° | Sourate | Versets | Page |
+|---|---|---|---|
+| 50 | Qâf | 45 | `sourates/050-qaf.html` |
+
+## Organisation
+
+```
+index.html            page d'accueil, liste des sourates
+sourates.js           la liste des sourates (et le numéro de version)
+sourates/             une page par sourate (050-qaf.html, …)
+assets/fonts/         polices Amiri, Amiri Quran et Literata (copiées pour marcher hors ligne)
+assets/icons/         icônes de l'appli
+manifest.webmanifest  ce qui permet d'installer le site comme une appli
+sw.js                 ce qui permet au site de marcher sans internet
+```
+
+## Ajouter une sourate
+
+1. Déposer la page dans `sourates/`, nommée avec le numéro sur 3 chiffres (ex. `020-taha.html`), en reprenant l'en-tête de `050-qaf.html` (lien vers les polices, le manifeste et l'icône, et la ligne `serviceWorker` à la fin).
+2. Ajouter une ligne dans `sourates.js`.
+3. Changer `VERSION` dans `sourates.js` pour que les téléphones prennent la mise à jour.
+
+## Essayer sur l'ordinateur
+
+Dans ce dossier : `python3 -m http.server 8000`, puis ouvrir http://localhost:8000
+
+## À faire avant de rendre le site public
+
+- [ ] Faire relire le mot à mot français et les explications (rédigés par Claude, pas par un savant).
+- [ ] Vérifier les droits de la traduction de Muhammad Hamidullah, ou la remplacer.
+- [ ] Choisir l'hébergement (par exemple GitHub Pages) et l'activer.
+
+## Sources
+
+Texte arabe, translittération et traduction des versets : [quran.com](https://quran.com) (API v4).
+Références du projet : quran.com et coran-en-ligne.com.
