@@ -23,6 +23,12 @@
   var st = document.createElement("style");
   st.textContent =
     ".carte{position:relative;touch-action:manipulation}" +
+    ".carte.sajda .page{border-color:#c9a227!important;box-shadow:0 0 0 2px #c9a22766,0 12px 40px -12px #c9a227aa!important}" +
+    "#sajda{position:absolute;inset:0;z-index:8;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;color:#5a4205;background:radial-gradient(circle at 50% 42%,#fff6d6 0%,#f3d77a 38%,#c9a227 72%,#8a6a10 100%);animation:sjIn .6s ease-out}" +
+    "#sajda .sg{display:block;font:400 84px/1.5 'Amiri Quran',Amiri,serif;height:150px;margin-bottom:22px;color:#fffbe8;text-shadow:0 0 24px #fff2b0,0 0 4px #8a6a10;animation:sjP 2.4s ease-in-out infinite}" +
+    "#sajda b{font:700 26px/1.3 Literata,serif;margin-top:10px}#sajda .ar2{font:700 30px/1.4 Amiri,serif}#sajda p{margin:12px 0 0;font-size:15px;max-width:290px}#sajda small{margin-top:18px;opacity:.75;font-size:13px}" +
+    "#sajda.out{animation:sjOut .4s forwards}" +
+    "@keyframes sjIn{from{opacity:0;transform:scale(.94)}}@keyframes sjOut{to{opacity:0;transform:scale(1.04)}}@keyframes sjP{50%{transform:scale(1.08);text-shadow:0 0 40px #fff2b0,0 0 4px #8a6a10}}" +
     "#gcoeur{position:absolute;left:50%;top:45%;z-index:6;font-size:110px;color:#e0264b;pointer-events:none;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:gc .8s ease-out forwards;text-shadow:0 8px 30px rgba(224,38,75,.45)}" +
     "@keyframes gc{25%{transform:translate(-50%,-50%) scale(1.1);opacity:1}60%{transform:translate(-50%,-50%) scale(.95);opacity:1}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}" +
     "body>header,main>header,header:has(h1){display:none}.vnum{display:none!important}#jz.haut{display:none!important}" +
@@ -71,7 +77,20 @@
     var b = document.getElementById("coeur"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
   }
   var vu0 = self.lecture && lecture.vu;
-  if (vu0) lecture.vu = function (s, v) { S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); };
+  var vuPrec = "";
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); if (nouv) sajda(); };
+  // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
+  function sajda() {
+    var c = document.getElementById("page"); if (!c) return;
+    var x = verset(), oui = !!(x && x.w.some(function (w) { return w.a.indexOf("\u06E9") >= 0; }));
+    c.classList.toggle("sajda", oui);
+    var o = document.getElementById("sajda"); if (o) o.remove();
+    if (!oui) return;
+    o = document.createElement("div"); o.id = "sajda"; o.setAttribute("role", "dialog");
+    o.innerHTML = '<span class="sg">۩</span><span class="ar2">آية سجدة</span><b>Verset de prosternation</b><p>Le signe ۩ marque, dans le moṣḥaf, un verset où le lecteur se prosterne (sujûd at-tilâwa).</p><small>Touche pour lire le verset</small>';
+    o.addEventListener("click", function (e) { e.stopPropagation(); o.classList.add("out"); setTimeout(function () { o.remove(); }, 400); });
+    c.appendChild(o);
+  }
   // ligne du haut (de droite à gauche) : ḥizb, juz’, sourate, verset
   var NOM = null;
   function ligne() {
