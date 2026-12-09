@@ -29,3 +29,4 @@ html.sans-couleurs .legende,html.sans-couleurs #ccLeg,html.sans-couleurs .tag{di
 
 /* Les réglages (couleurs, mode sombre, juz’/ḥizb) sont sur la page d'accueil seulement. */
 .cc{display:none!important}
+nav.bar button.fin{background:var(--red);border-color:var(--red);color:var(--card)}

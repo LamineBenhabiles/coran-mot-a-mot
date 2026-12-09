@@ -117,7 +117,7 @@ function render(){
  $("vn").textContent="Verset "+v.n;$("go").textContent=v.n+" / 206";
  $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${esc(w.a)}</button>`).join(" ")+` <span class="end">﴿${AD(v.n)}﴾</span>`;
  $("tr").textContent=v.fr;$("trl").href="https://quran.com/7/"+v.n;
- $("prev").disabled=cur===0;$("next").disabled=cur===205;
+ $("prev").disabled=cur===0;{const fin=cur===205,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":"Suivant ›";b.classList.toggle("fin",fin);}
 }
 function go(i,w){cur=Math.max(0,Math.min(205,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
 function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").scrollTop=0;$("sx").focus({preventScroll:true})}
@@ -144,7 +144,7 @@ $("sb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
  if(b.dataset.g!=null){close();go(+b.dataset.g)}
  else if(b.dataset.v!=null){go(+b.dataset.v,+b.dataset.w)}
  else if(b.dataset.m){word(sel+ +b.dataset.m)}});
-$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);$("go").onclick=grid;
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>$("next").classList.contains("fin")?(location.href="../"):go(cur+1);$("go").onclick=grid;
 $("scrim").onclick=close;$("sx").onclick=close;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close();
  const o=$("sheet").classList.contains("open");
