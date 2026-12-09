@@ -6,9 +6,18 @@
   var st = document.createElement("style");
   st.textContent =
     ".carte{position:relative}" +
+    "body>header,main>header,header:has(h1){display:none}.vnum{display:none!important}#jz.haut{display:none!important}" +
+    ".carte .page{padding-bottom:66px!important;padding-top:58px!important}" +
+    "#ligne{position:absolute;top:12px;left:12px;right:12px;z-index:3;display:flex;direction:rtl;justify-content:center;gap:6px;flex-wrap:wrap;pointer-events:none}" +
+    "#ligne .tg{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;height:38px;padding:0 8px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:10px;background:color-mix(in srgb,var(--red) 6%,transparent);line-height:1;position:relative}" +
+    "#ligne .tg i{font:normal 10px/1 Amiri,serif;color:var(--mut);margin-bottom:3px}#ligne .tg b{font:600 15px/1 Literata,serif;color:var(--red);white-space:nowrap}" +
+    "#ligne .tg.so b{font:700 17px/1 Amiri,serif}#ligne .tg.vs{background:var(--red);border-color:var(--red)}#ligne .tg.vs b,#ligne .tg.vs i{color:var(--card)}" +
+    "#ligne .tg.deb{outline:2px solid var(--red);outline-offset:1px}" +
+    "#ligne .tg s{position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--red) 60%,transparent);background:conic-gradient(var(--red) var(--q),var(--card) 0)}" +
+    "html.sans-reperes #ligne .rp{display:none}" +
     ".flip:not(.inv) .face:not(.dos),.flip.inv .face.dos{min-height:var(--hc,0px);justify-content:center}" +
-    "#coeur{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
-    "#partage{position:absolute;top:10px;inset-inline-start:10px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
+    "#coeur{position:absolute;bottom:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
+    "#partage{position:absolute;bottom:12px;right:62px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
     "#coeur[aria-pressed=true]{color:#d6264b;border-color:#d6264b}" +
     "#coeur.pop{animation:cpop .35s}@keyframes cpop{50%{transform:scale(1.35)}}" +
     ".carte.gl-g{animation:glg .25s}.carte.gl-d{animation:gld .25s}" +
@@ -42,7 +51,23 @@
     var b = document.getElementById("coeur"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
   }
   var vu0 = self.lecture && lecture.vu;
-  if (vu0) lecture.vu = function (s, v) { S = s; V = v; vu0.apply(this, arguments); majCoeur(); };
+  if (vu0) lecture.vu = function (s, v) { S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); };
+  // ligne du haut (de droite à gauche) : ḥizb, juz’, sourate, verset
+  var NOM = null;
+  function ligne() {
+    var L = document.getElementById("ligne"); if (!L || !S) return;
+    if (NOM == null) { var sp = document.querySelector("header h1 span"); NOM = sp ? sp.textContent.trim() : ""; }
+    var vn = document.getElementById("vn"), part = vn && (vn.textContent.match(/partie (\d+\/\d+)/) || [])[1];
+    var h = "";
+    try {
+      var p = lecture.position(S, V), dj = p.debut && p.r % 8 === 0, dh = p.debut && !dj;
+      h += '<span class="tg rp' + (dh ? " deb" : "") + '" title="Ḥizb ' + p.h + '"><i>حزب</i><b>' + p.h + '</b>' + (p.q ? '<s style="--q:' + p.q * 25 + '%"></s>' : "") + '</span>';
+      h += '<span class="tg rp' + (dj ? " deb" : "") + '" title="Juz’ ' + p.j + '"><i>جزء</i><b>' + p.j + '</b></span>';
+    } catch (e) {}
+    h += '<span class="tg so" title="Sourate ' + S + '"><i>سورة ' + S + '</i><b>' + NOM + '</b></span>';
+    h += '<span class="tg vs"><i>آية' + (part ? " · " + part : "") + '</i><b>' + V + '</b></span>';
+    L.innerHTML = h;
+  }
 
   // ---- partager le verset (image : arabe, français, référence)
   function verset() { try { return D.find(function (y) { return y.n === V; }); } catch (e) { return null; } }
@@ -139,6 +164,8 @@
     pg.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
     pg.addEventListener("click", function (e) { e.stopPropagation(); partager(); });
     c.appendChild(pg);
+    var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
+    var vn = document.getElementById("vn"); if (vn && self.MutationObserver) new MutationObserver(ligne).observe(vn, { childList: true, characterData: true, subtree: true });
     // la carte remplit au moins l'écran (entre le haut de la carte et la barre du bas)
     var taille = function () {
       var nav = document.querySelector("nav.bar"), r = c.getBoundingClientRect(), top = r.top + scrollY;
