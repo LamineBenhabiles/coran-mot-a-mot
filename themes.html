@@ -70,7 +70,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 let T=null;
 fetch("themes/index.json").then(r=>r.json()).then(I=>{
- document.getElementById("liste").innerHTML=I.map(g=>`<details class="part"><summary><h2>${esc(g.g)}</h2><small>${g.t.length} thème${g.t.length>1?"s":""} · ${g.n} versets</small></summary><div class="bt">${g.t.map(t=>`<button data-t="${t.id}" aria-pressed="false"><span>${t.e}</span><span>${esc(t.nom)}</span><small>${t.n} verset${t.n>1?"s":""}</small></button>`).join("")}</div><section class="thc"></section></details>`).join("");
+ document.getElementById("liste").innerHTML=I.map(g=>`<details class="part"><summary><h2>${esc(g.g)}</h2><small>${g.t.length} thème${g.t.length>1?"s":""} · ${g.n} versets</small></summary><div class="bt">${[...g.t].sort((x,y)=>y.n-x.n).map(t=>`<button data-t="${t.id}" aria-pressed="false"><span>${t.e}</span><span>${esc(t.nom)}</span><small>${t.n} verset${t.n>1?"s":""}</small></button>`).join("")}</div><section class="thc"></section></details>`).join("");
  if(location.hash.length>1)ouvrir(location.hash.slice(1),false);
 });
 function ouvrir(id,scroll=true){
