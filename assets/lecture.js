@@ -13,12 +13,14 @@
   self.basculerReperes = function () { var on = !reperes(); set("reperes", on ? "oui" : "non"); R.classList.toggle("sans-reperes", !on); majRep(); };
   function majRep() { var b = document.getElementById("rep"); if (b) { b.textContent = "۞ Juz’ et Ḥizb"; b.setAttribute("aria-pressed", reperes()); } }
   var t = get("theme");
-  if (t === "dark" || t === "light") R.dataset.theme = t;
-  function sombre() { return R.dataset.theme ? R.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  if (t === "dark" || t === "light" || t === "kenzy") R.dataset.theme = t;
+  function kenzy() { return R.dataset.theme === "kenzy"; }
+  function sombre() { return R.dataset.theme ? R.dataset.theme !== "light" : matchMedia("(prefers-color-scheme: dark)").matches; }
   function majTheme() {
     var b = document.getElementById("theme");
-    if (b) { b.textContent = "🌙 Mode sombre"; b.setAttribute("aria-pressed", sombre()); }
-    document.querySelectorAll("meta[name=theme-color]").forEach(function (m) { m.content = sombre() ? "#17130f" : "#f6f1e7"; });
+    if (b) { b.textContent = "🌙 Mode sombre"; b.setAttribute("aria-pressed", sombre() && !kenzy()); }
+    var k = document.getElementById("kenzy"); if (k) { k.textContent = "❤️‍🔥 Kenzy"; k.setAttribute("aria-pressed", kenzy()); }
+    document.querySelectorAll("meta[name=theme-color]").forEach(function (m) { m.content = kenzy() ? "#000000" : sombre() ? "#17130f" : "#f6f1e7"; });
   }
   // Taille du texte arabe (mémorisée pour tout le site)
   var TAILLES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
@@ -29,11 +31,18 @@
   // Côté de la carte au départ : arabe (par défaut) ou français d'abord
   self.frDabord = function () { return get("ordre") === "fr"; };
   self.basculerOrdre = function () { set("ordre", self.frDabord() ? "ar" : "fr"); return self.frDabord(); };
-  self.basculerTheme = function () { R.dataset.theme = sombre() ? "light" : "dark"; set("theme", R.dataset.theme); majTheme(); };
+  self.basculerTheme = function () { R.dataset.theme = kenzy() ? "dark" : sombre() ? "light" : "dark"; set("theme", R.dataset.theme); majTheme(); };
+  // Thème « Kenzy » (mode ado) : noir et rouge
+  self.basculerKenzy = function () { if (kenzy()) { R.dataset.theme = get("theme-avant") || "dark"; } else { set("theme-avant", R.dataset.theme || (sombre() ? "dark" : "light")); R.dataset.theme = "kenzy"; } set("theme", R.dataset.theme); majTheme(); };
 
   var css = document.createElement("style");
   css.textContent =
     ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}" +
+    ":root[data-theme=kenzy]{color-scheme:dark;--bg:#050203;--card:#170809;--ink:#f6e9ea;--mut:#c98b8f;--red:#ff4d55;--line:#3d1418;--pt-f:#170809}" +
+    ":root[data-theme=kenzy] body{background:radial-gradient(120% 60% at 50% 105%,#7a0f16 0%,#3a0509 38%,#050203 75%) fixed,#050203}" +
+    ":root[data-theme=kenzy] .page,:root[data-theme=kenzy] .part,:root[data-theme=kenzy] details.so,:root[data-theme=kenzy] .fv,:root[data-theme=kenzy] .jauge,:root[data-theme=kenzy] .choix button,:root[data-theme=kenzy] .carte .page{background:linear-gradient(160deg,#2a0b0e,#120506);box-shadow:inset 0 1px 0 rgba(255,90,90,.18),0 12px 30px -16px rgba(255,40,50,.35)}" +
+    ":root[data-theme=kenzy] h1,:root[data-theme=kenzy] h2{text-shadow:0 0 18px rgba(255,60,70,.35)}" +
+    "#kenzy[aria-pressed=true]{border-color:#ff4d55;background:linear-gradient(160deg,#ff4d55,#a3121b);color:#fff;font-weight:600;box-shadow:0 0 16px rgba(255,60,70,.5)}#kenzy[aria-pressed=true]::after{content:\" ✓\"}" +
     ".cc{flex-wrap:wrap}" +
     "html.sans-reperes .jz{display:none}" +
     "#rep[aria-pressed=true],#theme[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card);font-weight:600}#rep[aria-pressed=true]::after,#theme[aria-pressed=true]::after{content:\" ✓\"}" +
@@ -139,6 +148,7 @@
     var b = document.getElementById("theme"), cc = document.getElementById("cc");
     if (!b && cc) { b = document.createElement("button"); b.id = "theme"; b.type = "button"; cc.appendChild(b); cc.hidden = false; }
     if (b) b.onclick = self.basculerTheme;
+    if (b && !document.getElementById("kenzy") && document.getElementById("ccOn")) { var k = document.createElement("button"); k.id = "kenzy"; k.type = "button"; k.className = b.className; k.onclick = self.basculerKenzy; b.after(k); }
     majTheme();
     if (cc && !document.getElementById("rep")) { var r = document.createElement("button"); r.id = "rep"; r.type = "button"; r.onclick = self.basculerReperes; cc.appendChild(r); }
     majRep();
