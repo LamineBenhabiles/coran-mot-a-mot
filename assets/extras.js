@@ -6,6 +6,7 @@
   var st = document.createElement("style");
   st.textContent =
     ".carte{position:relative}" +
+    ".flip:not(.inv) .face:not(.dos),.flip.inv .face.dos{min-height:var(--hc,0px);justify-content:center}" +
     "#coeur{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
     "#coeur[aria-pressed=true]{color:#d6264b;border-color:#d6264b}" +
     "#coeur.pop{animation:cpop .35s}@keyframes cpop{50%{transform:scale(1.35)}}" +
@@ -85,6 +86,13 @@
     var b = document.createElement("button"); b.id = "coeur"; b.type = "button"; b.textContent = "♡";
     b.addEventListener("click", function (e) { e.stopPropagation(); basculer(); });
     c.appendChild(b); majCoeur();
+    // la carte remplit au moins l'écran (entre le haut de la carte et la barre du bas)
+    var taille = function () {
+      var nav = document.querySelector("nav.bar"), r = c.getBoundingClientRect(), top = r.top + scrollY;
+      var h = innerHeight - top - (nav ? nav.offsetHeight : 0) - 14;
+      c.style.setProperty("--hc", Math.max(260, h) + "px");
+    };
+    taille(); addEventListener("resize", taille); setTimeout(taille, 400);
     var x0 = null, y0 = 0, t0 = 0;
     c.addEventListener("touchstart", function (e) { if (e.touches.length !== 1) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
     c.addEventListener("touchend", function (e) {
