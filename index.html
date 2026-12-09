@@ -75,7 +75,6 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <div class="top"><button id="theme" type="button"></button></div>
 <p class="lead">Les sourates sont rangées selon la division des Compagnons : 3, 5, 7, 9, 11, 13, puis le Mufassal. Touche une sourate pour la lire mot à mot.</p>
 <div class="legend"><span><i class="dot-mk"></i>Mecquoise (révélée à La Mecque)</span><span><i class="dot-md"></i>Médinoise (révélée à Médine)</span></div>
-<section class="lect" id="lect" aria-label="Ma lecture"></section>
 <div id="parts"></div>
 <button id="inst">Installer sur l'écran d'accueil</button>
 <p class="note">Texte arabe et traduction des versets (Muhammad Hamidullah) : <a href="https://quran.com">quran.com</a>. Le mot à mot en français et les explications sont une aide à la compréhension, en cours de relecture.</p>
@@ -96,30 +95,6 @@ document.getElementById("parts").innerHTML=
  part("L'Ouverture","La Fâtiha, qui ouvre le Livre.",[1],false)+
  PARTIES.map((p,i)=>part(`${i+1}. ${p.titre}`,`${p.a-p.de+1} sourates, de ${nom(p.de)} (${p.de}) à ${nom(p.a)} (${p.a}).`,range(p.de,p.a),range(p.de,p.a).some(n=>DISPO[n]))).join("");
 
-(function(){const L=self.lecture;if(!L)return;const el=document.getElementById("lect");let jsel=0;
- const fr=n=>DISPO[n]?DISPO[n].fr:CHAPITRES[n-1][1];const page=n=>DISPO[n]&&DISPO[n].page;
- const ou=(s,v)=>`${fr(s)} ${s}:${v}`;
- const bar=p=>`<div class="bar" aria-hidden="true"><i style="width:${p}%"></i></div>`;
- function draw(){
-  const d=L.dernier(),lus=L.lus(),tot=L.total,pc=Math.floor(100*lus/tot);
-  let h=`<h2>Ma lecture</h2>`;
-  if(d&&page(d.s)){const p=L.position(d.s,d.v);h+=`<button class="rep" data-s="${d.s}" data-v="${d.v}">▶ Reprendre : ${fr(d.s)}, verset ${d.v}<small>Juz’ ${p.j} · Ḥizb ${p.h}${p.q?" · "+["","¼","½","¾"][p.q]:""}</small></button>`}
-  else h+=`<p class="tot">Ouvre une sourate pour commencer : ta place sera gardée ici.</p>`;
-  const finis=Array.from({length:30},(_,i)=>L.fini(L.juz(i+1))).filter(Boolean).length;
-  h+=`<p class="tot">Lu : ${lus.toLocaleString("fr")} versets sur ${tot.toLocaleString("fr")} (${pc} %) · ${finis} juz’ terminé${finis>1?"s":""} sur 30</p>`;
-  h+=`<details${jsel?" open":""}><summary>Juz’ et Ḥizb</summary><div class="jg">`+Array.from({length:30},(_,i)=>{const j=i+1,p=L.pct(L.juz(j));return `<button data-j="${j}" class="${p===100?"fin":""}${jsel===j?" sel":""}" aria-label="Juz’ ${j}, lu à ${p} %">${p===100?"✓ ":""}${j}${bar(p)}</button>`}).join("")+`</div>`;
-  if(jsel){const R=L.RUB,a=R[(jsel-1)*8];
-   h+=`<div class="jd"><h3>Juz’ ${jsel} · ${L.pct(L.juz(jsel))} % lu</h3>`;
-   for(const hz of [jsel*2-1,jsel*2]){const s=R[(hz-1)*4],p=L.pct(L.hizb(hz));
-    h+=`<div class="hz"><span class="t">${p===100?"✓ ":""}Ḥizb ${hz}<small>commence à ${ou(s[0],s[1])}</small></span>${bar(p)}<button class="b" data-s="${s[0]}" data-v="${s[1]}">Lire</button></div>`}
-   h+=`</div>`}
-  h+=`<p class="tot" style="font-size:12px;margin:8px 0 0">Un verset compte comme lu quand il s'affiche à l'écran. Tout reste sur ce téléphone.</p></details><button class="b raz" id="raz">Effacer mon suivi de lecture</button>`;
-  el.innerHTML=h}
- el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.j){jsel=jsel===+b.dataset.j?0:+b.dataset.j;draw();return}
-  if(b.dataset.s){const s=+b.dataset.s;if(page(s))L.ouvrir(s,+b.dataset.v,page(s));return}
-  if(b.id==="raz"&&confirm("Effacer tout ton suivi de lecture ?")){L.effacer();draw()}});
- draw();addEventListener("pageshow",draw)})();
 let ev;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;inst.style.display="block"});
 inst.onclick=()=>{if(ev){ev.prompt();ev=null;inst.style.display="none"}};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update());let rl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl){rl=false;location.reload()}})}
