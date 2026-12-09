@@ -43,3 +43,7 @@ html.sans-couleurs .ar .sg{color:inherit}
 .dec .pc{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:12px;padding:2px 10px 6px;background:var(--bg)}
 .dec .pc b{font:400 28px/2 "Amiri Quran",Amiri,serif}.dec .pc i{direction:ltr;font-style:normal;font-size:12px;color:var(--mut)}
 .dec .pp{border-color:var(--red)}.dec .plus{color:var(--mut);font-size:18px}
+/* Verset français : mots touchables (ouvrent la fiche du mot arabe) */
+.fw{cursor:pointer;text-decoration:underline dotted var(--mut);text-underline-offset:.25em;text-decoration-thickness:1px}
+.fw:hover{color:var(--red)}
+#mam{display:none!important}

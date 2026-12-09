@@ -78,3 +78,28 @@
       "</div></div>";
   };
 })();
+
+// Verset français cliquable : chaque mot de la traduction qui correspond au sens d'un mot arabe
+// (mot à mot de quran.com) ouvre la fiche de ce mot arabe. Les autres mots restent du texte simple.
+(function () {
+  var VIDE = " le la les l de des du d un une et à au aux en que qu qui ne n pas se s sa son ses leur leurs ce c cet cette ces il ils elle elles nous vous on y est sont a ont par pour sur dans avec ou mais donc car ni si plus tout tous toute toutes me m te t lui eux lorsque quand comme être été fait faire ";
+  function norm(x) { return x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " "); }
+  function mots(x) { return norm(x).split(/[^a-z0-9]+/).filter(function (m) { return m.length > 2 && VIDE.indexOf(" " + m + " ") < 0; }); }
+  function proche(a, b) { if (a === b) return true; var n = Math.min(a.length, b.length); return n >= 5 && a.slice(0, n - 1) === b.slice(0, n - 1); }
+  self.lierFr = function (v, esc) {
+    var G = v.w.map(function (w) { return mots(w.f || ""); });
+    var toks = v.fr.split(/(\s+)/), n = toks.length, out = [];
+    toks.forEach(function (t, k) {
+      var m = mots(t);
+      if (!m.length) { out.push(esc(t)); return; }
+      var best = -1, d = 1e9, pos = k / Math.max(1, n - 1);
+      G.forEach(function (g, i) {
+        if (!g.some(function (x) { return m.some(function (y) { return proche(x, y); }); })) return;
+        var e = Math.abs(i / Math.max(1, G.length - 1) - pos);
+        if (e < d) { d = e; best = i; }
+      });
+      out.push(best >= 0 ? '<span class="fw" data-i="' + best + '">' + esc(t) + "</span>" : esc(t));
+    });
+    return out.join("");
+  };
+})();
