@@ -3,6 +3,7 @@
 // puis ajouter une ligne ici. Rien d'autre à modifier.
 self.SOURATES = [
   { n: 1, fr: "Al-Fâtiha", ar: "الفاتحة", versets: 7, page: "sourates/001-al-fatiha.html" },
+  { n: 9, fr: "At-Tawba", ar: "التوبة", versets: 129, page: "sourates/009-at-tawba.html" },
   { n: 10, fr: "Yûnus", ar: "يونس", versets: 109, page: "sourates/010-yunus.html" },
   { n: 11, fr: "Hûd", ar: "هود", versets: 123, page: "sourates/011-hud.html" },
   { n: 12, fr: "Yûsuf", ar: "يوسف", versets: 111, page: "sourates/012-yusuf.html" },
