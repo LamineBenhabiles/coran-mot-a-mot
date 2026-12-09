@@ -26,6 +26,9 @@
   R.style.setProperty("--tx", taille());
   self.changerTaille = function (d) { var i = TAILLES.indexOf(taille()) + d; i = Math.max(0, Math.min(TAILLES.length - 1, i)); set("taille", TAILLES[i]); R.style.setProperty("--tx", TAILLES[i]); return TAILLES[i]; };
   self.tailleTexte = taille;
+  // Côté de la carte au départ : arabe (par défaut) ou français d'abord
+  self.frDabord = function () { return get("ordre") === "fr"; };
+  self.basculerOrdre = function () { set("ordre", self.frDabord() ? "ar" : "fr"); return self.frDabord(); };
   self.basculerTheme = function () { R.dataset.theme = sombre() ? "light" : "dark"; set("theme", R.dataset.theme); majTheme(); };
 
   var css = document.createElement("style");
