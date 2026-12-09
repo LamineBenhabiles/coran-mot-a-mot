@@ -46,8 +46,14 @@
     ".cc{flex-wrap:wrap}" +
     "html.sans-reperes .jz{display:none}" +
     "#rep[aria-pressed=true],#theme[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card);font-weight:600}#rep[aria-pressed=true]::after,#theme[aria-pressed=true]::after{content:\" ✓\"}" +
-    ".jz{text-align:center;color:var(--mut);font-size:13px;margin:-2px 0 4px}" +
-    ".jz b{display:inline-block;margin-top:4px;color:var(--red);font-weight:600}" +
+    ".jz{text-align:center;color:var(--mut);font-size:13px;margin:4px 0 8px}" +
+    ".jz b.deb{display:block;margin-top:6px;color:var(--red);font-weight:600}" +
+    ".jz .tgs{display:inline-flex;gap:6px;direction:ltr}" +
+    ".jz .tg{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 6px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:9px;background:color-mix(in srgb,var(--red) 6%,transparent);line-height:1}" +
+    ".jz .tg i{font:normal 10px/1 Amiri,serif;color:var(--mut);margin-bottom:2px}" +
+    ".jz .tg b{font:600 15px/1 Literata,serif;color:var(--red)}" +
+    ".jz .tg s{position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--red) 60%,transparent);background:conic-gradient(var(--red) var(--q),var(--card) 0)}" +
+    ".jz .tg s[style*='--q:0%']{display:none}" +
     ".toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:10px 16px;font:600 15px Literata,serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);max-width:90vw;text-align:center}" +
     ".toast.on{transform:translate(-50%,0)}";
   document.head.appendChild(css);
@@ -105,10 +111,12 @@
       var el = document.getElementById("jz");
       if (!el) { var vn = document.querySelector(".vnum"); if (vn) { el = document.createElement("div"); el.id = "jz"; el.className = "jz"; vn.after(el); } }
       if (el) {
-        var txt = "Juz’ " + p.j + " · Ḥizb " + p.h + (p.q ? " · " + Q[p.q] : "");
+        var ar = function (n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+        var txt = '<span class="tg" title="Juz’ ' + p.j + '"><i>جزء</i><b>' + p.j + '</b></span>' +
+          '<span class="tg" title="Ḥizb ' + p.h + (p.q ? " · " + Q[p.q] : "") + '"><i>حزب</i><b>' + p.h + '</b><s style="--q:' + (p.q * 25) + '%" aria-hidden="true"></s></span>';
         var deb = "";
         if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
-        el.innerHTML = txt + (deb ? "<br><b>" + deb + "</b>" : "");
+        el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb ? '<b class="deb">' + deb + "</b>" : "");
       }
       if (!reperes()) return;
       if (!avantJ && fini(J)) toast("✓ Juz’ " + p.j + " lu en entier");
