@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vocabulaire · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/lecture.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 7px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
+.jauge{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.jauge b{font-size:28px;color:var(--red)}.jauge p{margin:2px 0 8px;color:var(--mut);font-size:14px}
+.barre{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.barre i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .4s}
+.part{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
+.part>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary h2{margin:0;font-size:17px;font-weight:600;flex:1}
+.part>summary small{color:var(--mut);font-size:13px;text-align:end}
+.part>summary::after{content:"›";color:var(--mut);transform:rotate(90deg)}.part:not([open])>summary::after{transform:none}
+.part .desc{margin:-6px 16px 10px;color:var(--mut);font-size:13px}
+.outils{display:flex;gap:8px;padding:0 12px 10px}
+.outils button{flex:1;border:1px solid var(--red);background:var(--red);color:var(--card);border-radius:12px;min-height:42px;font:600 14px Literata,serif;cursor:pointer}
+.outils button.s{background:none;color:var(--red)}
+.mots{padding:0 12px 12px}
+.mot{border-top:1px solid var(--line)}
+.mot>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 2px}
+.mot>summary::-webkit-details-marker{display:none}
+.mot .rg{color:var(--mut);font-size:12px;min-width:26px}
+.mot .ar{font:400 calc(24px * var(--tx,1))/1.7 "Amiri Quran",Amiri,serif;direction:rtl}
+.mot .se{flex:1;font-size:14px}
+.mot .nb{color:var(--mut);font-size:12px;white-space:nowrap}
+.mot.ok .se{color:var(--ok)}.mot.ok .rg::before{content:"✓ ";color:var(--ok)}
+.fi{padding:4px 2px 12px;font-size:14px}
+.fi .rc{color:var(--mut)}.fi .rc b{font:400 20px Amiri,serif;color:var(--red)}
+.fo{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin:8px 0}
+.fo span{border:1px solid var(--line);border-radius:10px;padding:0 8px;direction:ltr;font-size:12px;color:var(--mut)}
+.fo b{font:400 19px/1.8 "Amiri Quran",Amiri,serif;color:var(--ink);margin-inline-end:4px}
+.ex{display:block;width:100%;text-align:start;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;padding:8px 10px;cursor:pointer;font:14px/1.5 Literata,serif}
+.ex .a{display:block;direction:rtl;text-align:right;font:400 21px/2 "Amiri Quran",Amiri,serif}.ex mark{background:none;color:var(--red)}
+.ex small{color:var(--mut)}
+.lig{display:flex;gap:8px;margin-top:8px;align-items:center}
+.lig a{color:var(--red);font-size:13px}
+.conn{margin-inline-start:auto;border:1px solid var(--ok);background:none;color:var(--ok);border-radius:99px;padding:4px 12px;font:13px Literata,serif;cursor:pointer;min-height:34px}
+.mot.ok .conn{background:var(--ok);color:var(--card)}
+/* cartes */
+#cartes{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 16px)}
+#cartes[hidden]{display:none}
+.ch{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}.ch b{flex:1;color:var(--ink)}
+.ch button{border:0;background:none;color:var(--mut);font:15px Literata,serif;cursor:pointer;min-height:40px}
+.cf{flex:1;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer;box-shadow:0 10px 30px -18px rgba(60,30,10,.35)}
+.cf .big{font:400 calc(54px * var(--tx,1))/1.6 "Amiri Quran",Amiri,serif}
+.cf .aide{color:var(--mut);font-size:13px;margin-top:14px}
+.cf .sens{font-size:24px;font-weight:600;margin-top:8px}.cf .idee{color:var(--mut);margin-top:6px}
+.cf .rc2{font:400 22px Amiri,serif;color:var(--red)}
+.cb{display:flex;gap:10px}.cb button{flex:1;min-height:52px;border-radius:14px;font:600 15px Literata,serif;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cb .oui{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+</style></head><body><main>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets"><a href="./">📖 Sourates</a><a href="themes.html">🗂️ Thèmes</a><a href="annonces.html">🌿 Annonces</a><a class="on" href="vocabulaire.html">📚 Mots</a></nav>
+<div class="jauge"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
+<div id="niv"></div>
+<p class="note">Comptage fait sur les 77 429 mots du texte du site (quran.com). Un mot compte pour sa racine : connaître قول, c'est reconnaître قال, يقول, قل, قولوا… Les « petits mots » sont les mots sans racine les plus fréquents (de, dans, ceux qui…). Le sens donné est celui du mot à mot du site. Touche « Je connais » sur un mot ou entraîne-toi avec les cartes : la jauge suit tes progrès, sur ce téléphone seulement.</p>
+</main>
+<div id="cartes" hidden><div class="ch"><b id="cn"></b><span id="cpos"></span><button id="cfin">Fermer ×</button></div><div class="cf" id="cf"></div><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
+<script src="sourates.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let C=get("vocab-connus",{});let IDX=null;const NV={};
+const cle=x=>x.r?"r:"+x.r:"p:"+x.a;
+function jauge(){if(!IDX)return;const n=Object.values(C).reduce((a,b)=>a+b,0),p=n/IDX.total*100;
+ document.getElementById("pc").textContent=(p<10?p.toFixed(1):Math.round(p))+" %";document.getElementById("bar").style.width=p+"%";
+ const k=Object.keys(C).length;document.getElementById("nbc").textContent=k?k+" mot"+(k>1?"s":"")+" connu"+(k>1?"s":""):"Aucun mot marqué pour l'instant."}
+fetch("vocab/index.json").then(r=>r.json()).then(I=>{IDX=I;jauge();
+ document.getElementById("niv").innerHTML=I.niveaux.map(n=>`<details class="part" data-k="${n.k}"><summary><h2>${esc(n.nom)}</h2><small>${n.mots} mots<br>${n.cumul} % du Coran</small></summary><p class="desc">${esc(n.desc)}. Avec les niveaux précédents, ils couvrent ${n.cumul} % des mots du Coran.</p><div class="outils"><button data-c="${n.k}">🃏 Cartes</button><button class="s" data-c="${n.k}" data-tout="1">Tout revoir</button></div><div class="mots"></div></details>`).join("");
+ document.querySelectorAll("details.part").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;charger(d.dataset.k).then(L=>{d.querySelector(".mots").innerHTML=L.map((x,i)=>ligne(x,d.dataset.k,i)).join("")})}}));
+});
+const charger=k=>NV[k]?Promise.resolve(NV[k]):fetch("vocab/"+k+".json").then(r=>r.json()).then(L=>NV[k]=L);
+const ra=r=>[...r].join(" ");
+function ligne(x,k,i){const a=x.r?x.f[0][0]:x.a;return `<details class="mot${C[cle(x)]?" ok":""}" data-k="${k}" data-i="${i}"><summary><span class="rg">${x.rang}</span><span class="se">${esc(x.r?(x.rm||x.s):x.s)}</span><span class="ar">${esc(a)}</span><span class="nb">×${x.n}</span></summary><div class="fi"></div></details>`}
+function fiche(x){const e=x.ex;return (x.r?`<div class="rc">Racine <b>${esc(ra(x.r))}</b>${x.rm?" · idée de base : <i>"+esc(x.rm)+"</i>":""}</div><div class="fo">${x.f.map(f=>`<span><b>${esc(f[0])}</b>${esc(f[2])} ×${f[1]}</span>`).join("")}</div>`:`<div class="rc">Sens le plus courant : <i>${esc(x.s)}</i></div>`)+
+ (e?`<button class="ex" data-s="${e[0]}" data-v="${e[1]}"><span class="a">${e[3].map((w,j)=>e[2].includes(j)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span>${esc(e[4])} <small>${e[0]}:${e[1]} ›</small></button>`:"")+
+ `<div class="lig">${x.r?`<a href="racine.html?r=${encodeURIComponent(x.r)}">Tous les mots de cette racine ›</a>`:""}<button class="conn">${C[cle(x)]?"Connu ✓":"Je connais"}</button></div>`}
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("mot")&&d.open){const x=NV[d.dataset.k][+d.dataset.i];d.querySelector(".fi").innerHTML=fiche(x)}},true);
+function marquer(x,oui){const k=cle(x);if(oui)C[k]=x.n;else delete C[k];set("vocab-connus",C);jauge();
+ document.querySelectorAll(`details.mot[data-k]`).forEach(d=>{const y=NV[d.dataset.k][+d.dataset.i];if(cle(y)===k){d.classList.toggle("ok",!!oui);const b=d.querySelector(".conn");if(b)b.textContent=oui?"Connu ✓":"Je connais"}})}
+// cartes
+let Q=[],qi=0,inv=false,QK=null;
+function cartes(k,tout){charger(k).then(L=>{QK=k;Q=L.filter(x=>tout||!C[cle(x)]);if(!Q.length){Q=L.slice()}qi=0;document.getElementById("cn").textContent=IDX.niveaux.find(n=>n.k===k).nom;document.getElementById("cartes").hidden=false;document.body.style.overflow="hidden";montre()})}
+function montre(){inv=false;const x=Q[qi],cf=document.getElementById("cf");document.getElementById("cpos").textContent=(qi+1)+" / "+Q.length;
+ if(!x){cf.innerHTML='<div class="sens">Bravo, série terminée !</div><div class="aide">Touche Fermer pour revenir.</div>';return}
+ cf.innerHTML=`<div class="big">${esc(x.r?x.f[0][0]:x.a)}</div>${x.r?`<div class="rc2">${esc(ra(x.r))}</div>`:""}<div class="aide">Touche la carte pour voir le sens</div>`}
+function retourne(){const x=Q[qi];if(!x)return;inv=!inv;const cf=document.getElementById("cf");
+ cf.innerHTML=inv?`<div class="big" style="font-size:34px">${esc(x.r?x.f[0][0]:x.a)}</div><div class="sens">${esc(x.r?x.f[0][2]:x.s)}</div>${x.r&&x.rm?`<div class="idee">Racine ${esc(ra(x.r))} : ${esc(x.rm)}</div>`:""}<div class="aide">${x.n} fois dans le Coran</div>`:"";if(!inv)montre()}
+document.addEventListener("click",e=>{
+ const c=e.target.closest(".outils button");if(c){cartes(c.dataset.c,!!c.dataset.tout);return}
+ if(e.target.closest("#cf")){retourne();return}
+ if(e.target.closest("#cfin")){document.getElementById("cartes").hidden=true;document.body.style.overflow="";document.querySelectorAll(`details.part[data-k="${QK}"] .mots`).forEach(m=>m.innerHTML=NV[QK].map((x,i)=>ligne(x,QK,i)).join(""));return}
+ const o=e.target.closest("#oui,#non");if(o){const x=Q[qi];if(x){if(o.id==="oui")marquer(x,true);qi++;montre()}return}
+ const b=e.target.closest(".conn");if(b){const d=b.closest("details.mot"),x=NV[d.dataset.k][+d.dataset.i];marquer(x,!C[cle(x)]);return}
+ const ex=e.target.closest(".ex");if(ex){const s=+ex.dataset.s;lecture.ouvrir(s,+ex.dataset.v,P[s].page+(s===1?"#lire":""))}
+});
+</script>
+</body></html>

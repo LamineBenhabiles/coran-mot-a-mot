@@ -89,13 +89,13 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .fs .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fs .lire{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--red);background:var(--red);color:var(--card);font:600 15px Literata,serif;cursor:pointer}.fs .lire.alt{background:none;color:var(--red)}
 .fs{cursor:pointer}.fs button{cursor:pointer}
 .fs .astuce{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}
-.onglets{display:flex;gap:6px;margin:14px 0 12px;border-bottom:1px solid var(--line)}
-.onglets a{padding:8px 10px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:15px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 12px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 7px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
 .onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
 </style></head><body>
 <main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets"><a class="on" href="./">📖 Sourates</a><a href="themes.html">🗂️ Thèmes</a><a href="annonces.html">🌿 Annonces</a></nav>
+<nav class="onglets"><a class="on" href="./">📖 Sourates</a><a href="themes.html">🗂️ Thèmes</a><a href="annonces.html">🌿 Annonces</a><a href="vocabulaire.html">📚 Mots</a></nav>
 <div class="top"><button id="ccOn" type="button">🎨 Couleurs</button><button id="theme" type="button"></button><button id="rep" type="button"></button><button id="frd" type="button">🇫🇷 Français d'abord</button><span class="tx"><button id="txm" type="button" aria-label="Texte arabe plus petit">A−</button><b id="txv"></b><button id="txp" type="button" aria-label="Texte arabe plus grand">A+</button></span></div>
 <div id="parts"></div>
 <button id="inst">Installer sur l'écran d'accueil</button>
