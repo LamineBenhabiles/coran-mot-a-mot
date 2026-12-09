@@ -12,7 +12,7 @@
   function sombre() { return R.dataset.theme ? R.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
   function majTheme() {
     var b = document.getElementById("theme");
-    if (b) { b.textContent = sombre() ? "☀️ Mode clair" : "🌙 Mode sombre"; b.setAttribute("aria-pressed", sombre()); }
+    if (b) { b.textContent = "🌙 Mode sombre"; b.setAttribute("aria-pressed", sombre()); }
     document.querySelectorAll("meta[name=theme-color]").forEach(function (m) { m.content = sombre() ? "#17130f" : "#f6f1e7"; });
   }
   self.basculerTheme = function () { R.dataset.theme = sombre() ? "light" : "dark"; set("theme", R.dataset.theme); majTheme(); };
@@ -21,6 +21,7 @@
   css.textContent =
     ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}" +
     ".cc{flex-wrap:wrap}" +
+    "#theme[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card);font-weight:600}#theme[aria-pressed=true]::after{content:\" ✓\"}" +
     ".jz{text-align:center;color:var(--mut);font-size:13px;margin:-2px 0 4px}" +
     ".jz b{display:inline-block;margin-top:4px;color:var(--red);font-weight:600}" +
     ".toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:10px 16px;font:600 15px Literata,serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);max-width:90vw;text-align:center}" +
