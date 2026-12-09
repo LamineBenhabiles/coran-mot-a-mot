@@ -15,3 +15,43 @@ self.basculerCouleurs = function () {
   try { localStorage.setItem("couleurs", off ? "non" : "oui"); } catch (e) {}
   return !off;
 };
+
+// Signes de lecture du muṣḥaf (arrêt, repères, prononciation) : expliqués dans la fiche du mot,
+// et les signes d'arrêt et repères mis en évidence (une seule couleur) quand les couleurs sont activées.
+self.SIGNES = {
+  "ۘ": ["م", "Arrêt obligatoire : il faut s'arrêter ici, car enchaîner changerait le sens."],
+  "ۙ": ["لا", "Ne pas s'arrêter ici : continue la lecture."],
+  "ۚ": ["ج", "Arrêt permis : tu peux t'arrêter ou continuer, les deux se valent."],
+  "ۖ": ["صلى", "Tu peux t'arrêter ici, mais il vaut mieux continuer."],
+  "ۗ": ["قلى", "Tu peux continuer, mais il vaut mieux t'arrêter ici."],
+  "ۛ": ["∴", "Arrêt « embrassé » : il y a deux signes ∴ proches. Arrête-toi à l'un des deux, jamais aux deux."],
+  "۞": ["۞", "Début d'un quart de ḥizb (le Coran est divisé en 60 ḥizb, chacun en 4 quarts)."],
+  "۩": ["۩", "Prosternation : en lisant ce verset, on se prosterne."],
+  "sakta": ["س", "Sakta : petite pause, sans reprendre son souffle, puis on continue."],
+  "sin": ["س", "Le petit س au-dessus du ص : on lit ce ص comme un s (س)."],
+  "ۣ": ["س", "Le petit س sous le ص : on lit plutôt ṣ (ص), mais s (س) est aussi permis."],
+  "۟": ["۟", "Petit rond : la lettre qui le porte s'écrit mais ne se prononce pas."],
+  "۠": ["۠", "Zéro ovale : la lettre ne se prononce que si l'on s'arrête sur ce mot (ex. أنا : « ana » en continuant)."],
+  "ۢ": ["ۢ", "Petit م : le n (ن ou tanwîn) se prononce m, car un ب suit."],
+  "ۥ": ["ۥ", "Petit و : on prolonge le son « hû » du pronom."],
+  "ۦ": ["ۦ", "Petit ي : on prolonge le son « hî » du pronom."],
+  "ۧ": ["ۧ", "Petit ي : une lettre ي qui ne s'écrit pas en entier, mais se prononce."],
+  "ۨ": ["ۨ", "Petit ن : un ن qui ne s'écrit pas en entier, mais se prononce (nunjî)."],
+  "۪": ["۪", "Imâla : la voyelle se prononce entre « a » et « é » (majréhâ)."],
+  "۫": ["۫", "Ishmâm : on arrondit légèrement les lèvres sur ce son, sans le prononcer."],
+  "۬": ["۬", "Tas-hîl : la deuxième hamza se prononce adoucie, entre hamza et alif."],
+};
+self.signesTexte = function (h) {
+  return h.replace(/(^|\s)([ۖ-ۜ۞۩])(?=\s|$)/g, '$1<span class="sg">$2</span>');
+};
+self.signesFiche = function (a) {
+  const vus = [];
+  for (const ch of a) {
+    let k = ch;
+    if (ch === "ۜ") k = /ص[ً-ْ]*ۜ/.test(a) ? "sin" : "sakta";
+    if (SIGNES[k] && !vus.includes(k)) vus.push(k);
+  }
+  if (!vus.length) return "";
+  return '<div class="row"><div class="lab">Signe' + (vus.length > 1 ? "s" : "") + ' de lecture</div>' +
+    vus.map(k => '<p class="sgf"><b class="sg">' + SIGNES[k][0] + '</b> ' + SIGNES[k][1] + "</p>").join("") + "</div>";
+};

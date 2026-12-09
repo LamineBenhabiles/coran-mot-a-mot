@@ -125,7 +125,7 @@ function save(){try{localStorage.setItem("s33-v",cur+1);localStorage.setItem("s3
 function render(){
  const v=D[cur];seen.add(cur+1);save();self.lecture&&lecture.vu(33,v.n);
  $("vn").textContent="Verset "+v.n;$("go").textContent=v.n+" / 73";
- $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${esc(w.a)}</button>`).join(" ")+` <span class="end">﴿${AD(v.n)}﴾</span>`;
+ $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${self.signesTexte?signesTexte(esc(w.a)):esc(w.a)}</button>`).join(" ")+` <span class="end">﴿${AD(v.n)}﴾</span>`;
  $("tr").textContent=v.fr;$("vn2").textContent="Verset "+v.n+" · Français";$("trl").href="https://quran.com/33/"+v.n;
  $("prev").disabled=cur===0;{const fin=cur===72,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":"Suivant ›";b.classList.toggle("fin",fin);}
 }
@@ -135,7 +135,7 @@ function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("s
 function close(){$("sheet").classList.remove("open");$("scrim").classList.remove("open");sel=-1;render()}
 function word(i){
  sel=i;render();const v=D[cur],w=v.w[i];
- let h=`<div class="big${w.c?" c-"+w.c:""}">${esc(w.a)}</div><div class="translit">${esc(w.t||"")}</div><div class="fr">${esc(w.f)}</div>${w.c&&self.COULEURS&&COULEURS[w.c]?`<div style="text-align:center"><span class="tag${COULEURS[w.c].souligne?" u":""}" style="background:var(${COULEURS[w.c].var})">${esc(COULEURS[w.c].nom)}</span></div>`:""}`;
+ let h=`<div class="big${w.c?" c-"+w.c:""}">${self.signesTexte?signesTexte(esc(w.a)):esc(w.a)}</div><div class="translit">${esc(w.t||"")}</div><div class="fr">${esc(w.f)}</div>${w.c&&self.COULEURS&&COULEURS[w.c]?`<div style="text-align:center"><span class="tag${COULEURS[w.c].souligne?" u":""}" style="background:var(${COULEURS[w.c].var})">${esc(COULEURS[w.c].nom)}</span></div>`:""}`;
  if(w.r){
   const o=(occ[w.r]||[]).filter(([a,b])=>!(a===cur&&b===i));
   h+=`<div class="row"><div class="lab">Racine</div><div class="root">${esc([...w.r].join(" "))}</div><div class="rm">Idée de base : ${esc(RM[w.r]||"")}</div></div>`;
@@ -144,6 +144,7 @@ function word(i){
  }else{
   h+=`<div class="row"><div class="lab">Racine</div><div class="rm">Pas de racine : c'est un petit mot de liaison (particule, pronom) ou un nom propre.</div></div><div class="row"><div class="lab">Signification</div><p class="sense">${esc(w.s)}</p><p class="arm">${esc(w.m)}</p></div>`;
  }
+ h+=self.signesFiche?signesFiche(w.a):"";
  h+=`<div class="mov"><button data-m="-1"${i===0?" disabled":""}>‹ Mot précédent</button><button data-m="1"${i===v.w.length-1?" disabled":""}>Mot suivant ›</button></div>`;
  open(h);
 }

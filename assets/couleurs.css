@@ -30,3 +30,8 @@ html.sans-couleurs .legende,html.sans-couleurs #ccLeg,html.sans-couleurs .tag{di
 /* Les réglages (couleurs, mode sombre, juz’/ḥizb) sont sur la page d'accueil seulement. */
 .cc{display:none!important}
 nav.bar button.fin{background:var(--red);border-color:var(--red);color:var(--card)}
+/* Signes de lecture (arrêt, ۞, ۩) : une seule couleur, visible quand les couleurs sont activées. */
+:root{--c-signe:light-dark(#0f8086,#5fd3d6)}
+.sg{color:var(--c-signe)}
+html.sans-couleurs .ar .sg{color:inherit}
+.sgf{margin:6px 0;line-height:1.6}.sgf b{font-family:"Amiri Quran",Amiri,serif;font-size:22px;font-weight:400;margin-inline-end:6px}
