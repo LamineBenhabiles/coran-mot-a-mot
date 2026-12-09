@@ -240,11 +240,14 @@ self.CHAPITRES = [
 // Division du Coran par les Compagnons : 3, 5, 7, 9, 11, 13, puis le Mufassal.
 // Hadith d'Aws ibn Hudhayfa, rapporté par Ibn Mâjah et Ahmad.
 self.PARTIES = [
-  { titre: "Les 3", de: 2, a: 4 },
-  { titre: "Les 5", de: 5, a: 9 },
-  { titre: "Les 7", de: 10, a: 16 },
-  { titre: "Les 9", de: 17, a: 25 },
-  { titre: "Les 11", de: 26, a: 36 },
-  { titre: "Les 13", de: 37, a: 49 },
-  { titre: "Le Mufassal", de: 50, a: 114 },
+  { titre: "Les sept longues", ar: "السبع الطوال", de: 2, a: 9, desc: "Al-Anfâl et At-Tawba (8 et 9) comptent ensemble pour la septième." },
+  { titre: "Les centaines", ar: "المئون", de: 10, a: 17 },
+  { titre: "Les intermédiaires", ar: "المثاني", de: 18, a: 49 },
+  { titre: "Les sourates courtes", ar: "المفصل", de: 50, a: 114 },
+];
+self.GROUPES = [
+  { nom: "Ḥawâmîm", ar: "الحواميم", n: [40,41,42,43,44,45,46] },
+  { nom: "Musabbiḥât", ar: "المسبحات", n: [17,57,59,61,62,64,87] },
+  { nom: "Ṭawâsîn", ar: "الطواسين", n: [26,27,28] },
+  { nom: "Alif Lâm Mîm", ar: "الم", n: [2,3,29,30,31,32] },
 ];
