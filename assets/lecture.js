@@ -1,0 +1,101 @@
+// Lecture : mode sombre, repères juz’ / ḥizb, et suivi de ce qui a été lu.
+// Tout est gardé sur le téléphone (localStorage), rien n'est envoyé.
+// Un verset compte comme lu dès qu'il est affiché à l'écran.
+(function () {
+  var R = document.documentElement;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // ---- Mode sombre ----
+  var t = get("theme");
+  if (t === "dark" || t === "light") R.dataset.theme = t;
+  function sombre() { return R.dataset.theme ? R.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function majTheme() {
+    var b = document.getElementById("theme");
+    if (b) { b.textContent = sombre() ? "☀️ Mode clair" : "🌙 Mode sombre"; b.setAttribute("aria-pressed", sombre()); }
+    document.querySelectorAll("meta[name=theme-color]").forEach(function (m) { m.content = sombre() ? "#17130f" : "#f6f1e7"; });
+  }
+  self.basculerTheme = function () { R.dataset.theme = sombre() ? "light" : "dark"; set("theme", R.dataset.theme); majTheme(); };
+
+  var css = document.createElement("style");
+  css.textContent =
+    ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}" +
+    ".cc{flex-wrap:wrap}" +
+    ".jz{text-align:center;color:var(--mut);font-size:13px;margin:-2px 0 4px}" +
+    ".jz b{display:inline-block;margin-top:4px;color:var(--red);font-weight:600}" +
+    ".toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:10px 16px;font:600 15px Literata,serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);max-width:90vw;text-align:center}" +
+    ".toast.on{transform:translate(-50%,0)}";
+  document.head.appendChild(css);
+
+  // ---- Repères et suivi ----
+  var RUB = self.RUB || [], VC = self.VC || [], OFF = [0], N;
+  for (var s = 0; s < VC.length; s++) OFF.push(OFF[s] + VC[s]);
+  N = OFF[VC.length];
+  var RI = RUB.map(function (x) { return OFF[x[0] - 1] + x[1] - 1; });
+  // clé du « dernier verset » et des versets vus, propre à chaque page
+  function cle(s) { return s === 19 ? "maryam" : s === 50 ? "qaf" : "s" + s; }
+  function idx(s, v) { return OFF[s - 1] + v - 1; }
+  function rubDe(i) { var a = 0, b = RI.length - 1; while (a < b) { var m = (a + b + 1) >> 1; if (RI[m] <= i) a = m; else b = m - 1; } return a; }
+  function borne(r) { return r < RI.length ? RI[r] : N; }
+  // [début, fin+1] d'un ḥizb (1 à 60) ou d'un juz’ (1 à 30)
+  function hizb(h) { return [RI[(h - 1) * 4], borne(h * 4)]; }
+  function juz(j) { return [RI[(j - 1) * 8], borne(j * 8)]; }
+
+  var lus = get("lus");
+  if (!lus || lus.length !== N) {
+    var a = new Array(N + 1).join("0").split("");
+    for (var n = 1; n <= VC.length; n++) {
+      try { JSON.parse(get(cle(n) + "-seen") || "[]").forEach(function (v) { if (v >= 1 && v <= VC[n - 1]) a[idx(n, v)] = "1"; }); } catch (e) {}
+    }
+    lus = a.join(""); set("lus", lus);
+  }
+  function compte(p) { var c = 0; for (var i = p[0]; i < p[1]; i++) if (lus.charCodeAt(i) === 49) c++; return c; }
+  function fini(p) { return lus.indexOf("0", p[0]) === -1 || lus.indexOf("0", p[0]) >= p[1]; }
+  function pct(p) { return Math.floor(100 * compte(p) / (p[1] - p[0])); }
+
+  var Q = ["", "¼", "½", "¾"];
+  function position(s, v) {
+    var i = idx(s, v), r = rubDe(i);
+    return { i: i, r: r, h: (r >> 2) + 1, j: (r >> 3) + 1, q: r % 4, debut: RI[r] === i };
+  }
+
+  function toast(msg) {
+    var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = msg;
+    document.body.appendChild(d);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
+    setTimeout(function () { d.classList.remove("on"); setTimeout(function () { d.remove(); }, 400); }, 3500);
+  }
+
+  self.lecture = {
+    hizb: hizb, juz: juz, pct: pct, fini: fini, compte: compte, position: position, RUB: RUB, total: N,
+    lus: function () { return compte([0, N]); },
+    dernier: function () { var d = (get("dernier") || "").split(":"); return d.length === 2 ? { s: +d[0], v: +d[1] } : null; },
+    effacer: function () { lus = new Array(N + 1).join("0"); set("lus", lus); for (var n = 1; n <= VC.length; n++) { try { localStorage.removeItem(cle(n) + "-seen"); } catch (e) {} } },
+    // à appeler quand un verset s'affiche
+    vu: function (s, v) {
+      if (!VC[s - 1] || v < 1 || v > VC[s - 1]) return;
+      var p = position(s, v), H = hizb(p.h), J = juz(p.j), avantH = fini(H), avantJ = fini(J);
+      if (lus.charAt(p.i) !== "1") { lus = lus.slice(0, p.i) + "1" + lus.slice(p.i + 1); set("lus", lus); }
+      set("dernier", s + ":" + v);
+      var el = document.getElementById("jz");
+      if (!el) { var vn = document.querySelector(".vnum"); if (vn) { el = document.createElement("div"); el.id = "jz"; el.className = "jz"; vn.after(el); } }
+      if (el) {
+        var txt = "Juz’ " + p.j + " · Ḥizb " + p.h + (p.q ? " · " + Q[p.q] : "");
+        var deb = "";
+        if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
+        el.innerHTML = txt + (deb ? "<br><b>" + deb + "</b>" : "");
+      }
+      if (!avantJ && fini(J)) toast("✓ Juz’ " + p.j + " lu en entier");
+      else if (!avantH && fini(H)) toast("✓ Ḥizb " + p.h + " lu en entier");
+    },
+    // ouvrir une sourate à un verset précis
+    ouvrir: function (s, v, page) { set(cle(s) + "-v", v); location.href = page; }
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.getElementById("theme"), cc = document.getElementById("cc");
+    if (!b && cc) { b = document.createElement("button"); b.id = "theme"; b.type = "button"; cc.appendChild(b); cc.hidden = false; }
+    if (b) b.onclick = self.basculerTheme;
+    majTheme();
+  });
+})();

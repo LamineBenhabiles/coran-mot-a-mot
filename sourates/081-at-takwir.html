@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/couleurs.css">
 <script src="../assets/couleurs.js"></script>
+<script src="../assets/juz.js"></script>
+<script src="../assets/lecture.js"></script>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
@@ -111,7 +113,7 @@ try{const s=+localStorage.getItem("s81-v");if(s>=1&&s<=29)cur=s-1;JSON.parse(loc
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));
 function save(){try{localStorage.setItem("s81-v",cur+1);localStorage.setItem("s81-seen",JSON.stringify([...seen]))}catch(e){}}
 function render(){
- const v=D[cur];seen.add(cur+1);save();
+ const v=D[cur];seen.add(cur+1);save();self.lecture&&lecture.vu(81,v.n);
  $("vn").textContent="Verset "+v.n;$("go").textContent=v.n+" / 29";
  $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${esc(w.a)}</button>`).join(" ")+` <span class="end">﴿${AD(v.n)}﴾</span>`;
  $("tr").textContent=v.fr;$("trl").href="https://quran.com/81/"+v.n;
