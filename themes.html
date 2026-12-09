@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thèmes · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/lecture.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:6px;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 14px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:15px}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
+h2{font-size:15px;font-weight:600;color:var(--mut);margin:18px 0 8px}
+.bt{display:flex;flex-wrap:wrap;gap:6px}
+.bt button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:13.5px Literata,serif;cursor:pointer;min-height:38px}
+.bt button small{color:var(--mut);margin-inline-start:4px}
+.bt button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card);font-weight:600}.bt button[aria-pressed=true] small{color:inherit}
+#th{margin-top:22px}
+.tt{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.tt h3{margin:0;font-size:22px;flex:1}.tt button{border:0;background:none;color:var(--mut);font:14px Literata,serif;cursor:pointer}
+.cpt{color:var(--mut);font-size:14px;margin:4px 0 10px}
+details.reg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0 0 12px;font-size:14px}
+details.reg summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mut)}
+.mots{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin:6px 0 10px}
+.mots span{border:1px solid var(--line);border-radius:10px;padding:0 8px;direction:ltr;font-size:12px;color:var(--mut)}
+.mots b{font:400 19px/1.9 "Amiri Quran",Amiri,serif;color:var(--ink);margin-inline-end:4px}
+details.so{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 8px}
+details.so summary{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:baseline;list-style:none}
+details.so summary::-webkit-details-marker{display:none}
+details.so summary b{flex:1;font-weight:600;font-size:15px}details.so summary small{color:var(--mut);font-size:13px}
+.vs{display:block;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:10px 14px;cursor:pointer;font:15px/1.6 Literata,serif}
+.vs .n{color:var(--red);font-size:13px;font-weight:600}
+.vs .a{display:block;direction:rtl;text-align:right;font:400 calc(23px * var(--tx,1))/2.1 "Amiri Quran",Amiri,serif;margin:2px 0}
+.vs .a mark{background:none;color:var(--red)}
+.vs .f{display:block;color:var(--mut);font-size:14px}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+</style></head><body><main>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets"><a href="./">📖 Sourates</a><a class="on" href="themes.html">🗂️ Thèmes</a></nav>
+<div id="liste"></div>
+<section id="th"></section>
+<p class="note">Un verset apparaît dans un thème s'il contient un des mots retenus pour ce thème (touche « Comment ce thème est fait » pour voir lesquels). Aucun verset n'est ajouté par interprétation.</p>
+</main>
+<script src="sourates.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+let T=null;
+fetch("themes/index.json").then(r=>r.json()).then(I=>{
+ document.getElementById("liste").innerHTML=I.map(g=>`<h2>${esc(g.g)}</h2><div class="bt">${g.t.map(t=>`<button data-t="${t.id}" aria-pressed="false">${t.e} ${esc(t.nom)}<small>${t.n}</small></button>`).join("")}</div>`).join("");
+ if(location.hash.length>1)ouvrir(location.hash.slice(1),false);
+});
+function ouvrir(id,scroll=true){
+ document.querySelectorAll(".bt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===id));
+ const th=document.getElementById("th");th.innerHTML='<p class="cpt">Chargement…</p>';
+ fetch("themes/"+id+".json").then(r=>r.json()).then(t=>{T=t;history.replaceState(null,"","#"+id);
+  const parS={};t.v.forEach(x=>(parS[x[0]]=parS[x[0]]||[]).push(x));const nS=Object.keys(parS).length;
+  const reg=t.regle.map(r=>r.t==="racine"?`mots de la racine ${r.r.map(x=>[...x].join(" ")).join(" ou ")}${r.sens?" dont le sens contient « "+esc(r.sens.replace(/\|/g," » ou « "))+" »":""}${r.exclu?" (sauf « "+esc(r.exclu.replace(/\|/g," », « "))+" »)":""}`:r.t==="couleur"?"mots de la couleur « "+esc((self.COULEURS&&COULEURS[r.c]?COULEURS[r.c].nom:r.c))+" » du site":"le nom propre « "+esc(r.m.replace(/\\b/g,"").replace(/\|/g," » ou « "))+" »").join(" ; ");
+  th.innerHTML=`<div class="tt"><h3>${t.e} ${esc(t.nom)}</h3><button id="ferme">Fermer ×</button></div><p class="cpt"><b>${t.v.length}</b> verset${t.v.length>1?"s":""} dans <b>${nS}</b> sourate${nS>1?"s":""}</p>
+  <details class="reg"><summary>Comment ce thème est fait</summary><p>Sont retenus : ${reg}.</p><p>${t.nmots} forme${t.nmots>1?"s":""} différente${t.nmots>1?"s":""}${t.nmots>60?", dont les 60 plus fréquentes":""} :</p><div class="mots">${t.mots.map(m=>`<span><b>${esc(m[0])}</b>×${m[1]}</span>`).join("")}</div></details>`+
+  Object.keys(parS).map(Number).sort((a,b)=>a-b).map(s=>`<details class="so" data-s="${s}"${nS<=3?" open":""}><summary><b>${s}. ${esc(P[s]?P[s].fr:"")}</b><small>${parS[s].length}</small></summary></details>`).join("");
+  th.querySelectorAll("details.so").forEach(d=>{const f=()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;d.insertAdjacentHTML("beforeend",parS[d.dataset.s].map(x=>`<button class="vs" data-s="${x[0]}" data-v="${x[1]}"><span class="n">Verset ${x[1]}</span><span class="a">${x[3].map((w,i)=>x[2].includes(i)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(x[4])}</span></button>`).join(""))}};d.addEventListener("toggle",f);f()});
+  if(scroll)th.scrollIntoView({behavior:"smooth"});
+ }).catch(()=>{th.innerHTML='<p class="cpt">Thème introuvable.</p>'});
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".bt button");if(b){if(b.getAttribute("aria-pressed")==="true"){fermer()}else ouvrir(b.dataset.t);return}
+ if(e.target.closest("#ferme")){fermer();return}
+ const v=e.target.closest(".vs");if(v){const s=+v.dataset.s;lecture.ouvrir(s,+v.dataset.v,P[s].page+(s===1?"#lire":""))}
+});
+function fermer(){document.getElementById("th").innerHTML="";history.replaceState(null,"","themes.html");document.querySelectorAll(".bt button").forEach(b=>b.setAttribute("aria-pressed","false"));window.scrollTo({top:0,behavior:"smooth"})}
+</script>
+</body></html>
