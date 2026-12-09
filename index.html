@@ -76,6 +76,16 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .sans-couleurs .mk,.sans-couleurs .md{border-color:var(--line);background:var(--card);color:var(--ink)}.sans-couleurs .mk:hover,.sans-couleurs .md:hover,.sans-couleurs .mk:focus-visible,.sans-couleurs .md:focus-visible{outline-color:var(--line)}
 .tx{display:inline-flex;align-items:center;gap:6px}.tx b{font-weight:400;font-size:13px;color:var(--mut);min-width:3.2em;text-align:center}
 .ar-demo{font-family:"Amiri Quran",Amiri,serif;font-size:calc(26px * var(--tx,1));text-align:center;margin:4px 0 10px;color:var(--ink)}
+#parts li.ouv{grid-column:1/-1}
+.s{touch-action:manipulation}
+.fs{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;margin:-6px 2px 4px;padding:14px 14px 10px;background:var(--card);font-size:15px}
+.fs .fiche{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.fs .fiche span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--mut)}
+.fs p{margin:0 0 10px}.fs h3{font-size:14px;margin:14px 0 6px;color:var(--mut);font-weight:600}
+.fs ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.fs ol button{width:100%;text-align:left;border:1px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:10px 12px;font:14px/1.45 Literata,serif;cursor:pointer}.fs ol button b{display:block;color:var(--red)}
+.fs .kw{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}.fs .kw span{font:22px Amiri,serif;border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.fs .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fs .lire{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--red);background:var(--red);color:var(--card);font:600 15px Literata,serif;cursor:pointer}.fs .lire.alt{background:none;color:var(--red)}
+.fs .astuce{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}
 </style></head><body>
 <main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
@@ -86,13 +96,14 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <p class="note">Groupes à repérer, signalés sur les sourates concernées : الحواميم Ḥawâmîm (40 à 46), المسبحات Musabbiḥât (17, 57, 59, 61, 62, 64, 87), الطواسين Ṭawâsîn (26 à 28), الم Alif Lâm Mîm (2, 3, 29 à 32).</p><p class="note">Ces quatre parties sont une simplification pédagogique : les frontières traditionnelles entre المئون, المثاني et المفصل ne tombent pas exactement sur ces numéros.</p>
 </main>
 <script src="sourates.js"></script>
+<script src="assets/decouverte.js"></script>
 <script>
 const DISPO=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const LIEU="MDDDDMMDDMMMDMMMMMMMMDMDMMMMMMMMDMMMMMMMMMMMMMDDDMMMMMDMDDDDDDDDDDMMMMMMMMMDMMMMMMMMMMMMMMMMMMMMMDDMMMMMMMMMMDMMMM"; // M = mecquoise, D = médinoise (classement de quran.com)
 const grp=n=>GROUPES.filter(g=>g.n.includes(n)).map(g=>` · <span class="grp">${g.ar}</span>`).join("");
 const tile=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M";
  const inner=`<span class="num">${num}</span><span class="t"><b>${d?d.fr:nom}</b><small>${mk?"Mecquoise":"Médinoise"} · ${v} versets${grp(n)}</small></span><span class="ar">${ar}</span>`;
- return d?`<li><a class="s ${mk?"mk":"md"}" href="${d.page}">${inner}</a></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
+ return d?`<li data-n="${n}"><a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}" aria-expanded="false">${inner}</a><div class="fs" hidden></div></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
 const part=(titre,desc,nums,open)=>{const mk=nums.filter(n=>LIEU[n-1]==="M").length,md=nums.length-mk;
  return `<details class="part"${open?" open":""}><summary><h2>${titre}</h2><small>${nums.length} sourate${nums.length>1?"s":""}${mk&&md?` · ${mk} mecq. · ${md} méd.`:mk?" · mecquoise"+(mk>1?"s":""):" · médinoise"+(md>1?"s":"")}</small></summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(tile).join("")}</ul></details>`};
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -102,6 +113,27 @@ document.getElementById("parts").innerHTML=
  PARTIES.map((p,i)=>part(`${i+1}. ${p.titre} <span class="par">${p.ar}</span>`,`De ${nom(p.de)} (${p.de}) à ${nom(p.a)} (${p.a}).${p.desc?" "+p.desc:""}`,range(p.de,p.a),false)).join("");
 
 (()=>{const v=document.getElementById("txv"),m=t=>v.textContent=Math.round(t*100)+" %";m(tailleTexte());document.getElementById("txm").onclick=()=>m(changerTaille(-1));document.getElementById("txp").onclick=()=>m(changerTaille(1))})();
+
+// Un toucher sur une sourate : sa fiche s'ouvre dessous. Deux touchers rapides : on entre au verset 1.
+const ficheS=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M",g=GROUPES.filter(x=>x.n.includes(n));
+ let pos="";try{const q=lecture.position(n,1);pos=`Commence dans le Juz’ ${q.j} · Ḥizb ${q.h}`}catch(e){}
+ let h=`<div class="fiche"><span>${n===1?"1ʳᵉ":n+"ᵉ"} sourate du Livre</span>${pos?`<span>${pos}</span>`:""}${g.map(x=>`<span>${x.ar} ${x.nom}</span>`).join("")}</div>`;
+ if(self.DECOUVERTE&&DECOUVERTE[n])h+=`<div class="dec">${DECOUVERTE[n]}</div>`;
+ const r=lecture.verset(n);
+ h+=`<div class="acts"><button class="lire" data-v="1">Lire depuis le verset 1 ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div><p class="astuce">Astuce : touche deux fois une sourate pour l'ouvrir directement.</p>`;
+ return h};
+const entrer=(n,v)=>{const d=DISPO[n];lecture.ouvrir(n,v,d.page+(n===1?"#lire":""))};
+let tTap=null,nTap=0;
+document.getElementById("parts").addEventListener("click",e=>{
+ const lb=e.target.closest(".fs .lire");if(lb){e.preventDefault();entrer(+lb.closest("li[data-n]").dataset.n,+lb.dataset.v);return}
+ const iv=e.target.closest(".fs [data-iv]");if(iv){entrer(+iv.closest("li[data-n]").dataset.n,+iv.dataset.iv+1);return}
+ const a=e.target.closest("a.s");if(!a)return;e.preventDefault();
+ const li=a.closest("li[data-n]"),n=+li.dataset.n;
+ if(tTap&&nTap===n){clearTimeout(tTap);tTap=null;entrer(n,1);return}
+ nTap=n;tTap=setTimeout(()=>{tTap=null;const f=li.querySelector(".fs"),ouvre=f.hidden;
+  document.querySelectorAll("#parts li.ouv").forEach(x=>{x.classList.remove("ouv");x.querySelector(".fs").hidden=true;x.querySelector("a.s").setAttribute("aria-expanded","false")});
+  if(ouvre){f.innerHTML=ficheS(n);f.hidden=false;li.classList.add("ouv");a.setAttribute("aria-expanded","true");li.scrollIntoView({block:"nearest",behavior:"smooth"})}},280);
+});
 (()=>{const b=document.getElementById("frd"),s=()=>b.setAttribute("aria-pressed",frDabord());s();b.onclick=()=>{basculerOrdre();s()}})();
 (()=>{const b=document.getElementById("ccOn"),s=()=>b.setAttribute("aria-pressed",!document.documentElement.classList.contains("sans-couleurs"));s();b.onclick=()=>{basculerCouleurs();s()};const r=document.getElementById("rep");if(r)r.onclick=self.basculerReperes})();
 let ev;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;inst.style.display="block"});

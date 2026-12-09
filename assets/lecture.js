@@ -106,6 +106,7 @@
       else if (!avantH && fini(H)) toast("✓ Ḥizb " + p.h + " lu en entier");
     },
     // ouvrir une sourate à un verset précis
+    verset: function (s) { return +get(cle(s) + "-v") || 0; },
     ouvrir: function (s, v, page) { set(cle(s) + "-v", v); location.href = page; },
     // écouter un verset (récitation de Mishary Alafasy, fichiers de quran.com)
     ecouter: function (s, v, btn) {
