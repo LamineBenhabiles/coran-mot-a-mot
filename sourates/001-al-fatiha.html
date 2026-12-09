@@ -84,11 +84,43 @@ h2{font-size:19px;margin:6px 0 4px}
 @media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
 .home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;margin:0 auto;max-width:720px;padding:14px 18px 0}.home:hover{color:var(--red)}
 .trv{margin:14px 2px 0;padding-top:12px;border-top:1px solid var(--line)}.trv p{margin:0 0 6px;font-size:17px;line-height:1.6}.trv small{color:var(--mut);font-size:12px}.trv a{color:var(--red)}
+.intro{max-width:720px;margin:0 auto 12px;padding:0 14px}
+.intro details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+.intro summary{cursor:pointer;list-style:none;min-height:46px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--red)}
+.intro summary::-webkit-details-marker{display:none}
+.intro summary::after{content:"›";margin-inline-start:auto;color:var(--mut);transform:rotate(90deg);transition:transform .2s}
+.intro details:not([open]) summary::after{transform:none}
+.intro .fiche{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.intro .fiche span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--mut)}
+.intro p{margin:0 0 10px}
+.intro h3{font-size:15px;margin:14px 0 6px;color:var(--mut);font-weight:600}
+.intro ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.intro ol button{width:100%;text-align:left;border:1px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:10px 12px;font:15px/1.45 Literata,serif;cursor:pointer}
+.intro ol button b{display:block;color:var(--red);font-size:13px}
+.intro .kw{direction:rtl;font-family:Amiri,serif;font-size:21px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center}
+.intro .go1{display:block;width:100%;margin:14px 0 12px;min-height:48px;border-radius:14px;border:1px solid var(--red);background:var(--red);color:var(--card);font:600 16px Literata,serif;cursor:pointer}
 </style></head><body>
 <a class="home" href="../">‹ Toutes les sourates</a>
 <header><h1>Sourate Al-Fâtiha <span>الفاتحة</span></h1><div class="sub">1 · 7 versets</div></header>
 <div class="cc" id="cc"><button id="ccOn" aria-pressed="true">🎨 Couleurs</button><button id="ccLeg" aria-expanded="false">Que veulent dire les couleurs ?</button></div>
 <div class="legende" id="legende" hidden></div>
+<section class="intro" id="intro"><details id="introD"><summary>📖 Découvrir la sourate</summary>
+<div class="fiche"><span>Mecquoise</span><span>7 versets</span><span>1ʳᵉ sourate du Livre</span></div>
+<p><b>Son nom :</b> Al-Fâtiha veut dire « celle qui ouvre ». Elle ouvre le Coran, et on la récite au début de chaque unité de prière.</p>
+<p><b>En une phrase :</b> c'est un dialogue avec Allah. On commence par Le louer, puis on s'engage envers Lui, et on termine en Lui demandant de nous guider.</p>
+<h3>Les trois parties (touche une partie pour y aller)</h3>
+<ol>
+<li><button data-iv="0"><b>Versets 1 à 4 · Connaître Allah</b>Son nom, la louange qui Lui revient, Sa miséricorde, et Sa royauté au Jour du Jugement.</button></li>
+<li><button data-iv="4"><b>Verset 5 · S'engager</b>« C'est Toi seul que nous adorons, et c'est Toi seul dont nous implorons l'aide. » C'est le cœur de la sourate.</button></li>
+<li><button data-iv="5"><b>Versets 6 et 7 · Demander</b>Guide-nous sur le chemin droit : celui de ceux qu'Allah a comblés, et pas celui des égarés.</button></li>
+</ol>
+<h3>À remarquer en lisant</h3>
+<p>Jusqu'au verset 4, on parle d'Allah à la troisième personne (« Lui »). Au verset 5, on passe soudain à « Toi » : après avoir appris qui Il est, on s'adresse directement à Lui.</p>
+<p>« Le Tout Miséricordieux, le Très Miséricordieux » revient deux fois, aux versets 1 et 3. La miséricorde entoure la louange.</p>
+<h3>Mots à guetter</h3>
+<div class="kw"><span>ٱللَّه</span><span>رَبّ</span><span>ٱلرَّحْمَـٰن</span><span>ٱلرَّحِيم</span><span>يَوْمِ ٱلدِّين</span><span>ٱلصِّرَٰط</span></div>
+<button class="go1" id="go1">Commencer la lecture ›</button>
+</details></section>
 <main>
 <article class="page" id="page">
 <div class="vnum"><b id="vn">Verset 1</b></div>
@@ -158,6 +190,11 @@ $("page").addEventListener("touchend",e=>{if(sx0==null)return;const dx=e.changed
  lg.onclick=()=>{le.hidden=!le.hidden;lg.setAttribute("aria-expanded",!le.hidden);lg.textContent=le.hidden?"Que veulent dire les couleurs ?":"Cacher la légende"};
  if(!D.some(v=>v.w.some(w=>w.c)))document.getElementById("cc").hidden=true})();
 document.getElementById("legende").innerHTML=Object.entries(self.COULEURS||{}).filter(([k])=>D.some(v=>v.w.some(w=>w.c===k))).map(([k,c])=>`<span><i class="${c.souligne?"u":""}" style="background:var(${c.var})"></i>${c.nom}</span>`).join("");
+(()=>{const d=document.getElementById("introD");let vu=null;try{vu=localStorage.getItem("s1-intro")}catch(e){}
+ if(!vu)d.open=true;
+ const fin=()=>{d.open=false;try{localStorage.setItem("s1-intro","1")}catch(e){}};
+ document.getElementById("go1").onclick=()=>{fin();go(0)};
+ d.querySelectorAll("[data-iv]").forEach(b=>b.onclick=()=>{fin();go(+b.dataset.iv)})})();
 render();
 }
 </script>
