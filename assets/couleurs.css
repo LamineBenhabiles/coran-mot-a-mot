@@ -35,3 +35,6 @@ nav.bar button.fin{background:var(--red);border-color:var(--red);color:var(--car
 .sg{color:var(--c-signe)}
 html.sans-couleurs .ar .sg{color:inherit}
 .sgf{margin:6px 0;line-height:1.6}.sgf b{font-family:"Amiri Quran",Amiri,serif;font-size:22px;font-weight:400;margin-inline-end:6px}
+/* Taille du texte arabe (réglée sur l'accueil) */
+.ar{font-size:calc(clamp(30px,8vw,42px) * var(--tx,1))!important}
+.mw b{font-size:calc(24px * var(--tx,1))!important}

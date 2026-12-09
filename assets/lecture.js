@@ -20,6 +20,12 @@
     if (b) { b.textContent = "🌙 Mode sombre"; b.setAttribute("aria-pressed", sombre()); }
     document.querySelectorAll("meta[name=theme-color]").forEach(function (m) { m.content = sombre() ? "#17130f" : "#f6f1e7"; });
   }
+  // Taille du texte arabe (mémorisée pour tout le site)
+  var TAILLES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
+  function taille() { var t = parseFloat(get("taille")); return TAILLES.indexOf(t) >= 0 ? t : 1; }
+  R.style.setProperty("--tx", taille());
+  self.changerTaille = function (d) { var i = TAILLES.indexOf(taille()) + d; i = Math.max(0, Math.min(TAILLES.length - 1, i)); set("taille", TAILLES[i]); R.style.setProperty("--tx", TAILLES[i]); return TAILLES[i]; };
+  self.tailleTexte = taille;
   self.basculerTheme = function () { R.dataset.theme = sombre() ? "light" : "dark"; set("theme", R.dataset.theme); majTheme(); };
 
   var css = document.createElement("style");
@@ -97,8 +103,23 @@
       else if (!avantH && fini(H)) toast("✓ Ḥizb " + p.h + " lu en entier");
     },
     // ouvrir une sourate à un verset précis
-    ouvrir: function (s, v, page) { set(cle(s) + "-v", v); location.href = page; }
+    ouvrir: function (s, v, page) { set(cle(s) + "-v", v); location.href = page; },
+    // écouter un verset (récitation de Mishary Alafasy, fichiers de quran.com)
+    ecouter: function (s, v, btn) {
+      if (audio && !audio.paused) { lecture.stop(); return; }
+      lecture.stop();
+      var z = function (n) { return ("00" + n).slice(-3); };
+      audio = new Audio("https://verses.quran.com/Alafasy/mp3/" + z(s) + z(v) + ".mp3");
+      bouton = btn;
+      var maj = function (on) { if (bouton) { bouton.setAttribute("aria-pressed", on); bouton.textContent = on ? "■ Arrêter" : "▶ Écouter"; } };
+      audio.onended = function () { maj(false); };
+      audio.onerror = function () { maj(false); toast("Écoute impossible : il faut une connexion internet."); };
+      maj(true);
+      audio.play().catch(function () { maj(false); });
+    },
+    stop: function () { if (audio) { audio.pause(); audio = null; } if (bouton) { bouton.setAttribute("aria-pressed", "false"); bouton.textContent = "▶ Écouter"; } }
   };
+  var audio = null, bouton = null;
 
   document.addEventListener("DOMContentLoaded", function () {
     var b = document.getElementById("theme"), cc = document.getElementById("cc");
