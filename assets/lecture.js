@@ -32,6 +32,8 @@
   self.frDabord = function () { return get("ordre") === "fr"; };
   self.basculerOrdre = function () { set("ordre", self.frDabord() ? "ar" : "fr"); return self.frDabord(); };
   self.basculerTheme = function () { R.dataset.theme = kenzy() ? "dark" : sombre() ? "light" : "dark"; set("theme", R.dataset.theme); majTheme(); };
+  self.choisirTheme = function (x) { R.dataset.theme = x; set("theme", x); majTheme(); };
+  self.themeActuel = function () { return kenzy() ? "kenzy" : sombre() ? "dark" : "light"; };
   // Thème « Kenzy » (mode ado) : noir et rouge
   self.basculerKenzy = function () { if (kenzy()) { R.dataset.theme = get("theme-avant") || "dark"; } else { set("theme-avant", R.dataset.theme || (sombre() ? "dark" : "light")); R.dataset.theme = "kenzy"; } set("theme", R.dataset.theme); majTheme(); };
 
