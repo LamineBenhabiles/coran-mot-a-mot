@@ -94,6 +94,8 @@ h2{font-size:19px;margin:6px 0 4px}
 .dos .trv p{font-size:17px!important;line-height:1.6!important}
 .ecoute{display:block;margin:4px auto 6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 16px;font:14px Literata,serif;cursor:pointer;min-height:40px}
 .ecoute[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card)}
+.suite{color:var(--mut)}
+.flip:not(.inv) .face.dos,.flip.inv .face:not(.dos){max-height:0;overflow:hidden;padding-top:0;padding-bottom:0}
 </style></head><body>
 <a class="home" href="../">‹ Toutes les sourates</a>
 <header><h1>Sourate An-Nisâʾ <span>النساء</span></h1><div class="sub">4 · 176 versets</div></header>
@@ -126,19 +128,19 @@ const RM={"أبد": "éternité", "أبو": "père", "أتي": "venir, donner", 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-let cur=0,sel=-1,seen=new Set();
+let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s4-v");if(s>=1&&s<=176)cur=s-1;JSON.parse(localStorage.getItem("s4-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));
 function save(){try{localStorage.setItem("s4-v",cur+1);localStorage.setItem("s4-seen",JSON.stringify([...seen]))}catch(e){}}
 function render(){
- const v=D[cur];seen.add(cur+1);save();self.lecture&&lecture.vu(4,v.n);
- $("vn").textContent="Verset "+v.n;$("go").textContent=v.n+" / 176";
- $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${self.signesTexte?signesTexte(esc(w.a)):esc(w.a)}</button>`).join(" ")+` <span class="end">﴿${AD(v.n)}﴾</span>`;
- $("tr").textContent=v.fr;$("vn2").textContent="Verset "+v.n+" · Français";$("mam").innerHTML=v.w.map(w=>`<span class="mw"><b>${esc(w.a)}</b><i>${esc(w.f)}</i></span>`).join("");$("trl").href="https://quran.com/4/"+v.n;
- $("prev").disabled=cur===0;{const fin=cur===175,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":"Suivant ›";b.classList.toggle("fin",fin);}
+ const v=D[cur],M=self.morceaux?morceaux(v.w):[[0,v.w.length]];if(sel>=0)part=Math.max(0,M.findIndex(m=>sel>=m[0]&&sel<m[1]));part=Math.max(0,Math.min(M.length-1,part));NM=M.length;const [m0,m1]=M[part],last=part===M.length-1,pt=M.length>1?` · partie ${part+1}/${M.length}`:"";seen.add(cur+1);save();self.lecture&&lecture.vu(4,v.n);
+ $("vn").textContent="Verset "+v.n+pt;$("go").textContent=v.n+" / 176";
+ $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${self.signesTexte?signesTexte(esc(w.a)):esc(w.a)}</button>`).slice(m0,m1).join(" ")+(last?` <span class="end">﴿${AD(v.n)}﴾</span>`:` <span class="suite">…</span>`);
+ $("tr").textContent=v.fr;$("vn2").textContent="Verset "+v.n+pt+" · Français";$("mam").innerHTML=v.w.map(w=>`<span class="mw"><b>${esc(w.a)}</b><i>${esc(w.f)}</i></span>`).slice(m0,m1).join("");$("trl").href="https://quran.com/4/"+v.n;
+ $("prev").disabled=cur===0&&part===0;{const fin=cur===175&&last,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":last?"Suivant ›":"Suite ›";b.classList.toggle("fin",fin);}
 }
 function retourner(x){const f=$("flip"),inv=x??!f.classList.contains("inv");f.classList.toggle("inv",inv);$("fFr").setAttribute("aria-hidden",!inv);$("fAr").setAttribute("aria-hidden",inv);if(x==null){const r=$("page").getBoundingClientRect();if(r.top<0)window.scrollTo({top:scrollY+r.top-12,behavior:"smooth"})}}
-function go(i,w){self.lecture&&lecture.stop();retourner(false);cur=Math.max(0,Math.min(175,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
+function go(i,w,p){part=p??0;self.lecture&&lecture.stop();retourner(false);cur=Math.max(0,Math.min(175,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
 function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").scrollTop=0;$("sx").focus({preventScroll:true})}
 function close(){$("sheet").classList.remove("open");$("scrim").classList.remove("open");sel=-1;render()}
 function word(i){
@@ -166,7 +168,7 @@ $("sb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
  if(b.dataset.g!=null){close();go(+b.dataset.g)}
  else if(b.dataset.v!=null){go(+b.dataset.v,+b.dataset.w)}
  else if(b.dataset.m){word(sel+ +b.dataset.m)}});
-$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>$("next").classList.contains("fin")?(location.href="../"):go(cur+1);$("go").onclick=grid;
+$("prev").onclick=()=>{if(part>0){part--;sel=-1;retourner(false);render();window.scrollTo({top:0})}else go(cur-1,undefined,99)};$("next").onclick=()=>{if($("next").classList.contains("fin"))location.href="../";else if(part<NM-1){part++;sel=-1;retourner(false);render();window.scrollTo({top:0})}else go(cur+1)};$("go").onclick=grid;
 $("scrim").onclick=close;$("sx").onclick=close;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close();
  const o=$("sheet").classList.contains("open");

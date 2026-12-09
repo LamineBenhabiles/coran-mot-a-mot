@@ -120,6 +120,16 @@
     stop: function () { if (audio) { audio.pause(); audio = null; } if (bouton) { bouton.setAttribute("aria-pressed", "false"); bouton.textContent = "▶ Écouter"; } }
   };
   var audio = null, bouton = null;
+  // Longs versets (plus de 40 mots) : coupés en morceaux aux signes d'arrêt du muṣḥaf (ۖ ۗ ۚ ۛ ۘ ۙ), 12 mots au moins par morceau.
+  self.morceaux = function (ws) {
+    if (ws.length <= 40) return [[0, ws.length]];
+    var M = [], d = 0;
+    for (var i = 0; i < ws.length; i++) {
+      if (i + 1 - d >= 12 && /[\u06D6-\u06DB]/.test(ws[i].a) && ws.length - (i + 1) >= 6) { M.push([d, i + 1]); d = i + 1; }
+    }
+    M.push([d, ws.length]);
+    return M;
+  };
 
   document.addEventListener("DOMContentLoaded", function () {
     var b = document.getElementById("theme"), cc = document.getElementById("cc");
