@@ -29,6 +29,8 @@ h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;co
 :root{--mk:light-dark(#8a5a2b,#d9a66e);--mkbg:light-dark(#f1dcc0,#3d2b16);--md:light-dark(#2e7d4f,#6cc28f);--mdbg:light-dark(#d6ecdd,#1d3a28)}
 .mk{border-color:var(--mk);background:var(--mkbg);color:var(--mk)}.md{border-color:var(--md);background:var(--mdbg);color:var(--md)}
 .mk .t b,.md .t b{color:var(--ink)}.mk:hover,.mk:focus-visible{outline:2px solid var(--mk);outline-offset:1px}.md:hover,.md:focus-visible{outline:2px solid var(--md);outline-offset:1px}
+html:not(.sans-couleurs) .part[data-pt]{border-inline-start:5px solid var(--ptc)}
+.part[data-pt="0"]{--ptc:light-dark(#b8902a,#d9b65a)}.part[data-pt="1"]{--ptc:light-dark(#b0486a,#e08aa5)}.part[data-pt="2"]{--ptc:light-dark(#a8743f,#d9a66e)}.part[data-pt="3"]{--ptc:light-dark(#6f8f7a,#9cc0a7)}.part[data-pt="4"]{--ptc:light-dark(#5b7a99,#93b3d3)}
 .part{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
 .part summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
 .part summary::-webkit-details-marker{display:none}
@@ -110,7 +112,8 @@ const tile=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M"
  const inner=`<span class="num">${num}</span><span class="t"><b>${d?d.fr:nom}</b><small>${mk?"Mecquoise":"Médinoise"} · ${v} versets${grp(n)}</small></span><span class="ar">${ar}</span>`;
  return d?`<li data-n="${n}"><a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}" aria-expanded="false">${inner}</a><div class="fs" hidden></div></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
 const part=(titre,desc,nums,open)=>{const mk=nums.filter(n=>LIEU[n-1]==="M").length,md=nums.length-mk;
- return `<details class="part"${open?" open":""}><summary><h2>${titre}</h2><small>${nums.length} sourate${nums.length>1?"s":""}${mk&&md?` · ${mk} mecq. · ${md} méd.`:mk?" · mecquoise"+(mk>1?"s":""):" · médinoise"+(md>1?"s":"")}</small></summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(tile).join("")}</ul></details>`};
+ const pt=nums[0]===1?0:nums[0]<=9?1:nums[0]<=17?2:nums[0]<=49?3:4;
+ return `<details class="part" data-pt="${pt}"${open?" open":""}><summary><h2>${titre}</h2><small>${nums.length} sourate${nums.length>1?"s":""}${mk&&md?` · ${mk} mecq. · ${md} méd.`:mk?" · mecquoise"+(mk>1?"s":""):" · médinoise"+(md>1?"s":"")}</small></summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(tile).join("")}</ul></details>`};
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const nom=n=>CHAPITRES[n-1][1];
 document.getElementById("parts").innerHTML=

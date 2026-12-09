@@ -9,6 +9,8 @@ self.COULEURS = {
   ordre:    { nom: "Ordre d'Allah", var: "--c-ordre", souligne: true },
 };
 // Couleurs activées ou non (mémorisé sur le téléphone, pour tout le site).
+// grande partie de la sourate (Fâtiha, السبع الطوال, المئون, المثاني, المفصل) pour la teinte de la carte
+try { const m = location.pathname.match(/sourates\/(\d{3})-/); if (m) { const n = +m[1]; document.documentElement.dataset.partie = n === 1 ? 0 : n <= 9 ? 1 : n <= 17 ? 2 : n <= 49 ? 3 : 4; } } catch (e) {}
 try { if (localStorage.getItem("couleurs") === "non") document.documentElement.classList.add("sans-couleurs"); } catch (e) {}
 self.basculerCouleurs = function () {
   const off = document.documentElement.classList.toggle("sans-couleurs");

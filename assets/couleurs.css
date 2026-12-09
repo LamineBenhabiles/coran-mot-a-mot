@@ -47,3 +47,10 @@ html.sans-couleurs .ar .sg{color:inherit}
 .fw{cursor:pointer;text-decoration:underline dotted var(--mut);text-underline-offset:.25em;text-decoration-thickness:1px}
 .fw:hover{color:var(--red)}
 #mam{display:none!important}
+/* Teinte de la carte selon la grande partie du Coran (seulement si Couleurs actif) */
+html[data-partie="0"]{--pt-b:light-dark(#b8902a,#d9b65a);--pt-f:light-dark(#fcf5e2,#2a2414)}
+html[data-partie="1"]{--pt-b:light-dark(#b0486a,#e08aa5);--pt-f:light-dark(#fcf0f3,#2c1a21)}
+html[data-partie="2"]{--pt-b:light-dark(#a8743f,#d9a66e);--pt-f:light-dark(#f9f0e4,#2b2117)}
+html[data-partie="3"]{--pt-b:light-dark(#6f8f7a,#9cc0a7);--pt-f:light-dark(#f0f5f1,#1b251f)}
+html[data-partie="4"]{--pt-b:light-dark(#5b7a99,#93b3d3);--pt-f:light-dark(#eef3f8,#19212b)}
+html[data-partie]:not(.sans-couleurs) .carte .page{background:var(--pt-f);border-color:var(--pt-b);border-width:2px}
