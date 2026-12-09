@@ -214,7 +214,8 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
  $("reglages").onclick=ouvrir;S.onclick=fermer;
  P.addEventListener("click",e=>{const r=e.target.closest(".rond");if(r){choisirTheme(r.dataset.t);maj();return}
   const l=e.target.closest(".lg");if(l){const b=$(l.dataset.b);if(b)b.click();setTimeout(maj,30);return}
-  const x=e.target.closest("[data-x]");if(x){$(x.dataset.x).click();setTimeout(maj,30)}});
+  const x=e.target.closest("[data-x]");if(x){$(x.dataset.x).click();setTimeout(maj,30);return}
+  fermer()});
  let y0=null;P.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});P.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>60)fermer();y0=null});
 })();
 </script>
