@@ -26,3 +26,6 @@
 html.sans-couleurs .w[class*=" c-"],html.sans-couleurs .big[class*=" c-"]{color:inherit;text-decoration:none}
 html.sans-couleurs .w.on{color:var(--red)}
 html.sans-couleurs .legende,html.sans-couleurs #ccLeg,html.sans-couleurs .tag{display:none}
+
+/* Les réglages (couleurs, mode sombre, juz’/ḥizb) sont sur la page d'accueil seulement. */
+.cc{display:none!important}

@@ -5,6 +5,7 @@
 <meta name="description" content="Lire le Coran verset par verset et toucher chaque mot pour le comprendre.">
 <link rel="stylesheet" href="assets/fonts.css">
 <script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
 <script src="assets/lecture.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
@@ -49,8 +50,9 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .note{margin-top:26px;color:var(--mut);font-size:13px}
 .note a{color:var(--red)}
 #inst{display:none;margin-top:18px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--red);background:none;color:var(--red);font:600 15px Literata,serif;cursor:pointer}
-.top{display:flex;justify-content:flex-end;margin:-18px 0 10px}
-.top button,.lect button.b{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:13px Literata,serif;cursor:pointer;min-height:36px}
+.top{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;margin:4px 0 14px}
+.top #ccOn[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card);font-weight:600}.top #ccOn[aria-pressed=true]::after{content:" ✓"}
+.top button,.lect button.b{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 10px;font:12.5px Literata,serif;cursor:pointer;min-height:36px}
 .lect{margin:0 0 22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
 .lect h2{margin:0 0 8px;font-size:18px;font-weight:600}
 .rep{display:block;width:100%;text-align:left;border:1px solid var(--red);background:none;color:var(--red);border-radius:14px;padding:12px 14px;font:600 16px Literata,serif;cursor:pointer;margin-bottom:10px}
@@ -72,7 +74,7 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 </style></head><body>
 <main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<div class="top"><button id="theme" type="button"></button></div>
+<div class="top"><button id="ccOn" type="button">🎨 Couleurs</button><button id="theme" type="button"></button><button id="rep" type="button"></button></div>
 <p class="lead">Les sourates sont rangées selon la division des Compagnons : 3, 5, 7, 9, 11, 13, puis le Mufassal. Touche une sourate pour la lire mot à mot.</p>
 <div class="legend"><span><i class="dot-mk"></i>Mecquoise (révélée à La Mecque)</span><span><i class="dot-md"></i>Médinoise (révélée à Médine)</span></div>
 <div id="parts"></div>
@@ -95,6 +97,7 @@ document.getElementById("parts").innerHTML=
  part("L'Ouverture","La Fâtiha, qui ouvre le Livre.",[1],false)+
  PARTIES.map((p,i)=>part(`${i+1}. ${p.titre}`,`${p.a-p.de+1} sourates, de ${nom(p.de)} (${p.de}) à ${nom(p.a)} (${p.a}).`,range(p.de,p.a),range(p.de,p.a).some(n=>DISPO[n]))).join("");
 
+(()=>{const b=document.getElementById("ccOn"),s=()=>b.setAttribute("aria-pressed",!document.documentElement.classList.contains("sans-couleurs"));s();b.onclick=()=>{basculerCouleurs();s()};const r=document.getElementById("rep");if(r)r.onclick=self.basculerReperes})();
 let ev;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;inst.style.display="block"});
 inst.onclick=()=>{if(ev){ev.prompt();ev=null;inst.style.display="none"}};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update());let rl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl){rl=false;location.reload()}})}
