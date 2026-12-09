@@ -13,14 +13,14 @@
   self.basculerReperes = function () { var on = !reperes(); set("reperes", on ? "oui" : "non"); R.classList.toggle("sans-reperes", !on); majRep(); };
   function majRep() { var b = document.getElementById("rep"); if (b) { b.textContent = "۞ Juz’ et Ḥizb"; b.setAttribute("aria-pressed", reperes()); } }
   var t = get("theme");
-  if (t === "dark" || t === "light" || t === "kenzy") R.dataset.theme = t;
+  if (t === "dark" || t === "light" || t === "kenzy" || t === "soir") R.dataset.theme = t;
   function kenzy() { return R.dataset.theme === "kenzy"; }
   function sombre() { return R.dataset.theme ? R.dataset.theme !== "light" : matchMedia("(prefers-color-scheme: dark)").matches; }
   function majTheme() {
     var b = document.getElementById("theme");
     if (b) { b.textContent = "🌙 Mode sombre"; b.setAttribute("aria-pressed", sombre() && !kenzy()); }
     var k = document.getElementById("kenzy"); if (k) { k.textContent = "❤️‍🔥 Kenzy"; k.setAttribute("aria-pressed", kenzy()); }
-    document.querySelectorAll("meta[name=theme-color]").forEach(function (m) { m.content = kenzy() ? "#000000" : sombre() ? "#17130f" : "#f6f1e7"; });
+    document.querySelectorAll("meta[name=theme-color]").forEach(function (m) { m.content = kenzy() ? "#000000" : R.dataset.theme === "soir" ? "#140e09" : sombre() ? "#17130f" : "#f6f1e7"; });
   }
   // Taille du texte arabe (mémorisée pour tout le site)
   var TAILLES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
@@ -33,13 +33,23 @@
   self.basculerOrdre = function () { set("ordre", self.frDabord() ? "ar" : "fr"); return self.frDabord(); };
   self.basculerTheme = function () { R.dataset.theme = kenzy() ? "dark" : sombre() ? "light" : "dark"; set("theme", R.dataset.theme); majTheme(); };
   self.choisirTheme = function (x) { R.dataset.theme = x; set("theme", x); majTheme(); };
-  self.themeActuel = function () { return kenzy() ? "kenzy" : sombre() ? "dark" : "light"; };
+  self.themeActuel = function () { return R.dataset.theme === "soir" ? "soir" : kenzy() ? "kenzy" : sombre() ? "dark" : "light"; };
   // Thème « Kenzy » (mode ado) : noir et rouge
   self.basculerKenzy = function () { if (kenzy()) { R.dataset.theme = get("theme-avant") || "dark"; } else { set("theme-avant", R.dataset.theme || (sombre() ? "dark" : "light")); R.dataset.theme = "kenzy"; } set("theme", R.dataset.theme); majTheme(); };
 
   var css = document.createElement("style");
   css.textContent =
     ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}" +
+    ":root[data-theme=soir]{color-scheme:dark;--bg:#140e09;--card:#1d150e;--ink:#cdb68f;--mut:#8f7a5c;--red:#c07a55;--line:#33261a;--hi:#3a2616;--pt-f:#1d150e;--c-allah:#8ea0b8;--c-personne:#a993b5;--c-paradis:#8fa983;--c-enfer:#c98d60;--c-jour:#bfa168;--c-signe:#7fa39c}" +
+    ":root[data-theme=soir] body{background:#140e09}" +
+    "nav.bar button,nav.bar a{white-space:nowrap}" +
+    "html[data-theme=soir][data-partie]{--pt-f:#1d150e}html[data-theme=soir][data-partie=\"0\"]{--pt-b:#7d6a3e}html[data-theme=soir][data-partie=\"1\"]{--pt-b:#7a5560}html[data-theme=soir][data-partie=\"2\"]{--pt-b:#7a5f44}html[data-theme=soir][data-partie=\"3\"]{--pt-b:#5f6e60}html[data-theme=soir][data-partie=\"4\"]{--pt-b:#5a6676}" +
+    ":root[data-theme=soir] .ar{font-size:calc(clamp(30px,8vw,42px) * var(--tx,1) * 1.15)!important;line-height:2.4}" +
+    ":root[data-theme=soir] *,:root[data-theme=soir] *::before,:root[data-theme=soir] *::after{animation:none!important;transition:none!important}" +
+    ":root[data-theme=soir] .coeurs,:root[data-theme=soir] #fete,:root[data-theme=soir] #gcoeur{display:none!important}" +
+    ":root[data-theme=soir] .vj{box-shadow:none}:root[data-theme=soir] .vj .in{background:#2a1d10}:root[data-theme=soir] .vj .a,:root[data-theme=soir] .vj .f{color:#cdb68f}" +
+    ":root[data-theme=soir] #ar .w.al:not(.on),:root[data-theme=soir] #sheet .big.al{background-image:linear-gradient(170deg,#c9a65a,#d8bd7e,#b08a3e);filter:none}" +
+    ":root[data-theme=soir] #ar .w.rh{text-shadow:none;color:#c98f9c}" +
     ":root[data-theme=kenzy]{color-scheme:dark;--bg:#050203;--card:#170809;--ink:#f6e9ea;--mut:#c98b8f;--red:#ff4d55;--line:#3d1418;--pt-f:#170809}" +
     ":root[data-theme=kenzy] body{background:radial-gradient(120% 60% at 50% 105%,#7a0f16 0%,#3a0509 38%,#050203 75%) fixed,#050203}" +
     ":root[data-theme=kenzy] .page,:root[data-theme=kenzy] .part,:root[data-theme=kenzy] details.so,:root[data-theme=kenzy] .fv,:root[data-theme=kenzy] .jauge,:root[data-theme=kenzy] .choix button,:root[data-theme=kenzy] .carte .page{background:linear-gradient(160deg,#2a0b0e,#120506);box-shadow:inset 0 1px 0 rgba(255,90,90,.18),0 12px 30px -16px rgba(255,40,50,.35)}" +
