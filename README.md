@@ -55,3 +55,13 @@ Dans ce dossier : `python3 -m http.server 8000`, puis ouvrir http://localhost:80
 
 Texte arabe, translittération et traduction des versets : [quran.com](https://quran.com) (API v4).
 Références du projet : quran.com et coran-en-ligne.com.
+
+## Code couleur
+
+Les mots sont colorés selon leur catégorie. La légende s'affiche en haut de chaque sourate.
+
+| Couleur | Catégorie | Mots concernés |
+|---|---|---|
+| Bleu | Nom d'Allah | Allah, Ar-Raḥmân, Ar-Raḥîm, Rabb (Seigneur), Mâlik, Malik, Ilâh, Al-Aḥad, Aṣ-Ṣamad, Ḥafiyy, Tawwâb |
+
+Pour ajouter une catégorie : une ligne dans `assets/couleurs.css` (la couleur), une dans `assets/couleurs.js` (le nom), et marquer les mots avec `"c": "nom-de-la-categorie"` dans la page de la sourate.

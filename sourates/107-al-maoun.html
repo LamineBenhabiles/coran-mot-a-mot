@@ -4,6 +4,8 @@
 <title>Sourate Al-Mâʿûn mot à mot</title>
 <meta name="claude:search" content="Lecteur de la sourate Al-Mâʿûn (107) verset par verset, en arabe vocalisé. On touche un mot pour ouvrir une fiche avec sa traduction française, sa racine et une explication simple en français et en arabe. Navigation précédent, suivant et grille des 7 versets, pensée pour le téléphone. Un lexique coranique mot à mot.">
 <link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/couleurs.css">
+<script src="../assets/couleurs.js"></script>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
@@ -83,6 +85,7 @@ h2{font-size:19px;margin:6px 0 4px}
 </style></head><body>
 <a class="home" href="../">‹ Toutes les sourates</a>
 <header><h1>Sourate Al-Mâʿûn <span>الماعون</span></h1><div class="sub">107 · 7 versets</div></header>
+<div class="legende" id="legende"></div>
 <main>
 <article class="page" id="page">
 <div class="vnum"><b id="vn">Verset 1</b></div>
@@ -109,7 +112,7 @@ function save(){try{localStorage.setItem("s107-v",cur+1);localStorage.setItem("s
 function render(){
  const v=D[cur];seen.add(cur+1);save();
  $("vn").textContent="Verset "+v.n;$("go").textContent=v.n+" / 7";
- $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}" data-i="${i}">${esc(w.a)}</button>`).join(" ")+` <span class="end">﴿${AD(v.n)}﴾</span>`;
+ $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${esc(w.a)}</button>`).join(" ")+` <span class="end">﴿${AD(v.n)}﴾</span>`;
  $("tr").textContent=v.fr;$("trl").href="https://quran.com/107/"+v.n;
  $("prev").disabled=cur===0;$("next").disabled=cur===6;
 }
@@ -118,7 +121,7 @@ function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("s
 function close(){$("sheet").classList.remove("open");$("scrim").classList.remove("open");sel=-1;render()}
 function word(i){
  sel=i;render();const v=D[cur],w=v.w[i];
- let h=`<div class="big">${esc(w.a)}</div><div class="translit">${esc(w.t||"")}</div><div class="fr">${esc(w.f)}</div>`;
+ let h=`<div class="big${w.c?" c-"+w.c:""}">${esc(w.a)}</div><div class="translit">${esc(w.t||"")}</div><div class="fr">${esc(w.f)}</div>${w.c&&self.COULEURS&&COULEURS[w.c]?`<div style="text-align:center"><span class="tag" style="background:var(${COULEURS[w.c].var})">${esc(COULEURS[w.c].nom)}</span></div>`:""}`;
  if(w.r){
   const o=(occ[w.r]||[]).filter(([a,b])=>!(a===cur&&b===i));
   h+=`<div class="row"><div class="lab">Racine</div><div class="root">${esc([...w.r].join(" "))}</div><div class="rm">Idée de base : ${esc(RM[w.r]||"")}</div></div>`;
@@ -146,6 +149,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")close();
  if(e.key==="ArrowRight"){o&&sel>=0?(sel>0&&word(sel-1)):go(cur-1)}});
 let sx0=null;$("page").addEventListener("touchstart",e=>{sx0=e.touches[0].clientX},{passive:true});
 $("page").addEventListener("touchend",e=>{if(sx0==null)return;const dx=e.changedTouches[0].clientX-sx0;sx0=null;if(Math.abs(dx)>70)go(cur+(dx>0?1:-1))});
+document.getElementById("legende").innerHTML=Object.entries(self.COULEURS||{}).filter(([k])=>D.some(v=>v.w.some(w=>w.c===k))).map(([k,c])=>`<span><i style="background:var(${c.var})"></i>${c.nom}</span>`).join("");
 render();
 }
 </script>
