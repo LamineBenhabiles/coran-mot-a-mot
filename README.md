@@ -36,7 +36,7 @@ Dans ce dossier : `python3 -m http.server 8000`, puis ouvrir http://localhost:80
 ## À faire avant de rendre le site public
 
 - [ ] Faire relire le mot à mot français et les explications (rédigés par Claude, pas par un savant).
-- [x] Traduction de Hamidullah retirée : chaque verset renvoie vers sa traduction sur quran.com.
+- [x] Traduction de Hamidullah affichée sous chaque verset, avec crédit et lien vers quran.com (choix de Lamine). Ses droits n'ont pas été vérifiés auprès de l'éditeur.
 - [ ] Choisir l'hébergement (par exemple GitHub Pages) et l'activer.
 
 ## Sources
