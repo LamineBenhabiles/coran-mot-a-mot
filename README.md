@@ -9,6 +9,7 @@ Il s'installe sur l'écran d'accueil du téléphone comme une appli et marche sa
 
 | N° | Sourate | Versets | Page |
 |---|---|---|---|
+| 1 | Al-Fâtiha (version enfants : écoute, mémorisation, étoiles) | 7 | `sourates/001-al-fatiha.html` |
 | 19 | Maryam | 98 | `sourates/019-maryam.html` |
 | 50 | Qâf | 45 | `sourates/050-qaf.html` |
 | 105 | Al-Fîl | 5 | `sourates/105-al-fil.html` |

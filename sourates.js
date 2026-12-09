@@ -2,6 +2,7 @@
 // Pour ajouter une sourate : déposer sa page dans le dossier sourates/
 // puis ajouter une ligne ici. Rien d'autre à modifier.
 self.SOURATES = [
+  { n: 1, fr: "Al-Fâtiha", ar: "الفاتحة", versets: 7, page: "sourates/001-al-fatiha.html" },
   { n: 19, fr: "Maryam", ar: "مَرْيَم", versets: 98, page: "sourates/019-maryam.html" },
   { n: 50, fr: "Qâf", ar: "قٓ", versets: 45, page: "sourates/050-qaf.html" },
   { n: 105, fr: "Al-Fîl", ar: "الفيل", versets: 5, page: "sourates/105-al-fil.html" },

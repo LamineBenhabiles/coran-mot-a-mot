@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Al-Fâtiha pour les enfants</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#fff4e0">
+<link rel="icon" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mot à mot">
+<style>
+:root{--bg:#fff4e0;--card:#fffdf8;--ink:#2b2118;--mut:#7a6a58;--red:#c0392b;--grn:#2e8b57;--sky:#e7f3ff;--sun:#ffd166;--line:#f0dfc2;
+ --v1:#ffe3e3;--v2:#e3f6e8;--v3:#fff1c9;--v4:#e7e9ff;--v5:#ffe6f2;--v6:#e0f4ff;--v7:#f0e6ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 calc(120px + env(safe-area-inset-bottom))}
+.top{max-width:680px;margin:0 auto;padding:12px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top a{color:var(--mut);font-size:14px;text-decoration:none}
+h1{margin:4px 0 0;text-align:center;font-family:Amiri,serif;font-size:40px;color:var(--red);line-height:1.2}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
+.stars{display:flex;justify-content:center;gap:6px;margin:6px 0 4px}
+.stars button{border:0;background:none;font-size:26px;padding:2px;cursor:pointer;filter:grayscale(1);opacity:.35;transition:transform .2s}
+.stars button.got{filter:none;opacity:1}
+.stars button.cur{transform:scale(1.25)}
+.modes{display:flex;justify-content:center;gap:8px;margin:10px auto 6px;max-width:680px;padding:0 16px}
+.modes button{flex:1;max-width:200px;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:10px 8px;font:600 15px Literata,serif;color:var(--ink);cursor:pointer}
+.modes button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+main{max-width:680px;margin:0 auto;padding:6px 14px}
+.card{border-radius:28px;padding:18px 14px 20px;box-shadow:0 14px 30px -20px rgba(90,50,10,.45);border:3px solid #fff;transition:background .3s}
+.emo{text-align:center;font-size:44px;line-height:1}
+.num{display:block;width:max-content;margin:6px auto 0;background:#fff;border-radius:99px;padding:2px 14px;font-weight:600;font-size:14px;color:var(--mut)}
+.ar{direction:rtl;text-align:center;font-family:"Amiri Quran",Amiri,serif;font-size:clamp(36px,10vw,52px);line-height:2.2;margin:8px 0 4px}
+.w{display:inline-block;border:0;background:none;font:inherit;color:inherit;padding:0 6px;margin:0 1px;border-radius:16px;cursor:pointer;transition:background .15s,color .15s,transform .15s;line-height:1.9}
+.w.lit{background:var(--sun);transform:scale(1.08)}
+.w.sel{background:#fff;color:var(--red)}
+.w.hid{color:transparent;background:repeating-linear-gradient(135deg,#ffffffaa 0 8px,#ffffff55 8px 16px);text-shadow:none}
+.w.hid.peek{color:inherit;background:#fff}
+.tl{text-align:center;color:var(--mut);font-style:italic;font-size:15px;margin:0 0 8px;direction:ltr}
+.tl span{margin:0 4px}
+.kid{background:#ffffffcc;border-radius:18px;padding:12px 14px;font-size:18px;text-align:center;margin:8px 0 0}
+.tr{color:var(--mut);font-size:13px;text-align:center;margin:8px 0 0}
+.tr a{color:var(--mut)}
+.bub{min-height:64px;margin:10px 0 0;text-align:center}
+.bub .in{display:inline-block;background:#fff;border-radius:18px;padding:8px 14px;box-shadow:0 6px 18px -12px rgba(0,0,0,.4)}
+.bub b{display:block;font-size:19px;color:var(--red)}
+.bub small{color:var(--mut);font-size:14px}
+.memo{display:none;text-align:center;margin:12px 0 0}
+.memo .lv{display:flex;justify-content:center;gap:6px;margin:0 0 10px}
+.memo .lv button{border:2px solid #fff;background:#ffffff88;border-radius:12px;padding:6px 12px;font:600 14px Literata,serif;cursor:pointer}
+.memo .lv button.on{background:#fff;border-color:var(--ink)}
+.memo p{margin:0 0 8px;color:var(--mut);font-size:14px}
+.ok{border:0;background:var(--grn);color:#fff;border-radius:99px;padding:12px 22px;font:600 17px Literata,serif;cursor:pointer}
+body.m-memo .memo{display:block}
+body.m-memo .kid,body.m-memo .tr,body.m-memo .tl{display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fffdf8f2;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:680px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.bar button{border:0;border-radius:18px;min-height:56px;font:600 16px Literata,serif;cursor:pointer}
+.nav{flex:0 0 56px;background:var(--line);color:var(--ink);font-size:26px!important}
+.nav:disabled{opacity:.35}
+.play{flex:1;background:var(--red);color:#fff;font-size:18px!important}
+.rep{flex:0 0 66px;background:var(--sky);color:var(--ink)}
+.rep.on{background:#2d6cdf;color:#fff}
+.party{position:fixed;inset:0;display:none;place-items:center;background:#0006;z-index:9}
+.party.on{display:grid}
+.party .box{background:#fff;border-radius:28px;padding:26px 22px;text-align:center;max-width:320px;margin:20px}
+.party .big{font-size:60px}
+.party h2{margin:6px 0;font-size:24px}
+.party button{margin-top:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="top"><a href="../">‹ Toutes les sourates</a><span style="color:var(--mut);font-size:13px">Sourate 1</span></div>
+<h1>الفاتحة</h1>
+<p class="sub">Al-Fâtiha · L'Ouverture</p>
+<div class="stars" id="stars" aria-label="Versets appris"></div>
+<div class="modes"><button id="mListen" class="on">🎧 J'écoute</button><button id="mMemo">🧠 Je mémorise</button></div>
+<main>
+<article class="card" id="card">
+<div class="emo" id="emo"></div>
+<span class="num" id="num"></span>
+<div class="ar" id="ar"></div>
+<p class="tl" id="tl"></p>
+<div class="bub" id="bub"></div>
+<p class="kid" id="kid"></p>
+<p class="tr"><span id="tr"></span><br>Traduction de Muhammad Hamidullah · <a id="trl" href="https://quran.com/1/1" target="_blank" rel="noopener">quran.com</a></p>
+<div class="memo"><div class="lv" id="lv"><button data-l="0" class="on">Tout voir</button><button data-l="1">Cacher un peu</button><button data-l="2">Tout cacher</button></div>
+<p>Récite, puis touche un mot caché pour vérifier.</p>
+<button class="ok" id="know">⭐ Je le connais !</button></div>
+</article>
+<p class="tr" style="margin-top:14px">Récitation : Mishary Al-Afasy, depuis quran.com</p>
+</main>
+<nav class="bar"><div class="in">
+<button class="nav" id="prev" aria-label="Verset précédent">‹</button>
+<button class="play" id="play">▶ Écouter</button>
+<button class="rep" id="rep" aria-pressed="false">🔁 ×3</button>
+<button class="nav" id="next" aria-label="Verset suivant">›</button>
+</div></nav>
+<div class="party" id="party"><div class="box"><div class="big">🌟</div><h2>Bravo !</h2><p>Tu connais toute la sourate Al-Fâtiha. Qu'Allah te récompense !</p><button class="ok" id="pclose">Merci !</button></div></div>
+<script>
+const D=[{"n": 1, "fr": "Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.", "k": "Je commence avec le nom d'Allah, qui est très très gentil et plein d'amour.", "e": "✨", "au": "Alafasy/mp3/001001.mp3", "seg": [[0, 60, 610], [1, 620, 1310], [2, 1320, 2450], [3, 2460, 5970]], "w": [{"a": "بِسْمِ", "t": "bis'mi", "f": "au nom", "s": "« bismi » : je commence avec le nom d'Allah.", "au": "wbw/001_001_001.mp3"}, {"a": "ٱللَّهِ", "t": "l-lahi", "f": "d'Allah", "s": "Le nom d'Allah, notre Créateur.", "au": "wbw/001_001_002.mp3"}, {"a": "ٱلرَّحْمَـٰنِ", "t": "l-raḥmāni", "f": "le Tout-Miséricordieux", "s": "Ar-Raḥmân : Sa bonté touche tout le monde.", "au": "wbw/001_001_003.mp3"}, {"a": "ٱلرَّحِيمِ", "t": "l-raḥīmi", "f": "le Très-Miséricordieux", "s": "Ar-Raḥîm : Il est toujours doux avec les croyants.", "au": "wbw/001_001_004.mp3"}]}, {"n": 2, "fr": "Louange à Allah, Seigneur de l’Univers.", "k": "Merci Allah ! C'est Toi qui prends soin de tout ce qui existe.", "e": "🌍", "au": "Alafasy/mp3/001002.mp3", "seg": [[0, 80, 960], [1, 970, 1800], [2, 1810, 2460], [3, 2470, 5140]], "w": [{"a": "ٱلْحَمْدُ", "t": "al-ḥamdu", "f": "la louange", "s": "Dire merci et dire que c'est beau.", "au": "wbw/001_002_001.mp3"}, {"a": "لِلَّهِ", "t": "lillahi", "f": "à Allah", "s": "Toute la louange est pour Allah.", "au": "wbw/001_002_002.mp3"}, {"a": "رَبِّ", "t": "rabbi", "f": "Seigneur", "s": "Ar-Rabb : celui qui nous fait grandir et prend soin de nous.", "au": "wbw/001_002_003.mp3"}, {"a": "ٱلْعَـٰلَمِينَ", "t": "l-ʿālamīna", "f": "des mondes", "s": "Tous les mondes : les gens, les animaux, les étoiles…", "au": "wbw/001_002_004.mp3"}]}, {"n": 3, "fr": "Le Tout Miséricordieux, le Très Miséricordieux,", "k": "Allah est plein de douceur et d'amour pour nous.", "e": "💛", "au": "Alafasy/mp3/001003.mp3", "seg": [[0, 40, 1230], [1, 1240, 4160]], "w": [{"a": "ٱلرَّحْمَـٰنِ", "t": "al-raḥmāni", "f": "le Tout-Miséricordieux", "s": "Ar-Raḥmân : Sa bonté touche tout le monde.", "au": "wbw/001_003_001.mp3"}, {"a": "ٱلرَّحِيمِ", "t": "l-raḥīmi", "f": "le Très-Miséricordieux", "s": "Ar-Raḥîm : Il est toujours doux avec les croyants.", "au": "wbw/001_003_002.mp3"}]}, {"n": 4, "fr": "Maître du Jour de la Rétribution.", "k": "C'est Allah qui décidera de tout le Jour du Jugement.", "e": "⚖️", "au": "Alafasy/mp3/001004.mp3", "seg": [[0, 60, 840], [1, 850, 1400], [2, 1410, 4280]], "w": [{"a": "مَـٰلِكِ", "t": "māliki", "f": "Maître, Roi", "s": "Celui qui décide de tout.", "au": "wbw/001_004_001.mp3"}, {"a": "يَوْمِ", "t": "yawmi", "f": "du Jour", "s": "Un jour très important.", "au": "wbw/001_004_002.mp3"}, {"a": "ٱلدِّينِ", "t": "l-dīni", "f": "du Jugement", "s": "Le Jour où chacun reçoit la récompense de ce qu'il a fait.", "au": "wbw/001_004_003.mp3"}]}, {"n": 5, "fr": "C’est Toi [Seul] que nous adorons, et c’est Toi [Seul] dont nous implorons secours.", "k": "Nous prions seulement Allah, et c'est à Lui seul que nous demandons de l'aide.", "e": "🤲", "au": "Alafasy/mp3/001005.mp3", "seg": [[0, 30, 970], [1, 980, 1710], [2, 1720, 2870], [3, 2880, 6290]], "w": [{"a": "إِيَّاكَ", "t": "iyyāka", "f": "Toi seul", "s": "« iyyâka » : c'est Toi, et personne d'autre.", "au": "wbw/001_005_001.mp3"}, {"a": "نَعْبُدُ", "t": "naʿbudu", "f": "nous adorons", "s": "Nous prions et obéissons à Allah.", "au": "wbw/001_005_002.mp3"}, {"a": "وَإِيَّاكَ", "t": "wa-iyyāka", "f": "et Toi seul", "s": "Encore « Toi seul » : rien que Toi.", "au": "wbw/001_005_003.mp3"}, {"a": "نَسْتَعِينُ", "t": "nastaʿīnu", "f": "nous demandons de l'aide", "s": "Nous comptons sur Allah pour tout.", "au": "wbw/001_005_004.mp3"}]}, {"n": 6, "fr": "Guide-nous dans le droit chemin,", "k": "Ô Allah, montre-nous le bon chemin !", "e": "🧭", "au": "Alafasy/mp3/001006.mp3", "seg": [[0, 30, 670], [1, 680, 1630], [2, 1640, 5120]], "w": [{"a": "ٱهْدِنَا", "t": "ih'dinā", "f": "guide-nous", "s": "Montre-nous le bon chemin et aide-nous à le suivre.", "au": "wbw/001_006_001.mp3"}, {"a": "ٱلصِّرَٰطَ", "t": "l-ṣirāṭa", "f": "le chemin", "s": "Une route.", "au": "wbw/001_006_002.mp3"}, {"a": "ٱلْمُسْتَقِيمَ", "t": "l-mus'taqīma", "f": "droit", "s": "Tout droit, sans se perdre.", "au": "wbw/001_006_003.mp3"}]}, {"n": 7, "fr": "Le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.", "k": "Le chemin des gens qu'Allah aime, pas celui des gens qui se sont perdus.", "e": "🛤️", "au": "Alafasy/mp3/001007.mp3", "seg": [[0, 30, 740], [1, 750, 1700], [2, 1710, 2620], [3, 2630, 3590], [4, 3600, 4210], [5, 4220, 5290], [6, 5300, 6320], [7, 6330, 6630], [8, 6640, 12320]], "w": [{"a": "صِرَٰطَ", "t": "ṣirāṭa", "f": "le chemin", "s": "La route.", "au": "wbw/001_007_001.mp3"}, {"a": "ٱلَّذِينَ", "t": "alladhīna", "f": "de ceux que", "s": "Les gens qui…", "au": "wbw/001_007_002.mp3"}, {"a": "أَنْعَمْتَ", "t": "anʿamta", "f": "Tu as comblés de bienfaits", "s": "À qui Allah a donné Ses bienfaits : les prophètes et les gens bons.", "au": "wbw/001_007_003.mp3"}, {"a": "عَلَيْهِمْ", "t": "ʿalayhim", "f": "sur eux", "s": "Sur eux.", "au": "wbw/001_007_004.mp3"}, {"a": "غَيْرِ", "t": "ghayri", "f": "non pas", "s": "Pas comme…", "au": "wbw/001_007_005.mp3"}, {"a": "ٱلْمَغْضُوبِ", "t": "l-maghḍūbi", "f": "ceux qui ont mérité la colère", "s": "Ceux qui savaient le bien mais ne l'ont pas fait.", "au": "wbw/001_007_006.mp3"}, {"a": "عَلَيْهِمْ", "t": "ʿalayhim", "f": "sur eux", "s": "Sur eux.", "au": "wbw/001_007_007.mp3"}, {"a": "وَلَا", "t": "walā", "f": "et ni", "s": "Et pas non plus.", "au": "wbw/001_007_008.mp3"}, {"a": "ٱلضَّآلِّينَ", "t": "l-ḍālīna", "f": "les égarés", "s": "Ceux qui se sont perdus loin du bon chemin.", "au": "wbw/001_007_009.mp3"}]}];
+const CDN="https://verses.quran.com/",WBW="https://audio.qurancdn.com/";
+const COL=["--v1","--v2","--v3","--v4","--v5","--v6","--v7"];
+const $=id=>document.getElementById(id);
+let cur=0,lvl=0,mode="listen",rep=false,playing=false,auto=false,sel=-1,peek=new Set(),got=new Set();
+try{JSON.parse(localStorage.getItem("fatiha-stars")||"[]").forEach(x=>got.add(x));const c=+localStorage.getItem("fatiha-v");if(c>=1&&c<=7)cur=c-1}catch(e){}
+const save=()=>{try{localStorage.setItem("fatiha-stars",JSON.stringify([...got]));localStorage.setItem("fatiha-v",cur+1)}catch(e){}};
+const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const audio=new Audio();audio.preload="auto";
+function hidden(i,n){if(mode!=="memo"||lvl===0)return false;if(lvl===2)return true;return i%2===1}
+function render(){
+ const v=D[cur];
+ $("card").style.background=`var(${COL[cur]})`;
+ $("emo").textContent=v.e;$("num").textContent="Verset "+v.n+" sur 7";
+ $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${hidden(i)?" hid":""}${peek.has(i)?" peek":""}${i===sel?" sel":""}" data-i="${i}">${esc(w.a)}</button>`).join(" ")+` <span style="color:var(--red);font-family:Amiri,serif;font-size:.7em">﴿${AD(v.n)}﴾</span>`;
+ $("tl").innerHTML=v.w.map(w=>`<span>${esc(w.t)}</span>`).join("");
+ $("kid").textContent=v.k;$("tr").textContent=v.fr;$("trl").href="https://quran.com/1/"+v.n;
+ $("prev").disabled=cur===0;$("next").disabled=cur===6;
+ $("stars").innerHTML=D.map((x,i)=>`<button class="${got.has(i+1)?"got":""}${i===cur?" cur":""}" data-s="${i}" aria-label="Verset ${i+1}${got.has(i+1)?", appris":""}">⭐</button>`).join("");
+ $("know").textContent=got.has(v.n)?"✅ Je le connais !":"⭐ Je le connais !";
+ $("play").textContent=playing?"⏸ Pause":"▶ Écouter";
+}
+function go(i){stop();cur=Math.max(0,Math.min(6,i));sel=-1;peek.clear();$("bub").innerHTML="";save();render()}
+let left=0;
+function playVerse(){const v=D[cur];audio.src=CDN+v.au;audio.currentTime=0;audio.play().catch(()=>{});playing=true;render()}
+function stop(){audio.pause();playing=false;left=0;lit(-1)}
+function lit(k){document.querySelectorAll("#ar .w").forEach((b,i)=>b.classList.toggle("lit",i===k))}
+audio.addEventListener("timeupdate",()=>{if(!audio.src.startsWith(CDN))return;const ms=audio.currentTime*1000;const s=D[cur].seg.find(x=>ms>=x[1]&&ms<x[2]+10);lit(s?s[0]:-1)});
+audio.addEventListener("ended",()=>{lit(-1);if(!audio.src.startsWith(CDN)){return}
+ if(left>0){left--;setTimeout(playVerse,700);return}
+ playing=false;render()});
+$("play").onclick=()=>{if(playing){stop();render();return}left=rep?2:0;playVerse()};
+$("rep").onclick=()=>{rep=!rep;$("rep").classList.toggle("on",rep);$("rep").setAttribute("aria-pressed",rep)};
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+$("stars").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.s)};
+$("ar").onclick=e=>{const b=e.target.closest(".w");if(!b)return;const i=+b.dataset.i,w=D[cur].w[i];
+ if(b.classList.contains("hid")&&!peek.has(i)){peek.add(i)}
+ stop();sel=i;render();audio.src=WBW+w.au;audio.play().catch(()=>{});
+ $("bub").innerHTML=`<div class="in"><b>${esc(w.f)}</b><small>${esc(w.t)} · ${esc(w.s)}</small></div>`};
+function setMode(m){mode=m;document.body.classList.toggle("m-memo",m==="memo");$("mListen").classList.toggle("on",m==="listen");$("mMemo").classList.toggle("on",m==="memo");peek.clear();sel=-1;$("bub").innerHTML="";render()}
+$("mListen").onclick=()=>setMode("listen");$("mMemo").onclick=()=>setMode("memo");
+$("lv").onclick=e=>{const b=e.target.closest("button");if(!b)return;lvl=+b.dataset.l;peek.clear();document.querySelectorAll("#lv button").forEach(x=>x.classList.toggle("on",x===b));render()};
+$("know").onclick=()=>{const n=D[cur].n;if(got.has(n))got.delete(n);else got.add(n);save();render();if(got.size===7&&got.has(n))$("party").classList.add("on");else if(got.has(n)&&cur<6)setTimeout(()=>go(cur+1),500)};
+$("pclose").onclick=()=>$("party").classList.remove("on");
+let x0=null;$("card").addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+$("card").addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>70)go(cur+(dx>0?1:-1))});
+render();
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("../sw.js",{scope:"../",updateViaCache:"none"}).then(r=>r.update());let rl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl){rl=false;location.reload()}})}</script>
+</body></html>
