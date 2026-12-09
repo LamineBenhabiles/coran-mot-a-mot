@@ -33,6 +33,7 @@ self.SIGNES = {
   "۟": ["۟", "Petit rond : la lettre qui le porte s'écrit mais ne se prononce pas."],
   "۠": ["۠", "Zéro ovale : la lettre ne se prononce que si l'on s'arrête sur ce mot (ex. أنا : « ana » en continuant)."],
   "ۢ": ["ۢ", "Petit م : le n (ن ou tanwîn) se prononce m, car un ب suit."],
+  "ۭ": ["ۭ", "Petit م sous le tanwîn : le son « n » ne se prononce pas clairement. Il se fond dans la lettre qui suit ou se cache ; devant un ب, il se prononce m."],
   "ۥ": ["ۥ", "Petit و : on prolonge le son « hû » du pronom."],
   "ۦ": ["ۦ", "Petit ي : on prolonge le son « hî » du pronom."],
   "ۧ": ["ۧ", "Petit ي : une lettre ي qui ne s'écrit pas en entier, mais se prononce."],
@@ -42,7 +43,8 @@ self.SIGNES = {
   "۬": ["۬", "Tas-hîl : la deuxième hamza se prononce adoucie, entre hamza et alif."],
 };
 self.signesTexte = function (h) {
-  return h.replace(/(^|\s)([ۖ-ۜ۞۩])(?=\s|$)/g, '$1<span class="sg">$2</span>');
+  return h.replace(/(^|\s)([ۖ-ۜ۞۩])(?=\s|$)/g, '$1<span class="sg">$2</span>')
+          .replace(/[\u06E2\u06ED]/g, '<span class="sg">$&</span>');
 };
 self.signesFiche = function (a) {
   const vus = [];
