@@ -8,6 +8,7 @@
 <script src="../assets/couleurs.js"></script>
 <script src="../assets/juz.js"></script>
 <script src="../assets/lecture.js"></script>
+<script src="../assets/decoupage.js"></script>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
@@ -147,6 +148,7 @@ function close(){$("sheet").classList.remove("open");$("scrim").classList.remove
 function word(i){
  sel=i;render();const v=D[cur],w=v.w[i];
  let h=`<div class="big${w.c?" c-"+w.c:""}">${self.signesTexte?signesTexte(esc(w.a)):esc(w.a)}</div><div class="translit">${esc(w.t||"")}</div><div class="fr">${esc(w.f)}</div>${w.c&&self.COULEURS&&COULEURS[w.c]?`<div style="text-align:center"><span class="tag${COULEURS[w.c].souligne?" u":""}" style="background:var(${COULEURS[w.c].var})">${esc(COULEURS[w.c].nom)}</span></div>`:""}`;
+ h+=self.decoupageFiche?decoupageFiche(w.a,w.r):"";
  if(w.r){
   const o=(occ[w.r]||[]).filter(([a,b])=>!(a===cur&&b===i));
   h+=`<div class="row"><div class="lab">Racine</div><div class="root">${esc([...w.r].join(" "))}</div><div class="rm">Idée de base : ${esc(RM[w.r]||"")}</div><a class="tout" href="../racine.html?r=${encodeURIComponent(w.r)}">Voir cette racine dans tout le Coran ›</a></div>`;

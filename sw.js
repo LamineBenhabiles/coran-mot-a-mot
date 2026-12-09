@@ -1,10 +1,10 @@
 // Permet au site de marcher sans internet une fois ouvert une première fois.
 // Changer ce numéro à chaque mise à jour du site.
-const VERSION="2026-12-09-212";
+const VERSION="2026-12-09-213";
 importScripts("sourates.js?v=" + VERSION);
 const CACHE = "mot-a-mot-" + VERSION;
 const FILES = [
-  "./", "index.html", "sourates.js", "manifest.webmanifest", "assets/fonts.css", "assets/couleurs.css", "assets/couleurs.js", "assets/juz.js", "assets/lecture.js", "racine.html",
+  "./", "index.html", "sourates.js", "manifest.webmanifest", "assets/fonts.css", "assets/couleurs.css", "assets/couleurs.js", "assets/juz.js", "assets/lecture.js", "assets/decoupage.js", "racine.html",
   "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/maskable-512.png", "assets/icons/apple-touch-icon.png",
   "assets/fonts/amiri-1bb63954.woff2",
   "assets/fonts/amiri-2130cd5d.woff2",
