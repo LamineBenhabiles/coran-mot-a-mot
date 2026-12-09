@@ -31,17 +31,17 @@ h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;co
 .mk .t b,.md .t b{color:var(--ink)}.mk:hover,.mk:focus-visible{outline:2px solid var(--mk);outline-offset:1px}.md:hover,.md:focus-visible{outline:2px solid var(--md);outline-offset:1px}
 html:not(.sans-couleurs) .part[data-pt]{border-inline-start:5px solid var(--ptc)}
 .part[data-pt="0"]{--ptc:light-dark(#b8902a,#d9b65a)}.part[data-pt="1"]{--ptc:light-dark(#b0486a,#e08aa5)}.part[data-pt="2"]{--ptc:light-dark(#a8743f,#d9a66e)}.part[data-pt="3"]{--ptc:light-dark(#6f8f7a,#9cc0a7)}.part[data-pt="4"]{--ptc:light-dark(#5b7a99,#93b3d3)}
-.vj{position:relative;margin:0 0 18px;border-radius:20px;padding:2px;background:linear-gradient(120deg,#8a6a10,#f7e08a,#fffbe9,#d4af37,#b8860b,#fff6c8,#c9a227);background-size:300% 300%;animation:vjb 6s ease-in-out infinite;box-shadow:0 14px 40px -16px rgba(184,134,11,.7);cursor:pointer}
-.vj .in{position:relative;overflow:hidden;border-radius:18px;padding:16px 16px 14px;background:radial-gradient(120% 90% at 50% 0%,light-dark(#fffdf3,#2a2210) 0%,light-dark(#fbf0cf,#1a150a) 100%)}
+.vj{position:relative;margin:0 0 14px;border-radius:16px;padding:2px;background:linear-gradient(120deg,#8a6a10,#f7e08a,#fffbe9,#d4af37,#b8860b,#fff6c8,#c9a227);background-size:300% 300%;animation:vjb 6s ease-in-out infinite;box-shadow:0 14px 40px -16px rgba(184,134,11,.7);cursor:pointer}
+.vj .in{position:relative;overflow:hidden;border-radius:14px;padding:9px 14px 8px;background:radial-gradient(120% 90% at 50% 0%,light-dark(#fffdf3,#2a2210) 0%,light-dark(#fbf0cf,#1a150a) 100%)}
 .vj .in::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:vjs 4.5s ease-in-out infinite;pointer-events:none}
-.vj .t{display:flex;align-items:center;gap:8px;font:600 13px Literata,serif;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#8a6a10,#e9c75a)}
-.vj .t span{flex:1}.vj .t i{font-style:normal;font:400 12px Literata,serif;letter-spacing:0;text-transform:none;opacity:.8}
-.vj .a{direction:rtl;text-align:center;font:400 calc(26px * var(--tx,1))/2.1 "Amiri Quran",Amiri,serif;margin:8px 0 6px;color:light-dark(#3b2c05,#f6e7b8)}
+.vj .t{display:flex;align-items:center;gap:6px;font:600 11px Literata,serif;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#8a6a10,#e9c75a)}
+.vj .t span{flex:1}.vj .t i{font-style:normal;font:400 11px Literata,serif;letter-spacing:0;text-transform:none;opacity:.8}
+.vj .a{direction:rtl;text-align:center;font:400 calc(21px * var(--tx,1))/1.95 "Amiri Quran",Amiri,serif;margin:2px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:light-dark(#3b2c05,#f6e7b8)}
 .vj .a b{font-weight:400;background:linear-gradient(90deg,light-dark(#7a5a05,#b8860b),light-dark(#c9a227,#f7e08a),light-dark(#8a6a10,#d4af37),light-dark(#d9b23a,#fff3c4),light-dark(#7a5a05,#b8860b));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vjb 3s linear infinite}
 .vj .f{text-align:center;font-size:15px;line-height:1.55;color:light-dark(#4f3d0c,#e9dcb5)}
 .vj .r{text-align:center;margin-top:8px;font-size:13px;color:light-dark(#8a6a10,#d9b65a)}
 .vj .dm{position:absolute;font-size:14px;color:light-dark(#d4af37,#fff);text-shadow:0 0 6px #f7e08a,0 0 12px #d4af37;animation:vjd 2.6s ease-in-out infinite;pointer-events:none}
-.vj details{margin-top:6px;font-size:12px;color:light-dark(#8a6a10,#d9b65a);text-align:center}.vj details p{margin:4px 0 0}
+.vj:not(.ouvert) .f,.vj:not(.ouvert) .r,.vj:not(.ouvert) details{display:none}.vj.ouvert .a{display:block;-webkit-line-clamp:unset;margin:4px 0 6px}.vj .r{cursor:pointer}.vj details{margin-top:6px;font-size:12px;color:light-dark(#8a6a10,#d9b65a);text-align:center}.vj details p{margin:4px 0 0}
 @keyframes vjb{50%{background-position:100% 50%}}@keyframes vjs{60%,100%{transform:translateX(120%)}}@keyframes vjd{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 .top{display:none!important}
 main{position:relative}
@@ -169,9 +169,9 @@ const nom=n=>CHAPITRES[n-1][1];
 fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
  const x=L[((j*37)%L.length+L.length)%L.length],[s,v,h,ws,fr]=x,e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
  const el=document.getElementById("vjour");
- el.innerHTML=`<div class="vj" role="link" tabindex="0"><div class="in"><div class="t">✦ <span>Verset du jour</span><i>${d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}</i></div><div class="a">${ws.map((w,i)=>h.includes(i)?"<b>"+e(w)+"</b>":e(w)).join(" ")}</div><div class="f">${e(fr)}</div><div class="r">${e(CHAPITRES[s-1][1])} · ${s}:${v} ›</div><details><summary>Comment il est choisi</summary><p>Chaque jour, un verset de la liste « Bonne nouvelle » qui contient un mot de la racine ر ح م (Ar-Raḥmân, Ar-Raḥîm, la miséricorde), sans mot d'avertissement ni de châtiment. ${L.length} versets tournent.</p></details></div>`+
+ el.innerHTML=`<div class="vj" role="link" tabindex="0"><div class="in"><div class="t">✦ <span>Verset du jour</span><i>${s}:${v} · touche pour lire</i></div><div class="a">${ws.map((w,i)=>h.includes(i)?"<b>"+e(w)+"</b>":e(w)).join(" ")}</div><div class="f">${e(fr)}</div><div class="r">Lire dans ${e(CHAPITRES[s-1][1])} · ${s}:${v} ›</div><details><summary>Comment il est choisi</summary><p>Chaque jour, un verset de la liste « Bonne nouvelle » qui contient un mot de la racine ر ح م (Ar-Raḥmân, Ar-Raḥîm, la miséricorde), sans mot d'avertissement ni de châtiment. ${L.length} versets tournent.</p></details></div>`+
   [[8,12],[88,18],[20,82],[92,74],[50,6]].map((p,k)=>`<span class="dm" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${k*.5}s">✦</span>`).join("")+`</div>`;
- el.querySelector(".vj").addEventListener("click",ev=>{if(ev.target.closest("details"))return;const P=DISPO[s];if(P)lecture.ouvrir(s,v,P.page+(s===1?"#lire":""))});
+ const vj=el.querySelector(".vj"),ti=vj.querySelector(".t i");vj.addEventListener("click",ev=>{if(ev.target.closest("details"))return;if(ev.target.closest(".r")){const P=DISPO[s];if(P)lecture.ouvrir(s,v,P.page+(s===1?"#lire":""));return}const o=vj.classList.toggle("ouvert");ti.textContent=o?d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):`${s}:${v} · touche pour lire`});
 }).catch(()=>{});
 document.getElementById("parts").innerHTML=
  part("L'Ouverture","La Fâtiha, qui ouvre le Livre.",[1],false)+
