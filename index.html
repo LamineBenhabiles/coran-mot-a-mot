@@ -108,8 +108,8 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 const DISPO=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const LIEU="MDDDDMMDDMMMDMMMMMMMMDMDMMMMMMMMDMMMMMMMMMMMMMDDDMMMMMDMDDDDDDDDDDMMMMMMMMMDMMMMMMMMMMMMMMMMMMMMMDDMMMMMMMMMMDMMMM"; // M = mecquoise, D = médinoise (classement de quran.com)
 const grp=n=>GROUPES.filter(g=>g.n.includes(n)).map(g=>` · <span class="grp">${g.ar}</span>`).join("");
-const tile=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M";
- const inner=`<span class="num">${num}</span><span class="t"><b>${d?d.fr:nom}</b><small>${mk?"Mecquoise":"Médinoise"} · ${v} versets${grp(n)}</small></span><span class="ar">${ar}</span>`;
+const tile=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M";const h1=lecture.position(n,1).h,h2=lecture.position(n,v).h,hz=`<span class="tgh jz"><span class="tg"><i>حزب</i><b>${h1===h2?h1:h2===h1+1?h1+"</b></span><span class=\"tg\"><i>حزب</i><b>"+h2:h1+"–"+h2}</b></span></span>`;
+ const inner=`<span class="num">${num}</span><span class="t"><b>${d?d.fr:nom}</b><small>${mk?"Mecquoise":"Médinoise"} · ${v} versets${grp(n)}${hz}</small></span><span class="ar">${ar}</span>`;
  return d?`<li data-n="${n}"><a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}" aria-expanded="false">${inner}</a><div class="fs" hidden></div></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
 const part=(titre,desc,nums,open)=>{const mk=nums.filter(n=>LIEU[n-1]==="M").length,md=nums.length-mk;
  const pt=nums[0]===1?0:nums[0]<=9?1:nums[0]<=17?2:nums[0]<=49?3:4;

@@ -49,6 +49,11 @@
     ".jz{text-align:center;color:var(--mut);font-size:13px;margin:4px 0 8px}" +
     ".jz b.deb{display:block;margin-top:6px;color:var(--red);font-weight:600}" +
     ".jz .tgs{display:inline-flex;gap:6px;direction:ltr}" +
+    ".jz.haut{position:absolute;top:13px;inset-inline-start:58px;margin:0;z-index:3}" +
+    ".jz.haut .tg{min-width:32px;height:36px;padding:0 4px}" +
+    ".jz .tg.deb{background:var(--red);border-color:var(--red)}.jz .tg.deb b,.jz .tg.deb i{color:var(--card)}" +
+    ".tgh.jz{display:inline-flex;gap:4px;direction:ltr;margin:0 0 0 6px;vertical-align:1px}.tgh.jz .tg{min-width:0;height:auto;padding:2px 6px;flex-direction:row;gap:4px;border-radius:6px}.tgh.jz .tg i{margin:0;font-size:11px}.tgh.jz .tg b{font-size:12px}" +
+    "html.sans-reperes .tgh{display:none}" +
     ".jz .tg{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 6px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:9px;background:color-mix(in srgb,var(--red) 6%,transparent);line-height:1}" +
     ".jz .tg i{font:normal 10px/1 Amiri,serif;color:var(--mut);margin-bottom:2px}" +
     ".jz .tg b{font:600 15px/1 Literata,serif;color:var(--red)}" +
@@ -109,14 +114,15 @@
       if (lus.charAt(p.i) !== "1") { lus = lus.slice(0, p.i) + "1" + lus.slice(p.i + 1); set("lus", lus); }
       set("dernier", s + ":" + v);
       var el = document.getElementById("jz");
-      if (!el) { var vn = document.querySelector(".vnum"); if (vn) { el = document.createElement("div"); el.id = "jz"; el.className = "jz"; vn.after(el); } }
+      if (!el) { var pg = document.getElementById("page"), vn = document.querySelector(".vnum"); el = document.createElement("div"); el.id = "jz"; el.className = "jz"; if (pg) { el.classList.add("haut"); pg.appendChild(el); } else if (vn) vn.after(el); else el = null; }
       if (el) {
         var ar = function (n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
-        var txt = '<span class="tg" title="Juz’ ' + p.j + '"><i>جزء</i><b>' + p.j + '</b></span>' +
-          '<span class="tg" title="Ḥizb ' + p.h + (p.q ? " · " + Q[p.q] : "") + '"><i>حزب</i><b>' + p.h + '</b><s style="--q:' + (p.q * 25) + '%" aria-hidden="true"></s></span>';
+        var dj = p.debut && p.r % 8 === 0, dh = p.debut && !dj;
+        var txt = '<span class="tg' + (dj ? " deb" : "") + '" title="Juz’ ' + p.j + (dj ? " : début" : "") + '"><i>جزء</i><b>' + p.j + '</b></span>' +
+          '<span class="tg' + (dh ? " deb" : "") + '" title="Ḥizb ' + p.h + (p.q ? " · " + Q[p.q] : "") + (dh ? " : début" : "") + '"><i>حزب</i><b>' + p.h + '</b><s style="--q:' + (p.q * 25) + '%" aria-hidden="true"></s></span>';
         var deb = "";
         if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
-        el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb ? '<b class="deb">' + deb + "</b>" : "");
+        el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb && !el.classList.contains("haut") ? '<b class="deb">' + deb + "</b>" : "");
       }
       if (!reperes()) return;
       if (!avantJ && fini(J)) toast("✓ Juz’ " + p.j + " lu en entier");
