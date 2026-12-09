@@ -96,6 +96,7 @@ h2{font-size:19px;margin:6px 0 4px}
 .ecoute[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card)}
 .suite{color:var(--mut)}
 .flip:not(.inv) .face.dos,.flip.inv .face:not(.dos){max-height:0;overflow:hidden;padding-top:0;padding-bottom:0}
+.tout{display:inline-block;margin-top:8px;color:var(--red);font-size:14px}
 </style></head><body>
 <a class="home" href="../">‹ Toutes les sourates</a>
 <header><h1>Sourate At-Tawba <span>التوبة</span></h1><div class="sub">9 · 129 versets</div></header>
@@ -148,7 +149,7 @@ function word(i){
  let h=`<div class="big${w.c?" c-"+w.c:""}">${self.signesTexte?signesTexte(esc(w.a)):esc(w.a)}</div><div class="translit">${esc(w.t||"")}</div><div class="fr">${esc(w.f)}</div>${w.c&&self.COULEURS&&COULEURS[w.c]?`<div style="text-align:center"><span class="tag${COULEURS[w.c].souligne?" u":""}" style="background:var(${COULEURS[w.c].var})">${esc(COULEURS[w.c].nom)}</span></div>`:""}`;
  if(w.r){
   const o=(occ[w.r]||[]).filter(([a,b])=>!(a===cur&&b===i));
-  h+=`<div class="row"><div class="lab">Racine</div><div class="root">${esc([...w.r].join(" "))}</div><div class="rm">Idée de base : ${esc(RM[w.r]||"")}</div></div>`;
+  h+=`<div class="row"><div class="lab">Racine</div><div class="root">${esc([...w.r].join(" "))}</div><div class="rm">Idée de base : ${esc(RM[w.r]||"")}</div><a class="tout" href="../racine.html?r=${encodeURIComponent(w.r)}">Voir cette racine dans tout le Coran ›</a></div>`;
   h+=`<div class="row"><div class="lab">Signification</div><p class="sense">${esc(w.s)}</p><p class="arm">${esc(w.m)}</p></div>`;
   if(o.length)h+=`<div class="row"><div class="lab">Même racine ailleurs dans la sourate (${o.length})</div><div class="occ">${o.map(([a,b])=>`<button data-v="${a}" data-w="${b}"><i>${esc(D[a].w[b].a)}</i> · v. ${a+1}</button>`).join("")}</div></div>`;
  }else{

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Racine · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/lecture.js"></script>
+<link rel="icon" href="assets/icons/icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:20px 18px 40px}
+a.home{color:var(--mut);text-decoration:none;font-size:14px}
+h1{margin:18px 0 10px;font:400 44px/2 Amiri,serif;color:var(--red);text-align:center;direction:rtl;word-spacing:.3em}
+.idee{text-align:center;color:var(--mut);margin:0 0 4px}
+.cpt{text-align:center;font-size:14px;margin:0 0 18px}
+h2{font-size:15px;font-weight:600;margin:22px 0 8px}
+.formes{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
+.formes span{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 8px;direction:ltr;font-size:13px;color:var(--mut)}
+.formes b{font:400 19px/1.9 "Amiri Quran",Amiri,serif;color:var(--ink);margin-inline-end:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 8px}
+summary{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:baseline;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b{flex:1;font-weight:600;font-size:15px}summary small{color:var(--mut);font-size:13px}
+.oc{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:8px 14px;cursor:pointer;font:14px Literata,serif}
+.oc .v{color:var(--red);font-size:13px;min-width:3.5em}.oc i{flex:1;font-style:normal;color:var(--mut)}
+.oc .a{font:400 22px "Amiri Quran",Amiri,serif;color:var(--ink)}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+</style></head><body><main>
+<a class="home" href="./">‹ Toutes les sourates</a>
+<div id="c"><p class="idee">Chargement…</p></div>
+<p class="note">Relevé de tous les mots rangés sous cette racine dans le site, sourate par sourate. Touche un verset pour l'ouvrir.</p>
+</main>
+<script src="sourates.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const r=new URLSearchParams(location.search).get("r")||"";
+const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+fetch("racines/"+encodeURIComponent(r)+".json").then(x=>{if(!x.ok)throw 0;return x.json()}).then(R=>{
+ document.title="Racine "+[...R.r].join(" ")+" · Le Coran mot à mot";
+ const parS={},formes={};
+ R.o.forEach(o=>{(parS[o[0]]=parS[o[0]]||[]).push(o);const k=o[3].replace(/[ً-ٰٟۖ-ۭ\s]/g,"");(formes[k]=formes[k]||{a:o[3],n:0}).n++});
+ const nS=Object.keys(parS).length,F=Object.values(formes).sort((a,b)=>b.n-a.n);
+ let h=`<h1>${esc([...R.r].join(" "))}</h1><p class="idee">Idée de base : ${esc(R.i)}</p><p class="cpt"><b>${R.o.length}</b> mot${R.o.length>1?"s":""} dans <b>${nS}</b> sourate${nS>1?"s":""} · ${F.length} forme${F.length>1?"s":""}</p>`;
+ h+=`<h2>Les formes</h2><div class="formes">${F.slice(0,24).map(f=>`<span><b>${esc(f.a)}</b>×${f.n}</span>`).join("")}${F.length>24?`<span>… et ${F.length-24} autres</span>`:""}</div>`;
+ h+=`<h2>Sourate par sourate</h2>`+Object.keys(parS).map(Number).sort((a,b)=>a-b).map(s=>{const L=parS[s],p=P[s];
+  return `<details${nS<=3?" open":""}><summary><b>${s}. ${esc(p?p.fr:"")}</b><small>${L.length}</small></summary>${L.map(o=>`<button class="oc" data-s="${s}" data-v="${o[1]}"><span class="v">v. ${o[1]}</span><span class="a">${esc(o[3])}</span><i>${esc(o[4])}</i></button>`).join("")}</details>`}).join("");
+ document.getElementById("c").innerHTML=h;
+}).catch(()=>{document.getElementById("c").innerHTML='<p class="idee">Racine introuvable.</p>'});
+document.addEventListener("click",e=>{const b=e.target.closest(".oc");if(b){const s=+b.dataset.s;lecture.ouvrir(s,+b.dataset.v,P[s].page+(s===1?"#lire":""))}});
+</script>
+</body></html>
