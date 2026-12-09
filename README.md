@@ -15,7 +15,7 @@ Il s'installe sur l'écran d'accueil du téléphone comme une appli et marche sa
 
 ```
 index.html            page d'accueil, liste des sourates
-sourates.js           la liste des sourates (et le numéro de version)
+sourates.js           sourates disponibles, liste des 114 sourates, division des Compagnons, numéro de version
 sourates/             une page par sourate (050-qaf.html, …)
 assets/fonts/         polices Amiri, Amiri Quran et Literata (copiées pour marcher hors ligne)
 assets/icons/         icônes de l'appli

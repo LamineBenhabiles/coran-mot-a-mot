@@ -13,33 +13,60 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mot à mot">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
 h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
 h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;margin-top:4px}
 .lead{color:var(--mut);margin:10px 0 26px}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-a.s{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px -20px rgba(60,30,10,.35)}
-a.s:hover,a.s:focus-visible{border-color:var(--red);outline:none}
-.num{flex:none;width:42px;height:42px;border-radius:99px;border:1px solid var(--red);color:var(--red);display:grid;place-items:center;font-weight:600;font-size:14px}
-.t{flex:1}.t b{display:block;font-size:18px}.t small{color:var(--mut)}
-.ar{font-family:Amiri,serif;font-size:28px;color:var(--red)}
-.note{margin-top:30px;color:var(--mut);font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 18px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:99px;margin-inline-end:6px;vertical-align:0}
+.dot-ok{background:var(--ok)}.dot-wip{background:var(--red)}
+.part{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
+.part summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
+.part summary::-webkit-details-marker{display:none}
+.part summary h2{margin:0;font-size:18px;font-weight:600;flex:1}
+.part summary small{color:var(--mut);font-size:13px}
+.part summary::after{content:"›";color:var(--mut);transform:rotate(90deg);transition:transform .2s}
+.part:not([open]) summary::after{transform:none}
+.part p.desc{margin:-6px 16px 10px;color:var(--mut);font-size:13px}
+ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.s{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid;text-decoration:none;color:inherit;font-size:14px;line-height:1.25}
+.s .num{flex:none;font-weight:600;font-size:12px;min-width:24px}
+.s .t{flex:1}.s .t small{display:block;font-size:11px;opacity:.8}
+.s .ar{font-family:Amiri,serif;font-size:21px;white-space:nowrap}
+.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.ok:hover,.ok:focus-visible{outline:2px solid var(--ok);outline-offset:1px}
+.ok .t b{color:var(--ink)}
+.wip{border-color:var(--wipline);background:var(--wipbg);color:var(--red)}
+.wip .t b{color:var(--ink);font-weight:400;opacity:.75}
+.note{margin-top:26px;color:var(--mut);font-size:13px}
 .note a{color:var(--red)}
 #inst{display:none;margin-top:18px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--red);background:none;color:var(--red);font:600 15px Literata,serif;cursor:pointer}
 </style></head><body>
 <main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<p class="lead">Choisis une sourate. Touche un mot pour voir sa traduction, sa racine et une explication simple.</p>
-<ul id="list"></ul>
+<p class="lead">Les sourates sont rangées selon la division des Compagnons : 3, 5, 7, 9, 11, 13, puis le Mufassal. Touche une sourate en vert pour la lire mot à mot.</p>
+<div class="legend"><span><i class="dot-ok"></i>Disponible</span><span><i class="dot-wip"></i>En cours de préparation</span></div>
+<div id="parts"></div>
 <button id="inst">Installer sur l'écran d'accueil</button>
 <p class="note">Texte arabe : <a href="https://quran.com">quran.com</a>. Le mot à mot en français et les explications sont une aide à la compréhension, en cours de relecture.</p>
+<p class="note">Division : hadith d'Aws ibn Hudhayfa, qui demanda aux Compagnons comment ils divisaient le Coran. Ils répondirent : « Trois, cinq, sept, neuf, onze, treize, et le Mufassal en une seule partie. » Rapporté par Ibn Mâjah et Ahmad.</p>
 </main>
 <script src="sourates.js"></script>
 <script>
-document.getElementById("list").innerHTML=SOURATES.map(s=>`<li><a class="s" href="${s.page}"><span class="num">${s.n}</span><span class="t"><b>${s.fr}</b><small>${s.versets} versets</small></span><span class="ar">${s.ar}</span></a></li>`).join("");
+const DISPO=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+const tile=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n];
+ const inner=`<span class="num">${num}</span><span class="t"><b>${d?d.fr:nom}</b><small>${d?"Disponible":"En cours"} · ${v} versets</small></span><span class="ar">${ar}</span>`;
+ return d?`<li><a class="s ok" href="${d.page}">${inner}</a></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
+const part=(titre,desc,nums,open)=>{const ok=nums.filter(n=>DISPO[n]).length;
+ return `<details class="part"${open?" open":""}><summary><h2>${titre}</h2><small>${ok} / ${nums.length} disponibles</small></summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(tile).join("")}</ul></details>`};
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const nom=n=>CHAPITRES[n-1][1];
+document.getElementById("parts").innerHTML=
+ part("L'Ouverture","La Fâtiha, qui ouvre le Livre.",[1],false)+
+ PARTIES.map((p,i)=>part(`${i+1}. ${p.titre}`,`${p.a-p.de+1} sourates, de ${nom(p.de)} (${p.de}) à ${nom(p.a)} (${p.a}).`,range(p.de,p.a),range(p.de,p.a).some(n=>DISPO[n]))).join("");
 let ev;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;inst.style.display="block"});
 inst.onclick=()=>{if(ev){ev.prompt();ev=null;inst.style.display="none"}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
