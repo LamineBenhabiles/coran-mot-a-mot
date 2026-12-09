@@ -21,7 +21,8 @@
 .cc{max-width:720px;margin:0 auto 8px;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--mut)}
 .cc button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;font:13px Literata,serif;cursor:pointer}
 .cc button[aria-pressed=true]{border-color:var(--ink)}
-.legende[hidden]{display:none}
+.legende[hidden]{display:flex}
+#ccLeg{display:none!important}
 html.sans-couleurs .w[class*=" c-"],html.sans-couleurs .big[class*=" c-"]{color:inherit;text-decoration:none}
 html.sans-couleurs .w.on{color:var(--red)}
 html.sans-couleurs .legende,html.sans-couleurs #ccLeg,html.sans-couleurs .tag{display:none}
