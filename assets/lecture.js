@@ -39,8 +39,9 @@
 
   var css = document.createElement("style");
   css.textContent =
+    "html:root{--line:light-dark(#cbb899,#5b4b3c)}" +
     ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}" +
-    ":root[data-theme=soir]{color-scheme:dark;--bg:#140e09;--card:#1d150e;--ink:#cdb68f;--mut:#8f7a5c;--red:#c07a55;--line:#33261a;--hi:#3a2616;--pt-f:#1d150e;--c-allah:#8ea0b8;--c-personne:#a993b5;--c-paradis:#8fa983;--c-enfer:#c98d60;--c-jour:#bfa168;--c-signe:#7fa39c}" +
+    ":root[data-theme=soir]{color-scheme:dark;--bg:#140e09;--card:#1d150e;--ink:#cdb68f;--mut:#8f7a5c;--red:#c07a55;--line:#4d3a27;--hi:#3a2616;--pt-f:#1d150e;--c-allah:#8ea0b8;--c-personne:#a993b5;--c-paradis:#8fa983;--c-enfer:#c98d60;--c-jour:#bfa168;--c-signe:#7fa39c}" +
     ":root[data-theme=soir] body{background:#140e09}" +
     ".arx{font-family:Amiri,serif;font-weight:400;color:var(--red);margin-inline-start:6px;letter-spacing:0;text-transform:none}nav.onglets a{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}nav.onglets a small{font:400 12px/1.3 Amiri,serif;opacity:.85}#rg .rond small{display:block;font:400 12px Amiri,serif;color:var(--mut)}#rg .lg span .arx{font-size:.95em}" +
     "nav.bar button,nav.bar a{white-space:nowrap}" +
@@ -52,11 +53,11 @@
     ":root[data-theme=soir] #ar .w.al:not(.on),:root[data-theme=soir] #sheet .big.al{background-image:linear-gradient(170deg,#c9a65a,#d8bd7e,#b08a3e);filter:none}" +
     ":root[data-theme=soir] #ar .w.rh{text-shadow:none;color:#c98f9c}" +
     // Thème « Djohra » : mauve clair
-    ":root[data-theme=djohra]{color-scheme:light;--bg:#c9a5df;--card:#eadaf5;--ink:#2a1236;--mut:#664876;--red:#8e2477;--line:#b88fd3;--pt-f:#eadaf5}" +
+    ":root[data-theme=djohra]{color-scheme:light;--bg:#c9a5df;--card:#eadaf5;--ink:#2a1236;--mut:#664876;--red:#8e2477;--line:#9466b8;--pt-f:#eadaf5}" +
     ":root[data-theme=djohra] body{background:radial-gradient(120% 60% at 50% -5%,#a877c9 0%,#bf98d9 45%,#c9a5df 80%) fixed,#c9a5df}" +
     ":root[data-theme=djohra] .page,:root[data-theme=djohra] .part,:root[data-theme=djohra] details.so,:root[data-theme=djohra] .fv,:root[data-theme=djohra] .jauge,:root[data-theme=djohra] .choix button{background:linear-gradient(165deg,#f1e4f9,#dfc6ee);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 28px -16px rgba(80,20,110,.55)}" +
     ":root[data-theme=djohra] h1,:root[data-theme=djohra] h2{color:#43165c}" +
-    ":root[data-theme=kenzy]{color-scheme:dark;--bg:#050203;--card:#170809;--ink:#f6e9ea;--mut:#c98b8f;--red:#ff4d55;--line:#3d1418;--pt-f:#170809}" +
+    ":root[data-theme=kenzy]{color-scheme:dark;--bg:#050203;--card:#170809;--ink:#f6e9ea;--mut:#c98b8f;--red:#ff4d55;--line:#6b222a;--pt-f:#170809}" +
     ":root[data-theme=kenzy] body{background:radial-gradient(120% 60% at 50% 105%,#7a0f16 0%,#3a0509 38%,#050203 75%) fixed,#050203}" +
     ":root[data-theme=kenzy] .page,:root[data-theme=kenzy] .part,:root[data-theme=kenzy] details.so,:root[data-theme=kenzy] .fv,:root[data-theme=kenzy] .jauge,:root[data-theme=kenzy] .choix button,:root[data-theme=kenzy] .carte .page{background:linear-gradient(160deg,#2a0b0e,#120506);box-shadow:inset 0 1px 0 rgba(255,90,90,.18),0 12px 30px -16px rgba(255,40,50,.35)}" +
     ":root[data-theme=kenzy] h1,:root[data-theme=kenzy] h2{text-shadow:0 0 18px rgba(255,60,70,.35)}" +
