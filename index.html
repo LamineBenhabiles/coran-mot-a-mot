@@ -118,6 +118,7 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .fs{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;margin:-6px 2px 4px;padding:14px 14px 10px;background:var(--card);font-size:15px}
 .fs .fiche{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.fs .fiche span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--mut)}
 .fs p{margin:0 0 10px}.fs h3{font-size:14px;margin:14px 0 6px;color:var(--mut);font-weight:600}
+.fs details.dp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:2px 12px;margin:6px 0}.fs details.dp summary::-webkit-details-marker{display:none}.fs details.dp summary::after{content:"›";color:var(--mut);font:22px/1 Literata,serif;transform:rotate(90deg);transition:transform .2s}.fs details.dp[open] summary::after{transform:rotate(-90deg)}.fs details.dp summary h3{margin:8px 0}.fs details.dp h3 small{font-weight:400;color:var(--mut)}.fs details.dp[open] summary{margin-bottom:8px}
 .fs ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .fs ol button{width:100%;text-align:left;border:1px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:10px 12px;font:14px/1.45 Literata,serif;cursor:pointer}.fs ol button b{display:block;color:var(--red)}
 .fs ol button .pa{display:block;text-align:right;font:18px/1.6 Amiri,serif;color:var(--ink);margin-top:2px}
@@ -199,7 +200,7 @@ let tTap=null,nTap=0;
 document.getElementById("parts").addEventListener("click",e=>{
  const lb=e.target.closest(".fs .lire");if(lb){e.preventDefault();entrer(+lb.closest("li[data-n]").dataset.n,+lb.dataset.v);return}
  const iv=e.target.closest(".fs [data-iv]");if(iv){entrer(+iv.closest("li[data-n]").dataset.n,+iv.dataset.iv+1);return}
- const fs=e.target.closest(".fs");if(fs&&!e.target.closest("button,a")){const li=fs.closest("li[data-n]");fs.hidden=true;li.classList.remove("ouv");li.querySelector("a.s").setAttribute("aria-expanded","false");return}
+ const fs=e.target.closest(".fs");if(fs&&!e.target.closest("button,a,summary")){const li=fs.closest("li[data-n]");fs.hidden=true;li.classList.remove("ouv");li.querySelector("a.s").setAttribute("aria-expanded","false");return}
  const a=e.target.closest("a.s");if(!a)return;e.preventDefault();
  const li=a.closest("li[data-n]"),n=+li.dataset.n;
  if(tTap&&nTap===n){clearTimeout(tTap);tTap=null;entrer(n,1);return}
