@@ -84,6 +84,9 @@
     "#felic .fa{font:700 40px/1.35 Amiri,serif;margin:8px 0 2px;background:linear-gradient(175deg,#fff6d6 10%,#f3d77a 50%,#e0b83e 90%);-webkit-background-clip:text;background-clip:text;color:transparent}" +
     "#felic .ff{font:600 17px Literata,serif;letter-spacing:.02em}" +
     "#felic .fb{font:24px/1.5 Amiri,serif;color:#ffe9a6;margin:10px 0 14px}" +
+    "#felic.fkhatm .fc{max-width:380px;padding:30px 20px 22px;background:radial-gradient(130% 100% at 50% 0%,#c99a1c,#7d5508 55%,#3d2803);box-shadow:0 0 0 6px rgba(240,207,110,.25),0 30px 80px -10px rgba(0,0,0,.7)}#felic.fkhatm .fa{font-size:46px}#felic.fkhatm .orn .hc{width:84px;height:76px;background:linear-gradient(#ff5c86,#c2134a)}" +
+    "#felic .pluie{position:fixed;inset:0;overflow:hidden;pointer-events:none}#felic .pluie i{position:absolute;top:-40px;width:calc(20px * var(--s));height:calc(18px * var(--s));animation:kpl linear infinite}#felic .pluie i.hc{background:#ff4d7d}#felic .pluie i.po{border-radius:50%;width:calc(10px * var(--s));height:calc(10px * var(--s));background:radial-gradient(circle at 35% 30%,#fff6c8,#e2b740 55%,#9c7412)}" +
+    "@keyframes kpl{to{transform:translateY(110vh) rotate(260deg)}}" +
     "#felic .seg{display:grid;gap:3px;direction:rtl;margin:0 auto 10px;max-width:300px}#felic .seg.s60{grid-template-columns:repeat(15,1fr)}#felic .seg.s30{grid-template-columns:repeat(10,1fr)}" +
     "#felic .seg i{height:10px;border-radius:3px;background:rgba(255,240,200,.18)}#felic .seg i.ok{background:#f3d77a}#felic .seg i.ici{background:#fff6d6;box-shadow:0 0 8px #fff2b8}" +
     "#felic .fp{font:15px Literata,serif;color:#f5e3b0}#felic .fp b{font-size:20px;color:#fff6d6}#felic .fp .arx{color:#ffe9a6}" +
@@ -185,7 +188,21 @@
     d.addEventListener("click", function () { d.classList.remove("on"); setTimeout(function () { d.remove(); }, 350); });
   }
 
+  // Khatm : tout le Coran lu
+  function khatm() {
+    var o = document.getElementById("felic"); if (o) o.remove();
+    var pl = ""; for (var i = 0; i < 46; i++) { var g = i % 3 === 0; pl += '<i class="' + (g ? "po" : "hc") + '" style="--p:100%;left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 4).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 3).toFixed(2) + 's;--s:' + (0.7 + Math.random() * 0.9).toFixed(2) + '"></i>'; }
+    var d = document.createElement("div"); d.id = "felic"; d.className = "fkhatm"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Coran terminé");
+    d.innerHTML = '<div class="pluie" aria-hidden="true">' + pl + '</div><div class="fc"><div class="orn"><i class="hc big2" style="--p:100%"></i></div><div class="fa">ختمتَ القرآن</div><div class="ff frx">Tu as terminé le Coran</div>' +
+      '<div class="fb">تقبّل الله منك · بارك الله فيك</div><div class="fp" dir="ltr"><b>' + N + '</b> <span class="frx">versets</span> · <b>' + totalCoeurs() + '</b> ❤</div>' +
+      '<button type="button">Continuer <span class="arx">متابعة</span></button></div>';
+    document.body.appendChild(d);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
+    d.addEventListener("click", function () { d.classList.remove("on"); setTimeout(function () { d.remove(); }, 350); });
+  }
+
   self.lecture = {
+    khatm: khatm,
     coeurs: coeurs, totalCoeurs: totalCoeurs,
     lu: function (s, v) { return lus.charAt(idx(s, v)) === "1"; },
     hizb: hizb, juz: juz, pct: pct, fini: fini, compte: compte, position: position, RUB: RUB, total: N,
@@ -198,6 +215,7 @@
       var p = position(s, v), H = hizb(p.h), J = juz(p.j), avantH = fini(H), avantJ = fini(J);
       var PP = partsDe(s), Pi = -1; for (var q = 0; q < PP.length; q++) if (v >= PP[q][0] && v <= PP[q][1]) { Pi = q; break; }
       var SR = rng(s, 1, VC[s - 1]), avantS = fini(SR), PR = Pi >= 0 ? rng(s, PP[Pi][0], PP[Pi][1]) : null, avantP = PR ? fini(PR) : true;
+      var avantK = lus.indexOf("0") === -1;
       if (lus.charAt(p.i) !== "1") { lus = lus.slice(0, p.i) + "1" + lus.slice(p.i + 1); set("lus", lus); }
       set("dernier", s + ":" + v);
       var el = document.getElementById("jz");
@@ -211,6 +229,7 @@
         if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
         el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb && !el.classList.contains("haut") ? '<b class="deb">' + deb + "</b>" : "");
       }
+      if (!avantK && lus.indexOf("0") === -1) { set("khatm-vu", "1"); khatm(); return; }
       if (!avantS && fini(SR)) { feliciteSourate(s); return; }
       if (!avantP && fini(PR)) { var cc = coeurs(s); coeurPlus(s, PP[Pi], cc.k, cc.t); }
       if (!reperes()) return;
