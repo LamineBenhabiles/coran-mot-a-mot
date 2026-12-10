@@ -20,7 +20,6 @@
     clone.style.width = ar.clientWidth + "px"; clone.style.font = cs.font; clone.style.lineHeight = cs.lineHeight; clone.style.direction = "rtl"; clone.style.textAlign = cs.textAlign; clone.style.wordSpacing = cs.wordSpacing; clone.style.margin = "0"; clone.style.padding = "0";
     var hint = document.querySelector("#fAr .hint"), d = dispo();
     var H = d.h - d.pad - (hint ? hint.offsetHeight + 10 : 40) - 4;
-    if (typeof D !== "undefined" && D[0] && ws === D[0].w && self.ornerPour) { var o = self.ornerPour(numS(), 1); if (o) H -= o.offsetHeight + 8; }
     return { tient: function (a, b) { clone.textContent = ws.slice(a, b).map(function (x) { return x.a; }).join(" ") + " ﴿١٢٣﴾"; return clone.offsetHeight <= H - parseFloat(cs.marginTop) - parseFloat(cs.marginBottom); } };
   };
   var st = document.createElement("style");
@@ -90,7 +89,7 @@
   }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); nom(); orner(); if (nouv) { anime(); sajda(); rahman(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); nom(); if (nouv) { sajda(); rahman(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
   // grille « Aller au verset » : cases argentées pour ces versets
@@ -215,70 +214,6 @@
   }
   
 
-
-
-  // ---- embellissement de la page de lecture : cadre de mushaf, bandeau enluminé, basmala, rosaces, transition
-  var BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"; // texte de 1:1 sur quran.com, sans changement
-  (function () {
-    var u = function (s) { return 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")'; };
-    var etoile = u("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='5' y='5' width='14' height='14'/><rect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/></svg>");
-    var rosace = u("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='none' stroke='#000' stroke-width='1.6'><rect x='8' y='8' width='24' height='24' rx='1'/><rect x='8' y='8' width='24' height='24' rx='1' transform='rotate(45 20 20)'/><circle cx='20' cy='20' r='11.5'/></g><g fill='#000'><circle cx='20' cy='1.8' r='1.6'/><circle cx='20' cy='38.2' r='1.6'/><circle cx='1.8' cy='20' r='1.6'/><circle cx='38.2' cy='20' r='1.6'/></g></svg>");
-    var coins = etoile + " top left/14px no-repeat," + etoile + " top right/14px no-repeat," + etoile + " bottom left/14px no-repeat," + etoile + " bottom right/14px no-repeat";
-    var st = document.createElement("style");
-    st.textContent =
-      /* cadre de mushaf : double filet doré et étoiles aux coins */
-      ".carte .page{position:relative}" +
-      ".carte .page::before{content:'';position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--or,#a07418) 60%,transparent);border-radius:13px;outline:1px solid color-mix(in srgb,var(--or,#a07418) 30%,transparent);outline-offset:-5px;pointer-events:none}" +
-      ".carte .page::after{content:'';position:absolute;inset:4px;background:var(--or,#a07418);-webkit-mask:" + coins + ";mask:" + coins + ";opacity:.85;pointer-events:none}" +
-      /* bandeau enluminé et basmala (verset 1) */
-      "#orn{margin:2px 4px 6px;text-align:center}#orn[hidden]{display:none}" +
-      "#orn .bd{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:2px 42px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--or,#a07418) 80%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--or,#a07418) 16%,var(--card)),color-mix(in srgb,var(--or,#a07418) 6%,var(--card)));box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px color-mix(in srgb,var(--or,#a07418) 40%,transparent)}" +
-      "#orn .bd::before,#orn .bd::after{content:'';position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;background:var(--or,#a07418);-webkit-mask:" + etoile + " center/contain no-repeat;mask:" + etoile + " center/contain no-repeat}#orn .bd::before{left:12px}#orn .bd::after{right:12px}" +
-      "#orn .bd b{font:700 24px/1.25 Amiri,serif;background:linear-gradient(180deg,#e6c56e,#b8862b 60%,#8a5f1a);-webkit-background-clip:text;background-clip:text;color:transparent}" +
-      "#orn .bd small{font:400 15px Amiri,serif;color:var(--mut)}" +
-      "#orn .bs{display:block;direction:rtl;font:400 calc(clamp(22px,6vw,28px) * var(--tx,1))/1.75 'Amiri Quran',Amiri,serif;color:var(--ink);margin:4px 0 0}" +
-      ":root[data-theme=kaaba] #orn .bs{color:#e2c063}" +
-      /* numéro de verset en rosace */
-      "#ar .end .ros{position:relative;display:inline-grid;place-items:center;width:1.45em;height:1.45em;vertical-align:middle;font:700 .62em/1 Amiri,serif;color:var(--red);margin:0 .1em}" +
-      "#ar .end .ros::before{content:'';position:absolute;inset:0;background:var(--or,#a07418);-webkit-mask:" + rosace + " center/contain no-repeat;mask:" + rosace + " center/contain no-repeat}" +
-      "#ar .end{padding:0 2px}" +
-      /* transition douce d'un verset à l'autre */
-      "#ar.vin,#orn.vin{animation:arIn .3s ease-out}@keyframes arIn{from{opacity:0;transform:translateY(5px)}}";
-    (document.head || document.documentElement).appendChild(st);
-  })();
-  function numS() { var m = location.pathname.match(/(\d{3})-[^\/]*$/); return m ? +m[1] : S; }
-  self.ornerPour = function (s, v) {
-    var fa = document.getElementById("fAr"), ar = document.getElementById("ar"); if (!fa || !ar) return null;
-    var o = document.getElementById("orn");
-    if (!o) { o = document.createElement("div"); o.id = "orn"; o.hidden = true; fa.insertBefore(o, ar); }
-    if (v !== 1) { o.hidden = true; return null; }
-    if (o.dataset.s !== String(s)) {
-      var N2 = (self.NOMSS && NOMSS[s]) || ["", ""], n = (typeof D !== "undefined" && D.length) || 0;
-      o.innerHTML = '<div class="bd"><b>سورة ' + N2[1] + '</b><small>' + (n ? "آياتها " + arN(n) : "") + '</small></div>' + (s !== 1 && s !== 9 ? '<span class="bs">' + BASMALA + '</span>' : "");
-      o.dataset.s = s;
-    }
-    o.hidden = false; return o;
-  };
-  function orner() { self.ornerPour(S || numS(), V); }
-  function rosaces() {
-    var e = document.querySelector("#ar .end");
-    if (e && !e.querySelector(".ros")) { var m = e.textContent.match(/[٠-٩]+/); if (m) e.innerHTML = '<i class="ros">' + m[0] + '</i>'; }
-    ajuste();
-  }
-  // si la carte dépasse la barre du bas (premier verset avec bandeau et basmala), l'arabe est un peu réduit (22 px au moins)
-  function ajuste() {
-    var ar = document.getElementById("ar"), pg = document.getElementById("page"), nav = document.querySelector("nav.bar"); if (!ar || !pg || !nav) return;
-    ar.style.removeProperty("font-size"); var orn = document.getElementById("orn"); if (orn) orn.style.marginBottom = "";
-    if (!orn || orn.hidden) return;
-    var trop = function () { return pg.getBoundingClientRect().bottom > nav.getBoundingClientRect().top - 4; };
-    var fs = parseFloat(getComputedStyle(ar).fontSize), k = 0;
-    while (trop() && fs > 22 && k++ < 12) { fs -= 2; ar.style.setProperty("font-size", fs + "px", "important"); }
-  }
-  function anime() { ["ar", "orn"].forEach(function (id) { var x = document.getElementById(id); if (!x) return; x.classList.remove("vin"); void x.offsetWidth; x.classList.add("vin"); }); }
-  document.addEventListener("DOMContentLoaded", function () {
-    var ar = document.getElementById("ar"); if (!ar) return;
-    new MutationObserver(rosaces).observe(ar, { childList: true }); rosaces();
-  });
 
   // ---- attestation de lecture et défi (seulement si tous les versets de la sourate sont lus)
   function nonLus(s) { var n = (typeof D !== "undefined" && D.length) || 0, r = []; if (!self.lecture || !lecture.lu) return r; for (var v = 1; v <= n; v++) if (!lecture.lu(s, v)) r.push(v); return r; }
