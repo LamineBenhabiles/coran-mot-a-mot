@@ -13,7 +13,7 @@
   }
   self.MESURE = function (ws) {
     var ar = document.getElementById("ar"), pg = document.getElementById("page"); if (!ar || !pg || !ar.clientWidth) return null;
-    if (!clone) { clone = document.createElement("div"); clone.className = ar.className; clone.setAttribute("aria-hidden", "true"); clone.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;height:auto"; clone.id = "mesure-ar"; document.body.appendChild(clone); }
+    if (!clone) { clone = document.createElement("div"); clone.className = ar.className; clone.setAttribute("aria-hidden", "true"); clone.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;z-index:-1;left:0;top:0;height:auto"; clone.id = "mesure-ar"; document.body.appendChild(clone); }
     var cs = getComputedStyle(ar);
     clone.style.width = ar.clientWidth + "px"; clone.style.font = cs.font; clone.style.lineHeight = cs.lineHeight; clone.style.direction = "rtl"; clone.style.textAlign = cs.textAlign; clone.style.wordSpacing = cs.wordSpacing; clone.style.margin = "0"; clone.style.padding = "0";
     var hint = document.querySelector("#fAr .hint"), d = dispo();

@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/couleurs.css">
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
-<script src="assets/lecture.js"></script>
+<script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -86,7 +86,7 @@ function ouvrir(id,scroll=true){
   <details class="reg"><summary>Comment ce thème est fait</summary><p>Sont retenus : ${reg}.</p>${t.suite?`<p>${t.suite} verset${t.suite>1?"s":""} marqué${t.suite>1?"s":""} « suite du passage » ne contien${t.suite>1?"nent":"t"} aucun de ces mots : ${t.suite>1?"ils sont":"il est"} rattaché${t.suite>1?"s":""} au verset précédent de la même sourate (ou au suivant s'il ouvre la sourate), pour que chaque verset du Coran soit dans au moins un thème.</p>`:""}<p>${t.nmots} forme${t.nmots>1?"s":""} différente${t.nmots>1?"s":""}${t.nmots>60?", dont les 60 plus fréquentes":""} :</p><div class="mots">${t.mots.map(m=>`<span><b>${esc(m[0])}</b>×${m[1]}</span>`).join("")}</div></details>`+
   `<div class="vl"></div><div class="plus"></div>`;
   const L=[...t.v].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),vl=th.querySelector(".vl"),plus=th.querySelector(".plus");let k=0;
-  const carte=x=>`<button class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")} <b class="arx">${esc(P[x[0]]?P[x[0]].ar:"")}</b></span><span class="tg r">Verset ${x[1]} · <b class="arx">آية</b></span>${x[5]?'<i class="su">suite du passage</i>':""}</span><span class="a">${x[3].map((w,i)=>x[2].includes(i)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(x[4])}</span></button>`;
+  const carte=x=>`<button class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")} <b class="arx">${esc(P[x[0]]?P[x[0]].ar:"")}</b></span><span class="tg r"><span class="frx">Verset ${x[1]}</span><span class="dx"> · </span><b class="arx">آية<span class="arn"> ${x[1]}</span></b></span>${x[5]?'<i class="su">suite du passage</i>':""}</span><span class="a">${x[3].map((w,i)=>x[2].includes(i)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(x[4])}</span></button>`;
   const suite=()=>{vl.insertAdjacentHTML("beforeend",L.slice(k,k+40).map(carte).join(""));k+=40;if(k>=L.length){plus.remove();removeEventListener("scroll",verif)}};
   const verif=()=>{if(plus.isConnected&&plus.getBoundingClientRect().top<innerHeight+600)suite()};
   plus.innerHTML='<button class="lplus">Voir plus</button>';plus.onclick=suite;suite();addEventListener("scroll",verif,{passive:true});
