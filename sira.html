@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La vie du Prophète · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
+.tit{margin:4px 0 2px;font-size:22px;font-weight:600;line-height:1.3}
+.tit .tar{font-size:1.2em}
+.sous{color:var(--mut);font-size:15px;margin:0 0 14px}
+.tar{display:block;font:400 1.15em/1.5 Amiri,serif;color:var(--red);margin:2px 0 0;text-align:start}
+#reprise:not(:empty){margin:0 0 14px}
+#reprise button{width:100%;text-align:start;border:1px solid color-mix(in srgb,var(--or) 75%,transparent);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:15px Literata,serif;cursor:pointer;display:flex;gap:8px;align-items:center}
+#reprise button b{flex:1;font-weight:600}#reprise button span{color:var(--red)}
+.part{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
+.part>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary h2{margin:0;font-size:18px;font-weight:600;flex:1;color:var(--ink)}
+.part>summary small{color:var(--mut);font-size:13px;white-space:nowrap}
+.part>summary::after{content:"›";color:var(--mut);transform:rotate(90deg);transition:transform .2s}
+.part:not([open])>summary::after{transform:none}
+.pi{margin:0 16px 12px;color:var(--mut);font-size:15px}
+.part .bt{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding:0 12px 12px}
+.part .bt button{font-family:Literata,Georgia,serif;text-align:start;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:58px}
+.part .bt button .no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px Literata,serif;color:var(--or);border:1.5px solid var(--or)}
+.part .bt button.lu .no{background:var(--or);color:var(--card)}
+.part .bt button .tx{flex:1;min-width:0}
+.part .bt button[aria-pressed=true]{outline:2px solid var(--red);outline-offset:1px}
+.etc:not(:empty){padding:0 12px 14px}
+.ret{margin:0 16px 14px;padding:10px 14px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--or) 70%,transparent);font-size:15.5px}
+.ret>b{display:block;font-size:13px;color:var(--or);margin-bottom:2px}
+/* une étape */
+.et{border-top:1px solid var(--line);padding-top:14px;scroll-margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.tg{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:1px 10px;color:var(--mut)}
+.tg.r{color:var(--red);border-color:var(--red)}
+.tags .x{margin-inline-start:auto;border:0;background:none;color:var(--mut);font:14px Literata,serif;cursor:pointer;padding:6px 0}
+.et h3{margin:0 0 10px;font-size:23px;line-height:1.25}
+.ess{background:color-mix(in srgb,var(--or) 12%,var(--card));border:1px solid color-mix(in srgb,var(--or) 55%,transparent);border-radius:14px;padding:12px 14px;font-size:17.5px;line-height:1.6;margin:0 0 14px}
+.lab{display:block;font-size:13px;font-weight:600;color:var(--or);margin-bottom:3px}
+.lab .arx{font-size:1.1em}
+.pt{padding:12px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:17px;line-height:1.65}
+.pt:last-child{border-bottom:0}
+.pt b{display:block;font-size:17px;margin-bottom:2px}
+.src{display:inline-block;font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin:0 0 4px;font-style:normal}
+.ref{border:0;background:none;color:var(--red);font:inherit;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;white-space:nowrap}
+h4{margin:18px 0 8px;font-size:15px;color:var(--mut);font-weight:600}
+.vs{display:block;width:100%;text-align:start;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;padding:10px 14px;margin:0 0 10px;cursor:pointer;font:15px/1.6 Literata,serif;scroll-margin-top:60px}
+.vs.flash{outline:2px solid var(--red)}
+.vs .hd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.vs .tg .arx{font-size:1.05em}
+.vs .a{display:block;direction:rtl;text-align:right;font:400 calc(25px * var(--tx,1))/2.1 "Amiri Quran",Amiri,serif;margin:2px 0}
+.vs .a i{font:13px Literata,serif;font-style:normal;color:var(--red);border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.vs .f{display:block;color:var(--mut);font-size:15.5px}
+.vs .f sup{color:var(--red);font-size:11px;margin-inline-end:2px}
+.vs .lien{display:block;color:var(--red);font-size:13px;margin-top:4px}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:14.5px Literata,serif;cursor:pointer;text-align:start;min-height:52px}
+.nav button.s{text-align:end}.nav button small{display:block;color:var(--mut);font-size:12.5px}
+.nav button:disabled{visibility:hidden}
+/* grandes dates */
+.dl{list-style:none;margin:0;padding:0 12px 12px}
+.dl li button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:start;border:0;border-inline-start:2px solid color-mix(in srgb,var(--or) 70%,transparent);background:none;color:var(--ink);padding:7px 10px;font:16px/1.4 Literata,serif;cursor:pointer;position:relative}
+.dl li button::before{content:"";position:absolute;inset-inline-start:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--or)}
+.dl li button b{flex:none;width:92px;color:var(--red);font-size:14px}
+.fin .pt b{font-size:16.5px}
+.saw{font-family:Amiri,serif;font-weight:400;color:var(--or);font-size:1.25em}
+.note{color:var(--mut);font-size:13.5px;margin-top:22px}
+html[data-langue=ar] .tar{display:block!important}
+html[data-langue=ar] :is(.sous,.pi,.ess,.pt,.ret,.vs .f,.note,.dl li button span,.nav button){direction:ltr;text-align:right}
+</style></head><body><main>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a class="on" href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
+<p class="tit"><span class="frx">La vie du Prophète <span style="white-space:nowrap">Muhammad <span class="saw">ﷺ</span></span></span> <b class="tar">السيرة النبوية</b></p>
+<p class="sous">De sa naissance à La Mecque, vers 570, à sa mort à Médine, en 632, étape par étape, avec les versets du Coran liés à chaque moment.</p>
+<div id="reprise"></div>
+<div id="liste"><p class="sous">Chargement…</p></div>
+<div class="note">
+<p><b>Les sources.</b> Chaque récit indique d'où il vient. <i>Bukhârî</i> et <i>Muslim</i> sont les recueils de hadiths les plus solides ; <i>Tirmidhî</i>, <i>Abû Dâwûd</i> et <i>Ahmad</i> sont d'autres recueils reconnus. <i>Sîra</i> désigne les biographies anciennes, surtout celle d'Ibn Ishâq : leur fond est connu, mais leurs détails, leurs chiffres et leurs dates sont moins sûrs. Beaucoup de dates sont approximatives (H = année de l'Hégire).</p>
+<p>Les versets sont affichés tels qu'ils sont écrits sur quran.com, avec la traduction de Hamidullah ; touche un verset pour le lire dans sa sourate. Les récits ont été rédigés de mémoire et n'ont pas été revérifiés dans les recueils.</p>
+</div>
+</main>
+<script src="sourates.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+const AN=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const lab=(fr,ar)=>`<span class="lab"><span class="frx">${fr}</span> <b class="arx">${ar}</b></span>`;
+let S=null,E=[],cur=0;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let LUES=new Set(get("sira-lues",[]));
+// références « 2:127 », « 105:1-5 », « (sourate 110) » rendues touchables
+const refs=t=>esc(t).replace(/\b(\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?\b/g,(m,s,a,b)=>P[+s]?`<button class="ref" data-s="${s}" data-v="${a}">${m}</button>`:m);
+fetch("sira/data.json").then(r=>r.json()).then(d=>{S=d;
+ d.parties.forEach((p,i)=>p.e.forEach(e=>{e.p_=i;E.push(e)}));
+ const dates=`<details class="part"><summary><h2>Les grandes dates <b class="tar">أهم التواريخ</b></h2><small>${d.dates.length} dates</small></summary><ul class="dl">${d.dates.map(x=>`<li><button data-e="${d.parties[x[2]].e[x[3]].n}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></button></li>`).join("")}</ul></details>`;
+ const parts=d.parties.map((p,i)=>`<details class="part" data-p="${i}"><summary><h2><span class="frx">${i+1}. ${esc(p.fr)}</span> <b class="tar">${esc(p.ar)}</b></h2><small>${esc(p.d)}</small></summary><p class="pi">${esc(p.i)}</p><div class="bt">${p.e.map(e=>`<button data-e="${e.n}" aria-pressed="false" class="${LUES.has(e.n)?"lu":""}"><span class="no">${e.n}</span><span class="tx">${esc(e.fr)} <b class="tar">${esc(e.ar)}</b></span><small>${esc(e.d)}</small></button>`).join("")}</div><section class="etc"></section>${p.r?`<div class="ret">${lab("À retenir","للتذكّر")}${refs(p.r)}${p.rv.length?" "+p.rv.map(r=>`<button class="ref" data-s="${r[0]}" data-v="${r[1]}">${r[0]}:${r[1]}${r[2]>r[1]?"-"+r[2]:""}</button>`).join(" "):""}</div>`:""}</details>`).join("");
+ const f=d.fin;
+ const fin=`<details class="part fin"><summary><h2>${esc(f.fr)} <b class="tar">${esc(f.ar)}</b></h2><small>${f.p.length} leçons</small></summary><div class="etc">${f.p.map(x=>`<div class="pt"><b>${esc(x[0])}</b>${refs(x[1])}</div>`).join("")}<h4>${lab("Les versets","الآيات")}</h4>${f.v.map(carte).join("")}</div></details>`;
+ document.getElementById("liste").innerHTML=dates+parts+fin;
+ const k=+get("sira-etape",0);
+ if(k)document.getElementById("reprise").innerHTML=`<button data-e="${k}"><span>›</span><b><span class="frx">Reprendre : étape ${k} · ${esc(E[k-1].fr)}</span> <b class="arx">متابعة: ${esc(E[k-1].ar)}</b></b></button>`;
+ const h=+location.hash.slice(1);if(h&&E[h-1]){ouvrir(h,false);document.getElementById("et").scrollIntoView({block:"start"})}
+});
+function carte(r){
+ const [s,a,b]=r,so=P[s],vs=[];for(let v=a;v<=b;v++)vs.push(v);
+ return `<button class="vs" data-s="${s}" data-v="${a}" data-b="${b}" id="v${s}-${a}"><span class="hd"><span class="tg">${s}. ${esc(so.fr)} <b class="arx">${esc(so.ar)}</b></span><span class="tg r"><span class="frx">Verset${b>a?"s":""} ${a}${b>a?"–"+b:""}</span><span class="dx"> · </span><b class="arx">${b>a?"الآيات":"آية"} ${AN(a)}${b>a?"–"+AN(b):""}</b></span></span><span class="a">${vs.map(v=>esc(S.versets[s+":"+v][0])+(b>a?` <i>${AN(v)}</i>`:"")).join(" ")}</span><span class="f">${vs.map(v=>(b>a?`<sup>${v}</sup>`:"")+esc(S.versets[s+":"+v][1])).join(" ")}</span><span class="lien">Lire dans la sourate › <b class="arx">اقرأ في السورة</b></span></button>`;
+}
+function ouvrir(n,scroll=true){
+ const e=E[n-1];if(!e)return;cur=n;put("sira-etape",n);LUES.add(n);put("sira-lues",[...LUES]);
+ document.getElementById("reprise").innerHTML="";
+ document.querySelectorAll(".etc").forEach(x=>{if(!x.closest(".fin"))x.innerHTML=""});
+ document.querySelectorAll(".bt button").forEach(b=>{b.setAttribute("aria-pressed",+b.dataset.e===n);if(+b.dataset.e===n)b.classList.add("lu")});
+ const part=document.querySelector(`.part[data-p="${e.p_}"]`);part.open=true;
+ const pr=E[n-2],sv=E[n];
+ part.querySelector(".etc").innerHTML=`<article class="et" id="et"><div class="tags"><span class="tg r"><span class="frx">Étape ${n}</span><span class="dx"> · </span><b class="arx">المرحلة ${AN(n)}</b></span><span class="tg">${esc(e.d)}</span><button class="x" id="ferme">Fermer ×</button></div>
+ <h3>${esc(e.fr)} <b class="tar">${esc(e.ar)}</b></h3>
+ <div class="ess">${lab("L'essentiel","الخلاصة")}${refs(e.e)}</div>
+ ${(e.p||[]).map(x=>`<div class="pt"><b>${esc(x[0])}</b>${x[1]?`<i class="src">${esc(x[1])}</i><br>`:""}${refs(x[2])}</div>`).join("")}
+ ${e.v.length?`<h4>${lab("Les versets du Coran","الآيات")}</h4>${e.v.map(carte).join("")}`:""}
+ <div class="nav"><button data-e="${n-1}" ${pr?"":"disabled"}><small>‹ <span class="frx">Étape précédente</span> <b class="arx">السابقة</b></small>${pr?esc(pr.fr):""}</button><button class="s" data-e="${n+1}" ${sv?"":"disabled"}><small><span class="frx">Étape suivante</span> <b class="arx">التالية</b> ›</small>${sv?esc(sv.fr):""}</button></div></article>`;
+ history.replaceState(null,"","#"+n);
+ if(scroll)document.getElementById("et").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function fermer(){const b=document.querySelector('.bt button[aria-pressed="true"]');document.querySelectorAll(".etc").forEach(x=>{if(!x.closest(".fin"))x.innerHTML=""});document.querySelectorAll(".bt button").forEach(x=>x.setAttribute("aria-pressed","false"));history.replaceState(null,"","sira.html");if(b)b.scrollIntoView({block:"center"})}
+document.addEventListener("click",ev=>{
+ const r=ev.target.closest(".ref");
+ if(r){ev.stopPropagation();const s=+r.dataset.s,v=+r.dataset.v,box=r.closest(".et,.fin,.part");const c=box&&[...box.querySelectorAll(".vs")].find(x=>+x.dataset.s===s&&+x.dataset.v<=v&&v<=+x.dataset.b);
+  if(c){c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}else lecture.ouvrir(s,v,P[s].page+(s===1?"#lire":""));return}
+ const v=ev.target.closest(".vs");if(v){const s=+v.dataset.s;lecture.ouvrir(s,+v.dataset.v,P[s].page+(s===1?"#lire":""));return}
+ if(ev.target.closest("#ferme")){fermer();return}
+ const b=ev.target.closest("[data-e]");if(b&&!b.disabled){const n=+b.dataset.e;if(b.getAttribute("aria-pressed")==="true")fermer();else ouvrir(n)}
+});
+</script>
+</body></html>
