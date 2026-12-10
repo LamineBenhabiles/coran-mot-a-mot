@@ -46,7 +46,7 @@
     ".arx{font-family:Amiri,serif;font-weight:400;color:var(--red);margin-inline-start:6px;letter-spacing:0;text-transform:none}nav.onglets a{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}nav.onglets a small{font:400 12px/1.3 Amiri,serif;opacity:.85}#rg .rond small{display:block;font:400 12px Amiri,serif;color:var(--mut)}#rg .lg span .arx{font-size:.95em}" +
     "nav.bar button,nav.bar a{white-space:nowrap}" +
     "html[data-theme=soir][data-partie]{--pt-f:#1d150e}html[data-theme=soir][data-partie=\"0\"]{--pt-b:#7d6a3e}html[data-theme=soir][data-partie=\"1\"]{--pt-b:#7a5560}html[data-theme=soir][data-partie=\"2\"]{--pt-b:#7a5f44}html[data-theme=soir][data-partie=\"3\"]{--pt-b:#5f6e60}html[data-theme=soir][data-partie=\"4\"]{--pt-b:#5a6676}" +
-    ":root[data-theme=soir] .ar{font-size:calc(clamp(30px,8vw,42px) * var(--tx,1) * 1.15)!important;line-height:2.4}" +
+    ":root[data-theme=soir] .page .ar,:root[data-theme=soir] #ar{font-size:calc(clamp(30px,8vw,42px) * var(--tx,1) * 1.15)!important;line-height:2.4}" +
     ":root[data-theme=soir] *,:root[data-theme=soir] *::before,:root[data-theme=soir] *::after{animation:none!important;transition:none!important}" +
     ":root[data-theme=soir] .coeurs,:root[data-theme=soir] #fete,:root[data-theme=soir] #gcoeur{display:none!important}" +
     ":root[data-theme=soir] .vj{box-shadow:none}:root[data-theme=soir] .vj .in{background:#2a1d10}:root[data-theme=soir] .vj .a,:root[data-theme=soir] .vj .f{color:#cdb68f}" +
