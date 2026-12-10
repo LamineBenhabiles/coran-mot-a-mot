@@ -162,7 +162,7 @@ function word(i){
  open(h);
 }
 function grid(){
- open(`<h2>Aller au verset <span class="arx">الذهاب إلى آية</span></h2><div class="grid">${D.map((v,i)=>`<button data-g="${i}" class="${i===cur?"cur":seen.has(i+1)?"seen":""}${v.w.some(w=>w.a.includes("۩"))?" sj":""}"${v.w.some(w=>w.a.includes("۩"))?' title="Verset de prosternation"':""}>${i+1}${v.w.some(w=>w.a.includes("۩"))?'<i class="mihrab"></i>':""}</button>`).join("")}</div>`);
+ open(`<h2>Aller au verset <span class="arx">الذهاب إلى آية</span></h2><div class="grid">${D.map((v,i)=>`<button data-g="${i}" class="${i===cur?"cur":(seen.has(i+1)||(self.LU&&LU(i+1)))?"seen":""}${v.w.some(w=>w.a.includes("۩"))?" sj":""}"${v.w.some(w=>w.a.includes("۩"))?' title="Verset de prosternation"':""}>${i+1}${v.w.some(w=>w.a.includes("۩"))?'<i class="mihrab"></i>':""}</button>`).join("")}</div>`);;requestAnimationFrame(()=>{const c=document.querySelector("#sb .grid .cur");if(c)c.scrollIntoView({block:"center"})})
 }
 $("ecoute").onclick=()=>self.lecture&&lecture.ecouter(25,D[cur].n,$("ecoute"));
 {const f=$("flip");f.style.transition="none";retourner(!!(self.frDabord&&frDabord()));requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.transition=""))}

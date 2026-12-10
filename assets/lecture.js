@@ -186,6 +186,7 @@
 
   self.lecture = {
     coeurs: coeurs, totalCoeurs: totalCoeurs,
+    lu: function (s, v) { return lus.charAt(idx(s, v)) === "1"; },
     hizb: hizb, juz: juz, pct: pct, fini: fini, compte: compte, position: position, RUB: RUB, total: N,
     lus: function () { return compte([0, N]); },
     dernier: function () { var d = (get("dernier") || "").split(":"); return d.length === 2 ? { s: +d[0], v: +d[1] } : null; },

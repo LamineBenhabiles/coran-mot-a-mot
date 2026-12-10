@@ -3,6 +3,7 @@
   var get = function (k, d) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? d : x; } catch (e) { return d; } };
   var set = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   var S = 0, V = 0;
+  self.LU = function (v) { try { return !!S && lecture.lu(S, v); } catch (e) { return false; } };
   // mesure réelle : le morceau d'arabe tient-il sur la carte sans descendre ?
   var clone = null;
   function dispo() {
@@ -59,6 +60,7 @@
     "#bravo.x{opacity:1}#bravo div{background:var(--card);color:var(--ink);border-radius:22px;padding:24px 20px;text-align:center;max-width:340px;box-shadow:0 20px 60px -20px rgba(0,0,0,.5)}" +
     "#bravo b{display:block;font-size:26px;margin:6px 0}#bravo p{color:var(--mut);margin:6px 0 16px}" +
     "#bravo button{border:0;background:var(--red);color:var(--card);border-radius:14px;min-height:48px;padding:0 20px;font:600 16px Literata,serif;cursor:pointer;width:100%}" +
+    "#sb .grid button.seen{background:color-mix(in srgb,var(--mut) 30%,transparent);border-color:transparent;color:color-mix(in srgb,var(--ink) 70%,transparent)}#sb .grid button.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 35%,transparent)}" +
     "#sb .grid button.sj{border:2px solid #d4a73a;background:linear-gradient(160deg,#fff3c4,#f0cf6e 55%,#d4a73a);color:#4a3104;box-shadow:0 0 0 2px rgba(240,207,110,.25),0 4px 12px -4px rgba(180,130,20,.6)}#sb .grid button.sj .mihrab{display:block;margin:2px auto 0;font-size:15px}#sb .grid button.sj.cur{outline:3px solid var(--red);outline-offset:2px}" +
     "#bravo button.s{background:none;color:var(--mut);margin-top:6px;font-weight:400}";
   document.head.appendChild(st);
