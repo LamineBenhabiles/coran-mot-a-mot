@@ -40,7 +40,7 @@
     "@keyframes gc{25%{transform:translate(-50%,-50%) scale(1.1);opacity:1}60%{transform:translate(-50%,-50%) scale(.95);opacity:1}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}" +
     "body>header,main>header,header:has(h1){display:none}.vnum{display:none!important}#jz.haut{display:none!important}" +
     ".carte .page{padding-bottom:66px!important;padding-top:72px!important}" +
-    "#ligne{position:absolute;top:12px;left:12px;right:12px;z-index:3;display:flex;direction:rtl;justify-content:center;gap:6px;flex-wrap:wrap;pointer-events:none}" +
+    "#ligne{position:absolute;top:12px;left:12px;right:12px;z-index:3;display:flex;direction:rtl;justify-content:center;gap:6px;flex-wrap:wrap;cursor:pointer;-webkit-tap-highlight-color:transparent}#flip{cursor:pointer}" +
     "#ligne .tg{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:50px;padding:0 10px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:10px;background:color-mix(in srgb,var(--red) 6%,transparent);line-height:1;position:relative}" +
     "#ligne .tg i{font:normal 13px/1 Amiri,serif;color:var(--mut);margin-bottom:4px}#ligne .tg b{font:600 20px/1 Literata,serif;color:var(--red);white-space:nowrap}" +
     "#ligne .tg.so b{font:700 22px/1 Amiri,serif}#ligne .tg.vs{background:var(--red);border-color:var(--red)}#ligne .tg.vs b,#ligne .tg.vs i{color:var(--card)}" +
@@ -348,6 +348,8 @@
     sn.addEventListener("click", function (e) { e.stopPropagation(); if (self.lecture && S) lecture.ecouter(S, V, proxy); });
     c.appendChild(sn);
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
+    // un toucher sur les étiquettes du haut fait comme un toucher sur la carte (sur iPhone, sans cela, il pouvait « glisser » vers le lien « Toutes les sourates » juste au-dessus)
+    lg.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
     // si un morceau sans signe d'arrêt ne tient pas, on réduit un peu l'arabe (jamais sous 22 px) plutôt que de faire descendre
     var arE = document.getElementById("ar"), navE = document.querySelector("nav.bar"), ajuste = false;
     var ajuster = function () {
