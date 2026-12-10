@@ -88,6 +88,11 @@
     "#felic .fp{font:15px Literata,serif;color:#f5e3b0}#felic .fp b{font-size:20px;color:#fff6d6}#felic .fp .arx{color:#ffe9a6}" +
     "#felic button{margin-top:16px;min-height:46px;width:100%;border-radius:14px;border:1px solid #f0cf6e;background:rgba(255,240,200,.14);color:#fff6d6;font:600 16px Literata,serif;cursor:pointer}#felic button .arx{color:#ffe9a6}" +
     ":root[data-theme=soir] #felic,:root[data-theme=soir] #felic .fc{transition:none}" +
+    ".hc{display:inline-block;width:14px;height:13px;vertical-align:-1px;background:linear-gradient(to top,#e0245e var(--p,0%),color-mix(in srgb,var(--mut) 30%,transparent) var(--p,0%));-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5S3 16 1 10.2C-.6 5.6 2.6 1.2 7 1.2c2.3 0 3.8 1.2 5 2.9 1.2-1.7 2.7-2.9 5-2.9 4.4 0 7.6 4.4 6 9C21 16 12 21.5 12 21.5z'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5S3 16 1 10.2C-.6 5.6 2.6 1.2 7 1.2c2.3 0 3.8 1.2 5 2.9 1.2-1.7 2.7-2.9 5-2.9 4.4 0 7.6 4.4 6 9C21 16 12 21.5 12 21.5z'/%3E%3C/svg%3E\") center/contain no-repeat}" +
+    ".hc.or{background:linear-gradient(170deg,#fff3c4,#f0cf6e 45%,#c9961f)}.hc.big{width:34px;height:31px}.hc.big2{width:64px;height:58px}" +
+    "#cplus{position:fixed;left:50%;top:14px;z-index:58;display:flex;align-items:center;gap:12px;max-width:min(92vw,420px);padding:12px 16px;border-radius:18px;background:var(--card);color:var(--ink);border:1px solid #e0245e;box-shadow:0 14px 40px -12px rgba(224,36,94,.55);transform:translate(-50%,-150%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}#cplus.on{transform:translate(-50%,0)}#cplus b{display:block;font:600 15px Literata,serif;color:#e0245e}#cplus small{display:block;font-size:13px;color:var(--mut);margin-top:2px}#cplus .arx{color:#e0245e}#cplus .hc.big{flex:none;animation:hcpop .6s ease-out}#cplus small.arx{font-size:16px;margin:2px 0 0}#felic .stats{display:flex;justify-content:center;gap:28px;margin:2px 0 4px}#felic .stats div{display:flex;flex-direction:column;align-items:center}#felic .stats b{font:700 26px/1.1 Literata,serif;color:#fff6d6}#felic .stats small{display:block;font-size:13px;color:#f5e3b0;margin:0}#felic .stats .arx{font-size:16px;color:#ffe9a6}@keyframes hcpop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}" +
+    "#felic.fsour .crs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px auto 12px;max-width:300px}#felic.fsour .crs .hc{width:22px;height:20px;background:#ff8fb3}#felic.fsour .orn{margin-bottom:4px}" +
+    ":root[data-theme=soir] #cplus{transition:none}:root[data-theme=soir] #cplus .hc.big{animation:none}" +
     ".mihrab{display:inline-block;width:.85em;height:1.05em;background:currentColor;-webkit-mask:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2030%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%222.2%22%20r%3D%221.6%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%2029V14C2%208.5%207%205.5%2012%204C17%205.5%2022%208.5%2022%2014V29ZM6%2027V14.5C6%2011%209%209.2%2012%208C15%209.2%2018%2011%2018%2014.5V27Z%22/%3E%3Cpath%20d%3D%22M9.5%2027V17C9.5%2015.3%2010.6%2014.3%2012%2013.6C13.4%2014.3%2014.5%2015.3%2014.5%2017V27Z%22/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2030%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%222.2%22%20r%3D%221.6%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%2029V14C2%208.5%207%205.5%2012%204C17%205.5%2022%208.5%2022%2014V29ZM6%2027V14.5C6%2011%209%209.2%2012%208C15%209.2%2018%2011%2018%2014.5V27Z%22/%3E%3Cpath%20d%3D%22M9.5%2027V17C9.5%2015.3%2010.6%2014.3%2012%2013.6C13.4%2014.3%2014.5%2015.3%2014.5%2017V27Z%22/%3E%3C/svg%3E\") center/contain no-repeat;vertical-align:-.1em}" +
     ".toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:10px 16px;font:600 15px Literata,serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);max-width:90vw;text-align:center}" +
     ".toast.on{transform:translate(-50%,0)}";
@@ -132,6 +137,37 @@
     setTimeout(function () { d.classList.remove("on"); setTimeout(function () { d.remove(); }, 400); }, 3500);
   }
 
+  // ---- Progression par cœurs : chaque grande partie lue = un cœur ; sourate entière = cœur doré ----
+  function partsDe(s) { var P = self.PARTIESV && PARTIESV[s]; return P && P.length ? P : [[1, VC[s - 1] || 1, "", ""]]; }
+  function rng(s, a, b) { return [idx(s, a), idx(s, b) + 1]; }
+  function coeurs(s) {
+    var P = partsDe(s), k = 0; for (var i = 0; i < P.length; i++) if (fini(rng(s, P[i][0], P[i][1]))) k++;
+    var S = rng(s, 1, VC[s - 1]);
+    return { k: k, t: P.length, fini: fini(S), pct: Math.round(100 * compte(S) / (S[1] - S[0])) };
+  }
+  function totalCoeurs() { var t = 0; for (var s = 1; s <= VC.length; s++) t += coeurs(s).k; return t; }
+  function nomS(s) { return (self.NOMSS && NOMSS[s]) || ["Sourate " + s, ""]; }
+  function coeurPlus(s, P, k, t) {
+    var o = document.getElementById("cplus"); if (o) o.remove();
+    var d = document.createElement("div"); d.id = "cplus"; d.setAttribute("role", "status");
+    d.innerHTML = '<i class="hc big" style="--p:100%"></i><div><b dir="ltr">+1 ❤ · ' + k + ' / ' + t + '</b>' + (P[2] ? '<small class="frx">' + P[2].replace(/</g, "&lt;") + '</small><small class="arx" dir="rtl">' + (P[3] || "") + '</small>' : "") + '</div>';
+    document.body.appendChild(d);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
+    var fin = function () { d.classList.remove("on"); setTimeout(function () { d.remove(); }, 350); };
+    d.addEventListener("click", fin); setTimeout(fin, 3200);
+  }
+  function feliciteSourate(s) {
+    var c = coeurs(s), N2 = nomS(s), tot = totalCoeurs(), h = "";
+    for (var i = 0; i < c.t; i++) h += '<i class="hc" style="--p:100%"></i>';
+    var d = document.createElement("div"); d.id = "felic"; d.className = "fsour"; d.setAttribute("role", "dialog");
+    d.innerHTML = '<div class="fc"><div class="orn"><i class="hc or big2" style="--p:100%"></i></div><div class="fa">أتممتَ سورة ' + N2[1] + '</div><div class="ff frx">Sourate ' + N2[0] + ' lue en entier</div>' +
+      '<div class="fb">بارك الله فيك</div><div class="crs">' + h + '</div><div class="stats"><div><b>' + c.t + '</b><small class="frx">cœur' + (c.t > 1 ? "s" : "") + ' gagné' + (c.t > 1 ? "s" : "") + '</small><small class="arx">' + (c.t > 1 ? "قلوب" : "قلب") + '</small></div><div><b>' + tot + '</b><small class="frx">cœurs au total</small><small class="arx">المجموع</small></div></div>' +
+      '<button type="button">Continuer <span class="arx">متابعة</span></button></div>';
+    document.body.appendChild(d);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
+    d.addEventListener("click", function () { d.classList.remove("on"); setTimeout(function () { d.remove(); }, 350); });
+  }
+
   // Carte de félicitations quand un ḥizb ou un juz’ est lu en entier
   function felicite(t, n) {
     var ar = function (x) { return String(x).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
@@ -149,6 +185,7 @@
   }
 
   self.lecture = {
+    coeurs: coeurs, totalCoeurs: totalCoeurs,
     hizb: hizb, juz: juz, pct: pct, fini: fini, compte: compte, position: position, RUB: RUB, total: N,
     lus: function () { return compte([0, N]); },
     dernier: function () { var d = (get("dernier") || "").split(":"); return d.length === 2 ? { s: +d[0], v: +d[1] } : null; },
@@ -157,6 +194,8 @@
     vu: function (s, v) {
       if (!VC[s - 1] || v < 1 || v > VC[s - 1]) return;
       var p = position(s, v), H = hizb(p.h), J = juz(p.j), avantH = fini(H), avantJ = fini(J);
+      var PP = partsDe(s), Pi = -1; for (var q = 0; q < PP.length; q++) if (v >= PP[q][0] && v <= PP[q][1]) { Pi = q; break; }
+      var SR = rng(s, 1, VC[s - 1]), avantS = fini(SR), PR = Pi >= 0 ? rng(s, PP[Pi][0], PP[Pi][1]) : null, avantP = PR ? fini(PR) : true;
       if (lus.charAt(p.i) !== "1") { lus = lus.slice(0, p.i) + "1" + lus.slice(p.i + 1); set("lus", lus); }
       set("dernier", s + ":" + v);
       var el = document.getElementById("jz");
@@ -170,6 +209,8 @@
         if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
         el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb && !el.classList.contains("haut") ? '<b class="deb">' + deb + "</b>" : "");
       }
+      if (!avantS && fini(SR)) { feliciteSourate(s); return; }
+      if (!avantP && fini(PR)) { var cc = coeurs(s); coeurPlus(s, PP[Pi], cc.k, cc.t); }
       if (!reperes()) return;
       if (!avantJ && fini(J)) felicite("j", p.j);
       else if (!avantH && fini(H)) felicite("h", p.h);
