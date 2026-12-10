@@ -37,6 +37,7 @@
     "#ligne .tg{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:50px;padding:0 10px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:10px;background:color-mix(in srgb,var(--red) 6%,transparent);line-height:1;position:relative}" +
     "#ligne .tg i{font:normal 13px/1 Amiri,serif;color:var(--mut);margin-bottom:4px}#ligne .tg b{font:600 20px/1 Literata,serif;color:var(--red);white-space:nowrap}" +
     "#ligne .tg.so b{font:700 22px/1 Amiri,serif}#ligne .tg.vs{background:var(--red);border-color:var(--red)}#ligne .tg.vs b,#ligne .tg.vs i{color:var(--card)}" +
+    "#ligne .tg.cz{border-color:color-mix(in srgb,#e0245e 55%,transparent);background:color-mix(in srgb,#e0245e 7%,transparent)}#ligne .tg.cz i.hc{width:17px;height:16px;margin-bottom:5px;font:inherit}#ligne .tg.cz b{color:#e0245e;font-size:17px}#ligne .tg.cz.plein{background:#e0245e;border-color:#e0245e}#ligne .tg.cz.plein b{color:#fff}#ligne .tg.cz.plein i.hc{background:#fff}" +
     "#ligne .tg.deb{outline:2px solid var(--red);outline-offset:1px}" +
     "#ligne .tg s{position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--red) 60%,transparent);background:conic-gradient(var(--red) var(--q),var(--card) 0)}" +
     "html.sans-reperes #ligne .rp{display:none}" +
@@ -142,6 +143,7 @@
     } catch (e) {}
     h += '<span class="tg so" title="Sourate ' + S + '"><i>سورة ' + S + '</i><b>' + NOM + '</b></span>';
     h += '<span class="tg vs"><i>آية' + (part ? " · " + part : "") + '</i><b>' + V + '</b></span>';
+    try { var cz = lecture.coeurs(S); h += '<span class="tg cz' + (cz.fini ? " plein" : "") + '" title="' + cz.k + ' / ' + cz.t + ' cœurs"><i class="hc" style="--p:' + (cz.fini ? 100 : Math.round(100 * cz.k / cz.t)) + '%"></i><b>' + cz.k + '/' + cz.t + '</b></span>'; } catch (e) {}
     L.innerHTML = h;
   }
 
