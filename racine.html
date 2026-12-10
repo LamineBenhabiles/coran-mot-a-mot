@@ -12,9 +12,9 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:620px;margin:0 auto;padding:20px 18px 40px}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
 a.home{color:var(--mut);text-decoration:none;font-size:14px}
-h1{margin:18px 0 10px;font:400 44px/2 Amiri,serif;color:var(--red);text-align:center;direction:rtl;word-spacing:.3em}
+h1.rac{margin:18px 0 10px;font:400 44px/2 Amiri,serif;color:var(--red);text-align:center;direction:rtl;word-spacing:.3em}
 .idee{text-align:center;color:var(--mut);margin:0 0 4px}
 .cpt{text-align:center;font-size:14px;margin:0 0 18px}
 h2{font-size:15px;font-weight:600;margin:22px 0 8px}
@@ -29,8 +29,14 @@ summary b{flex:1;font-weight:600;font-size:15px}summary small{color:var(--mut);f
 .oc .v{color:var(--red);font-size:13px;min-width:3.5em}.oc i{flex:1;font-style:normal;color:var(--mut)}
 .oc .a{font:400 22px "Amiri Quran",Amiri,serif;color:var(--ink)}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
 </style></head><body><main>
-<a class="home" href="./">‹ Toutes les sourates</a>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
 <div id="c"><p class="idee">Chargement…</p></div>
 <p class="note">Relevé de tous les mots rangés sous cette racine dans le site, sourate par sourate. Touche un verset pour l'ouvrir.</p>
 </main>
@@ -44,7 +50,7 @@ fetch("racines/"+encodeURIComponent(r)+".json").then(x=>{if(!x.ok)throw 0;return
  const parS={},formes={};
  R.o.forEach(o=>{(parS[o[0]]=parS[o[0]]||[]).push(o);const k=o[3].replace(/[ً-ٰٟۖ-ۭ\s]/g,"");(formes[k]=formes[k]||{a:o[3],n:0}).n++});
  const nS=Object.keys(parS).length,F=Object.values(formes).sort((a,b)=>b.n-a.n);
- let h=`<h1>${esc([...R.r].join(" "))}</h1><p class="idee">Idée de base : ${esc(R.i)}</p><p class="cpt"><b>${R.o.length}</b> mot${R.o.length>1?"s":""} dans <b>${nS}</b> sourate${nS>1?"s":""} · ${F.length} forme${F.length>1?"s":""}</p>`;
+ let h=`<h1 class="rac">${esc([...R.r].join(" "))}</h1><p class="idee">Idée de base : ${esc(R.i)}</p><p class="cpt"><b>${R.o.length}</b> mot${R.o.length>1?"s":""} dans <b>${nS}</b> sourate${nS>1?"s":""} · ${F.length} forme${F.length>1?"s":""}</p>`;
  h+=`<h2>Les formes <span class="arx">الصيغ</span></h2><div class="formes">${F.slice(0,24).map(f=>`<span><b>${esc(f.a)}</b>×${f.n}</span>`).join("")}${F.length>24?`<span>… et ${F.length-24} autres</span>`:""}</div>`;
  h+=`<h2>Sourate par sourate <span class="arx">حسب السور</span></h2>`+Object.keys(parS).map(Number).sort((a,b)=>a-b).map(s=>{const L=parS[s],p=P[s];
   return `<details${nS<=3?" open":""}><summary><b>${s}. ${esc(p?p.fr:"")} <span class="arx">${esc(p?p.ar:"")}</span></b><small>${L.length}</small></summary>${L.map(o=>`<button class="oc" data-s="${s}" data-v="${o[1]}"><span class="v">v. ${o[1]}</span><span class="a">${esc(o[3])}</span><i>${esc(o[4])}</i></button>`).join("")}</details>`}).join("");

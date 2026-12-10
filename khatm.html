@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:620px;margin:0 auto;padding:22px 18px 40px;text-align:center}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px;text-align:center}main>h1,.onglets{text-align:left}
 .ret{display:block;text-align:left;color:var(--mut);text-decoration:none;font-size:14px;margin-bottom:6px}
 .kt b{display:block;font:700 38px/1.3 Amiri,serif;background:linear-gradient(90deg,#8a5f1a,#d4a54a,#f0d590,#d4a54a,#8a5f1a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kt span{display:block;font:600 12px Literata,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
@@ -27,8 +27,14 @@ svg{display:block;width:min(330px,86vw);margin:6px auto 0;-webkit-tap-highlight-
 .stats div{border:1px solid var(--line);border-radius:14px;padding:10px 8px;background:var(--card)}
 .stats b{display:block;font:700 24px/1.2 Literata,serif;color:#b8862b}.stats b.cr{color:#e0245e}.stats small{display:block;color:var(--mut);font-size:13px}.stats small.arx{font-family:Amiri,serif;font-size:15px}
 .expl{text-align:left;color:var(--mut);font-size:14px;line-height:1.6}.expl p.arx{text-align:right;direction:rtl;font:17px/1.8 Amiri,serif}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
 </style></head><body><main>
-<a class="ret" href="./">‹ <span class="frx">Accueil</span> <span class="arx">الرئيسية</span></a>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
 <div class="kt"><b class="arx">ختم القرآن</b><span class="frx">Terminer le Coran</span></div>
 <div id="vue"></div>
 <p class="aide"><span class="frx">Touche l'étoile pour voir ton avancée.</span> <span class="arx">المس النجمة لترى تقدّمك</span></p>
