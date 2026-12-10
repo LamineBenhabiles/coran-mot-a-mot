@@ -73,7 +73,7 @@
     "Les mots qui ont fait entrer le verset sont en": "الكلمات التي أدخلت الآية ملوّنة بـ", "ou en": "أو بـ",
     "Le Coran présente le Prophète comme": "يصف القرآن النبي بأنه",
     ", « annonciateur de bonne nouvelle et avertisseur ». Choisis ce que tu veux lire.": "، «مبشّرًا ونذيرًا». اختر ما تريد قراءته.",
-    "Les deux": "الاثنتان", "mot principal": "الكلمة الأساسية", "Racine": "الجذر", "· idée de base :": "", "🌿 La bonne nouvelle": "🌿 البشارة", "⚠️ L'avertissement": "⚠️ النذارة", "⚖️ Les deux ensemble": "⚖️ الاثنتان معًا", "Lire dans la sourate ›": "القراءة في السورة ›", "Tous les mots de cette racine ›": "كل كلمات هذا الجذر ›", "Connu ✓": "معروفة ✓", "Je connais": "أعرفها", "Racine introuvable.": "الجذر غير موجود.", "Clair": "فاتح", "Sombre": "داكن", "Soir": "ليلي", "Kenzy": "كنزي"
+    "Les deux": "الاثنتان", "mot principal": "الكلمة الأساسية", "Racine": "الجذر", "· idée de base :": "", "🌿 La bonne nouvelle": "🌿 البشارة", "⚠️ L'avertissement": "⚠️ النذارة", "⚖️ Les deux ensemble": "⚖️ الاثنتان معًا", "Lire dans la sourate ›": "القراءة في السورة ›", "Tous les mots de cette racine ›": "كل كلمات هذا الجذر ›", "Connu ✓": "معروفة ✓", "Je connais": "أعرفها", "Racine introuvable.": "الجذر غير موجود.", "Clair": "فاتح", "Sombre": "داكن", "Soir": "ليلي", "Kenzy": "كنزي", "Djohra": "جوهرة"
   };
   var N = function (n) { return String(n); };
   // Motifs (nombres)
