@@ -39,6 +39,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 <div id="vue"></div>
 <p class="aide"><span class="frx">Touche l'étoile pour voir ton avancée.</span> <span class="arx">المس النجمة لترى تقدّمك</span></p>
 <div class="stats" id="stats"></div>
+<div id="attk"></div>
 <div class="expl"><p class="frx">L'étoile s'illumine à mesure que tu lis : elle se remplit d'or, verset après verset. Autour, 30 points tournent comme au ṭawâf : un par juz’. Un point devient doré quand son juz’ est lu en entier. Au Ramadan, un juz’ par nuit, et le Coran est terminé. Chaque grande partie d'une sourate lue en entier donne aussi un cœur.</p>
 <p class="arx">تضيء النجمة كلما قرأت، فتمتلئ ذهبًا آيةً بعد آية. وحولها ثلاثون نقطة تدور كالطواف، لكل جزء نقطة، تصير ذهبية إذا أتممت الجزء. في رمضان: جزء كل ليلة، فتختم القرآن. وكل قسم من السورة تتمّه يعطيك قلبًا.</p></div>
 </main>
@@ -64,6 +65,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
  const S=V.querySelector("svg"),R=document.getElementById("ronde");let t0=0,pcT=0;
  S.querySelector(".etoile").addEventListener("click",()=>{S.classList.toggle("vpc");clearTimeout(pcT);if(S.classList.contains("vpc"))pcT=setTimeout(()=>S.classList.remove("vpc"),4000)});
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const b=ts=>{if(!t0)t0=ts;R.setAttribute("transform",`rotate(${(-(ts-t0)/1000*9)%360} 130 130)`);requestAnimationFrame(b)};requestAnimationFrame(b)}
+ document.getElementById("attk").innerHTML=lecture.boutonKhatm();
  if(lu>=N&&!localStorage.getItem("khatm-vu")){try{localStorage.setItem("khatm-vu","1")}catch(e){}lecture.khatm()}})();
 </script>
 </body></html>
