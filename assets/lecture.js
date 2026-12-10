@@ -37,21 +37,6 @@
   // Thème « Kenzy » (mode ado) : noir et rouge
   self.basculerKenzy = function () { if (kenzy()) { R.dataset.theme = get("theme-avant") || "dark"; } else { set("theme-avant", R.dataset.theme || (sombre() ? "dark" : "light")); R.dataset.theme = "kenzy"; } set("theme", R.dataset.theme); majTheme(); };
 
-
-  // ---- embellissement commun : motif géométrique en filigrane, transitions douces
-  (function () {
-    var u = function (s) { return 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")'; };
-    var motif = u("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><g fill='none' stroke='#000' stroke-width='1.1'><rect x='26' y='26' width='28' height='28'/><rect x='26' y='26' width='28' height='28' transform='rotate(45 40 40)'/><circle cx='40' cy='40' r='7'/><path d='M0 0L20 20M80 0L60 20M0 80L20 60M80 80L60 60M40 0V12M40 80V68M0 40H12M80 40H68'/></g></svg>");
-    var st = document.createElement("style");
-    st.textContent =
-      "body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--or,#a07418);-webkit-mask:" + motif + " 0 0/88px 88px repeat;mask:" + motif + " 0 0/88px 88px repeat;opacity:.055}" +
-      ":root[data-theme=dark] body::before,:root[data-theme=kenzy] body::before,:root[data-theme=kaaba] body::before{opacity:.08}:root[data-theme=soir] body::before{opacity:.045}:root[data-theme=djohra] body::before{background:#5a2477;opacity:.08}" +
-      "@media (prefers-color-scheme:dark){:root:not([data-theme]) body::before{opacity:.08}}" +
-      ".part>*:not(summary){animation:dvIn .28s ease-out}@keyframes dvIn{from{opacity:0;transform:translateY(-4px)}}" +
-      ".sheet{transition:transform .32s cubic-bezier(.2,.8,.25,1)!important}.scrim{transition:opacity .3s!important}" +
-      "@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}";
-    (document.head || document.documentElement).appendChild(st);
-  })();
   var css = document.createElement("style");
   css.textContent =
     "html:root{--line:light-dark(#cbb899,#5b4b3c)}" +
