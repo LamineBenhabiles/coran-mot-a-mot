@@ -32,11 +32,11 @@ h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;co
 .tgi .tg.li{padding:1px 4px}.tgi .tg.li svg{width:17px;height:17px;display:block}
 #cplus.large{width:min(92vw,420px)}
 #khatm{position:relative;margin:0 0 12px;padding:4px 0 6px;text-align:center;cursor:pointer;background:transparent;border:0;box-shadow:none}
-#khatm .kt b{display:block;font:700 30px/1.3 Amiri,serif;background:linear-gradient(90deg,#9c7412,#e2b740,#9c7412);-webkit-background-clip:text;background-clip:text;color:transparent}
+#khatm .kt b{display:block;font:700 30px/1.3 Amiri,serif;background:linear-gradient(90deg,#8a5f1a,#d4a54a,#f0d590,#d4a54a,#8a5f1a);-webkit-background-clip:text;background-clip:text;color:transparent}
 #khatm .kt span{display:block;font:600 12px Literata,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 #khatm svg{display:block;width:min(230px,64vw);margin:2px auto 0}
 #khatm .orb ellipse{fill:none;stroke:color-mix(in srgb,#d4af37 30%,transparent);stroke-width:.8}
-#khatm svg circle{fill:color-mix(in srgb,var(--mut) 45%,var(--card))}#khatm svg circle.en{fill:#e8cf86}#khatm svg circle.ok{fill:url(#kor);filter:drop-shadow(0 0 2.5px #f0cf6e)}
+#khatm svg circle{fill:color-mix(in srgb,var(--mut) 45%,var(--card))}#khatm svg circle.en{fill:#dcc08a}#khatm svg circle.ok{fill:url(#kor);filter:drop-shadow(0 0 2px rgba(214,170,80,.9))}
 #khatm .coeur{cursor:pointer;filter:drop-shadow(0 4px 10px rgba(180,130,10,.45))}
 #khatm .pc{text-anchor:middle;font:700 30px Literata,serif;fill:#4a3104;pointer-events:none;opacity:0;transition:opacity .4s}#khatm .pc .u{font-size:16px}#khatm.vpc .pc{opacity:1}
 #khatm .kl{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font:14px Literata,serif;color:var(--mut);margin-top:2px}
@@ -116,11 +116,14 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .ar-demo{font-family:"Amiri Quran",Amiri,serif;font-size:calc(26px * var(--tx,1));text-align:center;margin:4px 0 10px;color:var(--ink)}
 #parts li.ouv{grid-column:1/-1}
 .s{touch-action:manipulation}
-.s:is(.mk,.md,.wip){display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:8px;row-gap:4px;align-items:center;padding:6px 12px 7px}
-.s .num{grid-row:1/3}.s .t{display:contents}.s .t>b{grid-column:2;grid-row:1;font-size:17.5px;line-height:1.25;font-weight:600}
-.s .t>small{grid-column:2/4;grid-row:2;opacity:1}.s .ar{grid-column:3;grid-row:1;font-size:24px;line-height:1.1}
-.tgi{margin-top:0;gap:4px}.tgi .tg{padding:3px 7px}.tgi .tg b{font-size:13.5px}.tgi .tg.cr b{font-size:14px}.tgi .tg.li svg{width:19px;height:19px}
-.tgi .tg.sjt{background:linear-gradient(160deg,#f7e08a,#d4af37 55%,#a8790f);border-color:#f0cf6e;color:#3d2803;padding:2px 7px;box-shadow:0 0 8px -2px rgba(212,175,55,.8)}.tgi .tg.sjt .mihrab{font-size:19px;background:#3d2803}
+.s:is(.mk,.md,.wip){padding:7px 12px 8px}.s .t{min-width:0}
+.s .l1{display:flex;align-items:center;justify-content:space-between;gap:8px}.s .l1 b{font-size:17.5px;line-height:1.2;font-weight:600}
+.s .ar{font-size:24px;line-height:1.1}.s .t>small{display:block;margin-top:5px;opacity:1}
+.tgi{margin-top:0;gap:5px}.tgi .tg{padding:3px 8px;border:0!important;border-radius:7px}.tgi .tg b{font-size:13.5px}.tgi .tg.li svg{width:19px;height:19px}
+.tgi .tg.ay{background:linear-gradient(160deg,#c43a2f,#8e1f17);box-shadow:0 1px 4px -1px rgba(140,30,20,.6)}.tgi .tg.ay i,.tgi .tg.ay b{color:#fff3e6!important}
+.tgi .tg.li{background:linear-gradient(160deg,#fdf1c4,#e9c46a 40%,#c8961e);box-shadow:0 1px 4px -1px rgba(160,110,10,.6)}
+.tgi .tg.cr{background:linear-gradient(160deg,#ff5c86,#c2134a);box-shadow:0 1px 4px -1px rgba(190,20,70,.6)}.tgi .tg.cr b,.tgi .tg.cr.en b{color:#fff!important}.tgi .tg.cr .hc{background:linear-gradient(to top,#fff var(--p,0%),rgba(255,255,255,.4) var(--p,0%))}
+.tgi .tg.sjt{background:linear-gradient(160deg,#fdf1c4,#e9c46a 40%,#c8961e);color:#3d2803;padding:2px 8px;box-shadow:0 1px 4px -1px rgba(160,110,10,.6)}.tgi .tg.sjt .mihrab{font-size:19px;background:#3d2803}
 
 .fs{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;margin:-6px 2px 4px;padding:14px 14px 10px;background:var(--card);font-size:15px}
 .fs .fiche{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.fs .fiche span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--mut)}
@@ -171,7 +174,7 @@ const DISPO=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const LIEU="MDDDDMMDDMMMDMMMMMMMMDMDMMMMMMMMDMMMMMMMMMMMMMDDDMMMMMDMDDDDDDDDDDMMMMMMMMMDMMMMMMMMMMMMMMMMMMMMMDDMMMMMMMMMMDMMMM"; // M = mecquoise, D = médinoise (classement de quran.com)
 const grp=n=>GROUPES.filter(g=>g.n.includes(n)).map(g=>` · <span class="grp">${g.ar}</span>`).join("");
 const tile=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M";const h1=lecture.position(n,1).h,h2=lecture.position(n,v).h,hz=`<span class="tgh jz"><span class="tg"><i>حزب</i><b>${h1===h2?h1:h2===h1+1?h1+"</b></span><span class=\"tg\"><i>حزب</i><b>"+h2:h1+"–"+h2}</b></span></span>`;
- const inner=`<span class="num">${num}</span><span class="t"><b>${d?d.fr:nom}</b><small><span class="tgi"><span class="tg"><i>آية</i><b>${v}</b></span><span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>${(()=>{const c=lecture.coeurs(n);return `<span class="tg cr${c.k?" en":""}" title="${c.k} / ${c.t} cœurs"><i class="hc" style="--p:${c.fini?100:Math.round(100*c.k/c.t)}%"></i><b>${c.k}/${c.t}</b></span>`})()}${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}</span></small></span><span class="ar">${ar}</span>`;
+ const inner=`<span class="num">${num}</span><span class="t"><span class="l1"><b>${d?d.fr:nom}</b><span class="ar">${ar}</span></span><small><span class="tgi"><span class="tg ay"><i>آية</i><b>${v}</b></span><span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}${(()=>{const c=lecture.coeurs(n);return `<span class="tg cr${c.k?" en":""}" title="${c.k} / ${c.t} cœurs"><i class="hc" style="--p:${c.fini?100:Math.round(100*c.k/c.t)}%"></i><b>${c.k}/${c.t}</b></span>`})()}</span></small></span>`;
  return d?`<li data-n="${n}"><a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}" aria-expanded="false">${inner}</a><div class="fs" hidden></div></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
 const part=(titre,desc,nums,open)=>{const mk=nums.filter(n=>LIEU[n-1]==="M").length,md=nums.length-mk;
  const pt=nums[0]===1?0:nums[0]<=9?1:nums[0]<=17?2:nums[0]<=49?3:4;
@@ -187,17 +190,17 @@ const nom=n=>CHAPITRES[n-1][1];
  const H="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
  const OR=[0,60,120],RX=100,RY=34;let gF,gB,dots=[],raf=0,t0=0,pcT=0;
  const calme=()=>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.dataset.theme==="soir";
- const place=t=>{for(const d of dots){const a=d.p+t,x=RX*Math.cos(a),y=RY*Math.sin(a),r=OR[d.o]*Math.PI/180,X=110+x*Math.cos(r)-y*Math.sin(r),Y=112+x*Math.sin(r)+y*Math.cos(r),av=Math.sin(a)>0;
+ const place=t=>{for(const d of dots){const a=d.p+t*(1+d.o*.18),x=RX*Math.cos(a),y=RY*Math.sin(a),r=OR[d.o]*Math.PI/180,X=110+x*Math.cos(r)-y*Math.sin(r),Y=112+x*Math.sin(r)+y*Math.cos(r),av=Math.sin(a)>0;
   d.el.setAttribute("cx",X.toFixed(1));d.el.setAttribute("cy",Y.toFixed(1));d.el.setAttribute("r",(av?d.R:d.R*.75).toFixed(2));d.el.style.opacity=av?1:.5;const g=av?gF:gB;if(d.el.parentNode!==g)g.appendChild(d.el)}};
- const boucle=ts=>{if(!t0)t0=ts;place((ts-t0)/1000*(2*Math.PI/90));raf=requestAnimationFrame(boucle)};
+ const boucle=ts=>{if(!t0)t0=ts;place((ts-t0)/1000*(2*Math.PI/24));raf=requestAnimationFrame(boucle)};
  const maj=()=>{cancelAnimationFrame(raf);t0=0;const lu=lecture.lus(),N=lecture.total,pc=lu/N*100,txt=pc>=100?"100":pc<10&&lu?(Math.floor(pc*10)/10).toString().replace(".",","):Math.floor(pc)+"";
   let jf=0,orb="",ds="";for(const o of OR)orb+=`<ellipse cx="110" cy="112" rx="${RX}" ry="${RY}" transform="rotate(${o} 110 112)"/>`;
   for(let j=1;j<=30;j++){const J=lecture.juz(j),ok=lecture.fini(J),en=!ok&&lecture.compte(J)>0;if(ok)jf++;ds+=`<circle class="${ok?"ok":en?"en":""}"><title>Juz’ ${j}</title></circle>`}
   const c=lecture.totalCoeurs();
   K.innerHTML=`<div class="kt"><b class="arx">ختم القرآن</b><span class="frx">Terminer le Coran</span></div>
-<svg viewBox="0 0 220 224" role="img" aria-label="${txt} % du Coran lu"><defs><linearGradient id="kor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e2b740"/><stop offset="1" stop-color="#9c7412"/></linearGradient>
-<linearGradient id="kcg" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".35" stop-color="#f0c94a"/><stop offset=".75" stop-color="#c8941c"/><stop offset="1" stop-color="#8a6208"/></linearGradient></defs>
-<g class="orb">${orb}</g><g class="arr"></g><g class="coeur" transform="translate(110 113) scale(3.9) translate(-12 -12.2)"><path d="${H}" fill="url(#kcg)" stroke="#fff3c4" stroke-width=".35"/><ellipse cx="7.6" cy="7.4" rx="2.4" ry="1.4" transform="rotate(-35 7.6 7.4)" fill="#fff" opacity=".45"/></g>
+<svg viewBox="0 0 220 224" role="img" aria-label="${txt} % du Coran lu"><defs><linearGradient id="kor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".45" stop-color="#d4a54a"/><stop offset="1" stop-color="#8a5f1a"/></linearGradient>
+<linearGradient id="kcg" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".22" stop-color="#e6c06a"/><stop offset=".45" stop-color="#b8862b"/><stop offset=".62" stop-color="#e9c977"/><stop offset=".82" stop-color="#a27424"/><stop offset="1" stop-color="#6e4a12"/></linearGradient></defs>
+<g class="orb">${orb}</g><g class="arr"></g><g class="coeur" transform="translate(110 113) scale(3.9) translate(-12 -12.2)"><path d="${H}" fill="url(#kcg)" stroke="#f6e3a6" stroke-width=".3"/><ellipse cx="7.6" cy="7.4" rx="2.4" ry="1.4" transform="rotate(-35 7.6 7.4)" fill="#fff" opacity=".45"/></g>
 <text x="110" y="119" class="pc">${txt}<tspan class="u"> %</tspan></text><g class="dots">${ds}</g></svg>
 <div class="kl"><span><i class="hc" style="--p:100%"></i> <b>${c}</b> <span class="frx">cœurs</span> <span class="arx">قلوب</span></span><span class="dot">·</span><span><b class="or">${jf}</b> / 30 <span class="frx">juz’ terminés</span> <span class="arx">جزءًا</span></span></div>`;
   gF=K.querySelector(".dots");gB=K.querySelector(".arr");dots=[...K.querySelectorAll(".dots circle")].map((el,i)=>({el,o:i%3,p:Math.floor(i/3)*2*Math.PI/10+(i%3)*.7,R:el.classList.contains("ok")?5.2:4.2}));
