@@ -20,6 +20,7 @@
     clone.style.width = ar.clientWidth + "px"; clone.style.font = cs.font; clone.style.lineHeight = cs.lineHeight; clone.style.direction = "rtl"; clone.style.textAlign = cs.textAlign; clone.style.wordSpacing = cs.wordSpacing; clone.style.margin = "0"; clone.style.padding = "0";
     var hint = document.querySelector("#fAr .hint"), d = dispo();
     var H = d.h - d.pad - (hint ? hint.offsetHeight + 10 : 40) - 4;
+    if (typeof D !== "undefined" && D[0] && ws === D[0].w && self.basmalaPour) { var o = self.basmalaPour(numS(), 1); if (o) H -= o.offsetHeight + 8; }
     return { tient: function (a, b) { clone.textContent = ws.slice(a, b).map(function (x) { return x.a; }).join(" ") + " ﴿١٢٣﴾"; return clone.offsetHeight <= H - parseFloat(cs.marginTop) - parseFloat(cs.marginBottom); } };
   };
   var st = document.createElement("style");
@@ -89,7 +90,7 @@
   }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); nom(); if (nouv) { sajda(); rahman(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); nom(); basmala(); if (nouv) { sajda(); rahman(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
   // grille « Aller au verset » : cases argentées pour ces versets
@@ -214,6 +215,23 @@
   }
   
 
+
+  // ---- basmala en tête de chaque sourate (verset 1), sauf Al-Fâtiha (elle y est le verset 1) et At-Tawba ; non numérotée
+  var BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"; // texte de 1:1 sur quran.com, sans changement
+  (function () {
+    var st = document.createElement("style");
+    st.textContent = "#bsm{display:block;direction:rtl;text-align:center;font:400 calc(clamp(22px,6vw,28px) * var(--tx,1))/1.75 'Amiri Quran',Amiri,serif;color:var(--ink);margin:2px 0 6px}#bsm[hidden]{display:none}:root[data-theme=kaaba] #bsm{color:#e2c063}";
+    (document.head || document.documentElement).appendChild(st);
+  })();
+  function numS() { var m = location.pathname.match(/(\d{3})-[^\/]*$/); return m ? +m[1] : S; }
+  self.basmalaPour = function (s, v) {
+    var fa = document.getElementById("fAr"), ar = document.getElementById("ar"); if (!fa || !ar) return null;
+    var o = document.getElementById("bsm");
+    if (!o) { o = document.createElement("div"); o.id = "bsm"; o.hidden = true; o.setAttribute("aria-label", "Basmala"); o.textContent = BASMALA; fa.insertBefore(o, ar); }
+    o.hidden = !(v === 1 && s !== 1 && s !== 9);
+    return o.hidden ? null : o;
+  };
+  function basmala() { self.basmalaPour(S || numS(), V); }
 
   // ---- attestation de lecture et défi (seulement si tous les versets de la sourate sont lus)
   function nonLus(s) { var n = (typeof D !== "undefined" && D.length) || 0, r = []; if (!self.lecture || !lecture.lu) return r; for (var v = 1; v <= n; v++) if (!lecture.lu(s, v)) r.push(v); return r; }
@@ -362,6 +380,8 @@
     // une fois les polices arabes chargées, on refait le découpage avec les vraies mesures
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(function () { try { if (typeof go === "function") go(cur, undefined, 0); } catch (e) {} }, 50); });
     if (arE && self.MutationObserver) new MutationObserver(function () { requestAnimationFrame(ajuster); }).observe(arE, { childList: true });
+    // et aussi au premier affichage (le premier verset n'était pas ajusté au chargement de la page)
+    requestAnimationFrame(ajuster); setTimeout(ajuster, 400); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(ajuster, 250); });
     var vn = document.getElementById("vn"); if (vn && self.MutationObserver) new MutationObserver(ligne).observe(vn, { childList: true, characterData: true, subtree: true });
     // la carte remplit au moins l'écran (entre le haut de la carte et la barre du bas)
     var taille = function () {
