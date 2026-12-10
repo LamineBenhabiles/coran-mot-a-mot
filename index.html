@@ -39,7 +39,7 @@ html:not(.sans-couleurs) .part[data-pt]{border-inline-start:5px solid var(--ptc)
 .vj .in::after{display:none;content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:vjs 4.5s ease-in-out infinite;pointer-events:none}
 .vj .t{display:flex;align-items:center;gap:6px;font:600 11px Literata,serif;letter-spacing:.08em;text-transform:uppercase;color:#f3d77a}
 .vj .t span{flex:1}.vj .t i{font-style:normal;font:400 11px Literata,serif;letter-spacing:0;text-transform:none;opacity:.8}
-.vj .a{direction:rtl;text-align:center;font:400 calc(21px * var(--tx,1))/1.95 "Amiri Quran",Amiri,serif;margin:2px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#fff6dc}
+.vj .a{direction:rtl;text-align:center;font:400 calc(21px * var(--tx,1))/1.95 "Amiri Quran",Amiri,serif;margin:2px 0 0;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;color:#fff6dc}.vj .rf{text-align:center;font:600 13px Literata,serif;color:#f3d77a;margin-top:2px;letter-spacing:.04em}
 .vj .a b{font-weight:400;background:linear-gradient(90deg,#f7e08a,#fff3c4,#f3d77a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .vj .f{text-align:center;font-size:15px;line-height:1.55;color:#fbeecb}
 .vj .r{text-align:center;margin-top:8px;font-size:13px;color:#f3d77a}
@@ -135,7 +135,6 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <button id="reglages" type="button" aria-label="Réglages" title="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-<div id="vjour"></div>
 <nav class="onglets"><a class="on" href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
 <div class="top"><button id="ccOn" type="button">🎨 Couleurs</button><button id="theme" type="button"></button><button id="rep" type="button"></button><button id="frd" type="button">🇫🇷 Français d'abord</button><span class="tx"><button id="txm" type="button" aria-label="Texte arabe plus petit">A−</button><b id="txv"></b><button id="txp" type="button" aria-label="Texte arabe plus grand">A+</button></span></div>
 <div id="rgScrim"></div>
@@ -155,6 +154,7 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
 </div>
 <button id="mescoeurs" type="button" aria-label="Mes cœurs"><i class="hc" style="--p:100%"></i><span id="nbc2">0</span><small><span class="frx">cœurs</span> <span class="arx">قلوبي</span></small></button>
+<div id="vjour"></div>
 <div id="parts"></div>
 <button id="inst">Installer sur l'écran d'accueil</button>
 <p class="note">Texte arabe, translittération et traduction des versets (Muhammad Hamidullah) : <a href="https://quran.com">quran.com</a>. La traduction de chaque mot est une adaptation française du mot à mot de quran.com, en cours de relecture. Les racines et les explications sont données d'après la grammaire arabe, pour aider à comprendre ; on peut les vérifier en touchant le mot sur quran.com.</p>
@@ -188,9 +188,8 @@ const nom=n=>CHAPITRES[n-1][1];
 fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
  const x=L[((j*37)%L.length+L.length)%L.length],[s,v,h,ws,fr]=x,e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
  const el=document.getElementById("vjour");
- el.innerHTML=`<div class="vj" role="link" tabindex="0"><div class="in"><div class="t">✦ <span>Verset du jour <span class="arx" style="color:#f3d77a">آية اليوم</span></span><i>${s}:${v} · touche pour lire</i></div><div class="a">${ws.map((w,i)=>h.includes(i)?"<b>"+e(w)+"</b>":e(w)).join(" ")}</div><div class="f">${e(fr)}</div><div class="r">Lire dans ${e(CHAPITRES[s-1][1])} · ${s}:${v} ›</div><details><summary>Comment il est choisi</summary><p>Chaque jour, un verset de la liste « Bonne nouvelle » qui contient un mot de la racine ر ح م (Ar-Raḥmân, Ar-Raḥîm, la miséricorde), sans mot d'avertissement ni de châtiment. ${L.length} versets tournent.</p></details></div>`+
-  [[8,12],[88,18],[20,82],[92,74],[50,6]].map((p,k)=>`<span class="dm" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${k*.5}s">✦</span>`).join("")+`</div>`;
- const vj=el.querySelector(".vj"),ti=vj.querySelector(".t i");vj.addEventListener("click",ev=>{if(ev.target.closest("details"))return;if(ev.target.closest(".r")){const P=DISPO[s];if(P)lecture.ouvrir(s,v,P.page+(s===1?"#lire":""));return}const o=vj.classList.toggle("ouvert");ti.textContent=o?d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):`${s}:${v} · touche pour lire`});
+ el.innerHTML=`<div class="vj" role="link" tabindex="0" title="Lire ce verset"><div class="in"><div class="a">${ws.map((w,i)=>h.includes(i)?"<b>"+e(w)+"</b>":e(w)).join(" ")}</div><div class="rf">${s}:${v}</div></div></div>`;
+ el.querySelector(".vj").addEventListener("click",()=>{const P=DISPO[s];if(P)lecture.ouvrir(s,v,P.page+(s===1?"#lire":""))});
 }).catch(()=>{});
 document.getElementById("parts").innerHTML=
  part("L'Ouverture <span class=\"par\">الفاتحة</span>","La Fâtiha, qui ouvre le Livre.",[1],false)+
