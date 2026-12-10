@@ -25,6 +25,8 @@
   var st = document.createElement("style");
   st.textContent =
     ".carte{position:relative;touch-action:manipulation}" +
+    "button.att{display:block;width:100%;margin:0 0 8px;border:2px solid #f0cf6e!important;background:linear-gradient(160deg,#e9c46a,#b8860f 60%,#7d5508)!important;color:#fffaf0!important;border-radius:14px;min-height:52px;padding:8px 16px;font:700 16.5px Literata,serif;cursor:pointer;box-shadow:0 6px 18px -8px rgba(125,85,8,.8)}button.att .arx{color:#fff3c4!important}button.att small{display:block;font:400 12.5px Literata,serif;opacity:.95;margin-top:2px}button.att.off{filter:grayscale(.85);opacity:.7}" +
+    "#attx{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:340px;width:calc(100% - 32px);background:#231c15;color:#fbf0d2;border:1px solid #c9a227;border-radius:14px;padding:12px 16px;font:15px/1.45 Literata,serif;text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}" +
     ".carte.nom .page{background:linear-gradient(155deg,#fbfcfd 0%,#e4e7eb 30%,#c9ced5 55%,#eef0f3 78%,#d5d9de 100%)!important;border-color:#a3a9b1!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #b8bec6,0 12px 30px -14px rgba(70,80,95,.55)!important}" +
     ":root:is([data-theme=dark],[data-theme=soir],[data-theme=kenzy],[data-theme=kaaba]) .carte.nom .page{background:linear-gradient(155deg,#5d636b 0%,#3c4148 40%,#2a2e33 70%,#474c54 100%)!important;border-color:#8d949d!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px #6b727b,0 12px 30px -14px rgba(0,0,0,.6)!important}" +
     "@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-theme=djohra]) .carte.nom .page{background:linear-gradient(155deg,#5d636b 0%,#3c4148 40%,#2a2e33 70%,#474c54 100%)!important;border-color:#8d949d!important}}" +
@@ -212,6 +214,68 @@
   }
   
 
+
+  // ---- attestation de lecture et défi (seulement si tous les versets de la sourate sont lus)
+  function nonLus(s) { var n = (typeof D !== "undefined" && D.length) || 0, r = []; if (!self.lecture || !lecture.lu) return r; for (var v = 1; v <= n; v++) if (!lecture.lu(s, v)) r.push(v); return r; }
+  function arN(x) { return String(x).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function imageAttestation(s) {
+    var W = 1080, H = 1350, c = document.createElement("canvas"), x = c.getContext("2d"); c.width = W; c.height = H;
+    var N2 = (self.NOMSS && NOMSS[s]) || ["Sourate " + s, ""], nv = D.length, ck = (lecture.coeurs && lecture.coeurs(s)) || { t: 0 };
+    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#fffaf0"); g.addColorStop(1, "#f3e6c8"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var or = x.createLinearGradient(0, 0, W, 0); or.addColorStop(0, "#8a5f1a"); or.addColorStop(.5, "#e9c46a"); or.addColorStop(1, "#8a5f1a");
+    x.strokeStyle = or; x.lineWidth = 14; x.strokeRect(34, 34, W - 68, H - 68); x.lineWidth = 3; x.strokeRect(62, 62, W - 124, H - 124);
+    [[62, 62], [W - 62, 62], [62, H - 62], [W - 62, H - 62]].forEach(function (p) { x.save(); x.translate(p[0], p[1]); x.rotate(Math.PI / 4); x.fillStyle = "#c9a227"; x.fillRect(-16, -16, 32, 32); x.restore(); });
+    x.textAlign = "center"; var y = 190;
+    x.fillStyle = "#8a5f1a"; x.font = '700 76px Amiri, serif'; x.direction = "rtl"; x.fillText("شهادة قراءة", W / 2, y);
+    x.direction = "ltr"; x.font = '600 34px Literata, Georgia, serif'; x.fillStyle = "#6e4a12"; x.fillText("ATTESTATION DE LECTURE", W / 2, y += 62);
+    x.fillStyle = "#4a3f33"; x.font = '36px Literata, Georgia, serif'; x.fillText("J'ai lu en entier, verset par verset, la sourate", W / 2, y += 110);
+    x.direction = "rtl"; x.font = '400 40px Amiri, serif'; x.fillStyle = "#76695a"; x.fillText("قرأتُ كاملةً، آيةً آية، سورة", W / 2, y += 64);
+    x.fillStyle = "#a3261c"; x.font = '700 150px Amiri, serif'; x.fillText(N2[1], W / 2, y += 190);
+    x.direction = "ltr"; x.fillStyle = "#231c15"; x.font = '600 48px Literata, Georgia, serif'; x.fillText(s + ". " + N2[0], W / 2, y += 112);
+    x.fillStyle = "#6e4a12"; x.font = '34px Literata, Georgia, serif';
+    var dt = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    x.fillText(nv + " versets" + (ck.t ? " · " + ck.t + " ♥" : "") + " · " + dt, W / 2, y += 70);
+    y += 60; var bx = 130, bw = W - 260, bh = 250;
+    x.fillStyle = "#7d5508"; x.beginPath(); if (x.roundRect) x.roundRect(bx, y, bw, bh, 28); else x.rect(bx, y, bw, bh); x.fill();
+    x.fillStyle = "#ffe9a6"; x.font = '700 44px Literata, Georgia, serif'; x.fillText("🏆 Défi · تحدٍّ", W / 2, y + 70);
+    x.fillStyle = "#fbf0d2"; x.font = '34px Literata, Georgia, serif'; x.fillText("À toi de la lire à ton tour, jusqu'au bout !", W / 2, y + 130);
+    x.direction = "rtl"; x.font = '400 40px Amiri, serif'; x.fillText("أتحدّاك أن تقرأها كاملةً", W / 2, y + 195);
+    x.direction = "ltr"; x.fillStyle = "#76695a"; x.font = '28px Literata, Georgia, serif'; x.fillText("Le Coran mot à mot · القرآن كلمة كلمة", W / 2, H - 112);
+    x.font = '24px Literata, Georgia, serif'; x.fillText("laminebenhabiles.github.io/coran-mot-a-mot", W / 2, H - 78);
+    return c;
+  }
+  self.attestationSourate = function (s) {
+    s = s || S; var r = nonLus(s);
+    if (r.length) { alerte("Encore " + r.length + " verset" + (r.length > 1 ? "s" : "") + " à lire avant l'attestation (" + r.slice(0, 8).join(", ") + (r.length > 8 ? "…" : "") + ")."); return false; }
+    var N2 = (self.NOMSS && NOMSS[s]) || ["Sourate " + s, ""];
+    var url = location.origin + location.pathname.replace(/[^\/]*$/, "") + location.pathname.split("/").pop();
+    var txt = "J'ai lu la sourate " + N2[0] + " (" + N2[1] + ") en entier. Je te lance le défi de la lire à ton tour, verset par verset ! " + url;
+    var fin = function () {
+      imageAttestation(s).toBlob(function (b) {
+        var f = new File([b], "attestation-sourate-" + s + ".png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: txt }).catch(function () {});
+        else if (navigator.share) navigator.share({ text: txt }).catch(function () {});
+        else { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }
+      }, "image/png");
+    };
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 76px Amiri'), document.fonts.load('36px Literata')]).then(fin, fin); else fin();
+    return true;
+  };
+  function alerte(m) {
+    var o = document.getElementById("attx"); if (o) o.remove();
+    o = document.createElement("div"); o.id = "attx"; o.setAttribute("role", "status"); o.textContent = m; document.body.appendChild(o);
+    o.onclick = function () { o.remove(); }; setTimeout(function () { if (o.parentNode) o.remove(); }, 4500);
+  }
+  self.boutonAttestation = function (s) {
+    var r = nonLus(s || S), ok = !r.length;
+    return '<button type="button" class="att' + (ok ? "" : " off") + '" data-att="' + (s || S) + '">🏆 Attestation et défi <span class="arx">شهادة وتحدٍّ</span>' +
+      (ok ? "" : '<small>Encore ' + r.length + ' verset' + (r.length > 1 ? "s" : "") + ' à lire · بقي ' + arN(r.length) + '</small>') + '</button>';
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-att]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); self.attestationSourate(+b.dataset.att);
+  }, true);
+
   // ---- double toucher sur la carte = favori ; toucher simple = retourner (après un court délai)
   var laisse = false, minuteur = null;
   document.addEventListener("click", function (e) {
@@ -254,7 +318,7 @@
     })(i);
     var nom = (document.querySelector("h1") || {}).textContent || "la sourate";
     var o = document.createElement("div"); o.id = "bravo";
-    o.innerHTML = '<div><span style="font-size:40px">🎉</span><b>Bravo ! <span class="arx">أحسنت</span></b><p>Tu as terminé ' + nom.replace(/^Sourate\s*/, "la sourate ").replace(/</g, "&lt;") + '.</p><button id="bvok">Retour aux sourates</button><button class="s" id="bvst">Rester ici</button></div>';
+    o.innerHTML = '<div><span style="font-size:40px">🎉</span><b>Bravo ! <span class="arx">أحسنت</span></b><p>Tu as terminé ' + nom.replace(/^Sourate\s*/, "la sourate ").replace(/</g, "&lt;") + '.</p>' + self.boutonAttestation(S) + '<button id="bvok">Retour aux sourates</button><button class="s" id="bvst">Rester ici</button></div>';
     document.body.appendChild(o);
     setTimeout(function () { o.style.opacity = 1; }, 1900);
     document.getElementById("bvok").onclick = function () { location.href = "../"; };
