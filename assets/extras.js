@@ -65,6 +65,7 @@
     "#bravo b{display:block;font-size:26px;margin:6px 0}#bravo p{color:var(--mut);margin:6px 0 16px}" +
     "#bravo button{border:0;background:var(--red);color:var(--card);border-radius:14px;min-height:48px;padding:0 20px;font:600 16px Literata,serif;cursor:pointer;width:100%}" +
     "#sb .grid button.seen{background:color-mix(in srgb,var(--mut) 30%,transparent);border-color:transparent;color:color-mix(in srgb,var(--ink) 70%,transparent)}#sb .grid button.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 35%,transparent)}" +
+    "#sb .grid button.nm{border:2px solid #9aa1aa;background:linear-gradient(155deg,#ffffff,#dfe3e8 45%,#b9c0c9 75%,#e9ecef);color:#2b3138;box-shadow:inset 0 1px 0 #fff,0 3px 10px -4px rgba(60,70,85,.6)}#sb .grid button.nm.seen{opacity:.75}#sb .grid button.nm.cur{outline:3px solid var(--red);outline-offset:2px}" +
     "#sb .grid button.sj{border:2px solid #d4a73a;background:linear-gradient(160deg,#fff3c4,#f0cf6e 55%,#d4a73a);color:#4a3104;box-shadow:0 0 0 2px rgba(240,207,110,.25),0 4px 12px -4px rgba(180,130,20,.6)}#sb .grid button.sj .mihrab{display:block;margin:2px auto 0;font-size:15px}#sb .grid button.sj.cur{outline:3px solid var(--red);outline-offset:2px}" +
     "#bravo button.s{background:none;color:var(--mut);margin-top:6px;font-weight:400}";
   document.head.appendChild(st);
@@ -89,6 +90,11 @@
   if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); nom(); if (nouv) { sajda(); rahman(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
+  // grille « Aller au verset » : cases argentées pour ces versets
+  new MutationObserver(function () {
+    var L = self.NOMS && NOMS[S]; if (!L) return;
+    document.querySelectorAll("#sb .grid button[data-g]:not(.nm)").forEach(function (b) { if (L.indexOf(+b.dataset.g + 1) >= 0) { b.classList.add("nm"); b.title = b.title || "Contient le nom de la sourate"; } });
+  }).observe(document.documentElement, { childList: true, subtree: true });
   function nom() {
     var c = document.getElementById("page"); if (!c) return;
     c.classList.toggle("nom", !!(self.NOMS && NOMS[S] && NOMS[S].indexOf(V) >= 0));
