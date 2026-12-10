@@ -27,6 +27,8 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .fv .a{direction:rtl;text-align:right;font:400 calc(23px * var(--tx,1))/2.1 "Amiri Quran",Amiri,serif;margin:4px 0}
 .fv .f{color:var(--mut);font-size:14px}
 .fv .l{display:block;margin-top:8px;border:0;background:none;color:var(--red);font:14px Literata,serif;cursor:pointer;padding:6px 0}
+.fv.jour{border-color:#d4af37;box-shadow:0 0 0 1px #d4af37 inset,0 10px 30px -22px rgba(184,134,11,.5)}
+.fv.jour .h b{color:light-dark(#8a6a10,#e6c25a)}.fv .h .sol{font-size:20px;min-width:40px;text-align:center}
 .vide{text-align:center;color:var(--mut);padding:30px 10px}.vide b{font-size:40px;display:block;color:#d6264b}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
 </style></head><body><main>
@@ -40,11 +42,17 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const get=()=>{try{return JSON.parse(localStorage.getItem("favoris"))||[]}catch(e){return[]}};
+let J="";
 function aff(){const L=get(),el=document.getElementById("liste");
- if(!L.length){el.innerHTML='<div class="vide"><b>♡</b>Aucun verset en favori pour l\'instant.</div>';return}
- el.innerHTML=`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} <span class="arx">${esc(P[f.s]?P[f.s].ar:"")}</span> · verset ${f.v}</b><button data-x="${i}" title="Retirer des favoris">♥</button></div><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}
+ if(!L.length){el.innerHTML=J+'<div class="vide"><b>♡</b>Aucun verset en favori pour l\'instant.</div>';return}
+ el.innerHTML=J+`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} <span class="arx">${esc(P[f.s]?P[f.s].ar:"")}</span> · verset ${f.v}</b><button data-x="${i}" title="Retirer des favoris">♥</button></div><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}
 aff();
+// Verset du jour : un verset de « bonne nouvelle » qui contient un mot de la racine ر ح م, le même pour tous ce jour-là
+fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
+ const [s,v,h,ws,fr]=L[((j*37)%L.length+L.length)%L.length];
+ J=`<div class="fv jour"><div class="h"><b><span class="frx">Verset du jour</span> <span class="arx">آية اليوم</span><br>${s}. ${esc(P[s]?P[s].fr:"")} <span class="arx">${esc(P[s]?P[s].ar:"")}</span> · verset ${v}</b><span class="sol" aria-hidden="true">☀️</span></div><div class="a">${esc(ws.join(" "))}</div><div class="f">${esc(fr)}</div><button class="l" data-j="${s}:${v}">Lire dans la sourate ›</button></div>`;aff()}).catch(()=>{});
 document.addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x){const L=get();L.splice(+x.dataset.x,1);try{localStorage.setItem("favoris",JSON.stringify(L))}catch(_){}aff();return}
+ const jj=e.target.closest("[data-j]");if(jj){const[s,v]=jj.dataset.j.split(":").map(Number);lecture.ouvrir(s,v,P[s].page+(s===1?"#lire":""));return}
  const l=e.target.closest("[data-i]");if(l){const f=get()[+l.dataset.i];lecture.ouvrir(f.s,f.v,P[f.s].page+(f.s===1?"#lire":""))}});
 </script>
 </body></html>

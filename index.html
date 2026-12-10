@@ -34,18 +34,6 @@ h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;co
 .mk .t b,.md .t b{color:var(--ink)}.mk:hover,.mk:focus-visible{outline:2px solid var(--mk);outline-offset:1px}.md:hover,.md:focus-visible{outline:2px solid var(--md);outline-offset:1px}
 html:not(.sans-couleurs) .part[data-pt]{border-inline-start:5px solid var(--ptc)}
 .part[data-pt="0"]{--ptc:light-dark(#b8902a,#d9b65a)}.part[data-pt="1"]{--ptc:light-dark(#b0486a,#e08aa5)}.part[data-pt="2"]{--ptc:light-dark(#a8743f,#d9a66e)}.part[data-pt="3"]{--ptc:light-dark(#6f8f7a,#9cc0a7)}.part[data-pt="4"]{--ptc:light-dark(#5b7a99,#93b3d3)}
-.vj{position:relative;margin:0 0 14px;border-radius:16px;padding:2px;background:linear-gradient(120deg,#8a6a10,#f7e08a,#fffbe9,#d4af37,#b8860b,#fff6c8,#c9a227);box-shadow:0 8px 24px -14px rgba(184,134,11,.5);cursor:pointer}
-.vj .in{position:relative;overflow:hidden;border-radius:14px;padding:9px 14px 8px;background:radial-gradient(130% 120% at 50% 0%,#a8790f 0%,#7d5508 55%,#5a3c05 100%)}
-.vj .in::after{display:none;content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:vjs 4.5s ease-in-out infinite;pointer-events:none}
-.vj .t{display:flex;align-items:center;gap:6px;font:600 11px Literata,serif;letter-spacing:.08em;text-transform:uppercase;color:#f3d77a}
-.vj .t span{flex:1}.vj .t i{font-style:normal;font:400 11px Literata,serif;letter-spacing:0;text-transform:none;opacity:.8}
-.vj .a{direction:rtl;text-align:center;font:400 calc(21px * var(--tx,1))/1.95 "Amiri Quran",Amiri,serif;margin:2px 0 0;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;color:#fff6dc}.vj .rf{text-align:center;font:600 13px Literata,serif;color:#f3d77a;margin-top:2px;letter-spacing:.04em}
-.vj .a b{font-weight:400;background:linear-gradient(90deg,#f7e08a,#fff3c4,#f3d77a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vj .f{text-align:center;font-size:15px;line-height:1.55;color:#fbeecb}
-.vj .r{text-align:center;margin-top:8px;font-size:13px;color:#f3d77a}
-.vj .dm{display:none;position:absolute;font-size:14px;color:light-dark(#d4af37,#fff);text-shadow:0 0 6px #f7e08a,0 0 12px #d4af37;animation:vjd 2.6s ease-in-out infinite;pointer-events:none}
-.vj:not(.ouvert) .f,.vj:not(.ouvert) .r,.vj:not(.ouvert) details{display:none}.vj.ouvert .a{display:block;-webkit-line-clamp:unset;margin:4px 0 6px}.vj .r{cursor:pointer}.vj details{margin-top:6px;font-size:12px;color:#ecd08a;text-align:center}.vj details p{margin:4px 0 0}
-@keyframes vjb{50%{background-position:100% 50%}}@keyframes vjs{60%,100%{transform:translateX(120%)}}@keyframes vjd{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 .top{display:none!important}
 main{position:relative}
 #reglages{position:absolute;top:30px;right:14px;width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -154,7 +142,6 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
 </div>
 <button id="mescoeurs" type="button" aria-label="Mes cœurs"><i class="hc" style="--p:100%"></i><span id="nbc2">0</span><small><span class="frx">cœurs</span> <span class="arx">قلوبي</span></small></button>
-<div id="vjour"></div>
 <div id="parts"></div>
 <button id="inst">Installer sur l'écran d'accueil</button>
 <p class="note">Texte arabe, translittération et traduction des versets (Muhammad Hamidullah) : <a href="https://quran.com">quran.com</a>. La traduction de chaque mot est une adaptation française du mot à mot de quran.com, en cours de relecture. Les racines et les explications sont données d'après la grammaire arabe, pour aider à comprendre ; on peut les vérifier en touchant le mot sur quran.com.</p>
@@ -184,13 +171,6 @@ const nom=n=>CHAPITRES[n-1][1];
   const o=document.getElementById("cplus");if(o)o.remove();const d=document.createElement("div");d.id="cplus";d.setAttribute("role","dialog");
   d.innerHTML=`<i class="hc big" style="--p:100%"></i><div><b dir="ltr">❤ ${lecture.totalCoeurs()} / ${T}</b><small class="frx">Chaque grande partie lue d'une sourate donne un cœur. Une sourate lue en entier a un cœur doré. Sourates finies : ${F}.</small><small class="arx" dir="rtl">كل قسم مقروء من السورة يعطي قلبًا، والسورة المقروءة كاملة قلبها ذهبي. السور المكتملة: ${F}.</small></div>`;
   document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("on")));d.onclick=()=>{d.classList.remove("on");setTimeout(()=>d.remove(),350)}}})();
-// Verset du jour : un verset de « bonne nouvelle » qui contient un mot de la racine ر ح م (Ar-Raḥmân, Ar-Raḥîm, la miséricorde)
-fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
- const x=L[((j*37)%L.length+L.length)%L.length],[s,v,h,ws,fr]=x,e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
- const el=document.getElementById("vjour");
- el.innerHTML=`<div class="vj" role="link" tabindex="0" title="Lire ce verset"><div class="in"><div class="a">${ws.map((w,i)=>h.includes(i)?"<b>"+e(w)+"</b>":e(w)).join(" ")}</div><div class="rf">${s}:${v}</div></div></div>`;
- el.querySelector(".vj").addEventListener("click",()=>{const P=DISPO[s];if(P)lecture.ouvrir(s,v,P.page+(s===1?"#lire":""))});
-}).catch(()=>{});
 document.getElementById("parts").innerHTML=
  part("L'Ouverture <span class=\"par\">الفاتحة</span>","La Fâtiha, qui ouvre le Livre.",[1],false)+
  PARTIES.map((p,i)=>part(`${i+1}. ${p.titre} <span class="par">${p.ar}</span>`,`De ${nom(p.de)} (${p.de}) à ${nom(p.a)} (${p.a}).${p.desc?" "+p.desc:""}`,range(p.de,p.a),false)).join("");
