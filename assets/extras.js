@@ -348,8 +348,8 @@
     sn.addEventListener("click", function (e) { e.stopPropagation(); if (self.lecture && S) lecture.ecouter(S, V, proxy); });
     c.appendChild(sn);
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
-    // un toucher sur les étiquettes du haut fait comme un toucher sur la carte (sur iPhone, sans cela, il pouvait « glisser » vers le lien « Toutes les sourates » juste au-dessus)
-    lg.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
+    // toucher l'étiquette سورة = retour à toutes les sourates (voulu par Lamine) ; les autres étiquettes font comme un toucher sur la carte (sur iPhone, sans cela, il pouvait « glisser » vers le lien « Toutes les sourates » juste au-dessus)
+    lg.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (e.target.closest(".so")) { location.href = "../"; return; } var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
     // si un morceau sans signe d'arrêt ne tient pas, on réduit un peu l'arabe (jamais sous 22 px) plutôt que de faire descendre
     var arE = document.getElementById("ar"), navE = document.querySelector("nav.bar"), ajuste = false;
     var ajuster = function () {
