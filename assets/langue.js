@@ -49,7 +49,7 @@
     "🃏 Cartes": "🃏 بطاقات", "Tout revoir": "مراجعة الكل", "Je ne savais pas": "لم أكن أعرف", "Je savais ✓": "كنت أعرف ✓",
     "Bravo, série terminée !": "أحسنت، انتهت السلسلة!", "Touche Fermer pour revenir.": "اضغط إغلاق للرجوع.",
     "Aucun verset en favori pour l'instant.": "لا آية في المفضلة حتى الآن.",
-    "Touche ♡ en haut à droite de la carte d'un verset pour l'ajouter ici. Tes favoris restent sur ce téléphone.": "اضغط ♡ أعلى بطاقة الآية لإضافتها هنا. تبقى المفضلة على هذا الهاتف.",
+    "Touche ♡ en haut à droite de la carte d'un verset, ou l'étoile ☆ d'une sourate sur l'accueil, pour l'ajouter ici. Tes favoris restent sur ce téléphone.": "اضغط ♡ أعلى بطاقة الآية، أو النجمة ☆ تحت اسم السورة في الصفحة الرئيسية، لإضافتها هنا. تبقى المفضلة على هذا الهاتف.",
     "‹ Toutes les sourates": "‹ كل السور",
     "Les formes": "الصيغ", "Sourate par sourate": "سورة سورة",
     "Relevé de tous les mots rangés sous cette racine dans le site, sourate par sourate. Touche un verset pour l'ouvrir.": "جميع الكلمات المصنَّفة تحت هذا الجذر في الموقع، سورة سورة. اضغط آية لفتحها.",
