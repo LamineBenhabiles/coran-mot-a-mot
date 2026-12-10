@@ -25,7 +25,7 @@
 
   // Textes exacts de l'interface
   var T = {
-    "Sourates": "السور", "Thèmes": "المواضيع", "Annonces": "بشارة ونذارة", "Mots": "الكلمات",
+    "Sourates": "السور", "Thèmes": "المواضيع", "Annonces": "بشارة ونذارة", "Mots": "الكلمات", "Sîra": "السيرة",
     "Thème": "المظهر", "Affichage": "العرض", "Taille de l'arabe": "حجم الخط العربي", "Langue": "اللغة",
     "Allah, prophètes, Paradis, Enfer… et signes de lecture": "الله، الأنبياء، الجنة، النار… وعلامات القراءة",
     "Étiquettes sur les versets et les sourates": "علامات على الآيات والسور",
