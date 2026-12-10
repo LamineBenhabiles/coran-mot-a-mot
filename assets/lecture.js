@@ -77,6 +77,17 @@
     ".jz .tg b{font:600 15px/1 Literata,serif;color:var(--red)}" +
     ".jz .tg s{position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--red) 60%,transparent);background:conic-gradient(var(--red) var(--q),var(--card) 0)}" +
     ".jz .tg s[style*='--q:0%']{display:none}" +
+    "#felic{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,6,2,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}#felic.on{opacity:1}" +
+    "#felic .fc{position:relative;width:100%;max-width:360px;text-align:center;padding:26px 20px 20px;border-radius:26px;color:#fbf0d2;background:radial-gradient(130% 100% at 50% 0%,#b8860f,#7d5508 55%,#4a3104);border:2px solid #f0cf6e;box-shadow:0 0 0 6px rgba(240,207,110,.18),0 0 0 7px rgba(240,207,110,.5),0 30px 70px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,240,190,.5);transform:scale(.92);transition:transform .4s cubic-bezier(.2,.8,.2,1)}#felic.on .fc{transform:none}" +
+    "#felic .orn{font:48px/1 Amiri,serif;color:#ffe9a6;text-shadow:0 0 18px rgba(255,220,120,.6)}" +
+    "#felic .fa{font:700 40px/1.35 Amiri,serif;margin:8px 0 2px;background:linear-gradient(175deg,#fff6d6 10%,#f3d77a 50%,#e0b83e 90%);-webkit-background-clip:text;background-clip:text;color:transparent}" +
+    "#felic .ff{font:600 17px Literata,serif;letter-spacing:.02em}" +
+    "#felic .fb{font:24px/1.5 Amiri,serif;color:#ffe9a6;margin:10px 0 14px}" +
+    "#felic .seg{display:grid;gap:3px;direction:rtl;margin:0 auto 10px;max-width:300px}#felic .seg.s60{grid-template-columns:repeat(15,1fr)}#felic .seg.s30{grid-template-columns:repeat(10,1fr)}" +
+    "#felic .seg i{height:10px;border-radius:3px;background:rgba(255,240,200,.18)}#felic .seg i.ok{background:#f3d77a}#felic .seg i.ici{background:#fff6d6;box-shadow:0 0 8px #fff2b8}" +
+    "#felic .fp{font:15px Literata,serif;color:#f5e3b0}#felic .fp b{font-size:20px;color:#fff6d6}#felic .fp .arx{color:#ffe9a6}" +
+    "#felic button{margin-top:16px;min-height:46px;width:100%;border-radius:14px;border:1px solid #f0cf6e;background:rgba(255,240,200,.14);color:#fff6d6;font:600 16px Literata,serif;cursor:pointer}#felic button .arx{color:#ffe9a6}" +
+    ":root[data-theme=soir] #felic,:root[data-theme=soir] #felic .fc{transition:none}" +
     ".toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:10px 16px;font:600 15px Literata,serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);max-width:90vw;text-align:center}" +
     ".toast.on{transform:translate(-50%,0)}";
   document.head.appendChild(css);
@@ -120,6 +131,22 @@
     setTimeout(function () { d.classList.remove("on"); setTimeout(function () { d.remove(); }, 400); }, 3500);
   }
 
+  // Carte de félicitations quand un ḥizb ou un juz’ est lu en entier
+  function felicite(t, n) {
+    var ar = function (x) { return String(x).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+    var tot = t === "h" ? 60 : 30, f = 0, k;
+    for (k = 1; k <= tot; k++) if (fini(t === "h" ? hizb(k) : juz(k))) f++;
+    var seg = ""; for (k = 1; k <= tot; k++) seg += '<i class="' + (fini(t === "h" ? hizb(k) : juz(k)) ? "ok" : "") + (k === n ? " ici" : "") + '"></i>';
+    var motA = t === "h" ? "الحزب" : "الجزء", motF = t === "h" ? "Ḥizb" : "Juz’";
+    var d = document.createElement("div"); d.id = "felic"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", motF + " " + n + " lu en entier");
+    d.innerHTML = '<div class="fc"><div class="orn">۞</div><div class="fa">أتممتَ ' + motA + ' ' + ar(n) + '</div><div class="ff frx">' + motF + ' ' + n + ' lu en entier</div>' +
+      '<div class="fb">بارك الله فيك</div><div class="seg s' + tot + '">' + seg + '</div><div class="fp"><b>' + f + '</b> / ' + tot + ' <span class="frx">' + (t === "h" ? "ḥizb lus" : "juz’ lus") + '</span> <span class="arx">' + (t === "h" ? "حزبًا مقروءًا" : "جزءًا مقروءًا") + '</span></div>' +
+      '<button type="button">Continuer <span class="arx">متابعة</span></button></div>';
+    document.body.appendChild(d);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
+    d.addEventListener("click", function () { d.classList.remove("on"); setTimeout(function () { d.remove(); }, 350); });
+  }
+
   self.lecture = {
     hizb: hizb, juz: juz, pct: pct, fini: fini, compte: compte, position: position, RUB: RUB, total: N,
     lus: function () { return compte([0, N]); },
@@ -143,8 +170,8 @@
         el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb && !el.classList.contains("haut") ? '<b class="deb">' + deb + "</b>" : "");
       }
       if (!reperes()) return;
-      if (!avantJ && fini(J)) toast("✓ Juz’ " + p.j + " lu en entier");
-      else if (!avantH && fini(H)) toast("✓ Ḥizb " + p.h + " lu en entier");
+      if (!avantJ && fini(J)) felicite("j", p.j);
+      else if (!avantH && fini(H)) felicite("h", p.h);
     },
     // ouvrir une sourate à un verset précis
     verset: function (s) { return +get(cle(s) + "-v") || 0; },

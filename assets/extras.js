@@ -136,8 +136,8 @@
     var h = "";
     try {
       var p = lecture.position(S, V), dj = p.debut && p.r % 8 === 0, dh = p.debut && !dj;
-      h += '<span class="tg rp' + (dh ? " deb" : "") + '" title="Ḥizb ' + p.h + '"><i>حزب</i><b>' + p.h + '</b>' + (p.q ? '<s style="--q:' + p.q * 25 + '%"></s>' : "") + '</span>';
       h += '<span class="tg rp' + (dj ? " deb" : "") + '" title="Juz’ ' + p.j + '"><i>جزء</i><b>' + p.j + '</b></span>';
+      h += '<span class="tg rp' + (dh ? " deb" : "") + '" title="Ḥizb ' + p.h + '"><i>حزب</i><b>' + p.h + '</b>' + (p.q ? '<s style="--q:' + p.q * 25 + '%"></s>' : "") + '</span>';
     } catch (e) {}
     h += '<span class="tg so" title="Sourate ' + S + '"><i>سورة ' + S + '</i><b>' + NOM + '</b></span>';
     h += '<span class="tg vs"><i>آية' + (part ? " · " + part : "") + '</i><b>' + V + '</b></span>';
