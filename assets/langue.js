@@ -13,7 +13,7 @@
   css.textContent =
     "html:not([data-langue=ar]) .arn{display:none}" +
     "html[data-langue=fr] .arx,html[data-langue=fr] .tar,html[data-langue=fr] .pa,html[data-langue=fr] nav.onglets a small,html[data-langue=fr] #rg .rond small,html[data-langue=fr] .arm,html[data-langue=fr] .dx,html[data-langue=fr] .par,html[data-langue=fr] h1>span{display:none!important}" +
-    "html[data-langue=ar] .frx,html[data-langue=ar] .dx,html[data-langue=ar] .sense,html[data-langue=ar] .rm,html[data-langue=ar] .s .t b{display:none!important}" +
+    "html[data-langue=ar] .frx,html[data-langue=ar] .dx,html[data-langue=ar] .sense,html[data-langue=ar] .rm,html[data-langue=ar] .s .t>b{display:none!important}" +
     "html[data-langue=ar] .arx,html[data-langue=ar] .tar{margin-inline-start:0}" +
     "html[data-langue=ar] body{font-family:Amiri,Literata,serif}" +
     "html[data-langue=ar] .tar{display:inline!important}" +
