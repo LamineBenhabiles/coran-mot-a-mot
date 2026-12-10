@@ -1,3 +1,4 @@
+/*NOM*/self.NOMS={"2":[67,68,69,71],"3":[33,35],"4":[1,3,4,7,11,19,22,24,32,34,43,75,98,127,129,176],"5":[112,114],"6":[136,138,139,142],"7":[46,48],"8":[1],"9":[104],"10":[98],"11":[50,53,58,60,89],"12":[4,7,8,9,10,11,17,21,29,46,51,56,58,69,76,77,80,84,85,87,89,90,94,99],"13":[13],"14":[35],"15":[80],"16":[68],"18":[9,10,11,16,17,25],"19":[16,27,34],"20":[1],"22":[27],"23":[1,38],"24":[35,40],"25":[1],"26":[224],"27":[18],"28":[25],"29":[41],"30":[2],"31":[12,13],"33":[20,22],"34":[15],"35":[1],"36":[1],"37":[1],"38":[1],"39":[71,73],"40":[3],"41":[3,44],"42":[38],"43":[35],"44":[10],"45":[28],"46":[21],"47":[2],"48":[1,18,27],"49":[4],"50":[1],"51":[1],"52":[1],"53":[1],"54":[1],"55":[1],"56":[1],"57":[25],"59":[2],"61":[4],"62":[9],"63":[1,7,8],"64":[9],"67":[1],"68":[1],"69":[1,2,3],"70":[3],"71":[1,21,26],"72":[1,5,6],"73":[1],"74":[1],"75":[1,6],"76":[1,2],"77":[1],"78":[2],"79":[1],"80":[1],"83":[1],"85":[1],"86":[1,2],"87":[1],"88":[1],"89":[1],"90":[1,2],"91":[1],"93":[1],"95":[1],"96":[2],"97":[1,2,3],"98":[1,4],"100":[1],"101":[1,2,3],"102":[1],"103":[1],"104":[1],"105":[1],"106":[1],"107":[7],"108":[1],"109":[1],"110":[1],"111":[5],"113":[1],"114":[1,2,3,5,6]};/*FIN NOM*/
 /* Balayer (droite = suivant, gauche = précédent) pour changer de verset, cœur pour les favoris, fête en fin de sourate */
 (function () {
   var get = function (k, d) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? d : x; } catch (e) { return d; } };
@@ -24,6 +25,9 @@
   var st = document.createElement("style");
   st.textContent =
     ".carte{position:relative;touch-action:manipulation}" +
+    ".carte.nom .page{background:linear-gradient(155deg,#fbfcfd 0%,#e4e7eb 30%,#c9ced5 55%,#eef0f3 78%,#d5d9de 100%)!important;border-color:#a3a9b1!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #b8bec6,0 12px 30px -14px rgba(70,80,95,.55)!important}" +
+    ":root:is([data-theme=dark],[data-theme=soir],[data-theme=kenzy],[data-theme=kaaba]) .carte.nom .page{background:linear-gradient(155deg,#5d636b 0%,#3c4148 40%,#2a2e33 70%,#474c54 100%)!important;border-color:#8d949d!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px #6b727b,0 12px 30px -14px rgba(0,0,0,.6)!important}" +
+    "@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-theme=djohra]) .carte.nom .page{background:linear-gradient(155deg,#5d636b 0%,#3c4148 40%,#2a2e33 70%,#474c54 100%)!important;border-color:#8d949d!important}}" +
     ".carte.sajda .page{border-color:#c9a227!important;box-shadow:0 0 0 2px #c9a22766,0 12px 40px -12px #c9a227aa!important}" +
     "#sajda{position:absolute;inset:0;z-index:8;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;color:#5a4205;background:radial-gradient(circle at 50% 42%,#fff6d6 0%,#f3d77a 38%,#c9a227 72%,#8a6a10 100%);animation:sjIn .6s ease-out}" +
     "#sajda .sg{display:block;font:400 84px/1.5 'Amiri Quran',Amiri,serif;height:150px;margin-bottom:22px;color:#fffbe8;text-shadow:0 0 24px #fff2b0,0 0 4px #8a6a10;animation:sjP 2.4s ease-in-out infinite}" +
@@ -82,8 +86,13 @@
   }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); if (nouv) { sajda(); rahman(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); nom(); if (nouv) { sajda(); rahman(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
+  // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
+  function nom() {
+    var c = document.getElementById("page"); if (!c) return;
+    c.classList.toggle("nom", !!(self.NOMS && NOMS[S] && NOMS[S].indexOf(V) >= 0));
+  }
   function sajda() {
     var c = document.getElementById("page"); if (!c) return;
     var x = verset(), oui = !!(x && x.w.some(function (w) { return w.a.indexOf("\u06E9") >= 0; }));
