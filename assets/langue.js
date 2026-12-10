@@ -151,7 +151,7 @@
     ["⚠️ Avertissement", "⚠️ <b>النذارة</b>: كلمة من جذر ن ذ ر (الإنذار)، أو كلمة برتقالية في الموقع (جهنم، النار، العذاب، الويل)."],
     ["⚖️ Les deux ensemble", "⚖️ <b>الاثنتان معًا</b>: الآيات التي فيها كلمات من القائمتين، ولا تتكرر في القائمتين الأخريين."],
     ["Les mots qui ont fait entrer", 'الكلمات التي أدخلت الآية ملوّنة بـ<b style="color:var(--c-paradis)">الأخضر</b> أو <b style="color:var(--c-enfer)">البرتقالي</b>.'],
-    ["Le signe ۩ marque", "علامة ۩ في المصحف تدل على آية يسجد عندها القارئ (سجود التلاوة)."]
+    ["Ce signe marque", "هذه العلامة في المصحف تدل على آية يسجد عندها القارئ (سجود التلاوة)."]
   ];
   function blocs(root) {
     (root.querySelectorAll ? root : document).querySelectorAll("p").forEach(function (e) {

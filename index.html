@@ -78,7 +78,7 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .s{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid;text-decoration:none;color:inherit;font-size:14px;line-height:1.25}
 .s .num{flex:none;font-weight:600;font-size:12px;min-width:24px}
 .s .t{flex:1}.s .t small{display:block;font-size:11px;opacity:.8}
-.s .ar{font-family:Amiri,serif;font-size:21px;white-space:nowrap;text-align:center}.s .ar .sj{display:block;font-style:normal;font-size:20px;line-height:1;color:#b8860b;margin-top:2px}
+.s .ar{font-family:Amiri,serif;font-size:21px;white-space:nowrap;text-align:center}.s .ar .sj{display:block;margin:3px auto 0;font-size:20px;color:#b8860b}
 .ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
 .ok:hover,.ok:focus-visible{outline:2px solid var(--ok);outline-offset:1px}
 .ok .t b{color:var(--ink)}
@@ -164,7 +164,7 @@ const DISPO=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const LIEU="MDDDDMMDDMMMDMMMMMMMMDMDMMMMMMMMDMMMMMMMMMMMMMDDDMMMMMDMDDDDDDDDDDMMMMMMMMMDMMMMMMMMMMMMMMMMMMMMMDDMMMMMMMMMMDMMMM"; // M = mecquoise, D = médinoise (classement de quran.com)
 const grp=n=>GROUPES.filter(g=>g.n.includes(n)).map(g=>` · <span class="grp">${g.ar}</span>`).join("");
 const tile=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M";const h1=lecture.position(n,1).h,h2=lecture.position(n,v).h,hz=`<span class="tgh jz"><span class="tg"><i>حزب</i><b>${h1===h2?h1:h2===h1+1?h1+"</b></span><span class=\"tg\"><i>حزب</i><b>"+h2:h1+"–"+h2}</b></span></span>`;
- const inner=`<span class="num">${num}</span><span class="t"><b>${d?d.fr:nom}</b><small><span class="tgi"><span class="tg"><i>آية</i><b>${v}</b></span><span class="tg"><i>${mk?"مكية":"مدنية"}</i><b class="frx">${mk?"Mecquoise":"Médinoise"}</b></span></span>${hz}${grp(n)}</small></span><span class="ar">${ar}${SAJDA.includes(n)?`<i class="sj" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})">۩</i>`:""}</span>`;
+ const inner=`<span class="num">${num}</span><span class="t"><b>${d?d.fr:nom}</b><small><span class="tgi"><span class="tg"><i>آية</i><b>${v}</b></span><span class="tg"><i>${mk?"مكية":"مدنية"}</i><b class="frx">${mk?"Mecquoise":"Médinoise"}</b></span></span>${hz}${grp(n)}</small></span><span class="ar">${ar}${SAJDA.includes(n)?`<i class="sj mihrab" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"></i>`:""}</span>`;
  return d?`<li data-n="${n}"><a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}" aria-expanded="false">${inner}</a><div class="fs" hidden></div></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
 const part=(titre,desc,nums,open)=>{const mk=nums.filter(n=>LIEU[n-1]==="M").length,md=nums.length-mk;
  const pt=nums[0]===1?0:nums[0]<=9?1:nums[0]<=17?2:nums[0]<=49?3:4;
