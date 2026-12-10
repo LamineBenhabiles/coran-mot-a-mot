@@ -45,9 +45,9 @@ fetch("racines/"+encodeURIComponent(r)+".json").then(x=>{if(!x.ok)throw 0;return
  R.o.forEach(o=>{(parS[o[0]]=parS[o[0]]||[]).push(o);const k=o[3].replace(/[ً-ٰٟۖ-ۭ\s]/g,"");(formes[k]=formes[k]||{a:o[3],n:0}).n++});
  const nS=Object.keys(parS).length,F=Object.values(formes).sort((a,b)=>b.n-a.n);
  let h=`<h1>${esc([...R.r].join(" "))}</h1><p class="idee">Idée de base : ${esc(R.i)}</p><p class="cpt"><b>${R.o.length}</b> mot${R.o.length>1?"s":""} dans <b>${nS}</b> sourate${nS>1?"s":""} · ${F.length} forme${F.length>1?"s":""}</p>`;
- h+=`<h2>Les formes</h2><div class="formes">${F.slice(0,24).map(f=>`<span><b>${esc(f.a)}</b>×${f.n}</span>`).join("")}${F.length>24?`<span>… et ${F.length-24} autres</span>`:""}</div>`;
- h+=`<h2>Sourate par sourate</h2>`+Object.keys(parS).map(Number).sort((a,b)=>a-b).map(s=>{const L=parS[s],p=P[s];
-  return `<details${nS<=3?" open":""}><summary><b>${s}. ${esc(p?p.fr:"")}</b><small>${L.length}</small></summary>${L.map(o=>`<button class="oc" data-s="${s}" data-v="${o[1]}"><span class="v">v. ${o[1]}</span><span class="a">${esc(o[3])}</span><i>${esc(o[4])}</i></button>`).join("")}</details>`}).join("");
+ h+=`<h2>Les formes <span class="arx">الصيغ</span></h2><div class="formes">${F.slice(0,24).map(f=>`<span><b>${esc(f.a)}</b>×${f.n}</span>`).join("")}${F.length>24?`<span>… et ${F.length-24} autres</span>`:""}</div>`;
+ h+=`<h2>Sourate par sourate <span class="arx">حسب السور</span></h2>`+Object.keys(parS).map(Number).sort((a,b)=>a-b).map(s=>{const L=parS[s],p=P[s];
+  return `<details${nS<=3?" open":""}><summary><b>${s}. ${esc(p?p.fr:"")} <span class="arx">${esc(p?p.ar:"")}</span></b><small>${L.length}</small></summary>${L.map(o=>`<button class="oc" data-s="${s}" data-v="${o[1]}"><span class="v">v. ${o[1]}</span><span class="a">${esc(o[3])}</span><i>${esc(o[4])}</i></button>`).join("")}</details>`}).join("");
  document.getElementById("c").innerHTML=h;
 }).catch(()=>{document.getElementById("c").innerHTML='<p class="idee">Racine introuvable.</p>'});
 document.addEventListener("click",e=>{const b=e.target.closest(".oc");if(b){const s=+b.dataset.s;lecture.ouvrir(s,+b.dataset.v,P[s].page+(s===1?"#lire":""))}});

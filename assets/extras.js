@@ -234,7 +234,7 @@
     })(i);
     var nom = (document.querySelector("h1") || {}).textContent || "la sourate";
     var o = document.createElement("div"); o.id = "bravo";
-    o.innerHTML = '<div><span style="font-size:40px">🎉</span><b>Bravo !</b><p>Tu as terminé ' + nom.replace(/^Sourate\s*/, "la sourate ").replace(/</g, "&lt;") + '.</p><button id="bvok">Retour aux sourates</button><button class="s" id="bvst">Rester ici</button></div>';
+    o.innerHTML = '<div><span style="font-size:40px">🎉</span><b>Bravo ! <span class="arx">أحسنت</span></b><p>Tu as terminé ' + nom.replace(/^Sourate\s*/, "la sourate ").replace(/</g, "&lt;") + '.</p><button id="bvok">Retour aux sourates</button><button class="s" id="bvst">Rester ici</button></div>';
     document.body.appendChild(o);
     setTimeout(function () { o.style.opacity = 1; }, 1900);
     document.getElementById("bvok").onclick = function () { location.href = "../"; };

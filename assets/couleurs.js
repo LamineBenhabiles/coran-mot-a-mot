@@ -56,6 +56,6 @@ self.signesFiche = function (a) {
     if (SIGNES[k] && !vus.includes(k)) vus.push(k);
   }
   if (!vus.length) return "";
-  return '<div class="row"><div class="lab">Signe' + (vus.length > 1 ? "s" : "") + ' de lecture</div>' +
+  return '<div class="row"><div class="lab">Signe' + (vus.length > 1 ? "s" : "") + ' de lecture <span class="arx">علامات القراءة</span></div>' +
     vus.map(k => '<p class="sgf"><b class="sg">' + SIGNES[k][0] + '</b> ' + SIGNES[k][1] + "</p>").join("") + "</div>";
 };

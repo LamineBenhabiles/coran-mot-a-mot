@@ -73,7 +73,7 @@
   self.decoupageFiche = function (a, r) {
     var d = self.decouper(a, r); if (!d) return "";
     var e = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-    return '<div class="row"><div class="lab">Découpage du mot</div><div class="dec">' +
+    return '<div class="row"><div class="lab">Découpage du mot <span class="arx">تقطيع الكلمة</span></div><div class="dec">' +
       d.map(function (m) { return '<span class="pc' + (m[1] ? "" : " pp") + '"><b>' + e(m[0]) + '</b><i>' + (m[1] ? e(m[1]) : "mot principal") + "</i></span>"; }).join('<span class="plus">+</span>') +
       "</div></div>";
   };

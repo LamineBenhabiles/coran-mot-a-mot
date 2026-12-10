@@ -70,7 +70,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .note{color:var(--mut);font-size:13px;margin-top:22px}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets"><a href="./">Sourates</a><a href="themes.html">Thèmes</a><a href="annonces.html">Annonces</a><a class="on" href="vocabulaire.html">Mots</a><a href="favoris.html" aria-label="Mes favoris">❤️</a></nav>
+<nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a class="on" href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
 <div class="jauge"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
 <div id="niv"></div>
 <p class="note">Comptage fait sur les 77 429 mots du texte du site (quran.com). Un mot compte pour sa racine : connaître قول, c'est reconnaître قال, يقول, قل, قولوا… Les « petits mots » sont les mots sans racine les plus fréquents (de, dans, ceux qui…). Le sens donné est celui du mot à mot du site. Touche « Je connais » sur un mot ou entraîne-toi avec les cartes : la jauge suit tes progrès, sur ce téléphone seulement.</p>
@@ -87,7 +87,7 @@ function jauge(){if(!IDX)return;const n=Object.values(C).reduce((a,b)=>a+b,0),p=
  document.getElementById("pc").textContent=(p<10?p.toFixed(1):Math.round(p))+" %";document.getElementById("bar").style.width=p+"%";
  const k=Object.keys(C).length;document.getElementById("nbc").textContent=k?k+" mot"+(k>1?"s":"")+" connu"+(k>1?"s":""):"Aucun mot marqué pour l'instant."}
 fetch("vocab/index.json").then(r=>r.json()).then(I=>{IDX=I;jauge();
- document.getElementById("niv").innerHTML=I.niveaux.map(n=>`<details class="part" data-k="${n.k}"><summary><h2>${esc(n.nom)}</h2><small>${n.mots} mots<br>${n.cumul} % du Coran</small></summary><p class="desc">${esc(n.desc)}. Avec les niveaux précédents, ils couvrent ${n.cumul} % des mots du Coran.</p><div class="outils"><button data-c="${n.k}">🃏 Cartes</button><button class="s" data-c="${n.k}" data-tout="1">Tout revoir</button></div><div class="mots"></div></details>`).join("");
+ document.getElementById("niv").innerHTML=I.niveaux.map(n=>`<details class="part" data-k="${n.k}"><summary><h2>${esc(n.nom)} <span class="arx" style="display:block;margin:2px 0 0">${({p:"الكلمات الصغيرة","1":"المستوى ١ · الأساسيات","2":"المستوى ٢ · المتوسط","3":"المستوى ٣ · المتقدم"})[n.k]||""}</span></h2><small>${n.mots} mots<br>${n.cumul} % du Coran</small></summary><p class="desc">${esc(n.desc)}. Avec les niveaux précédents, ils couvrent ${n.cumul} % des mots du Coran.</p><div class="outils"><button data-c="${n.k}">🃏 Cartes</button><button class="s" data-c="${n.k}" data-tout="1">Tout revoir</button></div><div class="mots"></div></details>`).join("");
  document.querySelectorAll("details.part").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;charger(d.dataset.k).then(L=>{d.querySelector(".mots").innerHTML=L.map((x,i)=>ligne(x,d.dataset.k,i)).join("")})}}));
 });
 const charger=k=>NV[k]?Promise.resolve(NV[k]):fetch("vocab/"+k+".json").then(r=>r.json()).then(L=>NV[k]=L);

@@ -42,6 +42,7 @@
     ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}" +
     ":root[data-theme=soir]{color-scheme:dark;--bg:#140e09;--card:#1d150e;--ink:#cdb68f;--mut:#8f7a5c;--red:#c07a55;--line:#33261a;--hi:#3a2616;--pt-f:#1d150e;--c-allah:#8ea0b8;--c-personne:#a993b5;--c-paradis:#8fa983;--c-enfer:#c98d60;--c-jour:#bfa168;--c-signe:#7fa39c}" +
     ":root[data-theme=soir] body{background:#140e09}" +
+    ".arx{font-family:Amiri,serif;font-weight:400;color:var(--red);margin-inline-start:6px;letter-spacing:0;text-transform:none}nav.onglets a{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}nav.onglets a small{font:400 12px/1.3 Amiri,serif;opacity:.85}#rg .rond small{display:block;font:400 12px Amiri,serif;color:var(--mut)}#rg .lg span .arx{font-size:.95em}" +
     "nav.bar button,nav.bar a{white-space:nowrap}" +
     "html[data-theme=soir][data-partie]{--pt-f:#1d150e}html[data-theme=soir][data-partie=\"0\"]{--pt-b:#7d6a3e}html[data-theme=soir][data-partie=\"1\"]{--pt-b:#7a5560}html[data-theme=soir][data-partie=\"2\"]{--pt-b:#7a5f44}html[data-theme=soir][data-partie=\"3\"]{--pt-b:#5f6e60}html[data-theme=soir][data-partie=\"4\"]{--pt-b:#5a6676}" +
     ":root[data-theme=soir] .ar{font-size:calc(clamp(30px,8vw,42px) * var(--tx,1) * 1.15)!important;line-height:2.4}" +

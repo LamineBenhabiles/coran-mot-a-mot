@@ -31,7 +31,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .note{color:var(--mut);font-size:13px;margin-top:22px}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets"><a href="./">Sourates</a><a href="themes.html">Thèmes</a><a href="annonces.html">Annonces</a><a href="vocabulaire.html">Mots</a><a class="on" href="favoris.html" aria-label="Mes favoris">❤️</a></nav>
+<nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a class="on" href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
 <div id="liste"></div>
 <p class="note">Touche ♡ en haut à droite de la carte d'un verset pour l'ajouter ici. Tes favoris restent sur ce téléphone.</p>
 </main>
@@ -42,7 +42,7 @@ const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const get=()=>{try{return JSON.parse(localStorage.getItem("favoris"))||[]}catch(e){return[]}};
 function aff(){const L=get(),el=document.getElementById("liste");
  if(!L.length){el.innerHTML='<div class="vide"><b>♡</b>Aucun verset en favori pour l\'instant.</div>';return}
- el.innerHTML=`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} · verset ${f.v}</b><button data-x="${i}" title="Retirer des favoris">♥</button></div><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}
+ el.innerHTML=`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} <span class="arx">${esc(P[f.s]?P[f.s].ar:"")}</span> · verset ${f.v}</b><button data-x="${i}" title="Retirer des favoris">♥</button></div><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}
 aff();
 document.addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x){const L=get();L.splice(+x.dataset.x,1);try{localStorage.setItem("favoris",JSON.stringify(L))}catch(_){}aff();return}
  const l=e.target.closest("[data-i]");if(l){const f=get()[+l.dataset.i];lecture.ouvrir(f.s,f.v,P[f.s].page+(f.s===1?"#lire":""))}});

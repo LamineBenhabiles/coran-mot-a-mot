@@ -129,21 +129,21 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <button id="reglages" type="button" aria-label="Réglages" title="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-<nav class="onglets"><a class="on" href="./">Sourates</a><a href="themes.html">Thèmes</a><a href="annonces.html">Annonces</a><a href="vocabulaire.html">Mots</a><a href="favoris.html" aria-label="Mes favoris">❤️</a></nav>
+<nav class="onglets"><a class="on" href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
 <div class="top"><button id="ccOn" type="button">🎨 Couleurs</button><button id="theme" type="button"></button><button id="rep" type="button"></button><button id="frd" type="button">🇫🇷 Français d'abord</button><span class="tx"><button id="txm" type="button" aria-label="Texte arabe plus petit">A−</button><b id="txv"></b><button id="txp" type="button" aria-label="Texte arabe plus grand">A+</button></span></div>
 <div id="rgScrim"></div>
 <div id="rg" role="dialog" aria-label="Réglages"><div class="poig"></div>
-<h3>Thème</h3><div class="ronds">
-<button class="rond" data-t="light"><i style="background:linear-gradient(135deg,#fffdf8,#f1e6d2)"></i>Clair</button>
-<button class="rond" data-t="dark"><i style="background:linear-gradient(135deg,#3a3027,#17130f)"></i>Sombre</button>
-<button class="rond" data-t="soir"><i style="background:radial-gradient(circle at 50% 30%,#3a2a1a,#140e09)"></i>Soir</button>
-<button class="rond" data-t="kenzy"><i style="background:radial-gradient(circle at 50% 120%,#c0121e,#3a0509 55%,#050203)"></i>Kenzy</button>
+<h3>Thème <span class="arx">المظهر</span></h3><div class="ronds">
+<button class="rond" data-t="light"><i style="background:linear-gradient(135deg,#fffdf8,#f1e6d2)"></i>Clair<small>فاتح</small></button>
+<button class="rond" data-t="dark"><i style="background:linear-gradient(135deg,#3a3027,#17130f)"></i>Sombre<small>داكن</small></button>
+<button class="rond" data-t="soir"><i style="background:radial-gradient(circle at 50% 30%,#3a2a1a,#140e09)"></i>Soir<small>ليلي</small></button>
+<button class="rond" data-t="kenzy"><i style="background:radial-gradient(circle at 50% 120%,#c0121e,#3a0509 55%,#050203)"></i>Kenzy<small>كنزي</small></button>
 </div>
-<h3>Affichage</h3>
-<div class="lg" data-b="ccOn" role="switch"><span>🎨 Couleurs des mots<small>Allah, prophètes, Paradis, Enfer… et signes de lecture</small></span><i class="sw"></i></div>
-<div class="lg" data-b="rep" role="switch"><span>۞ Juz’ et Ḥizb<small>Étiquettes sur les versets et les sourates</small></span><i class="sw"></i></div>
-<div class="lg" data-b="frd" role="switch"><span>🇫🇷 Français d'abord<small>La carte commence par la traduction</small></span><i class="sw"></i></div>
-<h3>Taille de l'arabe</h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
+<h3>Affichage <span class="arx">العرض</span></h3>
+<div class="lg" data-b="ccOn" role="switch"><span>🎨 Couleurs des mots <b class="arx">ألوان الكلمات</b><small>Allah, prophètes, Paradis, Enfer… et signes de lecture</small></span><i class="sw"></i></div>
+<div class="lg" data-b="rep" role="switch"><span>۞ Juz’ et Ḥizb <b class="arx">الأجزاء والأحزاب</b><small>Étiquettes sur les versets et les sourates</small></span><i class="sw"></i></div>
+<div class="lg" data-b="frd" role="switch"><span>🇫🇷 Français d'abord <b class="arx">الفرنسية أولًا</b><small>La carte commence par la traduction</small></span><i class="sw"></i></div>
+<h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
 </div>
 <div id="vjour"></div>
 <div id="parts"></div>
@@ -170,12 +170,12 @@ const nom=n=>CHAPITRES[n-1][1];
 fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
  const x=L[((j*37)%L.length+L.length)%L.length],[s,v,h,ws,fr]=x,e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
  const el=document.getElementById("vjour");
- el.innerHTML=`<div class="vj" role="link" tabindex="0"><div class="in"><div class="t">✦ <span>Verset du jour</span><i>${s}:${v} · touche pour lire</i></div><div class="a">${ws.map((w,i)=>h.includes(i)?"<b>"+e(w)+"</b>":e(w)).join(" ")}</div><div class="f">${e(fr)}</div><div class="r">Lire dans ${e(CHAPITRES[s-1][1])} · ${s}:${v} ›</div><details><summary>Comment il est choisi</summary><p>Chaque jour, un verset de la liste « Bonne nouvelle » qui contient un mot de la racine ر ح م (Ar-Raḥmân, Ar-Raḥîm, la miséricorde), sans mot d'avertissement ni de châtiment. ${L.length} versets tournent.</p></details></div>`+
+ el.innerHTML=`<div class="vj" role="link" tabindex="0"><div class="in"><div class="t">✦ <span>Verset du jour <span class="arx" style="color:#f3d77a">آية اليوم</span></span><i>${s}:${v} · touche pour lire</i></div><div class="a">${ws.map((w,i)=>h.includes(i)?"<b>"+e(w)+"</b>":e(w)).join(" ")}</div><div class="f">${e(fr)}</div><div class="r">Lire dans ${e(CHAPITRES[s-1][1])} · ${s}:${v} ›</div><details><summary>Comment il est choisi</summary><p>Chaque jour, un verset de la liste « Bonne nouvelle » qui contient un mot de la racine ر ح م (Ar-Raḥmân, Ar-Raḥîm, la miséricorde), sans mot d'avertissement ni de châtiment. ${L.length} versets tournent.</p></details></div>`+
   [[8,12],[88,18],[20,82],[92,74],[50,6]].map((p,k)=>`<span class="dm" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${k*.5}s">✦</span>`).join("")+`</div>`;
  const vj=el.querySelector(".vj"),ti=vj.querySelector(".t i");vj.addEventListener("click",ev=>{if(ev.target.closest("details"))return;if(ev.target.closest(".r")){const P=DISPO[s];if(P)lecture.ouvrir(s,v,P.page+(s===1?"#lire":""));return}const o=vj.classList.toggle("ouvert");ti.textContent=o?d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):`${s}:${v} · touche pour lire`});
 }).catch(()=>{});
 document.getElementById("parts").innerHTML=
- part("L'Ouverture","La Fâtiha, qui ouvre le Livre.",[1],false)+
+ part("L'Ouverture <span class=\"par\">الفاتحة</span>","La Fâtiha, qui ouvre le Livre.",[1],false)+
  PARTIES.map((p,i)=>part(`${i+1}. ${p.titre} <span class="par">${p.ar}</span>`,`De ${nom(p.de)} (${p.de}) à ${nom(p.a)} (${p.a}).${p.desc?" "+p.desc:""}`,range(p.de,p.a),false)).join("");
 
 (()=>{const v=document.getElementById("txv"),m=t=>v.textContent=Math.round(t*100)+" %";m(tailleTexte());document.getElementById("txm").onclick=()=>m(changerTaille(-1));document.getElementById("txp").onclick=()=>m(changerTaille(1))})();
