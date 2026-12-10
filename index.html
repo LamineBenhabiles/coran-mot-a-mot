@@ -178,7 +178,7 @@ const nom=n=>CHAPITRES[n-1][1];
 
 
 // Mes cœurs : total des parties lues
-(()=>{const b=document.getElementById("mescoeurs"),n=document.getElementById("nbc2");const maj=()=>{n.textContent=lecture.totalCoeurs()};maj();addEventListener("pageshow",maj);
+(()=>{const b=document.getElementById("mescoeurs"),n=document.getElementById("nbc2");const maj=()=>{let T=0;for(let x=1;x<=114;x++)T+=lecture.coeurs(x).t;n.textContent=lecture.totalCoeurs()+" / "+T};maj();addEventListener("pageshow",maj);
  b.onclick=()=>{let T=0,F=0;for(let s=1;s<=114;s++){const c=lecture.coeurs(s);T+=c.t;if(c.fini)F++}
   const o=document.getElementById("cplus");if(o)o.remove();const d=document.createElement("div");d.id="cplus";d.setAttribute("role","dialog");
   d.innerHTML=`<i class="hc big" style="--p:100%"></i><div><b dir="ltr">❤ ${lecture.totalCoeurs()} / ${T}</b><small class="frx">Chaque grande partie lue d'une sourate donne un cœur. Une sourate lue en entier a un cœur doré. Sourates finies : ${F}.</small><small class="arx" dir="rtl">كل قسم مقروء من السورة يعطي قلبًا، والسورة المقروءة كاملة قلبها ذهبي. السور المكتملة: ${F}.</small></div>`;
