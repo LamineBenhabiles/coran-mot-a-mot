@@ -106,9 +106,8 @@
     ":root[data-theme=soir] #felic,:root[data-theme=soir] #felic .fc{transition:none}" +
     ".hc{display:inline-block;width:14px;height:13px;vertical-align:-1px;background:linear-gradient(to top,#e0245e var(--p,0%),color-mix(in srgb,var(--mut) 30%,transparent) var(--p,0%));-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5S3 16 1 10.2C-.6 5.6 2.6 1.2 7 1.2c2.3 0 3.8 1.2 5 2.9 1.2-1.7 2.7-2.9 5-2.9 4.4 0 7.6 4.4 6 9C21 16 12 21.5 12 21.5z'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5S3 16 1 10.2C-.6 5.6 2.6 1.2 7 1.2c2.3 0 3.8 1.2 5 2.9 1.2-1.7 2.7-2.9 5-2.9 4.4 0 7.6 4.4 6 9C21 16 12 21.5 12 21.5z'/%3E%3C/svg%3E\") center/contain no-repeat}" +
     ".hc.or{background:linear-gradient(170deg,#fff3c4,#f0cf6e 45%,#c9961f)}.hc.big{width:44px;height:40px}.hc.big2{width:64px;height:58px}.hc.rouge{background:#ff3b6b;filter:drop-shadow(0 0 10px rgba(255,80,120,.6))}" +
-    "#cplus.toast{position:fixed;inset:0;transform:none;opacity:0;z-index:70;width:100%;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:clamp(22px,5vw,40px);text-align:center;background:linear-gradient(165deg,#3c0718,#1b050d);border:2px solid #f02b64;border-radius:24px;box-shadow:0 0 0 5px rgba(240,43,100,.13),0 20px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,160,185,.2);color:#ffe6ee;transition:transform .3s ease,opacity .3s ease;pointer-events:auto}#cplus.toast.on{opacity:1;transform:none}#cplus.toast .gain-carte{cursor:pointer;width:min(100%,720px);min-height:min(74dvh,760px);max-height:calc(100dvh - 32px);overflow:auto;border:2px solid #f02b64;border-radius:26px;background:linear-gradient(155deg,#350917,#100409);box-shadow:0 20px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,160,185,.2);padding:clamp(24px,6vw,48px) 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:16px}#cplus.toast{background:rgba(0,0,0,.75);border:0;border-radius:0;box-shadow:none;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}#cplus.toast .gain-bravo{font:700 clamp(25px,6vw,38px)/1.3 Literata,serif;color:#fff0f4}#cplus.toast .gain-suite{font:600 clamp(17px,4vw,23px)/1.55 Literata,serif;color:#ffc1d3}#cplus.toast .gain-details{display:flex;flex-direction:column;gap:6px;align-items:center}#cplus.toast .gain-coeur{display:flex;align-items:center;justify-content:center;gap:12px}#cplus.toast .hc.big{width:76px;height:70px;flex:none;background:#ff326c;filter:drop-shadow(0 0 15px rgba(255,45,105,.55));animation:hcpop .6s ease-out}#cplus.toast .gain-plus{font:700 48px/1 Literata,serif;color:#ff477c}#cplus.toast .gain-compte{font:600 15px Literata,serif;color:#ffc3d3}#cplus.toast .gain-titre{font:600 18px/1.5 Literata,serif;color:#ffe4ec}#cplus.toast .gain-arabe{font:24px/1.5 Amiri,serif;color:#ff7aa0}#cplus.toast .gain-label{font:13px Literata,serif;color:#e7a2b5}#felic .stats{display:flex;justify-content:center;gap:28px;margin:2px 0 4px}#felic .stats div{display:flex;flex-direction:column;align-items:center}#felic .stats b{font:700 26px/1.1 Literata,serif;color:#fff6d6}#felic .stats small{display:block;font-size:13px;color:#f5e3b0;margin:0}#felic .stats .arx{font-size:16px;color:#ffe9a6}@keyframes hcpop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}" +
+    "#cplus{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:8px;width:max-content;max-width:90vw;box-sizing:border-box;padding:8px 15px;border:1px solid #bd345d;border-radius:24px;background:#270a15;color:#fff0f4;font:600 14px/1.35 Literata,serif;pointer-events:none;user-select:none}#cplus .hc{width:19px;height:18px;flex:none}#felic .stats{display:flex;justify-content:center;gap:28px;margin:2px 0 4px}#felic .stats div{display:flex;flex-direction:column;align-items:center}#felic .stats b{font:700 26px/1.1 Literata,serif;color:#fff6d6}#felic .stats small{display:block;font-size:13px;color:#f5e3b0;margin:0}#felic .stats .arx{font-size:16px;color:#ffe9a6}@keyframes hcpop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}" +
     "#felic.fsour .crs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px auto 12px;max-width:300px}#felic.fsour .crs .hc{width:28px;height:26px;background:#ff8fb3}#felic.fsour .orn{margin-bottom:4px}" +
-    ":root[data-theme=soir] #cplus{transition:none}:root[data-theme=soir] #cplus .hc.big{animation:none}" +
     ".mihrab{display:inline-block;width:.85em;height:1.05em;background:currentColor;-webkit-mask:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2030%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%222.2%22%20r%3D%221.6%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%2029V14C2%208.5%207%205.5%2012%204C17%205.5%2022%208.5%2022%2014V29ZM6%2027V14.5C6%2011%209%209.2%2012%208C15%209.2%2018%2011%2018%2014.5V27Z%22/%3E%3Cpath%20d%3D%22M9.5%2027V17C9.5%2015.3%2010.6%2014.3%2012%2013.6C13.4%2014.3%2014.5%2015.3%2014.5%2017V27Z%22/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2030%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%222.2%22%20r%3D%221.6%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%2029V14C2%208.5%207%205.5%2012%204C17%205.5%2022%208.5%2022%2014V29ZM6%2027V14.5C6%2011%209%209.2%2012%208C15%209.2%2018%2011%2018%2014.5V27Z%22/%3E%3Cpath%20d%3D%22M9.5%2027V17C9.5%2015.3%2010.6%2014.3%2012%2013.6C13.4%2014.3%2014.5%2015.3%2014.5%2017V27Z%22/%3E%3C/svg%3E\") center/contain no-repeat;vertical-align:-.1em}" +
     ".toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:10px 16px;font:600 15px Literata,serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);max-width:90vw;text-align:center}" +
     ".toast.on{transform:translate(-50%,0)}";
@@ -163,24 +162,16 @@
   }
   function totalCoeurs() { var t = 0; for (var s = 1; s <= VC.length; s++) t += coeurs(s).k; return t; }
   function nomS(s) { return (self.NOMSS && NOMSS[s]) || ["Sourate " + s, ""]; }
-  function coeurPlus(s, P, k, t) {
-    var o = document.getElementById("cplus"); if (o) o.remove();
-    var d = document.createElement("div"); d.id = "cplus"; d.className = "toast"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Félicitations, partie terminée");
-    var suivant = partsDe(s)[k];
-    var nom = P[2] ? String(P[2]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : "Partie terminée";
-    var arabe = P[3] ? String(P[3]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : "";
-    d.innerHTML = '<div class="gain-carte"><div class="gain-bravo">Bravo, magnifique progression !</div><div class="gain-coeur"><i class="hc big" style="--p:100%"></i><b class="gain-plus">+1</b></div><div class="gain-label">Un nouveau cœur gagné</div><div class="gain-details"><div class="gain-titre frx">Partie terminée : ' + nom + '</div>' + (arabe ? '<div class="gain-arabe arx" dir="rtl">' + arabe + '</div>' : '') + '</div><div class="gain-compte">' + k + ' / ' + t + ' cœurs de cette sourate</div><div class="gain-suite">' + (suivant ? 'Continue sur ta lancée : la prochaine partie t’attend !' : 'Toutes les parties de cette sourate sont lues. Quelle belle persévérance !') + '</div></div>';
-    var focusPrecedent = document.activeElement;
-    d.tabIndex = -1;
+  function coeurPlus() {
+    var ancien = document.getElementById("cplus");
+    if (ancien) ancien.remove();
+    var d = document.createElement("div");
+    d.id = "cplus";
+    d.setAttribute("role", "status");
+    d.setAttribute("aria-live", "polite");
     document.body.appendChild(d);
-    d.focus({ preventScroll: true });
-    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
-    var fin = function () { d.classList.remove("on"); setTimeout(function () { if (!d.parentNode) return;
-      var restaurerFocus = d.contains(document.activeElement);
-      d.remove();
-      if (restaurerFocus && focusPrecedent && focusPrecedent.isConnected) focusPrecedent.focus({ preventScroll: true }); }, 350); };
-    d.addEventListener("click", fin);
-    d.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " " || e.key === "Escape") { e.preventDefault(); fin(); } });
+    d.innerHTML = '<i class="hc" aria-hidden="true" style="--p:100%"></i><span>Tu as gagné 1 cœur !</span>';
+    setTimeout(function () { d.remove(); }, 5000);
   }
   function feliciteSourate(s) {
     var c = coeurs(s), N2 = nomS(s), tot = totalCoeurs(), h = "";
@@ -406,7 +397,7 @@
       if (attestation) { khatm(attestation); return; }
       // La félicitation de sourate est réservée au clic explicite sur « Terminer ».
       if (!avantS && fini(SR)) return;
-      if (!avantP && fini(PR)) { var cc = coeurs(s); coeurPlus(s, PP[Pi], cc.k, cc.t); }
+      if (!avantP && fini(PR)) coeurPlus();
       if (!reperes()) return;
       if (!avantJ && fini(J)) felicite("j", p.j);
       else if (!avantH && fini(H)) felicite("h", p.h);
