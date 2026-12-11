@@ -478,14 +478,16 @@
     barre.setAttribute("aria-label", "Raccourcis");
     const style = document.createElement("style");
     style.textContent = `
-      body > .raccourcis-accueil{position:sticky;top:0;z-index:8;box-sizing:border-box;display:flex;direction:ltr;align-items:center;justify-content:flex-end;gap:6px;width:100%;max-width:720px;margin:0 auto;padding:calc(5px + env(safe-area-inset-top,0px)) 16px 5px;background:var(--bg);border-bottom:1px solid var(--line)}
-      .entete-accueil{grid-template-columns:1fr}
+      body > .raccourcis-accueil{position:fixed;top:calc(34px + env(safe-area-inset-top,0px));right:max(calc(18px + env(safe-area-inset-right,0px)),calc(50% - 352px));z-index:8;display:grid;grid-template-columns:44px;gap:6px;direction:ltr}
+      body:has(.entete-accueil) > .raccourcis-accueil{right:max(calc(18px + env(safe-area-inset-right,0px)),calc(50% - 292px))}
+      body > main{box-sizing:border-box;padding-right:calc(70px + env(safe-area-inset-right,0px))}
+      .entete-accueil{grid-template-columns:minmax(0,1fr);min-height:144px}
+      @media(max-height:400px){body > .raccourcis-accueil{top:calc(6px + env(safe-area-inset-top,0px));max-height:85dvh;overflow-y:auto}}
       #reglages,#raccourci-favoris,#raccourci-noms{width:44px;height:44px;border-radius:99px;border:1px solid var(--line,#806329);background:var(--card,var(--bg));color:var(--mut,#ad9258);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
 #raccourci-favoris{color:var(--red,#df2058);font:24px/1 system-ui,sans-serif}
 #raccourci-noms{color:var(--or,#d9b65a);font:700 25px/1 Amiri,serif}
       .raccourcis-accueil > *{box-sizing:border-box}
       .raccourcis-accueil > :focus-visible{outline:2px solid currentColor;outline-offset:2px}
-      html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
     `;
     document.head.appendChild(style);
     document.body.prepend(barre);
