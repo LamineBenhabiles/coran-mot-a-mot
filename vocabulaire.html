@@ -69,9 +69,23 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .cb .oui{background:var(--ok);border-color:var(--ok);color:var(--card)}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
 #revision{border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0 22px;background:var(--card)}#revision h2{font-size:21px;margin:0 0 8px}#revision .rev-note{font-size:14px;color:var(--mut);line-height:1.5}#revision .rev-carte{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:22px 12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}#revision .rev-ar{font:36px/1.6 "Amiri Quran",Amiri,serif}#revision .rev-fr{font-size:18px;font-weight:600}#revision .rev-actions{display:flex;gap:8px;flex-wrap:wrap}#revision button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:11px 13px;font:600 14px Literata,serif;cursor:pointer}#revision button.principal{background:var(--red);color:var(--card);border-color:var(--red)}#revision .rev-ref{font-size:12px;color:var(--mut)}
+
+/* Navigation compacte : quatre entrées et menu secondaire. */
+.onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.onglets>a,.onglets .plus-menu>summary{min-width:0;text-align:center;padding:8px 3px;display:block;font-size:14px;line-height:1.3;white-space:nowrap;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;text-decoration:none}
+.onglets>a.on,.onglets .plus-menu>summary.on,.onglets .plus-menu[open]>summary{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.onglets .plus-menu{min-width:0;position:relative}
+.onglets .plus-menu>summary{cursor:pointer;list-style:none}
+.onglets .plus-menu>summary::-webkit-details-marker{display:none}
+.onglets .plus-menu small{display:block;font:14px/1.3 Amiri,serif;text-align:center;direction:rtl}
+.onglets .plus-links{position:absolute;z-index:90;right:0;top:100%;width:min(270px,85vw);padding:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.onglets .plus-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;text-decoration:none;color:var(--ink);border-radius:9px;font-size:15px;white-space:normal}
+.onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
+.onglets .plus-links a small{font-size:17px;color:var(--mut)}
+.onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a class="on" href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
+<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a class="on" href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
 <section id="revision" aria-label="Réviser les mots consultés"><h2>Réviser mes mots <span class="arx">مراجعة الكلمات</span></h2><p class="rev-note">Retrouve ici les mots dont tu as ouvert la signification pendant ta lecture. Touche directement le mot pour afficher ou masquer son sens.</p><div id="rev-contenu"><p class="rev-note">Aucun mot consulté pour le moment. Pendant la lecture, touche un mot arabe pour découvrir son sens : il apparaîtra ici.</p></div></section>
 <div class="jauge"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
 <div id="niv"></div>
