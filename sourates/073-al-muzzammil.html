@@ -115,7 +115,7 @@ h2{font-size:19px;margin:6px 0 4px}
 <div class="page face dos" id="fFr" aria-hidden="true">
 <div class="vnum"><b id="vn2">Verset 1 · Français</b></div>
 <div class="mam" id="mam"></div>
-<div class="trv"><p id="tr"></p><small>Traduction de Muhammad Hamidullah, telle que publiée sur <a id="trl" href="https://quran.com/73/1" target="_blank" rel="noopener">quran.com</a>.</small></div>
+<div class="trv"><p id="tr"></p><small>Traduction française de Muhammad Hamidullah — <a id="trl" href="https://quranenc.com/fr/browse/french_hameedullah" target="_blank" rel="noopener">QuranEnc</a>.</small></div>
 <p class="hint">↻ Arabe</p>
 </div>
 </div></article>
@@ -138,7 +138,7 @@ function render(){
  const v=D[cur],M=self.morceaux?morceaux(v.w):[[0,v.w.length]];if(sel>=0)part=Math.max(0,M.findIndex(m=>sel>=m[0]&&sel<m[1]));part=Math.max(0,Math.min(M.length-1,part));NM=M.length;const [m0,m1]=M[part],last=part===M.length-1,pt=M.length>1?` · partie ${part+1}/${M.length}`:"";seen.add(cur+1);save();self.lecture&&lecture.vu(73,v.n);
  $("vn").textContent="Verset "+v.n+pt;$("go").textContent=v.n+" / 20";
  $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${self.signesTexte?signesTexte(esc(w.a)):esc(w.a)}</button>`).slice(m0,m1).join(" ")+(last?` <span class="end">﴿${AD(v.n)}﴾</span>`:` <span class="suite">…</span>`);
- $("tr").innerHTML=self.lierFr?lierFr(v,esc):esc(v.fr);$("vn2").textContent="Verset "+v.n+pt+" · Français";$("mam").innerHTML=v.w.map(w=>`<span class="mw"><b>${esc(w.a)}</b><i>${esc(w.f)}</i></span>`).slice(m0,m1).join("");$("trl").href="https://quran.com/73/"+v.n;
+ $("tr").innerHTML=self.lierFr?lierFr(v,esc):esc(v.fr);$("vn2").textContent="Verset "+v.n+pt+" · Français";$("mam").innerHTML=v.w.map(w=>`<span class="mw"><b>${esc(w.a)}</b><i>${esc(w.f)}</i></span>`).slice(m0,m1).join("");$("trl").href="https://quranenc.com/fr/browse/french_hameedullah";
  $("prev").disabled=cur===0&&part===0;{const fin=cur===19&&last,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":last?"Suivant ›":"Suite ›";b.classList.toggle("fin",fin);}
 }
 function retourner(x){const f=$("flip"),inv=x??!f.classList.contains("inv");f.classList.toggle("inv",inv);$("fFr").setAttribute("aria-hidden",!inv);$("fAr").setAttribute("aria-hidden",inv);if(x==null){const r=$("page").getBoundingClientRect();if(r.top<0)window.scrollTo({top:scrollY+r.top-12,behavior:"smooth"})}}
