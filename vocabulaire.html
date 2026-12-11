@@ -68,14 +68,36 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .cb{display:flex;gap:10px}.cb button{flex:1;min-height:52px;border-radius:14px;font:600 15px Literata,serif;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .cb .oui{background:var(--ok);border-color:var(--ok);color:var(--card)}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
+#revision{border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0 22px;background:var(--card)}#revision h2{font-size:21px;margin:0 0 8px}#revision .rev-note{font-size:14px;color:var(--mut);line-height:1.5}#revision .rev-carte{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:22px 12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}#revision .rev-ar{font:36px/1.6 "Amiri Quran",Amiri,serif}#revision .rev-fr{font-size:18px;font-weight:600}#revision .rev-actions{display:flex;gap:8px;flex-wrap:wrap}#revision button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:11px 13px;font:600 14px Literata,serif;cursor:pointer}#revision button.principal{background:var(--red);color:var(--card);border-color:var(--red)}#revision .rev-ref{font-size:12px;color:var(--mut)}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a class="on" href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
+<section id="revision" aria-label="Réviser les mots consultés"><h2>Réviser mes mots <span class="arx">مراجعة الكلمات</span></h2><p class="rev-note">Retrouve ici les mots dont tu as ouvert la signification pendant ta lecture. Retourne la carte pour vérifier ta réponse.</p><div id="rev-contenu"><p class="rev-note">Aucun mot consulté pour le moment. Pendant la lecture, touche un mot arabe pour découvrir son sens : il apparaîtra ici.</p></div></section>
 <div class="jauge"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
 <div id="niv"></div>
 <p class="note">Comptage fait sur les 77 429 mots du texte du site (quran.com). Un mot compte pour sa racine : connaître قول, c'est reconnaître قال, يقول, قل, قولوا… Les « petits mots » sont les mots sans racine les plus fréquents (de, dans, ceux qui…). Le sens donné est celui du mot à mot du site. Touche « Je connais » sur un mot ou entraîne-toi avec les cartes : la jauge suit tes progrès, sur ce téléphone seulement.</p>
 </main>
 <div id="cartes" hidden><div class="ch"><b id="cn"></b><span id="cpos"></span><button id="cfin">Fermer ×</button></div><div class="cf" id="cf"></div><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
+<script>
+(function(){
+ const zone=document.getElementById("rev-contenu");
+ let liste=[];try{liste=JSON.parse(localStorage.getItem("mots-consultes")||"[]");if(!Array.isArray(liste))liste=[]}catch(e){}
+ if(!liste.length)return;
+ let i=0,visible=false;
+ const ech=x=>String(x||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function dessiner(){
+  const x=liste[i];if(!x){zone.innerHTML='<p>Révision terminée. Recommence quand tu veux.</p><button id="rev-recommencer">Recommencer</button>';zone.querySelector("button").onclick=()=>{i=0;visible=false;dessiner()};return;}
+  zone.innerHTML='<p class="rev-note">Mot '+(i+1)+' sur '+liste.length+'</p><div class="rev-carte" role="button" tabindex="0" aria-label="Afficher ou masquer la signification"><div class="rev-ar" dir="rtl">'+ech(x.ar)+'</div>'+(visible?'<div class="rev-fr">'+ech(x.fr)+'</div>':'<span class="rev-note">Touche pour révéler le sens</span>')+'<span class="rev-ref">Sourate '+x.s+', verset '+x.v+'</span></div><div class="rev-actions"><button id="rev-retour">Précédent</button><button class="principal" id="rev-voir">'+(visible?'Masquer':'Voir la réponse')+'</button><button id="rev-suite">Suivant</button></div>';
+  const tourner=()=>{visible=!visible;dessiner()};
+  zone.querySelector(".rev-carte").onclick=tourner;
+  zone.querySelector(".rev-carte").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tourner()}};
+  zone.querySelector("#rev-voir").onclick=tourner;
+  zone.querySelector("#rev-retour").onclick=()=>{i=Math.max(0,i-1);visible=false;dessiner()};
+  zone.querySelector("#rev-suite").onclick=()=>{i++;visible=false;dessiner()};
+ }
+ dessiner();
+})();
+</script>
 <script src="sourates.js"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
