@@ -66,6 +66,6 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
  S.querySelector(".etoile").addEventListener("click",()=>{S.classList.toggle("vpc");clearTimeout(pcT);if(S.classList.contains("vpc"))pcT=setTimeout(()=>S.classList.remove("vpc"),4000)});
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const b=ts=>{if(!t0)t0=ts;R.setAttribute("transform",`rotate(${(-(ts-t0)/1000*9)%360} 130 130)`);requestAnimationFrame(b)};requestAnimationFrame(b)}
  document.getElementById("attk").innerHTML=lecture.boutonKhatm();
- if(lu>=N&&!localStorage.getItem("khatm-vu")){try{localStorage.setItem("khatm-vu","1")}catch(e){}lecture.khatm()}})();
+})();
 </script>
 </body></html>
