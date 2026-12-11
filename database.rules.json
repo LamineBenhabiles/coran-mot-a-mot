@@ -4,13 +4,13 @@
       "$salon": {
         "nom": {
           ".read": "auth != null && $salon.matches(/^[a-f0-9]{48}$/)",
-          ".write": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && !data.exists() && newData.exists()",
+          ".write": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && !data.exists() && newData.exists() && newData.val() !== 'Versets favoris'",
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
         },
         "messages": {
-          ".read": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && root.child('salons').child($salon).child('nom').exists() && query.limitToLast != null && query.limitToLast <= 100",
+          ".read": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && root.child('salons').child($salon).child('nom').exists() && query.limitToLast != null && query.limitToLast <= 100 && root.child('salons').child($salon).child('nom').val() !== 'Versets favoris'",
           "$message": {
-            ".write": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && root.child('salons').child($salon).child('nom').exists() && !data.exists() && newData.exists()",
+            ".write": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && root.child('salons').child($salon).child('nom').exists() && !data.exists() && newData.exists() && root.child('salons').child($salon).child('nom').val() !== 'Versets favoris'",
             ".validate": "newData.hasChildren(['uid', 'pseudo', 'texte'])",
             "uid": {
               ".validate": "newData.val() === auth.uid"
@@ -27,10 +27,10 @@
           }
         },
         "presence": {
-          ".read": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && root.child('salons').child($salon).child('nom').exists()",
+          ".read": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && root.child('salons').child($salon).child('nom').exists() && root.child('salons').child($salon).child('nom').val() !== 'Versets favoris'",
           "$uid": {
             "$onglet": {
-              ".write": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && auth.uid === $uid && root.child('salons').child($salon).child('nom').exists()",
+              ".write": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && auth.uid === $uid && root.child('salons').child($salon).child('nom').exists() && root.child('salons').child($salon).child('nom').val() !== 'Versets favoris'",
               ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
             }
           }
