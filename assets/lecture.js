@@ -212,12 +212,42 @@
   }
 
   // Khatm : tout le Coran lu
-  function khatm() {
+  function attestationConservee() {
+    try { return JSON.parse(get("khatm-attestation") || "null"); } catch (e) { return null; }
+  }
+  function cloturerKhatm() {
+    if (!N || resteK() !== 0) return null;
+    var attestation = { date: new Date().toISOString(), coeurs: totalCoeurs() };
+    var vide = new Array(N + 1).join("0");
+    try {
+      localStorage.setItem("khatm-attestation", JSON.stringify(attestation));
+      localStorage.setItem("lus", vide);
+      lus = vide;
+      localStorage.removeItem("dernier");
+      for (var n = 1; n <= VC.length; n++) {
+        localStorage.removeItem(cle(n) + "-seen");
+        localStorage.removeItem(cle(n) + "-v");
+      }
+    } catch (e) { return null; }
+    return attestation;
+  }
+  function actualiserProgression() {
+    var progression = get("lus");
+    if (progression && progression.length === N) lus = progression;
+  }
+  addEventListener("pageshow", actualiserProgression);
+  addEventListener("storage", function (e) {
+    if (e.key === "lus") actualiserProgression();
+  });
+
+  function khatm(attestation) {
+    attestation = attestation || cloturerKhatm();
+    if (!attestation) return;
     var o = document.getElementById("felic"); if (o) o.remove();
     var pl = ""; for (var i = 0; i < 46; i++) { var g = i % 3 === 0; pl += '<i class="' + (g ? "po" : "hc") + '" style="--p:100%;left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 4).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 3).toFixed(2) + 's;--s:' + (0.7 + Math.random() * 0.9).toFixed(2) + '"></i>'; }
     var d = document.createElement("div"); d.id = "felic"; d.className = "fkhatm"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Coran terminé");
     d.innerHTML = '<div class="pluie" aria-hidden="true">' + pl + '</div><div class="fc"><div class="orn"><i class="hc big2" style="--p:100%"></i></div><div class="fa">ختمتَ القرآن</div><div class="ff frx">Tu as terminé le Coran</div>' +
-      '<div class="fb">تقبّل الله منك · بارك الله فيك</div><div class="fp" dir="ltr"><b>' + N + '</b> <span class="frx">versets</span> · <b>' + totalCoeurs() + '</b> ❤</div>' + boutonKhatm() +
+      '<div class="fb">تقبّل الله منك · بارك الله فيك</div><div class="fp" dir="ltr"><b>' + N + '</b> <span class="frx">versets</span> · <b>' + attestation.coeurs + '</b> ❤</div>' + boutonKhatm() +
       '<button type="button">Continuer <span class="arx">متابعة</span></button></div>';
     document.body.appendChild(d);
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
@@ -234,7 +264,7 @@
     x.rotate(-Math.PI / 4); x.fillStyle = "#fffaf0"; x.beginPath(); x.arc(0, 0, r * 0.42, 0, 2 * Math.PI); x.fill();
     x.strokeStyle = "#b8862b"; x.lineWidth = 4; x.stroke(); x.restore();
   }
-  function imageKhatm() {
+  function imageKhatm(attestation) {
     var W = 1080, H = 1350, c = document.createElement("canvas"), x = c.getContext("2d"); c.width = W; c.height = H;
     var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#fffaf0"); g.addColorStop(1, "#f3e6c8"); x.fillStyle = g; x.fillRect(0, 0, W, H);
     var or = x.createLinearGradient(0, 0, W, 0); or.addColorStop(0, "#8a5f1a"); or.addColorStop(.5, "#e9c46a"); or.addColorStop(1, "#8a5f1a");
@@ -248,8 +278,8 @@
     x.direction = "rtl"; x.font = '400 40px Amiri, serif'; x.fillStyle = "#76695a"; x.fillText("قرأتُ القرآن كاملًا، آيةً آية", W / 2, y += 62);
     x.fillStyle = "#a3261c"; x.font = '700 120px Amiri, serif'; x.fillText("ختمتُ القرآن", W / 2, y += 150);
     x.direction = "ltr"; x.fillStyle = "#6e4a12"; x.font = '34px Literata, Georgia, serif';
-    var dt = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-    x.fillText("114 sourates · " + N + " versets · 30 juz’ · " + totalCoeurs() + " ♥", W / 2, y += 80);
+    var dt = new Date(attestation.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    x.fillText("114 sourates · " + N + " versets · 30 juz’ · " + attestation.coeurs + " ♥", W / 2, y += 80);
     x.fillText(dt, W / 2, y += 50);
     y += 44; var bx = 130, bw = W - 260, bh = 230;
     x.fillStyle = "#7d5508"; x.beginPath(); if (x.roundRect) x.roundRect(bx, y, bw, bh, 28); else x.rect(bx, y, bw, bh); x.fill();
@@ -267,10 +297,11 @@
   }
   function attestationKhatm() {
     var r = resteK();
-    if (r > 0) { alerteK("Encore " + r + " verset" + (r > 1 ? "s" : "") + " à lire avant l'attestation de khatm."); return false; }
+    var attestation = attestationConservee() || (r === 0 ? { date: new Date().toISOString(), coeurs: totalCoeurs() } : null);
+    if (!attestation) { alerteK("Encore " + r + " verset" + (r > 1 ? "s" : "") + " à lire avant l'attestation de khatm."); return false; }
     var txt = "J'ai lu le Coran en entier, verset par verset (ختم القرآن). Je te lance le défi de le terminer à ton tour ! https://laminebenhabiles.github.io/coran-mot-a-mot/khatm.html";
     var fin = function () {
-      imageKhatm().toBlob(function (b) {
+      imageKhatm(attestation).toBlob(function (b) {
         var f = new File([b], "attestation-khatm.png", { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: txt }).catch(function () {});
         else if (navigator.share) navigator.share({ text: txt }).catch(function () {});
@@ -281,7 +312,7 @@
     return true;
   }
   function boutonKhatm() {
-    var r = resteK();
+    var r = attestationConservee() ? 0 : resteK();
     return '<button type="button" class="attk' + (r > 0 ? " off" : "") + '" data-attk="1">🏆 Attestation de khatm et défi <span class="arx">شهادة الختم وتحدٍّ</span>' +
       (r > 0 ? '<small>Encore ' + r + ' verset' + (r > 1 ? "s" : "") + ' à lire · بقي ' + arN(r) + '</small>' : "") + '</button>';
   }
@@ -331,6 +362,7 @@
     // à appeler quand un verset s'affiche
     vu: function (s, v) {
       if (!VC[s - 1] || v < 1 || v > VC[s - 1]) return;
+      actualiserProgression();
       var p = position(s, v), H = hizb(p.h), J = juz(p.j), avantH = fini(H), avantJ = fini(J);
       var PP = partsDe(s), Pi = -1; for (var q = 0; q < PP.length; q++) if (v >= PP[q][0] && v <= PP[q][1]) { Pi = q; break; }
       var SR = rng(s, 1, VC[s - 1]), avantS = fini(SR), PR = Pi >= 0 ? rng(s, PP[Pi][0], PP[Pi][1]) : null, avantP = PR ? fini(PR) : true;
@@ -356,6 +388,8 @@
         if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
         el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb && !el.classList.contains("haut") ? '<b class="deb">' + deb + "</b>" : "");
       }
+      var attestation = cloturerKhatm();
+      if (attestation) { khatm(attestation); return; }
       // La félicitation de sourate est réservée au clic explicite sur « Terminer ».
       if (!avantS && fini(SR)) return;
       if (!avantP && fini(PR)) { var cc = coeurs(s); coeurPlus(s, PP[Pi], cc.k, cc.t); }
@@ -396,7 +430,9 @@
     return M;
   };
 
+  var khatmAnterieur = cloturerKhatm();
   document.addEventListener("DOMContentLoaded", function () {
+    if (khatmAnterieur && !document.getElementById("felic")) khatm(khatmAnterieur);
     var b = document.getElementById("theme"), cc = document.getElementById("cc");
     if (!b && cc) { b = document.createElement("button"); b.id = "theme"; b.type = "button"; cc.appendChild(b); cc.hidden = false; }
     if (b) b.onclick = self.basculerTheme;
