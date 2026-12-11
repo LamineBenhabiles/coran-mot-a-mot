@@ -47,7 +47,7 @@ main{position:relative}
 #raccourci-favoris:focus-visible,#raccourci-noms:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #rgScrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 #rgScrim.on{opacity:1;pointer-events:auto}
-#rg{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px -10px rgba(0,0,0,.35);max-width:620px;margin:0 auto}
+#rg{max-height:90dvh;overflow-y:auto;position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px -10px rgba(0,0,0,.35);max-width:620px;margin:0 auto}
 #rg.on{transform:none}
 #rg .poig{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
 #rg h3{margin:14px 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
@@ -176,6 +176,8 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <h3>Affichage <span class="arx">العرض</span></h3>
 <div class="lg" data-b="ccOn" role="switch"><span>🎨 Couleurs des mots <b class="arx">ألوان الكلمات</b><small>Allah, prophètes, Paradis, Enfer… et signes de lecture</small></span><i class="sw"></i></div>
 <div class="lg" data-b="rep" role="switch"><span>۞ Juz’ et Ḥizb <b class="arx">الأجزاء والأحزاب</b><small>Étiquettes sur les versets et les sourates</small></span><i class="sw"></i></div>
+<button type="button" id="defilement" hidden aria-pressed="false"></button>
+<div class="lg" data-b="defilement" role="switch" tabindex="0"><span>Défilement adaptatif <b class="arx">التمرير التلقائي</b><small>Durée selon le nombre de mots. Touche le fond de la carte pour faire une pause ou reprendre.</small></span><i class="sw"></i></div>
 <div class="lg" data-b="frd" role="switch"><span>🇫🇷 Français d'abord <b class="arx">الفرنسية أولًا</b><small>La carte commence par la traduction</small></span><i class="sw"></i></div>
 <h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
 </div>
@@ -265,6 +267,21 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
 
 // Réglages : une icône, un panneau en bas
 (()=>{const P=document.getElementById("rg"),S=document.getElementById("rgScrim"),$=id=>document.getElementById(id);
+ const defilement = $("defilement");
+ try { defilement.setAttribute("aria-pressed", localStorage.getItem("defilement-adaptatif") === "oui"); } catch {}
+ defilement.onclick = () => {
+   const actif = defilement.getAttribute("aria-pressed") !== "true";
+   try {
+     localStorage.setItem("defilement-adaptatif", actif ? "oui" : "non");
+     defilement.setAttribute("aria-pressed", String(actif));
+   } catch {}
+ };
+ P.querySelector('[data-b="defilement"]').onkeydown = event => {
+   if (event.key === "Enter" || event.key === " ") {
+     event.preventDefault();
+     event.currentTarget.click();
+   }
+ };
  const maj=()=>{P.querySelectorAll("[data-lg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lg===langueActuelle()));const th=themeActuel();P.querySelectorAll(".rond").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===th));
   P.querySelectorAll(".lg").forEach(l=>{const b=$(l.dataset.b);l.setAttribute("aria-checked",b?b.getAttribute("aria-pressed")==="true":false)});$("rgtx").textContent=$("txv").textContent};
  const ouvrir=()=>{maj();P.classList.add("on");S.classList.add("on")},fermer=()=>{P.classList.remove("on");S.classList.remove("on")};
