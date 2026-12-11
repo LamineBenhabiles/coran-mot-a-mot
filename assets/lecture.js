@@ -182,10 +182,11 @@
     var d = document.createElement("div"); d.id = "felic"; d.className = "fsour"; d.setAttribute("role", "dialog");
     d.innerHTML = '<div class="fc"><div class="orn"><i class="hc big2 rouge" style="--p:100%"></i></div><div class="fa">أتممتَ سورة ' + N2[1] + '</div><div class="ff frx">Sourate ' + N2[0] + ' lue en entier</div>' +
       '<div class="fb">بارك الله فيك</div><div class="crs">' + h + '</div><div class="stats"><div><b>' + c.t + '</b><small class="frx">cœur' + (c.t > 1 ? "s" : "") + ' gagné' + (c.t > 1 ? "s" : "") + '</small><small class="arx">' + (c.t > 1 ? "قلوب" : "قلب") + '</small></div><div><b>' + tot + '</b><small class="frx">cœurs au total</small><small class="arx">المجموع</small></div></div>' +
-      (self.boutonAttestation ? self.boutonAttestation(s) : '') + '<button type="button">Continuer <span class="arx">متابعة</span></button></div>';
+      (self.boutonAttestation ? self.boutonAttestation(s) : '') + '<button type="button" class="retour-sourates">Toutes les sourates <span class="arx">جميع السور</span></button><button type="button" class="rester-lecture">Continuer <span class="arx">متابعة</span></button></div>';
     document.body.appendChild(d);
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
-    d.addEventListener("click", function () { d.classList.remove("on"); setTimeout(function () { d.remove(); }, 350); });
+    d.querySelector(".retour-sourates").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); location.href = "../"; });
+    d.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-attk]")) return; d.classList.remove("on"); setTimeout(function () { d.remove(); }, 350); });
   }
 
   // Carte de félicitations quand un ḥizb ou un juz’ est lu en entier
