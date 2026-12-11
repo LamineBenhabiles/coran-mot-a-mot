@@ -1,5 +1,5 @@
 // Lecture : mode sombre, repères juz’ / ḥizb, et suivi de ce qui a été lu.
-// Tout est gardé sur le téléphone (localStorage), rien n'est envoyé.
+// La progression reste sur cet appareil. La mesure d’audience est facultative.
 // Un verset compte comme lu dès qu'il est affiché à l'écran.
 (function () {
   var R = document.documentElement;
@@ -455,4 +455,15 @@
     if (cc && !document.getElementById("rep")) { var r = document.createElement("button"); r.id = "rep"; r.type = "button"; r.onclick = self.basculerReperes; cc.appendChild(r); }
     majRep();
   });
+})();
+
+(() => {
+  const source = document.currentScript?.src;
+  if (!source) return;
+  const audience = document.createElement("script");
+  audience.src = new URL("audience.js", source).href;
+  audience.async = true;
+  const charger = () => document.head.appendChild(audience);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", charger, { once: true });
+  else charger();
 })();
