@@ -329,6 +329,15 @@
       var PP = partsDe(s), Pi = -1; for (var q = 0; q < PP.length; q++) if (v >= PP[q][0] && v <= PP[q][1]) { Pi = q; break; }
       var SR = rng(s, 1, VC[s - 1]), avantS = fini(SR), PR = Pi >= 0 ? rng(s, PP[Pi][0], PP[Pi][1]) : null, avantP = PR ? fini(PR) : true;
       if (lus.charAt(p.i) !== "1") { lus = lus.slice(0, p.i) + "1" + lus.slice(p.i + 1); set("lus", lus); }
+      // Activité quotidienne : une consultation par verset et par jour, même en relecture.
+      try {
+        var now = new Date(), jour = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+        var hist = JSON.parse(get("activite-versets") || "{}");
+        if (!hist || typeof hist !== "object" || Array.isArray(hist)) hist = {};
+        var entry = hist[jour] && typeof hist[jour] === "object" ? hist[jour] : {};
+        var ss = String(s), verses = Array.isArray(entry[ss]) ? entry[ss] : [];
+        if (!verses.includes(v)) { verses.push(v); entry[ss] = verses; hist[jour] = entry; set("activite-versets", JSON.stringify(hist)); }
+      } catch (e) {}
       set("dernier", s + ":" + v);
       var el = document.getElementById("jz");
       if (!el) { var pg = document.getElementById("page"), vn = document.querySelector(".vnum"); el = document.createElement("div"); el.id = "jz"; el.className = "jz"; if (pg) { el.classList.add("haut"); pg.appendChild(el); } else if (vn) vn.after(el); else el = null; }
