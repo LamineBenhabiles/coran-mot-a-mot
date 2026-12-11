@@ -172,7 +172,7 @@ $("sb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
  if(b.dataset.g!=null){close();go(+b.dataset.g)}
  else if(b.dataset.v!=null){go(+b.dataset.v,+b.dataset.w)}
  else if(b.dataset.m){word(sel+ +b.dataset.m)}});
-$("prev").onclick=()=>{if(part>0){part--;sel=-1;retourner(!!(self.frDabord&&frDabord()));render();window.scrollTo({top:0})}else go(cur-1,undefined,99)};$("next").onclick=()=>{if($("next").classList.contains("fin"))location.href="../";else if(part<NM-1){part++;sel=-1;retourner(!!(self.frDabord&&frDabord()));render();window.scrollTo({top:0})}else go(cur+1)};$("go").onclick=grid;
+$("prev").onclick=()=>{if(part>0){part--;sel=-1;retourner(!!(self.frDabord&&frDabord()));render();window.scrollTo({top:0})}else go(cur-1,undefined,99)};$("next").onclick=()=>{if($("next").classList.contains("fin")){if(self.lecture&&lecture.lus()>=lecture.total){lecture.khatm()}else{location.href="../"}}else if(part<NM-1){part++;sel=-1;retourner(!!(self.frDabord&&frDabord()));render();window.scrollTo({top:0})}else go(cur+1)};$("go").onclick=grid;
 $("scrim").onclick=close;$("sx").onclick=close;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close();
  const o=$("sheet").classList.contains("open");
