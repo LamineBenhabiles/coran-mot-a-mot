@@ -287,6 +287,77 @@
     e.preventDefault(); e.stopPropagation(); self.attestationSourate(+b.dataset.att);
   }, true);
 
+  // Le lecteur existant détermine la prochaine carte, y compris pour un verset découpé.
+  let basculerDefilement = null;
+  function installerDefilement() {
+    const ar = document.getElementById("ar");
+    const suivant = document.getElementById("next");
+    const barre = document.querySelector("nav.bar");
+    if (!ar || !barre || !suivant) return;
+    const actif = () => localStorage.getItem("defilement-adaptatif") === "oui";
+    try { if (!actif()) return; } catch { return; }
+    const style = document.createElement("style");
+    style.textContent = `
+      nav.bar.adaptatif{gap:5px;padding-inline:8px}
+      nav.bar.adaptatif button{padding-inline:3px;font-size:clamp(12px,3.5vw,16px)}
+      nav.bar.adaptatif #go{min-width:0;padding-inline:5px}
+      nav.bar.adaptatif #auto-lecture{flex:0 0 44px;color:var(--red);font-size:18px}
+    `;
+    document.head.appendChild(style);
+    const bouton = document.createElement("button");
+    bouton.id = "auto-lecture";
+    bouton.type = "button";
+    barre.classList.add("adaptatif");
+    barre.insertBefore(bouton, suivant);
+    let pause = false;
+    let minuterie;
+    const bloque = () => document.hidden || document.body.classList.contains("dec") ||
+      document.querySelector("#sheet.open,#cplus,#felic,#sajda,#bravo,#son[aria-pressed=true]");
+    function programmer() {
+      clearTimeout(minuterie);
+      const fin = suivant.disabled || suivant.classList.contains("fin");
+      bouton.disabled = fin;
+      bouton.textContent = fin ? "■" : pause ? "▶" : "Ⅱ";
+      bouton.title = fin ? "Dernière carte" : pause ? "Reprendre le défilement" : "Mettre le défilement en pause";
+      bouton.setAttribute("aria-label", bouton.title);
+      if (pause || fin || bloque()) return;
+      const mots = ar.querySelectorAll("button.w").length;
+      if (!mots) return;
+      const secondes = Math.min(60, Math.max(5, 2 + mots * 1.2));
+      minuterie = setTimeout(() => {
+        if (pause || bloque() || !actif() || suivant.disabled || suivant.classList.contains("fin")) return;
+        suivant.click();
+      }, secondes * 1000);
+    }
+    basculerDefilement = () => {
+      if (suivant.disabled || suivant.classList.contains("fin")) return false;
+      pause = !pause;
+      programmer();
+      return true;
+    };
+    bouton.onclick = basculerDefilement;
+    new MutationObserver(programmer).observe(ar, { childList: true });
+    const fiche = document.getElementById("sheet");
+    if (fiche) new MutationObserver(programmer).observe(fiche, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(changements => {
+      if (changements.some(changement => changement.target.id === "son")) programmer();
+    }).observe(document.getElementById("page"), { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    new MutationObserver(changements => {
+      for (const changement of changements) {
+        const elements = [...changement.addedNodes, ...changement.removedNodes];
+        if (elements.some(element => element.matches?.("#cplus,#felic,#sajda,#bravo"))) {
+          programmer();
+          break;
+        }
+      }
+    }).observe(document.body, { childList: true });
+    document.addEventListener("visibilitychange", programmer);
+    window.addEventListener("hashchange", programmer);
+    window.addEventListener("pagehide", () => clearTimeout(minuterie));
+    window.addEventListener("pageshow", programmer);
+    programmer();
+  }
+  document.addEventListener("DOMContentLoaded", () => queueMicrotask(installerDefilement));
   // ---- double toucher sur la carte = favori ; toucher simple = retourner (après un court délai)
   var laisse = false, minuteur = null;
   document.addEventListener("click", function (e) {
@@ -296,7 +367,7 @@
     e.stopPropagation(); e.preventDefault();
     if (minuteur) { clearTimeout(minuteur); minuteur = null; if (!estFav()) basculer(); var g = document.createElement("div"); g.id = "gcoeur"; g.textContent = "♥"; var old = document.getElementById("gcoeur"); if (old) old.remove(); document.getElementById("page").appendChild(g); setTimeout(function () { g.remove(); }, 900); return; }
     var cible = e.target;
-    minuteur = setTimeout(function () { minuteur = null; laisse = true; cible.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); laisse = false; }, 260);
+    minuteur = setTimeout(function () { minuteur = null; if (basculerDefilement && basculerDefilement()) return; laisse = true; cible.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); laisse = false; }, 260);
   }, true);
   // toucher n'importe où sur la fiche d'un mot la ferme (sauf liens et boutons)
   document.addEventListener("click", function (e) {
