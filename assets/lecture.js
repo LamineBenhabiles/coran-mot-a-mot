@@ -288,6 +288,31 @@
     e.preventDefault(); e.stopPropagation(); attestationKhatm();
   }, true);
 
+  // Mots consultés : une fiche ouverte pendant la lecture est mémorisée pour la révision.
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#ar button.w, #flip button.fw");
+    if (!b) return;
+    var m = location.pathname.match(/\/sourates\/(\d+)-/);
+    if (!m) return;
+    var num = +m[1], v = document.getElementById("vn"), verset = v && +(v.textContent.match(/\d+/) || [0])[0];
+    var arabe = b.textContent.trim();
+    if (!arabe || !verset) return;
+    setTimeout(function () {
+      var fiche = document.getElementById("sheet");
+      if (!fiche || !fiche.classList.contains("open")) return;
+      var sens = fiche.querySelector(".fr");
+      if (!sens || !sens.textContent.trim()) return;
+      try {
+        var clef = "mots-consultes", liste = JSON.parse(localStorage.getItem(clef) || "[]");
+        if (!Array.isArray(liste)) liste = [];
+        var id = num + ":" + verset + ":" + b.dataset.i;
+        var entree = {id:id,ar:arabe,fr:sens.textContent.trim(),s:num,v:verset,date:Date.now()};
+        liste = liste.filter(function (x) { return x.id !== id; });
+        liste.unshift(entree);
+        localStorage.setItem(clef, JSON.stringify(liste.slice(0,500)));
+      } catch (_) {}
+    }, 50);
+  }, true);
   self.lecture = {
     khatm: khatm, boutonKhatm: boutonKhatm, attestationKhatm: attestationKhatm,
     coeurs: coeurs, totalCoeurs: totalCoeurs,
