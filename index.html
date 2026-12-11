@@ -306,8 +306,14 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
  };
  const maj=()=>{P.querySelectorAll("[data-lg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lg===langueActuelle()));const th=themeActuel();P.querySelectorAll(".rond").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===th));
   P.querySelectorAll(".lg").forEach(l=>{const b=$(l.dataset.b);l.setAttribute("aria-checked",b?b.getAttribute("aria-pressed")==="true":false)});$("rgtx").textContent=$("txv").textContent};
- const ouvrir=()=>{maj();P.classList.add("on");S.classList.add("on")},fermer=()=>{P.classList.remove("on");S.classList.remove("on")};
+ const ouvrir=()=>{maj();P.classList.add("on");S.classList.add("on")},fermer=()=>{P.classList.remove("on");S.classList.remove("on");
+   if(location.hash==="#reglages-rapides"){
+     if(document.referrer.startsWith(new URL("./",location.href).href) && history.length>1) history.back();
+     else history.replaceState(null,"",location.pathname+location.search);
+   }
+ };
  $("reglages").onclick=ouvrir;S.onclick=fermer;
+ if(location.hash==="#reglages-rapides") window.addEventListener("DOMContentLoaded",ouvrir,{once:true});
  P.addEventListener("click",e=>{const lg=e.target.closest("[data-lg]");if(lg){choisirLangue(lg.dataset.lg);return}const r=e.target.closest(".rond");if(r){choisirTheme(r.dataset.t);maj();return}
   const l=e.target.closest(".lg");if(l){const b=$(l.dataset.b);if(b)b.click();setTimeout(maj,30);return}
   const x=e.target.closest("[data-x]");if(x){$(x.dataset.x).click();setTimeout(maj,30);return}
