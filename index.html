@@ -41,9 +41,10 @@ html:not(.sans-couleurs) .part[data-pt]{border-inline-start:5px solid var(--ptc)
 main{position:relative}
 .entete-accueil{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:start}
 .raccourcis-accueil{display:grid;gap:6px}
-#reglages,#raccourci-favoris{width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
+#reglages,#raccourci-favoris,#raccourci-noms{width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
 #raccourci-favoris{color:var(--red);font:24px/1 system-ui,sans-serif}
-#raccourci-favoris:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#raccourci-noms{color:var(--or);font:700 25px/1 Amiri,serif}
+#raccourci-favoris:focus-visible,#raccourci-noms:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #rgScrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 #rgScrim.on{opacity:1;pointer-events:auto}
 #rg{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px -10px rgba(0,0,0,.35);max-width:620px;margin:0 auto}
@@ -156,9 +157,10 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <div class="raccourcis-accueil">
 <button id="reglages" type="button" aria-label="Réglages" title="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 <a id="raccourci-favoris" href="favoris.html" aria-label="Mes favoris" title="Mes favoris"><span aria-hidden="true">♥</span></a>
+<a id="raccourci-noms" href="noms-allah.html" aria-label="Les noms d’Allah" title="Les noms d’Allah"><span lang="ar" dir="rtl" aria-hidden="true">الله</span></a>
 </div>
 </header>
-<nav class="onglets" aria-label="Navigation principale"><a class="on" href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
+<nav class="onglets" aria-label="Navigation principale"><a class="on" href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="noms-allah.html">Noms d’Allah<small lang="ar">أسماء الله الحسنى</small></a></div></details></nav>
 <div class="top"><button id="ccOn" type="button">🎨 Couleurs</button><button id="theme" type="button"></button><button id="rep" type="button"></button><button id="frd" type="button">🇫🇷 Français d'abord</button><span class="tx"><button id="txm" type="button" aria-label="Texte arabe plus petit">A−</button><b id="txv"></b><button id="txp" type="button" aria-label="Texte arabe plus grand">A+</button></span></div>
 <div id="rgScrim"></div>
 <div id="rg" role="dialog" aria-label="Réglages"><div class="poig"></div>
