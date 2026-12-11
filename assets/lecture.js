@@ -1,5 +1,5 @@
 // Lecture : mode sombre, repères juz’ / ḥizb, et suivi de ce qui a été lu.
-// La progression reste sur cet appareil. La mesure d’audience est facultative.
+// La progression reste sur cet appareil.
 // Un verset compte comme lu dès qu'il est affiché à l'écran.
 (function () {
   var R = document.documentElement;
@@ -461,7 +461,7 @@
   const source = document.currentScript?.src;
   if (!source) return;
   const audience = document.createElement("script");
-  audience.src = new URL("audience.js", source).href;
+  audience.src = new URL("audience.js?v=visites1", source).href;
   audience.async = true;
   const charger = () => document.head.appendChild(audience);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", charger, { once: true });
