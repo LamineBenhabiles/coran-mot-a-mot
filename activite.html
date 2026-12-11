@@ -11,10 +11,10 @@ h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;co
 .onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
 .onglets small{display:block;font:14px/1.3 Amiri,serif;text-align:center;direction:rtl}
 .cal,.detail{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--card);box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
-.mois-bloc{margin-bottom:34px}.mois-bloc:last-child{margin-bottom:0}.mois-bloc h2{text-align:center;font-size:20px;font-weight:600;text-transform:capitalize;margin:8px 0 20px;color:var(--ink)}
-
-.jour{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);cursor:pointer}
-
+.mois{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.mois strong{font-size:19px;font-weight:600;text-transform:capitalize}
+.mois button,.jour{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);cursor:pointer}
+.mois button{border-radius:12px;padding:6px 14px;font-size:22px}
 .grille{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .sem{text-align:center;font-size:13px;color:var(--mut);padding:6px 0}
 .jour{min-height:58px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:13px}
@@ -23,49 +23,25 @@ h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;co
 .jour .livre{font-size:19px;line-height:1;color:var(--or)}
 .jour .nb{font-size:11px;color:var(--mut)}
 .vide{min-height:58px}
-.detail[hidden]{display:none}.detail{position:sticky;bottom:12px;z-index:5;box-shadow:0 8px 30px rgba(0,0,0,.4)}.detail h2{font-size:18px;font-weight:600;margin:0 0 14px}
+.detail h2{font-size:18px;font-weight:600;margin:0 0 14px}
 .detail .ligne{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0}
 .detail .total{font-weight:600;color:var(--red);margin-bottom:8px}
 .detail p,.note{color:var(--mut);font-size:14px;line-height:1.6}
 .note{margin:20px 2px}
 @media(max-width:370px){.jour{min-height:49px}.grille{gap:3px}}
-</style></head><body><main><h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1><nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a class="on" href="activite.html">Activité<small>النشاط</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav><p class="lead">Activité de lecture · نشاط القراءة</p><section class="cal" id="calendriers" aria-label="Calendrier des lectures"></section><section class="detail" id="detail" aria-live="polite" hidden></section><p class="note">Le symbole du Coran apparaît lorsqu'au moins un verset a été affiché ce jour-là. Chaque verset compte une seule fois par jour, y compris lors d'une relecture. Les données restent sur cet appareil. L'historique commence avec l'installation de cette fonctionnalité.</p></main><script src="sourates.js"></script><script>
+</style></head><body><main><h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1><nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a class="on" href="activite.html">Activité<small>النشاط</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav><p class="lead">Activité de lecture · نشاط القراءة</p><section class="cal"><div class="mois"><button id="precedent" aria-label="Mois précédent">‹</button><strong id="titre"></strong><button id="suivant" aria-label="Mois suivant">›</button></div><div class="grille" id="grille"></div></section><section class="detail" id="detail" aria-live="polite"></section><p class="note">Le symbole du Coran apparaît lorsqu'au moins un verset a été affiché ce jour-là. Chaque verset compte une seule fois par jour, y compris lors d'une relecture. Les données restent sur cet appareil. L'historique commence avec l'installation de cette fonctionnalité.</p></main><script src="sourates.js"></script><script>
 (function(){
-const now=new Date(), $=id=>document.getElementById(id), hist=(()=>{try{const x=JSON.parse(localStorage.getItem("activite-versets")||"{}");return x&&typeof x==="object"&&!Array.isArray(x)?x:{}}catch(e){return {}}})();
-const noms=Array.isArray(window.CHAPITRES)?window.CHAPITRES:[];
-const pad=n=>String(n).padStart(2,"0");
-const cle=(y,m,j)=>y+"-"+pad(m+1)+"-"+pad(j);
+const $=id=>document.getElementById(id), now=new Date();let an=now.getFullYear(),mois=now.getMonth(),choisi=null;
+const noms=Array.isArray(window.CHAPITRES)?CHAPITRES:{};
+const lire=()=>{try{let x=JSON.parse(localStorage.getItem("activite-versets")||"{}");return x&&typeof x==="object"?x:{}}catch(e){return {}}};
+const pad=n=>String(n).padStart(2,"0"),cle=j=>an+"-"+pad(mois+1)+"-"+pad(j);
 const total=x=>Object.values(x||{}).reduce((n,a)=>n+(Array.isArray(a)?new Set(a).size:0),0);
-let selection=null;
-function detail(y,m,j,btn){
- const d=$("detail"),k=cle(y,m,j),data=hist[k]||{},t=total(data);d.hidden=false;d.innerHTML="";
- document.querySelectorAll(".jour.choisi").forEach(x=>{x.classList.remove("choisi");x.setAttribute("aria-pressed","false")});
- btn.classList.add("choisi");btn.setAttribute("aria-pressed","true");
- const h=document.createElement("h2");h.textContent=new Date(y,m,j).toLocaleDateString("fr-CA",{day:"numeric",month:"long",year:"numeric"});d.appendChild(h);
- const p=document.createElement("p");p.className="total";p.textContent=t?t+" verset"+(t>1?"s":"")+" lu"+(t>1?"s":""):"Aucune lecture enregistrée.";d.appendChild(p);
- Object.keys(data).sort((a,b)=>+a-+b).forEach(s=>{const n=Array.isArray(data[s])?new Set(data[s]).size:0;if(!n)return;const row=document.createElement("div");row.className="ligne";const nom=document.createElement("span"),c=noms[+s-1];nom.textContent=(c&&c[1])||("Sourate "+s);const cnt=document.createElement("span");cnt.textContent=n+" verset"+(n>1?"s":"");row.append(nom,cnt);d.appendChild(row)});
- d.scrollIntoView({behavior:"smooth",block:"nearest"});
+function detail(j){const d=$("detail"),date=new Date(an,mois,j),k=cle(j),data=lire()[k]||{},t=total(data);d.innerHTML="";let h=document.createElement("h2");h.textContent=date.toLocaleDateString("fr-CA",{day:"numeric",month:"long",year:"numeric"});d.appendChild(h);let p=document.createElement("p");p.className="total";p.textContent=t?t+" verset"+(t>1?"s":"")+" lu"+(t>1?"s":""):"Aucune lecture enregistrée.";d.appendChild(p);
+Object.keys(data).sort((a,b)=>+a-+b).forEach(s=>{let n=Array.isArray(data[s])?new Set(data[s]).size:0;if(!n)return;let row=document.createElement("div");row.className="ligne";let nom=document.createElement("span");let c=noms[+s-1];nom.textContent=(c&&c[1])||("Sourate "+s);let cnt=document.createElement("span");cnt.textContent=n+" verset"+(n>1?"s":"");row.append(nom,cnt);d.appendChild(row)});
 }
-function moisCalendrier(y,m){
- const section=document.createElement("section");section.className="mois-bloc";section.id="mois-"+y+"-"+pad(m+1);
- const titre=document.createElement("h2");titre.textContent=new Date(y,m,1).toLocaleDateString("fr-CA",{month:"long",year:"numeric"});section.appendChild(titre);
- const g=document.createElement("div");g.className="grille";section.appendChild(g);
- ["L","M","M","J","V","S","D"].forEach(n=>{const x=document.createElement("div");x.className="sem";x.textContent=n;g.appendChild(x)});
- const debut=(new Date(y,m,1).getDay()+6)%7;
- for(let i=0;i<debut;i++){const x=document.createElement("div");x.className="vide";g.appendChild(x)}
- const max=new Date(y,m+1,0).getDate();
- for(let j=1;j<=max;j++){
-  const t=total(hist[cle(y,m,j)]),b=document.createElement("button");b.type="button";b.className="jour"+(t?" actif":"");
-  b.setAttribute("aria-label",j+" "+titre.textContent+" : "+t+" versets lus");b.setAttribute("aria-pressed","false");
-  const n=document.createElement("span");n.textContent=j;b.appendChild(n);
-  if(t){const ic=document.createElement("span");ic.className="livre";ic.textContent="۞";ic.setAttribute("aria-label","Lecture du Coran");b.appendChild(ic);const cnt=document.createElement("span");cnt.className="nb";cnt.textContent=t+" v.";b.appendChild(cnt)}
-  b.onclick=()=>detail(y,m,j,b);g.appendChild(b);
- }
- return section;
-}
-const dates=Object.keys(hist).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
-const debut=dates.length?new Date(Math.min(new Date(dates[0]+"T12:00:00").getTime(),new Date(now.getFullYear(),0,1).getTime())):new Date(now.getFullYear(),0,1);
-const container=$("calendriers");
-for(let y=debut.getFullYear(),m=debut.getMonth();y<now.getFullYear()||(y===now.getFullYear()&&m<=now.getMonth());m++){if(m===12){m=0;y++}container.appendChild(moisCalendrier(y,m))}
+function dessiner(){const g=$("grille");g.innerHTML="";$("titre").textContent=new Date(an,mois,1).toLocaleDateString("fr-CA",{month:"long",year:"numeric"});["L","M","M","J","V","S","D"].forEach(n=>{let x=document.createElement("div");x.className="sem";x.textContent=n;g.appendChild(x)});let debut=(new Date(an,mois,1).getDay()+6)%7;for(let i=0;i<debut;i++){let x=document.createElement("div");x.className="vide";g.appendChild(x)}let max=new Date(an,mois+1,0).getDate(),hist=lire();for(let j=1;j<=max;j++){let t=total(hist[cle(j)]),b=document.createElement("button");b.className="jour"+(t?" actif":"")+(j===choisi?" choisi":"");b.setAttribute("aria-label",j+" : "+t+" versets lus");let n=document.createElement("span");n.textContent=j;b.appendChild(n);if(t){let ic=document.createElement("span");ic.className="livre";ic.textContent="۞";ic.setAttribute("aria-label","Lecture du Coran");b.appendChild(ic);let cnt=document.createElement("span");cnt.className="nb";cnt.textContent=t+" v.";b.appendChild(cnt)}b.onclick=()=>{choisi=j;dessiner()};g.appendChild(b)}if(choisi===null||choisi>max)choisi=Math.min(max,(an===now.getFullYear()&&mois===now.getMonth())?now.getDate():1);detail(choisi)}
+$("precedent").onclick=()=>{mois--;if(mois<0){mois=11;an--}choisi=null;dessiner()};
+$("suivant").onclick=()=>{mois++;if(mois>11){mois=0;an++}choisi=null;dessiner()};
+dessiner();
 })();
 </script></body></html>
