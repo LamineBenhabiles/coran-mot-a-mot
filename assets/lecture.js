@@ -297,7 +297,6 @@
       var p = position(s, v), H = hizb(p.h), J = juz(p.j), avantH = fini(H), avantJ = fini(J);
       var PP = partsDe(s), Pi = -1; for (var q = 0; q < PP.length; q++) if (v >= PP[q][0] && v <= PP[q][1]) { Pi = q; break; }
       var SR = rng(s, 1, VC[s - 1]), avantS = fini(SR), PR = Pi >= 0 ? rng(s, PP[Pi][0], PP[Pi][1]) : null, avantP = PR ? fini(PR) : true;
-      var avantK = lus.indexOf("0") === -1;
       if (lus.charAt(p.i) !== "1") { lus = lus.slice(0, p.i) + "1" + lus.slice(p.i + 1); set("lus", lus); }
       set("dernier", s + ":" + v);
       var el = document.getElementById("jz");
@@ -311,7 +310,6 @@
         if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
         el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb && !el.classList.contains("haut") ? '<b class="deb">' + deb + "</b>" : "");
       }
-      if (!avantK && lus.indexOf("0") === -1) { set("khatm-vu", "1"); khatm(); return; }
       if (!avantS && fini(SR)) { feliciteSourate(s); return; }
       if (!avantP && fini(PR)) { var cc = coeurs(s); coeurPlus(s, PP[Pi], cc.k, cc.t); }
       if (!reperes()) return;
