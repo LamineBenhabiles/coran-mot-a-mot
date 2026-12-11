@@ -325,6 +325,11 @@
     e.preventDefault(); e.stopPropagation(); attestationKhatm();
   }, true);
 
+  function jourActivite() {
+    var now = new Date();
+    return now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+  }
+
   // Mots consultés : une fiche ouverte pendant la lecture est mémorisée pour la révision.
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#ar button.w, #flip button.fw");
@@ -334,6 +339,13 @@
     var num = +m[1], v = document.getElementById("vn"), verset = v && +(v.textContent.match(/\d+/) || [0])[0];
     var arabe = b.textContent.trim();
     if (!arabe || !verset) return;
+    try {
+      var historique = JSON.parse(get("activite-clics-mots") || "{}");
+      if (!historique || typeof historique !== "object" || Array.isArray(historique)) historique = {};
+      var jour = jourActivite();
+      historique[jour] = (historique[jour] || 0) + 1;
+      set("activite-clics-mots", JSON.stringify(historique));
+    } catch (_) {}
     setTimeout(function () {
       var fiche = document.getElementById("sheet");
       if (!fiche || !fiche.classList.contains("open")) return;
@@ -369,7 +381,7 @@
       if (lus.charAt(p.i) !== "1") { lus = lus.slice(0, p.i) + "1" + lus.slice(p.i + 1); set("lus", lus); }
       // Activité quotidienne : une consultation par verset et par jour, même en relecture.
       try {
-        var now = new Date(), jour = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+        var jour = jourActivite();
         var hist = JSON.parse(get("activite-versets") || "{}");
         if (!hist || typeof hist !== "object" || Array.isArray(hist)) hist = {};
         var entry = hist[jour] && typeof hist[jour] === "object" ? hist[jour] : {};
