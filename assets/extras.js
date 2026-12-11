@@ -194,7 +194,7 @@
     ctx.fillStyle = "#4a3f33"; ctx.font = '38px Literata, Georgia, serif'; ctx.direction = "ltr";
     LF.forEach(function (l) { y += 56; ctx.fillText(l, W / 2, y); });
     ctx.fillStyle = "#76695a"; ctx.font = '26px Literata, Georgia, serif';
-    ctx.fillText("Traduction : M. Hamidullah (quran.com) · Le Coran mot à mot", W / 2, H - P);
+    ctx.fillText("Traduction : M. Hamidullah (QuranEnc) · Le Coran mot à mot", W / 2, H - P);
     return c;
   }
   function partager() {
@@ -394,5 +394,23 @@
       btn.click();
       if (!btn.classList.contains("fin")) { c.classList.remove("gl-g", "gl-d"); void c.offsetWidth; c.classList.add(dx > 0 ? "gl-d" : "gl-g"); }
     });
+  });
+  // Attribution de la traduction des versets (les liens mot à mot restent inchangés).
+  document.addEventListener("DOMContentLoaded", function () {
+    var link = document.getElementById("trl");
+    if (!link) return;
+    link.href = "https://quranenc.com/fr/browse/french_hameedullah";
+    link.textContent = "QuranEnc";
+    var parent = link.parentElement;
+    if (parent) {
+      parent.firstChild && (parent.firstChild.textContent = "Traduction française de Muhammad Hamidullah — ");
+      if (link.nextSibling) link.nextSibling.textContent = ".";
+    }
+    // Les pages de sourates réattribuent parfois le lien à chaque verset.
+    var observer = new MutationObserver(function () {
+      if (link.getAttribute("href") !== "https://quranenc.com/fr/browse/french_hameedullah")
+        link.setAttribute("href", "https://quranenc.com/fr/browse/french_hameedullah");
+    });
+    observer.observe(link, { attributes: true, attributeFilter: ["href"] });
   });
 })();
