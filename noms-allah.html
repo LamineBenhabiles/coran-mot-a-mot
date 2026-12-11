@@ -36,13 +36,20 @@ h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;co
 .onglets .plus-links a small{font-size:17px;color:var(--mut)}
 .onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 *{box-sizing:border-box}
-h2{margin:18px 0 14px;font-size:22px;line-height:1.25}
-h2 span{display:block;color:var(--or);font:28px/1.4 Amiri,serif}
-.noms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;margin:0;list-style:none}
-.noms .part{margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;padding:14px 8px;min-height:104px}
-html:not(.sans-couleurs) .noms .part{border-inline-start:5px solid var(--or)}
-.nom-arabe{color:var(--or);font:700 clamp(24px,6vw,34px)/1.35 Amiri,serif}
-.sens{color:var(--ink);font-size:14px;line-height:1.4}
+#revision{border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0 22px;background:var(--card)}
+#revision h2{font-size:21px;margin:0 0 8px}
+#revision .rev-note{font-size:14px;color:var(--mut);line-height:1.5}
+#revision .rev-carte{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:22px 12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}
+#revision .rev-ar{font:36px/1.6 "Amiri Quran",Amiri,serif}
+#revision .rev-fr{font-size:18px;font-weight:600}
+#revision button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:11px 13px;font:600 14px Literata,serif;cursor:pointer}
+#revision .rev-ref{font-size:12px;color:var(--mut)}
+#revision h2 span{display:block;color:var(--or);font:28px/1.4 Amiri,serif}
+#revision .rev-carte{width:100%;color:var(--ink);touch-action:pan-y}
+#revision .rev-ar{color:var(--or)}
+#revision .rev-navigation{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#revision button:disabled{opacity:.45;cursor:default}
+#revision a{color:var(--mut)}
 .source{margin:16px 0 0;font-size:13px;color:var(--mut)}
 .source a{color:inherit}
 </style>
@@ -51,109 +58,87 @@ html:not(.sans-couleurs) .noms .part{border-inline-start:5px solid var(--or)}
 <main>
 <h1>Le Coran mot à mot <span lang="ar">القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="noms-allah.html" aria-current="page">Noms d’Allah<small lang="ar">أسماء الله الحسنى</small></a></div></details></nav>
-<h2>Les 99 noms d’Allah <span lang="ar" dir="rtl">أسماء الله الحسنى</span></h2>
-<ul class="noms">
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الرَّحْمَٰن</span><span class="sens">Le Tout Miséricordieux</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الرَّحِيم</span><span class="sens">Le Très Miséricordieux</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمَلِك</span><span class="sens">Le Souverain</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْقُدُّوس</span><span class="sens">Le Très Saint</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">السَّلَام</span><span class="sens">La Source de paix</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُؤْمِن</span><span class="sens">Celui qui accorde la sécurité</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُهَيْمِن</span><span class="sens">Le Gardien vigilant</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْعَزِيز</span><span class="sens">Le Tout-Puissant</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْجَبَّار</span><span class="sens">Celui qui impose Sa volonté</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُتَكَبِّر</span><span class="sens">Celui à qui appartient la grandeur</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْخَالِق</span><span class="sens">Le Créateur</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْبَارِئ</span><span class="sens">Celui qui donne l’existence</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُصَوِّر</span><span class="sens">Celui qui donne forme</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْغَفَّار</span><span class="sens">Celui qui pardonne sans cesse</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْقَهَّار</span><span class="sens">Le Dominateur suprême</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْوَهَّاب</span><span class="sens">Le Grand Donateur</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الرَّزَّاق</span><span class="sens">Celui qui pourvoit à la subsistance</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْفَتَّاح</span><span class="sens">Celui qui ouvre et tranche</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْعَلِيم</span><span class="sens">Celui qui sait tout</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْقَابِض</span><span class="sens">Celui qui retient</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْبَاسِط</span><span class="sens">Celui qui étend</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْخَافِض</span><span class="sens">Celui qui abaisse</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الرَّافِع</span><span class="sens">Celui qui élève</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُعِزّ</span><span class="sens">Celui qui honore</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُذِلّ</span><span class="sens">Celui qui humilie</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">السَّمِيع</span><span class="sens">Celui qui entend tout</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْبَصِير</span><span class="sens">Celui qui voit tout</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْحَكَم</span><span class="sens">Le Juge</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْعَدْل</span><span class="sens">Le Parfaitement Juste</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">اللَّطِيف</span><span class="sens">Le Subtil et Bienveillant</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْخَبِير</span><span class="sens">Celui qui connaît toute chose en profondeur</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْحَلِيم</span><span class="sens">Le Longanime</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْعَظِيم</span><span class="sens">L’Immense</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْغَفُور</span><span class="sens">Le Très Pardonneur</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الشَّكُور</span><span class="sens">Celui qui récompense avec largesse</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْعَلِيّ</span><span class="sens">Le Très-Haut</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْكَبِير</span><span class="sens">Le Très-Grand</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْحَفِيظ</span><span class="sens">Le Préservateur</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُقِيت</span><span class="sens">Celui qui nourrit et soutient</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْحَسِيب</span><span class="sens">Celui qui tient compte de tout</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْجَلِيل</span><span class="sens">Le Majestueux</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْكَرِيم</span><span class="sens">Le Très Généreux</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الرَّقِيب</span><span class="sens">L’Observateur vigilant</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُجِيب</span><span class="sens">Celui qui répond aux invocations</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْوَاسِع</span><span class="sens">Celui dont la générosité et le savoir embrassent tout</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْحَكِيم</span><span class="sens">Le Parfaitement Sage</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْوَدُود</span><span class="sens">Le Très Aimant</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمَجِيد</span><span class="sens">Le Très Glorieux</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْبَاعِث</span><span class="sens">Celui qui ressuscite</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الشَّهِيد</span><span class="sens">Le Témoin de toute chose</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْحَقّ</span><span class="sens">La Vérité</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْوَكِيل</span><span class="sens">Celui à qui l’on se confie</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْقَوِيّ</span><span class="sens">Le Très Fort</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمَتِين</span><span class="sens">L’Inébranlable</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْوَلِيّ</span><span class="sens">Le Protecteur</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْحَمِيد</span><span class="sens">Le Digne de toute louange</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُحْصِي</span><span class="sens">Celui qui dénombre tout</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُبْدِئ</span><span class="sens">Celui qui initie la création</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُعِيد</span><span class="sens">Celui qui renouvelle la création</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُحْيِي</span><span class="sens">Celui qui donne la vie</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُمِيت</span><span class="sens">Celui qui donne la mort</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْحَيّ</span><span class="sens">Le Vivant</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْقَيُّوم</span><span class="sens">Celui qui subsiste par Lui-même et soutient toute chose</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْوَاجِد</span><span class="sens">Celui à qui rien ne manque</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمَاجِد</span><span class="sens">Le Noble et Glorieux</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْوَاحِد</span><span class="sens">L’Un</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْأَحَد</span><span class="sens">L’Unique</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الصَّمَد</span><span class="sens">Celui dont tous dépendent</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْقَادِر</span><span class="sens">Celui qui a pouvoir sur toute chose</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُقْتَدِر</span><span class="sens">Celui dont le pouvoir est absolu</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُقَدِّم</span><span class="sens">Celui qui fait avancer</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُؤَخِّر</span><span class="sens">Celui qui retarde</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْأَوَّل</span><span class="sens">Le Premier</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْآخِر</span><span class="sens">Le Dernier</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الظَّاهِر</span><span class="sens">L’Apparent</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْبَاطِن</span><span class="sens">Le Caché</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْوَالِي</span><span class="sens">Celui qui gouverne toute chose</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُتَعَالِي</span><span class="sens">Le Très Élevé</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْبَرّ</span><span class="sens">La Source de toute bonté</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">التَّوَّاب</span><span class="sens">Celui qui accueille le repentir</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُنْتَقِم</span><span class="sens">Celui qui rétribue les injustices</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْعَفُوّ</span><span class="sens">Celui qui efface les fautes</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الرَّؤُوف</span><span class="sens">Le Très Compatissant</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">مَالِكُ الْمُلْك</span><span class="sens">Le Maître de toute souveraineté</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">ذُو الْجَلَالِ وَالْإِكْرَام</span><span class="sens">Le Détenteur de la majesté et de la générosité</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُقْسِط</span><span class="sens">Celui qui rend justice avec équité</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْجَامِع</span><span class="sens">Celui qui rassemble</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْغَنِيّ</span><span class="sens">Celui qui Se suffit à Lui-même</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمُغْنِي</span><span class="sens">Celui qui enrichit</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْمَانِع</span><span class="sens">Celui qui empêche</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الضَّارّ</span><span class="sens">Celui qui décrète l’épreuve</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">النَّافِع</span><span class="sens">Celui qui accorde le bienfait</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">النُّور</span><span class="sens">La Lumière</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْهَادِي</span><span class="sens">Celui qui guide</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْبَدِيع</span><span class="sens">Le Créateur sans modèle</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْبَاقِي</span><span class="sens">Celui qui demeure à jamais</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الْوَارِث</span><span class="sens">Celui à qui tout revient</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الرَّشِيد</span><span class="sens">Celui qui guide avec droiture</span></li>
-  <li class="part"><span class="nom-arabe" lang="ar" dir="rtl">الصَّبُور</span><span class="sens">Le Très Patient</span></li>
-</ul>
-<p class="source">Liste traditionnelle des 99 noms. <a href="https://islamic-relief.org/99-names-of-allah-al-asma-ul-husna/">Référence</a></p>
+<section id="revision" aria-labelledby="noms-titre">
+<h2 id="noms-titre">Les noms d’Allah dans le Coran <span lang="ar" dir="rtl">أسماء الله الحسنى في القرآن</span></h2>
+<p class="rev-note">Touche la carte pour voir le sens. Glisse vers la droite pour avancer ou vers la gauche pour revenir.</p>
+<p id="position-nom" class="rev-note" aria-live="polite"></p>
+<button type="button" id="carte-nom" class="rev-carte" aria-pressed="false">
+<span id="nom-arabe" class="rev-ar" lang="ar" dir="rtl"></span>
+<span id="nom-sens" class="rev-fr" hidden></span>
+</button>
+<p><a id="nom-verset" class="rev-ref" href="./"></a></p>
+<div class="rev-navigation">
+<button type="button" id="nom-precedent">‹ Précédent</button>
+<button type="button" id="nom-suivant">Suivant ›</button>
+</div>
+</section>
+<p class="source">Sélection coranique fondée sur le relevé d’Ibn ʿUthaymīn. <a href="https://www.islamweb.net/en/fatwa/94453/Names-of-Allaah-mentioned-in-the-Quran">Référence du relevé</a></p>
 </main>
+<script src="sourates.js"></script>
+<script>
+(() => {
+  const noms = [["الله","Allah","1:1"],["الرَّحْمَٰن","Le Tout Miséricordieux","59:22"],["الرَّحِيم","Le Très Miséricordieux","59:22"],["الْمَلِك","Le Souverain","59:23"],["الْقُدُّوس","Le Très Saint","59:23"],["السَّلَام","La Source de paix","59:23"],["الْمُؤْمِن","Celui qui accorde la sécurité","59:23"],["الْمُهَيْمِن","Le Gardien vigilant","59:23"],["الْعَزِيز","Le Tout-Puissant","59:23"],["الْجَبَّار","Celui qui impose Sa volonté","59:23"],["الْمُتَكَبِّر","Celui à qui appartient la grandeur","59:23"],["الْخَالِق","Le Créateur","59:24"],["الْبَارِئ","Celui qui donne l’existence","59:24"],["الْمُصَوِّر","Celui qui donne forme","59:24"],["الْحَكِيم","Le Parfaitement Sage","59:24"],["الْأَحَد","L’Unique","112:1"],["الصَّمَد","Celui dont tous dépendent","112:2"],["الْأَعْلَى","Le Très-Haut","87:1"],["الْأَكْرَم","Le Plus Généreux","96:3"],["الْإِلَٰه","La Divinité","2:163"],["الْأَوَّل","Le Premier","57:3"],["الْآخِر","Le Dernier","57:3"],["الظَّاهِر","L’Apparent","57:3"],["الْبَاطِن","Le Caché","57:3"],["الْبَرّ","Celui dont la bonté est immense","52:28"],["الْبَصِير","Celui qui voit tout","42:11"],["التَّوَّاب","Celui qui accueille le repentir","2:37"],["الْحَافِظ","Le Gardien","12:64"],["الْحَسِيب","Celui qui tient compte de tout","4:86"],["الْحَفِيظ","Le Préservateur","11:57"],["الْحَفِيّ","Celui qui fait preuve de sollicitude","19:47"],["الْحَقّ","La Vérité","24:25"],["الْمُبِين","Le Manifeste","24:25"],["الْحَلِيم","Le Longanime","2:225"],["الْحَمِيد","Le Digne de toute louange","31:26"],["الْحَيّ","Le Vivant","2:255"],["الْقَيُّوم","Celui qui subsiste par Lui-même et soutient toute chose","2:255"],["الْخَبِير","Celui qui connaît toute chose en profondeur","6:18"],["الْخَلَّاق","Le Créateur par excellence","15:86"],["الرَّؤُوف","Le Très Compatissant","2:143"],["الرَّزَّاق","Celui qui pourvoit à la subsistance","51:58"],["الرَّقِيب","L’Observateur vigilant","4:1"],["السَّمِيع","Celui qui entend tout","42:11"],["الشَّاكِر","Celui qui reconnaît et récompense le bien","2:158"],["الشَّكُور","Celui qui récompense avec largesse","35:30"],["الشَّهِيد","Le Témoin de toute chose","22:17"],["الْعَالِم","Celui qui connaît l’invisible","72:26"],["الْعَظِيم","L’Immense","2:255"],["الْعَفُوّ","Celui qui efface les fautes","4:99"],["الْعَلِيم","Celui qui sait tout","2:32"],["الْعَلِيّ","Le Très Élevé","2:255"],["الْغَفَّار","Celui qui pardonne sans cesse","20:82"],["الْغَفُور","Le Très Pardonneur","39:53"],["الْغَنِيّ","Celui qui Se suffit à Lui-même","35:15"],["الْفَتَّاح","Celui qui ouvre et tranche","34:26"],["الْقَادِر","Celui qui a pouvoir sur toute chose","6:65"],["الْقَاهِر","Celui qui domine toute chose","6:18"],["الْقَدِير","Celui dont la puissance est entière","67:1"],["الْقَرِيب","Le Proche","2:186"],["الْقَوِيّ","Le Très Fort","22:40"],["الْقَهَّار","Le Dominateur suprême","13:16"],["الْكَبِير","Le Très-Grand","13:9"],["الْكَرِيم","Le Très Généreux","82:6"],["اللَّطِيف","Le Subtil et Bienveillant","6:103"],["الْمُتَعَالِي","Celui qui est au-dessus de toute chose","13:9"],["الْمَتِين","L’Inébranlable","51:58"],["الْمُجِيب","Celui qui répond aux invocations","11:61"],["الْمَجِيد","Le Très Glorieux","11:73"],["الْمُحِيط","Celui qui embrasse toute chose","4:126"],["الْمُقْتَدِر","Celui dont le pouvoir est absolu","54:55"],["الْمُقِيت","Celui qui nourrit et soutient","4:85"],["الْمَلِيك","Le Roi souverain","54:55"],["الْمَوْلَى","Le Maître protecteur","8:40"],["النَّصِير","Celui qui porte secours","8:40"],["الْوَاحِد","L’Un","13:16"],["الْوَارِث","Celui à qui tout revient","15:23"],["الْوَاسِع","Celui dont la générosité et le savoir embrassent tout","2:115"],["الْوَدُود","Le Très Aimant","85:14"],["الْوَكِيل","Celui à qui l’on se confie","39:62"],["الْوَلِيّ","Le Protecteur","42:28"],["الْوَهَّاب","Le Grand Donateur","3:8"]];
+  const pages = new Map(SOURATES.map(s => [s.n, s]));
+  const $ = id => document.getElementById(id);
+  const carte = $("carte-nom"), sens = $("nom-sens"), lien = $("nom-verset");
+  const precedent = $("nom-precedent"), suivant = $("nom-suivant");
+  let index = 0, depart = null, glisse = false;
+  function afficher() {
+    const [arabe, francais, reference] = noms[index];
+    const [sourate, verset] = reference.split(":").map(Number);
+    const chapitre = pages.get(sourate);
+    $("position-nom").textContent = (index + 1) + " / " + noms.length;
+    $("nom-arabe").textContent = arabe;
+    sens.textContent = francais;
+    sens.hidden = true;
+    carte.setAttribute("aria-pressed", "false");
+    carte.setAttribute("aria-label", arabe + " · Afficher ou masquer le sens");
+    lien.textContent = (chapitre?.fr || "Sourate " + sourate) + " · " + reference;
+    lien.href = chapitre ? chapitre.page + (sourate === 1 ? "#lire" : "") : "https://quranenc.com/fr/browse/french_hameedullah/" + sourate + "#" + verset;
+    lien.onclick = chapitre ? event => {
+      event.preventDefault();
+      lecture.ouvrir(sourate, verset, lien.href);
+    } : null;
+    precedent.disabled = index === 0;
+    suivant.disabled = index === noms.length - 1;
+  }
+  function avancer(delta) {
+    const prochain = index + delta;
+    if (prochain < 0 || prochain >= noms.length) return;
+    index = prochain;
+    afficher();
+  }
+  carte.addEventListener("click", () => {
+    if (glisse) { glisse = false; return; }
+    sens.hidden = !sens.hidden;
+    carte.setAttribute("aria-pressed", String(!sens.hidden));
+  });
+  carte.addEventListener("touchstart", event => {
+    const doigt = event.touches.length === 1 ? event.touches[0] : null;
+    depart = doigt ? { x: doigt.clientX, y: doigt.clientY } : null;
+    glisse = false;
+  }, { passive: true });
+  carte.addEventListener("touchcancel", () => { depart = null; });
+  carte.addEventListener("touchend", event => {
+    const doigt = event.changedTouches[0], origine = depart;
+    depart = null;
+    if (!origine || !doigt) return;
+    const dx = doigt.clientX - origine.x, dy = doigt.clientY - origine.y;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    event.preventDefault();
+    glisse = true;
+    avancer(dx > 0 ? 1 : -1);
+    setTimeout(() => { glisse = false; }, 400);
+  }, { passive: false });
+  carte.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    avancer(event.key === "ArrowRight" ? 1 : -1);
+  });
+  precedent.onclick = () => avancer(-1);
+  suivant.onclick = () => avancer(1);
+  afficher();
+})();
+</script>
 </body>
 </html>
