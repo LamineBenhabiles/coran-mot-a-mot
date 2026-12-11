@@ -160,4 +160,5 @@ async function demarrer() {
     });
   }
 }
+addEventListener("hashchange", () => location.reload());
 demarrer().catch(() => etat("Connexion aux salons impossible pour le moment."));
