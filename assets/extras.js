@@ -74,6 +74,21 @@
   document.head.appendChild(st);
 
   // ---- favoris
+  var scriptFavoris = document.currentScript;
+  var moduleFavoris = scriptFavoris && new URL("salons-favoris.js", scriptFavoris.src).href;
+  function publierFavori(favori) {
+    var choix;
+    try { choix = JSON.parse(localStorage.getItem("salon-partage-favoris") || "null"); } catch (_) {}
+    if (!choix || !moduleFavoris) return;
+    import(moduleFavoris).then(function (module) { return module.partagerFavori(favori, choix); }).catch(function () {
+      var message = document.createElement("div");
+      message.className = "toast on";
+      message.setAttribute("role", "status");
+      message.textContent = "Favori enregistré sur cet appareil. Le partage a échoué.";
+      document.body.appendChild(message);
+      setTimeout(function () { message.remove(); }, 3500);
+    });
+  }
   function favs() { return get("favoris", []); }
   function estFav() { return favs().some(function (f) { return f.s === S && f.v === V; }); }
   function majCoeur() { var b = document.getElementById("coeur"); if (!b) return; var on = estFav(); b.setAttribute("aria-pressed", on); b.textContent = on ? "♥" : "♡"; b.title = on ? "Retirer des favoris" : "Ajouter aux favoris"; }
@@ -86,6 +101,7 @@
       L.unshift({ s: S, v: V, a: a, fr: fr, t: Date.now() });
     }
     set("favoris", L); majCoeur();
+    if (i < 0) publierFavori(L[0]);
     var b = document.getElementById("coeur"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
   }
   var vu0 = self.lecture && lecture.vu;
