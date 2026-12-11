@@ -458,3 +458,38 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", charger, { once: true });
   else charger();
 })();
+
+// Raccourcis communs aux pages et aux sourates.
+(() => {
+  const source = document.currentScript?.src;
+  if (!source || window.top !== window.self) return;
+  const racine = new URL("../", source);
+  function installerRaccourcis() {
+    const barre = document.querySelector(".raccourcis-accueil") || document.createElement("div");
+    if (!barre.children.length) {
+      barre.innerHTML = "\n<button id=\"reglages\" type=\"button\" aria-label=\"Réglages\" title=\"Réglages\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg></button>\n<a id=\"raccourci-favoris\" href=\"favoris.html\" aria-label=\"Mes favoris\" title=\"Mes favoris\"><span aria-hidden=\"true\">♥</span></a>\n<a id=\"raccourci-noms\" href=\"noms-allah.html\" aria-label=\"Les noms d’Allah\" title=\"Les noms d’Allah\"><span lang=\"ar\" dir=\"rtl\" aria-hidden=\"true\">الله</span></a>\n";
+      for (const lien of barre.querySelectorAll("a")) {
+        lien.href = new URL(lien.getAttribute("href"), racine).href;
+      }
+      barre.querySelector("#reglages").onclick = () => location.assign(new URL("index.html#reglages-rapides", racine).href);
+    }
+    barre.className = "raccourcis-accueil";
+    barre.setAttribute("role", "navigation");
+    barre.setAttribute("aria-label", "Raccourcis");
+    const style = document.createElement("style");
+    style.textContent = `
+      body > .raccourcis-accueil{position:sticky;top:0;z-index:8;box-sizing:border-box;display:flex;direction:ltr;align-items:center;justify-content:flex-end;gap:6px;width:100%;max-width:720px;margin:0 auto;padding:calc(5px + env(safe-area-inset-top,0px)) 16px 5px;background:var(--bg);border-bottom:1px solid var(--line)}
+      .entete-accueil{grid-template-columns:1fr}
+      #reglages,#raccourci-favoris,#raccourci-noms{width:44px;height:44px;border-radius:99px;border:1px solid var(--line,#806329);background:var(--card,var(--bg));color:var(--mut,#ad9258);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
+#raccourci-favoris{color:var(--red,#df2058);font:24px/1 system-ui,sans-serif}
+#raccourci-noms{color:var(--or,#d9b65a);font:700 25px/1 Amiri,serif}
+      .raccourcis-accueil > *{box-sizing:border-box}
+      .raccourcis-accueil > :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+      html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
+    `;
+    document.head.appendChild(style);
+    document.body.prepend(barre);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installerRaccourcis, {once:true});
+  else installerRaccourcis();
+})();
