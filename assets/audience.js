@@ -1,81 +1,28 @@
-// Mesure d’audience facultative, distincte de la progression de lecture.
+// Une entrée sur le site, sans identifiant ni historique individuel.
 (() => {
-  if (location.hostname !== "laminebenhabiles.github.io" || !location.pathname.startsWith("/coran-mot-a-mot/")) return;
-  const choix = "coran-audience-v1";
-  const mesure = "G-5FXH8Y1KEE";
-  let demarre = false;
-  function preference() {
-    try { return localStorage.getItem(choix); } catch { return "non"; }
-  }
-  function demarrer() {
-    if (demarre || !mesure || preference() !== "oui") return;
-    demarre = true;
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    gtag("consent", "default", {
-      analytics_storage: "granted", ad_storage: "denied",
-      ad_user_data: "denied", ad_personalization: "denied"
-    });
-    gtag("js", new Date());
-    gtag("config", mesure, {
-      page_location: location.origin + location.pathname,
-      page_title: document.title,
-      page_referrer: "",
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      cookie_prefix: "coran",
-      cookie_path: "/coran-mot-a-mot/",
-      cookie_domain: "none"
-    });
-    const script = document.createElement("script");
-    script.async = true;
-    script.referrerPolicy = "no-referrer";
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + mesure;
-    document.head.appendChild(script);
-  }
-  function arreter() {
-    if (mesure) window["ga-disable-" + mesure] = true;
-    for (const cookie of document.cookie.split(";")) {
-      const nom = cookie.trim().split("=")[0];
-      if (/^coran_ga(?:_|$)/.test(nom)) document.cookie = nom + "=; Max-Age=0; Path=/coran-mot-a-mot/";
+  const base = "https://laminebenhabiles.github.io/coran-mot-a-mot/";
+  if (!location.href.startsWith(base) || window.top !== window.self) return;
+  // Retirer les anciens réglages et témoins de mesure sans toucher à la lecture.
+  try {
+    localStorage.removeItem("coran-audience-v1");
+    sessionStorage.removeItem("coran-flux-ga4");
+    for (const item of document.cookie.split(";")) {
+      const name = item.trim().split("=")[0];
+      if (/^coran_+ga(_[A-Z0-9]+)?$/.test(name))
+        document.cookie = name + "=; Max-Age=0; Path=/coran-mot-a-mot/; Secure";
     }
+  } catch {}
+  const nav = performance.getEntriesByType("navigation")[0];
+  if ((nav && nav.type !== "navigate") || document.referrer.startsWith(base)) return;
+  function compter() {
+    const date = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(new Date());
+    fetch("https://appcoran-817cc-default-rtdb.firebaseio.com/visites/" + date + ".json?print=silent", {
+      method: "PUT", credentials: "omit", referrerPolicy: "no-referrer",
+      keepalive: true, body: JSON.stringify({ ".sv": { increment: 1 } })
+    }).catch(() => {});
   }
-  function demander() {
-    if (document.getElementById("audience-choix")) return;
-    const panneau = document.createElement("aside");
-    panneau.id = "audience-choix";
-    panneau.setAttribute("aria-label", "Mesure d’audience");
-    panneau.style.cssText = "position:fixed;z-index:150;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,92vw);max-height:65dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:16px;box-sizing:border-box;font:14px/1.5 Literata,serif;box-shadow:0 8px 30px #0004";
-    panneau.innerHTML = '<strong>Mesure d’audience</strong><p>Acceptes-tu les témoins de Google Analytics pour compter les visites, les retours et la durée de lecture par page et par sourate ? Google traite ces données et estime ton pays. Tu peux changer ton choix au bas de l’accueil.</p><div style="display:flex;gap:10px"></div>';
-    for (const [valeur, libelle] of [["non", "Refuser"], ["oui", "Accepter"]]) {
-      const bouton = document.createElement("button");
-      bouton.type = "button";
-      bouton.textContent = libelle;
-      bouton.style.cssText = "flex:1;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;border-radius:12px";
-      bouton.onclick = () => {
-        try { localStorage.setItem(choix, valeur); } catch {}
-        panneau.remove();
-        if (valeur === "non") {
-          arreter();
-          if (demarre) location.reload();
-        } else demarrer();
-      };
-      panneau.lastElementChild.appendChild(bouton);
-    }
-    document.body.appendChild(panneau);
-  }
-  async function initialiser() {
-    const gerer = document.getElementById("audience-reglage");
-    if (gerer) gerer.onclick = demander;
-    if (preference() === "non" && !gerer) return;
-    if (gerer) gerer.hidden = false;
-    if (preference() === "oui") demarrer();
-    else if (!preference()) demander();
-  }
-  window.addEventListener("storage", event => {
-    if (event.key !== choix && event.key !== null) return;
-    if (preference() !== "oui") arreter();
-    if (demarre) location.reload();
-  });
-  initialiser().catch(() => {});
+  if (document.prerendering) document.addEventListener("prerenderingchange", compter, { once: true });
+  else compter();
 })();
