@@ -1,3 +1,5 @@
+import { connecterSalons } from "./salons-connexion.js";
+
 const $ = id => document.getElementById(id);
 const etat = message => { $("etat").textContent = message; };
 const accueil = $("accueil-salons");
@@ -40,25 +42,33 @@ function action(form, executer) {
   });
 }
 
+function lienVerset(texte) {
+  const lignes = texte.split("\n");
+  const reference = lignes[0].match(/^Sourate (\d+), verset (\d+)$/);
+  if (!reference || lignes.length < 2) return null;
+  try {
+    const url = new URL(lignes.at(-1));
+    const dossier = new URL("./sourates/", location.href);
+    const page = url.pathname.slice(dossier.pathname.length);
+    const sourate = Number(reference[1]), verset = Number(reference[2]);
+    if (url.origin !== dossier.origin || !url.pathname.startsWith(dossier.pathname) ||
+        !/^\d{3}-[\w-]+\.html$/.test(page) || Number(page.slice(0, 3)) !== sourate ||
+        url.searchParams.get("v") !== String(verset) || sourate < 1 || sourate > 114 ||
+        verset < 1 || verset > 286) return null;
+    const lien = document.createElement("a");
+    lien.href = url.href + (sourate === 1 ? "#lire" : "");
+    lien.textContent = "Ouvrir le verset";
+    lien.addEventListener("click", () => {
+      const cle = sourate === 19 ? "maryam" : sourate === 50 ? "qaf" : "s" + sourate;
+      try { localStorage.setItem(cle + "-v", String(verset)); } catch {}
+    });
+    return { lien, texte: lignes.slice(0, -1).join("\n") };
+  } catch { return null; }
+}
+
 let connecter = false;
 async function demarrer() {
-  const reponse = await fetch("assets/salons-firebase.json", { cache: "no-cache" });
-  if (!reponse.ok) throw Error("Configuration Firebase indisponible");
-  const config = await reponse.json();
-  if (!config.apiKey || !config.databaseURL) {
-    etat("Les salons seront accessibles après l’activation du service.");
-    return;
-  }
-  const [{ initializeApp }, { getAuth, signInAnonymously }, db] = await Promise.all([
-    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"),
-    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"),
-    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js")
-  ]);
-  const app = initializeApp(config);
-  const auth = getAuth(app);
-  await auth.authStateReady();
-  const utilisateur = auth.currentUser || (await signInAnonymously(auth)).user;
-  const base = db.getDatabase(app);
+  const { db, base, utilisateur } = await connecterSalons();
   const code = location.hash.slice(1);
   if (!code) {
     for (const [id, nom] of salonsVisites()) {
@@ -101,6 +111,21 @@ async function demarrer() {
     memoriser(id, nom);
     discussion.hidden = false;
     $("titre-salon").textContent = nom;
+    const caseFavoris = $("activer-favoris");
+    if (caseFavoris && nom === "Versets favoris") {
+      $("partage-favoris").hidden = false;
+      const cle = "salon-partage-favoris";
+      try { caseFavoris.checked = JSON.parse(localStorage.getItem(cle) || "null")?.id === id; } catch {}
+      caseFavoris.onchange = () => {
+        try {
+          if (caseFavoris.checked) localStorage.setItem(cle, JSON.stringify({ id, pseudo }));
+          else localStorage.removeItem(cle);
+        } catch {
+          caseFavoris.checked = false;
+          etat("Le réglage de partage n’a pas pu être enregistré.");
+        }
+      };
+    }
     $("invitation").onclick = () => {
       const lien = $("lien");
       lien.value = urlSalon(id);
@@ -143,7 +168,9 @@ async function demarrer() {
         const ligne = document.createElement("li");
         const auteur = document.createElement("strong");
         auteur.textContent = message.pseudo;
-        ligne.append(auteur, " · " + message.texte);
+        const verset = lienVerset(message.texte);
+        ligne.append(auteur, " · " + (verset ? verset.texte : message.texte));
+        if (verset) ligne.append(document.createElement("br"), verset.lien);
         elements.push(ligne);
       });
       liste.replaceChildren(...elements);
