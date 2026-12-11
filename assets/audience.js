@@ -2,26 +2,10 @@
 (() => {
   if (location.hostname !== "laminebenhabiles.github.io" || !location.pathname.startsWith("/coran-mot-a-mot/")) return;
   const choix = "coran-audience-v1";
-  let mesure;
+  const mesure = "G-5FXH8Y1KEE";
   let demarre = false;
   function preference() {
     try { return localStorage.getItem(choix); } catch { return "non"; }
-  }
-  async function flux() {
-    const cle = "coran-flux-ga4";
-    try {
-      const cache = sessionStorage.getItem(cle);
-      if (/^G-[A-Z0-9]+$/.test(cache)) return cache;
-    } catch {}
-    const reponse = await fetch("https://firebase.googleapis.com/v1alpha/projects/-/apps/1:11334669501:web:fbde372699f079448293d4/webConfig", {
-      headers: { "x-goog-api-key": "AIzaSyCZv85zOAazq8MAnm76B_PjhvceHPmVtJI" },
-      referrerPolicy: "no-referrer"
-    });
-    if (!reponse.ok) return;
-    const config = await reponse.json();
-    if (config.appId !== "1:11334669501:web:fbde372699f079448293d4" || !/^G-[A-Z0-9]+$/.test(config.measurementId)) return;
-    try { sessionStorage.setItem(cle, config.measurementId); } catch {}
-    return config.measurementId;
   }
   function demarrer() {
     if (demarre || !mesure || preference() !== "oui") return;
@@ -84,8 +68,6 @@
     const gerer = document.getElementById("audience-reglage");
     if (gerer) gerer.onclick = demander;
     if (preference() === "non" && !gerer) return;
-    mesure = await flux();
-    if (!mesure) return;
     if (gerer) gerer.hidden = false;
     if (preference() === "oui") demarrer();
     else if (!preference()) demander();
