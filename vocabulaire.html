@@ -105,7 +105,20 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
   const sourate=SOURATES.find(s=>s.n===Number(x.s));
   const reference=sourate?.fr||CHAPITRES.find(([n])=>n===Number(x.s))?.[1]||'Sourate';
   zone.innerHTML='<p class="rev-note">Mot '+(i+1)+' sur '+liste.length+'</p><div class="rev-carte" role="button" tabindex="0" aria-label="Afficher ou masquer la signification"><div class="rev-ar" dir="rtl">'+ech(x.ar)+'</div>'+(visible?'<div class="rev-fr">'+ech(x.fr)+'</div>':'<span class="rev-note">Touche pour voir le sens · Glisse vers la droite pour le mot suivant</span>')+'<span class="rev-ref">'+ech(reference)+', verset '+ech(x.v)+'</span></div>';
-  const tourner=()=>{visible=!visible;dessiner()};
+  const tourner=()=>{
+   visible=!visible;
+   if(visible){
+    try{
+     const now=new Date(), pad=n=>String(n).padStart(2,"0");
+     const jour=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+     let historique=JSON.parse(localStorage.getItem("activite-mots-retournes")||"{}");
+     if(!historique||typeof historique!=="object"||Array.isArray(historique))historique={};
+     historique[jour]=(historique[jour]||0)+1;
+     localStorage.setItem("activite-mots-retournes",JSON.stringify(historique));
+    }catch(e){}
+   }
+   dessiner();
+  };
   const carte=zone.querySelector(".rev-carte");
   let startX=0,startY=0,swiped=false;
   carte.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;startX=e.touches[0].clientX;startY=e.touches[0].clientY;swiped=false},{passive:true});
