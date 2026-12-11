@@ -311,10 +311,62 @@
     barre.insertBefore(bouton, suivant);
     let pause = false;
     let minuterie;
+    const lire = cle => { try { return localStorage.getItem(cle); } catch { return null; } };
+    const intelligent = () => lire("defilement-mode") !== "rapide";
+    let mesures = [];
+    try {
+      mesures = JSON.parse(lire("defilement-mesures") || "[]")
+        .filter(x => Number.isFinite(x) && x >= 0.2 && x <= 2).slice(-10);
+    } catch {}
+    // Compléter les premières observations par le rythme initial.
+    const rythme = () => (mesures.reduce((a,b) => a+b, 0) +
+      Math.max(0, 5-mesures.length)*0.6) / Math.max(5, mesures.length);
+    let marge = Math.min(1, Math.max(0, Number(lire("defilement-marge")) || 0));
+    function sauver() {
+      try {
+        localStorage.setItem("defilement-mesures", JSON.stringify(mesures));
+        localStorage.setItem("defilement-marge", String(marge));
+      } catch {}
+    }
+    let carte, debut = null, lu = 0, automatique = false, retourAuto = false;
+    function mesurer() {
+      if (debut !== null) lu += (performance.now()-debut)/1000;
+      debut = null;
+    }
+    function avancer() {
+      if (automatique || pause || bloque() || !intelligent() || suivant.classList.contains("fin")) return;
+      const n = ar.querySelectorAll("button.w").length;
+      const temps = lu + (debut === null ? 0 : (performance.now()-debut)/1000);
+      if (!n || temps < 1 || temps > 60) return;
+      mesures = [...mesures, Math.min(2, Math.max(0.2, (temps-1)/n))].slice(-10);
+      marge *= 0.8;
+      sauver();
+    }
+    function reculer() {
+      if (retourAuto && intelligent() && !bloque()) {
+        marge = Math.min(1, marge + 0.12);
+        sauver();
+      }
+      retourAuto = false;
+    }
+    suivant.addEventListener("click", avancer, true);
+    document.getElementById("prev")?.addEventListener("click", reculer, true);
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") avancer();
+      if (e.key === "ArrowRight") reculer();
+    }, true);
     const bloque = () => document.hidden || document.body.classList.contains("dec") ||
       document.querySelector("#sheet.open,#cplus,#felic,#sajda,#bravo,#son[aria-pressed=true]");
     function programmer() {
       clearTimeout(minuterie);
+      mesurer();
+      const id = document.getElementById("vn")?.textContent + "|" + ar.textContent;
+      if (id !== carte) {
+        carte = id;
+        lu = 0;
+        retourAuto = automatique;
+        automatique = false;
+      }
       const fin = suivant.disabled || suivant.classList.contains("fin");
       bouton.disabled = fin;
       bouton.textContent = fin ? "■" : pause ? "▶" : "Ⅱ";
@@ -323,10 +375,14 @@
       if (pause || fin || bloque()) return;
       const mots = ar.querySelectorAll("button.w").length;
       if (!mots) return;
-      const secondes = Math.min(60, Math.max(5, 2 + mots * 1.2));
+      const vitesse = intelligent() ? rythme() + marge : 0.4;
+      const secondes = Math.max(0.35, Math.max(2, 1 + mots * vitesse) - lu);
+      debut = performance.now();
       minuterie = setTimeout(() => {
         if (pause || bloque() || !actif() || suivant.disabled || suivant.classList.contains("fin")) return;
+        automatique = true;
         suivant.click();
+        queueMicrotask(() => { automatique = false; });
       }, secondes * 1000);
     }
     basculerDefilement = () => {
@@ -353,7 +409,8 @@
     }).observe(document.body, { childList: true });
     document.addEventListener("visibilitychange", programmer);
     window.addEventListener("hashchange", programmer);
-    window.addEventListener("pagehide", () => clearTimeout(minuterie));
+    window.addEventListener("pagehide", () => { mesurer(); clearTimeout(minuterie); });
+    new MutationObserver(programmer).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     window.addEventListener("pageshow", programmer);
     programmer();
   }
