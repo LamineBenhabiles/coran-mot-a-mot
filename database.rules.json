@@ -1,0 +1,41 @@
+{
+  "rules": {
+    "salons": {
+      "$salon": {
+        "nom": {
+          ".read": "auth != null && $salon.matches(/^[a-f0-9]{48}$/)",
+          ".write": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && !data.exists() && newData.exists()",
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+        },
+        "messages": {
+          ".read": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && root.child('salons').child($salon).child('nom').exists() && query.limitToLast != null && query.limitToLast <= 100",
+          "$message": {
+            ".write": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && root.child('salons').child($salon).child('nom').exists() && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['uid', 'pseudo', 'texte'])",
+            "uid": {
+              ".validate": "newData.val() === auth.uid"
+            },
+            "pseudo": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+            },
+            "texte": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
+            },
+            "$autre": {
+              ".validate": false
+            }
+          }
+        },
+        "presence": {
+          ".read": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && root.child('salons').child($salon).child('nom').exists()",
+          "$uid": {
+            "$onglet": {
+              ".write": "auth != null && $salon.matches(/^[a-f0-9]{48}$/) && auth.uid === $uid && root.child('salons').child($salon).child('nom').exists()",
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+            }
+          }
+        }
+      }
+    }
+  }
+}
