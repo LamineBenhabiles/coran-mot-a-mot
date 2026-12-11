@@ -177,7 +177,15 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <div class="lg" data-b="ccOn" role="switch"><span>🎨 Couleurs des mots <b class="arx">ألوان الكلمات</b><small>Allah, prophètes, Paradis, Enfer… et signes de lecture</small></span><i class="sw"></i></div>
 <div class="lg" data-b="rep" role="switch"><span>۞ Juz’ et Ḥizb <b class="arx">الأجزاء والأحزاب</b><small>Étiquettes sur les versets et les sourates</small></span><i class="sw"></i></div>
 <button type="button" id="defilement" hidden aria-pressed="false"></button>
-<div class="lg" data-b="defilement" role="switch" tabindex="0"><span>Défilement adaptatif <b class="arx">التمرير التلقائي</b><small>Durée selon le nombre de mots. Touche le fond de la carte pour faire une pause ou reprendre.</small></span><i class="sw"></i></div>
+<div class="lg" data-b="defilement" role="switch" tabindex="0"><span>Défilement adaptatif <b class="arx">التمرير التلقائي</b><small>Touche Suivant pour avancer. Touche le fond de la carte pour faire une pause ou reprendre.</small></span><i class="sw"></i></div>
+<div id="rythmes" hidden>
+<label for="rythme">Rythme de lecture <b class="arx">سرعة القراءة</b></label>
+<select id="rythme" style="display:block;width:100%;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--red);font:inherit">
+<option value="intelligent">Intelligent · ذكي</option>
+<option value="rapide">Rapide · سريع</option>
+</select>
+<small id="aide-rythme" style="display:block;color:var(--mut);margin-bottom:12px" aria-live="polite"></small>
+</div>
 <div class="lg" data-b="frd" role="switch"><span>🇫🇷 Français d'abord <b class="arx">الفرنسية أولًا</b><small>La carte commence par la traduction</small></span><i class="sw"></i></div>
 <h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
 </div>
@@ -269,11 +277,25 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
 (()=>{const P=document.getElementById("rg"),S=document.getElementById("rgScrim"),$=id=>document.getElementById(id);
  const defilement = $("defilement");
  try { defilement.setAttribute("aria-pressed", localStorage.getItem("defilement-adaptatif") === "oui"); } catch {}
+ const rythme = $("rythme");
+ function afficherRythme() {
+   $("rythmes").hidden = defilement.getAttribute("aria-pressed") !== "true";
+   $("aide-rythme").textContent = rythme.value === "rapide"
+     ? "1 seconde par carte et 0,4 seconde par mot, avec un minimum de 2 secondes."
+     : "Le rythme s’ajuste aux 10 dernières cartes que tu as fait avancer toi-même. Reviens en arrière après un passage automatique pour ralentir.";
+ }
+ try { if (localStorage.getItem("defilement-mode") === "rapide") rythme.value = "rapide"; } catch {}
+ rythme.onchange = () => {
+   try { localStorage.setItem("defilement-mode", rythme.value); } catch {}
+   afficherRythme();
+ };
+ afficherRythme();
  defilement.onclick = () => {
    const actif = defilement.getAttribute("aria-pressed") !== "true";
    try {
      localStorage.setItem("defilement-adaptatif", actif ? "oui" : "non");
      defilement.setAttribute("aria-pressed", String(actif));
+     afficherRythme();
    } catch {}
  };
  P.querySelector('[data-b="defilement"]').onkeydown = event => {
