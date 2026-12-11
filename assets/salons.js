@@ -134,7 +134,7 @@ async function demarrer() {
       });
       $("en-ligne").textContent = noms.length ? noms.sort((a, b) => a.localeCompare(b, "fr")).join(", ") : "Personne en ligne";
     }, erreur);
-    db.onValue(db.query(messages, db.limitToLast(100)), valeur => {
+    db.onValue(db.query(messages, db.orderByKey(), db.limitToLast(100)), valeur => {
       const liste = $("messages");
       const suivre = liste.scrollHeight - liste.scrollTop - liste.clientHeight < 50;
       const elements = [];
