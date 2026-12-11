@@ -42,37 +42,13 @@ function action(form, executer) {
   });
 }
 
-function lienVerset(texte) {
-  const lignes = texte.split("\n");
-  const reference = lignes[0].match(/^Sourate (\d+), verset (\d+)$/);
-  if (!reference || lignes.length < 2) return null;
-  try {
-    const url = new URL(lignes.at(-1));
-    const dossier = new URL("./sourates/", location.href);
-    const page = url.pathname.slice(dossier.pathname.length);
-    const sourate = Number(reference[1]), verset = Number(reference[2]);
-    if (url.origin !== dossier.origin || !url.pathname.startsWith(dossier.pathname) ||
-        !/^\d{3}-[\w-]+\.html$/.test(page) || Number(page.slice(0, 3)) !== sourate ||
-        url.searchParams.get("v") !== String(verset) || sourate < 1 || sourate > 114 ||
-        verset < 1 || verset > 286) return null;
-    const lien = document.createElement("a");
-    lien.href = url.href + (sourate === 1 ? "#lire" : "");
-    lien.textContent = "Ouvrir le verset";
-    lien.addEventListener("click", () => {
-      const cle = sourate === 19 ? "maryam" : sourate === 50 ? "qaf" : "s" + sourate;
-      try { localStorage.setItem(cle + "-v", String(verset)); } catch {}
-    });
-    return { lien, texte: lignes.slice(0, -1).join("\n") };
-  } catch { return null; }
-}
-
 let connecter = false;
 async function demarrer() {
   const { db, base, utilisateur } = await connecterSalons();
   const code = location.hash.slice(1);
   if (!code) {
     for (const [id, nom] of salonsVisites()) {
-      if (!codeValide.test(id) || typeof nom !== "string") continue;
+      if (!codeValide.test(id) || typeof nom !== "string" || nom === "Versets favoris") continue;
       const item = document.createElement("li");
       const lien = document.createElement("a");
       lien.href = urlSalon(id);
@@ -86,6 +62,7 @@ async function demarrer() {
       const nom = $("nom").value.trim();
       const pseudo = $("pseudo").value.trim();
       if (!nom || !pseudo) { etat("Indique un nom de salon et un pseudo."); return; }
+      if (nom === "Versets favoris") { etat("Choisis un autre nom de salon."); return; }
       const id = codeInvitation();
       await db.set(db.ref(base, "salons/" + id + "/nom"), nom);
       history.replaceState(null, "", urlSalon(id));
@@ -97,6 +74,7 @@ async function demarrer() {
   if (!codeValide.test(code)) { etat("Ce lien d’invitation est invalide."); return; }
   const salle = await db.get(db.ref(base, "salons/" + code + "/nom"));
   if (!salle.exists()) { etat("Ce salon est introuvable."); return; }
+  if (salle.val() === "Versets favoris") { etat("Ce salon est fermé."); return; }
   $("titre-entree").textContent = salle.val();
   entree.hidden = false;
   etat("");
@@ -111,21 +89,6 @@ async function demarrer() {
     memoriser(id, nom);
     discussion.hidden = false;
     $("titre-salon").textContent = nom;
-    const caseFavoris = $("activer-favoris");
-    if (caseFavoris && nom === "Versets favoris") {
-      $("partage-favoris").hidden = false;
-      const cle = "salon-partage-favoris";
-      try { caseFavoris.checked = JSON.parse(localStorage.getItem(cle) || "null")?.id === id; } catch {}
-      caseFavoris.onchange = () => {
-        try {
-          if (caseFavoris.checked) localStorage.setItem(cle, JSON.stringify({ id, pseudo }));
-          else localStorage.removeItem(cle);
-        } catch {
-          caseFavoris.checked = false;
-          etat("Le réglage de partage n’a pas pu être enregistré.");
-        }
-      };
-    }
     $("invitation").onclick = () => {
       const lien = $("lien");
       lien.value = urlSalon(id);
@@ -168,9 +131,7 @@ async function demarrer() {
         const ligne = document.createElement("li");
         const auteur = document.createElement("strong");
         auteur.textContent = message.pseudo;
-        const verset = lienVerset(message.texte);
-        ligne.append(auteur, " · " + (verset ? verset.texte : message.texte));
-        if (verset) ligne.append(document.createElement("br"), verset.lien);
+        ligne.append(auteur, " · " + message.texte);
         elements.push(ligne);
       });
       liste.replaceChildren(...elements);
