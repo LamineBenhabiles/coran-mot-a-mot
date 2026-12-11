@@ -51,7 +51,7 @@
     "html.sans-reperes #ligne .rp{display:none}" +
     ".flip:not(.inv) .face:not(.dos),.flip.inv .face.dos{min-height:var(--hc,0px);justify-content:center}" +
     "#coeur{position:absolute;bottom:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
-    "#ecoute{display:none!important}#son{position:absolute;bottom:12px;right:112px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#son[aria-pressed=true]{color:var(--card);background:var(--red);border-color:var(--red)}" +
+    "#ecoute{display:none!important}#son,#auto-lecture{position:absolute;bottom:12px;right:112px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#auto-lecture{right:162px;font-size:18px;line-height:1;color:var(--red)}#son[aria-pressed=true]{color:var(--card);background:var(--red);border-color:var(--red)}" +
     "#partage{position:absolute;bottom:12px;right:62px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
     "#coeur[aria-pressed=true]{color:#d6264b;border-color:#d6264b}" +
     "#coeur.pop{animation:cpop .35s}@keyframes cpop{50%{transform:scale(1.35)}}" +
@@ -292,23 +292,14 @@
   function installerDefilement() {
     const ar = document.getElementById("ar");
     const suivant = document.getElementById("next");
-    const barre = document.querySelector("nav.bar");
-    if (!ar || !barre || !suivant) return;
+    const carteLecture = document.getElementById("page");
+    if (!ar || !carteLecture || !suivant) return;
     const actif = () => localStorage.getItem("defilement-adaptatif") === "oui";
     try { if (!actif()) return; } catch { return; }
-    const style = document.createElement("style");
-    style.textContent = `
-      nav.bar.adaptatif{gap:5px;padding-inline:8px}
-      nav.bar.adaptatif button{padding-inline:3px;font-size:clamp(12px,3.5vw,16px)}
-      nav.bar.adaptatif #go{min-width:0;padding-inline:5px}
-      nav.bar.adaptatif #auto-lecture{flex:0 0 44px;color:var(--red);font-size:18px}
-    `;
-    document.head.appendChild(style);
     const bouton = document.createElement("button");
     bouton.id = "auto-lecture";
     bouton.type = "button";
-    barre.classList.add("adaptatif");
-    barre.insertBefore(bouton, suivant);
+    carteLecture.appendChild(bouton);
     let pause = false;
     let minuterie;
     const lire = cle => { try { return localStorage.getItem(cle); } catch { return null; } };
@@ -391,7 +382,7 @@
       programmer();
       return true;
     };
-    bouton.onclick = basculerDefilement;
+    bouton.onclick = e => { e.stopPropagation(); basculerDefilement(); };
     new MutationObserver(programmer).observe(ar, { childList: true });
     const fiche = document.getElementById("sheet");
     if (fiche) new MutationObserver(programmer).observe(fiche, { attributes: true, attributeFilter: ["class"] });
