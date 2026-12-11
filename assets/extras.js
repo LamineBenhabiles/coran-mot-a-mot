@@ -356,7 +356,7 @@
       if (e.key === "ArrowRight") reculer();
     }, true);
     const bloque = () => document.hidden || document.body.classList.contains("dec") ||
-      document.querySelector("#sheet.open,#cplus,#felic,#sajda,#bravo,#son[aria-pressed=true]");
+      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#son[aria-pressed=true]");
     function programmer() {
       clearTimeout(minuterie);
       mesurer();
@@ -401,7 +401,7 @@
     new MutationObserver(changements => {
       for (const changement of changements) {
         const elements = [...changement.addedNodes, ...changement.removedNodes];
-        if (elements.some(element => element.matches?.("#cplus,#felic,#sajda,#bravo"))) {
+        if (elements.some(element => element.matches?.("#felic,#sajda,#bravo"))) {
           programmer();
           break;
         }
