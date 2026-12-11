@@ -185,7 +185,7 @@
       (self.boutonAttestation ? self.boutonAttestation(s) : '') + '<button type="button" class="retour-sourates">Toutes les sourates <span class="arx">جميع السور</span></button><button type="button" class="rester-lecture">Continuer <span class="arx">متابعة</span></button></div>';
     document.body.appendChild(d);
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
-    d.querySelector(".retour-sourates").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); location.href = "../"; });
+    d.querySelector(".retour-sourates").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); location.href = "../?sourate=" + encodeURIComponent(s); });
     d.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-attk]")) return; d.classList.remove("on"); setTimeout(function () { d.remove(); }, 350); });
   }
 
