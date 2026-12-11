@@ -345,7 +345,7 @@
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#next.fin");
-    if (b) { e.preventDefault(); e.stopPropagation(); fete(); }
+    if (b) { e.preventDefault(); e.stopPropagation(); if (self.lecture && lecture.terminerSourate && lecture.terminerSourate(S)) return; fete(); }
   }, true);
 
   // ---- balayer
