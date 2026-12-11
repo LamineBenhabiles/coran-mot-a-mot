@@ -340,11 +340,11 @@
     var arabe = b.textContent.trim();
     if (!arabe || !verset) return;
     try {
-      var historique = JSON.parse(get("activite-clics-mots") || "{}");
+      var historique = JSON.parse(get("activite-clics-mots-v2") || "{}");
       if (!historique || typeof historique !== "object" || Array.isArray(historique)) historique = {};
       var jour = jourActivite();
       historique[jour] = (historique[jour] || 0) + 1;
-      set("activite-clics-mots", JSON.stringify(historique));
+      set("activite-clics-mots-v2", JSON.stringify(historique));
     } catch (_) {}
     setTimeout(function () {
       var fiche = document.getElementById("sheet");
@@ -356,6 +356,8 @@
         if (!Array.isArray(liste)) liste = [];
         var id = num + ":" + verset + ":" + b.dataset.i;
         var entree = {id:id,ar:arabe,fr:sens.textContent.trim(),s:num,v:verset,date:Date.now()};
+        var precedente = liste.find(function (x) { return x.id === id; });
+        entree.dateAvantCompteur = precedente ? (precedente.dateAvantCompteur !== undefined ? precedente.dateAvantCompteur : precedente.date) : null;
         liste = liste.filter(function (x) { return x.id !== id; });
         liste.unshift(entree);
         localStorage.setItem(clef, JSON.stringify(liste.slice(0,500)));
