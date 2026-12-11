@@ -395,22 +395,4 @@
       if (!btn.classList.contains("fin")) { c.classList.remove("gl-g", "gl-d"); void c.offsetWidth; c.classList.add(dx > 0 ? "gl-d" : "gl-g"); }
     });
   });
-  // Attribution de la traduction des versets (les liens mot à mot restent inchangés).
-  document.addEventListener("DOMContentLoaded", function () {
-    var link = document.getElementById("trl");
-    if (!link) return;
-    link.href = "https://quranenc.com/fr/browse/french_hameedullah";
-    link.textContent = "QuranEnc";
-    var parent = link.parentElement;
-    if (parent) {
-      parent.firstChild && (parent.firstChild.textContent = "Traduction française de Muhammad Hamidullah — ");
-      if (link.nextSibling) link.nextSibling.textContent = ".";
-    }
-    // Les pages de sourates réattribuent parfois le lien à chaque verset.
-    var observer = new MutationObserver(function () {
-      if (link.getAttribute("href") !== "https://quranenc.com/fr/browse/french_hameedullah")
-        link.setAttribute("href", "https://quranenc.com/fr/browse/french_hameedullah");
-    });
-    observer.observe(link, { attributes: true, attributeFilter: ["href"] });
-  });
 })();
