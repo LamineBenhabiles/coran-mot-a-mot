@@ -227,6 +227,12 @@ document.getElementById("parts").addEventListener("click",e=>{
 });
 (()=>{const b=document.getElementById("frd"),s=()=>b.setAttribute("aria-pressed",frDabord());s();b.onclick=()=>{basculerOrdre();s()}})();
 (()=>{const b=document.getElementById("ccOn"),s=()=>b.setAttribute("aria-pressed",!document.documentElement.classList.contains("sans-couleurs"));s();b.onclick=()=>{basculerCouleurs();s()};const r=document.getElementById("rep");if(r)r.onclick=self.basculerReperes})();
+// Retour depuis une carte de fin : ouvrir la section et positionner la sourate terminée.
+(()=>{const n=Number(new URLSearchParams(location.search).get("sourate"));if(!Number.isInteger(n)||n<1||n>114)return;
+ const li=document.querySelector('li[data-n="'+n+'"]');if(!li)return;
+ const section=li.closest('details.part');if(section)section.open=true;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{li.scrollIntoView({block:"center",behavior:"instant"});}));
+})();
 let ev;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;inst.style.display="block"});
 inst.onclick=()=>{if(ev){ev.prompt();ev=null;inst.style.display="none"}};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update());let rl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl){rl=false;location.reload()}})}
