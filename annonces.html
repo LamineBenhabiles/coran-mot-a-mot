@@ -39,9 +39,23 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 details.reg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:14px 0 0;font-size:14px}
 details.reg summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mut)}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
+
+/* Navigation compacte : quatre entrées et menu secondaire. */
+.onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.onglets>a,.onglets .plus-menu>summary{min-width:0;text-align:center;padding:8px 3px;display:block;font-size:14px;line-height:1.3;white-space:nowrap;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;text-decoration:none}
+.onglets>a.on,.onglets .plus-menu>summary.on,.onglets .plus-menu[open]>summary{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.onglets .plus-menu{min-width:0;position:relative}
+.onglets .plus-menu>summary{cursor:pointer;list-style:none}
+.onglets .plus-menu>summary::-webkit-details-marker{display:none}
+.onglets .plus-menu small{display:block;font:14px/1.3 Amiri,serif;text-align:center;direction:rtl}
+.onglets .plus-links{position:absolute;z-index:90;right:0;top:100%;width:min(270px,85vw);padding:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.onglets .plus-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;text-decoration:none;color:var(--ink);border-radius:9px;font-size:15px;white-space:normal}
+.onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
+.onglets .plus-links a small{font-size:17px;color:var(--mut)}
+.onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a class="on" href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
+<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html" aria-current="page">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
 <p class="note" style="margin-top:0">Le Coran présente le Prophète comme <span style="font-family:Amiri,serif;font-size:1.2em">بَشِيرًا وَنَذِيرًا</span>, « annonciateur de bonne nouvelle et avertisseur ». Choisis ce que tu veux lire.</p>
 <div class="choix">
 <button data-k="bn" aria-pressed="false"><span class="e">🌿</span><span><b>La bonne nouvelle</b><small id="n-bn"></small></span><span class="ar">بشارة</span></button>
