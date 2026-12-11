@@ -290,6 +290,7 @@
   self.lecture = {
     khatm: khatm, boutonKhatm: boutonKhatm, attestationKhatm: attestationKhatm,
     coeurs: coeurs, totalCoeurs: totalCoeurs,
+    terminerSourate: function (s) { if (!VC[s - 1]) return false; if (!fini(rng(s, 1, VC[s - 1]))) return false; if (s === 114 && compte([0, N]) === N) khatm(); else feliciteSourate(s); return true; },
     lu: function (s, v) { return lus.charAt(idx(s, v)) === "1"; },
     hizb: hizb, juz: juz, pct: pct, fini: fini, compte: compte, position: position, RUB: RUB, total: N,
     lus: function () { return compte([0, N]); },
@@ -314,7 +315,8 @@
         if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
         el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb && !el.classList.contains("haut") ? '<b class="deb">' + deb + "</b>" : "");
       }
-      if (!avantS && fini(SR)) { feliciteSourate(s); return; }
+      // La félicitation de sourate est réservée au clic explicite sur « Terminer ».
+      if (!avantS && fini(SR)) return;
       if (!avantP && fini(PR)) { var cc = coeurs(s); coeurPlus(s, PP[Pi], cc.k, cc.t); }
       if (!reperes()) return;
       if (!avantJ && fini(J)) felicite("j", p.j);
