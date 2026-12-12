@@ -477,24 +477,99 @@
       ["Sourates", "./", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"],
       ["Mots", "vocabulaire.html", "M8 3h11a2 2 0 0 1 2 2v10H8zM4 8H3v13h13v-2M11 7h7m-7 4h4"],
       ["Activité", "activite.html", "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 17v-2m4 2v-4m4 4v-1"],
+      ["Favoris", "favoris.html", null, "المفضلة"],
+      ["Noms d’Allah", "noms-allah.html", null, "أسماء الله الحسنى"],
+      ["Thèmes", "themes.html", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","المواضيع"],
+      ["Annonces", "annonces.html", "M3 9h5l12-5v15L8 14H3zM8 9v5m-3 0 2 6h4l-2-5","بشارة ونذارة"],
+      ["Sîra", "sira.html", "M5 6h14v12H5zM5 6a2 2 0 0 1 0-4h14a2 2 0 0 1 0 4M5 18a2 2 0 0 0 0 4h14a2 2 0 0 0 0-4M9 10h6m-6 4h4","السيرة"],
+      ["Terminer le Coran", "khatm.html", "M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z","ختم القرآن"]
     ];
     if (barre.dataset.installee) return;
     barre.dataset.installee = "oui";
+    const reglages = barre.querySelector("#reglages");
+    const liens = new Map();
     for (const [nom, chemin, dessin] of rubriques) {
-      const el = document.createElement("a");
+      const el = dessin ? document.createElement("a") :
+        barre.querySelector(chemin === "favoris.html" ? "#raccourci-favoris" : "#raccourci-noms");
       el.title = nom;
       el.setAttribute("aria-label", nom);
-      el.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + dessin + '"/></svg>';
+      if (dessin) el.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + dessin + '"/></svg>';
       el.href = new URL(chemin, racine).href;
       if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
-      barre.appendChild(el);
+      liens.set(chemin, el);
     }
-    const reglages = barre.querySelector("#reglages");
-    for (const lien of barre.querySelectorAll("#raccourci-favoris,#raccourci-noms")) {
-      if (new URL(lien.href).pathname === location.pathname) lien.setAttribute("aria-current", "page");
-      barre.appendChild(lien);
+    const cle = "coran-menu-bas-v1";
+    const defaut = [...liens.keys()].slice(0,5);
+    let choix = defaut;
+    const cases = new Map();
+    let info;
+    function afficher() {
+      barre.replaceChildren(...choix.map(id => liens.get(id)), reglages);
+      barre.style.gridTemplateColumns = "repeat(" + (choix.length + 1) + ",minmax(0,1fr))";
+      for (const [id, caseMenu] of cases) {
+        caseMenu.checked = choix.includes(id);
+        caseMenu.disabled = !caseMenu.checked && choix.length >= 5;
+        caseMenu.parentElement.querySelector("small").textContent = caseMenu.checked ? choix.indexOf(id)+1 : "";
+      }
+      if (info) info.textContent = choix.length + "/5 · " + (choix.length === 5 ? "Décoche un raccourci pour en ajouter un autre." : "Les raccourcis apparaissent dans l’ordre de sélection.");
     }
-    barre.appendChild(reglages);
+    function chargerMenu() {
+      try {
+        const liste = JSON.parse(localStorage.getItem(cle));
+        choix = Array.isArray(liste) ? [...new Set(liste.filter(id => liens.has(id)))].slice(0,5) : defaut;
+      } catch { choix = defaut; }
+      afficher();
+    }
+    function sauverMenu(liste) {
+      choix = liste;
+      afficher();
+      try { localStorage.setItem(cle, JSON.stringify(choix)); }
+      catch { info.textContent = "Impossible de mémoriser ce choix sur cet appareil."; }
+    }
+    const panneau = document.getElementById("rg");
+    if (panneau) {
+      const menu = document.createElement("details");
+      menu.id = "choix-menu-bas";
+      menu.innerHTML = '<summary>Menu du bas <span lang="ar" dir="rtl">القائمة السفلية</span></summary><p>Touche un nom pour ouvrir la rubrique. Coche la case pour l’ajouter au menu.</p><p role="status"></p>';
+      info = menu.querySelector('[role="status"]');
+      menu.addEventListener("click", e => e.stopPropagation());
+      menu.addEventListener("touchend", e => e.stopPropagation());
+      rubriques.forEach(([nom,id,,ar],i) => {
+        const ligne = document.createElement("div");
+        const lien = document.createElement("a");
+        lien.href = liens.get(id).href;
+        lien.textContent = nom;
+        const arabe = document.createElement("span");
+        arabe.lang = "ar";
+        arabe.dir = "rtl";
+        arabe.textContent = ar || ["السور","الكلمات","النشاط"][i];
+        lien.append(arabe);
+        const caseMenu = document.createElement("input");
+        caseMenu.type = "checkbox";
+        caseMenu.setAttribute("aria-label", nom + " dans le menu du bas");
+        caseMenu.onchange = () => sauverMenu(caseMenu.checked ? [...choix,id].slice(0,5) : choix.filter(x => x !== id));
+        cases.set(id,caseMenu);
+        ligne.append(lien,document.createElement("small"),caseMenu);
+        menu.append(ligne);
+      });
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.textContent = "Rétablir le menu par défaut";
+      reset.onclick = () => sauverMenu(defaut);
+      const terminer = document.createElement("button");
+      terminer.type = "button";
+      terminer.textContent = "Terminé";
+      terminer.style.fontWeight = "bold";
+      terminer.onclick = () => {
+        menu.open = false;
+        document.getElementById("rgScrim").click();
+      };
+      menu.append(reset, terminer);
+      panneau.querySelector(".poig").after(menu);
+    }
+    chargerMenu();
+    window.addEventListener("pageshow", e => { if (e.persisted) chargerMenu(); });
+    window.addEventListener("storage", e => { if (e.key === cle || e.key === null) chargerMenu(); });
     barre.className = "raccourcis-accueil";
     if (document.querySelector("nav.bar") && document.getElementById("page")) barre.classList.add("dans-lecteur");
     barre.setAttribute("role", "navigation");
@@ -521,6 +596,15 @@
       body > .raccourcis-accueil > #raccourci-noms{color:var(--or,#d9b65a);font:700 26px/1 Amiri,serif}
       .raccourcis-accueil > :focus-visible{outline:2px solid currentColor;outline-offset:-3px}
       .entete-accueil{display:block}
+      #choix-menu-bas{margin:12px 0;border:1px solid var(--line);padding:0 12px;border-radius:14px}
+      #choix-menu-bas summary{padding:12px 0;cursor:pointer;color:var(--red);font-weight:bold}
+      #choix-menu-bas span{margin-inline-start:8px;font:18px Amiri,serif;color:var(--mut)}
+      #choix-menu-bas p{font-size:13px;color:var(--mut);margin:0 0 8px}
+      #choix-menu-bas div{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+      #choix-menu-bas a{flex:1;text-decoration:none;color:var(--ink);padding:10px 0;font-size:14px}
+      #choix-menu-bas small{color:var(--red)}
+      #choix-menu-bas input{width:22px;height:22px;accent-color:var(--red);margin:11px;cursor:pointer}
+      #choix-menu-bas button{color:var(--red);background:none;border:0;font:inherit;font-size:14px;min-height:44px;cursor:pointer}
       body > .espace-raccourcis{height:calc(59px + env(safe-area-inset-bottom,0px));pointer-events:none}
       body:not(.dec) > .espace-raccourcis.dans-lecteur{display:none}
       @media print{body > .raccourcis-accueil,body > .espace-raccourcis{display:none}}
@@ -530,6 +614,7 @@
     espace.className = "espace-raccourcis" + (barre.classList.contains("dans-lecteur") ? " dans-lecteur" : "");
     espace.setAttribute("aria-hidden", "true");
     document.body.append(barre, espace);
+    document.querySelectorAll("nav.onglets").forEach(nav => nav.remove());
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installerRaccourcis, {once:true});
   else installerRaccourcis();
