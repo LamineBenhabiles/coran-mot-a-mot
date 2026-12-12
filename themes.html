@@ -38,14 +38,14 @@ h2{font-size:15px;font-weight:600;color:var(--mut);margin:18px 0 8px}
 .part .bt button small{margin-inline-start:auto}
 .thc:not(:empty){padding:0 12px 12px}
 .tar{display:block;font:400 1.15em/1.5 Amiri,serif;color:var(--red);margin:2px 0 0;text-align:start}.bt small{white-space:nowrap}
-#th{margin-top:22px}
+
 .tt{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:16px}
 .tt h3{margin:0;font-size:22px;flex:1}.tt button{border:0;background:none;color:var(--mut);font:14px Literata,serif;cursor:pointer}
 .cpt{color:var(--mut);font-size:14px;margin:4px 0 10px}
 details.reg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0 0 12px;font-size:14px}
 details.reg summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mut)}
 .mots{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin:6px 0 10px}
-.mots span{border:1px solid var(--line);border-radius:10px;padding:0 8px;direction:ltr;font-size:12px;color:var(--mut)}
+.mots button{background:var(--card);cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;direction:ltr;font-size:12px;color:var(--mut)}
 .mots b{font:400 19px/1.9 "Amiri Quran",Amiri,serif;color:var(--ink);margin-inline-end:4px}
 details.so{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 8px}
 details.so summary{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:baseline;list-style:none}
@@ -74,44 +74,122 @@ details.so summary b{flex:1;font-weight:600;font-size:15px}details.so summary sm
 .onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
 .onglets .plus-links a small{font-size:17px;color:var(--mut)}
 .onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+ 
+.thc{scroll-margin-top:env(safe-area-inset-top,0px)}
+.thc .tt{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);padding:6px 0;align-items:center;border-bottom:1px solid var(--line);gap:4px}
+.tt h3{font-size:clamp(16px,4vw,20px);line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.tt h3 .tar{font-size:20px;line-height:1.25}
+.phon{font-family:Georgia,serif;letter-spacing:-.035em}
+.tt button{min-width:44px;min-height:44px;color:var(--red);font:26px/1 Georgia,serif;border-radius:12px}
+.tt button:active,.mots button[aria-pressed=true]{background:var(--hi);border-color:var(--red);color:var(--red)}
+.mots button[aria-pressed=true] b{color:inherit}
+.filtres{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filtres select,.filtres button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px Literata,serif;min-height:44px;padding:4px 10px;max-width:100%}
+.filtres select{flex:1;min-width:145px}
+.filtres button{color:var(--red);font:22px Amiri,serif;cursor:pointer}
+.thc .vs{overflow-wrap:anywhere}
+.thc .vs .a mark.cible{background:var(--hi);border-bottom:2px solid currentColor}
+.thc .vl{padding-bottom:8px}
+.thc .reg p{overflow-wrap:anywhere}
+.thc .plus[hidden]{display:none}
+@media(max-width:410px){.part .bt button{flex-wrap:wrap}.part .bt button>span:nth-child(2){flex:1;min-width:110px;overflow-wrap:anywhere}}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html" aria-current="page">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
 <div id="liste"></div>
-<section id="th"></section>
+
 <p class="note">Un verset apparaît dans un thème s'il contient un des mots retenus pour ce thème (touche « Comment ce thème est fait » pour voir lesquels). Les versets qui n'ont aucun de ces mots sont rattachés au passage où ils se trouvent (« suite du passage »), pour que chaque verset soit dans au moins un thème. Aucun verset n'est ajouté par interprétation.</p>
 </main>
 <script src="sourates.js"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
-let T=null;
+const titre=nom=>esc(nom).replace(/[ʿʾ]/g,'<span class="phon">$&</span>');
+let requete, observateur;
+function nettoyer(){
+ requete?.abort();
+ observateur?.disconnect();
+ document.querySelectorAll(".thc").forEach(x=>x.replaceChildren());
+}
+function remonter(th,fluide=true){
+ th.scrollIntoView({block:"start",behavior:fluide&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"instant"});
+}
+// Garder les voyelles et signes propres au mot, écarter les marques de pause isolées.
+function lexeme(mot){
+ return (mot||"").replace(/[۞۩]/gu,"").split(/\s+/u).filter(m=>/\p{L}/u.test(m)).join(" ");
+}
 fetch("themes/index.json").then(r=>r.json()).then(I=>{
- document.getElementById("liste").innerHTML=I.map(g=>`<details class="part"><summary><h2>${esc(g.g)}${g.ar?` <b class="tar">${esc(g.ar)}</b>`:""}</h2><small>${g.t.length} thème${g.t.length>1?"s":""} · ${g.n} versets</small></summary><div class="bt">${[...g.t].sort((x,y)=>y.n-x.n).map(t=>`<button data-t="${t.id}" aria-pressed="false"><span>${t.e}</span><span>${esc(t.nom)}${t.ar?` <b class="tar">${esc(t.ar)}</b>`:""}</span><small>${t.n} verset${t.n>1?"s":""}</small></button>`).join("")}</div><section class="thc"></section></details>`).join("");
+ document.getElementById("liste").innerHTML=I.map(g=>`<details class="part"><summary><h2>${esc(g.g)}${g.ar?` <b class="tar">${esc(g.ar)}</b>`:""}</h2><small>${g.t.length} thème${g.t.length>1?"s":""} · ${g.n} versets</small></summary><div class="bt">${[...g.t].sort((x,y)=>y.n-x.n).map(t=>`<button data-t="${t.id}" aria-pressed="false"><span>${t.e}</span><span>${titre(t.nom)}${t.ar?` <b class="tar">${esc(t.ar)}</b>`:""}</span><small>${t.n} verset${t.n>1?"s":""}</small></button>`).join("")}</div><section class="thc"></section></details>`).join("");
  if(location.hash.length>1)ouvrir(location.hash.slice(1),false);
 });
 function ouvrir(id,scroll=true){
- document.querySelectorAll(".bt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===id));
- document.querySelectorAll(".thc").forEach(x=>x.innerHTML="");const bb=document.querySelector(`.bt button[data-t="${id}"]`);const th=bb?bb.closest(".part").querySelector(".thc"):document.getElementById("th");if(bb)bb.closest(".part").open=true;th.innerHTML='<p class="cpt">Chargement…</p>';
- fetch("themes/"+id+".json").then(r=>r.json()).then(t=>{T=t;history.replaceState(null,"","#"+id);
-  const parS={};t.v.forEach(x=>(parS[x[0]]=parS[x[0]]||[]).push(x));const nS=Object.keys(parS).length;
+ const bb=[...document.querySelectorAll(".bt button")].find(b=>b.dataset.t===id);
+ if(!bb)return;
+ nettoyer();
+ document.querySelectorAll(".bt button").forEach(b=>b.setAttribute("aria-pressed",b===bb));
+ const part=bb.closest(".part"),th=part.querySelector(".thc");
+ part.open=true;
+ const controle=requete=new AbortController();
+ history.replaceState(null,"","#"+id);
+ th.innerHTML='<div class="tt"><h3 tabindex="-1"></h3><button id="haut" aria-label="Retour en haut" hidden>↑</button><button id="ferme" aria-label="Fermer le thème" title="Fermer">×</button></div><div class="resultats"><p class="cpt">Chargement…</p></div>';
+ const h=th.querySelector("h3"),zone=th.querySelector(".resultats"),haut=th.querySelector("#haut");
+ h.append(bb.children[0].cloneNode(true)," ",bb.children[1].cloneNode(true));
+ haut.onclick=()=>remonter(th,false);
+ const suivre=()=>{haut.hidden=th.getBoundingClientRect().top > -innerHeight*.65};
+ addEventListener("scroll",suivre,{passive:true,signal:controle.signal});
+ h.focus({preventScroll:true});
+ remonter(th,scroll);
+ fetch("themes/"+id+".json",{signal:controle.signal}).then(r=>r.json()).then(t=>{
+  if(controle.signal.aborted)return;
+  const formes=new Map(), parVerset=new Map();
+  for(const x of t.v){
+   const mots=x[2].map(i=>lexeme(x[3][i])).filter(Boolean);
+   parVerset.set(x,new Set(mots));
+   for(const m of mots)formes.set(m,(formes.get(m)||0)+1);
+  }
+  const mots=[...formes].sort((a,b)=>b[1]-a[1]);
+  const numeros=[...new Set(t.v.map(x=>x[0]))].sort((a,b)=>a-b);
   const reg=t.regle.map(r=>r.t==="racine"?`mots de la racine ${r.r.map(x=>[...x].join(" ")).join(" ou ")}${r.sens?" dont le sens contient « "+esc(r.sens.replace(/\|/g," » ou « "))+" »":""}${r.exclu?" (sauf « "+esc(r.exclu.replace(/\|/g," », « "))+" »)":""}`:r.t==="couleur"?"mots de la couleur « "+esc((self.COULEURS&&COULEURS[r.c]?COULEURS[r.c].nom:r.c))+" » du site":r.t==="douaa"?"les appels directs à Allah : رَبَّنَا « ô notre Seigneur » et رَبِّ « ô mon Seigneur » quand ils interpellent Allah (pas « le Seigneur de… »), اللَّهُمَّ, ٱهْدِنَا (1:6), et les récits où quelqu'un « invoque » ou « appelle son Seigneur » (دَعَا / نَادَىٰ رَبَّهُۥ). Ce sont tous les appels à Allah que le Coran rapporte, y compris ceux des gens du Feu ou d'Iblîs":r.t==="lettres"?"les lettres isolées qui ouvrent 29 sourates (الم، المص، الر، المر، كهيعص، طه، طسم، طس، يس، ص، حم، عسق، ق، ن)":r.t==="sens"?"les mots dont le sens contient « "+esc(r.m.replace(/\\\(|\\\)|\?/g,"").replace(/\|/g," » ou « "))+" »":"le nom propre « "+esc(r.m.replace(/\\b/g,"").replace(/\|/g," » ou « "))+" »").join(" ; ");
-  th.innerHTML=`<div class="tt"><h3>${t.e} ${esc(t.nom)}${t.ar?` <b class="tar">${esc(t.ar)}</b>`:""}</h3><button id="ferme">Fermer ×</button></div><p class="cpt"><b>${t.v.length}</b> verset${t.v.length>1?"s":""} dans <b>${nS}</b> sourate${nS>1?"s":""}</p>
-  <details class="reg"><summary>Comment ce thème est fait</summary><p>Sont retenus : ${reg}.</p>${t.suite?`<p>${t.suite} verset${t.suite>1?"s":""} marqué${t.suite>1?"s":""} « suite du passage » ne contien${t.suite>1?"nent":"t"} aucun de ces mots : ${t.suite>1?"ils sont":"il est"} rattaché${t.suite>1?"s":""} au verset précédent de la même sourate (ou au suivant s'il ouvre la sourate), pour que chaque verset du Coran soit dans au moins un thème.</p>`:""}<p>${t.nmots} forme${t.nmots>1?"s":""} différente${t.nmots>1?"s":""}${t.nmots>60?", dont les 60 plus fréquentes":""} :</p><div class="mots">${t.mots.map(m=>`<span><b>${esc(m[0])}</b>×${m[1]}</span>`).join("")}</div></details>`+
-  `<div class="vl"></div><div class="plus"></div>`;
-  const L=[...t.v].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),vl=th.querySelector(".vl"),plus=th.querySelector(".plus");let k=0;
-  const carte=x=>`<div class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><button type="button" class="ouvrir-extrait"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")}</span><span class="tg r"><span class="frx">Verset ${x[1]}</span><span class="dx"> · </span><b class="arx">آية<span class="arn"> ${x[1]}</span></b></span>${x[5]?'<i class="su">suite du passage</i>':""}</button>${boutonVerset()}<span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[x[0]]?.ar||"")}</span></span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${x[3].map((w,i)=>x[2].includes(i)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(x[4])}</span></span></div>`;
-  const suite=()=>{vl.insertAdjacentHTML("beforeend",L.slice(k,k+40).map(carte).join(""));k+=40;if(k>=L.length){plus.remove();removeEventListener("scroll",verif)}};
-  const verif=()=>{if(plus.isConnected&&plus.getBoundingClientRect().top<innerHeight+600)suite()};
-  plus.innerHTML='<button class="lplus">Voir plus</button>';plus.onclick=suite;suite();addEventListener("scroll",verif,{passive:true});
-  if(scroll)th.scrollIntoView({behavior:"smooth",block:"start"});
- }).catch(()=>{th.innerHTML='<p class="cpt">Thème introuvable.</p>'});
+  zone.innerHTML=`<p class="cpt" role="status"></p>
+  <details class="reg"><summary>Comment ce thème est fait</summary><p>Sont retenus : ${reg}.</p>${t.suite?`<p>${t.suite} verset${t.suite>1?"s":""} marqué${t.suite>1?"s":""} « suite du passage » ne contien${t.suite>1?"nent":"t"} aucun de ces mots : ${t.suite>1?"ils sont":"il est"} rattaché${t.suite>1?"s":""} au verset précédent de la même sourate (ou au suivant s'il ouvre la sourate), pour que chaque verset du Coran soit dans au moins un thème.</p>`:""}<p>${mots.length} forme${mots.length>1?"s":""} distincte${mots.length>1?"s":""} · occurrences par forme</p><div class="mots">${mots.map(([mot,n],i)=>`<button type="button" data-forme="${i}" aria-pressed="false"><b dir="rtl" lang="ar">${esc(mot)}</b>×${n}</button>`).join("")}</div></details>
+  <div class="filtres"><select aria-label="Filtrer par sourate"><option value="">Toutes les sourates</option>${numeros.map(n=>`<option value="${n}">${n}. ${esc(P[n].fr)} · ${esc(P[n].ar)}</option>`).join("")}</select><button type="button" hidden aria-label="Retirer le filtre de forme"></button></div>
+  <div class="vl"></div><div class="plus"><button class="lplus">Voir plus</button></div>`;
+  const liste=[...t.v].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),vl=th.querySelector(".vl"),plus=th.querySelector(".plus");
+  const select=th.querySelector("select"),actif=th.querySelector(".filtres button"),regles=th.querySelector(".reg");
+  let L,k,forme="";
+  const carte=x=>`<div class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><button type="button" class="ouvrir-extrait"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")}</span><span class="tg r"><span class="frx">Verset ${x[1]}</span><span class="dx"> · </span><b class="arx">آية<span class="arn"> ${x[1]}</span></b></span>${x[5]?'<i class="su">suite du passage</i>':""}</button>${boutonVerset()}<span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[x[0]]?.ar||"")}</span></span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${x[3].map((w,i)=>x[2].includes(i)?(forme&&lexeme(w)===forme?'<mark class="cible">':"<mark>")+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(x[4])}</span></span></div>`;
+  function suite(){
+   vl.insertAdjacentHTML("beforeend",L.slice(k,k+40).map(carte).join(""));
+   k+=40;plus.hidden=k>=L.length;
+  }
+  function filtrer(retour=true){
+   L=liste.filter(x=>(!select.value||x[0]===+select.value)&&(!forme||parVerset.get(x).has(forme)));
+   const n=new Set(L.map(x=>x[0])).size;
+   zone.querySelector(".cpt").textContent=L.length?L.length+" verset"+(L.length>1?"s":"")+" dans "+n+" sourate"+(n>1?"s":""):"Aucun verset pour ces filtres.";
+   actif.hidden=!forme;actif.textContent=forme+" ×";
+   zone.querySelectorAll("[data-forme]").forEach(b=>b.setAttribute("aria-pressed",forme===mots[b.dataset.forme][0]));
+   k=0;vl.replaceChildren();suite();
+   if(retour){regles.open=false;remonter(th)}
+  }
+  select.onchange=()=>filtrer();
+  actif.onclick=()=>{forme="";filtrer()};
+  zone.querySelector(".mots").onclick=e=>{
+   const btn=e.target.closest("[data-forme]");if(!btn)return;
+   const m=mots[btn.dataset.forme][0];forme=forme===m?"":m;filtrer();
+  };
+  plus.onclick=suite;filtrer(false);
+  observateur=new IntersectionObserver(entries=>{
+   if(!controle.signal.aborted&&!plus.hidden&&entries.some(e=>e.isIntersecting))suite();
+  },{rootMargin:"600px"});
+  observateur.observe(plus);
+  if(th.getBoundingClientRect().top>50)remonter(th,scroll);
+ }).catch(()=>{if(!controle.signal.aborted)zone.innerHTML='<p class="cpt">Impossible de charger le thème.</p>'});
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest(".bt button");if(b){if(b.getAttribute("aria-pressed")==="true"){fermer()}else ouvrir(b.dataset.t);return}
  if(e.target.closest("#ferme")){fermer();return}
  const v=e.target.closest(".vs");if(v){const s=+v.dataset.s;lecture.ouvrir(s,+v.dataset.v,P[s].page+(s===1?"#lire":""))}
 });
-function fermer(){const pb=document.querySelector('.bt button[aria-pressed="true"]');document.querySelectorAll(".thc").forEach(x=>x.innerHTML="");history.replaceState(null,"","themes.html");document.querySelectorAll(".bt button").forEach(b=>b.setAttribute("aria-pressed","false"));if(pb)pb.scrollIntoView({block:"center"})}
+function fermer(){const pb=document.querySelector('.bt button[aria-pressed="true"]');nettoyer();history.replaceState(null,"","themes.html");document.querySelectorAll(".bt button").forEach(b=>b.setAttribute("aria-pressed","false"));if(pb){pb.focus({preventScroll:true});pb.scrollIntoView({block:"center"})}}
 </script>
 </body></html>
