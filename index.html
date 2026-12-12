@@ -159,7 +159,9 @@ main{padding-top:16px}
 #reprise .piste{display:block;height:5px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
 #reprise .piste i{display:block;height:100%;background:var(--red);border-radius:6px}
 #bilan{display:grid;grid-template-columns:repeat(3,1fr);padding:11px 0;text-align:center;margin:10px 0 4px}
-#bilan span+span{border-inline-start:1px solid var(--line)}
+#bilan a{display:block;text-decoration:none;color:inherit;min-height:44px}
+#bilan a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+#bilan a+a{border-inline-start:1px solid var(--line)}
 #bilan b{display:block;color:var(--red);font-size:19px}
 #bilan small{display:block;font-size:clamp(11px,3vw,13px);color:var(--mut);padding:0 3px}
 #khatm{margin:0 0 10px;min-height:40px;font-size:13px}
@@ -212,7 +214,7 @@ main{padding-top:16px}
 <h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
 </div>
 <button type="button" id="reprise"></button>
-<a href="activite.html" id="bilan"></a>
+<div id="bilan"></div>
 <a id="khatm" href="khatm.html"></a>
 <div id="vues" role="group" aria-label="Afficher les sourates">
 <button type="button" data-vue="categories" aria-pressed="true">Catégories</button>
@@ -288,7 +290,7 @@ function accueil(){
  try{const historique=JSON.parse(localStorage.getItem("mots-consultes"));if(Array.isArray(historique))mots=historique.length}catch{}
  const lu=lecture.lus(),pourcent=100*lu/lecture.total;
  const texte=lu && pourcent<0.1?"&lt; 0,1":(pourcent<10?Math.floor(pourcent*10)/10:Math.floor(pourcent)).toLocaleString("fr-CA");
- document.getElementById("bilan").innerHTML=`<span><b>${texte} %</b><small>Coran lu</small></span><span><b>${lecture.totalCoeurs()}</b><small>Cœurs</small></span><span><b>${mots}</b><small>Mots consultés</small></span>`;
+ document.getElementById("bilan").innerHTML=`<a href="activite.html"><b>${texte} %</b><small>Coran lu</small></a><a href="activite.html"><b>${lecture.totalCoeurs()}</b><small>Cœurs</small></a><a href="vocabulaire.html#revision"><b>${mots}</b><small>Mots consultés</small></a>`;
  let finis=0;
  for(let j=1;j<=30;j++)if(lecture.fini(lecture.juz(j)))finis++;
  document.getElementById("khatm").textContent="Terminer le Coran · "+finis+" / 30 juz’ ›";
