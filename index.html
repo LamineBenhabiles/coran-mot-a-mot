@@ -173,7 +173,7 @@ main{padding-top:16px}
 #parts>ul{padding:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .debut-juz{padding:12px 15px;text-align:start}
 .debut-juz span{flex:1}.debut-juz small{display:block}.debut-juz strong{color:var(--red);font-size:14px}
-.debut-juz b .arx{font:22px/1.2 Amiri,serif;margin-inline-start:8px;color:var(--red)}.debut-juz .arn{font-family:Amiri,serif;font-size:15px}.debut-juz .bj{margin-top:2px}.debut-juz .hzs{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}.debut-juz .hz .arx{font-size:15px;margin:0;line-height:1.2}.debut-juz .hz span{flex:none}.debut-juz .hz{font-style:normal;white-space:nowrap;background:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px}.debut-juz .hz.ok{border-color:var(--red);color:var(--red)}
+.debut-juz b .arx{font:22px/1.2 Amiri,serif;margin-inline-start:8px;color:var(--red)}.debut-juz .arn{font-family:Amiri,serif;font-size:15px}.debut-juz .bj{margin-top:2px}.tjuz{background:none!important;display:flex;align-items:baseline;gap:6px;margin:16px 4px 6px;font:600 15px Literata,serif;color:var(--mut)}.tjuz .arx{font-size:20px}.tjuz small{margin-inline-start:auto;font-size:13px}.tjuz.ok,.tjuz.ok small{color:var(--red)}#parts>.tjuz:first-child{margin-top:4px}.debut-juz .hzs{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}.debut-juz .hz .arx{font-size:15px;margin:0;line-height:1.2}.debut-juz .hz span{flex:none}.debut-juz .hz{font-style:normal;white-space:nowrap;background:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px}.debut-juz .hz.ok{border-color:var(--red);color:var(--red)}
 #infos{font-size:13px;color:var(--mut);margin-top:16px}#infos summary{cursor:pointer;padding:10px 0}#infos .note{margin:6px 0}
 #triOuvrir{display:grid;place-items:center;background:none;border:0;border-inline-start:1px solid var(--line);color:var(--mut);min-width:44px;min-height:44px;cursor:pointer;padding:0;margin-inline-end:-8px}
 #triOuvrir[hidden]{display:none}
@@ -234,7 +234,7 @@ main{padding-top:16px}
 <div id="vues" role="group" aria-label="Afficher les sourates">
 <button type="button" data-vue="categories" aria-pressed="true">Catégories</button>
 <button type="button" data-vue="sourates" aria-pressed="false">Sourates</button>
-<button type="button" data-vue="juz" aria-pressed="false">Juz’</button>
+<button type="button" data-vue="juz" aria-pressed="false">Ḥizb</button>
 </div>
 <div id="surahSearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="surahQuery" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nom ou numéro de sourate" aria-label="Rechercher une sourate"><button id="surahClear" type="button" aria-label="Effacer la recherche" hidden>×</button><button id="triOuvrir" type="button" aria-label="Trier les sourates" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M3 11h9M3 17h5M18 4v16m-4-4 4 4 4-4"/></svg></button></div>
 <dialog id="triChoix" aria-labelledby="triTitre">
@@ -369,11 +369,14 @@ const categories=()=>
  const arN=n=>String(n).replace(/\d/g,c=>"٠١٢٣٤٥٦٧٨٩"[c]);
  const finRub=r=>{if(r>=240)return[114,6];const[s,v]=lecture.RUB[r];return v>1?[s,v-1]:[s-1,self.VC[s-2]]};
  const borneJ=([s,v])=>`<span class="frx">${DISPO[s].fr} ${v}</span><span class="arn" lang="ar">${DISPO[s].ar} ${arN(v)}</span>`;
- const juz=()=>"<ul>"+range(1,30).map(j=>{
-   const debut=lecture.RUB[(j-1)*8],fin=finRub(j*8),portion=lecture.juz(j);
-   const hz=[2*j-1,2*j].map(h=>`<i class="hz${lecture.fini(lecture.hizb(h))?" ok":""}"><span class="frx">Ḥizb ${h}</span> <span class="arx" lang="ar">الحزب ${arN(h)}</span> · ${lecture.pct(lecture.hizb(h))} %</i>`).join("");
-   return `<li><button type="button" class="debut-juz" data-juz="${j}"><span><b><span class="frx">Juz’ ${j}</span> <span class="arx" lang="ar">الجزء ${arN(j)}</span></b><small class="bj">${borneJ(debut)} → ${borneJ(fin)}</small><small class="hzs">${hz}</small></span><strong>${lecture.pct(portion)} %</strong></button></li>`;
- }).join("")+"</ul>";
+ const juz=()=>range(1,30).map(j=>{
+   const J=lecture.juz(j);
+   const hz=[2*j-1,2*j].map(h=>{
+     const debut=lecture.RUB[(h-1)*4],fin=finRub(h*4),H=lecture.hizb(h);
+     return `<li><button type="button" class="debut-juz" data-rub="${(h-1)*4}"><span><b><span class="frx">Ḥizb ${h}</span> <span class="arx" lang="ar">الحزب ${arN(h)}</span></b><small class="bj">${borneJ(debut)} → ${borneJ(fin)}</small></span><strong>${lecture.pct(H)} %</strong></button></li>`;
+   }).join("");
+   return `<h3 class="tjuz${lecture.fini(J)?" ok":""}"><span class="frx">Juz’ ${j}</span> <span class="arx" lang="ar">الجزء ${arN(j)}</span><small>${lecture.pct(J)} %</small></h3><ul>${hz}</ul>`;
+ }).join("");
  function run(){
    const q=norm(input.value.trim().replace(/[٠-٩۰-۹]/g,x=>String(x.charCodeAt(0)%16)));
    clear.hidden=!input.value;
@@ -399,8 +402,8 @@ const categories=()=>
    run();
  });
  root.addEventListener("click",e=>{
-   const b=e.target.closest("[data-juz]");
-   if(b)entrer(...lecture.RUB[(Number(b.dataset.juz)-1)*8]);
+   const b=e.target.closest("[data-rub]");
+   if(b)entrer(...lecture.RUB[Number(b.dataset.rub)]);
  });
  run();
  const progression=lecture.lus();
