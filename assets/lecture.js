@@ -683,8 +683,10 @@
     let info;
     function afficher() {
       if (!reglages.querySelector(".lib")) { const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = "Réglages"; reglages.append(lib); }
-      barre.replaceChildren(...choix.map(id => liens.get(id)), reglages);
-      barre.style.gridTemplateColumns = "repeat(" + (choix.length + 1) + ",minmax(0,1fr))";
+      const enHaut = !(document.querySelector("nav.bar") && document.getElementById("page"));
+      if (enHaut) { reglages.classList.add("reglages-haut"); document.body.append(reglages); }
+      barre.replaceChildren(...choix.map(id => liens.get(id)), ...(enHaut ? [] : [reglages]));
+      barre.style.gridTemplateColumns = "repeat(" + (choix.length + (enHaut ? 0 : 1)) + ",minmax(0,1fr))";
       for (const [id, caseMenu] of cases) {
         caseMenu.checked = choix.includes(id);
         caseMenu.disabled = !caseMenu.checked && choix.length >= 5;
@@ -773,7 +775,10 @@
       }
       body > .raccourcis-accueil > #raccourci-favoris{color:var(--or,#d4af37)}
       body > .raccourcis-accueil > #raccourci-noms{color:var(--or,#d9b65a)}
-      body > .raccourcis-accueil .ic-allah{display:block;height:23px;font:700 17px/23px Amiri,serif;overflow:visible}
+      body > .raccourcis-accueil .ic-allah{display:block;height:22px;font:700 14.5px/26px Amiri,serif;overflow:visible}
+      body > #reglages.reglages-haut{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:7;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;padding:0}
+      body > #reglages.reglages-haut .lib{display:none}
+      body > #reglages.reglages-haut:focus-visible{outline:2px solid currentColor}
       body > .raccourcis-accueil > :is(a,button) > svg{width:22px;height:22px;flex:none}
       body > .raccourcis-accueil .lib{font:10.5px/1.1 Literata,Georgia,serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
       body > .raccourcis-accueil > [aria-current=page] .lib{font-weight:700}
