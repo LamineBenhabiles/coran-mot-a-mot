@@ -347,7 +347,7 @@
       if (e.key === "ArrowRight") reculer();
     }, true);
     const bloque = () => document.hidden || document.body.classList.contains("dec") ||
-      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#son[aria-pressed=true]");
+      document.querySelector("#menu-raccourcis[open],#sheet.open,#felic,#sajda,#bravo,#son[aria-pressed=true]");
     function programmer() {
       clearTimeout(minuterie);
       mesurer();
@@ -384,6 +384,8 @@
     };
     bouton.onclick = e => { e.stopPropagation(); basculerDefilement(); };
     new MutationObserver(programmer).observe(ar, { childList: true });
+    const menuRapide = document.getElementById("menu-raccourcis");
+    if (menuRapide) new MutationObserver(programmer).observe(menuRapide, { attributes: true, attributeFilter: ["open"] });
     const fiche = document.getElementById("sheet");
     if (fiche) new MutationObserver(programmer).observe(fiche, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(changements => {
