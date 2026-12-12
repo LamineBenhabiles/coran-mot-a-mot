@@ -106,7 +106,15 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .groupe span,.retour-groupe{overflow-wrap:anywhere}
 #liste .retour-groupe{background:none;border:0;color:var(--red);font:600 15px Literata,serif;text-align:start;min-height:38px;overflow:auto;max-height:64px}
 #liste .nouveau{justify-content:center;color:var(--card);background:var(--red);font-size:15px;padding:12px}
-#liste h2{font:600 16px Literata,serif;color:var(--red);margin:16px 0 8px}
+.part>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary h2{margin:0;font-size:17px;font-weight:600;flex:1}
+.part>summary small{color:var(--mut);font-size:13px;text-align:end}
+.part>summary::after{content:"›";color:var(--mut);transform:rotate(90deg)}.part:not([open])>summary::after{transform:none}
+.part .desc{margin:-6px 16px 10px;color:var(--mut);font-size:13px}
+.part>summary .arx{display:block;margin:2px 0 0}
+.part .sfav{padding:0 10px 12px}
+@media(max-width:360px){.part .sfav{padding-inline:5px}}
 #liste .sfav .nonlu .cumul{opacity:1}
 #liste .sfav .nonlu{opacity:.7}
 #liste .statut{color:var(--mut);font-size:13px}
@@ -201,21 +209,36 @@ document.getElementById("vues").onclick=e=>{
 };
 addEventListener("hashchange",()=>{selection=null;aff()});
 document.addEventListener("classement-modifie",()=>{if(vue()==="collections")aff()});
+const ouverts=new Set();
 function sourates(signal){
  const lectures=lecture.lectures(),total=n=>Number(lectures[n]?.c)||0;
  const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>total(b)-total(a)||a-b);
- if(!S.length){el.textContent=lib("Ajoute une sourate avec son étoile.","أضف سورة بالضغط على النجمة");return}
  const groupes=[[],[],[]];
  for(const n of S){
   let enCours=false;
   if(!total(n))for(let v=1;v<=P[n].versets;v++)if(lecture.lu(n,v)){enCours=true;break}
   groupes[total(n)?2:enCours?1:0].push(n);
  }
+ const titres=[["À lire","للقراءة"],["En cours","قيد القراءة"],["Déjà lues","تمت قراءتها"]];
+ const vides=[
+  lib("Aucune sourate favorite en attente de lecture.","لا توجد سور مفضلة بانتظار القراءة."),
+  lib("Aucune sourate favorite en cours de lecture.","لا توجد سور مفضلة قيد القراءة."),
+  lib("Aucune sourate favorite lue en entier.","لم تُكمل قراءة أي سورة مفضلة بعد.")
+ ];
  groupes.forEach((items,i)=>{
-  if(!items.length)return;
-  const titre=document.createElement("h2"),zone=document.createElement("div");
-  titre.textContent=[lib("À lire","للقراءة"),lib("En cours","قيد القراءة"),lib("Déjà lues","تمت قراءتها")][i]+" · "+items.length;
-  zone.className="sfav";el.append(titre,zone);
+  const bloc=document.createElement("details"),[fr,ar]=titres[i],n=items.length;
+  bloc.className="part";
+  bloc.innerHTML=`<summary><h2><span class="frx">${fr}</span><span class="arx" lang="ar">${ar}</span></h2><small>${lib(n+(n>1?" sourates":" sourate"),n===1?"سورة واحدة":n===2?"سورتان":n+(n>=3&&n<=10?" سور":" سورة"))}</small></summary>`;
+  bloc.open=ouverts.has(i);
+  bloc.addEventListener("toggle",()=>{if(bloc.open)ouverts.add(i);else ouverts.delete(i)},{signal});
+  el.append(bloc);
+  if(!n){
+   const note=document.createElement("p");note.className="desc";
+   note.textContent=S.length?vides[i]:lib("Ajoute une sourate avec son étoile.","أضف سورة بالضغط على النجمة.");
+   bloc.append(note);return;
+  }
+  const zone=document.createElement("div");
+  zone.className="sfav";bloc.append(zone);
   Parcours.parcours(zone,{modeFixe:"liste",nom:"favoris-sourates",items,identifiant:n=>n,signal,dessiner:groupe=>{
    zone.insertAdjacentHTML("beforeend",groupe.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join(""));badges(zone);
   }});
