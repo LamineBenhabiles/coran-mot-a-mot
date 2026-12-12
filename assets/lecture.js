@@ -236,8 +236,8 @@
       <div class="avance-fin"><span class="frx">Coran lu</span><span class="arn">نسبة القراءة</span><b>${pctTexte} %</b></div>
       <div class="piste"><div style="width:${p}%"></div></div>
       <button type="button" class="suite-fin" hidden></button>
-      <div class="liens-fin"><button type="button" class="retour-sourates"><span class="frx">Toutes les sourates</span><span class="arn">جميع السور</span></button>
-      ${self.attestationSourate && c.fini ? '<button type="button" data-att="'+s+'"><span class="frx">Attestation et défi</span><span class="arn">شهادة وتحدٍّ</span></button>' : ""}</div>
+      <div class="liens-fin"><button type="button" class="relire-fin"><span class="frx">↻ Relire depuis le début</span><span class="arn">إعادة القراءة من البداية</span></button><button type="button" class="retour-sourates"><span class="frx">Toutes les sourates</span><span class="arn">جميع السور</span></button>
+      ${self.attestationSourate && c.fini ? '<button type="button" data-att="'+s+'"><span class="frx">Attestation et proposition</span><span class="arn">شهادة واقتراح</span></button>' : ""}</div>
     </div>`;
     const carte=d.querySelector(".fc"), suite=d.querySelector(".suite-fin");
     function continuer() {
@@ -249,6 +249,11 @@
       suite.hidden=false;
       suite.onclick=()=>lecture.ouvrir(f.n,cible.verset,"../"+f.page+(f.n===1?"#lire":""));
     }
+    d.querySelector(".relire-fin").onclick=()=>{
+      d.close();
+      if (typeof self.go==="function") { self.go(0); return; }
+      set(cle(s)+"-v",1); location.reload();
+    };
     d.querySelector(".retour-sourates").onclick=()=>{
       set("accueil-vue","sourates");
       location.href="../";
@@ -363,9 +368,9 @@
     x.fillText(dt, W / 2, y += 50);
     y += 44; var bx = 130, bw = W - 260, bh = 230;
     x.fillStyle = "#7d5508"; x.beginPath(); if (x.roundRect) x.roundRect(bx, y, bw, bh, 28); else x.rect(bx, y, bw, bh); x.fill();
-    x.fillStyle = "#ffe9a6"; x.font = '700 44px Literata, Georgia, serif'; x.fillText("🏆 Défi · تحدٍّ", W / 2, y + 66);
-    x.fillStyle = "#fbf0d2"; x.font = '34px Literata, Georgia, serif'; x.fillText("À toi de le lire à ton tour, jusqu'au bout !", W / 2, y + 124);
-    x.direction = "rtl"; x.font = '400 40px Amiri, serif'; x.fillText("أتحدّاك أن تختم القرآن", W / 2, y + 186);
+    x.fillStyle = "#ffe9a6"; x.font = '700 44px Literata, Georgia, serif'; x.fillText("🤝 Proposition · اقتراح", W / 2, y + 66);
+    x.fillStyle = "#fbf0d2"; x.font = '34px Literata, Georgia, serif'; x.fillText("Et si tu le lisais à ton tour, jusqu'au bout ?", W / 2, y + 124);
+    x.direction = "rtl"; x.font = '400 40px Amiri, serif'; x.fillText("أقترح عليك أن تختم القرآن", W / 2, y + 186);
     x.direction = "ltr"; x.fillStyle = "#76695a"; x.font = '28px Literata, Georgia, serif'; x.fillText("Le Coran mot à mot · القرآن كلمة كلمة", W / 2, H - 112);
     x.font = '24px Literata, Georgia, serif'; x.fillText("laminebenhabiles.github.io/coran-mot-a-mot", W / 2, H - 78);
     return c;
@@ -379,7 +384,7 @@
     var r = resteK();
     var attestation = attestationConservee() || (r === 0 ? { date: new Date().toISOString(), coeurs: totalCoeurs() } : null);
     if (!attestation) { alerteK("Encore " + r + " verset" + (r > 1 ? "s" : "") + " à lire avant l'attestation de khatm."); return false; }
-    var txt = "J'ai lu le Coran en entier, verset par verset (ختم القرآن). Je te lance le défi de le terminer à ton tour ! https://laminebenhabiles.github.io/coran-mot-a-mot/khatm.html";
+    var txt = "J'ai lu le Coran en entier, verset par verset (ختم القرآن). Je te propose de le terminer à ton tour ! https://laminebenhabiles.github.io/coran-mot-a-mot/khatm.html";
     var fin = function () {
       imageKhatm(attestation).toBlob(function (b) {
         var f = new File([b], "attestation-khatm.png", { type: "image/png" });
@@ -393,7 +398,7 @@
   }
   function boutonKhatm() {
     var r = attestationConservee() ? 0 : resteK();
-    return '<button type="button" class="attk' + (r > 0 ? " off" : "") + '" data-attk="1">🏆 Attestation de khatm et défi <span class="arx">شهادة الختم وتحدٍّ</span>' +
+    return '<button type="button" class="attk' + (r > 0 ? " off" : "") + '" data-attk="1">🏆 Attestation de khatm et proposition <span class="arx">شهادة الختم واقتراح</span>' +
       (r > 0 ? '<small>Encore ' + r + ' verset' + (r > 1 ? "s" : "") + ' à lire · بقي ' + arN(r) + '</small>' : "") + '</button>';
   }
   var cssK = document.createElement("style");

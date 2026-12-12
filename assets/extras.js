@@ -226,7 +226,7 @@
   };
   function basmala() { self.basmalaPour(); }
 
-  // ---- attestation de lecture et défi (seulement si tous les versets de la sourate sont lus)
+  // ---- attestation de lecture et proposition (seulement si tous les versets de la sourate sont lus)
   function nonLus(s) { var n = (typeof D !== "undefined" && D.length) || 0, r = []; if (!self.lecture || !lecture.lu) return r; for (var v = 1; v <= n; v++) if (!lecture.lu(s, v)) r.push(v); return r; }
   function arN(x) { return String(x).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
   function imageAttestation(s) {
@@ -248,9 +248,9 @@
     x.fillText(nv + " versets" + (ck.t ? " · " + ck.t + " ♥" : "") + " · " + dt, W / 2, y += 70);
     y += 60; var bx = 130, bw = W - 260, bh = 250;
     x.fillStyle = "#7d5508"; x.beginPath(); if (x.roundRect) x.roundRect(bx, y, bw, bh, 28); else x.rect(bx, y, bw, bh); x.fill();
-    x.fillStyle = "#ffe9a6"; x.font = '700 44px Literata, Georgia, serif'; x.fillText("🏆 Défi · تحدٍّ", W / 2, y + 70);
-    x.fillStyle = "#fbf0d2"; x.font = '34px Literata, Georgia, serif'; x.fillText("À toi de la lire à ton tour, jusqu'au bout !", W / 2, y + 130);
-    x.direction = "rtl"; x.font = '400 40px Amiri, serif'; x.fillText("أتحدّاك أن تقرأها كاملةً", W / 2, y + 195);
+    x.fillStyle = "#ffe9a6"; x.font = '700 44px Literata, Georgia, serif'; x.fillText("🤝 Proposition · اقتراح", W / 2, y + 70);
+    x.fillStyle = "#fbf0d2"; x.font = '34px Literata, Georgia, serif'; x.fillText("Et si tu la lisais à ton tour, jusqu'au bout ?", W / 2, y + 130);
+    x.direction = "rtl"; x.font = '400 40px Amiri, serif'; x.fillText("أقترح عليك أن تقرأها كاملةً", W / 2, y + 195);
     x.direction = "ltr"; x.fillStyle = "#76695a"; x.font = '28px Literata, Georgia, serif'; x.fillText("Le Coran mot à mot · القرآن كلمة كلمة", W / 2, H - 112);
     x.font = '24px Literata, Georgia, serif'; x.fillText("laminebenhabiles.github.io/coran-mot-a-mot", W / 2, H - 78);
     return c;
@@ -260,7 +260,7 @@
     if (r.length) { alerte("Encore " + r.length + " verset" + (r.length > 1 ? "s" : "") + " à lire avant l'attestation (" + r.slice(0, 8).join(", ") + (r.length > 8 ? "…" : "") + ")."); return false; }
     var N2 = (self.NOMSS && NOMSS[s]) || ["Sourate " + s, ""];
     var url = location.origin + location.pathname.replace(/[^\/]*$/, "") + location.pathname.split("/").pop();
-    var txt = "J'ai lu la sourate " + N2[0] + " (" + N2[1] + ") en entier. Je te lance le défi de la lire à ton tour, verset par verset ! " + url;
+    var txt = "J'ai lu la sourate " + N2[0] + " (" + N2[1] + ") en entier. Je te propose de la lire à ton tour, verset par verset ! " + url;
     var fin = function () {
       imageAttestation(s).toBlob(function (b) {
         var f = new File([b], "attestation-sourate-" + s + ".png", { type: "image/png" });
@@ -279,7 +279,7 @@
   }
   self.boutonAttestation = function (s) {
     var r = nonLus(s || S), ok = !r.length;
-    return '<button type="button" class="att' + (ok ? "" : " off") + '" data-att="' + (s || S) + '">🏆 Attestation et défi <span class="arx">شهادة وتحدٍّ</span>' +
+    return '<button type="button" class="att' + (ok ? "" : " off") + '" data-att="' + (s || S) + '">🏆 Attestation et proposition <span class="arx">شهادة واقتراح</span>' +
       (ok ? "" : '<small>Encore ' + r.length + ' verset' + (r.length > 1 ? "s" : "") + ' à lire · بقي ' + arN(r.length) + '</small>') + '</button>';
   };
   document.addEventListener("click", function (e) {
@@ -450,10 +450,11 @@
     })(i);
     var nom = (document.querySelector("h1") || {}).textContent || "la sourate";
     var o = document.createElement("div"); o.id = "bravo";
-    o.innerHTML = '<div><span style="font-size:40px">🎉</span><b>Bravo ! <span class="arx">أحسنت</span></b><p>Tu as terminé ' + nom.replace(/^Sourate\s*/, "la sourate ").replace(/</g, "&lt;") + '.</p>' + self.boutonAttestation(S) + '<button id="bvok">Retour aux sourates</button><button class="s" id="bvst">Rester ici</button></div>';
+    o.innerHTML = '<div><span style="font-size:40px">🎉</span><b>Bravo ! <span class="arx">أحسنت</span></b><p>Tu as terminé ' + nom.replace(/^Sourate\s*/, "la sourate ").replace(/</g, "&lt;") + '.</p>' + self.boutonAttestation(S) + '<button id="bvre">↻ Relire depuis le début <span class="arx">إعادة القراءة من البداية</span></button><button id="bvok">Retour aux sourates</button><button class="s" id="bvst">Rester ici</button></div>';
     document.body.appendChild(o);
     setTimeout(function () { o.style.opacity = 1; }, 1900);
     document.getElementById("bvok").onclick = function () { location.href = "../"; };
+    document.getElementById("bvre").onclick = function () { o.remove(); f.remove(); if (typeof self.go === "function") self.go(0); else { try { localStorage.setItem("s" + S + "-v", 1); } catch (e) {} location.reload(); } };
     document.getElementById("bvst").onclick = function () { o.remove(); f.remove(); };
     setTimeout(function () { if (f.parentNode) f.remove(); }, 6000);
   }
