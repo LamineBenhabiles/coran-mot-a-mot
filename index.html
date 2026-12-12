@@ -189,25 +189,29 @@ main{padding-top:16px}
 #parts .tgi{flex-wrap:wrap}
 @media(max-width:390px){#surahSearch{gap:5px}}
 
-/* Accueil allégé (2026-12-12) */
-.bloc-reprise{margin:0 0 12px}
-.bloc-reprise #favj:not([hidden])+*{}
-#favj{display:flex;align-items:center;gap:8px;margin-top:-1px;padding:9px 16px;border:1px solid var(--or,var(--red));border-top:1px dashed var(--line);border-radius:0 0 16px 16px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+/* Accueil allégé (2026-12-12, recommandations UX) */
+.entete-accueil h1{display:block;text-align:center;margin:4px 0 10px;font-size:22px;line-height:1.25}
+.entete-accueil h1 span{display:block!important;width:100%;text-align:center!important;font-size:20px;line-height:1.5;margin-top:2px}
+#tableau{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 12px;padding:0;border:0;background:none;font-size:13px;color:var(--mut)}
+#tableau #khatm{display:flex;flex-wrap:nowrap;justify-content:flex-start;white-space:nowrap;align-items:center;gap:7px;margin:0;padding:0;min-height:40px;border:0;background:none;color:var(--mut);text-decoration:none;font-size:13px}
+#khatm .ann{width:30px;height:30px;flex:none}#khatm .ann circle{fill:none;stroke-width:3.4}#khatm .ann .f{stroke:var(--line)}#khatm .ann .p{stroke:url(#gor);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+#khatm .ann text{font:700 10px Literata,serif;fill:var(--ink)}
+#khatm b{color:var(--ink);font-weight:600}#khatm .arx{font-family:Amiri,serif;font-size:14px}
+#tableau #bilan{display:flex;gap:10px;margin:0;padding:0;border:0;background:none;border-radius:0}
+#tableau #bilan a{display:inline;min-height:0;border:0!important;text-decoration:none;color:var(--mut);white-space:nowrap}
+#tableau #bilan b{display:inline;font-size:13px;color:var(--ink)}#tableau #bilan b.cr{color:var(--red)}
+.bloc-reprise{margin:0 0 16px}
+#favj{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:6px 14px 6px 11px;border:1px solid #c9a04e;border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13.5px;min-height:34px}
 #favj[hidden]{display:none}
-#favj .cr{color:#e0245e}#favj .arx{display:block;color:var(--mut);font-family:Amiri,serif;font-size:15px;line-height:1.3}#favj::after{content:"›";margin-inline-start:auto;color:var(--red);font:22px/1 Georgia,serif}
-.bloc-reprise:has(#favj:not([hidden])) #reprise{border-radius:16px 16px 0 0}
-#tableau{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:8px 12px 10px;margin:0 0 18px}
-#tableau #bilan{display:flex;justify-content:space-around;gap:4px;border:0;background:none;padding:0;margin:0;border-radius:0}
-#tableau #bilan a{display:flex;align-items:baseline;gap:5px;min-height:34px;align-items:center;border:0!important}
-#tableau #bilan b{display:inline;font-size:17px}#tableau #bilan small{display:inline;font-size:13px;padding:0}
-#tableau #khatm{display:block;margin:6px 0 0;padding:6px 0 0;min-height:0;border-top:1px solid var(--line);border-radius:0;color:var(--mut)}
-#khatm .kt{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:6px}
-#khatm .kt b{color:var(--ink)}#khatm .kt .arx{font-family:Amiri,serif;font-size:15px}
-#khatm .seg{display:grid;grid-template-columns:repeat(30,1fr);gap:2px}
-#khatm .seg i{height:9px;border-radius:2px;background:var(--line)}
-#khatm .seg i.c{background:color-mix(in srgb,#d4af37 45%,var(--line))}
-#khatm .seg i.ok{background:linear-gradient(#fbeec1,#d4af37 60%,#9a6b14)}
-.hliste{font:600 17px Literata,serif;margin:6px 2px 10px;display:flex;justify-content:space-between;align-items:baseline}.hliste .arx{font:20px Amiri,serif;color:var(--red)}
+#favj svg{width:16px;height:16px;flex:none}#favj .arx{color:var(--mut);font-family:Amiri,serif;font-size:15px}#favj::after{content:"›";color:var(--red);font:20px/1 Georgia,serif}
+#reprise .position b{font-weight:400}
+.hliste{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 10px}
+.hliste h2{font:600 17px Literata,serif;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.hliste h2 .arx{font:20px Amiri,serif;color:var(--red)}
+.hliste .act{display:flex;gap:6px}
+.hliste .act button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--mut);cursor:pointer;padding:0}
+.hliste .act button[aria-expanded=true],.hliste .act button.actif{color:var(--red);border-color:var(--red)}
+.hliste .act #triOuvrir svg{width:20px;height:20px}
+#surahSearch.ferme{display:none}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <header class="entete-accueil">
@@ -247,9 +251,9 @@ main{padding-top:16px}
 <div class="lg" data-b="frd" role="switch"><span>🇫🇷 Français d'abord <b class="arx">الفرنسية أولًا</b><small>La carte commence par la traduction</small></span><i class="sw"></i></div>
 <h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
 </div>
+<div id="tableau"><a id="khatm" href="khatm.html"></a><div id="bilan"></div></div>
 <div class="bloc-reprise"><button type="button" id="reprise"></button><a id="favj" href="favoris.html" hidden></a></div>
-<div id="tableau"><div id="bilan"></div><a id="khatm" href="khatm.html"></a></div>
-<h2 class="hliste"><span class="frx">Toutes les sourates</span> <span class="arx">كل السور</span></h2>
+<div class="hliste"><h2><span class="frx">Toutes les sourates</span> <span class="arx">كل السور</span></h2><span class="act"><button type="button" id="loupe" aria-label="Rechercher une sourate" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></span></div>
 <div id="vues" role="group" aria-label="Afficher les sourates">
 <button type="button" data-vue="categories" aria-pressed="true">Catégories</button>
 <button type="button" data-vue="sourates" aria-pressed="false">Sourates</button>
@@ -326,7 +330,7 @@ function accueil(){
    const pc=Math.floor(100*lus/nb);
    bouton.innerHTML=`<span class="action">${action}</span>
    <span class="nom"><b>${chap.fr}</b><b lang="ar" dir="rtl">${chap.ar}</b></span>
-   <span class="position">Verset ${v} sur ${nb}<b>${pc} %</b></span>
+   <span class="position">Verset ${v} sur ${nb}<b>${lus} / ${nb} versets lus</b></span>
    <span class="piste" aria-hidden="true"><i style="width:${pc}%"></i></span>`;
    bouton.onclick=()=>entrer(s,v);
  }else{
@@ -337,19 +341,20 @@ function accueil(){
  try{const historique=JSON.parse(localStorage.getItem("mots-consultes"));if(Array.isArray(historique))mots=historique.length}catch{}
  const lu=lecture.lus(),pourcent=100*lu/lecture.total;
  const texte=lu && pourcent<0.1?"&lt; 0,1":(pourcent<10?Math.floor(pourcent*10)/10:Math.floor(pourcent)).toLocaleString("fr-CA");
- document.getElementById("bilan").innerHTML=`<a href="activite.html"><b>${texte} %</b><small>lu</small></a><a href="activite.html"><b class="cr">♥ ${lecture.totalCoeurs()}</b><small>cœurs</small></a><a href="vocabulaire.html#revision"><b>${mots}</b><small>mots</small></a>`;
- let finis=0,seg="";
- for(let j=1;j<=30;j++){const J=lecture.juz(j),ok=lecture.fini(J);if(ok)finis++;seg+=`<i class="${ok?"ok":lecture.compte(J)?"c":""}" title="Juz’ ${j}"></i>`}
- document.getElementById("khatm").innerHTML=`<span class="kt"><span><span class="frx">Terminer le Coran</span> <span class="arx">ختم القرآن</span></span><span><b>${finis}</b> / 30 juz’ ›</span></span><span class="seg" aria-hidden="true">${seg}</span>`;
- // Favoris pas encore lus aujourd'hui
+ document.getElementById("bilan").innerHTML=`<a href="activite.html"><b>${texte} %</b> lu</a><a href="activite.html"><b class="cr">♥ ${lecture.totalCoeurs()}</b></a><a href="vocabulaire.html#revision"><b>${mots}</b> mots</a>`;
+ let finis=0;
+ for(let j=1;j<=30;j++)if(lecture.fini(lecture.juz(j)))finis++;
+ const C=2*Math.PI*13;
+ document.getElementById("khatm").innerHTML=`<svg class="ann" viewBox="0 0 32 32" aria-hidden="true"><circle class="f" cx="16" cy="16" r="13"/>${finis?"":"<!--"}<circle class="p" cx="16" cy="16" r="13" stroke-dasharray="${(C*finis/30).toFixed(1)} ${C.toFixed(1)}"/>${finis?"":"-->"}<text x="16" y="19.5" text-anchor="middle">${finis}</text></svg><span>/ 30 juz’ · <span class="arx">الختم</span></span>`;
+ // Sourates favorites pas encore lues en entier aujourd'hui
  try{
   const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   const A=(JSON.parse(localStorage.getItem("activite-versets")||"{}")||{})[k]||{};
   const S=JSON.parse(localStorage.getItem("sourates-fav")||"[]")||[];
-    let n=0;
+  let n=0;
   S.forEach(s=>{const c=CHAPITRES[s-1]?CHAPITRES[s-1][3]:0;if(!(Array.isArray(A[s])&&new Set(A[s]).size>=c))n++});
   const a=document.getElementById("favj");
-  if(n){a.innerHTML=`<span class="cr">♥</span><span>${n} sourate${n>1?"s":""} favorite${n>1?"s":""} à lire aujourd’hui <span class="arx">سور مفضلة للقراءة اليوم</span></span>`;a.hidden=false}else a.hidden=true;
+  if(n){a.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d4af37" d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg><span>${n} sourate${n>1?"s":""} favorite${n>1?"s":""} à lire</span><span class="arx">المفضلة</span>`;a.hidden=false}else a.hidden=true;
  }catch(e){}
 }
 accueil();
@@ -529,6 +534,16 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
   const x=e.target.closest("[data-x]");if(x){$(x.dataset.x).click();setTimeout(maj,30);return}
   fermer()});
  let y0=null;P.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});P.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>60)fermer();y0=null});
+})();
+
+// Recherche repliée derrière la loupe ; catégories en accordéon (une seule ouverte).
+(()=>{
+ const L=document.getElementById("loupe"),B=document.getElementById("surahSearch"),Q=document.getElementById("surahQuery"),T=document.getElementById("triOuvrir");
+ if(T)L.parentElement.prepend(T);
+ const ouvrir=o=>{B.classList.toggle("ferme",!o);L.setAttribute("aria-expanded",o)};
+ ouvrir(!!Q.value);
+ L.onclick=()=>{const o=B.classList.contains("ferme");ouvrir(o);if(o)Q.focus();else if(Q.value){Q.value="";Q.dispatchEvent(new Event("input",{bubbles:true}))}};
+ document.getElementById("parts").addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.part")&&d.open&&!Q.value)document.querySelectorAll("#parts details.part[open]").forEach(x=>{if(x!==d)x.open=false})},true);
 })();
 </script>
 </body></html>
