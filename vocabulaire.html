@@ -129,9 +129,17 @@ html:has(#rev-dialog[open]){overflow:hidden}
 #vues{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px;gap:3px;margin-bottom:10px}
 #vues button{flex:1;min-height:40px;background:none;border:0;border-radius:10px;color:var(--mut);font:600 14px Literata,serif;cursor:pointer}
 #vues button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
-#vues{display:grid;grid-template-columns:1fr .78fr 1.65fr .98fr}
-#vues button{min-width:0;padding:0 2px;font-size:clamp(12px,3.45vw,14px);overflow-wrap:anywhere}
-html[data-langue=ar] #vues{grid-template-columns:repeat(4,1fr)}
+#vues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#vues button{min-width:0;padding:0 2px;font-size:clamp(12px,3.45vw,14px)}
+#progression h2{font-size:17px;margin:0 0 12px}
+#progression .pn{margin:0 0 12px}
+#progression .pn:last-child{margin-bottom:0}
+#progression .stat{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+#progression .stat strong{color:var(--red);white-space:nowrap}
+#progression .jauge{text-align:start}
+#progression .serie{display:grid;gap:9px}
+#revision summary .arx{display:block;margin:2px 0 0}
+#revision .desc{padding-bottom:10px}
 #vues .arn{font:19px Amiri,serif}
 #revision{scroll-margin-top:160px}
 #revision[hidden],#niv[hidden],#niv>.part[hidden]{display:none!important}
@@ -140,68 +148,99 @@ html[data-langue=ar] #vues{grid-template-columns:repeat(4,1fr)}
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a class="on" href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
 <div id="vues" role="group" aria-label="Vocabulaire">
 <button type="button" data-vue="revision" aria-controls="revision" aria-pressed="true"><span class="frx">Réviser</span><span class="arn" lang="ar">مراجعة</span></button>
-<button type="button" data-vue="base" aria-controls="niv" aria-pressed="false"><span class="frx">Base</span><span class="arn" lang="ar">الأساسيات</span></button>
-<button type="button" data-vue="intermediaire" aria-controls="niv" aria-pressed="false"><span class="frx">Intermédiaire</span><span class="arn" lang="ar">المتوسط</span></button>
-<button type="button" data-vue="avance" aria-controls="niv" aria-pressed="false"><span class="frx">Avancé</span><span class="arn" lang="ar">المتقدم</span></button>
+<button type="button" data-vue="apprendre" aria-controls="niv" aria-pressed="false"><span class="frx">Apprendre</span><span class="arn" lang="ar">تعلّم</span></button>
+<button type="button" data-vue="progression" aria-controls="progression" aria-pressed="false"><span class="frx">Progression</span><span class="arn" lang="ar">التقدّم</span></button>
 </div>
-<div class="jauge fine"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran reconnus</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
-<details class="part" id="revision">
- <summary><h2>Réviser mes mots <span class="arx" style="display:block;margin:2px 0 0">مراجعة الكلمات</span></h2><small id="rev-total">0 mot</small></summary>
- <p class="desc" id="rev-desc">Touche un mot pendant ta lecture pour retrouver son sens ici.</p>
- <div id="rev-actions"></div>
- <div class="mots" hidden></div>
+<section id="revision">
+ <div id="groupes"></div>
  <dialog id="rev-dialog" aria-labelledby="rev-titre">
   <div class="ch"><b id="rev-titre">Réviser mes mots</b><button type="button" id="rev-fin">Fermer ×</button></div>
   <div id="rev-contenu"></div>
  </dialog>
-</details>
-
+</section>
 <div id="niv" hidden></div>
-<details class="note calc"><summary><span class="frx">Comment est calculée ma progression ?</span> <span class="arx">كيف يُحسب تقدّمي؟</span></summary><p>Comptage fait sur les 77 429 mots du texte du site (quran.com). Un mot compte pour sa racine : connaître قول, c'est reconnaître قال, يقول, قل, قولوا… Les « petits mots » sont les mots sans racine les plus fréquents (de, dans, ceux qui…). Le sens donné est celui du mot à mot du site. Touche « Je connais » sur un mot ou entraîne-toi avec les cartes : la jauge suit tes progrès, sur ce téléphone seulement.</p></details>
+<section id="progression" hidden>
+<div class="jauge fine"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran reconnus</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
+<div class="jauge"><h2>Par niveau <span class="arx">حسب المستوى</span></h2><div id="bilan-niveaux"></div></div>
+<div class="jauge"><h2>Évolution des mots connus <span class="arx">تطوّر الرصيد</span></h2><div class="serie" id="evolution"></div></div>
+<details class="note calc"><summary><span class="frx">Comment est calculée ma progression ?</span> <span class="arx">كيف يُحسب تقدّمي؟</span></summary><p>Le pourcentage estime la part des 77 429 mots du texte que tu peux reconnaître à partir des petits mots et des racines connus. Une racine regroupe plusieurs formes. Les mots consultés hors des quatre niveaux figurent dans le total des mots connus, sans modifier le pourcentage.</p><p>Le suivi conserve le dernier total de chaque journée où tu ouvres cette page sur cet appareil. Les sept derniers relevés sont affichés.</p></details>
+</section>
 </main>
 <div id="cartes" hidden><div class="ch"><b id="cn"></b><span id="cpos"></span><button id="cfin">Fermer ×</button></div><button type="button" class="cf" id="cf"></button><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
 <script src="sourates.js"></script>
 <script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let C=get("vocab-connus",{});let IDX=null;const NV={};
+const cle=x=>x.r?"r:"+x.r:"p:"+x.a;
+const nf=s=>String(s).replace(/[\u06D6-\u06ED\s]/g,"");
 function outilsMots(k){
- return `<div class="outils"><button type="button" ${k ? 'data-c="'+k+'"' : 'id="entrainer-revision"'}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" transform="rotate(8 13.5 11.5)"/><rect x="4" y="4.5" width="13" height="17" rx="2.5"/></svg> S'entraîner <span class="arx">تدرّب</span></button><button class="s liste" aria-expanded="false" type="button">Liste des mots <span class="arx">قائمة الكلمات</span></button></div>`;
+ return `<div class="outils"><button type="button" ${k ? 'data-c="'+k+'"' : 'class="entrainer-revision"'}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" transform="rotate(8 13.5 11.5)"/><rect x="4" y="4.5" width="13" height="17" rx="2.5"/></svg> S'entraîner <span class="arx">تدرّب</span></button><button class="s liste" aria-expanded="false" type="button">Liste des mots <span class="arx">قائمة الكلمات</span></button></div>`;
 }
-(function(){
- const zone=document.getElementById("rev-contenu");
- let liste=[];try{liste=JSON.parse(localStorage.getItem("mots-consultes")||"[]");if(!Array.isArray(liste))liste=[]}catch(e){}
- if(!liste.length)return;
- const bloc=document.getElementById("revision"),dialogue=document.getElementById("rev-dialog");
- const lignes=bloc.querySelector(".mots");
- document.getElementById("rev-total").textContent=liste.length+(liste.length>1?" mots":" mot");
- document.getElementById("rev-desc").textContent="Les mots consultés pendant ta lecture.";
- document.getElementById("rev-actions").innerHTML='<div class="pn"><div class="barre"><i></i></div><span class="pt"></span></div>'+outilsMots();
- function progression(){
-   const R=revus(),n=liste.filter(x=>R[x.id]==="ok").length;
-   bloc.querySelector(".pn i").style.width=(100*n/liste.length)+"%";
-   bloc.querySelector(".pt").textContent=n+" / "+liste.length+(liste.length===1?" connu":" connus");
-   lignes.querySelectorAll(".mot").forEach((el,j)=>el.classList.toggle("ok",R[liste[j].id]==="ok"));
+const zone=document.getElementById("rev-contenu"),dialogue=document.getElementById("rev-dialog");
+const historique=get("mots-consultes",[]),consultes=Array.isArray(historique)?historique:[];
+const R=get("mots-revus",{})||{},aRevoir=get("vocab-revoir",{})||{},formes=new Map(),lexique=new Map();
+const groupes=[
+ ["consultes","Mes mots consultés","الكلمات التي بحثت عنها","Touche un mot pendant ta lecture pour le retrouver ici."],
+ ["revoir","Mots à revoir","كلمات للمراجعة","Les mots à revoir apparaîtront ici."],
+ ["ok","Mots connus","الكلمات المعروفة","Les mots que tu connais apparaîtront ici."]
+];
+const racineDe=x=>x.entree||formes.get(nf(x.ar));
+const statut=x=>{
+ const mot=racineDe(x);
+ if(!mot)return R[x.id];
+ return C[cle(mot)]?"ok":aRevoir[cle(mot)]?"revoir":R[x.id];
+};
+function collections(){
+ const uniques=new Map();
+ for(const x of consultes){
+  const mot=racineDe(x),id=mot?cle(mot):x.id;
+  if(!uniques.has(id)&&["ok","revoir"].includes(statut(x)))uniques.set(id,x);
  }
- bloc.querySelector(".liste").onclick=()=>{
+ for(const [id,mot] of lexique){
+  if(uniques.has(id)||(!C[id]&&!aRevoir[id]))continue;
+  uniques.set(id,{id,entree:mot,ar:mot.r?mot.f[0][0]:mot.a,fr:mot.r?mot.f[0][2]:mot.s,s:mot.ex?.[0],v:mot.ex?.[1]});
+ }
+ const result={consultes,ok:[],revoir:[]};
+ for(const x of uniques.values())result[statut(x)]?.push(x);
+ return result;
+}
+const enAttente=new Map();
+let liste=[],i=0,session=0;
+function ouvrir(nom,mots,index){
+ liste=mots;i=index;session++;
+ document.getElementById("rev-titre").textContent=nom;
+ dessiner();dialogue.showModal();
+}
+document.getElementById("rev-fin").onclick=()=>dialogue.close();
+function actualiser(){
+ const listes=collections();
+ for(const [id,nom,ar,vide] of groupes){
+  const mots=listes[id],n=mots.length;
+  let bloc=document.getElementById("g-"+id);
+  if(!bloc){
+   bloc=document.createElement("details");bloc.className="part";bloc.id="g-"+id;
+   bloc.innerHTML=`<summary><h2>${nom}<span class="arx" lang="ar">${ar}</span></h2><small></small></summary><div class="corps"></div>`;
+   document.getElementById("groupes").append(bloc);
+  }
+  bloc.querySelector("small").textContent=n+" mot"+(n>1?"s":"");
+  const corps=bloc.querySelector(".corps"),visible=!!corps.querySelector(".mots:not([hidden])");
+  if(!n){corps.innerHTML=`<p class="desc">${vide}</p>`;continue}
+  const connus=mots.filter(x=>statut(x)==="ok").length;
+  corps.innerHTML=(id==="consultes"?`<div class="pn"><div class="barre"><i style="width:${100*connus/n}%"></i></div><span>${connus} / ${n} connu${n>1?"s":""}</span></div>`:"")+outilsMots()+ '<div class="mots" hidden></div>';
+  corps.querySelector(".entrainer-revision").onclick=()=>ouvrir(nom,mots,0);
+  const lignes=corps.querySelector(".mots"),bouton=corps.querySelector(".liste");
+  function remplir(){
    if(lignes.childElementCount)return;
-   liste.forEach((x,j)=>{
-     const ligne=document.createElement("div");
-     ligne.className="mot";
-     ligne.innerHTML='<button class="rev-ligne" type="button"><span class="rg"></span><span class="ar" lang="ar"></span><span class="se"></span></button>';
-     ligne.querySelector(".rg").textContent=j+1;
-     ligne.querySelector(".ar").textContent=x.ar;
-     const sens=ligne.querySelector(".se"),ref=document.createElement("small");
-     sens.textContent=x.fr;
-     ref.textContent=(SOURATES.find(s=>s.n===Number(x.s))?.fr||"Sourate "+x.s)+" · verset "+x.v;
-     sens.append(ref);
-     ligne.querySelector("button").onclick=()=>{i=j;ouvrir()};
-     lignes.append(ligne);
-   });
-   progression();
- };
- let i=0;
- function ouvrir(){dessiner();dialogue.showModal()}
- document.getElementById("entrainer-revision").onclick=ouvrir;
- document.getElementById("rev-fin").onclick=()=>dialogue.close();
- progression();
+   lignes.innerHTML=mots.map((x,j)=>`<div class="mot${statut(x)==="ok"?" ok":""}"><button class="rev-ligne" type="button"><span class="rg">${j+1}</span><span class="ar" lang="ar">${esc(x.ar)}</span><span class="se">${esc(x.fr)}<small>${x.s?esc(P[x.s]?.fr||x.s)+" · verset "+esc(x.v):""}</small></span></button></div>`).join("");
+   Array.from(lignes.children).forEach((el,j)=>el.querySelector("button").onclick=()=>ouvrir(nom,mots,j));
+  }
+  bouton.onclick=remplir;
+  if(visible){remplir();lignes.hidden=false;bouton.classList.add("on");bouton.setAttribute("aria-expanded","true")}
+ }
+ return listes.ok.length;
+}
  zone.innerHTML='<p class="rev-note" aria-live="polite"></p><button type="button" class="rev-carte"></button><span class="rev-ref"></span><div class="rev-eval"><button type="button" class="rv-nav" aria-label="Précédent">‹</button><button type="button" class="rv-non">À revoir <span class="arx">للمراجعة</span></button><button type="button" class="rv-oui">Je connais <span class="arx">أعرفها</span></button><button type="button" class="rv-nav" aria-label="Suivant">›</button></div>';
  const carte=zone.querySelector(".rev-carte");
  const [precedent,suivant]=zone.querySelectorAll(".rev-eval .rv-nav");
@@ -212,12 +251,12 @@ function outilsMots(k){
    zone.querySelector(".rev-note").textContent=(i+1)+" / "+liste.length;
    const ref=zone.querySelector(".rev-ref"),nom=document.createElement("span");
    nom.className="nom-sourate-ar arx";nom.lang="ar";nom.dir="rtl";nom.textContent=sourate?.ar||"";
-   ref.replaceChildren((sourate?.fr||"Sourate "+x.s)+" · verset "+x.v,nom);
+   ref.hidden=!x.s;ref.replaceChildren(x.s?(sourate?.fr||"Sourate "+x.s)+" · verset "+x.v:"",nom);
    const ar=document.createElement("span"),fr=document.createElement("span");
    ar.className="rev-ar";ar.textContent=x.ar;
    fr.className="rev-fr";fr.textContent=x.fr;
    presenter(ar,fr);
-   const st=(revus()[x.id]||"");zone.querySelector(".rev-eval").dataset.st=st;
+   const st=(statut(x)||"");zone.querySelector(".rev-eval").dataset.st=st;
    precedent.disabled=i===0;
    suivant.disabled=i===liste.length-1;
  }
@@ -229,44 +268,48 @@ function outilsMots(k){
  suivant.onclick=()=>avancer(1);
  zone.querySelector(".rv-oui").onclick=()=>evaluer(true);
  zone.querySelector(".rv-non").onclick=()=>evaluer(false);
- function revus(){try{return JSON.parse(localStorage.getItem("mots-revus")||"{}")||{}}catch(e){return {}}}
- async function evaluer(oui){
-   const x=liste[i],R=revus();R[x.id]=oui?"ok":"revoir";try{localStorage.setItem("mots-revus",JSON.stringify(R))}catch(e){}
-   zone.querySelector(".rev-eval").dataset.st=R[x.id];
-   progression();
-   if(oui&&self.connaitreForme)await self.connaitreForme(x.ar);
-   setTimeout(()=>{if(dialogue.open&&liste[i]===x&&i<liste.length-1)avancer(1)},350);
- }
- dessiner();
-})();
-</script>
-<script>
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let C=get("vocab-connus",{});let IDX=null;const NV={};
-const cle=x=>x.r?"r:"+x.r:"p:"+x.a;
-const nf=s=>String(s).replace(/[\u06D6-\u06ED\s]/g,"");
-function niveauxPct(){if(!IDX)return;IDX.niveaux.forEach(n=>{const L=NV[n.k];const d=document.querySelector(`details.part[data-k="${n.k}"]`);if(!d||!L)return;const k=L.filter(x=>C[cle(x)]).length;d.querySelector(".pn i").style.width=(100*k/L.length)+"%";d.querySelector(".pt").textContent=k+" / "+L.length+" connus"})}
-self.connaitreForme=async ar=>{const a=nf(ar);for(const n of IDX?IDX.niveaux:[]){const L=await charger(n.k);const x=L.find(y=>y.r?y.f.some(f=>nf(f[0])===a):nf(y.a)===a);if(x){marquer(x,true);return x}}return null};
-function jauge(){niveauxPct();if(!IDX)return;const n=Object.values(C).reduce((a,b)=>a+b,0),p=n/IDX.total*100;
- document.getElementById("pc").textContent=(p<10?p.toFixed(1):Math.round(p))+" %";document.getElementById("bar").style.width=p+"%";
- const k=Object.keys(C).length;document.getElementById("nbc").textContent=k?k+" mot"+(k>1?"s":"")+" connu"+(k>1?"s":""):"Aucun mot marqué pour l'instant."}
+
+function evaluer(oui){
+ const x=liste[i],courant=session,mot=racineDe(x);
+ if(!x.entree){R[x.id]=oui?"ok":"revoir";set("mots-revus",R)}
+ if(!IDX)enAttente.set(x,oui);
+ if(mot)marquer(mot,oui);else jauge();
+ zone.querySelector(".rev-eval").dataset.st=statut(x);
+ setTimeout(()=>{if(dialogue.open&&session===courant&&liste[i]===x&&i<liste.length-1)avancer(1)},350);
+}
+function jauge(){
+ const total=actualiser();
+ if(!IDX)return;
+ const n=Object.values(C).reduce((a,b)=>a+b,0),p=Math.min(100,n/IDX.total*100);
+ document.getElementById("pc").textContent=p.toLocaleString("fr-CA",{maximumFractionDigits:2})+" %";
+ document.getElementById("bar").style.width=p+"%";
+ document.getElementById("nbc").textContent=total+(total>1?" mots connus":" mot connu");
+ const bilan=document.getElementById("bilan-niveaux");
+ bilan.innerHTML=IDX.niveaux.map(n=>{
+  const k=NV[n.k].filter(x=>C[cle(x)]).length;
+  const d=document.querySelector(`#niv details[data-k="${n.k}"]`);
+  d.querySelector(".pn i").style.width=(100*k/n.mots)+"%";
+  d.querySelector(".pt").textContent=k+" / "+n.mots+" connus";
+  return `<div class="stat"><span>${esc(n.nom)}</span><strong>${k} / ${n.mots}</strong></div><div class="pn"><div class="barre"><i style="width:${100*k/n.mots}%"></i></div></div>`;
+ }).join("");
+ const suivi=get("vocab-evolution",{})||{},date=new Date().toLocaleDateString("sv-SE");
+ suivi[date]=total;set("vocab-evolution",suivi);
+ const dates=Object.keys(suivi).sort().reverse().slice(0,7);
+ document.getElementById("evolution").innerHTML=dates.map(j=>`<div class="stat"><span>${j===date?"Aujourd’hui":new Date(j+"T12:00:00").toLocaleDateString("fr-CA",{day:"numeric",month:"short",year:"numeric"})}</span><strong>${Number(suivi[j])} mot${suivi[j]>1?"s":""}</strong></div>`).join("");
+}
 const vuesMots=document.getElementById("vues");
-const niveauxParVue={revision:[],base:["p","1"],intermediaire:["2"],avance:["3"]};
+const anciens=new Map([["base","p"],["intermediaire","2"],["avance","3"]]);
 function afficherVueMots(){
  const choix=location.hash.slice(1);
- const vue=Object.hasOwn(niveauxParVue,choix)?choix:"revision";
- const niveaux=niveauxParVue[vue];
+ const vue=anciens.has(choix)?"apprendre":["apprendre","progression"].includes(choix)?choix:"revision";
  for(const bouton of vuesMots.querySelectorAll("button")){
-  bouton.setAttribute("aria-pressed",String(bouton.dataset.vue===vue));
+  const actif=bouton.dataset.vue===vue;
+  bouton.setAttribute("aria-pressed",String(actif));
+  document.getElementById(bouton.getAttribute("aria-controls")).hidden=!actif;
  }
- document.getElementById("revision").hidden=vue!=="revision";
- const panneau=document.getElementById("niv");
- panneau.hidden=vue==="revision";
- for(const carte of panneau.querySelectorAll("details.part")){
-  carte.hidden=!niveaux.includes(carte.dataset.k);
-  if(!carte.hidden&&niveaux.length===1)carte.open=true;
+ if(anciens.has(choix)){
+  const niveau=document.querySelector(`#niv details[data-k="${anciens.get(choix)}"]`);
+  if(niveau)niveau.open=true;
  }
 }
 vuesMots.addEventListener("click",e=>{
@@ -277,11 +320,27 @@ vuesMots.addEventListener("click",e=>{
 });
 addEventListener("hashchange",afficherVueMots);
 afficherVueMots();
-fetch("vocab/index.json").then(r=>r.json()).then(I=>{IDX=I;jauge();
+actualiser();
+fetch("vocab/index.json").then(r=>r.json()).then(async I=>{
+ await Promise.all(I.niveaux.map(n=>charger(n.k)));
+ for(const n of I.niveaux)for(const mot of NV[n.k]){
+  lexique.set(cle(mot),mot);
+  for(const [forme] of mot.r?mot.f:[[mot.a]])if(!formes.has(nf(forme)))formes.set(nf(forme),mot);
+ }
+ // Une réponse donnée pendant le chargement reste valable une fois les niveaux prêts.
+ for(const [x,oui] of enAttente){
+  const mot=racineDe(x);
+  if(mot)marquer(mot,oui);
+ }
+ enAttente.clear();
+ IDX=I;
  document.getElementById("niv").innerHTML=I.niveaux.map(n=>`<details class="part" data-k="${n.k}"><summary><h2>${esc(n.nom)} <span class="arx" style="display:block;margin:2px 0 0">${({p:"الكلمات الصغيرة","1":"المستوى ١ · الأساسيات","2":"المستوى ٢ · المتوسط","3":"المستوى ٣ · المتقدم"})[n.k]||""}</span></h2><small>${n.mots} mots<br>${n.cumul} % du Coran</small></summary><p class="desc">${esc(n.desc)}.</p><div class="pn"><div class="barre"><i style="width:0"></i></div><span class="pt">…</span></div>${outilsMots(n.k)}<div class="mots" hidden></div></details>`).join("");
- I.niveaux.forEach(n=>charger(n.k).then(niveauxPct));
+ jauge();
  document.querySelectorAll("#niv details.part").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;charger(d.dataset.k).then(L=>{d.querySelector(".mots").innerHTML=L.map((x,i)=>ligne(x,d.dataset.k,i)).join("")})}}));
  afficherVueMots();
+}).catch(err=>{
+ console.error(err);actualiser();
+ for(const id of ["niv","progression"])document.getElementById(id).textContent="Chargement impossible. Recharge la page pour réessayer.";
 });
 const charger=k=>NV[k]?Promise.resolve(NV[k]):fetch("vocab/"+k+".json").then(r=>r.json()).then(L=>NV[k]=L);
 const ra=r=>[...r].join(" ");
@@ -290,7 +349,8 @@ function fiche(x){const e=x.ex;return (x.r?`<div class="rc">Racine <b>${esc(ra(x
  (e?`<div class="ex" data-s="${e[0]}" data-v="${e[1]}"><div class="ref" style="display:flex;align-items:center"><button class="ouvrir-extrait" type="button">${esc(P[e[0]]?.fr||e[0])} · verset ${e[1]} ›</button>${boutonVerset()}<span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[e[0]]?.ar||"")}</span></div><div class="contenu-biface" data-face="${faceVerset()}"><span class="a">${e[3].map((w,j)=>e[2].includes(j)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(e[4])}</span></div></div>`:"")+
  `<div class="lig">${x.r?`<a href="racine.html?r=${encodeURIComponent(x.r)}">Tous les mots de cette racine ›</a>`:""}<button class="conn">${C[cle(x)]?"Connu ✓":"Je connais"}</button></div>`}
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("mot")&&d.open){const x=NV[d.dataset.k][+d.dataset.i];d.querySelector(".fi").innerHTML=fiche(x)}},true);
-function marquer(x,oui){const k=cle(x);if(oui)C[k]=x.n;else delete C[k];set("vocab-connus",C);jauge();
+function marquer(x,oui){const k=cle(x);if(oui){C[k]=x.n;delete aRevoir[k]}else{delete C[k];aRevoir[k]=true}
+ set("vocab-revoir",aRevoir);set("vocab-connus",C);jauge();
  document.querySelectorAll(`details.mot[data-k]`).forEach(d=>{const y=NV[d.dataset.k][+d.dataset.i];if(cle(y)===k){d.classList.toggle("ok",!!oui);const b=d.querySelector(".conn");if(b)b.textContent=oui?"Connu ✓":"Je connais"}})}
 // cartes
 let Q=[],qi=0,QK=null;
@@ -315,7 +375,7 @@ document.addEventListener("click",e=>{
  const c=e.target.closest(".outils button[data-c]");if(c){cartes(c.dataset.c,false);return}
 
  if(e.target.closest("#cfin")){document.getElementById("cartes").hidden=true;document.body.style.overflow="";document.querySelectorAll(`details.part[data-k="${QK}"] .mots`).forEach(m=>m.innerHTML=NV[QK].map((x,i)=>ligne(x,QK,i)).join(""));return}
- const o=e.target.closest("#oui,#non");if(o){const x=Q[qi];if(x){if(o.id==="oui")marquer(x,true);qi++;montre()}return}
+ const o=e.target.closest("#oui,#non");if(o){const x=Q[qi];if(x){marquer(x,o.id==="oui");qi++;montre()}return}
  const b=e.target.closest(".conn");if(b){const d=b.closest("details.mot"),x=NV[d.dataset.k][+d.dataset.i];marquer(x,!C[cle(x)]);return}
  const ex=e.target.closest(".ex");if(ex){const s=+ex.dataset.s;lecture.ouvrir(s,+ex.dataset.v,P[s].page+(s===1?"#lire":""))}
 });
