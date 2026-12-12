@@ -15,12 +15,12 @@
   var t = get("theme");
   if (t === "dark" || t === "light" || t === "kenzy" || t === "soir" || t === "djohra" || t === "kaaba") R.dataset.theme = t;
   function kenzy() { return R.dataset.theme === "kenzy"; }
-  function sombre() { return R.dataset.theme ? R.dataset.theme !== "light" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function sombre() { return R.dataset.theme ? R.dataset.theme !== "light" && R.dataset.theme !== "djohra" : matchMedia("(prefers-color-scheme: dark)").matches; }
   function majTheme() {
     var b = document.getElementById("theme");
     if (b) { b.textContent = "🌙 Mode sombre"; b.setAttribute("aria-pressed", sombre() && !kenzy()); }
     var k = document.getElementById("kenzy"); if (k) { k.textContent = "❤️‍🔥 Kenzy"; k.setAttribute("aria-pressed", kenzy()); }
-    document.querySelectorAll("meta[name=theme-color]").forEach(function (m) { m.content = kenzy() || R.dataset.theme === "kaaba" ? "#000000" : R.dataset.theme === "djohra" ? "#a877c9" : R.dataset.theme === "soir" ? "#140e09" : sombre() ? "#17130f" : "#f6f1e7"; });
+    document.querySelectorAll("meta[name=theme-color]").forEach(function (m) { m.content = R.dataset.theme === "kaaba" ? "#000000" : getComputedStyle(R).getPropertyValue("--bg").trim(); });
   }
   // Taille du texte arabe (mémorisée pour tout le site)
   var TAILLES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
@@ -58,9 +58,7 @@
     ".choix button{font-size:17.5px!important;font-weight:600;padding:10px 14px!important}.choix button small{display:block;font-weight:400;margin-top:3px}.choix button .ar{font-size:24px!important;font-weight:400}" +
     ".part>summary h2{font-size:18px!important}" +
     ".fv,.vs.vc,.carte,details.reg,details.so{border-color:var(--line)}" +
-    ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}" +
     ":root[data-theme=soir]{color-scheme:dark;--bg:#140e09;--card:#1d150e;--ink:#cdb68f;--mut:#8f7a5c;--red:#c07a55;--line:#4d3a27;--hi:#3a2616;--pt-f:#1d150e;--c-allah:#8ea0b8;--c-personne:#a993b5;--c-paradis:#8fa983;--c-enfer:#c98d60;--c-jour:#bfa168;--c-signe:#7fa39c}" +
-    ":root[data-theme=soir] body{background:#140e09}" +
     ".arx{font-family:Amiri,serif;font-weight:400;color:var(--red);margin-inline-start:6px;letter-spacing:0;text-transform:none}nav.onglets a{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}nav.onglets a small{font:400 12px/1.3 Amiri,serif;opacity:.85}#rg .rond small{display:block;font:400 12px Amiri,serif;color:var(--mut)}#rg .lg span .arx{font-size:.95em}" +
     "nav.bar button,nav.bar a{white-space:nowrap}nav.onglets a{padding-left:5px!important;padding-right:5px!important}nav.onglets{justify-content:space-between}" +
     "html[data-theme=soir][data-partie]{--pt-f:#1d150e}html[data-theme=soir][data-partie=\"0\"]{--pt-b:#7d6a3e}html[data-theme=soir][data-partie=\"1\"]{--pt-b:#7a5560}html[data-theme=soir][data-partie=\"2\"]{--pt-b:#7a5f44}html[data-theme=soir][data-partie=\"3\"]{--pt-b:#5f6e60}html[data-theme=soir][data-partie=\"4\"]{--pt-b:#5a6676}" +
@@ -70,20 +68,11 @@
     ":root[data-theme=soir] .vj{box-shadow:none}:root[data-theme=soir] .vj .in{background:#2a1d10}:root[data-theme=soir] .vj .a,:root[data-theme=soir] .vj .f{color:#cdb68f}" +
     ":root[data-theme=soir] #ar .w.al:not(.on),:root[data-theme=soir] #sheet .big.al{background-image:linear-gradient(170deg,#c9a65a,#d8bd7e,#b08a3e);filter:none}" +
     ":root[data-theme=soir] #ar .w.rh{text-shadow:none;color:#c98f9c}" +
-    // Thème « Djohra » : mauve clair
-    ":root[data-theme=djohra]{color-scheme:light;--bg:#c9a5df;--card:#eadaf5;--ink:#2a1236;--mut:#664876;--red:#8e2477;--line:#9466b8;--pt-f:#eadaf5}" +
-    ":root[data-theme=djohra] body{background:radial-gradient(120% 60% at 50% -5%,#a877c9 0%,#bf98d9 45%,#c9a5df 80%) fixed,#c9a5df}" +
-    ":root[data-theme=djohra] .page,:root[data-theme=djohra] .part,:root[data-theme=djohra] details.so,:root[data-theme=djohra] .fv,:root[data-theme=djohra] .jauge,:root[data-theme=djohra] .choix button{background:linear-gradient(165deg,#f1e4f9,#dfc6ee);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 28px -16px rgba(80,20,110,.55)}" +
-    ":root[data-theme=djohra] h1,:root[data-theme=djohra] h2{color:#43165c}" +
     "/* thème Kaaba : noir de la kiswa, versets en or */:root[data-theme=kaaba]{color-scheme:dark;--bg:#000;--card:#0b0b0b;--ink:#efe3c2;--mut:#a8935f;--red:#d9b44a;--line:#5a4718;--or:#d9b44a;--pt-f:#0b0b0b;--hi:#2a2210}" +
     ":root[data-theme=kaaba] body{background:#000}html[data-theme=kaaba][data-partie]{--pt-b:#8a6d2b;--pt-f:#0b0b0b}" +
     ":root[data-theme=kaaba] .page,:root[data-theme=kaaba] .part,:root[data-theme=kaaba] details.so,:root[data-theme=kaaba] .fv,:root[data-theme=kaaba] .jauge,:root[data-theme=kaaba] .choix button,:root[data-theme=kaaba] .carte .page,:root[data-theme=kaaba] .vs{background:linear-gradient(165deg,#151515,#030303);border-color:#6e5520;box-shadow:inset 0 1px 0 rgba(217,180,74,.18),0 12px 30px -16px rgba(217,180,74,.25)}" +
     ":root[data-theme=kaaba] h1,:root[data-theme=kaaba] h2{color:#e8cf86}" +
     ":root[data-theme=kaaba] :is(#ar,.vs .a,.fv .a,.vj .a,.carte .a,.page .ar){color:#e2c063;text-shadow:0 0 10px rgba(226,192,99,.25)}" +
-    ":root[data-theme=kenzy]{color-scheme:dark;--bg:#050203;--card:#170809;--ink:#f6e9ea;--mut:#c98b8f;--red:#ff4d55;--line:#6b222a;--pt-f:#170809}" +
-    ":root[data-theme=kenzy] body{background:radial-gradient(120% 60% at 50% 105%,#7a0f16 0%,#3a0509 38%,#050203 75%) fixed,#050203}" +
-    ":root[data-theme=kenzy] .page,:root[data-theme=kenzy] .part,:root[data-theme=kenzy] details.so,:root[data-theme=kenzy] .fv,:root[data-theme=kenzy] .jauge,:root[data-theme=kenzy] .choix button,:root[data-theme=kenzy] .carte .page{background:linear-gradient(160deg,#2a0b0e,#120506);box-shadow:inset 0 1px 0 rgba(255,90,90,.18),0 12px 30px -16px rgba(255,40,50,.35)}" +
-    ":root[data-theme=kenzy] h1,:root[data-theme=kenzy] h2{text-shadow:0 0 18px rgba(255,60,70,.35)}" +
     "#kenzy[aria-pressed=true]{border-color:#ff4d55;background:linear-gradient(160deg,#ff4d55,#a3121b);color:#fff;font-weight:600;box-shadow:0 0 16px rgba(255,60,70,.5)}#kenzy[aria-pressed=true]::after{content:\" ✓\"}" +
     ".cc{flex-wrap:wrap}" +
     "html.sans-reperes .jz{display:none}" +
@@ -165,6 +154,78 @@
     .vs .hd .tourner-extrait{grid-column:2}
     .vs .hd .tg.r .arx{margin:0}
     .hc.gain{width:1.05em;height:.96em;--p:100%;vertical-align:-.09em}
+  `;
+  // Le mode automatique suit les préférences système, même après le chargement.
+  const clair = `color-scheme:light;--bg:#f6f5ec;--card:#fffef9;--ink:#102f2a;--mut:#49645e;--red:#006859;--line:#bed1c7;--or:#89580d;--halo:#d3ede1;--fond1:#063c36;--fond2:#08796a;--lumiere:#ffe29a`;
+  const nuit = `color-scheme:dark;--bg:#080f20;--card:#111f39;--ink:#edf5ff;--mut:#b1c6e4;--red:#85dafa;--line:#334d74;--or:#b2baff;--halo:#162f5b;--fond1:#152c65;--fond2:#185684;--lumiere:#a1f2ff`;
+  const racine = 'html:root:not([data-theme=kaaba])';
+  css.textContent += `
+    html:root[data-theme=light],html:root:not([data-theme]){${clair}}
+    html:root[data-theme=dark]{${nuit}}
+    @media(prefers-color-scheme:dark){html:root:not([data-theme]){${nuit}}}
+    html:root[data-theme=soir]{
+      --bg:#170f0d;--card:#2a1b16;--ink:#f0d5b0;--mut:#cfac8b;--red:#ffaf70;--line:#654334;
+      --or:#ecc281;--halo:#402219;--fond1:#422116;--fond2:#793b22;--lumiere:#ffd397
+    }
+    html:root[data-theme=kenzy]{
+      color-scheme:dark;--bg:#180810;--card:#310f1e;--ink:#fff0ed;--mut:#e3adb9;--red:#ff8798;--line:#78334b;
+      --or:#ffc394;--halo:#591129;--fond1:#690e32;--fond2:#b41d45;--lumiere:#ffdcc1
+    }
+    html:root[data-theme=djohra]{
+      color-scheme:light;--bg:#f4edfc;--card:#fffbff;--ink:#301742;--mut:#6c527e;--red:#79299d;--line:#d3b7e4;
+      --or:#99356d;--halo:#dec8fa;--fond1:#441362;--fond2:#953b91;--lumiere:#ffdbed
+    }
+    ${racine}{
+      --hi:color-mix(in srgb,var(--red) 14%,var(--card));
+      --relief:0 5px 16px -8px color-mix(in srgb,var(--fond1) 32%,transparent);
+      --surface:linear-gradient(130deg,color-mix(in srgb,var(--red) 5%,var(--card)),var(--card) 75%);
+      background:var(--bg)
+    }
+    ${racine} body{background:radial-gradient(ellipse 100% 320px at 50% 0,var(--halo),transparent),var(--bg)}
+    ${racine} svg.anneau{color:var(--or)}
+    ${racine} #reprise{
+      color:#fffaf4;border-color:var(--fond2);overflow:hidden;
+      background:linear-gradient(112deg,var(--fond1),var(--fond2));box-shadow:0 7px 17px -9px var(--fond2)
+    }
+    ${racine} #reprise::before{
+      content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84' fill='none' stroke='white'%3E%3Cpath d='M0 0H25L42 17L59 0H84V25L67 42L84 59V84H59L42 67L25 84H0V59L17 42L0 25ZM17 17H67V67H17ZM7 42L42 7L77 42L42 77Z'/%3E%3C/svg%3E") right center;
+      mask-image:linear-gradient(90deg,transparent 25%,black 88%);-webkit-mask-image:linear-gradient(90deg,transparent 25%,black 88%)
+    }
+    ${racine} #reprise>span{position:relative}
+    ${racine} #reprise :is(.action,[lang=ar]){color:var(--lumiere)}
+    ${racine} #reprise .position{color:inherit}
+    ${racine} #reprise .piste{background:#ffffff40}
+    ${racine} #reprise .piste i{background:var(--lumiere)}
+    ${racine} :is(.part,.s.mk,.s.md,.fv,.cal,.rev-carte,details.so,.vj .in){
+      background:var(--surface);box-shadow:var(--relief)
+    }
+    ${racine} :is(.s.mk,.s.md){border-color:var(--line)}
+    ${racine} .sfav .s.nonlu{box-shadow:none}
+    ${racine} :is(.sfav .s.luj,.fv.luj){border-color:var(--or);box-shadow:0 0 12px -5px var(--or);background:var(--hi)}
+    ${racine} #vues button[aria-pressed=true],${racine} body>.raccourcis-accueil>a[aria-current=page]{
+      color:var(--card);background:var(--red);box-shadow:var(--relief)
+    }
+    ${racine} .carte .page{
+      background:radial-gradient(ellipse 95% 45% at 50% 0,var(--hi),transparent),var(--card);
+      box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line),var(--relief)
+    }
+    ${racine}[data-partie]:not(.sans-couleurs) .carte .page{
+      border-color:color-mix(in srgb,var(--pt-b) 60%,var(--red));
+      background:radial-gradient(ellipse 95% 45% at 50% 0,color-mix(in srgb,var(--pt-b) 10%,var(--hi)),transparent),var(--card)
+    }
+    ${racine} #felic.fsour .fc{background:linear-gradient(145deg,var(--fond2),var(--fond1) 65%);border-color:var(--lumiere)}
+  `;
+  // Garder le repère argenté du verset éponyme sans masquer le thème.
+  css.textContent += `
+    ${racine}[data-partie] .carte.nom:not(.sajda) .page{
+      background:linear-gradient(155deg,color-mix(in srgb,#acbbce 15%,var(--card)),var(--card) 44%,var(--card) 68%,var(--hi))!important;
+      border-color:color-mix(in srgb,#abb9ca 70%,var(--red))!important;
+      box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line),var(--relief)!important
+    }
+    ${racine} #felic.fsour :is(.etoile-fin,.arx,.fois-fin,.bilan-fin,.avance-fin,.liens-fin button,.priere){color:var(--lumiere);border-color:color-mix(in srgb,var(--lumiere) 55%,transparent)}
+    ${racine} #felic.fsour .suite-fin{background:var(--lumiere);color:var(--fond1)}
+    ${racine} #felic.fsour .piste div{background:var(--lumiere)}
   `;
   document.head.appendChild(css);
 
