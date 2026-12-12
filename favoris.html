@@ -4,9 +4,11 @@
 <title>Mes favoris · Le Coran mot à mot</title>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/couleurs.css">
+<link rel="stylesheet" href="assets/carte-sourate.css">
+<script src="assets/carte-sourate.js"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
-<script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
+<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -33,12 +35,9 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .note{color:var(--mut);font-size:13px;margin-top:22px}
 .hs{font:600 17px Literata,serif;margin:18px 0 8px;color:var(--ink)}.hs .arx{font-family:Amiri,serif;color:var(--red);font-weight:400;font-size:20px}
 /* Lu aujourd'hui (allumé) / pas encore (éteint) : remis à zéro chaque jour */
-.fv.nonlu,.sf.nonlu{opacity:.55;filter:saturate(.4)}
-.fv.luj,.sf.luj{border-color:#d4af37;box-shadow:0 0 0 1px #d4af37 inset,0 0 18px -4px rgba(212,175,55,.65)}
+.fv.luj{border-color:#d4af37;box-shadow:0 0 0 1px #d4af37 inset,0 0 18px -4px rgba(212,175,55,.65)}
 .lj{display:inline-flex;gap:6px;align-items:baseline;font:600 12.5px Literata,serif;color:light-dark(#8a6a10,#e6c25a);border:1px solid currentColor;border-radius:99px;padding:1px 9px;margin-top:4px}
-.lj .arx{font:14px Amiri,serif}.sfav{grid-template-columns:minmax(0,1fr)}.sf .nf{flex:none;border:1px solid var(--or,#a07418);color:var(--or,#a07418);border-radius:99px;padding:1px 9px;font-size:14px;white-space:nowrap}.sf>*{min-width:0}.sf .lj{margin:0;white-space:nowrap;flex:none}.sf .lj.ok{width:28px;height:28px;padding:0;justify-content:center;align-items:center;background:#d4af37;color:#fff;border-color:#d4af37;font-size:15px}
-.sfav{display:grid;gap:8px}.sf{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--or,#e9c46a) 22%,var(--card)),var(--card));color:var(--ink);text-decoration:none;font:600 16px Literata,serif}.sf .arx{margin-inline-start:auto;font:400 24px/1.1 Amiri,serif}
-.etf{display:inline-flex;width:34px;height:32px;align-items:center;justify-content:center;cursor:pointer}.etf svg{width:24px;height:24px;fill:url(#gor);stroke:#8a5f1a;stroke-width:1.6;stroke-linejoin:round}
+.lj .arx{font:14px Amiri,serif}.sfav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}
 
 /* Navigation compacte : quatre entrées et menu secondaire. */
 .onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
@@ -67,10 +66,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
  @keyframes tourner-jour{from{transform:perspective(600px) rotateY(80deg);opacity:.3}to{transform:none;opacity:1}}
 }
 
-.sfav .sf{flex-wrap:wrap;gap:4px 8px;opacity:1;filter:none}
-.sf .sf-titre{flex:0 0 100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.sf .etf{margin-right:auto;justify-content:flex-start}
-.sf .sf-titre .nom-sourate-ar,.fv .h .nom-sourate-ar{margin:0 0 0 auto;text-align:right;line-height:1.45}
+.fv .h .nom-sourate-ar{margin:0 0 0 auto;text-align:right;line-height:1.45}
 .fv .h{flex-wrap:wrap;gap:4px}
 .fv .h b{min-width:118px;overflow-wrap:anywhere}
 .fv .h .tourner-extrait{margin:0}
@@ -91,12 +87,13 @@ let J="",J2="";
 // Lu aujourd'hui : d'après l'activité du jour (activite-versets), remis à zéro chaque jour.
 const auj=()=>{const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");try{const h=JSON.parse(localStorage.getItem("activite-versets")||"{}");return (h&&h[k])||{}}catch(e){return {}}};
 const luV=(A,s,v)=>Array.isArray(A[s])&&A[s].includes(v);
-const luS=(A,n)=>{const L=Array.isArray(A[n])?new Set(A[n]).size:0,t=P[n]?P[n].versets:0;return {k:Math.min(L,t),t}};
 const ETQ='<span class="lj"><span class="frx">✓ Lu aujourd’hui</span><span class="arx">قُرئ اليوم</span></span>';
 const getS=()=>{try{return JSON.parse(localStorage.getItem("sourates-fav"))||[]}catch(e){return[]}};
-const ETF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>';
-function blocS(){const A=auj(),LS=self.lecture&&lecture.lectures?lecture.lectures():{},S=getS().slice().sort((a,b)=>a-b);if(!S.length)return "";
- return `<h2 class="hs"><span class="frx">Sourates favorites</span> <span class="arx">السور المفضلة</span></h2><div class="sfav">`+S.map(n=>{const q=luS(A,n),ok=q.t&&q.k>=q.t;return `<a class="sf${ok?" luj":" nonlu"}" href="${P[n]?P[n].page+(n===1?"#lire":""):"./"}"><span class="sf-titre"><span>${n}. ${esc(P[n]?P[n].fr:"")}</span><span class="nom-sourate-ar arx" lang="ar" dir="rtl">${esc(P[n]?P[n].ar:"")}</span></span><span class="etf on" data-fs="${n}" role="button" aria-label="Retirer des sourates favorites">${ETF}</span>${(LS[n]&&LS[n].c)?`<span class="nf" title="Lue ${LS[n].c} fois en entier · قُرئت ${LS[n].c} مرة">× ${LS[n].c}</span>`:""}${ok?'<span class="lj ok" title="Lu aujourd’hui · قُرئ اليوم">✓</span>':q.k?`<span class="lj part">${q.k}/${q.t}</span>`:""}</a>`}).join("")+`</div><h2 class="hs"><span class="frx">Versets favoris</span> <span class="arx">الآيات المفضلة</span></h2>`}
+function blocS(){
+ const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>a-b);
+ if(!S.length)return "";
+ const cartes=S.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join("");
+ return `<h2 class="hs"><span class="frx">Sourates favorites</span> <span class="arx">السور المفضلة</span></h2><div class="sfav">`+cartes+`</div><h2 class="hs"><span class="frx">Versets favoris</span> <span class="arx">الآيات المفضلة</span></h2>`}
 function aff(){const A=auj(),L=get(),el=document.getElementById("liste");J2=J+blocS();
  if(!L.length){el.innerHTML=J2+'<div class="vide"><b>♡</b>Aucun verset en favori pour l\'instant.</div>';return}
  el.innerHTML=J2+`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv${luV(A,f.s,f.v)?" luj":" nonlu"}"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} · verset ${f.v}</b><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[f.s]?.ar||"")}</span>${boutonVerset()}<button data-x="${i}" title="Retirer des favoris">♥</button></div>${luV(A,f.s,f.v)?ETQ:""}<div class="contenu-biface" data-face="${faceVerset()}"><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div></div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}

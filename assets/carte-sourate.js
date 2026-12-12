@@ -1,0 +1,29 @@
+// Carte commune à la liste des sourates et aux favoris.
+(() => {
+const LIEU="MDDDDMMDDMMMDMMMMMMMMDMDMMMMMMMMDMMMMMMMMMMMMMDDDMMMMMDMDDDDDDDDDDMMMMMMMMMDMMMMMMMMMMMMMMMMMMMMMDDMMMMMMMMMMDMMMM"; // M = mecquoise, D = médinoise (classement de quran.com)
+const ETF=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>`;
+const KAABA=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 5l9 3.5v10L12 22l-9-3.5z" fill="#1d1a17" stroke="#c9a14a" stroke-width=".8" stroke-linejoin="round"/><path d="M3 8.5 12 12l9-3.5L12 5z" fill="#3a332c"/><path d="M3 10.6 12 14.1l9-3.5v1.6l-9 3.5-9-3.5z" fill="#d4a73a"/><path d="M12 12v10" stroke="#000" stroke-width=".6"/></svg>`,DOME=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2a1.6 1.6 0 1 0 .01 0z" fill="#d4a73a"/><path d="M12 3.4v2" stroke="#d4a73a" stroke-width="1"/><path d="M4 17c0-5 3.6-9.6 8-11.2 4.4 1.6 8 6.2 8 11.2z" fill="#1f8a4c"/><path d="M7 14c.6-2.6 2.4-4.8 5-6.2" stroke="#7fd3a0" stroke-width="1" fill="none" stroke-linecap="round"/><rect x="3" y="17" width="18" height="4.5" rx="1" fill="#16693a"/></svg>`;
+const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un verset de prosternation (signe ۩ dans le texte)
+  const etoile=(n,on,direct)=>`<span class="etf${on?" on":""}" data-fs="${n}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${direct?"Retirer des sourates favorites":"Sourate favorite"}" title="Sourate favorite · سورة مفضلة">${ETF}</span>`;
+  document.addEventListener("keydown",e=>{
+    if(e.target.matches?.("[data-fs]") && (e.key==="Enter" || e.key===" ")){
+      e.preventDefault();
+      if(!e.repeat)e.target.click();
+    }
+  });
+  self.carteSourate=(n,d,{parMots=false,favori=false,direct=false}={})=>{
+    const [num,nom,ar,v]=CHAPITRES[n-1],mk=LIEU[n-1]==="M";
+    const c=lecture.coeurs(n);
+    const nombre=parMots?lecture.motsParSourate[n-1].toLocaleString("fr-CA"):v;
+    const inner=`<span class="num">${num}</span><span class="t">
+      <span class="l1"><b>${d?d.fr:nom}</b><span class="ar nom-sourate-ar" dir="rtl" lang="ar">${ar}</span></span>
+      <small><span class="tgi">
+        <span class="tg ay"><i>${parMots?"كلمة":"آية"}</i><b>${nombre}</b></span>
+        <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
+        ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}
+        <span class="tg avance" title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>
+      </span>${etoile(n,favori,direct)}</small></span>`;
+    if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
+    return `<a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
+  };
+})();

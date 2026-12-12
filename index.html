@@ -4,6 +4,8 @@
 <title>Le Coran mot à mot</title>
 <meta name="description" content="Lire le Coran verset par verset et toucher chaque mot pour le comprendre.">
 <link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/carte-sourate.css">
+<script src="assets/carte-sourate.js"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
 <script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script>
@@ -26,15 +28,11 @@ h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;co
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 18px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:99px;margin-inline-end:6px;vertical-align:0}
 .dot-ok{background:var(--ok)}.dot-wip{background:var(--red)}.dot-mk{background:var(--mk)}.dot-md{background:var(--md)}
-:root{--or:light-dark(#a07418,#d9b45a);--mk:var(--or);--md:var(--or)}
-.mk,.md{border-color:color-mix(in srgb,var(--or) 75%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--or) 20%,var(--card)),color-mix(in srgb,var(--or) 7%,var(--card)));color:var(--ink);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent)}.mk .num,.md .num{color:var(--or)}
-.tgi{display:inline-flex;flex-wrap:nowrap;gap:3px;vertical-align:1px;margin-top:3px}.tgi .tg{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:6px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 6%,transparent);line-height:1}.tgi .tg i{font:normal 11px/1 Amiri,serif;color:var(--mut)}.tgi .tg b{font:600 12px/1 Literata,serif;color:var(--red)}.tgi .tg.cr b{color:var(--mut);font-size:13px}.tgi .tg.cr .hc{width:19px;height:17px}.tgi .tg.cr.en{border-color:color-mix(in srgb,#e0245e 55%,transparent)}.tgi .tg.cr.en b{color:#e0245e}.part summary small.pc{color:#e0245e;font:600 15px Literata,serif;white-space:nowrap}.part summary small.pc{font-size:17px}.part summary small.pc .hc{width:24px;height:22px;vertical-align:-5px}
-.tgi .tg.li{padding:1px 4px}.tgi .tg.li svg{width:17px;height:17px;display:block}
+.part summary small.pc{font:600 15px Literata,serif;white-space:nowrap}
 #cplus.large{width:min(92vw,420px)}
 #khatm{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:6px 8px;text-decoration:none;color:var(--mut);font:14px Literata,serif;border-radius:12px}
 #khatm .st{width:20px;height:20px;color:#c9a04e}#khatm b{color:var(--ink);font-weight:600}#khatm b.cr{color:#e0245e}#khatm .hc{width:16px;height:14px}#khatm .arx{color:var(--mut);font-family:Amiri,serif;font-size:15px}#khatm .va{color:#b8862b}
 
-.mk .t b,.md .t b{color:var(--ink)}.mk:hover,.mk:focus-visible{outline:2px solid var(--mk);outline-offset:1px}.md:hover,.md:focus-visible{outline:2px solid var(--md);outline-offset:1px}
 html:not(.sans-couleurs) .part[data-pt]{border-inline-start:5px solid var(--ptc)}
 .part[data-pt="0"]{--ptc:light-dark(#b8902a,#d9b65a)}.part[data-pt="1"]{--ptc:light-dark(#b0486a,#e08aa5)}.part[data-pt="2"]{--ptc:light-dark(#a8743f,#d9a66e)}.part[data-pt="3"]{--ptc:light-dark(#6f8f7a,#9cc0a7)}.part[data-pt="4"]{--ptc:light-dark(#5b7a99,#93b3d3)}
 .top{display:none!important}
@@ -68,10 +66,6 @@ main{position:relative}
 .part:not([open]) summary::after{transform:none}
 .part p.desc{margin:-6px 16px 10px;color:var(--mut);font-size:13px}
 ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.s{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;border:1px solid;text-decoration:none;color:inherit;font-size:14px;line-height:1.25}
-.s .num{flex:none;font-weight:600;font-size:12px;min-width:24px}
-.s .t{flex:1}.s .t small{display:block;font-size:11px;opacity:.8}
-.s .ar{font-family:Amiri,serif;font-size:21px;line-height:1.25;white-space:nowrap;text-align:center}.s .ar .sj{display:block;margin:3px auto 0;font-size:20px;color:#b8860b}
 .ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
 .ok:hover,.ok:focus-visible{outline:2px solid var(--ok);outline-offset:1px}
 .ok .t b{color:var(--ink)}
@@ -102,17 +96,10 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .lect details summary{cursor:pointer;color:var(--ink);font-size:15px;min-height:32px}
 .raz{background:none!important;border:0!important;color:var(--mut)!important;text-decoration:underline;padding:0!important;min-height:0!important;margin-top:10px}
 .grp{font-family:Amiri,serif;font-size:13px}.part h2 .par{display:block;font-family:Amiri,serif;font-weight:400;font-size:.9em;color:var(--red)}
-.sans-couleurs .mk:hover,.sans-couleurs .md:hover,.sans-couleurs .mk:focus-visible,.sans-couleurs .md:focus-visible{outline-color:var(--line)}
 .tx{display:inline-flex;align-items:center;gap:6px}.tx b{font-weight:400;font-size:13px;color:var(--mut);min-width:3.2em;text-align:center}
 .ar-demo{font-family:"Amiri Quran",Amiri,serif;font-size:calc(26px * var(--tx,1));text-align:center;margin:4px 0 10px;color:var(--ink)}
 #parts li.ouv{grid-column:1/-1}
-.s{touch-action:manipulation}
-.s:is(.mk,.md,.wip){padding:7px 12px 8px}.s .t{min-width:0}
-.s .l1{display:flex;align-items:center;justify-content:space-between;gap:8px}.s .l1 b{font-size:17.5px;line-height:1.2;font-weight:600}
-.s .ar{font-size:30px;line-height:1.05}.s .t>small{display:block;margin-top:5px;opacity:1}
-.tgi{margin-top:0;gap:5px}.tgi .tg{padding:3px 8px;border-radius:7px}.tgi .tg b{font-size:13.5px}.tgi .tg.li svg{width:19px;height:19px}
 
-.tgi .tg.sjt{color:#4a3208;padding:2px 8px;border:0;background:linear-gradient(160deg,#fdf1c4,#e9c46a 40%,#c8961e);box-shadow:0 0 8px -2px rgba(212,175,55,.8)}.tgi .tg.sjt .mihrab{font-size:19px;background:#4a3208}
 
 .fs{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;margin:-6px 2px 4px;padding:14px 14px 10px;background:var(--card);font-size:15px}
 .fs .fiche{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.fs .fiche span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--mut)}
@@ -129,7 +116,6 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
 .onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
 
-.s .t>small{display:flex;align-items:center}.etf{margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:34px;margin-block:-6px;margin-inline-end:-6px;cursor:pointer;-webkit-tap-highlight-color:transparent}.etf svg{width:25px;height:25px;fill:none;stroke:#b8862b;stroke-width:1.6;stroke-linejoin:round;transition:transform .2s}.etf.on svg{fill:url(#gor);stroke:#8a5f1a;filter:drop-shadow(0 0 3px rgba(233,196,106,.7))}.etf:active svg{transform:scale(1.25)}
 #surahSearch{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:0 13px;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--mut)}#surahSearch svg{width:20px;height:20px;flex:none}#surahQuery{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:16px Literata,Georgia,serif;padding:13px 0}#surahQuery::placeholder{color:var(--mut)}#surahClear{border:0;background:none;color:var(--mut);font:22px/1 sans-serif;padding:8px}#surahClear[hidden]{display:none}#surahSearchMeta{min-height:22px;margin:0 4px 12px;color:var(--mut);font-size:12px}#surahEmpty{display:none;text-align:center;padding:22px 12px;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}#surahEmpty.on{display:block}
 /* Navigation compacte : quatre entrées et menu secondaire. */
 .onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
@@ -227,13 +213,8 @@ main{padding-top:16px}
 #reprise::after{content:"›";position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-55%);font:28px/1 Georgia,serif;color:var(--red)}
 .part .pc{display:inline-flex;align-items:center;gap:6px}
  .part summary small.pc{color:var(--ink);font-size:14px;direction:ltr}
-.s .l1,#reprise .nom{direction:ltr;flex-wrap:wrap;row-gap:2px}
-.s .l1 .ar,#reprise .nom [lang=ar]{margin-left:auto;text-align:right;line-height:1.45}
-.s .l1 b{overflow-wrap:anywhere}
-.s .tgi{flex-wrap:wrap;row-gap:5px;min-width:0}
-.s .etf{flex:none}
-.tgi .tg.avance b{direction:ltr;color:var(--ink)}
-.tgi .tg.avance .anneau{width:17px;height:17px}
+#reprise .nom{direction:ltr;flex-wrap:wrap;row-gap:2px}
+#reprise .nom [lang=ar]{margin-left:auto;text-align:right;line-height:1.45}
 #reprise{padding-right:16px}
 #reprise::after{content:none}
 #reprise .action::after{content:"›"}
@@ -319,21 +300,12 @@ html[data-langue=ar] #tableau #khatm .arx{display:inline}
 <script>
 document.getElementById("repere-hizb").innerHTML=lecture.rubHizb;
 const DISPO=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
-const LIEU="MDDDDMMDDMMMDMMMMMMMMDMDMMMMMMMMDMMMMMMMMMMMMMDDDMMMMMDMDDDDDDDDDDMMMMMMMMMDMMMMMMMMMMMMMMMMMMMMMDDMMMMMMMMMMDMMMM"; // M = mecquoise, D = médinoise (classement de quran.com)
 const grp=n=>GROUPES.filter(g=>g.n.includes(n)).map(g=>` · <span class="grp">${g.ar}</span>`).join("");
-const ETF=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>`;
 const favS=()=>{try{return JSON.parse(localStorage.getItem("sourates-fav"))||[]}catch(e){return[]}};
-const etoile=n=>{const on=favS().includes(n);return `<span class="etf${on?" on":""}" data-fs="${n}" role="button" aria-pressed="${on}" aria-label="Sourate favorite" title="Sourate favorite · سورة مفضلة">${ETF}</span>`};
-// Nombre de mots arabes par sourate, somme des listes de mots des versets.
-const motsParSourate=lecture.motsParSourate;
-const tile=(n,parMots=false)=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M";const h1=lecture.position(n,1).h,h2=lecture.position(n,v).h,hz=`<span class="tgh jz"><span class="tg"><i>حزب</i><b>${h1===h2?h1:h2===h1+1?h1+"</b></span><span class=\"tg\"><i>حزب</i><b>"+h2:h1+"–"+h2}</b></span></span>`;
- const inner=`<span class="num">${num}</span><span class="t"><span class="l1"><b>${d?d.fr:nom}</b><span class="ar nom-sourate-ar" dir="rtl" lang="ar">${ar}</span></span><small><span class="tgi"><span class="tg ay"><i>${parMots?"كلمة":"آية"}</i><b>${parMots?motsParSourate[n-1].toLocaleString("fr-CA"):v}</b></span><span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}${(()=>{const c=lecture.coeurs(n);return `<span class="tg avance" title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>`})()}</span>${etoile(n)}</small></span>`;
- return d?`<li data-n="${n}"><a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}" aria-expanded="false">${inner}</a><div class="fs" hidden></div></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
-const part=(titre,desc,nums,open)=>{const mk=nums.filter(n=>LIEU[n-1]==="M").length,md=nums.length-mk;
+const tile=(n,parMots=false)=>`<li data-n="${n}">${carteSourate(n,DISPO[n],{parMots,favori:favS().includes(n)})}<div class="fs" hidden></div></li>`;
+const part=(titre,desc,nums,open)=>{
  const pt=nums[0]===1?0:nums[0]<=9?1:nums[0]<=17?2:nums[0]<=49?3:4;
  return `<details class="part" data-pt="${pt}"${open?" open":""}><summary><h2>${titre}</h2>${(()=>{let k=0,t=0;nums.forEach(x=>{const c=lecture.coeurs(x);k+=c.k;t+=c.t});return `<small class="pc${t&&k>=t?" ok":""}" title="${k} / ${t} parties lues">${lecture.anneau(k,t)} ${k} / ${t}</small>`})()}</summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(n=>tile(n)).join("")}</ul></details>`};
-const KAABA=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 5l9 3.5v10L12 22l-9-3.5z" fill="#1d1a17" stroke="#c9a14a" stroke-width=".8" stroke-linejoin="round"/><path d="M3 8.5 12 12l9-3.5L12 5z" fill="#3a332c"/><path d="M3 10.6 12 14.1l9-3.5v1.6l-9 3.5-9-3.5z" fill="#d4a73a"/><path d="M12 12v10" stroke="#000" stroke-width=".6"/></svg>`,DOME=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2a1.6 1.6 0 1 0 .01 0z" fill="#d4a73a"/><path d="M12 3.4v2" stroke="#d4a73a" stroke-width="1"/><path d="M4 17c0-5 3.6-9.6 8-11.2 4.4 1.6 8 6.2 8 11.2z" fill="#1f8a4c"/><path d="M7 14c.6-2.6 2.4-4.8 5-6.2" stroke="#7fd3a0" stroke-width="1" fill="none" stroke-linecap="round"/><rect x="3" y="17" width="18" height="4.5" rx="1" fill="#16693a"/></svg>`;
-const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un verset de prosternation (signe ۩ dans le texte)
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const nom=n=>CHAPITRES[n-1][1];
 
@@ -493,7 +465,7 @@ const categories=()=>
 (()=>{const v=document.getElementById("txv"),m=t=>v.textContent=Math.round(t*100)+" %";m(tailleTexte());document.getElementById("txm").onclick=()=>m(changerTaille(-1));document.getElementById("txp").onclick=()=>m(changerTaille(1))})();
 
 // Un toucher sur une sourate : sa fiche s'ouvre dessous. Deux touchers rapides : on entre au verset 1.
-const ficheS=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M",g=GROUPES.filter(x=>x.n.includes(n));
+const ficheS=n=>{const d=DISPO[n];
  let pos="";try{const q=lecture.position(n,1);pos=`Commence dans le Juz’ ${q.j} · Ḥizb ${q.h}`}catch(e){}
  let h=pos?`<div class="fiche"><span>${pos}</span></div>`:"";
  if(self.DECOUVERTE&&DECOUVERTE[n])h+=`<div class="dec">${DECOUVERTE[n]}</div>`;
