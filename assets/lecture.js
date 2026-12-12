@@ -680,6 +680,16 @@
     var num = +m[1], v = document.getElementById("vn"), verset = v && +(v.textContent.match(/\d+/) || [0])[0];
     var arabe = b.textContent.trim();
     if (!arabe || !verset) return;
+    compterClicMot();
+    setTimeout(function () {
+      var fiche = document.getElementById("sheet");
+      if (!fiche || !fiche.classList.contains("open")) return;
+      var sens = fiche.querySelector(".fr");
+      if (!sens || !sens.textContent.trim()) return;
+      memoriserMot(num,verset,b.dataset.i,arabe,sens.textContent.trim());
+    }, 50);
+  }, true);
+  function compterClicMot(){
     try {
       var historique = JSON.parse(get("activite-clics-mots-v2") || "{}");
       if (!historique || typeof historique !== "object" || Array.isArray(historique)) historique = {};
@@ -687,25 +697,26 @@
       historique[jour] = (historique[jour] || 0) + 1;
       set("activite-clics-mots-v2", JSON.stringify(historique));
     } catch (_) {}
-    setTimeout(function () {
-      var fiche = document.getElementById("sheet");
-      if (!fiche || !fiche.classList.contains("open")) return;
-      var sens = fiche.querySelector(".fr");
-      if (!sens || !sens.textContent.trim()) return;
+  }
+  function memoriserMot(num,verset,index,arabe,fr){
       try {
         var clef = "mots-consultes", liste = JSON.parse(localStorage.getItem(clef) || "[]");
         if (!Array.isArray(liste)) liste = [];
-        var id = num + ":" + verset + ":" + b.dataset.i;
-        var entree = {id:id,ar:arabe,fr:sens.textContent.trim(),s:num,v:verset,date:Date.now()};
+        var id = num + ":" + verset + ":" + index;
+        var entree = {id:id,ar:arabe,fr:fr,s:num,v:verset,date:Date.now()};
         var precedente = liste.find(function (x) { return x.id === id; });
         entree.dateAvantCompteur = precedente ? (precedente.dateAvantCompteur !== undefined ? precedente.dateAvantCompteur : precedente.date) : null;
         liste = liste.filter(function (x) { return x.id !== id; });
         liste.unshift(entree);
         localStorage.setItem(clef, JSON.stringify(liste.slice(0,500)));
       } catch (_) {}
-    }, 50);
-  }, true);
+  }
+  function consulterMot(num,verset,index,arabe,fr){
+    compterClicMot();
+    memoriserMot(num,verset,index,arabe,fr);
+  }
   self.lecture = {
+    consulterMot,
     khatm: khatm, boutonKhatm: boutonKhatm, attestationKhatm: attestationKhatm, apercuAttestation,
     classement, motsParSourate, rubHizb, anneau,
     lectures: lectures,
@@ -1039,10 +1050,10 @@
     @media(prefers-reduced-motion:reduce){.rev-carte .plateau,.cf .plateau{transition:none}}
   `;
   document.head.appendChild(revisionStyle);
-  window.navigationCarte = (carte, avancer) => {
+  window.navigationCarte = (carte, avancer, active=()=>true) => {
     let origine = null;
     carte.addEventListener("touchstart",e=>{
-      origine = e.touches.length===1 ? e.touches[0] : null;
+      origine = active() && e.touches.length===1 ? e.touches[0] : null;
     },{passive:true});
     carte.addEventListener("touchcancel",()=>{origine=null});
     carte.addEventListener("touchend",e=>{
@@ -1055,7 +1066,7 @@
       avancer(dx>0?1:-1);
     },{passive:false});
     carte.addEventListener("keydown",e=>{
-      if(e.key==="ArrowRight" || e.key==="ArrowLeft"){
+      if(active() && (e.key==="ArrowRight" || e.key==="ArrowLeft")){
         e.preventDefault();
         avancer(e.key==="ArrowRight"?1:-1);
       }
@@ -1091,6 +1102,7 @@
   window.boutonVerset = () => '<button type="button" class="tourner-extrait" aria-label="Retourner le verset" title="Retourner le verset" aria-pressed="'+!!self.frDabord?.()+'">'+icone+'</button>';
   window.faceVerset = () => self.frDabord?.() ? 'fr' : 'ar';
   document.addEventListener("click", e => {
+    if(e.target.closest(".mot-extrait")) return;
     const cible = e.target.closest(".tourner-extrait,.contenu-biface");
     if (!cible) return;
     const bloc = cible.closest(".fv,.vs,.ex,.carte") || cible.parentElement.parentElement;

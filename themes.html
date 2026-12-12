@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="assets/couleurs.css">
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
+<script src="assets/parcours.js"></script>
 <script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -105,10 +106,10 @@ details.so summary b{flex:1;font-weight:600;font-size:15px}details.so summary sm
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const titre=nom=>esc(nom).replace(/[ʿʾ]/g,'<span class="phon">$&</span>');
-let requete, observateur;
+let requete;
 function nettoyer(){
  requete?.abort();
- observateur?.disconnect();
+
  document.querySelectorAll(".thc").forEach(x=>x.replaceChildren());
 }
 function remonter(th,fluide=true){
@@ -121,6 +122,10 @@ function lexeme(mot){
 fetch("themes/index.json").then(r=>r.json()).then(I=>{
  document.getElementById("liste").innerHTML=I.map(g=>`<details class="part"><summary><h2>${esc(g.g)}${g.ar?` <b class="tar">${esc(g.ar)}</b>`:""}</h2><small>${g.t.length} thème${g.t.length>1?"s":""} · ${g.n} versets</small></summary><div class="bt">${[...g.t].sort((x,y)=>y.n-x.n).map(t=>`<button data-t="${t.id}" aria-pressed="false"><span>${t.e}</span><span>${titre(t.nom)}${t.ar?` <b class="tar">${esc(t.ar)}</b>`:""}</span><small>${t.n} verset${t.n>1?"s":""}</small></button>`).join("")}</div><section class="thc"></section></details>`).join("");
  if(location.hash.length>1)ouvrir(location.hash.slice(1),false);
+});
+addEventListener("hashchange",()=>{
+ if(location.hash)ouvrir(location.hash.slice(1));
+ else fermer();
 });
 function ouvrir(id,scroll=true){
  const bb=[...document.querySelectorAll(".bt button")].find(b=>b.dataset.t===id);
@@ -153,22 +158,22 @@ function ouvrir(id,scroll=true){
   zone.innerHTML=`<p class="cpt" role="status"></p>
   <details class="reg"><summary>Comment ce thème est fait</summary><p>Sont retenus : ${reg}.</p>${t.suite?`<p>${t.suite} verset${t.suite>1?"s":""} marqué${t.suite>1?"s":""} « suite du passage » ne contien${t.suite>1?"nent":"t"} aucun de ces mots : ${t.suite>1?"ils sont":"il est"} rattaché${t.suite>1?"s":""} au verset précédent de la même sourate (ou au suivant s'il ouvre la sourate), pour que chaque verset du Coran soit dans au moins un thème.</p>`:""}<p>${mots.length} forme${mots.length>1?"s":""} distincte${mots.length>1?"s":""} · occurrences par forme</p><div class="mots">${mots.map(([mot,n],i)=>`<button type="button" data-forme="${i}" aria-pressed="false"><b dir="rtl" lang="ar">${esc(mot)}</b>×${n}</button>`).join("")}</div></details>
   <div class="filtres"><select aria-label="Filtrer par sourate"><option value="">Toutes les sourates</option>${numeros.map(n=>`<option value="${n}">${n}. ${esc(P[n].fr)} · ${esc(P[n].ar)}</option>`).join("")}</select><button type="button" hidden aria-label="Retirer le filtre de forme"></button></div>
-  <div class="vl"></div><div class="plus"><button class="lplus">Voir plus</button></div>`;
-  const liste=[...t.v].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),vl=th.querySelector(".vl"),plus=th.querySelector(".plus");
+  <div class="vl"></div>`;
+  const liste=[...t.v].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let vl=th.querySelector(".vl");
   const select=th.querySelector("select"),actif=th.querySelector(".filtres button"),regles=th.querySelector(".reg");
-  let L,k,forme="";
-  const carte=x=>`<div class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><button type="button" class="ouvrir-extrait"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")}</span><span class="tg r"><span class="frx">Verset ${x[1]}</span><span class="dx"> · </span><b class="arx">آية<span class="arn"> ${x[1]}</span></b></span>${x[5]?'<i class="su">suite du passage</i>':""}</button>${boutonVerset()}<span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[x[0]]?.ar||"")}</span></span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${x[3].map((w,i)=>x[2].includes(i)?(forme&&lexeme(w)===forme?'<mark class="cible">':"<mark>")+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(x[4])}</span></span></div>`;
-  function suite(){
-   vl.insertAdjacentHTML("beforeend",L.slice(k,k+40).map(carte).join(""));
-   k+=40;plus.hidden=k>=L.length;
-  }
+  let L,arreter,forme="";
+  const carte=x=>`<div class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><button type="button" class="ouvrir-extrait"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")}</span><span class="tg r"><span class="frx">Verset ${x[1]}</span><span class="dx"> · </span><b class="arx">آية<span class="arn"> ${x[1]}</span></b></span>${x[5]?'<i class="su">suite du passage</i>':""}</button>${boutonVerset()}<button type="button" class="favori-extrait"></button><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[x[0]]?.ar||"")}</span></span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${Parcours.mots(x[3],esc).map((w,i)=>x[2].includes(i)?(forme&&lexeme(x[3][i])===forme?'<mark class="cible">':"<mark>")+w+"</mark>":w).join(" ")}</span><span class="f">${esc(x[4])}</span></span></div>`;
   function filtrer(retour=true){
    L=liste.filter(x=>(!select.value||x[0]===+select.value)&&(!forme||parVerset.get(x).has(forme)));
    const n=new Set(L.map(x=>x[0])).size;
    zone.querySelector(".cpt").textContent=L.length?L.length+" verset"+(L.length>1?"s":"")+" dans "+n+" sourate"+(n>1?"s":""):"Aucun verset pour ces filtres.";
    actif.hidden=!forme;actif.textContent=forme+" ×";
    zone.querySelectorAll("[data-forme]").forEach(b=>b.setAttribute("aria-pressed",forme===mots[b.dataset.forme][0]));
-   k=0;vl.replaceChildren();suite();
+   arreter?.();
+   const cible=vl.cloneNode(false);vl.replaceWith(cible);vl=cible;
+   arreter=Parcours.parcours(vl,{nom:"themes",position:"theme-"+id+(forme||select.value?"-filtre-"+select.value+"-"+forme:""),
+    versets:true,items:L,identifiant:x=>x[0]+":"+x[1],signal:controle.signal,
+    dessiner:groupe=>vl.insertAdjacentHTML("beforeend",groupe.map(carte).join(""))});
    if(retour){regles.open=false;remonter(th)}
   }
   select.onchange=()=>filtrer();
@@ -177,18 +182,14 @@ function ouvrir(id,scroll=true){
    const btn=e.target.closest("[data-forme]");if(!btn)return;
    const m=mots[btn.dataset.forme][0];forme=forme===m?"":m;filtrer();
   };
-  plus.onclick=suite;filtrer(false);
-  observateur=new IntersectionObserver(entries=>{
-   if(!controle.signal.aborted&&!plus.hidden&&entries.some(e=>e.isIntersecting))suite();
-  },{rootMargin:"600px"});
-  observateur.observe(plus);
+  filtrer(false);
   if(th.getBoundingClientRect().top>50)remonter(th,scroll);
  }).catch(()=>{if(!controle.signal.aborted)zone.innerHTML='<p class="cpt">Impossible de charger le thème.</p>'});
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest(".bt button");if(b){if(b.getAttribute("aria-pressed")==="true"){fermer()}else ouvrir(b.dataset.t);return}
  if(e.target.closest("#ferme")){fermer();return}
- const v=e.target.closest(".vs");if(v){const s=+v.dataset.s;lecture.ouvrir(s,+v.dataset.v,P[s].page+(s===1?"#lire":""))}
+ const v=e.target.closest(".vs");if(v&&!e.target.closest(".ouvrir-extrait")){v.querySelector(".tourner-extrait").click();return}if(v){const s=+v.dataset.s;lecture.ouvrir(s,+v.dataset.v,P[s].page+(s===1?"#lire":""))}
 });
 function fermer(){const pb=document.querySelector('.bt button[aria-pressed="true"]');nettoyer();history.replaceState(null,"","themes.html");document.querySelectorAll(".bt button").forEach(b=>b.setAttribute("aria-pressed","false"));if(pb){pb.focus({preventScroll:true});pb.scrollIntoView({block:"center"})}}
 </script>
