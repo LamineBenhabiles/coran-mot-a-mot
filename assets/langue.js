@@ -60,7 +60,7 @@
     "Voir cette racine dans tout le Coran ›": "هذا الجذر في القرآن كله ›",
     "Pas de racine : c'est un petit mot de liaison (particule, pronom) ou un nom propre.": "لا جذر له: حرف أو ضمير أو اسم علم.",
     "Aller au verset": "الذهاب إلى آية",
-    "Retour aux sourates": "الرجوع إلى السور", "↻ Relire depuis le début": "↻ إعادة القراءة من البداية", "Rester ici": "البقاء هنا",
+    "Retour aux sourates": "الرجوع إلى السور", "Aujourd’hui": "اليوم", "Changer": "تغيير", "Arrêter": "إيقاف", "Nouvelle sourate": "سورة جديدة", "Annuler": "إلغاء", "↻ Relire depuis le début": "↻ إعادة القراءة من البداية", "Rester ici": "البقاء هنا",
     "Verset de prosternation": "آية سجدة",
     "Nom d'Allah": "اسم الله", "Prophète ou personne nommée": "نبي أو شخص مسمّى", "Paradis et récompense": "الجنة والجزاء",
     "Enfer et châtiment": "النار والعذاب", "Jour dernier": "اليوم الآخر", "Ordre d'Allah": "أمر الله",
@@ -141,6 +141,8 @@
   }
   // Paragraphes entiers (notes) : remplacés d'un bloc
   var B = [
+    ["Chaque verset resté au moins 2 secondes", "كل آية تبقى على الشاشة ثانيتين على الأقل تضيف كل كلماتها، في كل قراءة: إعادة قراءة سورة تُحسب من جديد. عدد الكلمات هو عدد موقع quran.com."],
+    ["Choisis une sourate : tout ce que tu lis", "اختر سورة: كل ما تقرؤه يملؤها، في أي سورة كانت. مثلًا، سورة البقرة (6116 كلمة) تعادل نحو 408 قراءة لسورة الإخلاص."],
     ["Texte arabe, translittération", 'النص العربي والنقل الصوتي والترجمة الفرنسية للآيات (محمد حميد الله): <a href="https://quran.com">quran.com</a>. معنى كل كلمة مقتبس بالفرنسية من الترجمة كلمة كلمة في quran.com، وهو قيد المراجعة. الجذور والشروح مأخوذة من قواعد اللغة العربية للمساعدة على الفهم، ويمكن التحقق منها بالضغط على الكلمة في quran.com.'],
     ["Groupes à repérer", "مجموعات يُشار إليها على السور المعنية: الحواميم (40 إلى 46)، المسبحات (17، 57، 59، 61، 62، 64، 87)، الطواسين (26 إلى 28)، الم (2، 3، 29 إلى 32)."],
     ["Ces quatre parties", "هذه الأقسام الأربعة تبسيط تعليمي: الحدود المعروفة بين المئين والمثاني والمفصل لا تقع تمامًا على هذه الأرقام."],

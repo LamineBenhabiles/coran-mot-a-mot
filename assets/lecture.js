@@ -415,6 +415,46 @@
     return now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
   }
 
+  // Mots lus à l'écran (idée de Lamine) : chaque verset resté affiché 2 s ajoute tous ses mots,
+  // à chaque nouvelle arrivée sur ce verset (une relecture compte de nouveau).
+  function motsLus() {
+    var m; try { m = JSON.parse(get("mots-lus") || "{}"); } catch (e) { m = {}; }
+    if (!m || typeof m !== "object") m = {};
+    if (typeof m.t !== "number") m.t = 0; if (!m.j || typeof m.j !== "object") m.j = {};
+    return m;
+  }
+  function objectifMots() { try { var o = JSON.parse(get("objectif-mots") || "null"); return o && o.s ? o : null; } catch (e) { return null; } }
+  function choisirObjectif(n) { if (!n) { try { localStorage.removeItem("objectif-mots"); } catch (e) {} return null; } var o = { s: +n, depart: motsLus().t, date: jourActivite() }; set("objectif-mots", JSON.stringify(o)); return o; }
+  function etatObjectif() {
+    var o = objectifMots(); if (!o) return null;
+    var cible = motsParSourate[o.s - 1] || 1, fait = Math.max(0, motsLus().t - o.depart);
+    return { s: o.s, cible: cible, fait: Math.min(fait, cible), pct: Math.min(100, 100 * fait / cible), atteint: fait >= cible, date: o.date };
+  }
+  function ajouterMots(n) {
+    if (!(n > 0)) return;
+    var avant = etatObjectif(), m = motsLus(), j = jourActivite();
+    m.t += n; m.j[j] = (m.j[j] || 0) + n; set("mots-lus", JSON.stringify(m));
+    var apres = etatObjectif();
+    if (avant && !avant.atteint && apres && apres.atteint) {
+      var nm = nomS(apres.s);
+      toast(R.dataset.langue === "ar" ? "قرأتَ ما يعادل سورة " + nm[1] : "Équivalent de " + nm[0] + " atteint : " + apres.cible.toLocaleString("fr-FR") + " mots lus");
+    }
+  }
+  var vuCle = "", compteCle = "", vuMinuteur = 0;
+  function compterVerset(s, v) {
+    var k = s + ":" + v; vuCle = k;
+    if (k === compteCle) return;
+    clearTimeout(vuMinuteur);
+    vuMinuteur = setTimeout(function () {
+      if (vuCle !== k || document.hidden) return;
+      var n = 0;
+      try { if (typeof D !== "undefined" && D[v - 1] && D[v - 1].n === v && D[v - 1].w) n = D[v - 1].w.length; } catch (e) {}
+      compteCle = k; ajouterMots(n);
+    }, 2000);
+  }
+  // Une relecture depuis le début recompte le verset 1, même si on y était déjà.
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".relire-fin, #bvre")) compteCle = ""; }, true);
+
   // Mots consultés : une fiche ouverte pendant la lecture est mémorisée pour la révision.
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#ar button.w, #flip button.fw");
@@ -452,6 +492,7 @@
   self.lecture = {
     khatm: khatm, boutonKhatm: boutonKhatm, attestationKhatm: attestationKhatm,
     classement, motsParSourate,
+    mots: { lus: motsLus, objectif: etatObjectif, choisir: choisirObjectif, nom: nomS },
     coeurs: coeurs, totalCoeurs: totalCoeurs,
     terminerSourate: function (s) { if (!VC[s - 1]) return false; if (!fini(rng(s, 1, VC[s - 1]))) {
         const v = lus.indexOf("0", OFF[s-1])-OFF[s-1]+1;
@@ -481,6 +522,7 @@
         if (!verses.includes(v)) { verses.push(v); entry[ss] = verses; hist[jour] = entry; set("activite-versets", JSON.stringify(hist)); }
       } catch (e) {}
       set("dernier", s + ":" + v);
+      compterVerset(s, v);
       var el = document.getElementById("jz");
       if (!el) { var pg = document.getElementById("page"), vn = document.querySelector(".vnum"); el = document.createElement("div"); el.id = "jz"; el.className = "jz"; if (pg) { el.classList.add("haut"); pg.appendChild(el); } else if (vn) vn.after(el); else el = null; }
       if (el) {
