@@ -477,9 +477,6 @@
       ["Sourates", "./", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"],
       ["Mots", "vocabulaire.html", "M8 3h11a2 2 0 0 1 2 2v10H8zM4 8H3v13h13v-2M11 7h7m-7 4h4"],
       ["Activité", "activite.html", "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 17v-2m4 2v-4m4 4v-1"],
-      ["Thèmes", "themes.html", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
-      ["Annonces", "annonces.html", "M3 9h5l12-5v15L8 14H3zM8 9v5m-3 0 2 6h4l-2-5"],
-      ["Sîra", "sira.html", "M5 6h14v12H5zM5 6a2 2 0 0 1 0-4h14a2 2 0 0 1 0 4M5 18a2 2 0 0 0 0 4h14a2 2 0 0 0 0-4M9 10h6m-6 4h4"]
     ];
     if (barre.dataset.installee) return;
     barre.dataset.installee = "oui";
@@ -492,27 +489,47 @@
       if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
       barre.appendChild(el);
     }
+    const reglages = barre.querySelector("#reglages");
+    for (const lien of barre.querySelectorAll("#raccourci-favoris,#raccourci-noms")) {
+      if (new URL(lien.href).pathname === location.pathname) lien.setAttribute("aria-current", "page");
+      barre.appendChild(lien);
+    }
+    barre.appendChild(reglages);
     barre.className = "raccourcis-accueil";
+    if (document.querySelector("nav.bar") && document.getElementById("page")) barre.classList.add("dans-lecteur");
     barre.setAttribute("role", "navigation");
     barre.setAttribute("aria-label", "Raccourcis");
     const style = document.createElement("style");
     style.textContent = `
-      body > .raccourcis-accueil{position:fixed;top:calc(34px + env(safe-area-inset-top,0px));right:max(calc(18px + env(safe-area-inset-right,0px)),calc(50% - 352px));z-index:8;display:grid;grid-template-columns:44px;gap:6px;direction:ltr;max-height:calc(100dvh - 48px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
-      body:has(nav.bar) > .raccourcis-accueil{max-height:calc(100dvh - 122px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
-      .raccourcis-accueil::-webkit-scrollbar{display:none}
-      .raccourcis-accueil > a[aria-current=page]{border-color:var(--red);color:var(--red);background:var(--card)}
-      body:has(.entete-accueil) > .raccourcis-accueil{right:max(calc(18px + env(safe-area-inset-right,0px)),calc(50% - 292px))}
-      body > main{box-sizing:border-box;padding-right:calc(70px + env(safe-area-inset-right,0px))}
-      .entete-accueil{grid-template-columns:minmax(0,1fr);min-height:144px}
-      @media(max-height:400px){body > .raccourcis-accueil{top:calc(6px + env(safe-area-inset-top,0px));max-height:85dvh;overflow-y:auto}}
-      .raccourcis-accueil > :is(a,button),#reglages,#raccourci-favoris,#raccourci-noms{width:44px;height:44px;border-radius:99px;border:1px solid var(--line,#806329);background:var(--card,var(--bg));color:var(--mut,#ad9258);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
-#raccourci-favoris{color:var(--red,#df2058);font:24px/1 system-ui,sans-serif}
-#raccourci-noms{color:var(--or,#d9b65a);font:700 25px/1 Amiri,serif}
-      .raccourcis-accueil > *{box-sizing:border-box}
+      body > .raccourcis-accueil{
+        position:fixed;inset:auto 0 0;z-index:8;display:grid;direction:ltr;
+        grid-template-columns:repeat(6,minmax(0,1fr));box-sizing:border-box;
+        max-width:720px;margin:auto;background:var(--card,var(--bg));color:var(--mut);
+        border-top:1px solid var(--line);box-shadow:0 -4px 18px #0001;
+        padding:3px env(safe-area-inset-right,0px) calc(3px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)
+      }
+      body:not(.dec) > .raccourcis-accueil.dans-lecteur{display:none}
+      body > .raccourcis-accueil > :is(a,button){
+        box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+        min-width:0;width:100%;height:50px;border:0;padding:0;background:none;
+        color:inherit;text-decoration:none;cursor:pointer;border-radius:12px
+      }
+      body > .raccourcis-accueil > a[aria-current=page]{
+        color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)
+      }
+      body > .raccourcis-accueil > #raccourci-favoris{color:var(--red,#df2058);font:25px/1 system-ui,sans-serif}
+      body > .raccourcis-accueil > #raccourci-noms{color:var(--or,#d9b65a);font:700 26px/1 Amiri,serif}
       .raccourcis-accueil > :focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+      .entete-accueil{display:block}
+      body > .espace-raccourcis{height:calc(59px + env(safe-area-inset-bottom,0px));pointer-events:none}
+      body:not(.dec) > .espace-raccourcis.dans-lecteur{display:none}
+      @media print{body > .raccourcis-accueil,body > .espace-raccourcis{display:none}}
     `;
     document.head.appendChild(style);
-    document.body.prepend(barre);
+    const espace = document.createElement("div");
+    espace.className = "espace-raccourcis" + (barre.classList.contains("dans-lecteur") ? " dans-lecteur" : "");
+    espace.setAttribute("aria-hidden", "true");
+    document.body.append(barre, espace);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installerRaccourcis, {once:true});
   else installerRaccourcis();
