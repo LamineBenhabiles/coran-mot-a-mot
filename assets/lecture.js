@@ -668,6 +668,10 @@
       el.title = nom;
       el.setAttribute("aria-label", nom);
       if (dessin) el.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + dessin + '"/></svg>';
+      else if (chemin === "favoris.html") el.innerHTML = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>';
+      else el.innerHTML = '<span class="ic-allah" lang="ar" dir="rtl" aria-hidden="true">الله</span>';
+      const court = {"./":"Sourates","vocabulaire.html":"Mots","activite.html":"Activité","favoris.html":"Favoris","noms-allah.html":"Allah","themes.html":"Thèmes","annonces.html":"Annonces","sira.html":"Sîra","khatm.html":"Khatm"}[chemin];
+      const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = court; el.append(lib);
       el.href = new URL(chemin, racine).href;
       if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
       liens.set(chemin, el);
@@ -678,6 +682,7 @@
     const cases = new Map();
     let info;
     function afficher() {
+      if (!reglages.querySelector(".lib")) { const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = "Réglages"; reglages.append(lib); }
       barre.replaceChildren(...choix.map(id => liens.get(id)), reglages);
       barre.style.gridTemplateColumns = "repeat(" + (choix.length + 1) + ",minmax(0,1fr))";
       for (const [id, caseMenu] of cases) {
@@ -759,15 +764,19 @@
       }
       body:not(.dec) > .raccourcis-accueil.dans-lecteur{display:none}
       body > .raccourcis-accueil > :is(a,button){
-        box-sizing:border-box;display:flex;align-items:center;justify-content:center;
-        min-width:0;width:100%;height:50px;border:0;padding:0;background:none;
+        box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+        min-width:0;width:100%;height:54px;border:0;padding:0;background:none;
         color:inherit;text-decoration:none;cursor:pointer;border-radius:12px
       }
       body > .raccourcis-accueil > a[aria-current=page]{
         color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)
       }
-      body > .raccourcis-accueil > #raccourci-favoris{color:var(--red,#df2058);font:25px/1 system-ui,sans-serif}
-      body > .raccourcis-accueil > #raccourci-noms{color:var(--or,#d9b65a);font:700 26px/1 Amiri,serif}
+      body > .raccourcis-accueil > #raccourci-favoris{color:var(--or,#d4af37)}
+      body > .raccourcis-accueil > #raccourci-noms{color:var(--or,#d9b65a)}
+      body > .raccourcis-accueil .ic-allah{display:block;height:23px;font:700 17px/23px Amiri,serif;overflow:visible}
+      body > .raccourcis-accueil > :is(a,button) > svg{width:22px;height:22px;flex:none}
+      body > .raccourcis-accueil .lib{font:10.5px/1.1 Literata,Georgia,serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+      body > .raccourcis-accueil > [aria-current=page] .lib{font-weight:700}
       .raccourcis-accueil > :focus-visible{outline:2px solid currentColor;outline-offset:-3px}
       .entete-accueil{display:block}
       #choix-menu-bas{margin:12px 0;border:1px solid var(--line);padding:0 12px;border-radius:14px}
@@ -779,7 +788,7 @@
       #choix-menu-bas small{color:var(--red)}
       #choix-menu-bas input{width:22px;height:22px;accent-color:var(--red);margin:11px;cursor:pointer}
       #choix-menu-bas button{color:var(--red);background:none;border:0;font:inherit;font-size:14px;min-height:44px;cursor:pointer}
-      body > .espace-raccourcis{height:calc(59px + env(safe-area-inset-bottom,0px));pointer-events:none}
+      body > .espace-raccourcis{height:calc(63px + env(safe-area-inset-bottom,0px));pointer-events:none}
       body:not(.dec) > .espace-raccourcis.dans-lecteur{display:none}
       @media print{body > .raccourcis-accueil,body > .espace-raccourcis{display:none}}
     `;

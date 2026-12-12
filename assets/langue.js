@@ -65,7 +65,7 @@
     "Nom d'Allah": "اسم الله", "Prophète ou personne nommée": "نبي أو شخص مسمّى", "Paradis et récompense": "الجنة والجزاء",
     "Enfer et châtiment": "النار والعذاب", "Jour dernier": "اليوم الآخر", "Ordre d'Allah": "أمر الله",
     "Écoute impossible : il faut une connexion internet.": "الاستماع غير ممكن: يلزم اتصال بالإنترنت.",
-    "Réglages": "الإعدادات", "lu": "مقروء", "cœurs": "قلوب", "mots": "كلمات", "Mes favoris": "مفضلتي", "Texte arabe plus petit": "تصغير الخط", "Texte arabe plus grand": "تكبير الخط",
+    "Réglages": "الإعدادات", "lu": "مقروء", "Khatm": "الختم", "Sourates": "السور", "Mots": "الكلمات", "Activité": "النشاط", "Favoris": "المفضلة", "Allah": "الله", "Thèmes": "المواضيع", "Annonces": "بشارة", "Sîra": "السيرة", "cœurs": "قلوب", "mots": "كلمات", "Mes favoris": "مفضلتي", "Texte arabe plus petit": "تصغير الخط", "Texte arabe plus grand": "تكبير الخط",
     "Ajouter aux favoris": "إضافة إلى المفضلة", "Retirer des favoris": "إزالة من المفضلة", "Partager le verset": "مشاركة الآية", "Écouter le verset": "الاستماع إلى الآية", "Détail": "تفاصيل",
     "Les petits mots": "الكلمات الصغيرة", "Niveau 1 · Les bases": "المستوى 1 · الأساسيات", "Niveau 2 · Intermédiaire": "المستوى 2 · متوسط", "Niveau 3 · Avancé": "المستوى 3 · متقدم",
     "Bonne nouvelle": "البشارة", "Avertissement": "النذارة", "vert": "الأخضر", "orange": "البرتقالي",
