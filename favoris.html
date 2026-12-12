@@ -94,13 +94,15 @@ const luV=(A,s,v)=>Array.isArray(A[s])&&A[s].includes(v);
 const ETQ='<span class="lj"><span class="frx">✓ Lu aujourd’hui</span><span class="arx">قُرئ اليوم</span></span>';
 const getS=()=>{try{return JSON.parse(localStorage.getItem("sourates-fav"))||[]}catch(e){return[]}};
 function blocS(){
- const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>a-b);
+ const S=getS().map(Number).filter(n=>P[n]);
  if(!S.length)return "";
  const cartes=S.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join("");
  return `<h2 class="hs"><span class="frx">Sourates favorites</span> <span class="arx">السور المفضلة</span></h2><div class="sfav">`+cartes+`</div><h2 class="hs"><span class="frx">Versets favoris</span> <span class="arx">الآيات المفضلة</span></h2>`}
-function eclairerSourates(){
+function actualiserSourates(){
  const lectures=lecture.lectures();
- document.querySelectorAll(".sfav .s").forEach(carte=>{
+ const liste=document.querySelector(".sfav");
+ if(!liste)return;
+ const cartes=[...liste.querySelectorAll(".s")].map(carte=>{
   const n=carte.querySelector("[data-fs]").dataset.fs;
   const total=Number(lectures[n]?.c)||0;
   carte.classList.toggle("luj",total>0);
@@ -117,19 +119,25 @@ function eclairerSourates(){
   badge.textContent="× "+total;
   badge.title=libelle;
   badge.setAttribute("aria-label",libelle);
+  return {carte,n:Number(n),total};
+ });
+ // Jamais terminées en premier, puis cumul décroissant et ordre du Coran.
+ cartes.sort((a,b)=>Number(a.total>0)-Number(b.total>0)||b.total-a.total||a.n-b.n);
+ cartes.forEach(({carte},i)=>{
+  if(liste.children[i]!==carte)liste.insertBefore(carte,liste.children[i]);
  });
 }
 function aff(){
  afficherListe();
- eclairerSourates();
+ actualiserSourates();
 }
 function afficherListe(){const A=auj(),L=get(),el=document.getElementById("liste");J2=J+blocS();
  if(!L.length){el.innerHTML=J2+'<div class="vide"><b>♡</b>Aucun verset en favori pour l\'instant.</div>';return}
  el.innerHTML=J2+`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv${luV(A,f.s,f.v)?" luj":" nonlu"}"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} · verset ${f.v}</b><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[f.s]?.ar||"")}</span>${boutonVerset()}<button data-x="${i}" title="Retirer des favoris">♥</button></div>${luV(A,f.s,f.v)?ETQ:""}<div class="contenu-biface" data-face="${faceVerset()}"><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div></div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}
 aff();
 addEventListener("pageshow",e=>{if(e.persisted)aff()});
-addEventListener("storage",e=>{if(e.key==="lectures-sourates")eclairerSourates();else if(e.key==="sourates-fav")aff()});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)eclairerSourates()});
+addEventListener("storage",e=>{if(e.key==="lectures-sourates")actualiserSourates();else if(e.key==="sourates-fav")aff()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualiserSourates()});
 // Verset du jour : un verset de « bonne nouvelle » qui contient un mot de la racine ر ح م, le même pour tous ce jour-là
 fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
  const [s,v,h,ws,fr]=L[((j*37)%L.length+L.length)%L.length];
