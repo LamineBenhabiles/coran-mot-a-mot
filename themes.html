@@ -123,7 +123,7 @@ html:has(#lecture-theme[open]){overflow:hidden}
 <p class="note">Un verset apparaît dans un thème s'il contient un des mots retenus pour ce thème (touche « Comment ce thème est fait » pour voir lesquels). Les versets qui n'ont aucun de ces mots sont rattachés au passage où ils se trouvent (« suite du passage »), pour que chaque verset soit dans au moins un thème. Aucun verset n'est ajouté par interprétation.</p>
 </main>
 <dialog id="lecture-theme" aria-labelledby="nom-theme">
-<header><strong id="nom-theme"></strong><button type="button"><span class="frx">Fermer</span><span class="arn">إغلاق</span> ×</button></header>
+<header class="entete-retour"><button type="button">Retour</button><strong id="nom-theme"></strong></header>
 <section class="lecteur"></section>
 </dialog>
 <script src="sourates.js"></script>
@@ -133,7 +133,17 @@ const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const titre=nom=>esc(nom).replace(/[ʿʾ]/g,'<span class="phon">$&</span>');
 let requete,courant;
 const lecteur=document.getElementById("lecture-theme");
-lecteur.querySelector("header button").onclick=()=>lecteur.close();
+lecture.retour(lecteur.querySelector("header button")).onclick=()=>lecteur.close();
+let origineLecture=0;
+let repriseTheme=lecture.reprisePage;
+lecture.memoriserPage(()=>({
+ theme:courant?.dataset.t,cartes:lecteur.open,origineLecture,
+ sourate:courant?.querySelector("select")?.value,
+ forme:courant?.querySelector("[data-forme][aria-pressed=true]")?.dataset.forme,
+ liste:courant?.querySelector(".liste")?.getAttribute("aria-expanded")==="true",
+ nombre:courant?.querySelectorAll(".vl .vs").length,
+ face:lecteur.querySelector(".contenu-biface")?.dataset.face
+}));
 function nettoyer(){
  requete?.abort();
  if(lecteur.open)lecteur.close();
@@ -224,6 +234,7 @@ function ouvrir(id,scroll=true){
   }
   bouton.onclick=()=>afficherListe(vl.hidden);
   lire.onclick=()=>{
+   origineLecture=scrollY;
    regles.open=false;
    lecteur.querySelector("strong").textContent=th.querySelector(document.documentElement.dataset.langue==="ar"?"h3 .arx":"h3 .frx").textContent;
    const cadre=document.createElement("section");cadre.className="lecteur";
@@ -231,6 +242,7 @@ function ouvrir(id,scroll=true){
    lecteur.showModal();
    finCartes=parcours(cadre,"cartes");
    lecteur.onclose=()=>{finCartes?.();cadre.replaceChildren();
+    if(lire.isConnected){lire.focus({preventScroll:true});lecture.replacer(origineLecture)}
    };
   };
   function filtrer(retour=true){
@@ -253,6 +265,22 @@ function ouvrir(id,scroll=true){
    const btn=e.target.closest("[data-forme]");if(!btn)return;
    const m=mots[btn.dataset.forme][0];forme=forme===m?"":m;filtrer();
   };
+  if(repriseTheme?.theme===id){
+   const r=repriseTheme;repriseTheme=null;
+   select.value=r.sourate||"";forme=mots[r.forme]?.[0]||"";
+   filtrer(false);
+   if(r.liste&&L.length){
+    afficherListe(true);
+    const suite=zone.querySelector(".parcours-suite");
+    for(let n=40;n<r.nombre&&suite&&!suite.hidden;n+=40)suite.click();
+   }
+   if(r.cartes&&L.length){
+    lire.click();origineLecture=r.origineLecture;
+    if(r.face&&lecteur.querySelector(".contenu-biface")?.dataset.face!==r.face)lecteur.querySelector(".tourner-extrait").click();
+   }
+   lecture.replacer(r.cartes?r.origineLecture:r.y);
+   return;
+  }
   filtrer(false);
   if(th.getBoundingClientRect().top>50)remonter(th,scroll);
  }).catch(()=>{if(!controle.signal.aborted)zone.innerHTML='<p class="cpt">Impossible de charger le thème.</p>'});

@@ -77,16 +77,24 @@ const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const NOM={bn:"🌿 La bonne nouvelle",av:"⚠️ L'avertissement",deux:"⚖️ Les deux ensemble"};
 const L={};let K=null,I=0;
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-Promise.all(["bn","av","deux"].map(k=>fetch("annonces/"+k+".json").then(r=>r.json()).then(d=>{L[k]=d;document.getElementById("n-"+k).textContent=d.length+" versets"}))).then(()=>{const h=location.hash.slice(1);if(L[h])choisir(h,false)});
-function choisir(k,scroll=true){K=k;I=Math.min(+(get("annonce-"+k)||0),L[k].length-1);history.replaceState(null,"","#"+k);
+Promise.all(["bn","av","deux"].map(k=>fetch("annonces/"+k+".json").then(r=>r.json()).then(d=>{L[k]=d;document.getElementById("n-"+k).textContent=d.length+" versets"}))).then(()=>{const h=location.hash.slice(1);if(L[h])choisir(h,false);lecture.replacer()});
+let depart=lecture.reprisePage?.depart||0;
+lecture.memoriserPage(()=>({depart}));
+function choisir(k,scroll=true){if(scroll)depart=scrollY;K=k;I=Math.min(+(get("annonce-"+k)||0),L[k].length-1);history.replaceState(null,"","#"+k);
  document.querySelectorAll(".choix button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));montrer();if(scroll)document.getElementById("lect").scrollIntoView({behavior:"smooth",block:"start"})}
 function montrer(){const x=L[K][I];set("annonce-"+K,I);const s=x[0];
- document.getElementById("lect").innerHTML=`<div class="carte"><div class="ref"><b>${esc(NOM[K])}</b><span>${I+1} / ${L[K].length}</span></div>
+ document.getElementById("lect").innerHTML=`<button id="retour-annonce"></button><div class="carte"><div class="ref"><b>${esc(NOM[K])}</b><span>${I+1} / ${L[K].length}</span></div>
  <div class="ref" style="margin-top:6px"><span>${s}. ${esc(P[s]?P[s].fr:"")} · verset ${x[1]}</span>${boutonVerset()}<span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[s]?.ar||"")}</span></div>
  <div class="contenu-biface" data-face="${faceVerset()}"><div class="va">${x[4].map((w,i)=>x[2].includes(i)?`<span class="b">${esc(w)}</span>`:x[3].includes(i)?`<span class="a">${esc(w)}</span>`:esc(w)).join(" ")}</div>
  <div class="vf">${esc(x[5])}</div></div>
  <div class="nav"><button id="prec">‹ Précédent</button><button id="hasard">🎲 Au hasard</button><button id="suiv" class="p">Suivant ›</button></div>
- <button class="ouv" id="ouv">Lire dans la sourate ›</button></div>`}
+ <button class="ouv" id="ouv">Lire dans la sourate ›</button></div>`;
+ lecture.retour(document.getElementById("retour-annonce")).onclick=()=>{
+  const b=document.querySelector('.choix button[aria-pressed="true"]');
+  b?.setAttribute("aria-pressed","false");K=null;lecteurAnnonce.replaceChildren();
+  history.replaceState(null,"",location.pathname);b?.focus({preventScroll:true});lecture.replacer(depart);
+ };
+}
 const lecteurAnnonce=document.getElementById("lect");
 lecteurAnnonce.style.touchAction="pan-y";
 navigationCarte(lecteurAnnonce,delta=>{

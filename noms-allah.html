@@ -94,7 +94,8 @@ main{padding-block:clamp(12px,3dvh,28px) 4px}
   const $ = id => document.getElementById(id);
   const carte = $("carte-nom"), sens = $("nom-sens"), lien = $("nom-verset");
   const precedent = $("nom-precedent"), suivant = $("nom-suivant");
-  let index = 0;
+  let index = lecture.reprisePage?.index||0;
+  lecture.memoriserPage(()=>({index,face:carte.getAttribute("aria-pressed")==="true"}));
   const arabeNom = $("nom-arabe");
   const presenter = carteRevision(carte,avancer);
   function afficher() {
@@ -124,6 +125,8 @@ main{padding-block:clamp(12px,3dvh,28px) 4px}
   precedent.onclick = () => avancer(-1);
   suivant.onclick = () => avancer(1);
   afficher();
+  if(lecture.reprisePage?.face)carte.click();
+  lecture.replacer();
 })();
 </script>
 </body>

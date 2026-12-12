@@ -131,29 +131,33 @@ fetch("sira/data.json").then(r=>r.json()).then(d=>{S=d;
  document.getElementById("liste").innerHTML=dates+parts+fin;
  const k=+get("sira-etape",0);
  if(k)document.getElementById("reprise").innerHTML=`<button data-e="${k}"><span>›</span><b><span class="frx">Reprendre : étape ${k} · ${esc(E[k-1].fr)}</span> <b class="arx">متابعة: ${esc(E[k-1].ar)}</b></b></button>`;
- const h=+location.hash.slice(1);if(h&&E[h-1]){ouvrir(h,false);document.getElementById("et").scrollIntoView({block:"start"})}
+ const h=+location.hash.slice(1);if(h&&E[h-1]){ouvrir(h,false);document.getElementById("et").scrollIntoView({block:"start"});lecture.replacer()}
 });
 function carte(r){
  const [s,a,b]=r,so=P[s],vs=[];for(let v=a;v<=b;v++)vs.push(v);
  return `<div class="vs" data-s="${s}" data-v="${a}" data-b="${b}" id="v${s}-${a}"><span class="hd"><span class="refs-sira"><span class="tg">${s}. ${esc(so.fr)}</span><span class="tg r"><span class="frx">Verset${b>a?"s":""} ${a}${b>a?"–"+b:""}</span><span class="dx"> · </span><b class="arx">${b>a?"الآيات":"آية"}<span class="arn"> ${AN(a)}${b>a?"–"+AN(b):""}</span></b></span></span>${boutonVerset()}<span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(so.ar)}</span></span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${vs.map(v=>esc(S.versets[s+":"+v][0])+(b>a?` <i>${AN(v)}</i>`:"")).join(" ")}</span><span class="f">${vs.map(v=>(b>a?`<sup>${v}</sup>`:"")+esc(S.versets[s+":"+v][1])).join(" ")}</span></span><button type="button" class="lien" style="background:none;border:0;padding:8px 0;cursor:pointer">Lire dans la sourate › <b class="arx">اقرأ في السورة</b></button></div>`;
 }
+let origineEtape=lecture.reprisePage?.origineEtape;
+lecture.memoriserPage(()=>({origineEtape}));
 function ouvrir(n,scroll=true){
+ if(scroll&&!document.getElementById("et"))origineEtape=scrollY;
  const e=E[n-1];if(!e)return;cur=n;put("sira-etape",n);LUES.add(n);put("sira-lues",[...LUES]);
  document.getElementById("reprise").innerHTML="";
  document.querySelectorAll(".etc").forEach(x=>{if(!x.closest(".fin"))x.innerHTML=""});
  document.querySelectorAll(".bt button").forEach(b=>{b.setAttribute("aria-pressed",+b.dataset.e===n);if(+b.dataset.e===n)b.classList.add("lu")});
  const part=document.querySelector(`.part[data-p="${e.p_}"]`);part.open=true;
  const pr=E[n-2],sv=E[n];
- part.querySelector(".etc").innerHTML=`<article class="et" id="et"><div class="tags"><span class="tg r"><span class="frx">Étape ${n}</span><span class="dx"> · </span><b class="arx">المرحلة ${AN(n)}</b></span><span class="tg">${esc(e.d)}</span><button class="x" id="ferme">Fermer ×</button></div>
+ part.querySelector(".etc").innerHTML=`<article class="et" id="et"><div class="tags"><button id="ferme"></button><span class="tg r"><span class="frx">Étape ${n}</span><span class="dx"> · </span><b class="arx">المرحلة ${AN(n)}</b></span><span class="tg">${esc(e.d)}</span></div>
  <h3>${esc(e.fr)} <b class="tar">${esc(e.ar)}</b></h3>
  <div class="ess">${lab("L'essentiel","الخلاصة")}${refs(e.e)}</div>
  ${(e.p||[]).map(x=>`<div class="pt"><b>${esc(x[0])}</b>${x[1]?`<i class="src">${esc(x[1])}</i><br>`:""}${refs(x[2])}</div>`).join("")}
  ${e.v.length?`<h4>${lab("Les versets du Coran","الآيات")}</h4>${e.v.map(carte).join("")}`:""}
  <div class="nav"><button data-e="${n-1}" ${pr?"":"disabled"}><small>‹ <span class="frx">Étape précédente</span> <b class="arx">السابقة</b></small>${pr?esc(pr.fr):""}</button><button class="s" data-e="${n+1}" ${sv?"":"disabled"}><small><span class="frx">Étape suivante</span> <b class="arx">التالية</b> ›</small>${sv?esc(sv.fr):""}</button></div></article>`;
+ lecture.retour(document.getElementById("ferme"));
  history.replaceState(null,"","#"+n);
  if(scroll)document.getElementById("et").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function fermer(){const b=document.querySelector('.bt button[aria-pressed="true"]');document.querySelectorAll(".etc").forEach(x=>{if(!x.closest(".fin"))x.innerHTML=""});document.querySelectorAll(".bt button").forEach(x=>x.setAttribute("aria-pressed","false"));history.replaceState(null,"","sira.html");if(b)b.scrollIntoView({block:"center"})}
+function fermer(){const b=document.querySelector('.bt button[aria-pressed="true"]');document.querySelectorAll(".etc").forEach(x=>{if(!x.closest(".fin"))x.innerHTML=""});document.querySelectorAll(".bt button").forEach(x=>x.setAttribute("aria-pressed","false"));history.replaceState(null,"","sira.html");if(Number.isFinite(origineEtape))lecture.replacer(origineEtape);else b?.scrollIntoView({block:"center"})}
 document.addEventListener("click",ev=>{
  const r=ev.target.closest(".ref");
  if(r){ev.stopPropagation();const s=+r.dataset.s,v=+r.dataset.v,box=r.closest(".et,.fin,.part");const c=box&&[...box.querySelectorAll(".vs")].find(x=>+x.dataset.s===s&&+x.dataset.v<=v&&v<=+x.dataset.b);

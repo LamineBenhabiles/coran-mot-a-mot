@@ -103,7 +103,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 #liste .ranger [data-classer]{border:1px solid var(--line);border-radius:10px;padding:5px 10px}
 #liste .groupe{display:flex;align-items:center;text-align:start;gap:12px;width:100%;font:600 17px Literata,serif;padding:17px;color:var(--red)}
 .groupe small{margin-inline-start:auto;color:var(--mut);font-size:13px;white-space:nowrap}
-.groupe span,.retour-groupe{overflow-wrap:anywhere}
+.groupe span,.entete-retour strong{overflow-wrap:anywhere}
 #liste .retour-groupe{background:none;border:0;color:var(--red);font:600 15px Literata,serif;text-align:start;min-height:38px;overflow:auto;max-height:64px}
 #liste .nouveau{justify-content:center;color:var(--card);background:var(--red);font-size:15px;padding:12px}
 .part>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
@@ -197,7 +197,8 @@ function badges(liste){
 }
 const lib=Classement.langue,el=document.getElementById("liste");
 const vue=()=>["sourates","collections"].includes(location.hash.slice(1))?location.hash.slice(1):"versets";
-let cycle,selection=null;
+let cycle,selection=lecture.reprisePage?.selection||null,depart=lecture.reprisePage?.depart||0;
+lecture.memoriserPage(()=>({selection,depart,ouverts:[...ouverts]}));
 function naviguer(id,groupe=null){
  selection=groupe;
  history.replaceState(history.state,"","#"+id);
@@ -209,7 +210,7 @@ document.getElementById("vues").onclick=e=>{
 };
 addEventListener("hashchange",()=>{selection=null;aff()});
 document.addEventListener("classement-modifie",()=>{if(vue()==="collections")aff()});
-const ouverts=new Set();
+const ouverts=new Set(lecture.reprisePage?.ouverts||[]);
 function sourates(signal){
  const lectures=lecture.lectures(),total=n=>Number(lectures[n]?.c)||0;
  const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>total(b)-total(a)||a-b);
@@ -249,7 +250,7 @@ function collections(data){
   const b=document.createElement("button"),n=g.ids.length;
   b.className="part groupe";
   b.innerHTML=`<span>${esc(Classement.nom(g))}</span><small>${n} ${lib(n>1?"versets":"verset","آيات")}</small>›`;
-  b.onclick=()=>naviguer("collections",g.id);el.append(b);
+  b.onclick=()=>{depart=scrollY;naviguer("collections",g.id)};el.append(b);
  }
  const ajout=document.createElement("button");
  ajout.className="part groupe nouveau";ajout.textContent=lib("+ Nouvelle collection","+ مجموعة جديدة");
@@ -270,9 +271,11 @@ function aff(){
   const data=Classement.lire(),g=data.groupes.find(x=>x.id===selection);
   if(!g)return collections(data);
   nom="collection-"+g.id;
-  retour=document.createElement("button");retour.className="retour-groupe";
-  retour.textContent="‹ "+Classement.nom(g);retour.onclick=()=>naviguer("collections");
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]"))retour.click()},{signal});
+  retour=document.createElement("div");retour.className="entete-retour";
+  const b=lecture.retour(document.createElement("button")),titre=document.createElement("strong");
+  titre.textContent=Classement.nom(g);titre.dir="auto";retour.append(b,titre);
+  b.onclick=()=>{naviguer("collections");lecture.replacer(depart)};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]"))b.click()},{signal});
   const coeurs=new Set(favoris.map(f=>f.s+":"+f.v));
   L=g.ids.filter(id=>data.textes[id]).map(id=>({...data.textes[id],favori:coeurs.has(id)}));
  }else{
@@ -301,7 +304,7 @@ function aff(){
  Parcours.parcours(vf,{modeFixe:"cartes",nom,versets:true,items:L,signal,identifiant:f=>f.jour?"jour":f.s+":"+f.v,
   dessiner:groupe=>vf.insertAdjacentHTML("beforeend",groupe.map(f=>verset(f,A)).join(""))});
 }
-aff();
+aff();lecture.replacer();
 addEventListener("pageshow",e=>{if(e.persisted)aff()});
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden&&jours.length&&String(versetDuJour().date)!==localStorage.getItem("jour-favoris"))aff();

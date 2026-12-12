@@ -154,7 +154,7 @@ html:has(#rev-dialog[open]){overflow:hidden}
 <section id="revision">
  <div id="groupes"></div>
  <dialog id="rev-dialog" aria-labelledby="rev-titre">
-  <div class="ch"><b id="rev-titre">Réviser mes mots</b><button type="button" id="rev-fin">Fermer ×</button></div>
+  <div class="ch entete-retour"><button type="button" id="rev-fin">Retour</button><b id="rev-titre">Réviser mes mots</b></div>
   <div id="rev-contenu"></div>
  </dialog>
 </section>
@@ -166,7 +166,7 @@ html:has(#rev-dialog[open]){overflow:hidden}
 <details class="note calc"><summary><span class="frx">Comment est calculée ma progression ?</span> <span class="arx">كيف يُحسب تقدّمي؟</span></summary><p>Le pourcentage estime la part des 77 429 mots du texte que tu peux reconnaître à partir des petits mots et des racines connus. Une racine regroupe plusieurs formes. Les mots consultés hors des quatre niveaux figurent dans le total des mots connus, sans modifier le pourcentage.</p><p>Le suivi conserve le dernier total de chaque journée où tu ouvres cette page sur cet appareil. Les sept derniers relevés sont affichés.</p></details>
 </section>
 </main>
-<div id="cartes" hidden><div class="ch"><b id="cn"></b><span id="cpos"></span><button id="cfin">Fermer ×</button></div><button type="button" class="cf" id="cf"></button><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
+<div id="cartes" hidden><div class="ch entete-retour"><button id="cfin">Retour</button><b id="cn"></b><span id="cpos"></span></div><button type="button" class="cf" id="cf"></button><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
 <script src="sourates.js"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -208,12 +208,23 @@ function collections(){
 }
 const enAttente=new Map();
 let liste=[],i=0,session=0;
+let departMots;
+function memoriserDepart(){departMots={y:scrollY,bouton:document.activeElement}}
+function retourMots(){
+ if(!departMots)return;
+ const {y,bouton}=departMots;
+ if(bouton?.isConnected)bouton.focus({preventScroll:true});
+ lecture.replacer(y);
+}
+lecture.retour(document.getElementById("cfin"));
+dialogue.addEventListener("close",retourMots);
 function ouvrir(nom,mots,index){
+ memoriserDepart();
  liste=mots;i=index;session++;
  document.getElementById("rev-titre").textContent=nom;
  dessiner();dialogue.showModal();
 }
-document.getElementById("rev-fin").onclick=()=>dialogue.close();
+lecture.retour(document.getElementById("rev-fin")).onclick=()=>dialogue.close();
 function actualiser(){
  const listes=collections();
  for(const [id,nom,ar,vide] of groupes){
@@ -297,6 +308,7 @@ function jauge(){
  const dates=Object.keys(suivi).sort().reverse().slice(0,7);
  document.getElementById("evolution").innerHTML=dates.map(j=>`<div class="stat"><span>${j===date?"Aujourd’hui":new Date(j+"T12:00:00").toLocaleDateString("fr-CA",{day:"numeric",month:"short",year:"numeric"})}</span><strong>${Number(suivi[j])} mot${suivi[j]>1?"s":""}</strong></div>`).join("");
 }
+lecture.memoriserPage(()=>({niveaux:Object.fromEntries([...document.querySelectorAll("#niv details.part[open]")].map(d=>[d.dataset.k,{liste:!d.querySelector(".mots").hidden,mots:[...d.querySelectorAll(".mot")].flatMap((m,j)=>m.open?[j]:[])}]))}));
 const vuesMots=document.getElementById("vues");
 const anciens=new Map([["base","p"],["intermediaire","2"],["avance","3"]]);
 function afficherVueMots(){
@@ -338,6 +350,18 @@ fetch("vocab/index.json").then(r=>r.json()).then(async I=>{
  jauge();
  document.querySelectorAll("#niv details.part").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;charger(d.dataset.k).then(L=>{d.querySelector(".mots").innerHTML=L.map((x,i)=>ligne(x,d.dataset.k,i)).join("")})}}));
  afficherVueMots();
+ const etat=lecture.reprisePage;
+ if(etat?.niveaux){
+  for(const d of document.querySelectorAll("#niv details.part")){
+   const r=etat.niveaux[d.dataset.k];if(!r)continue;
+   d.dataset.ok=1;
+   d.querySelector(".mots").innerHTML=NV[d.dataset.k].map((x,i)=>ligne(x,d.dataset.k,i)).join("");
+   d.open=true;
+   if(r.liste)d.querySelector(".liste").click();
+   for(const j of r.mots){const m=d.querySelectorAll(".mot")[j];if(m)m.open=true}
+   lecture.replacer();
+  }
+ }
 }).catch(err=>{
  console.error(err);actualiser();
  for(const id of ["niv","progression"])document.getElementById(id).textContent="Chargement impossible. Recharge la page pour réessayer.";
@@ -354,7 +378,7 @@ function marquer(x,oui){const k=cle(x);if(oui){C[k]=x.n;delete aRevoir[k]}else{d
  document.querySelectorAll(`details.mot[data-k]`).forEach(d=>{const y=NV[d.dataset.k][+d.dataset.i];if(cle(y)===k){d.classList.toggle("ok",!!oui);const b=d.querySelector(".conn");if(b)b.textContent=oui?"Connu ✓":"Je connais"}})}
 // cartes
 let Q=[],qi=0,QK=null;
-function cartes(k,tout){charger(k).then(L=>{QK=k;Q=L.filter(x=>tout||!C[cle(x)]);if(!Q.length){Q=L.slice()}qi=0;document.getElementById("cn").textContent=IDX.niveaux.find(n=>n.k===k).nom;document.getElementById("cartes").hidden=false;document.body.style.overflow="hidden";montre()})}
+function cartes(k,tout){memoriserDepart();charger(k).then(L=>{QK=k;Q=L.filter(x=>tout||!C[cle(x)]);if(!Q.length){Q=L.slice()}qi=0;document.getElementById("cn").textContent=IDX.niveaux.find(n=>n.k===k).nom;document.getElementById("cartes").hidden=false;document.body.style.overflow="hidden";montre()})}
 const ficheMot=document.getElementById("cf");
 const presenterMot=carteRevision(ficheMot,delta=>{
  if(qi+delta>=0 && qi+delta<Q.length){qi+=delta;montre()}
@@ -374,7 +398,7 @@ document.addEventListener("click",e=>{
  const lb=e.target.closest(".outils .liste");if(lb){const m=lb.closest("details.part").querySelector(".mots");m.hidden=!m.hidden;lb.classList.toggle("on",!m.hidden);lb.setAttribute("aria-expanded",String(!m.hidden));return}
  const c=e.target.closest(".outils button[data-c]");if(c){cartes(c.dataset.c,false);return}
 
- if(e.target.closest("#cfin")){document.getElementById("cartes").hidden=true;document.body.style.overflow="";document.querySelectorAll(`details.part[data-k="${QK}"] .mots`).forEach(m=>m.innerHTML=NV[QK].map((x,i)=>ligne(x,QK,i)).join(""));return}
+ if(e.target.closest("#cfin")){document.getElementById("cartes").hidden=true;document.body.style.overflow="";retourMots();document.querySelectorAll(`details.part[data-k="${QK}"] .mots`).forEach(m=>m.innerHTML=NV[QK].map((x,i)=>ligne(x,QK,i)).join(""));return}
  const o=e.target.closest("#oui,#non");if(o){const x=Q[qi];if(x){marquer(x,o.id==="oui");qi++;montre()}return}
  const b=e.target.closest(".conn");if(b){const d=b.closest("details.mot"),x=NV[d.dataset.k][+d.dataset.i];marquer(x,!C[cle(x)]);return}
  const ex=e.target.closest(".ex");if(ex){const s=+ex.dataset.s;lecture.ouvrir(s,+ex.dataset.v,P[s].page+(s===1?"#lire":""))}

@@ -35,6 +35,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
 .onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
 </style></head><body><main>
+<a href="./" data-retour-page>Accueil</a>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets"><a href="./">Sourates<small>السور</small></a><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-label="Mes favoris">❤️<small>المفضلة</small></a></nav>
 <div id="c"><p class="idee">Chargement…</p></div>
@@ -55,6 +56,11 @@ fetch("racines/"+encodeURIComponent(r)+".json").then(x=>{if(!x.ok)throw 0;return
  h+=`<h2>Sourate par sourate <span class="arx">حسب السور</span></h2>`+Object.keys(parS).map(Number).sort((a,b)=>a-b).map(s=>{const L=parS[s],p=P[s];
   return `<details${nS<=3?" open":""}><summary><b>${s}. ${esc(p?p.fr:"")} <span class="arx">${esc(p?p.ar:"")}</span></b><small>${L.length}</small></summary>${L.map(o=>`<button class="oc" data-s="${s}" data-v="${o[1]}"><span class="v">v. ${o[1]}</span><span class="a">${esc(o[3])}</span><i>${esc(o[4])}</i></button>`).join("")}</details>`}).join("");
  document.getElementById("c").innerHTML=h;
+ const details=[...document.querySelectorAll("#c details")];
+ const etat=lecture.reprisePage;
+ if(etat?.sections)details.forEach((d,i)=>d.open=etat.sections.includes(i));
+ lecture.memoriserPage(()=>({sections:details.flatMap((d,i)=>d.open?[i]:[])}));
+ lecture.replacer();
 }).catch(()=>{document.getElementById("c").innerHTML='<p class="idee">Racine introuvable.</p>'});
 document.addEventListener("click",e=>{const b=e.target.closest(".oc");if(b){const s=+b.dataset.s;lecture.ouvrir(s,+b.dataset.v,P[s].page+(s===1?"#lire":""))}});
 </script>

@@ -536,7 +536,10 @@
     const img=d.querySelector("img"), statut=d.querySelector("[role=status]"), lien=d.querySelector("a"), partager=d.querySelector("footer button");
     img.alt=info.s?"Attestation de lecture de la sourate "+nomS(info.s)[0]:"Attestation de lecture complète du Coran";
     d.querySelector("details p").textContent=texte;
-    d.querySelector("header button").onclick=()=>d.close();
+    d.querySelector("header").classList.add("entete-retour");
+    const retour=lecture.retour(d.querySelector("header button"));
+    retour.parentElement.prepend(retour);
+    retour.onclick=()=>d.close();
     d.onclick=e=>{if(e.target===d||e.target===img)d.close()};
     d.onkeydown=e=>e.stopPropagation();
     d.onclose=()=>{if(lien.href)URL.revokeObjectURL(lien.href);d.remove()};
@@ -1131,4 +1134,69 @@
     actualiser();
     carte.appendChild(bouton);
   });
+})();
+
+// Retour commun aux écrans de détail. La position appartient à l'entrée d'historique.
+(() => {
+ const racine=new URL("../",document.currentScript.src);
+ const css=document.createElement("style");
+ css.textContent=`
+ html body :is(#bouton-retour,button,a).retour-acc{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  flex:none;box-sizing:border-box;min-height:42px;width:auto;height:auto;
+  margin:0;padding:8px 14px;border:1px solid var(--line);border-radius:99px;
+  background:var(--card);color:var(--red);text-decoration:none;
+  font:600 15px/1.45 Literata,Georgia,serif;cursor:pointer;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent
+ }
+ .retour-acc .arx{font:400 17px/1.45 Amiri,serif;margin:0;color:inherit}
+ .retour-acc svg{width:12px!important;height:16px!important;max-width:12px;margin:0!important;flex:none;pointer-events:none}
+ .retour-acc:focus:not(:focus-visible){outline:none}
+ .retour-acc:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+ .retour-acc:active{filter:brightness(1.2)}
+ html body>main>a.retour-acc{margin:0 0 6px}
+ html body>a.home.retour-acc{margin:calc(6px + env(safe-area-inset-top)) 0 2px max(14px,calc((100% - 692px)/2))}
+ .entete-retour{display:flex;gap:10px;align-items:center;flex-wrap:wrap;direction:ltr}
+ .entete-retour>strong,.entete-retour>b{flex:1;text-align:end;min-width:90px;overflow-wrap:anywhere}
+ @media(max-width:360px){html body :is(#bouton-retour,button,a).retour-acc{padding:7px 10px;gap:4px}}
+ `;
+ document.head.append(css);
+ lecture.retour=(b,fr="Retour",ar="رجوع")=>{
+  b.classList.add("retour-acc");b.dir="ltr";
+  b.innerHTML='<svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2 3 8l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="frx"></span><span class="arx" lang="ar"></span>';
+  b.children[1].textContent=fr;b.children[2].textContent=ar;
+  b.removeAttribute("aria-label");
+  return b;
+ };
+ const type=performance.getEntriesByType("navigation")[0]?.type;
+ const etat=history.state?.navigationLecture;
+ lecture.reprisePage=(type==="back_forward"||history.state?.actualiserLecture)&&etat?.url===location.href?etat:null;
+ if(history.state?.actualiserLecture)history.replaceState({...history.state,actualiserLecture:false},"");
+ const sauvegardes=[];
+ lecture.memoriserPage=fn=>sauvegardes.push(fn);
+ addEventListener("pagehide",()=>{
+  const souvenir={url:location.href,y:scrollY};
+  for(const fn of sauvegardes)Object.assign(souvenir,fn());
+  try{history.replaceState({...history.state,navigationLecture:souvenir},"")}catch{}
+ });
+ lecture.replacer=(y=lecture.reprisePage?.y)=>{
+  if(Number.isFinite(y))requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:y,behavior:"instant"})));
+ };
+ document.addEventListener("DOMContentLoaded",()=>{
+  const accueil=document.querySelector("a.retour-acc");
+  const lien=document.querySelector("body>a.home:not(.dlink)")||accueil||document.querySelector("a[data-retour-page]");
+  if(!lien)return;
+  const interne=document.referrer.startsWith(racine.href)&&history.length>1;
+  const precedent=interne?new URL(document.referrer):null;
+  const depuisAccueil=precedent&&[racine.pathname,racine.pathname+"index.html"].includes(precedent.pathname);
+  if(!interne||depuisAccueil)lecture.retour(lien,"Accueil","الرئيسية");
+  else lecture.retour(lien);
+  if(interne){
+   lien.href=precedent.href;
+   lien.addEventListener("click",e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+    e.preventDefault();history.back();
+   });
+  }
+ });
 })();

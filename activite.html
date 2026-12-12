@@ -125,7 +125,7 @@ function detail(j){const d=$("detail"),date=new Date(an,mois,j),k=cle(j),data=li
  const eqv=t=>{if(t<15||!MS.length)return "";let best=0;for(let i=0;i<114;i++)if(MS[i]<=t&&(!best||MS[i]>MS[best-1]))best=i+1;const kk=Math.floor(t/15),plus=best&&best!==112,nb=P[best]||{};
   return `<p class="eqv"><span class="frx">Ce jour-là : autant de mots que <b>${fr(kk)} fois Al-Ikhlâṣ</b> (15 mots)${plus?`, soit au moins toute la sourate <b>${esc(nb.fr||"")}</b> (${fr(MS[best-1])} mots)`:""}.</span><span class="arn" dir="rtl">في ذلك اليوم: ما يعادل قراءة سورة الإخلاص <b>${kk}</b> مرة${plus?`، أي ما لا يقل عن سورة <b>${esc(nb.ar||"")}</b> كاملة`:""}.</span></p>`};
  const blocMots=`<h3 class="hm">Mots lus <span class="arx">الكلمات المقروءة</span></h3><div class="chiffres"><div><b>${fr(mj)}</b><small>Ce jour-là<br><span class="arx">ذلك اليوم</span></small></div><div><b>${fr(m7)}</b><small>7 jours<br><span class="arx">٧ أيام</span></small></div><div><b>${fr(ML.t)}</b><small>Depuis le début<br><span class="arx">المجموع</span></small></div></div>${eqv(mj)}`;
- const titre=`<div class="tete"><h2 id="date-jour">${esc(date.toLocaleDateString("fr-CA",{day:"numeric",month:"long",year:"numeric"}))}</h2><button class="sx" type="button" aria-label="Fermer">×</button></div>`;
+ const titre=`<div class="tete entete-retour"><button type="button" class="revenir"></button><h2 id="date-jour">${esc(date.toLocaleDateString("fr-CA",{day:"numeric",month:"long",year:"numeric"}))}</h2></div>`;
  if(!t&&!mots&&!mj){const auj=k===cj(new Date());d.innerHTML=titre+`<div class="vide-jour"><p>${auj?"Pas encore de lecture aujourd’hui.":"Aucune lecture enregistrée ce jour-là."}<span class="arx">${auj?"لا قراءة اليوم بعد.":"لا قراءة مسجّلة في هذا اليوم."}</span></p><a class="lire" href="./">Lire aujourd’hui <span class="arx">اقرأ اليوم</span> ›</a></div>`;return}
  d.innerHTML=titre+`<p class="total">${t?t+" verset"+(t>1?"s":"")+" lu"+(t>1?"s":""):"Aucun verset lu."} · ${mots+(mots===1?" clic sur un mot":" clics sur des mots")}</p>`+blocMots+(rows?`<h3 class="hm">Sourates <span class="arx">السور</span> <small>· toucher pour reprendre</small></h3>`:"")+rows;
 }
@@ -143,13 +143,18 @@ fiche.addEventListener("touchend",e=>{
 fiche.addEventListener("close",()=>declencheur?.focus({preventScroll:true}));
 function dessiner(){const g=$("grille");g.innerHTML="";$("titre").textContent=new Date(an,mois,1).toLocaleDateString("fr-CA",{month:"long",year:"numeric"});["L","M","M","J","V","S","D"].forEach(n=>{let x=document.createElement("div");x.className="sem";x.textContent=n;g.appendChild(x)});let debut=(new Date(an,mois,1).getDay()+6)%7;for(let i=0;i<debut;i++){let x=document.createElement("div");x.className="vide";g.appendChild(x)}let max=new Date(an,mois+1,0).getDate(),hist=lire(),revisions=clicsParJour();const N=new Date(),estAuj=j=>an===N.getFullYear()&&mois===N.getMonth()&&j===N.getDate(),estFut=j=>new Date(an,mois,j)>N;
  let actifs=0,vmois=0;
- for(let j=1;j<=max;j++){let t=total(hist[cle(j)]),m=revisions[cle(j)]||0,b=document.createElement("button");if(t||m)actifs++;vmois+=t;b.className="jour"+(t||m?" actif":"")+(j===choisi?" choisi":"")+(estAuj(j)?" auj":"")+(estFut(j)?" fut":"");if(estFut(j))b.disabled=true;b.setAttribute("aria-label",j+" : "+t+(t===1?" verset lu, ":" versets lus, ")+m+(m===1?" clic sur un mot":" clics sur des mots"));if(t||m){let ic=document.createElement("span");ic.className="livre";ic.innerHTML=lecture.rubHizb;ic.setAttribute("aria-hidden","true");b.appendChild(ic)}else{b.textContent=j}b.setAttribute("aria-haspopup","dialog");b.onclick=()=>{choisi=j;g.querySelector(".choisi")?.classList.remove("choisi");b.classList.add("choisi");declencheur=b;detail(j);fiche.showModal();fiche.scrollTop=0};g.appendChild(b)}
+ for(let j=1;j<=max;j++){let t=total(hist[cle(j)]),m=revisions[cle(j)]||0,b=document.createElement("button");if(t||m)actifs++;vmois+=t;b.className="jour"+(t||m?" actif":"")+(j===choisi?" choisi":"")+(estAuj(j)?" auj":"")+(estFut(j)?" fut":"");if(estFut(j))b.disabled=true;b.setAttribute("aria-label",j+" : "+t+(t===1?" verset lu, ":" versets lus, ")+m+(m===1?" clic sur un mot":" clics sur des mots"));if(t||m){let ic=document.createElement("span");ic.className="livre";ic.innerHTML=lecture.rubHizb;ic.setAttribute("aria-hidden","true");b.appendChild(ic)}else{b.textContent=j}b.setAttribute("aria-haspopup","dialog");b.onclick=()=>{choisi=j;g.querySelector(".choisi")?.classList.remove("choisi");b.classList.add("choisi");declencheur=b;detail(j);lecture.retour(fiche.querySelector(".revenir"));fiche.showModal();fiche.scrollTop=0};g.appendChild(b)}
  const nomMois=new Date(an,mois,1).toLocaleDateString("fr-CA",{month:"long"});
  $("bilan-mois").innerHTML=actifs?`${actifs} jour${actifs>1?"s":""} de lecture en ${nomMois} · ${vmois} verset${vmois>1?"s":""} <span class="arx">أيام القراءة هذا الشهر</span>`:`<span class="arx">لا قراءة هذا الشهر</span> Aucune lecture en ${nomMois}`;
  $("suivant").disabled=an>N.getFullYear()||(an===N.getFullYear()&&mois>=N.getMonth());}
 $("precedent").onclick=()=>{mois--;if(mois<0){mois=11;an--}choisi=null;dessiner()};
 $("suivant").onclick=()=>{if($("suivant").disabled)return;mois++;if(mois>11){mois=0;an++}choisi=null;dessiner()};
+const etat=lecture.reprisePage;
+lecture.memoriserPage(()=>({an,mois,jour:fiche.open?choisi:null,position:fiche.scrollTop}));
+if(etat){an=etat.an;mois=etat.mois}
 dessiner();
+if(etat?.jour){$("grille").querySelectorAll(".jour")[etat.jour-1]?.click();fiche.scrollTop=etat.position}
+lecture.replacer();
 addEventListener("pageshow",e=>{if(e.persisted)dessiner()});
 })();
 </script></body></html>
