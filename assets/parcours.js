@@ -120,7 +120,7 @@
   const liste=lire("favoris",[]),i=liste.findIndex(f=>f.s===s&&f.v===v);
   if(i===-1)liste.unshift({s,v,a:carte.querySelector(".a").dataset.complet||carte.querySelector(".a").textContent,fr:carte.querySelector(".f").dataset.complet||carte.querySelector(".f").textContent,t:Date.now()});
   else liste.splice(i,1);
-  if(sauver("favoris",liste))coeur(b,i===-1);
+  if(sauver("favoris",liste))synchroniser();
  }
  function coeur(b,on){
   b.setAttribute("aria-pressed",on);b.textContent=on?"♥":"♡";
@@ -222,7 +222,7 @@
    pauseTimer();
    if(!unique||!versets||!items.length||vie.aborted)return;
    const contenu=zone.querySelector(".contenu-biface"),fin=index===items.length-1&&page>=pages.length-1;
-   const pause=zone.closest("details:not([open])")||!lectureAuto||contenu?.dataset.face!=="ar"||document.hidden||!visible||document.querySelector("dialog[open],.reg[open]");
+   const pause=zone.closest("details:not([open])")||!lectureAuto||contenu?.dataset.face!=="ar"||document.hidden||!visible||[...document.querySelectorAll("dialog[open],.reg[open]")].some(p=>!p.contains(zone));
    auto.innerHTML='<svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="'+(fin?"M4 4h12v12H4z":pause?"M5 2L18 10L5 18Z":"M4 3h4v14H4zM12 3h4v14h-4z")+'"/></svg>';auto.disabled=fin;
    auto.ariaLabel=fin?lib("Dernier verset","الآية الأخيرة"):pause?lib("Reprendre le défilement en arabe","متابعة القراءة"):lib("Suspendre le défilement","إيقاف مؤقت");
    if(pause||fin)return;

@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/couleurs.css">
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
-<script src="assets/parcours.js"></script>
+<script src="assets/parcours.js?v=themes2"></script>
 <script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -23,10 +23,6 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
 .onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
 h2{font-size:15px;font-weight:600;color:var(--mut);margin:18px 0 8px}
-.bt{display:flex;flex-wrap:wrap;gap:6px}
-.bt button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:13.5px Literata,serif;cursor:pointer;min-height:38px}
-.bt button small{color:var(--mut);margin-inline-start:4px}
-.bt button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--card);font-weight:600}.bt button[aria-pressed=true] small{color:inherit}
 .part{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
 .part>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
 .part>summary::-webkit-details-marker{display:none}
@@ -34,14 +30,8 @@ h2{font-size:15px;font-weight:600;color:var(--mut);margin:18px 0 8px}
 .part>summary small{color:var(--mut);font-size:13px}
 .part>summary::after{content:"›";color:var(--mut);transform:rotate(90deg);transition:transform .2s}
 .part:not([open])>summary::after{transform:none}
-.part .bt{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding:0 12px 12px}
-.part .bt button{border-radius:12px;text-align:start;display:flex;align-items:center;gap:6px;padding:9px 10px;font-size:14px}
-.part .bt button small{margin-inline-start:auto}
-.thc:not(:empty){padding:0 12px 12px}
-.tar{display:block;font:400 1.15em/1.5 Amiri,serif;color:var(--red);margin:2px 0 0;text-align:start}.bt small{white-space:nowrap}
+.tar{display:block;font:400 1.15em/1.5 Amiri,serif;color:var(--red);margin:2px 0 0;text-align:start}
 
-.tt{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:16px}
-.tt h3{margin:0;font-size:22px;flex:1}.tt button{border:0;background:none;color:var(--mut);font:14px Literata,serif;cursor:pointer}
 .cpt{color:var(--mut);font-size:14px;margin:4px 0 10px}
 details.reg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0 0 12px;font-size:14px}
 details.reg summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mut)}
@@ -76,13 +66,8 @@ details.so summary b{flex:1;font-weight:600;font-size:15px}details.so summary sm
 .onglets .plus-links a small{font-size:17px;color:var(--mut)}
 .onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
  
-.thc{scroll-margin-top:env(safe-area-inset-top,0px)}
-.thc .tt{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);padding:6px 0;align-items:center;border-bottom:1px solid var(--line);gap:4px}
-.tt h3{font-size:clamp(16px,4vw,20px);line-height:1.3;min-width:0;overflow-wrap:anywhere}
-.tt h3 .tar{font-size:20px;line-height:1.25}
 .phon{font-family:Georgia,serif;letter-spacing:-.035em}
-.tt button{min-width:44px;min-height:44px;color:var(--red);font:26px/1 Georgia,serif;border-radius:12px}
-.tt button:active,.mots button[aria-pressed=true]{background:var(--hi);border-color:var(--red);color:var(--red)}
+.mots button[aria-pressed=true]{background:var(--hi);border-color:var(--red);color:var(--red)}
 .mots button[aria-pressed=true] b{color:inherit}
 .filtres{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .filtres select,.filtres button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px Literata,serif;min-height:44px;padding:4px 10px;max-width:100%}
@@ -90,10 +75,46 @@ details.so summary b{flex:1;font-weight:600;font-size:15px}details.so summary sm
 .filtres button{color:var(--red);font:22px Amiri,serif;cursor:pointer}
 .thc .vs{overflow-wrap:anywhere}
 .thc .vs .a mark.cible{background:var(--hi);border-bottom:2px solid currentColor}
-.thc .vl{padding-bottom:8px}
 .thc .reg p{overflow-wrap:anywhere}
 .thc .plus[hidden]{display:none}
-@media(max-width:410px){.part .bt button{flex-wrap:wrap}.part .bt button>span:nth-child(2){flex:1;min-width:110px;overflow-wrap:anywhere}}
+.barre{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.barre i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .4s}
+.outils{display:flex;gap:8px;padding:0 12px 10px}
+.outils button{flex:1;border:1px solid var(--red);background:var(--red);color:var(--card);border-radius:12px;min-height:42px;font:600 14px Literata,serif;cursor:pointer}
+.outils button.s{background:none;color:var(--red)}
+.pn{display:flex;align-items:center;gap:10px;margin:0 16px 10px;font-size:13px;color:var(--mut)}
+.pn .barre{flex:1;margin:0}.pn .barre i{background:linear-gradient(90deg,#e2b13c,#9a6b14)}
+.outils button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;line-height:1.2;padding:4px 8px}
+.outils button svg{color:#f5d77a;flex:none}
+.outils .arx{font:15px Amiri,serif;opacity:.9;display:block;width:100%}.outils button:not(.s) .arx{color:var(--card)!important}.outils button{flex-direction:row}
+.outils button.liste.on{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.sous-themes{padding:0 10px 1px}
+.thc{scroll-margin-top:calc(env(safe-area-inset-top) + 8px);margin-bottom:12px}
+.thc>summary{position:sticky;top:env(safe-area-inset-top);z-index:4;border-radius:16px;align-items:baseline}
+.thc[open]>summary{background:var(--card);border-radius:16px 16px 0 0}
+.thc>summary h3{flex:1;min-width:0;overflow-wrap:anywhere;margin:0;font-size:18px;font-weight:600}
+.thc>summary .arx{display:block;margin:2px 0 0}
+.thc>summary small{white-space:nowrap;text-align:end}
+.thc .cpt{margin:0 14px 10px;font-size:13px}
+.choix-filtres>summary{font-size:13px;color:var(--mut);cursor:pointer;padding:2px 14px 12px}
+.thc .reg,.thc .filtres{margin:0 12px 10px}
+.thc .outils button:disabled{opacity:.5}
+.thc .vl{padding:0 8px}
+.thc .parcours-suite{margin:0 auto 12px}
+.thc .filtres select{min-width:0}
+html:has(#lecture-theme[open]){overflow:hidden}
+#lecture-theme{inset:0;margin:0;box-sizing:border-box;width:100%;height:100%;max-height:none;max-width:none;background:var(--bg);color:var(--ink);border:0;padding:calc(6px + env(safe-area-inset-top)) 12px calc(6px + env(safe-area-inset-bottom))}
+#lecture-theme[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
+#lecture-theme>*{width:100%;max-width:680px;min-width:0;margin:0 auto}
+#lecture-theme header{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:15px}
+#lecture-theme header button{background:none;border:0;color:var(--red);font:15px Literata,serif;min-height:44px;white-space:nowrap;cursor:pointer}
+#lecture-theme .parcours-bar{grid-row:3;justify-content:center;gap:8px}
+#lecture-theme .fleche{border:1px solid var(--line);min-height:44px;min-width:44px;background:var(--card)}
+#lecture-theme .parcours-cartes{grid-row:2;min-height:0;touch-action:pinch-zoom}
+#lecture-theme .vs.vc{height:100%;margin:0;overflow-wrap:anywhere}
+#lecture-theme .a{font-size:calc(clamp(26px,7.8vw,40px)*var(--tx,1))}
+#lecture-theme .f{font-size:clamp(17px,4.4vw,21px)}
+#lecture-theme mark.cible{background:var(--hi);border-bottom:2px solid currentColor}
+@media(max-width:360px){.sous-themes{padding-inline:5px}.thc>summary{gap:6px;padding-inline:10px}.thc .outils button{font-size:13px;padding-inline:3px}#lecture-theme .parcours-bar{gap:4px}}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html" aria-current="page">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
@@ -101,16 +122,26 @@ details.so summary b{flex:1;font-weight:600;font-size:15px}details.so summary sm
 
 <p class="note">Un verset apparaît dans un thème s'il contient un des mots retenus pour ce thème (touche « Comment ce thème est fait » pour voir lesquels). Les versets qui n'ont aucun de ces mots sont rattachés au passage où ils se trouvent (« suite du passage »), pour que chaque verset soit dans au moins un thème. Aucun verset n'est ajouté par interprétation.</p>
 </main>
+<dialog id="lecture-theme" aria-labelledby="nom-theme">
+<header><strong id="nom-theme"></strong><button type="button"><span class="frx">Fermer</span><span class="arn">إغلاق</span> ×</button></header>
+<section class="lecteur"></section>
+</dialog>
 <script src="sourates.js"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const titre=nom=>esc(nom).replace(/[ʿʾ]/g,'<span class="phon">$&</span>');
-let requete;
+let requete,courant;
+const lecteur=document.getElementById("lecture-theme");
+lecteur.querySelector("header button").onclick=()=>lecteur.close();
 function nettoyer(){
  requete?.abort();
-
- document.querySelectorAll(".thc").forEach(x=>x.replaceChildren());
+ if(lecteur.open)lecteur.close();
+ if(courant){
+  courant.open=false;
+  courant.querySelector(".resultats").replaceChildren();
+  courant=null;
+ }
 }
 function remonter(th,fluide=true){
  th.scrollIntoView({block:"start",behavior:fluide&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"instant"});
@@ -120,29 +151,39 @@ function lexeme(mot){
  return (mot||"").replace(/[۞۩]/gu,"").split(/\s+/u).filter(m=>/\p{L}/u.test(m)).join(" ");
 }
 fetch("themes/index.json").then(r=>r.json()).then(I=>{
- document.getElementById("liste").innerHTML=I.map(g=>`<details class="part"><summary><h2>${esc(g.g)}${g.ar?` <b class="tar">${esc(g.ar)}</b>`:""}</h2><small>${g.t.length} thème${g.t.length>1?"s":""} · ${g.n} versets</small></summary><div class="bt">${[...g.t].sort((x,y)=>y.n-x.n).map(t=>`<button data-t="${t.id}" aria-pressed="false"><span>${t.e}</span><span>${titre(t.nom)}${t.ar?` <b class="tar">${esc(t.ar)}</b>`:""}</span><small>${t.n} verset${t.n>1?"s":""}</small></button>`).join("")}</div><section class="thc"></section></details>`).join("");
+ const racine=document.getElementById("liste");
+ racine.innerHTML=I.map(g=>`<details class="part categorie"><summary><h2>${esc(g.g)}${g.ar?` <b class="tar">${esc(g.ar)}</b>`:""}</h2><small>${g.t.length} thème${g.t.length>1?"s":""} · ${g.n} versets</small></summary>
+ <div class="sous-themes">${[...g.t].sort((x,y)=>y.n-x.n).map(t=>`<details class="part thc" data-t="${esc(t.id)}"><summary><h3><span class="frx">${titre(t.nom)}</span><span class="arx" lang="ar">${esc(t.ar||"")}</span></h3><small>${t.n} verset${t.n>1?"s":""}</small></summary><div class="resultats"></div></details>`).join("")}</div></details>`).join("");
+ racine.addEventListener("toggle",e=>{
+  const th=e.target;
+  if(th.matches(".categorie")&&!th.open&&th.contains(courant))fermer();
+  if(!th.matches(".thc"))return;
+  if(th.open&&courant!==th)ouvrir(th.dataset.t);
+  else if(!th.open&&courant===th){fermer();if(th.getBoundingClientRect().top<0)remonter(th,false)}
+ },true);
  if(location.hash.length>1)ouvrir(location.hash.slice(1),false);
 });
 addEventListener("hashchange",()=>{
  if(location.hash)ouvrir(location.hash.slice(1));
  else fermer();
 });
-function ouvrir(id,scroll=true){
- const bb=[...document.querySelectorAll(".bt button")].find(b=>b.dataset.t===id);
- if(!bb)return;
+function fermer(){
+ const id=courant?.dataset.t;
  nettoyer();
- document.querySelectorAll(".bt button").forEach(b=>b.setAttribute("aria-pressed",b===bb));
- const part=bb.closest(".part"),th=part.querySelector(".thc");
- part.open=true;
+ if(location.hash!=="#"+id)return;
+ history.replaceState(null,"",location.pathname+location.search);
+}
+function ouvrir(id,scroll=true){
+ const th=[...document.querySelectorAll(".thc")].find(x=>x.dataset.t===id);
+ if(!th||courant===th)return;
+ nettoyer();
+ courant=th;
+ th.closest(".categorie").open=true;
+ th.open=true;
  const controle=requete=new AbortController();
  history.replaceState(null,"","#"+id);
- th.innerHTML='<div class="tt"><h3 tabindex="-1"></h3><button id="haut" aria-label="Retour en haut" hidden>↑</button><button id="ferme" aria-label="Fermer le thème" title="Fermer">×</button></div><div class="resultats"><p class="cpt">Chargement…</p></div>';
- const h=th.querySelector("h3"),zone=th.querySelector(".resultats"),haut=th.querySelector("#haut");
- h.append(bb.children[0].cloneNode(true)," ",bb.children[1].cloneNode(true));
- haut.onclick=()=>remonter(th,false);
- const suivre=()=>{haut.hidden=th.getBoundingClientRect().top > -innerHeight*.65};
- addEventListener("scroll",suivre,{passive:true,signal:controle.signal});
- h.focus({preventScroll:true});
+ const zone=th.querySelector(".resultats");
+ zone.innerHTML='<p class="cpt" role="status">Chargement…</p>';
  remonter(th,scroll);
  fetch("themes/"+id+".json",{signal:controle.signal}).then(r=>r.json()).then(t=>{
   if(controle.signal.aborted)return;
@@ -155,25 +196,55 @@ function ouvrir(id,scroll=true){
   const mots=[...formes].sort((a,b)=>b[1]-a[1]);
   const numeros=[...new Set(t.v.map(x=>x[0]))].sort((a,b)=>a-b);
   const reg=t.regle.map(r=>r.t==="racine"?`mots de la racine ${r.r.map(x=>[...x].join(" ")).join(" ou ")}${r.sens?" dont le sens contient « "+esc(r.sens.replace(/\|/g," » ou « "))+" »":""}${r.exclu?" (sauf « "+esc(r.exclu.replace(/\|/g," », « "))+" »)":""}`:r.t==="couleur"?"mots de la couleur « "+esc((self.COULEURS&&COULEURS[r.c]?COULEURS[r.c].nom:r.c))+" » du site":r.t==="douaa"?"les appels directs à Allah : رَبَّنَا « ô notre Seigneur » et رَبِّ « ô mon Seigneur » quand ils interpellent Allah (pas « le Seigneur de… »), اللَّهُمَّ, ٱهْدِنَا (1:6), et les récits où quelqu'un « invoque » ou « appelle son Seigneur » (دَعَا / نَادَىٰ رَبَّهُۥ). Ce sont tous les appels à Allah que le Coran rapporte, y compris ceux des gens du Feu ou d'Iblîs":r.t==="lettres"?"les lettres isolées qui ouvrent 29 sourates (الم، المص، الر، المر، كهيعص، طه، طسم، طس، يس، ص، حم، عسق، ق، ن)":r.t==="sens"?"les mots dont le sens contient « "+esc(r.m.replace(/\\\(|\\\)|\?/g,"").replace(/\|/g," » ou « "))+" »":"le nom propre « "+esc(r.m.replace(/\\b/g,"").replace(/\|/g," » ou « "))+" »").join(" ; ");
-  zone.innerHTML=`<p class="cpt" role="status"></p>
+  zone.innerHTML=`<div class="pn"><div class="barre"><i></i></div><span class="pt"></span></div>
+  <div class="outils"><button type="button" class="lire"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" transform="rotate(8 13.5 11.5)"/><rect x="4" y="4.5" width="13" height="17" rx="2.5"/></svg> Lire en cartes <span class="arx">قراءة بالبطاقات</span></button><button type="button" class="s liste" aria-expanded="false">Liste des versets <span class="arx">قائمة الآيات</span></button></div>
+  <details class="choix-filtres"><summary><span class="frx">Filtres et critères</span><span class="arn">التصفية والمعايير</span></summary>
   <details class="reg"><summary>Comment ce thème est fait</summary><p>Sont retenus : ${reg}.</p>${t.suite?`<p>${t.suite} verset${t.suite>1?"s":""} marqué${t.suite>1?"s":""} « suite du passage » ne contien${t.suite>1?"nent":"t"} aucun de ces mots : ${t.suite>1?"ils sont":"il est"} rattaché${t.suite>1?"s":""} au verset précédent de la même sourate (ou au suivant s'il ouvre la sourate), pour que chaque verset du Coran soit dans au moins un thème.</p>`:""}<p>${mots.length} forme${mots.length>1?"s":""} distincte${mots.length>1?"s":""} · occurrences par forme</p><div class="mots">${mots.map(([mot,n],i)=>`<button type="button" data-forme="${i}" aria-pressed="false"><b dir="rtl" lang="ar">${esc(mot)}</b>×${n}</button>`).join("")}</div></details>
   <div class="filtres"><select aria-label="Filtrer par sourate"><option value="">Toutes les sourates</option>${numeros.map(n=>`<option value="${n}">${n}. ${esc(P[n].fr)} · ${esc(P[n].ar)}</option>`).join("")}</select><button type="button" hidden aria-label="Retirer le filtre de forme"></button></div>
-  <div class="vl"></div>`;
+  </details>
+  <p class="cpt" role="status" hidden></p>
+  <div class="vl" hidden></div>`;
   const liste=[...t.v].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let vl=th.querySelector(".vl");
   const select=th.querySelector("select"),actif=th.querySelector(".filtres button"),regles=th.querySelector(".reg");
-  let L,arreter,forme="";
+  let L,arreter,forme="",finCartes;
+  const lire=zone.querySelector(".lire"),bouton=zone.querySelector(".liste");
   const carte=x=>`<div class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><button type="button" class="ouvrir-extrait"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")}</span><span class="tg r"><span class="frx">Verset ${x[1]}</span><span class="dx"> · </span><b class="arx">آية<span class="arn"> ${x[1]}</span></b></span>${x[5]?'<i class="su">suite du passage</i>':""}</button>${boutonVerset()}<button type="button" class="favori-extrait"></button><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[x[0]]?.ar||"")}</span></span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${Parcours.mots(x[3],esc).map((w,i)=>x[2].includes(i)?(forme&&lexeme(x[3][i])===forme?'<mark class="cible">':"<mark>")+w+"</mark>":w).join(" ")}</span><span class="f">${esc(x[4])}</span></span></div>`;
+  function parcours(cible,modeFixe){
+   return Parcours.parcours(cible,{nom:"themes",modeFixe,position:"theme-"+id+(forme||select.value?"-filtre-"+select.value+"-"+forme:""),
+    versets:true,items:L,identifiant:x=>x[0]+":"+x[1],signal:controle.signal,
+    dessiner:groupe=>cible.insertAdjacentHTML("beforeend",groupe.map(carte).join(""))});
+  }
+  function afficherListe(visible){
+   arreter?.();
+   const cible=vl.cloneNode(false);vl.replaceWith(cible);vl=cible;
+   vl.hidden=!visible;
+   bouton.classList.toggle("on",visible);
+   bouton.setAttribute("aria-expanded",String(visible));
+   if(visible)arreter=parcours(vl,"liste");
+  }
+  bouton.onclick=()=>afficherListe(vl.hidden);
+  lire.onclick=()=>{
+   regles.open=false;
+   lecteur.querySelector("strong").textContent=th.querySelector(document.documentElement.dataset.langue==="ar"?"h3 .arx":"h3 .frx").textContent;
+   const cadre=document.createElement("section");cadre.className="lecteur";
+   lecteur.querySelector(".lecteur").replaceWith(cadre);
+   lecteur.showModal();
+   finCartes=parcours(cadre,"cartes");
+   lecteur.onclose=()=>{finCartes?.();cadre.replaceChildren();
+   };
+  };
   function filtrer(retour=true){
    L=liste.filter(x=>(!select.value||x[0]===+select.value)&&(!forme||parVerset.get(x).has(forme)));
    const n=new Set(L.map(x=>x[0])).size;
+   zone.querySelector(".cpt").hidden=!forme&&!select.value;
    zone.querySelector(".cpt").textContent=L.length?L.length+" verset"+(L.length>1?"s":"")+" dans "+n+" sourate"+(n>1?"s":""):"Aucun verset pour ces filtres.";
    actif.hidden=!forme;actif.textContent=forme+" ×";
    zone.querySelectorAll("[data-forme]").forEach(b=>b.setAttribute("aria-pressed",forme===mots[b.dataset.forme][0]));
-   arreter?.();
-   const cible=vl.cloneNode(false);vl.replaceWith(cible);vl=cible;
-   arreter=Parcours.parcours(vl,{nom:"themes",position:"theme-"+id+(forme||select.value?"-filtre-"+select.value+"-"+forme:""),
-    versets:true,items:L,identifiant:x=>x[0]+":"+x[1],signal:controle.signal,
-    dessiner:groupe=>vl.insertAdjacentHTML("beforeend",groupe.map(carte).join(""))});
+   const lus=L.filter(x=>lecture.lu(x[0],x[1])).length;
+   zone.querySelector(".pn i").style.width=(L.length?100*lus/L.length:0)+"%";
+   zone.querySelector(".pt").textContent=lus+" / "+L.length+(L.length>1?" lus":" lu");
+   lire.disabled=bouton.disabled=!L.length;
+   afficherListe(!vl.hidden&&L.length>0);
    if(retour){regles.open=false;remonter(th)}
   }
   select.onchange=()=>filtrer();
@@ -187,10 +258,7 @@ function ouvrir(id,scroll=true){
  }).catch(()=>{if(!controle.signal.aborted)zone.innerHTML='<p class="cpt">Impossible de charger le thème.</p>'});
 }
 document.addEventListener("click",e=>{
- const b=e.target.closest(".bt button");if(b){if(b.getAttribute("aria-pressed")==="true"){fermer()}else ouvrir(b.dataset.t);return}
- if(e.target.closest("#ferme")){fermer();return}
  const v=e.target.closest(".vs");if(v&&!e.target.closest(".ouvrir-extrait")){v.querySelector(".tourner-extrait").click();return}if(v){const s=+v.dataset.s;lecture.ouvrir(s,+v.dataset.v,P[s].page+(s===1?"#lire":""))}
 });
-function fermer(){const pb=document.querySelector('.bt button[aria-pressed="true"]');nettoyer();history.replaceState(null,"","themes.html");document.querySelectorAll(".bt button").forEach(b=>b.setAttribute("aria-pressed","false"));if(pb){pb.focus({preventScroll:true});pb.scrollIntoView({block:"center"})}}
 </script>
 </body></html>
