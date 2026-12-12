@@ -139,7 +139,7 @@
   const mesures=lire("defilement-mesures",[]).filter(n=>n>=.2&&n<=2).slice(-10);
   return (mesures.reduce((a,b)=>a+b,0)+Math.max(0,5-mesures.length)*.6)/Math.max(5,mesures.length)+Math.min(1,Math.max(0,+lire("defilement-marge",0)||0));
  }
- function parcours(zone,{nom,items,identifiant,dessiner,versets=false,position=nom,signal,commun=null}){
+ function parcours(zone,{nom,items,identifiant,dessiner,versets=false,position=nom,signal,modeFixe=null}){
   const controle=new AbortController(), vie=controle.signal;
   const arreter=()=>controle.abort();
   if(signal)signal.addEventListener("abort",arreter,{once:true});
@@ -148,8 +148,8 @@
   bar.innerHTML=`<div class="modes"><button>${lib("Cartes","بطاقات")}</button><button>${lib("Liste","قائمة")}</button></div><button class="auto" hidden></button><button class="fleche" aria-label="${lib("Précédent","السابق")}">‹</button><output aria-live="polite"></output><button class="fleche" aria-label="${lib("Suivant","التالي")}">›</button>`;
   zone.before(bar);zone.after(suite);suite.className="parcours-suite";suite.textContent=lib("Voir plus","المزيد");
   const [cartes,liste,auto,avant,apres]=bar.querySelectorAll("button");
-  const mode=commun?"vue-favoris":"vue-"+nom,cle="position-"+position;
-  const sauvee=lire(cle);let unique=lire(mode,commun?lire("vue-favoris-versets",lire("vue-favoris-sourates","cartes")):"cartes")!=="liste",index=Math.max(0,items.findIndex(x=>identifiant(x)===sauvee)),k=0;
+  const mode="vue-"+nom,cle="position-"+position;
+  const sauvee=lire(cle);let unique=(modeFixe||lire(mode,"cartes"))!=="liste",index=Math.max(0,items.findIndex(x=>identifiant(x)===sauvee)),k=0;
   let lectureAuto=versets&&parametre("defilement-adaptatif")==="oui",timer,visible=false;
   function pauseTimer(){clearTimeout(timer)}
   const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.6;programmer()},{threshold:[0,.6]});
@@ -255,21 +255,11 @@
    }
    if(index+n<0||index+n>=items.length)return;
    index+=n;sauver(cle,identifiant(items[index]));afficher(n<0);
-   if(!commun&&bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"center",behavior:"instant"});
+   if(!modeFixe&&bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"center",behavior:"instant"});
   }
-  if(commun){
+  if(modeFixe){
    bar.querySelector(".modes").remove();
-   commun.parentElement.querySelector(versets?"#titre-versets":"#titre-sourates").append(bar);
-   const options=commun.querySelectorAll("button");
-   function appliquer(valeur){
-    unique=valeur==="cartes";
-    options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===valeur)));
-   }
-   appliquer(unique?"cartes":"liste");
-   commun.addEventListener("click",e=>{
-    const choix=e.target.closest("[data-mode]");if(!choix)return;
-    appliquer(choix.dataset.mode);sauver(mode,choix.dataset.mode);afficher();
-   },{signal:vie});
+   if(!unique)bar.remove();
   }else{
    cartes.onclick=()=>{unique=true;sauver(mode,"cartes");afficher()};
    liste.onclick=()=>{unique=false;sauver(mode,"liste");afficher()};
