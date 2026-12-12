@@ -76,7 +76,7 @@ main{padding-block:clamp(12px,3dvh,28px) 4px}
 <p id="position-nom" class="rev-note" aria-live="polite"></p>
 <button type="button" id="carte-nom" class="rev-carte" aria-pressed="false">
 <span id="nom-arabe" class="rev-ar" lang="ar" dir="rtl"></span>
-<span id="nom-sens" class="rev-fr" hidden></span>
+<span id="nom-sens" class="rev-fr"></span>
 </button>
 <p><a id="nom-verset" class="rev-ref" href="./"></a></p>
 <div class="rev-navigation">
@@ -94,7 +94,9 @@ main{padding-block:clamp(12px,3dvh,28px) 4px}
   const $ = id => document.getElementById(id);
   const carte = $("carte-nom"), sens = $("nom-sens"), lien = $("nom-verset");
   const precedent = $("nom-precedent"), suivant = $("nom-suivant");
-  let index = 0, depart = null, glisse = false;
+  let index = 0;
+  const arabeNom = $("nom-arabe");
+  const presenter = carteRevision(carte,avancer);
   function afficher() {
     const [arabe, francais, reference] = noms[index];
     const [sourate, verset] = reference.split(":").map(Number);
@@ -103,9 +105,7 @@ main{padding-block:clamp(12px,3dvh,28px) 4px}
     $("nom-arabe").textContent = arabe;
     $("nom-arabe").toggleAttribute("data-allah", index === 0);
     sens.textContent = francais;
-    sens.hidden = true;
-    carte.setAttribute("aria-pressed", "false");
-    carte.setAttribute("aria-label", arabe + " · Afficher ou masquer le sens");
+    presenter(arabeNom,sens);
     lien.textContent = (chapitre?.fr || "Sourate " + sourate) + " · " + reference;
     lien.href = chapitre ? chapitre.page + (sourate === 1 ? "#lire" : "") : "https://quranenc.com/fr/browse/french_hameedullah/" + sourate + "#" + verset;
     lien.onclick = chapitre ? event => {
@@ -121,33 +121,6 @@ main{padding-block:clamp(12px,3dvh,28px) 4px}
     index = prochain;
     afficher();
   }
-  carte.addEventListener("click", () => {
-    if (glisse) { glisse = false; return; }
-    sens.hidden = !sens.hidden;
-    carte.setAttribute("aria-pressed", String(!sens.hidden));
-  });
-  carte.addEventListener("touchstart", event => {
-    const doigt = event.touches.length === 1 ? event.touches[0] : null;
-    depart = doigt ? { x: doigt.clientX, y: doigt.clientY } : null;
-    glisse = false;
-  }, { passive: true });
-  carte.addEventListener("touchcancel", () => { depart = null; });
-  carte.addEventListener("touchend", event => {
-    const doigt = event.changedTouches[0], origine = depart;
-    depart = null;
-    if (!origine || !doigt) return;
-    const dx = doigt.clientX - origine.x, dy = doigt.clientY - origine.y;
-    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-    event.preventDefault();
-    glisse = true;
-    avancer(dx > 0 ? 1 : -1);
-    setTimeout(() => { glisse = false; }, 400);
-  }, { passive: false });
-  carte.addEventListener("keydown", event => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    event.preventDefault();
-    avancer(event.key === "ArrowRight" ? 1 : -1);
-  });
   precedent.onclick = () => avancer(-1);
   suivant.onclick = () => avancer(1);
   afficher();
