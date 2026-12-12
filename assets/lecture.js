@@ -124,8 +124,8 @@
     #felic.fsour .piste div{height:100%;min-width:2px;background:#dfbb53;border-radius:8px}
     #felic.fsour button{margin:0;font-size:15px;padding:6px;line-height:1.4}
     #felic.fsour .suite-fin{color:#201705;background:#e4bf57;border:0}
-    #felic.fsour .liens-fin{display:flex;align-items:center;margin-top:3px}
-    #felic.fsour .liens-fin button{flex:1;background:none;border:0;font-size:13px;font-weight:500;color:#dbc489}
+    #felic.fsour .liens-fin{display:flex;align-items:stretch;gap:10px;margin-top:14px}
+    #felic.fsour .liens-fin button{flex:1;background:none;border:1px solid #564520;border-radius:12px;min-height:52px;padding:8px 6px;font-size:13px;font-weight:500;color:#dbc489}
     #felic.fsour button:focus-visible{outline:2px solid #ffe59b;outline-offset:1px}
     ` +
 
