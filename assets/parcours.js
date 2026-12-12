@@ -1,5 +1,10 @@
 // Parcours commun aux favoris et aux sous-thèmes.
 (() => {
+ if(!window.Classement){
+  const script=document.createElement("script");
+  script.src=new URL("collections.js",document.currentScript.src).href;
+  document.head.append(script);
+ }
  const lire=(k,d=null)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
  const sauver=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
  const parametre=cle=>{try{return localStorage.getItem(cle)}catch{return null}};

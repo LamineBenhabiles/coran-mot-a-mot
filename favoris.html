@@ -8,7 +8,8 @@
 <script src="assets/carte-sourate.js"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
-<script src="assets/parcours.js?v=favfixe1"></script>
+<script src="assets/collections.js"></script>
+<script src="assets/parcours.js?v=collections1"></script>
 <script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -86,44 +87,53 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .fv.nonlu{opacity:1;filter:none}
 
 .part{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -22px #20150766}
-.part>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
-.part>summary::-webkit-details-marker{display:none}
-.part>summary h2{margin:0;flex:1;line-height:1.5}
-.part>summary .arx{display:block;margin:2px 0 0;line-height:1.45}
-.part>summary .arx{text-align:start;direction:inherit}.part>summary small{color:var(--mut);font-size:13px;text-align:end}
-.part>summary::after{content:"›";color:var(--mut);transform:rotate(90deg)}
-.part:not([open])>summary::after{transform:none}
-.espace-fav{padding:0 10px 10px}
-.espace-fav .parcours-bar{justify-content:center;gap:14px;margin:0}
-.fermer-lecture{display:none}
-html:has(#versets[open] .vf.parcours-cartes){overflow:hidden}
-#versets[open]:has(.parcours-cartes) .espace-fav{
- position:fixed;inset:0;z-index:30;box-sizing:border-box;height:100vh;height:100dvh;
- background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;
- padding:env(safe-area-inset-top) 12px calc(5px + env(safe-area-inset-bottom));gap:6px;touch-action:manipulation
-}
-#versets[open]:has(.parcours-cartes) .espace-fav>*{max-width:680px;width:100%;margin:0 auto;min-width:0}
-#versets[open]:has(.parcours-cartes) .fermer-lecture{display:flex;align-items:center;justify-content:space-between;min-height:42px;color:var(--red);background:none;border:0;cursor:pointer;font:15px Literata,serif}
-.fermer-lecture b{font:25px Georgia,serif}
-#versets:has(.parcours-cartes) .parcours-bar{grid-row:3}
+#vues{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px;gap:3px;margin-bottom:10px}
+#vues button{flex:1;min-height:40px;background:none;border:0;border-radius:10px;color:var(--mut);font:600 14px Literata,serif;cursor:pointer}
+#vues button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
+#vues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#vues button{min-width:0;padding:0 2px;font-size:clamp(12px,3.45vw,14px)}
+
+#vues .arn{font:19px Amiri,serif}
+#versets{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:5px;height:max(335px,calc(100dvh - 205px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#versets .parcours-bar{grid-row:3;margin:0;justify-content:center}
 #versets .vf.parcours-cartes{grid-row:2;min-height:0;touch-action:pinch-zoom}
+#liste button{cursor:pointer}
+#liste .ranger{display:flex;justify-content:space-between;gap:6px;align-items:center}
+#liste .ranger button{font:13px Literata,serif;color:var(--red);background:none;border:none;padding:6px 0;min-height:36px}
+#liste .ranger [data-classer]{border:1px solid var(--line);border-radius:10px;padding:5px 10px}
+#liste .groupe{display:flex;align-items:center;text-align:start;gap:12px;width:100%;font:600 17px Literata,serif;padding:17px;color:var(--red)}
+.groupe small{margin-inline-start:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+.groupe span,.retour-groupe{overflow-wrap:anywhere}
+#liste .retour-groupe{background:none;border:0;color:var(--red);font:600 15px Literata,serif;text-align:start;min-height:38px;overflow:auto;max-height:64px}
+#liste .nouveau{justify-content:center;color:var(--card);background:var(--red);font-size:15px;padding:12px}
+#liste h2{font:600 16px Literata,serif;color:var(--red);margin:16px 0 8px}
+#liste .sfav .nonlu .cumul{opacity:1}
+#liste .sfav .nonlu{opacity:.7}
+#liste .statut{color:var(--mut);font-size:13px}
 #versets .vf.parcours-cartes .fv{height:100%;margin:0;padding:12px 15px}
 #versets .parcours-cartes .a{font-size:calc(clamp(27px,7.8vw,40px)*var(--tx,1));line-height:2}
 #versets .parcours-cartes .f{font-size:clamp(17px,4.4vw,21px)}
 #versets .parcours-bar{gap:clamp(4px,2vw,12px)}
 #versets .parcours-bar .fleche{min-width:44px;min-height:46px;border:1px solid var(--line);background:var(--card)}
+#versets .parcours-bar .etape:not([hidden]){border-inline-start:1px solid var(--line);padding-inline-start:7px}
+@media(max-width:365px){#versets .parcours-bar{gap:6px}#versets .parcours-bar .fleche{min-width:37px}#versets .parcours-bar .auto{min-width:28px}#versets .parcours-bar output{font-size:11px}}
+#versets .parcours-bar .etape:not([hidden]){border-inline-start:1px solid var(--line);padding-inline-start:7px}
 @media(max-height:500px){
- #versets[open]:has(.parcours-cartes) .espace-fav{gap:2px}
+ #versets{gap:2px}
  #versets .vf.parcours-cartes .fv{padding:3px 10px}
- #versets .parcours-cartes .h{display:flex;flex-wrap:nowrap;gap:6px}
+
  #versets .parcours-cartes .a{font-size:23px;line-height:1.85}
  #versets .parcours-cartes .l{min-height:27px}
 }
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-current="page">Favoris<small>المفضلة</small></a></div></details></nav>
+<div id="vues" role="group" aria-label="Favoris">
+<button data-vue="versets"><span class="frx">Versets</span><span class="arn">الآيات</span></button>
+<button data-vue="sourates"><span class="frx">Sourates</span><span class="arn">السور</span></button>
+<button data-vue="collections"><span class="frx">Collections</span><span class="arn">المجموعات</span></button>
+</div>
 <div id="liste"></div>
-<p class="note"><span class="frx">Touche le cœur en bas à droite d’un verset ou l’étoile d’une sourate pour l’ajouter aux favoris.</span><span class="arn" dir="rtl">اضغط على القلب أسفل يمين الآية أو على نجمة السورة لإضافتها إلى المفضلة.</span></p>
 </main>
 <script src="sourates.js"></script>
 <script>
@@ -142,16 +152,6 @@ function versetDuJour(){
  const [s,v,,ws,fr]=jours[((j*37)%jours.length+jours.length)%jours.length];
  return {s,v,a:ws.join(" "),fr,jour:true,date:j};
 }
-function volet(id,fr,ar,n,contenu,ouvert){
- const unite=id==="versets"?"verset":"sourate";
- return `<details class="part" id="${id}" ${ouvert?"open":""}>
-  <summary><h2 class="hs"><span class="frx">${fr}</span><span class="arx" lang="ar">${ar}</span></h2>
-  <small>${n}<span class="frx"> ${unite}${n>1?"s":""}</span></small></summary>
-  <div class="espace-fav">
-   ${id==="versets"?'<button class="fermer-lecture"><span class="frx">‹ Favoris</span><span class="arn">المفضلة</span><b>×</b></button>':""}
-   ${contenu}
-  </div></details>`;
-}
 function verset(f,A){
  const lu=luV(A,f.s,f.v),titre=f.favori?"Retirer des favoris":"Ajouter aux favoris";
  return `<div data-s="${f.s}" data-v="${f.v}" class="fv${lu?" luj":" nonlu"}${f.jour?" jour":""}">
@@ -162,11 +162,11 @@ function verset(f,A){
   </div>
   ${lu?ETQ:""}
   <div class="contenu-biface" data-face="${faceVerset()}"><div class="a" lang="ar" dir="rtl">${Parcours.mots((f.a||"").split(/\s+/),esc).join(" ")}</div><div class="f">${esc(f.fr||"")}</div></div>
-  <button class="l" data-lire>Lire dans la sourate ›</button></div>`;
+  <div class="ranger"><button class="l" data-lire>${lib("Lire dans la sourate ›","قراءة في السورة")}</button><button data-classer>${lib("Classer","تصنيف")}</button></div></div>`;
 }
-function badges(){
+function badges(liste){
  const lectures=lecture.lectures();
- const liste=document.querySelector(".sfav");
+
  if(!liste)return;
  liste.querySelectorAll(".s").forEach(carte=>{
   const n=carte.querySelector("[data-fs]").dataset.fs;
@@ -187,62 +187,116 @@ function badges(){
   badge.setAttribute("aria-label",libelle);
  });
 }
-let cycle;
-function aff(){
- const ouverts=new Set([...document.querySelectorAll("#liste details[open]")].map(d=>d.id));
- cycle?.abort();cycle=new AbortController();
- const signal=cycle.signal,A=auj(),el=document.getElementById("liste"),jour=versetDuJour();
- const favoris=get(),meme=f=>jour&&f.s===jour.s&&f.v===jour.v;
- const L=favoris.filter(f=>!meme(f)).map(f=>({...f,favori:true}));
- if(jour){
-  L.unshift({...jour,favori:favoris.some(meme)});
-  try{
-   if(localStorage.getItem("jour-favoris")!==String(jour.date)){
-    localStorage.setItem("position-favoris-versets",JSON.stringify("jour"));
-    localStorage.setItem("jour-favoris",String(jour.date));
-   }
-  }catch{}
+const lib=Classement.langue,el=document.getElementById("liste");
+const vue=()=>["sourates","collections"].includes(location.hash.slice(1))?location.hash.slice(1):"versets";
+let cycle,selection=null;
+function naviguer(id,groupe=null){
+ selection=groupe;
+ history.replaceState(history.state,"","#"+id);
+ aff();window.scrollTo(0,0);
+}
+document.getElementById("vues").onclick=e=>{
+ const b=e.target.closest("[data-vue]");
+ if(b)naviguer(b.dataset.vue);
+};
+addEventListener("hashchange",()=>{selection=null;aff()});
+document.addEventListener("classement-modifie",()=>{if(vue()==="collections")aff()});
+function sourates(signal){
+ const lectures=lecture.lectures(),total=n=>Number(lectures[n]?.c)||0;
+ const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>total(b)-total(a)||a-b);
+ if(!S.length){el.textContent=lib("Ajoute une sourate avec son étoile.","أضف سورة بالضغط على النجمة");return}
+ const groupes=[[],[],[]];
+ for(const n of S){
+  let enCours=false;
+  if(!total(n))for(let v=1;v<=P[n].versets;v++)if(lecture.lu(n,v)){enCours=true;break}
+  groupes[total(n)?2:enCours?1:0].push(n);
  }
- const avecS=getS().some(n=>P[n]);
- el.innerHTML=volet("sourates","Sourates favorites","السور المفضلة",getS().length,avecS?'<div class="sfav"></div>':'<p class="vide">Aucune sourate en favori.</p>',ouverts.has("sourates"))
-  +volet("versets","Versets favoris","الآيات المفضلة",L.length,L.length?'<section class="vf"></section>':'<p class="vide">Aucun verset en favori.</p>',ouverts.has("versets"));
- const panneau=el.querySelector("#versets"),retour=el.querySelector(".fermer-lecture");
- retour.onclick=()=>{panneau.open=false;panneau.querySelector("summary").focus({preventScroll:true})};
- panneau.ontoggle=()=>{if(panneau.open&&retour.offsetWidth)retour.focus({preventScroll:true})};
- document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&retour.offsetWidth&&!document.querySelector("dialog[open]"))retour.click();
- },{signal});
- const zone=el.querySelector(".sfav");
- if(zone){
-  const lectures=lecture.lectures(),total=n=>Number(lectures[n]?.c)||0;
-  const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>Number(total(a)>0)-Number(total(b)>0)||total(b)-total(a)||a-b);
-  Parcours.parcours(zone,{modeFixe:"liste",nom:"favoris-sourates",items:S,identifiant:n=>n,signal,dessiner:groupe=>{
-   zone.insertAdjacentHTML("beforeend",groupe.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join(""));badges();
+ groupes.forEach((items,i)=>{
+  if(!items.length)return;
+  const titre=document.createElement("h2"),zone=document.createElement("div");
+  titre.textContent=[lib("À lire","للقراءة"),lib("En cours","قيد القراءة"),lib("Déjà lues","تمت قراءتها")][i]+" · "+items.length;
+  zone.className="sfav";el.append(titre,zone);
+  Parcours.parcours(zone,{modeFixe:"liste",nom:"favoris-sourates",items,identifiant:n=>n,signal,dessiner:groupe=>{
+   zone.insertAdjacentHTML("beforeend",groupe.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join(""));badges(zone);
   }});
+ });
+}
+function collections(data){
+ for(const g of data.groupes){
+  const b=document.createElement("button"),n=g.ids.length;
+  b.className="part groupe";
+  b.innerHTML=`<span>${esc(Classement.nom(g))}</span><small>${n} ${lib(n>1?"versets":"verset","آيات")}</small>›`;
+  b.onclick=()=>naviguer("collections",g.id);el.append(b);
  }
- if(L.length){
-  const vf=el.querySelector(".vf");
-  Parcours.parcours(vf,{modeFixe:"cartes",nom:"favoris-versets",versets:true,items:L,signal,identifiant:f=>f.jour?"jour":f.s+":"+f.v,
-   dessiner:groupe=>vf.insertAdjacentHTML("beforeend",groupe.map(f=>verset(f,A)).join(""))});
+ const ajout=document.createElement("button");
+ ajout.className="part groupe nouveau";ajout.textContent=lib("+ Nouvelle collection","+ مجموعة جديدة");
+ ajout.onclick=()=>Classement.ouvrir();el.append(ajout);
+ const info=document.createElement("p");info.className="note";
+ info.textContent=lib("Pour classer un verset, maintiens son cœur appuyé ou touche « Classer ». Retirer le cœur conserve le verset dans ses collections.","اضغط مطولًا على القلب أو اختر «تصنيف». تبقى الآية في مجموعاتها عند إزالتها من المفضلة.");
+ el.append(info);
+}
+function aff(){
+ cycle?.abort();cycle=new AbortController();
+ const signal=cycle.signal,onglet=vue();
+ for(const b of document.querySelectorAll("#vues button"))b.setAttribute("aria-pressed",b.dataset.vue===onglet);
+ el.replaceChildren();
+ if(onglet==="sourates")return sourates(signal);
+ const favoris=get(),A=auj();
+ let L,nom="favoris-versets",retour;
+ if(onglet==="collections"){
+  const data=Classement.lire(),g=data.groupes.find(x=>x.id===selection);
+  if(!g)return collections(data);
+  nom="collection-"+g.id;
+  retour=document.createElement("button");retour.className="retour-groupe";
+  retour.textContent="‹ "+Classement.nom(g);retour.onclick=()=>naviguer("collections");
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]"))retour.click()},{signal});
+  const coeurs=new Set(favoris.map(f=>f.s+":"+f.v));
+  L=g.ids.filter(id=>data.textes[id]).map(id=>({...data.textes[id],favori:coeurs.has(id)}));
+ }else{
+  const jour=versetDuJour(),meme=f=>jour&&f.s===jour.s&&f.v===jour.v;
+  L=favoris.filter(f=>!meme(f)).map(f=>({...f,favori:true}));
+  if(jour){
+   L.unshift({...jour,favori:favoris.some(meme)});
+   try{
+    if(localStorage.getItem("jour-favoris")!==String(jour.date)){
+     localStorage.setItem("position-favoris-versets",JSON.stringify("jour"));
+     localStorage.setItem("jour-favoris",String(jour.date));
+    }
+   }catch{}
+  }
  }
+ if(!L.length){
+  if(retour)el.append(retour);
+  const p=document.createElement("p");p.className="note";
+  p.textContent=retour?lib("Touche « Classer » sur un verset pour l’ajouter à cette collection.","اختر «تصنيف» لإضافة آية إلى هذه المجموعة."):lib("Aucun verset en favori.","لا توجد آيات مفضلة.");
+  el.append(p);
+  if(retour){const b=document.createElement("button");b.className="part groupe nouveau";b.textContent=lib("Voir les versets","عرض الآيات");b.onclick=()=>naviguer("versets");el.append(b)}
+  return;
+ }
+ const cadre=document.createElement("div"),vf=document.createElement("section");
+ cadre.id="versets";vf.className="vf";if(retour)cadre.append(retour);cadre.append(vf);el.append(cadre);
+ Parcours.parcours(vf,{modeFixe:"cartes",nom,versets:true,items:L,signal,identifiant:f=>f.jour?"jour":f.s+":"+f.v,
+  dessiner:groupe=>vf.insertAdjacentHTML("beforeend",groupe.map(f=>verset(f,A)).join(""))});
 }
 aff();
 addEventListener("pageshow",e=>{if(e.persisted)aff()});
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden&&jours.length&&String(versetDuJour().date)!==localStorage.getItem("jour-favoris"))aff();
 });
-addEventListener("storage",e=>{if(["lectures-sourates","sourates-fav","favoris"].includes(e.key))aff()});
-fetch("annonces/jour.json").then(r=>r.json()).then(L=>{jours=L;aff()}).catch(()=>{});
+addEventListener("storage",e=>{if(["lectures-sourates","sourates-fav","favoris",Classement.cle].includes(e.key))aff()});
+fetch("annonces/jour.json").then(r=>r.json()).then(L=>{jours=L;if(vue()==="versets")aff()}).catch(()=>{});
 document.addEventListener("click",e=>{
  const fs=e.target.closest("[data-fs]");if(fs){e.preventDefault();const n=+fs.dataset.fs;try{localStorage.setItem("sourates-fav",JSON.stringify(getS().filter(x=>+x!==n)))}catch(_){}aff();return}
  const fv=e.target.closest(".vf .fv");
  if(fv&&!e.target.closest("button")){fv.querySelector(".tourner-extrait").click();return}
  if(!fv)return;
  const s=+fv.dataset.s,v=+fv.dataset.v;
+ if(e.target.closest("[data-classer]")){Classement.ouvrir(Classement.extrait(fv));return}
  if(e.target.closest("[data-coeur]")){
   const L=get(),i=L.findIndex(f=>f.s===s&&f.v===v);
   if(i>=0)L.splice(i,1);
-  else L.unshift({s,v,a:fv.querySelector(".a").dataset.complet||fv.querySelector(".a").textContent,fr:fv.querySelector(".f").dataset.complet||fv.querySelector(".f").textContent,t:Date.now()});
+
+  else L.unshift({...Classement.extrait(fv),t:Date.now()});
   try{localStorage.setItem("favoris",JSON.stringify(L))}catch{return}
   if(fv.classList.contains("jour"))localStorage.setItem("position-favoris-versets",JSON.stringify("jour"));
   aff();return;

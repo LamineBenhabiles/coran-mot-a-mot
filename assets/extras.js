@@ -3,6 +3,11 @@
 (function () {
   var get = function (k, d) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? d : x; } catch (e) { return d; } };
   var set = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+ if(!window.Classement){
+  const script=document.createElement("script");
+  script.src=new URL("collections.js",document.currentScript.src).href;
+  document.head.append(script);
+ }
   var S = 0, V = 0;
   self.LU = function (v) { try { return !!S && lecture.lu(S, v); } catch (e) { return false; } };
   // mesure réelle : le morceau d'arabe tient-il sur la carte sans descendre ?
@@ -308,13 +313,14 @@
     suivant.addEventListener("click", avancer, true);
     document.getElementById("prev")?.addEventListener("click", reculer, true);
     document.addEventListener("keydown", e => {
+      if (document.getElementById("classer")) return;
       if (e.key === "ArrowLeft") avancer();
       if (e.key === "ArrowRight") reculer();
     }, true);
     const flip = document.getElementById("flip");
     const traduction = () => flip?.classList.contains("inv") === true;
     const bloque = () => traduction() || document.hidden || document.body.classList.contains("dec") ||
-      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#son[aria-pressed=true]");
+      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#classer,#son[aria-pressed=true]");
     function programmer() {
       clearTimeout(minuterie);
       mesurer();
@@ -350,6 +356,8 @@
       return true;
     };
     bouton.onclick = e => { e.stopPropagation(); basculerDefilement(); };
+    document.getElementById("coeur")?.addEventListener("pointerdown",()=>{clearTimeout(minuterie);mesurer()});
+    for(const ev of ["pointerup","pointercancel"])document.getElementById("coeur")?.addEventListener(ev,()=>setTimeout(programmer,0));
     if (flip) new MutationObserver(programmer).observe(flip, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(programmer).observe(ar, { childList: true });
     const fiche = document.getElementById("sheet");
@@ -360,7 +368,7 @@
     new MutationObserver(changements => {
       for (const changement of changements) {
         const elements = [...changement.addedNodes, ...changement.removedNodes];
-        if (elements.some(element => element.matches?.("#felic,#sajda,#bravo"))) {
+        if (elements.some(element => element.matches?.("#felic,#sajda,#bravo,#classer"))) {
           programmer();
           break;
         }
@@ -435,6 +443,10 @@
     if (!c) return;
     var b = document.createElement("button"); b.id = "coeur"; b.type = "button"; b.textContent = "♡";
     b.addEventListener("click", function (e) { e.stopPropagation(); basculer(); });
+    b.addEventListener("classer-verset",()=>{
+      const x=D.find(y=>y.n===V);
+      if(x)Classement.ouvrir({s:S,v:V,a:x.w.map(w=>w.a).join(" "),fr:x.fr});
+    });
     c.appendChild(b); majCoeur();
     var pg = document.createElement("button"); pg.id = "partage"; pg.type = "button"; pg.title = "Partager le verset"; pg.setAttribute("aria-label", "Partager le verset");
     pg.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
