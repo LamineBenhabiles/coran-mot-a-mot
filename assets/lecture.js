@@ -776,8 +776,12 @@
       body > .raccourcis-accueil > #raccourci-favoris{color:var(--or,#d4af37)}
       body > .raccourcis-accueil > #raccourci-noms{color:var(--or,#d9b65a)}
       body > .raccourcis-accueil .ic-allah{display:block;height:22px;font:700 14.5px/26px Amiri,serif;overflow:visible}
-      body > #reglages.reglages-haut{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:7;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;padding:0}
+      body:not(:has(.entete-accueil)) main > h1:not(.compact){font-size:15px!important;color:var(--mut);font-weight:600;display:flex!important;justify-content:space-between;align-items:center;gap:8px;padding-inline-end:44px;margin:0 0 8px!important;min-height:40px;line-height:1.2}
+      body:not(:has(.entete-accueil)) main > h1:not(.compact) span{display:inline!important;font-size:18px!important;margin:0!important;text-align:end}
+      body:not(:has(.entete-accueil)) main{padding-top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+      body > #reglages.reglages-haut{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:12px;z-index:7;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;padding:0}
       body > #reglages.reglages-haut .lib{display:none}
+      body:has(.entete-accueil) > #reglages.reglages-haut{top:calc(env(safe-area-inset-top,0px) + 34px)}
       body > #reglages.reglages-haut:focus-visible{outline:2px solid currentColor}
       body > .raccourcis-accueil > :is(a,button) > svg{width:22px;height:22px;flex:none}
       body > .raccourcis-accueil .lib{font:10.5px/1.1 Literata,Georgia,serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
