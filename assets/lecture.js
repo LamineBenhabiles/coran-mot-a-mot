@@ -633,19 +633,88 @@
     .ref:has(.tourner-extrait){align-items:center}
     .contenu-biface{display:block;cursor:pointer}
     .contenu-biface[data-face="fr"] > :first-child,.contenu-biface[data-face="ar"] > :last-child{display:none!important}
-    .vs .ouvrir-extrait{background:none;border:none;font:inherit;color:inherit;padding:0;cursor:pointer;text-align:start;flex:1}
+    .ex .ouvrir-extrait,.vs .ouvrir-extrait{background:none;border:none;font:inherit;color:inherit;padding:0;cursor:pointer;text-align:start;flex:1}
     @media(prefers-reduced-motion:no-preference){
       .contenu-biface.change > *{animation:face-verset .28s ease-out}
       @keyframes face-verset{from{transform:perspective(600px) rotateY(80deg);opacity:.3}to{transform:none;opacity:1}}
     }
   `;
   document.head.appendChild(style);
+  const revisionStyle = document.createElement("style");
+  revisionStyle.textContent = `
+    #revision .rev-carte, #cartes .cf{position:relative;box-sizing:border-box;width:100%;touch-action:pan-y;perspective:1100px;color:var(--ink);font-family:inherit}
+    #revision .rev-carte{margin:8px 0;min-height:clamp(160px,calc(100dvh - 405px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),310px);padding:30px 10px}
+    .rev-carte .plateau,.cf .plateau{width:100%;display:grid;grid-template-columns:minmax(0,1fr);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,.2,.2,1)}
+    [aria-pressed=true]>.plateau{transform:rotateY(180deg)}
+    .plateau>[data-cote]{grid-area:1/1;align-self:center;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow-wrap:anywhere}
+    .plateau>[data-cote=fr]{transform:rotateY(180deg)}
+    .plateau>[aria-hidden=true]{pointer-events:none}
+    .repere-retour{position:absolute;bottom:8px;left:10px;display:flex;color:var(--red);pointer-events:none}
+    #revision .rev-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #revision .rev-navigation button{min-height:44px;padding:7px 3px}
+    #revision button:disabled{opacity:.45;cursor:default}
+    #revision .rev-note,#revision .rev-ref{text-align:center;display:block;margin:6px 0}
+    #revision .rev-ar{color:var(--or,var(--red))}
+    #revision .rev-fr{font:600 18px/1.5 Literata,Georgia,serif}
+    #cartes .cf{min-height:0;overflow-y:auto;font-size:16px}
+    @media(prefers-reduced-motion:reduce){.rev-carte .plateau,.cf .plateau{transition:none}}
+  `;
+  document.head.appendChild(revisionStyle);
+  window.navigationCarte = (carte, avancer) => {
+    let origine = null;
+    carte.addEventListener("touchstart",e=>{
+      origine = e.touches.length===1 ? e.touches[0] : null;
+    },{passive:true});
+    carte.addEventListener("touchcancel",()=>{origine=null});
+    carte.addEventListener("touchend",e=>{
+      const debut=origine, fin=e.changedTouches[0];
+      origine=null;
+      if(!debut || !fin || e.touches.length) return;
+      const dx=fin.clientX-debut.clientX, dy=fin.clientY-debut.clientY;
+      if(Math.abs(dx)<45 || Math.abs(dx)<Math.abs(dy)*1.3) return;
+      e.preventDefault();
+      avancer(dx>0?1:-1);
+    },{passive:false});
+    carte.addEventListener("keydown",e=>{
+      if(e.key==="ArrowRight" || e.key==="ArrowLeft"){
+        e.preventDefault();
+        avancer(e.key==="ArrowRight"?1:-1);
+      }
+    });
+  };
+  window.carteRevision = (carte, avancer) => {
+    if(avancer) navigationCarte(carte,avancer);
+    function face(fr){
+      carte.setAttribute("aria-pressed",String(fr));
+      carte.querySelector('[data-cote="ar"]').setAttribute("aria-hidden",String(fr));
+      carte.querySelector('[data-cote="fr"]').setAttribute("aria-hidden",String(!fr));
+    }
+    carte.addEventListener("click",()=>{
+      if(carte.querySelector(".plateau")) face(carte.getAttribute("aria-pressed")!=="true");
+    });
+    return (ar,fr)=>{
+      const plateau=document.createElement("span");
+      plateau.className="plateau";
+      for(const [lang,element] of [["ar",ar],["fr",fr]]){
+        element.dataset.cote=lang;
+        element.lang=lang;
+        element.dir=lang==="ar"?"rtl":"ltr";
+        plateau.appendChild(element);
+      }
+      const signe=document.createElement("span");
+      signe.setAttribute("aria-hidden","true");
+      signe.className="repere-retour";
+      signe.innerHTML=icone;
+      carte.replaceChildren(plateau,signe);
+      face(!!self.frDabord?.());
+    };
+  };
   window.boutonVerset = () => '<button type="button" class="tourner-extrait" aria-label="Retourner le verset" title="Retourner le verset" aria-pressed="'+!!self.frDabord?.()+'">'+icone+'</button>';
   window.faceVerset = () => self.frDabord?.() ? 'fr' : 'ar';
   document.addEventListener("click", e => {
     const cible = e.target.closest(".tourner-extrait,.contenu-biface");
     if (!cible) return;
-    const bloc = cible.closest(".fv,.vs") || cible.parentElement.parentElement;
+    const bloc = cible.closest(".fv,.vs,.ex,.carte") || cible.parentElement.parentElement;
     const contenu = bloc.querySelector(".contenu-biface");
     const bouton = bloc.querySelector(".tourner-extrait");
     if (!contenu || !bouton) return;
