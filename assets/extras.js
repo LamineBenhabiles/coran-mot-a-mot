@@ -211,7 +211,7 @@
         else { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }
       }, "image/png");
     };
-    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('64px "Amiri Quran"'), document.fonts.load('38px Literata')]).then(fin, fin); else fin();
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('64px "Amiri Quran"', 'قرآن ۩'), document.fonts.load('38px Literata')]).then(fin, fin); else fin();
   }
   
 
