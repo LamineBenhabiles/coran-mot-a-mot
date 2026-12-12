@@ -145,6 +145,33 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
 .onglets .plus-links a small{font-size:17px;color:var(--mut)}
 .onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main{padding-top:16px}
+.entete-accueil h1{font-size:clamp(19px,5vw,23px);display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:14px}
+.entete-accueil h1 span{margin:0;font-size:24px;line-height:1.35}
+#reprise,#bilan,.debut-juz{display:block;width:100%;color:var(--ink);font:inherit;text-decoration:none;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+#reprise{padding:13px 16px 16px;text-align:start;border-color:var(--or,var(--red));background:linear-gradient(115deg,color-mix(in srgb,var(--red) 10%,transparent),transparent),var(--card)}
+#reprise span,.debut-juz{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#reprise .action{font-size:13px;color:var(--red);font-weight:600}
+#reprise .action::after,.debut-juz::after{content:"›";font:24px/1 Georgia,serif}
+#reprise .nom{font-size:20px;line-height:1.35;margin:2px 0;flex-wrap:wrap}
+#reprise [lang=ar]{font:26px/1.35 Amiri,serif;color:var(--red)}
+#reprise .position,.debut-juz small{font-size:13px;color:var(--mut)}
+#reprise .piste{display:block;height:5px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
+#reprise .piste i{display:block;height:100%;background:var(--red);border-radius:6px}
+#bilan{display:grid;grid-template-columns:repeat(3,1fr);padding:11px 0;text-align:center;margin:10px 0 4px}
+#bilan span+span{border-inline-start:1px solid var(--line)}
+#bilan b{display:block;color:var(--red);font-size:19px}
+#bilan small{display:block;font-size:clamp(11px,3vw,13px);color:var(--mut);padding:0 3px}
+#khatm{margin:0 0 10px;min-height:40px;font-size:13px}
+#vues{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px;gap:3px;margin-bottom:10px}
+#vues button{flex:1;min-height:40px;background:none;border:0;border-radius:10px;color:var(--mut);font:600 14px Literata,serif;cursor:pointer}
+#vues button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
+#surahSearchMeta:empty{display:none}
+#surahSearch:focus-within{border-color:var(--red)}
+#parts>ul{padding:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.debut-juz{padding:12px 15px;text-align:start}
+.debut-juz span{flex:1}.debut-juz small{display:block}.debut-juz strong{color:var(--red);font-size:14px}
+#infos{font-size:13px;color:var(--mut);margin-top:16px}#infos summary{cursor:pointer;padding:10px 0}#infos .note{margin:6px 0}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <header class="entete-accueil">
@@ -155,7 +182,7 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <a id="raccourci-noms" href="noms-allah.html" aria-label="Les noms d’Allah" title="Les noms d’Allah"><span lang="ar" dir="rtl" aria-hidden="true">الله</span></a>
 </div>
 </header>
-<nav class="onglets" aria-label="Navigation principale"><a class="on" href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="noms-allah.html">Noms d’Allah<small lang="ar">أسماء الله الحسنى</small></a></div></details></nav>
+
 <div class="top"><button id="ccOn" type="button">🎨 Couleurs</button><button id="theme" type="button"></button><button id="rep" type="button"></button><button id="frd" type="button">🇫🇷 Français d'abord</button><span class="tx"><button id="txm" type="button" aria-label="Texte arabe plus petit">A−</button><b id="txv"></b><button id="txp" type="button" aria-label="Texte arabe plus grand">A+</button></span></div>
 <div id="rgScrim"></div>
 <div id="rg" role="dialog" aria-label="Réglages"><div class="poig"></div>
@@ -184,13 +211,20 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 <div class="lg" data-b="frd" role="switch"><span>🇫🇷 Français d'abord <b class="arx">الفرنسية أولًا</b><small>La carte commence par la traduction</small></span><i class="sw"></i></div>
 <h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
 </div>
-<a id="khatm" href="khatm.html" aria-label="Terminer le Coran"></a>
-<div id="surahSearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="surahQuery" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Rechercher une sourate : nom, arabe, numéro…" aria-label="Rechercher une sourate"><button id="surahClear" type="button" aria-label="Effacer la recherche" hidden>×</button></div><p id="surahSearchMeta" aria-live="polite">114 sourates</p><p id="surahEmpty" role="status">Aucune sourate trouvée. Essayez un autre nom ou numéro.</p><div id="parts"></div>
+<button type="button" id="reprise"></button>
+<a href="activite.html" id="bilan"></a>
+<a id="khatm" href="khatm.html"></a>
+<div id="vues" role="group" aria-label="Afficher les sourates">
+<button type="button" data-vue="categories" aria-pressed="true">Catégories</button>
+<button type="button" data-vue="sourates" aria-pressed="false">Sourates</button>
+<button type="button" data-vue="juz" aria-pressed="false">Juz’</button>
+</div>
+<div id="surahSearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="surahQuery" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nom ou numéro de sourate" aria-label="Rechercher une sourate"><button id="surahClear" type="button" aria-label="Effacer la recherche" hidden>×</button></div><p id="surahSearchMeta" aria-live="polite">114 sourates</p><p id="surahEmpty" role="status">Aucune sourate trouvée. Essayez un autre nom ou numéro.</p><div id="parts"></div>
 <button id="inst">Installer sur l'écran d'accueil</button>
-<p class="note">La traduction française des versets est celle de Muhammad Hamidullah, accessible sur <a href="https://quranenc.com/fr/browse/french_hameedullah">QuranEnc</a>.</p>
+<details id="infos"><summary>Sources et méthode</summary><p class="note">La traduction française des versets est celle de Muhammad Hamidullah, accessible sur <a href="https://quranenc.com/fr/browse/french_hameedullah">QuranEnc</a>.</p>
 <p class="note">La traduction mot à mot est en cours de relecture. Les racines et les explications grammaticales aident à comprendre le sens des mots dans leur contexte.</p>
 <p class="note">Les sourates sont réparties en quatre groupes pour faciliter la lecture. Cette répartition s’inspire des catégories traditionnelles et adapte leurs limites à la structure du site.</p>
-</main>
+</details></main>
 <script src="sourates.js"></script>
 <script src="assets/decouverte.js"></script>
 <script>
@@ -212,23 +246,74 @@ const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const nom=n=>CHAPITRES[n-1][1];
 
 
-// Khatm : une petite ligne ; la page khatm.html montre la vue complète.
-(()=>{const K=document.getElementById("khatm");const maj=()=>{let jf=0;for(let j=1;j<=30;j++)if(lecture.fini(lecture.juz(j)))jf++;
- K.innerHTML=`<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="5" y="5" width="14" height="14" rx="1" transform="rotate(45 12 12)"/></g><circle cx="12" cy="12" r="3" fill="none" stroke="var(--bg)" stroke-width="1.3"/></svg><span><b>${jf}</b> / 30 <span class="frx">juz’</span> <span class="arx">جزءًا</span></span><span>·</span><span><i class="hc" style="--p:100%"></i> <b class="cr">${lecture.totalCoeurs()}</b></span><span class="va">›</span>`;
- };const progressionAffichee=lecture.lus();maj();addEventListener("pageshow",e=>{if(e.persisted&&progressionAffichee!==lecture.lus())location.reload();else maj()})})();
-document.getElementById("parts").innerHTML=
+function accueil(){
+ const dernier=lecture.dernier();
+ const reprise=dernier && DISPO[dernier.s] && dernier.v>=1 && dernier.v<=CHAPITRES[dernier.s-1][3];
+ const s=reprise?dernier.s:1,v=reprise?dernier.v:1,chap=DISPO[s],nb=CHAPITRES[s-1][3];
+ const pc=reprise?Math.round(100*v/nb):0;
+ const bouton=document.getElementById("reprise");
+ bouton.innerHTML=`<span class="action">${reprise?"Reprendre ma lecture":"Commencer ma lecture"}</span>
+ <span class="nom"><b>${chap.fr}</b><b lang="ar" dir="rtl">${chap.ar}</b></span>
+ <span class="position">Verset ${v} sur ${nb}<b>${pc} %</b></span>
+ <span class="piste" aria-hidden="true"><i style="width:${pc}%"></i></span>`;
+ bouton.onclick=()=>entrer(s,v);
+ let mots=0;
+ try{const historique=JSON.parse(localStorage.getItem("mots-consultes"));if(Array.isArray(historique))mots=historique.length}catch{}
+ const lu=lecture.lus(),pourcent=100*lu/lecture.total;
+ const texte=lu && pourcent<0.1?"&lt; 0,1":(pourcent<10?Math.floor(pourcent*10)/10:Math.floor(pourcent)).toLocaleString("fr-CA");
+ document.getElementById("bilan").innerHTML=`<span><b>${texte} %</b><small>Coran lu</small></span><span><b>${lecture.totalCoeurs()}</b><small>Cœurs</small></span><span><b>${mots}</b><small>Mots consultés</small></span>`;
+ let finis=0;
+ for(let j=1;j<=30;j++)if(lecture.fini(lecture.juz(j)))finis++;
+ document.getElementById("khatm").textContent="Terminer le Coran · "+finis+" / 30 juz’ ›";
+}
+accueil();
+const categories=()=>
  part("L'Ouverture <span class=\"par\">الفاتحة</span>","La Fâtiha, qui ouvre le Livre.",[1],false)+
  PARTIES.map((p,i)=>part(`${i+1}. ${p.titre} <span class="par">${p.ar}</span>`,`De ${nom(p.de)} (${p.de}) à ${nom(p.a)} (${p.a}).${p.desc?" "+p.desc:""}`,range(p.de,p.a),false)).join("");
 // Recherche instantanée des sourates.
 (()=>{
  const input=document.getElementById("surahQuery"),clear=document.getElementById("surahClear"),meta=document.getElementById("surahSearchMeta"),empty=document.getElementById("surahEmpty"),root=document.getElementById("parts");
  const nomsFr="L Ouverture|La Vache|La Famille d Imran|Les Femmes|La Table servie|Les Bestiaux|Les Murailles|Le Butin|Le Repentir|Jonas|Hud|Joseph|Le Tonnerre|Abraham|Al Hijr|Les Abeilles|Le Voyage nocturne|La Caverne|Marie|Ta Ha|Les Prophetes|Le Pelerinage|Les Croyants|La Lumiere|Le Discernement|Les Poetes|Les Fourmis|Le Recit|L Araignee|Les Romains|Luqman|La Prosternation|Les Coalises|Saba|Le Createur|Ya Sin|Les Ranges|Sad|Les Groupes|Le Pardonneur|Les Versets detailles|La Consultation|L Ornement|La Fumee|L Agenouillee|Les Dunes|Muhammad|La Victoire|Les Appartements|Qaf|Qui eparpillent|Le Mont|L Etoile|La Lune|Le Tout Misericordieux|L Evenement|Le Fer|La Discussion|L Exode|L Eprouvee|Le Rang|Le Vendredi|Les Hypocrites|La Grande Perte|Le Divorce|L Interdiction|La Royaute|La Plume|Celle qui montre la verite|Les Voies d ascension|Noe|Les Djinns|L Enveloppe|Le Revêtu d un manteau|La Resurrection|L Homme|Les Envoyes|La Nouvelle|Les Arracheurs|Il s est renfrogne|L Obscurcissement|La Rupture|Les Fraudeurs|La Dechirure|Les Constellations|L Astre nocturne|Le Tres Haut|L Enveloppante|L Aube|La Cite|Le Soleil|La Nuit|Le Jour montant|Le Deploiement|Le Figuier|L Adherence|La Destinee|La Preuve|Le Seisme|Les Coursiers|Le Fracas|La Course aux richesses|Le Temps|Le Calomniateur|L Elephant|Quraysh|L Ustensile|L Abondance|Les Mecreants|Le Secours|Les Fibres|Le Culte pur|L Aube naissante|Les Hommes".split("|");
- const norm=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/[’‘`-]/g,"").replace(/[^a-z0-9\u0600-\u06ff]/g,"");
+ const norm=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/[’‘`'ʿ-]/g,"").replace(/[^a-z0-9\u0600-\u06ff]/g,"");
  const idx=SOURATES.map((d,i)=>({n:d.n,terms:[d.fr,CHAPITRES[i][1],d.ar,nomsFr[i]||"",String(d.n)].map(norm)}));
- let previous=null;
- const run=()=>{const q=norm(input.value.trim()),sections=[...root.querySelectorAll("details.part")];clear.hidden=!q;if(q&&!previous)previous=sections.map(x=>x.open);let count=0;
- sections.forEach((section,i)=>{const lis=[...section.querySelectorAll("li[data-n]")];let found=0;lis.forEach(li=>{const n=+li.dataset.n,e=idx[n-1],ok=!q||(/^\d+$/.test(q)?String(n)===String(parseInt(q,10)):e.terms.some(t=>t.includes(q)));li.hidden=!ok;if(ok)found++;});section.hidden=!!q&&!found;if(q&&found)section.open=true;if(!q&&previous)section.open=previous[i];count+=found;});
- meta.textContent=q?(count+" sourate"+(count>1?"s":"")+" trouvee"+(count>1?"s":"")):(SOURATES.length+" sourates");empty.classList.toggle("on",!!q&&!count);if(!q)previous=null;};
+ let vue="categories";
+ const boutons=[...document.querySelectorAll("#vues button")];
+ try{const v=localStorage.getItem("accueil-vue");if(boutons.some(b=>b.dataset.vue===v))vue=v}catch{}
+ if(new URLSearchParams(location.search).has("sourate"))vue="categories";
+ const liste=nums=>"<ul>"+nums.map(tile).join("")+"</ul>";
+ const juz=()=>"<ul>"+range(1,30).map(j=>{
+   const [s,v]=lecture.RUB[(j-1)*8],portion=lecture.juz(j);
+   return `<li><button type="button" class="debut-juz" data-juz="${j}"><span><b>Juz’ ${j}</b><small>${DISPO[s].fr} · verset ${v}</small></span><strong>${lecture.pct(portion)} %</strong></button></li>`;
+ }).join("")+"</ul>";
+ function run(){
+   const q=norm(input.value.trim().replace(/[٠-٩۰-۹]/g,x=>String(x.charCodeAt(0)%16)));
+   clear.hidden=!input.value;
+   boutons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vue===vue)));
+   meta.textContent="";
+   empty.classList.remove("on");
+   if(q){
+     const nums=idx.filter(e=>/^\d+$/.test(q)?e.n===Number(q):e.terms.some(t=>t.includes(q))).map(e=>e.n);
+     root.innerHTML=liste(nums);
+     meta.textContent=nums.length?nums.length+(nums.length===1?" sourate trouvée":" sourates trouvées"):"";
+     empty.classList.toggle("on",!nums.length);
+   }else root.innerHTML=vue==="categories"?categories():vue==="sourates"?liste(range(1,114)):juz();
+ }
+ boutons.forEach(b=>b.onclick=()=>{
+   vue=b.dataset.vue;input.value="";
+   try{localStorage.setItem("accueil-vue",vue)}catch{}
+   run();
+ });
+ root.addEventListener("click",e=>{
+   const b=e.target.closest("[data-juz]");
+   if(b)entrer(...lecture.RUB[(Number(b.dataset.juz)-1)*8]);
+ });
+ run();
+ const progression=lecture.lus();
+ addEventListener("pageshow",e=>{
+   if(e.persisted && progression!==lecture.lus()){location.reload();return}
+   accueil();
+ });
+ addEventListener("storage",e=>{if(["mots-consultes","dernier","lus"].includes(e.key))accueil()});
  input.addEventListener("input",run);clear.addEventListener("click",()=>{input.value="";run();input.focus();});input.addEventListener("keydown",e=>{if(e.key==="Escape"){input.value="";run();}});
 })();
 
