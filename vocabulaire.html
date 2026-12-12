@@ -86,35 +86,41 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a class="on" href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
-<section id="revision" aria-label="Réviser les mots consultés"><h2>Réviser mes mots <span class="arx">مراجعة الكلمات</span></h2><p class="rev-note">Retrouve ici les mots dont tu as ouvert la signification pendant ta lecture. Touche directement le mot pour afficher ou masquer son sens.</p><div id="rev-contenu"><p class="rev-note">Aucun mot consulté pour le moment. Pendant la lecture, touche un mot arabe pour découvrir son sens : il apparaîtra ici.</p></div></section>
+<section id="revision" aria-label="Réviser les mots consultés"><h2>Réviser mes mots <span class="arx">مراجعة الكلمات</span></h2><div id="rev-contenu"><p class="rev-note">Aucun mot consulté pour le moment. Pendant la lecture, touche un mot arabe pour découvrir son sens : il apparaîtra ici.</p></div></section>
 <div class="jauge"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
 <div id="niv"></div>
 <p class="note">Comptage fait sur les 77 429 mots du texte du site (quran.com). Un mot compte pour sa racine : connaître قول, c'est reconnaître قال, يقول, قل, قولوا… Les « petits mots » sont les mots sans racine les plus fréquents (de, dans, ceux qui…). Le sens donné est celui du mot à mot du site. Touche « Je connais » sur un mot ou entraîne-toi avec les cartes : la jauge suit tes progrès, sur ce téléphone seulement.</p>
 </main>
-<div id="cartes" hidden><div class="ch"><b id="cn"></b><span id="cpos"></span><button id="cfin">Fermer ×</button></div><div class="cf" id="cf"></div><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
+<div id="cartes" hidden><div class="ch"><b id="cn"></b><span id="cpos"></span><button id="cfin">Fermer ×</button></div><button type="button" class="cf" id="cf"></button><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
 <script src="sourates.js"></script>
 <script>
 (function(){
  const zone=document.getElementById("rev-contenu");
  let liste=[];try{liste=JSON.parse(localStorage.getItem("mots-consultes")||"[]");if(!Array.isArray(liste))liste=[]}catch(e){}
  if(!liste.length)return;
- let i=0,visible=false;
- const ech=x=>String(x||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let i=0;
+ zone.innerHTML='<p class="rev-note" aria-live="polite"></p><button type="button" class="rev-carte"></button><span class="rev-ref"></span><div class="rev-navigation"><button type="button">‹ Précédent</button><button type="button">Suivant ›</button></div>';
+ const carte=zone.querySelector(".rev-carte");
+ const [precedent,suivant]=zone.querySelectorAll(".rev-navigation button");
+ const presenter=carteRevision(carte,avancer);
  function dessiner(){
-  const x=liste[i];if(!x){zone.innerHTML='<p>Révision terminée. Recommence quand tu veux.</p><button id="rev-recommencer">Recommencer</button>';zone.querySelector("button").onclick=()=>{i=0;visible=false;dessiner()};return;}
-  const sourate=SOURATES.find(s=>s.n===Number(x.s));
-  const reference=sourate?.fr||CHAPITRES.find(([n])=>n===Number(x.s))?.[1]||'Sourate';
-  zone.innerHTML='<p class="rev-note">Mot '+(i+1)+' sur '+liste.length+'</p><div class="rev-carte" role="button" tabindex="0" aria-label="Afficher ou masquer la signification"><div class="rev-ar" dir="rtl">'+ech(x.ar)+'</div>'+(visible?'<div class="rev-fr">'+ech(x.fr)+'</div>':'<span class="rev-note">Touche pour voir le sens · Glisse vers la droite pour le mot suivant</span>')+'<span class="rev-ref">'+ech(reference)+', verset '+ech(x.v)+'</span></div>';
-  const tourner=()=>{visible=!visible;dessiner()};
-  const carte=zone.querySelector(".rev-carte");
-  let startX=0,startY=0,swiped=false;
-  carte.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;startX=e.touches[0].clientX;startY=e.touches[0].clientY;swiped=false},{passive:true});
-  carte.addEventListener("touchend",e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.3)return;swiped=true;e.preventDefault();i=Math.max(0,Math.min(liste.length-1,i+(dx>0?1:-1)));visible=false;dessiner()},{passive:false});
-  carte.addEventListener("click",e=>{if(swiped){e.preventDefault();swiped=false;return}tourner()});
-  carte.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();i=Math.max(0,Math.min(liste.length-1,i+(e.key==="ArrowRight"?1:-1)));visible=false;dessiner()}});
-  zone.querySelector(".rev-carte").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tourner()}};
-
+   const x=liste[i];
+   const sourate=SOURATES.find(s=>s.n===Number(x.s));
+   zone.querySelector(".rev-note").textContent=(i+1)+" / "+liste.length;
+   zone.querySelector(".rev-ref").textContent=(sourate?.fr||"Sourate "+x.s)+" · verset "+x.v;
+   const ar=document.createElement("span"),fr=document.createElement("span");
+   ar.className="rev-ar";ar.textContent=x.ar;
+   fr.className="rev-fr";fr.textContent=x.fr;
+   presenter(ar,fr);
+   precedent.disabled=i===0;
+   suivant.disabled=i===liste.length-1;
  }
+ function avancer(delta){
+   if(i+delta<0 || i+delta>=liste.length)return;
+   i+=delta;dessiner();
+ }
+ precedent.onclick=()=>avancer(-1);
+ suivant.onclick=()=>avancer(1);
  dessiner();
 })();
 </script>
@@ -135,22 +141,32 @@ const charger=k=>NV[k]?Promise.resolve(NV[k]):fetch("vocab/"+k+".json").then(r=>
 const ra=r=>[...r].join(" ");
 function ligne(x,k,i){const a=x.r?x.f[0][0]:x.a;return `<details class="mot${C[cle(x)]?" ok":""}" data-k="${k}" data-i="${i}"><summary><span class="rg">${x.rang}</span><span class="se">${esc(x.r?(x.rm||x.s):x.s)}</span><span class="ar">${esc(a)}</span><span class="nb">×${x.n}</span></summary><div class="fi"></div></details>`}
 function fiche(x){const e=x.ex;return (x.r?`<div class="rc">Racine <b>${esc(ra(x.r))}</b>${x.rm?" · idée de base : <i>"+esc(x.rm)+"</i>":""}</div><div class="fo">${x.f.map(f=>`<span><b>${esc(f[0])}</b>${esc(f[2])} ×${f[1]}</span>`).join("")}</div>`:`<div class="rc">Sens le plus courant : <i>${esc(x.s)}</i></div>`)+
- (e?`<button class="ex" data-s="${e[0]}" data-v="${e[1]}"><span class="a">${e[3].map((w,j)=>e[2].includes(j)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span>${esc(e[4])} <small>${e[0]}:${e[1]} ›</small></button>`:"")+
+ (e?`<div class="ex" data-s="${e[0]}" data-v="${e[1]}"><div class="ref" style="display:flex;align-items:center"><button class="ouvrir-extrait" type="button">${esc(P[e[0]]?.fr||e[0])} · verset ${e[1]} ›</button>${boutonVerset()}</div><div class="contenu-biface" data-face="${faceVerset()}"><span class="a">${e[3].map((w,j)=>e[2].includes(j)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(e[4])}</span></div></div>`:"")+
  `<div class="lig">${x.r?`<a href="racine.html?r=${encodeURIComponent(x.r)}">Tous les mots de cette racine ›</a>`:""}<button class="conn">${C[cle(x)]?"Connu ✓":"Je connais"}</button></div>`}
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("mot")&&d.open){const x=NV[d.dataset.k][+d.dataset.i];d.querySelector(".fi").innerHTML=fiche(x)}},true);
 function marquer(x,oui){const k=cle(x);if(oui)C[k]=x.n;else delete C[k];set("vocab-connus",C);jauge();
  document.querySelectorAll(`details.mot[data-k]`).forEach(d=>{const y=NV[d.dataset.k][+d.dataset.i];if(cle(y)===k){d.classList.toggle("ok",!!oui);const b=d.querySelector(".conn");if(b)b.textContent=oui?"Connu ✓":"Je connais"}})}
 // cartes
-let Q=[],qi=0,inv=false,QK=null;
+let Q=[],qi=0,QK=null;
 function cartes(k,tout){charger(k).then(L=>{QK=k;Q=L.filter(x=>tout||!C[cle(x)]);if(!Q.length){Q=L.slice()}qi=0;document.getElementById("cn").textContent=IDX.niveaux.find(n=>n.k===k).nom;document.getElementById("cartes").hidden=false;document.body.style.overflow="hidden";montre()})}
-function montre(){inv=false;const x=Q[qi],cf=document.getElementById("cf");document.getElementById("cpos").textContent=(qi+1)+" / "+Q.length;
- if(!x){cf.innerHTML='<div class="sens">Bravo, série terminée !</div><div class="aide">Touche Fermer pour revenir.</div>';return}
- cf.innerHTML=`<div class="big">${esc(x.r?x.f[0][0]:x.a)}</div>${x.r?`<div class="rc2">${esc(ra(x.r))}</div>`:""}<div class="aide">Touche la carte pour voir le sens</div>`}
-function retourne(){const x=Q[qi];if(!x)return;inv=!inv;const cf=document.getElementById("cf");
- cf.innerHTML=inv?`<div class="big" style="font-size:34px">${esc(x.r?x.f[0][0]:x.a)}</div><div class="sens">${esc(x.r?x.f[0][2]:x.s)}</div>${x.r&&x.rm?`<div class="idee">Racine ${esc(ra(x.r))} : ${esc(x.rm)}</div>`:""}<div class="aide">${x.n} fois dans le Coran</div>`:"";if(!inv)montre()}
+const ficheMot=document.getElementById("cf");
+const presenterMot=carteRevision(ficheMot,delta=>{
+ if(qi+delta>=0 && qi+delta<Q.length){qi+=delta;montre()}
+});
+function montre(){
+ const x=Q[qi];
+ document.getElementById("cpos").textContent=Math.min(qi+1,Q.length)+" / "+Q.length;
+ for(const id of ["oui","non"])document.getElementById(id).disabled=!x;
+ ficheMot.disabled=!x;
+ if(!x){ficheMot.removeAttribute("aria-pressed");ficheMot.innerHTML='<span class="sens">Bravo, série terminée !</span>';return}
+ const ar=document.createElement("span"),fr=document.createElement("span");
+ ar.innerHTML=`<span class="big">${esc(x.r?x.f[0][0]:x.a)}</span>${x.r?`<span class="rc2" style="display:block">${esc(ra(x.r))}</span>`:""}`;
+ fr.innerHTML=`<span class="sens">${esc(x.r?x.f[0][2]:x.s)}</span>${x.r&&x.rm?`<span class="idee" style="display:block">Racine ${esc(ra(x.r))} · ${esc(x.rm)}</span>`:""}<span class="aide" style="display:block">${x.n} fois dans le Coran</span>`;
+ presenterMot(ar,fr);
+}
 document.addEventListener("click",e=>{
  const c=e.target.closest(".outils button");if(c){cartes(c.dataset.c,!!c.dataset.tout);return}
- if(e.target.closest("#cf")){retourne();return}
+
  if(e.target.closest("#cfin")){document.getElementById("cartes").hidden=true;document.body.style.overflow="";document.querySelectorAll(`details.part[data-k="${QK}"] .mots`).forEach(m=>m.innerHTML=NV[QK].map((x,i)=>ligne(x,QK,i)).join(""));return}
  const o=e.target.closest("#oui,#non");if(o){const x=Q[qi];if(x){if(o.id==="oui")marquer(x,true);qi++;montre()}return}
  const b=e.target.closest(".conn");if(b){const d=b.closest("details.mot"),x=NV[d.dataset.k][+d.dataset.i];marquer(x,!C[cle(x)]);return}
