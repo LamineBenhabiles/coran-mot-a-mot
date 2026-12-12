@@ -87,6 +87,12 @@ function montrer(){const x=L[K][I];set("annonce-"+K,I);const s=x[0];
  <div class="vf">${esc(x[5])}</div></div>
  <div class="nav"><button id="prec">‹ Précédent</button><button id="hasard">🎲 Au hasard</button><button id="suiv" class="p">Suivant ›</button></div>
  <button class="ouv" id="ouv">Lire dans la sourate ›</button></div>`}
+const lecteurAnnonce=document.getElementById("lect");
+lecteurAnnonce.style.touchAction="pan-y";
+navigationCarte(lecteurAnnonce,delta=>{
+ if(!K)return;
+ document.getElementById(delta>0?"suiv":"prec")?.click();
+});
 document.addEventListener("click",e=>{const b=e.target.closest(".choix button");if(b){choisir(b.dataset.k);return}
  if(!K)return;const n=L[K].length;
  if(e.target.closest("#prec")){I=(I-1+n)%n;montrer()}
