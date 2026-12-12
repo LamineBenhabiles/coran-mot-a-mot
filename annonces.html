@@ -82,9 +82,9 @@ function choisir(k,scroll=true){K=k;I=Math.min(+(get("annonce-"+k)||0),L[k].leng
  document.querySelectorAll(".choix button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));montrer();if(scroll)document.getElementById("lect").scrollIntoView({behavior:"smooth",block:"start"})}
 function montrer(){const x=L[K][I];set("annonce-"+K,I);const s=x[0];
  document.getElementById("lect").innerHTML=`<div class="carte"><div class="ref"><b>${esc(NOM[K])}</b><span>${I+1} / ${L[K].length}</span></div>
- <div class="ref" style="margin-top:6px"><span>${s}. ${esc(P[s]?P[s].fr:"")} · verset ${x[1]}</span></div>
- <div class="va">${x[4].map((w,i)=>x[2].includes(i)?`<span class="b">${esc(w)}</span>`:x[3].includes(i)?`<span class="a">${esc(w)}</span>`:esc(w)).join(" ")}</div>
- <div class="vf">${esc(x[5])}</div>
+ <div class="ref" style="margin-top:6px"><span>${s}. ${esc(P[s]?P[s].fr:"")} · verset ${x[1]}</span>${boutonVerset()}</div>
+ <div class="contenu-biface" data-face="${faceVerset()}"><div class="va">${x[4].map((w,i)=>x[2].includes(i)?`<span class="b">${esc(w)}</span>`:x[3].includes(i)?`<span class="a">${esc(w)}</span>`:esc(w)).join(" ")}</div>
+ <div class="vf">${esc(x[5])}</div></div>
  <div class="nav"><button id="prec">‹ Précédent</button><button id="hasard">🎲 Au hasard</button><button id="suiv" class="p">Suivant ›</button></div>
  <button class="ouv" id="ouv">Lire dans la sourate ›</button></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest(".choix button");if(b){choisir(b.dataset.k);return}
