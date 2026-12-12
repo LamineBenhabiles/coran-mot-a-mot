@@ -135,7 +135,7 @@ fetch("sira/data.json").then(r=>r.json()).then(d=>{S=d;
 });
 function carte(r){
  const [s,a,b]=r,so=P[s],vs=[];for(let v=a;v<=b;v++)vs.push(v);
- return `<button class="vs" data-s="${s}" data-v="${a}" data-b="${b}" id="v${s}-${a}"><span class="hd"><span class="tg">${s}. ${esc(so.fr)} <b class="arx">${esc(so.ar)}</b></span><span class="tg r"><span class="frx">Verset${b>a?"s":""} ${a}${b>a?"–"+b:""}</span><span class="dx"> · </span><b class="arx">${b>a?"الآيات":"آية"} ${AN(a)}${b>a?"–"+AN(b):""}</b></span></span><span class="a">${vs.map(v=>esc(S.versets[s+":"+v][0])+(b>a?` <i>${AN(v)}</i>`:"")).join(" ")}</span><span class="f">${vs.map(v=>(b>a?`<sup>${v}</sup>`:"")+esc(S.versets[s+":"+v][1])).join(" ")}</span><span class="lien">Lire dans la sourate › <b class="arx">اقرأ في السورة</b></span></button>`;
+ return `<div class="vs" data-s="${s}" data-v="${a}" data-b="${b}" id="v${s}-${a}"><span class="hd"><span class="tg">${s}. ${esc(so.fr)} <b class="arx">${esc(so.ar)}</b></span><span class="tg r"><span class="frx">Verset${b>a?"s":""} ${a}${b>a?"–"+b:""}</span><span class="dx"> · </span><b class="arx">${b>a?"الآيات":"آية"} ${AN(a)}${b>a?"–"+AN(b):""}</b></span>${boutonVerset()}</span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${vs.map(v=>esc(S.versets[s+":"+v][0])+(b>a?` <i>${AN(v)}</i>`:"")).join(" ")}</span><span class="f">${vs.map(v=>(b>a?`<sup>${v}</sup>`:"")+esc(S.versets[s+":"+v][1])).join(" ")}</span></span><button type="button" class="lien" style="background:none;border:0;padding:8px 0;cursor:pointer">Lire dans la sourate › <b class="arx">اقرأ في السورة</b></button></div>`;
 }
 function ouvrir(n,scroll=true){
  const e=E[n-1];if(!e)return;cur=n;put("sira-etape",n);LUES.add(n);put("sira-lues",[...LUES]);
