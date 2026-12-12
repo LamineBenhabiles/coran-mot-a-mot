@@ -359,7 +359,7 @@ function accueil(){
 }
 accueil();
 
-// Mots lus (proposition 1) et équivalent d'une sourate (proposition 2).
+// Mots lus (proposition 1). L'« équivalent d'une sourate » a été retiré à la demande de Lamine.
 (()=>{
  const M=lecture.mots,MS=lecture.motsParSourate,fr=n=>n.toLocaleString("fr-FR"),bt=document.getElementById("motslus"),dl=document.getElementById("fmots");
  const jour=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -369,10 +369,8 @@ accueil();
   return {t:m.t,auj:m.j[jour(now)]||0,sem};
  }
  function carte(){
-  const st=stats(),o=M.objectif();
+  const st=stats();
   let h=`<span class="l"><span><b>${fr(st.t)}</b><span class="frx">mots lus</span> <span class="arx">كلمة مقروءة</span></span><span class="auj">Aujourd’hui <i>${fr(st.auj)}</i></span></span>`;
-  if(o){const n=M.nom(o.s);h+=`<span class="obj"><span>${o.atteint?"✓ ":""}Équivalent de <b class="frx">${n[0]}</b> <span class="arx">ما يعادل ${n[1]}</span></span><span>${Math.floor(o.pct)} %</span></span><span class="jg"><i style="width:${o.pct}%"></i></span>`}
-  else h+=`<span class="obj"><span>Lire l’équivalent d’une sourate <span class="arx">قراءة ما يعادل سورة</span></span><span>›</span></span>`;
   bt.innerHTML=h;
  }
  function equivalence(t){
@@ -382,31 +380,16 @@ accueil();
   const k=Math.floor(t/15),plus=best&&best!==112;
   return `<p class="eqv"><span class="frx">C’est autant de mots que <b>${fr(k)} fois Al-Ikhlâṣ</b> (15 mots)${plus?`, soit au moins toute la sourate <b>${n[0]}</b> (${fr(MS[best-1])} mots)`:""}.</span><span class="arn" dir="rtl">هذا يعادل قراءة سورة الإخلاص <b>${k}</b> مرة (15 كلمة)${plus?`، أي ما لا يقل عن سورة <b>${n[1]}</b> كاملة (${MS[best-1]} كلمة)`:""}.</span></p>`;
  }
- function options(sel){return Array.from({length:114},(_,i)=>{const n=M.nom(i+1);return `<option value="${i+1}"${sel===i+1?" selected":""}>${i+1}. ${n[0]} · ${n[1]} (${fr(MS[i])} mots)</option>`}).join("")}
- function remplir(changer){
-  const st=stats(),o=M.objectif();
+ function remplir(){
+  const st=stats();
   let h=`<h2 id="fmotsT">Mots lus <span class="arx">الكلمات المقروءة</span></h2>
   <div class="chiffres"><div><b>${fr(st.auj)}</b><small>Aujourd’hui<br><span class="arx">اليوم</span></small></div><div><b>${fr(st.sem)}</b><small>7 derniers jours<br><span class="arx">آخر ٧ أيام</span></small></div><div><b>${fr(st.t)}</b><small>Depuis le début<br><span class="arx">المجموع</span></small></div></div>
   ${equivalence(st.t)}
-  <p>Chaque verset affiché à l’écran ajoute tous ses mots, à chaque lecture : relire une sourate compte de nouveau. Le nombre de mots est celui de quran.com.</p>
-  <h3>Lire l’équivalent d’une sourate <span class="arx">قراءة ما يعادل سورة</span></h3>
-  <p>Choisis une sourate : tout ce que tu lis la remplit, dans n’importe quelle sourate. Par exemple, Al-Baqara (6 116 mots) vaut environ 408 lectures d’Al-Ikhlâṣ.</p>`;
-  if(o&&!changer){const n=M.nom(o.s);
-   h+=`<div class="cible${o.atteint?" ok":""}"><div class="nmo">${o.s}. ${n[0]}<span>${n[1]}</span></div><span class="jg"><i style="width:${o.pct}%"></i></span><div class="ch"><span>${fr(o.fait)} / ${fr(o.cible)} mots</span><b>${o.atteint?"✓ Atteint · تمّ":Math.floor(o.pct)+" %"}</b></div></div>
-   <div class="bt"><button type="button" data-a="changer">${o.atteint?"Nouvelle sourate":"Changer"}</button><button type="button" data-a="arreter">Arrêter</button></div>`}
-  else h+=`<select id="choixS" aria-label="Sourate à égaler">${options(o?o.s:2)}</select><div class="bt"><button type="button" class="p" data-a="go">Commencer <span class="arx">ابدأ</span></button>${o?'<button type="button" data-a="annuler">Annuler</button>':""}</div>`;
+  <p>Chaque verset affiché à l’écran ajoute tous ses mots, à chaque lecture : relire une sourate compte de nouveau. Le nombre de mots est celui de quran.com.</p>`;
   dl.innerHTML=h;
  }
  bt.onclick=()=>{remplir();dl.showModal();dl.scrollTop=0;document.activeElement?.blur?.()};
- dl.addEventListener("click",e=>{
-  const b=e.target.closest("button[data-a]");
-  if(b){const a=b.dataset.a;
-   if(a==="go")M.choisir(+document.getElementById("choixS").value);
-   if(a==="arreter")M.choisir(null);
-   remplir(a==="changer");carte();return}
-  if(e.target.closest("select,option"))return;
-  dl.close();
- });
+ dl.addEventListener("click",()=>dl.close());
  carte();
  addEventListener("pageshow",carte);
 })();
