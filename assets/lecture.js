@@ -124,7 +124,7 @@
     #felic.fsour .piste div{height:100%;min-width:2px;background:#dfbb53;border-radius:8px}
     #felic.fsour button{margin:0;font-size:15px;padding:6px;line-height:1.4}
     #felic.fsour .suite-fin{color:#201705;background:#e4bf57;border:0}
-    #felic.fsour .liens-fin{display:flex;align-items:stretch;gap:10px;margin-top:14px}
+    #felic.fsour .liens-fin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
     #felic.fsour .liens-fin button{flex:1;background:none;border:1px solid #564520;border-radius:12px;min-height:52px;padding:8px 6px;font-size:13px;font-weight:500;color:#dbc489}
     #felic.fsour button:focus-visible{outline:2px solid #ffe59b;outline-offset:1px}
     ` +
@@ -236,7 +236,7 @@
       <div class="avance-fin"><span class="frx">Coran lu</span><span class="arn">نسبة القراءة</span><b>${pctTexte} %</b></div>
       <div class="piste"><div style="width:${p}%"></div></div>
       <button type="button" class="suite-fin" hidden></button>
-      <div class="liens-fin"><button type="button" class="relire-fin"><span class="frx">↻ Relire depuis le début</span><span class="arn">إعادة القراءة من البداية</span></button><button type="button" class="retour-sourates"><span class="frx">Toutes les sourates</span><span class="arn">جميع السور</span></button>
+      <div class="liens-fin"><button type="button" class="relire-fin"><span class="frx">↻ Relire depuis le début</span><span class="arn">إعادة القراءة من البداية</span></button><button type="button" class="retour-sourates"><span class="frx">Toutes les sourates</span><span class="arn">جميع السور</span></button><button type="button" class="vers-favoris"><span class="frx">♥ Favoris</span><span class="arn">♥ المفضلة</span></button>
       ${self.attestationSourate && c.fini ? '<button type="button" data-att="'+s+'"><span class="frx">Attestation et proposition</span><span class="arn">شهادة واقتراح</span></button>' : ""}</div>
     </div>`;
     const carte=d.querySelector(".fc"), suite=d.querySelector(".suite-fin");
@@ -254,6 +254,7 @@
       if (typeof self.go==="function") { self.go(0); return; }
       set(cle(s)+"-v",1); location.reload();
     };
+    d.querySelector(".vers-favoris").onclick=()=>{ location.href="../favoris.html"; };
     d.querySelector(".retour-sourates").onclick=()=>{
       set("accueil-vue","sourates");
       location.href="../";
