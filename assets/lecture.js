@@ -348,7 +348,7 @@
       <div class="piste"><div style="width:${p}%"></div></div>
       <button type="button" class="suite-fin" hidden></button>
       <div class="liens-fin"><button type="button" class="relire-fin"><span class="frx">↻ Relire depuis le début</span><span class="arn">إعادة القراءة من البداية</span></button><button type="button" class="retour-sourates"><span class="frx">Toutes les sourates</span><span class="arn">جميع السور</span></button><button type="button" class="vers-favoris"><span class="frx">Favoris</span><span class="arn">المفضلة</span></button>
-      ${self.attestationSourate && c.fini ? '<button type="button" data-att="'+s+'"><span class="frx">Attestation et proposition</span><span class="arn">شهادة واقتراح</span></button>' : ""}</div>
+      ${self.attestationSourate && c.fini ? '<button type="button" data-att="'+s+'"><span class="frx">Voir l’attestation</span><span class="arn">عرض الشهادة</span></button>' : ""}</div>
     </div>`;
     const carte=d.querySelector(".fc"), suite=d.querySelector(".suite-fin");
     function continuer() {
@@ -454,38 +454,121 @@
   // ---- Attestation de khatm (seulement quand les 6 236 versets sont lus)
   function arN(x) { return String(x).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
   function resteK() { return N - compte([0, N]); }
-  function etoile(x, cx, cy, r) {
-    var or = x.createLinearGradient(cx - r, cy - r, cx + r, cy + r); or.addColorStop(0, "#8a5f1a"); or.addColorStop(.5, "#f0d590"); or.addColorStop(1, "#8a5f1a");
-    x.save(); x.translate(cx, cy); x.fillStyle = or; var a = r * 0.72;
-    x.fillRect(-a, -a, 2 * a, 2 * a); x.rotate(Math.PI / 4); x.fillRect(-a, -a, 2 * a, 2 * a);
-    x.rotate(-Math.PI / 4); x.fillStyle = "#fffaf0"; x.beginPath(); x.arc(0, 0, r * 0.42, 0, 2 * Math.PI); x.fill();
-    x.strokeStyle = "#b8862b"; x.lineWidth = 4; x.stroke(); x.restore();
-  }
-  function imageKhatm(attestation) {
-    var W = 1080, H = 1350, c = document.createElement("canvas"), x = c.getContext("2d"); c.width = W; c.height = H;
-    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#fffaf0"); g.addColorStop(1, "#f3e6c8"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    var or = x.createLinearGradient(0, 0, W, 0); or.addColorStop(0, "#8a5f1a"); or.addColorStop(.5, "#e9c46a"); or.addColorStop(1, "#8a5f1a");
-    x.strokeStyle = or; x.lineWidth = 14; x.strokeRect(34, 34, W - 68, H - 68); x.lineWidth = 3; x.strokeRect(62, 62, W - 124, H - 124);
-    [[62, 62], [W - 62, 62], [62, H - 62], [W - 62, H - 62]].forEach(function (p) { x.save(); x.translate(p[0], p[1]); x.rotate(Math.PI / 4); x.fillStyle = "#c9a227"; x.fillRect(-16, -16, 32, 32); x.restore(); });
-    x.textAlign = "center"; var y = 175;
-    x.fillStyle = "#8a5f1a"; x.font = '700 72px Amiri, serif'; x.direction = "rtl"; x.fillText("شهادة ختم القرآن", W / 2, y);
-    x.direction = "ltr"; x.font = '600 32px Literata, Georgia, serif'; x.fillStyle = "#6e4a12"; x.fillText("ATTESTATION DE KHATM", W / 2, y += 70);
-    etoile(x, W / 2, y += 112, 78);
-    x.fillStyle = "#4a3f33"; x.font = '36px Literata, Georgia, serif'; x.fillText("J'ai lu le Coran en entier, verset par verset", W / 2, y += 150);
-    x.direction = "rtl"; x.font = '400 40px Amiri, serif'; x.fillStyle = "#76695a"; x.fillText("قرأتُ القرآن كاملًا، آيةً آية", W / 2, y += 62);
-    x.fillStyle = "#a3261c"; x.font = '700 120px Amiri, serif'; x.fillText("ختمتُ القرآن", W / 2, y += 150);
-    x.direction = "ltr"; x.fillStyle = "#6e4a12"; x.font = '34px Literata, Georgia, serif';
-    var dt = new Date(attestation.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-    x.fillText("114 sourates · " + N + " versets · 30 juz’ · " + attestation.coeurs + " ♥", W / 2, y += 80);
-    x.fillText(dt, W / 2, y += 50);
-    y += 44; var bx = 130, bw = W - 260, bh = 230;
-    x.fillStyle = "#7d5508"; x.beginPath(); if (x.roundRect) x.roundRect(bx, y, bw, bh, 28); else x.rect(bx, y, bw, bh); x.fill();
-    x.fillStyle = "#ffe9a6"; x.font = '700 44px Literata, Georgia, serif'; x.fillText("🤝 Proposition · اقتراح", W / 2, y + 66);
-    x.fillStyle = "#fbf0d2"; x.font = '34px Literata, Georgia, serif'; x.fillText("Et si tu le lisais à ton tour, jusqu'au bout ?", W / 2, y + 124);
-    x.direction = "rtl"; x.font = '400 40px Amiri, serif'; x.fillText("أقترح عليك أن تختم القرآن", W / 2, y + 186);
-    x.direction = "ltr"; x.fillStyle = "#76695a"; x.font = '28px Literata, Georgia, serif'; x.fillText("Le Coran mot à mot · القرآن كلمة كلمة", W / 2, H - 112);
-    x.font = '24px Literata, Georgia, serif'; x.fillText("laminebenhabiles.github.io/coran-mot-a-mot", W / 2, H - 78);
+  // Même image pour l’aperçu, l’enregistrement et le partage.
+  function dessinerAttestation({s, date, gain, versets}) {
+    const c = document.createElement("canvas");
+    c.width=1080; c.height=1350;
+    const x=c.getContext("2d"), [fr,ar]=s ? nomS(s) : ["Le Saint Coran","القرآن الكريم"];
+    const or=x.createLinearGradient(0,0,1080,0);
+    ["#ad7b35","#ffe29b","#dba652","#fff0b3","#af7933"].forEach((v,i)=>or.addColorStop(i/4,v));
+    const fond=x.createRadialGradient(540,390,20,540,500,880);
+    fond.addColorStop(0,"#292319"); fond.addColorStop(.6,"#131312"); fond.addColorStop(1,"#07090a");
+    x.fillStyle=fond; x.fillRect(0,0,1080,1350);
+    function rosace(cx,cy,r){
+      x.save(); x.translate(cx,cy); x.beginPath();
+      for(let i=0;i<8;i++){
+        x.moveTo(0,-r); x.lineTo(.27*r,-.65*r); x.lineTo(0,-.31*r);
+        x.lineTo(-.27*r,-.65*r); x.closePath(); x.rotate(Math.PI/4);
+      }
+      x.stroke(); x.restore();
+    }
+    x.strokeStyle=or; x.lineWidth=2;
+    x.globalAlpha=.23;
+    for(let i=0;i<=12;i++)for(let j=0;j<16;j++)rosace(i*90,j*90,45);
+    x.globalAlpha=1;
+    const arche=new Path2D("M540 66 C455 145 114 156 114 340 Q114 380 76 400 V1198 Q140 1198 140 1262 H940 Q940 1198 1004 1198 V400 Q966 380 966 340 C966 156 625 145 540 66Z");
+    x.fillStyle=fond; x.fill(arche); x.lineWidth=3; x.stroke(arche);
+    x.lineWidth=5; x.strokeRect(25,25,1030,1300);
+    x.lineWidth=1.5; x.strokeRect(39,39,1002,1272);
+    for(const i of [111,969])for(const j of [111,1239])rosace(i,j,52);
+    x.lineWidth=3; rosace(540,197,68);
+    x.beginPath(); x.arc(540,197,12,0,Math.PI*2); x.fillStyle=or;x.fill();
+    function filet(y){
+      x.lineWidth=2;x.beginPath();
+      for(const k of [-1,1]){
+        x.moveTo(540+k*32,y); x.lineTo(540+k*270,y);
+      }
+      x.stroke(); x.save(); x.translate(540,y);x.rotate(Math.PI/4);
+      x.fillStyle=or;x.fillRect(-9,-9,18,18);x.restore();
+    }
+    const ivoire="#fff4d9", doux="#e0cda6";
+    function ligne(txt,y,taille,couleur,rtl=false,gras=400){
+      x.direction=rtl?"rtl":"ltr"; x.textAlign="center";
+      x.font=gras+" "+taille+"px "+(rtl?"Amiri":"Literata")+", serif";
+      x.fillStyle=couleur;x.fillText(txt,540,y,844);
+    }
+    ligne(s?"شهادة قراءة":"شهادة ختم القرآن",344,67,or,true);
+    ligne(s?"ATTESTATION DE LECTURE":"ATTESTATION DE KHATM",411,36,ivoire,false,600);
+    filet(467);
+    ligne(s?"سورة "+ar:ar,616,116,or,true,700);
+    ligne(s?"Sourate "+fr:fr,765,60,ivoire,false,600);
+    ligne(s?"J’ai lu cette sourate en entier.":"J’ai lu le Coran en entier.",842,39,doux);
+    ligne(s?"قرأتُ هذه السورة كاملةً":"قرأتُ القرآن كاملًا",915,50,doux,true);
+    filet(969);
+    const stats=s?"Nº "+s+"   ·   "+versets+" versets":"114 sourates   ·   6 236 versets   ·   30 juz’";
+    ligne(stats+"   ·   "+gain+(gain>1?" cœurs":" cœur"),1053,34,or,false,600);
+    ligne(new Date(date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}),1118,37,ivoire);
+    ligne("Le Coran mot à mot",1210,31,doux,false,600);
     return c;
+  }
+
+  async function apercuAttestation(info, texte) {
+    if(document.querySelector("#apercu-att[open]")) return;
+    const arabe=R.dataset.langue==="ar";
+    const d=document.createElement("dialog");
+    d.id="apercu-att"; d.setAttribute("aria-labelledby","titre-att");
+    d.innerHTML=`<style>
+      #apercu-att{box-sizing:border-box;width:min(96vw,510px);max-width:none;max-height:94vh;max-height:94dvh;padding:14px;margin:auto;border:1px solid #ac843b;border-radius:20px;background:#10100f;color:#fff2cf;overflow:auto;overscroll-behavior:contain;font:15px Literata,serif}
+      #apercu-att::backdrop{background:#000c}
+      #apercu-att header,#apercu-att footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+      #apercu-att img{display:block;width:100%;height:auto;max-height:62vh;max-height:62dvh;object-fit:contain;margin:10px auto}
+      #apercu-att [hidden]{display:none!important}
+      #apercu-att details{margin:10px 0;color:#e1cb97;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+      #apercu-att button,#apercu-att a{display:grid;place-items:center;box-sizing:border-box;min-height:46px;flex:1;border:1px solid #967534;background:none;color:inherit;border-radius:12px;font:inherit;text-decoration:none;cursor:pointer;padding:6px}
+      #apercu-att header button{flex:0 0 42px;min-height:42px;border:none;font-size:27px}
+      #apercu-att footer button{background:#edc76a;color:#211705;font-weight:600}
+      html:has(#apercu-att[open]){overflow:hidden}
+    </style>
+    <header><strong id="titre-att">${arabe?"معاينة الشهادة":"Aperçu de l’attestation"}</strong><button autofocus aria-label="${arabe?"إغلاق":"Fermer"}">×</button></header>
+    <img hidden><p role="status">${arabe?"جارٍ التحضير…":"Préparation de l’image…"}</p>
+    <details hidden><summary>${arabe?"رسالة المشاركة":"Message de partage"}</summary><p dir="auto"></p></details>
+    <footer hidden><a>${arabe?"تنزيل":"Télécharger"}</a><button hidden>${arabe?"مشاركة":"Partager"}</button></footer>`;
+    const img=d.querySelector("img"), statut=d.querySelector("[role=status]"), lien=d.querySelector("a"), partager=d.querySelector("footer button");
+    img.alt=info.s?"Attestation de lecture de la sourate "+nomS(info.s)[0]:"Attestation de lecture complète du Coran";
+    d.querySelector("details p").textContent=texte;
+    d.querySelector("header button").onclick=()=>d.close();
+    d.onclick=e=>{if(e.target===d||e.target===img)d.close()};
+    d.onkeydown=e=>e.stopPropagation();
+    d.onclose=()=>{if(lien.href)URL.revokeObjectURL(lien.href);d.remove()};
+    document.body.appendChild(d);d.showModal();
+    try{
+      if(document.fonts)await Promise.allSettled(["400 50px Amiri","700 124px Amiri","400 39px Literata","600 62px Literata"].map(f=>document.fonts.load(f,f.includes("Amiri")?"سورة القرآن":"Sourate Ibrâhîm cœur")));
+      if(!d.open)return;
+      const blob=await new Promise(resolve=>dessinerAttestation(info).toBlob(resolve,"image/png"));
+      if(!d.open)return;
+      if(!blob)throw Error("PNG");
+      lien.download=info.s?"attestation-sourate-"+info.s+".png":"attestation-khatm.png";
+      img.src=lien.href=URL.createObjectURL(blob);
+      await img.decode();
+      if(!d.open)return;
+      img.hidden=false;statut.hidden=true;d.querySelector("footer").hidden=false;
+      const fichier=new File([blob],lien.download,{type:"image/png"});
+      const fichiers={files:[fichier]};
+      if(navigator.share && navigator.canShare?.(fichiers)){
+        partager.hidden=false;d.querySelector("details").hidden=false;
+        partager.onclick=async()=>{
+          partager.disabled=true;statut.hidden=true;
+          try{await navigator.share({...fichiers,text:texte})}
+          catch(e){if(e.name!=="AbortError"){
+            statut.textContent=arabe?"تعذرت المشاركة، يمكنك تنزيل الصورة.":"Partage indisponible. Tu peux télécharger l’image.";
+            statut.hidden=false;
+          }}finally{partager.disabled=false}
+        };
+      }
+    }catch(e){
+      statut.textContent=arabe?"تعذر عرض الشهادة.":"Impossible de préparer l’aperçu. Ferme cette fenêtre et réessaie.";
+      statut.hidden=false;
+    }
   }
   function alerteK(m) {
     var o = document.getElementById("attx"); if (o) o.remove();
@@ -497,20 +580,12 @@
     var attestation = attestationConservee() || (r === 0 ? { date: new Date().toISOString(), coeurs: totalCoeurs() } : null);
     if (!attestation) { alerteK("Encore " + r + " verset" + (r > 1 ? "s" : "") + " à lire avant l'attestation de khatm."); return false; }
     var txt = "J'ai lu le Coran en entier, verset par verset (ختم القرآن). Je te propose de le terminer à ton tour ! https://laminebenhabiles.github.io/coran-mot-a-mot/khatm.html";
-    var fin = function () {
-      imageKhatm(attestation).toBlob(function (b) {
-        var f = new File([b], "attestation-khatm.png", { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: txt }).catch(function () {});
-        else if (navigator.share) navigator.share({ text: txt }).catch(function () {});
-        else { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }
-      }, "image/png");
-    };
-    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 72px Amiri'), document.fonts.load('36px Literata')]).then(fin, fin); else fin();
+    apercuAttestation({date:attestation.date,gain:attestation.coeurs},txt);
     return true;
   }
   function boutonKhatm() {
     var r = attestationConservee() ? 0 : resteK();
-    return '<button type="button" class="attk' + (r > 0 ? " off" : "") + '" data-attk="1">🏆 Attestation de khatm et proposition <span class="arx">شهادة الختم واقتراح</span>' +
+    return '<button type="button" class="attk' + (r > 0 ? " off" : "") + '" data-attk="1">Voir l’attestation de khatm <span class="arx">عرض شهادة الختم</span>' +
       (r > 0 ? '<small>Encore ' + r + ' verset' + (r > 1 ? "s" : "") + ' à lire · بقي ' + arN(r) + '</small>' : "") + '</button>';
   }
   var cssK = document.createElement("style");
@@ -631,7 +706,7 @@
     }, 50);
   }, true);
   self.lecture = {
-    khatm: khatm, boutonKhatm: boutonKhatm, attestationKhatm: attestationKhatm,
+    khatm: khatm, boutonKhatm: boutonKhatm, attestationKhatm: attestationKhatm, apercuAttestation,
     classement, motsParSourate, rubHizb, anneau,
     lectures: lectures,
     mots: { lus: motsLus, objectif: etatObjectif, choisir: choisirObjectif, nom: nomS },
