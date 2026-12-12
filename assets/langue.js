@@ -60,7 +60,7 @@
     "Voir cette racine dans tout le Coran ›": "هذا الجذر في القرآن كله ›",
     "Pas de racine : c'est un petit mot de liaison (particule, pronom) ou un nom propre.": "لا جذر له: حرف أو ضمير أو اسم علم.",
     "Aller au verset": "الذهاب إلى آية",
-    "Retour aux sourates": "الرجوع إلى السور", "Rester ici": "البقاء هنا",
+    "Retour aux sourates": "الرجوع إلى السور", "↻ Relire depuis le début": "↻ إعادة القراءة من البداية", "Rester ici": "البقاء هنا",
     "Verset de prosternation": "آية سجدة",
     "Nom d'Allah": "اسم الله", "Prophète ou personne nommée": "نبي أو شخص مسمّى", "Paradis et récompense": "الجنة والجزاء",
     "Enfer et châtiment": "النار والعذاب", "Jour dernier": "اليوم الآخر", "Ordre d'Allah": "أمر الله",
