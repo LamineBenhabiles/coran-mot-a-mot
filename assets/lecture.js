@@ -426,6 +426,7 @@
     if (typeof m.t !== "number") m.t = 0; if (!m.j || typeof m.j !== "object") m.j = {};
     return m;
   }
+  try { localStorage.removeItem("objectif-mots"); } catch (e) {} // objectif retiré (Lamine, 2026-12-12)
   function objectifMots() { try { var o = JSON.parse(get("objectif-mots") || "null"); return o && o.s ? o : null; } catch (e) { return null; } }
   function choisirObjectif(n) { if (!n) { try { localStorage.removeItem("objectif-mots"); } catch (e) {} return null; } var o = { s: +n, depart: motsLus().t, date: jourActivite() }; set("objectif-mots", JSON.stringify(o)); return o; }
   function etatObjectif() {
