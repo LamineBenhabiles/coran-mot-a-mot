@@ -90,7 +90,6 @@ ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-colum
 .rep small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
 .tot{color:var(--mut);font-size:14px;margin:0 0 10px}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
-.jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:8px 0}
 .jg button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:6px 4px 7px;font:600 14px Literata,serif;cursor:pointer;display:flex;flex-direction:column;gap:5px;align-items:stretch;min-height:48px}
 .jg button.fin{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
 .jg button.sel{outline:2px solid var(--red);outline-offset:1px}
@@ -165,38 +164,6 @@ main{padding-top:16px}
 #bilan b{display:block;color:var(--red);font-size:19px}
 #bilan small{display:block;font-size:clamp(11px,3vw,13px);color:var(--mut);padding:0 3px}
 #khatm{margin:0 0 10px;min-height:40px;font-size:13px}
-#motslus{display:block;width:100%;text-align:start;color:var(--ink);font:inherit;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:11px 16px 12px;margin:0 0 10px}
-#motslus .l{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-#motslus .l>span:first-child{font-size:14px;color:var(--mut)}
-#motslus .l b{color:var(--red);font-size:19px;margin-inline-end:4px}
-#motslus .arx{font:15px Amiri,serif;color:var(--mut)}
-#motslus .auj{font-size:13px;color:var(--mut)}#motslus .auj i{font-style:normal}
-#motslus .auj::after{content:" ›";font:20px/1 Georgia,serif}
-#motslus .obj{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-top:8px}
-#motslus .obj b{color:var(--or);font-weight:600}
-.jg{display:block;height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
-.jg i{display:block;height:100%;background:linear-gradient(90deg,#b8862b,#e9c46a);border-radius:6px}
-#fmots{width:100%;max-width:620px;max-height:88dvh;overflow:auto;inset:auto 0 0;margin:0 auto;border:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);padding:10px 20px calc(22px + env(safe-area-inset-bottom))}
-#fmots::backdrop{background:rgba(20,10,5,.45)}
-#fmots::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
-#fmots h2{font-size:19px;margin:8px 0 12px}#fmots h3{font-size:17px;margin:22px 0 4px}
-#fmots h2 .arx,#fmots h3 .arx{display:block;font:22px Amiri,serif;color:var(--red);direction:rtl;text-align:start}
-#fmots .chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;text-align:center;padding:10px 0}
-#fmots .chiffres div+div{border-inline-start:1px solid var(--line)}
-#fmots .chiffres b{display:block;color:var(--red);font-size:20px}
-#fmots .chiffres small{font-size:12.5px;color:var(--mut)}
-#fmots p{font-size:14px;color:var(--mut);margin:8px 0}
-#fmots .eqv{color:var(--ink);font-size:15px}
-#fmots .cible{border:1px solid var(--or);border-radius:14px;padding:12px 14px;margin-top:10px}
-#fmots .cible .nmo{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:17px;font-weight:600}
-#fmots .cible .nmo span{font:24px Amiri,serif;color:var(--red)}
-#fmots .cible .ch{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
-#fmots .cible.ok{background:color-mix(in srgb,var(--or) 12%,var(--card))}
-#fmots select{width:100%;font:16px Literata,serif;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;margin-top:8px}
-#fmots .bt{display:flex;gap:10px;margin-top:10px}
-#fmots .bt button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14.5px Literata,serif;cursor:pointer}
-#fmots .bt button.p{background:var(--red);border-color:var(--red);color:#fff}
-#fmots .bt button.p .arx{color:#fff}
 #vues{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px;gap:3px;margin-bottom:10px}
 #vues button{flex:1;min-height:40px;background:none;border:0;border-radius:10px;color:var(--mut);font:600 14px Literata,serif;cursor:pointer}
 #vues button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
@@ -262,8 +229,6 @@ main{padding-top:16px}
 </div>
 <button type="button" id="reprise"></button>
 <div id="bilan"></div>
-<button type="button" id="motslus"></button>
-<dialog id="fmots" aria-labelledby="fmotsT"></dialog>
 <a id="khatm" href="khatm.html"></a>
 <div id="vues" role="group" aria-label="Afficher les sourates">
 <button type="button" data-vue="categories" aria-pressed="true">Catégories</button>
@@ -359,40 +324,6 @@ function accueil(){
 }
 accueil();
 
-// Mots lus (proposition 1). L'« équivalent d'une sourate » a été retiré à la demande de Lamine.
-(()=>{
- const M=lecture.mots,MS=lecture.motsParSourate,fr=n=>n.toLocaleString("fr-FR"),bt=document.getElementById("motslus"),dl=document.getElementById("fmots");
- const jour=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
- function stats(){
-  const m=M.lus(),now=new Date();let sem=0;
-  for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-i);sem+=m.j[jour(d)]||0}
-  return {t:m.t,auj:m.j[jour(now)]||0,sem};
- }
- function carte(){
-  const st=stats();
-  let h=`<span class="l"><span><b>${fr(st.t)}</b><span class="frx">mots lus</span> <span class="arx">كلمة مقروءة</span></span><span class="auj">Aujourd’hui <i>${fr(st.auj)}</i></span></span>`;
-  bt.innerHTML=h;
- }
- function equivalence(t){
-  if(t<15)return "";
-  let best=0;for(let i=0;i<114;i++)if(MS[i]<=t&&(!best||MS[i]>MS[best-1]))best=i+1;
-  const n=M.nom(best);
-  const k=Math.floor(t/15),plus=best&&best!==112;
-  return `<p class="eqv"><span class="frx">C’est autant de mots que <b>${fr(k)} fois Al-Ikhlâṣ</b> (15 mots)${plus?`, soit au moins toute la sourate <b>${n[0]}</b> (${fr(MS[best-1])} mots)`:""}.</span><span class="arn" dir="rtl">هذا يعادل قراءة سورة الإخلاص <b>${k}</b> مرة (15 كلمة)${plus?`، أي ما لا يقل عن سورة <b>${n[1]}</b> كاملة (${MS[best-1]} كلمة)`:""}.</span></p>`;
- }
- function remplir(){
-  const st=stats();
-  let h=`<h2 id="fmotsT">Mots lus <span class="arx">الكلمات المقروءة</span></h2>
-  <div class="chiffres"><div><b>${fr(st.auj)}</b><small>Aujourd’hui<br><span class="arx">اليوم</span></small></div><div><b>${fr(st.sem)}</b><small>7 derniers jours<br><span class="arx">آخر ٧ أيام</span></small></div><div><b>${fr(st.t)}</b><small>Depuis le début<br><span class="arx">المجموع</span></small></div></div>
-  ${equivalence(st.t)}
-  <p>Chaque verset affiché à l’écran ajoute tous ses mots, à chaque lecture : relire une sourate compte de nouveau. Le nombre de mots est celui de quran.com.</p>`;
-  dl.innerHTML=h;
- }
- bt.onclick=()=>{remplir();dl.showModal();dl.scrollTop=0;document.activeElement?.blur?.()};
- dl.addEventListener("click",()=>dl.close());
- carte();
- addEventListener("pageshow",carte);
-})();
 const categories=()=>
  part("L'Ouverture <span class=\"par\">الفاتحة</span>","La Fâtiha, qui ouvre le Livre.",[1],false)+
  PARTIES.map((p,i)=>part(`${i+1}. ${p.titre} <span class="par">${p.ar}</span>`,`De ${nom(p.de)} (${p.de}) à ${nom(p.a)} (${p.a}).${p.desc?" "+p.desc:""}`,range(p.de,p.a),false)).join("");
