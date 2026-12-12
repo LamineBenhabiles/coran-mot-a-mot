@@ -203,7 +203,7 @@
     ${racine} :is(.s.mk,.s.md){border-color:var(--line)}
     ${racine} .sfav .s.nonlu{box-shadow:none}
     ${racine} :is(.sfav .s.luj,.fv.luj){border-color:var(--or);box-shadow:0 0 12px -5px var(--or);background:var(--hi)}
-    ${racine} #vues button[aria-pressed=true],${racine} body>.raccourcis-accueil>a[aria-current=page]{
+    ${racine} #vues button[aria-pressed=true],${racine} body>.raccourcis-accueil>:is(a,#raccourci-favoris,#raccourci-noms)[aria-current=page]{
       color:var(--card);background:var(--red);box-shadow:var(--relief)
     }
     ${racine} .carte .page{
