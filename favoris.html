@@ -48,6 +48,19 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
 .onglets .plus-links a small{font-size:17px;color:var(--mut)}
 .onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.fv.jour{padding:0;overflow:hidden}
+.jour .retourner{display:block;box-sizing:border-box;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:start;padding:12px 14px 5px;cursor:pointer}
+.jour .retourner:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:16px}
+.jour .retourner .a,.jour .retourner .f{display:block;margin:6px 0 0}
+.jour .retourner .a{line-height:1.95}
+.jour .retourner .f{line-height:1.6}
+.jour .retourner[aria-pressed=false] .f,.jour .retourner[aria-pressed=true] .a{display:none}
+.jour .retourner .sol{display:grid;place-items:center;color:var(--red)}
+.fv.jour .l{margin:0;padding:8px 14px 12px;min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+ .jour .retourner.change :is(.a,.f){animation:tourner-jour .28s ease-out}
+ @keyframes tourner-jour{from{transform:perspective(600px) rotateY(80deg);opacity:.3}to{transform:none;opacity:1}}
+}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-current="page">Favoris<small>المفضلة</small></a></div></details></nav>
@@ -71,8 +84,24 @@ aff();
 // Verset du jour : un verset de « bonne nouvelle » qui contient un mot de la racine ر ح م, le même pour tous ce jour-là
 fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
  const [s,v,h,ws,fr]=L[((j*37)%L.length+L.length)%L.length];
- J=`<div class="fv jour"><div class="h"><b><span class="frx">Verset du jour</span> <span class="arx">آية اليوم</span><br>${s}. ${esc(P[s]?P[s].fr:"")} <span class="arx">${esc(P[s]?P[s].ar:"")}</span> · verset ${v}</b><span class="sol" aria-hidden="true">☀️</span></div><div class="a">${esc(ws.join(" "))}</div><div class="f">${esc(fr)}</div><button class="l" data-j="${s}:${v}">Lire dans la sourate ›</button></div>`;aff()}).catch(()=>{});
-document.addEventListener("click",e=>{const fs=e.target.closest("[data-fs]");if(fs){e.preventDefault();const n=+fs.dataset.fs;try{localStorage.setItem("sourates-fav",JSON.stringify(getS().filter(x=>x!==n)))}catch(_){}aff();return}
+ const dos=!!self.frDabord?.();
+ J=`<div class="fv jour">
+ <button type="button" class="retourner" aria-pressed="${dos}" aria-label="Retourner le verset du jour" aria-describedby="${dos?'jour-fr':'jour-ar'}">
+ <span class="h"><b><span class="frx">Verset du jour</span> <span class="arx">آية اليوم</span><br>${esc(P[s]?.fr||String(s))} <span class="arx">${esc(P[s]?.ar||"")}</span> · verset ${v}</b>
+ <span class="sol" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span></span>
+ <span class="a" id="jour-ar" lang="ar" dir="rtl">${esc(ws.join(" "))}</span>
+ <span class="f" id="jour-fr" lang="fr" dir="ltr">${esc(fr)}</span>
+ </button><button class="l" data-j="${s}:${v}">Lire dans la sourate ›</button></div>`;aff()}).catch(()=>{});
+document.addEventListener("click",e=>{
+ const carte=e.target.closest(".jour .retourner");
+ if(carte){
+   const dos=carte.getAttribute("aria-pressed")!=="true";
+   carte.setAttribute("aria-pressed",String(dos));
+   carte.setAttribute("aria-describedby",dos?"jour-fr":"jour-ar");
+   carte.classList.add("change");
+   return;
+ }
+ const fs=e.target.closest("[data-fs]");if(fs){e.preventDefault();const n=+fs.dataset.fs;try{localStorage.setItem("sourates-fav",JSON.stringify(getS().filter(x=>x!==n)))}catch(_){}aff();return}
  const x=e.target.closest("[data-x]");if(x){const L=get();L.splice(+x.dataset.x,1);try{localStorage.setItem("favoris",JSON.stringify(L))}catch(_){}aff();return}
  const jj=e.target.closest("[data-j]");if(jj){const[s,v]=jj.dataset.j.split(":").map(Number);lecture.ouvrir(s,v,P[s].page+(s===1?"#lire":""));return}
  const l=e.target.closest("[data-i]");if(l){const f=get()[+l.dataset.i];lecture.ouvrir(f.s,f.v,P[f.s].page+(f.s===1?"#lire":""))}});
