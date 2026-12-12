@@ -212,6 +212,26 @@ main{padding-top:16px}
 .hliste .act button[aria-expanded=true],.hliste .act button.actif{color:var(--red);border-color:var(--red)}
 .hliste .act #triOuvrir svg{width:20px;height:20px}
 #surahSearch.ferme{display:none}
+
+/* Finitions UX 2 (2026-12-12) */
+#tableau{font-size:13px;line-height:1}
+#khatm .ann{width:22px!important;height:22px!important}#khatm .ann circle{stroke-width:3!important}#khatm .ann .p{stroke-linecap:butt!important}#khatm .ann text{font-size:11px}
+#tableau #khatm{gap:6px;min-height:36px}
+#tableau #bilan{gap:6px;align-items:center}#tableau .sep{font-style:normal;color:var(--line);font-weight:700}
+#tableau #khatm::after{content:"·";color:var(--line);font-weight:700;margin-inline-start:2px}
+.hliste .act button{width:38px;height:38px;border-radius:50%;border:1px solid transparent;background:none}
+.hliste .act button svg{width:20px;height:20px}
+.hliste .act button:hover,.hliste .act button[aria-expanded=true],.hliste .act button.actif{border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+#reprise{position:relative;padding-inline-end:40px}
+#reprise .action::after{content:none}
+#reprise::after{content:"›";position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-55%);font:28px/1 Georgia,serif;color:var(--red)}
+.part .pc{display:inline-flex;align-items:center;gap:6px}
+.part .pc .pr{width:20px;height:20px;flex:none}
+.part .pc .pr circle{fill:none;stroke:var(--line);stroke-width:2.6}
+.part .pc .pr circle.v{stroke:#c9a04e;transform:rotate(-90deg);transform-origin:50% 50%}
+.part .pc .pr path{fill:none;stroke:#c9a04e;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.part .pc.ok .pr circle.v{stroke:#c9a04e}.part .pc.ok .pr{background:color-mix(in srgb,#d4af37 18%,transparent);border-radius:50%}
+.part .pc .hc{display:none}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <header class="entete-accueil">
@@ -292,7 +312,7 @@ const tile=(n,parMots=false)=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk
  return d?`<li data-n="${n}"><a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}" aria-expanded="false">${inner}</a><div class="fs" hidden></div></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
 const part=(titre,desc,nums,open)=>{const mk=nums.filter(n=>LIEU[n-1]==="M").length,md=nums.length-mk;
  const pt=nums[0]===1?0:nums[0]<=9?1:nums[0]<=17?2:nums[0]<=49?3:4;
- return `<details class="part" data-pt="${pt}"${open?" open":""}><summary><h2>${titre}</h2>${(()=>{let k=0,t=0;nums.forEach(x=>{const c=lecture.coeurs(x);k+=c.k;t+=c.t});return `<small class="pc" title="${k} / ${t} cœurs"><i class="hc" style="--p:${t?Math.round(100*k/t):0}%"></i> ${k} / ${t}</small>`})()}</summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(n=>tile(n)).join("")}</ul></details>`};
+ return `<details class="part" data-pt="${pt}"${open?" open":""}><summary><h2>${titre}</h2>${(()=>{let k=0,t=0;nums.forEach(x=>{const c=lecture.coeurs(x);k+=c.k;t+=c.t});return `<small class="pc${t&&k>=t?" ok":""}" title="${k} / ${t} parties lues"><svg class="pr" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle class="v" cx="10" cy="10" r="8" pathLength="100" stroke-dasharray="${t?(k?Math.max(2,100*k/t).toFixed(1):0):0} 100"/>${t&&k>=t?'<path d="M6 10.5l2.8 2.6L14 7.6"/>':""}</svg> ${k} / ${t}</small>`})()}</summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(n=>tile(n)).join("")}</ul></details>`};
 const KAABA=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 5l9 3.5v10L12 22l-9-3.5z" fill="#1d1a17" stroke="#c9a14a" stroke-width=".8" stroke-linejoin="round"/><path d="M3 8.5 12 12l9-3.5L12 5z" fill="#3a332c"/><path d="M3 10.6 12 14.1l9-3.5v1.6l-9 3.5-9-3.5z" fill="#d4a73a"/><path d="M12 12v10" stroke="#000" stroke-width=".6"/></svg>`,DOME=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2a1.6 1.6 0 1 0 .01 0z" fill="#d4a73a"/><path d="M12 3.4v2" stroke="#d4a73a" stroke-width="1"/><path d="M4 17c0-5 3.6-9.6 8-11.2 4.4 1.6 8 6.2 8 11.2z" fill="#1f8a4c"/><path d="M7 14c.6-2.6 2.4-4.8 5-6.2" stroke="#7fd3a0" stroke-width="1" fill="none" stroke-linecap="round"/><rect x="3" y="17" width="18" height="4.5" rx="1" fill="#16693a"/></svg>`;
 const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un verset de prosternation (signe ۩ dans le texte)
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -341,11 +361,11 @@ function accueil(){
  try{const historique=JSON.parse(localStorage.getItem("mots-consultes"));if(Array.isArray(historique))mots=historique.length}catch{}
  const lu=lecture.lus(),pourcent=100*lu/lecture.total;
  const texte=lu && pourcent<0.1?"&lt; 0,1":(pourcent<10?Math.floor(pourcent*10)/10:Math.floor(pourcent)).toLocaleString("fr-CA");
- document.getElementById("bilan").innerHTML=`<a href="activite.html"><b>${texte} %</b> lu</a><a href="activite.html"><b class="cr">♥ ${lecture.totalCoeurs()}</b></a><a href="vocabulaire.html#revision"><b>${mots}</b> mots</a>`;
+ document.getElementById("bilan").innerHTML=`<a href="activite.html"><b>${texte} %</b> lu</a><i class="sep">·</i><a href="activite.html"><b class="cr">♥ ${lecture.totalCoeurs()}</b> cœur${lecture.totalCoeurs()>1?"s":""}</a><i class="sep">·</i><a href="vocabulaire.html#revision"><b>${mots}</b> mots</a>`;
  let finis=0;
  for(let j=1;j<=30;j++)if(lecture.fini(lecture.juz(j)))finis++;
  const C=2*Math.PI*13;
- document.getElementById("khatm").innerHTML=`<svg class="ann" viewBox="0 0 32 32" aria-hidden="true"><circle class="f" cx="16" cy="16" r="13"/>${finis?"":"<!--"}<circle class="p" cx="16" cy="16" r="13" stroke-dasharray="${(C*finis/30).toFixed(1)} ${C.toFixed(1)}"/>${finis?"":"-->"}<text x="16" y="19.5" text-anchor="middle">${finis}</text></svg><span>/ 30 juz’ · <span class="arx">الختم</span></span>`;
+ document.getElementById("khatm").innerHTML=`<svg class="ann" viewBox="0 0 32 32" aria-hidden="true"><circle class="f" cx="16" cy="16" r="13"/>${finis?"":"<!--"}<circle class="p" cx="16" cy="16" r="13" stroke-dasharray="${(C*finis/30).toFixed(1)} ${C.toFixed(1)}"/>${finis?"":"-->"}<text x="16" y="19.5" text-anchor="middle">${finis}</text></svg><span>/ 30 juz’ <span class="arx">الختم</span></span>`;
  // Sourates favorites pas encore lues en entier aujourd'hui
  try{
   const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
