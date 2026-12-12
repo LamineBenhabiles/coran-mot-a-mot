@@ -122,13 +122,28 @@ h1.compact span{display:inline;font-size:18px;margin:0}
  #revision .rev-eval button{padding:6px 2px;min-width:0;font-size:13px}
  #revision .rev-eval .rv-nav{flex-basis:36px}
 }
+#vues{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px;gap:3px;margin-bottom:10px}
+#vues button{flex:1;min-height:40px;background:none;border:0;border-radius:10px;color:var(--mut);font:600 14px Literata,serif;cursor:pointer}
+#vues button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
+#vues{display:grid;grid-template-columns:1fr .78fr 1.65fr .98fr}
+#vues button{min-width:0;padding:0 2px;font-size:clamp(12px,3.45vw,14px);overflow-wrap:anywhere}
+html[data-langue=ar] #vues{grid-template-columns:repeat(4,1fr)}
+#vues .arn{font:19px Amiri,serif}
+#revision{scroll-margin-top:160px}
+#revision[hidden],#niv[hidden],#niv>.part[hidden]{display:none!important}
 </style></head><body><main>
 <h1 class="compact">Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a class="on" href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
+<div id="vues" role="group" aria-label="Vocabulaire">
+<button type="button" data-vue="revision" aria-controls="revision" aria-pressed="true"><span class="frx">Réviser</span><span class="arn" lang="ar">مراجعة</span></button>
+<button type="button" data-vue="base" aria-controls="niv" aria-pressed="false"><span class="frx">Base</span><span class="arn" lang="ar">الأساسيات</span></button>
+<button type="button" data-vue="intermediaire" aria-controls="niv" aria-pressed="false"><span class="frx">Intermédiaire</span><span class="arn" lang="ar">المتوسط</span></button>
+<button type="button" data-vue="avance" aria-controls="niv" aria-pressed="false"><span class="frx">Avancé</span><span class="arn" lang="ar">المتقدم</span></button>
+</div>
 <div class="jauge fine"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran reconnus</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
 <section id="revision" aria-label="Réviser les mots consultés"><h2>Réviser mes mots <span class="arx">مراجعة الكلمات</span></h2><div id="rev-contenu"><p class="rev-note">Aucun mot consulté pour le moment. Pendant la lecture, touche un mot arabe pour découvrir son sens : il apparaîtra ici.</p></div></section>
 
-<div id="niv"></div>
+<div id="niv" hidden></div>
 <details class="note calc"><summary><span class="frx">Comment est calculée ma progression ?</span> <span class="arx">كيف يُحسب تقدّمي؟</span></summary><p>Comptage fait sur les 77 429 mots du texte du site (quran.com). Un mot compte pour sa racine : connaître قول, c'est reconnaître قال, يقول, قل, قولوا… Les « petits mots » sont les mots sans racine les plus fréquents (de, dans, ceux qui…). Le sens donné est celui du mot à mot du site. Touche « Je connais » sur un mot ou entraîne-toi avec les cartes : la jauge suit tes progrès, sur ce téléphone seulement.</p></details>
 </main>
 <div id="cartes" hidden><div class="ch"><b id="cn"></b><span id="cpos"></span><button id="cfin">Fermer ×</button></div><button type="button" class="cf" id="cf"></button><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
@@ -188,10 +203,36 @@ self.connaitreForme=async ar=>{const a=nf(ar);for(const n of IDX?IDX.niveaux:[])
 function jauge(){niveauxPct();if(!IDX)return;const n=Object.values(C).reduce((a,b)=>a+b,0),p=n/IDX.total*100;
  document.getElementById("pc").textContent=(p<10?p.toFixed(1):Math.round(p))+" %";document.getElementById("bar").style.width=p+"%";
  const k=Object.keys(C).length;document.getElementById("nbc").textContent=k?k+" mot"+(k>1?"s":"")+" connu"+(k>1?"s":""):"Aucun mot marqué pour l'instant."}
+const vuesMots=document.getElementById("vues");
+const niveauxParVue={revision:[],base:["p","1"],intermediaire:["2"],avance:["3"]};
+function afficherVueMots(){
+ const choix=location.hash.slice(1);
+ const vue=Object.hasOwn(niveauxParVue,choix)?choix:"revision";
+ const niveaux=niveauxParVue[vue];
+ for(const bouton of vuesMots.querySelectorAll("button")){
+  bouton.setAttribute("aria-pressed",String(bouton.dataset.vue===vue));
+ }
+ document.getElementById("revision").hidden=vue!=="revision";
+ const panneau=document.getElementById("niv");
+ panneau.hidden=vue==="revision";
+ for(const carte of panneau.querySelectorAll("details.part")){
+  carte.hidden=!niveaux.includes(carte.dataset.k);
+  if(!carte.hidden&&niveaux.length===1)carte.open=true;
+ }
+}
+vuesMots.addEventListener("click",e=>{
+ const bouton=e.target.closest("button[data-vue]");
+ if(!bouton)return;
+ history.replaceState(history.state,"","#"+bouton.dataset.vue);
+ afficherVueMots();
+});
+addEventListener("hashchange",afficherVueMots);
+afficherVueMots();
 fetch("vocab/index.json").then(r=>r.json()).then(I=>{IDX=I;jauge();
  document.getElementById("niv").innerHTML=I.niveaux.map(n=>`<details class="part" data-k="${n.k}"><summary><h2>${esc(n.nom)} <span class="arx" style="display:block;margin:2px 0 0">${({p:"الكلمات الصغيرة","1":"المستوى ١ · الأساسيات","2":"المستوى ٢ · المتوسط","3":"المستوى ٣ · المتقدم"})[n.k]||""}</span></h2><small>${n.mots} mots<br>${n.cumul} % du Coran</small></summary><p class="desc">${esc(n.desc)}.</p><div class="pn"><div class="barre"><i style="width:0"></i></div><span class="pt">…</span></div><div class="outils"><button data-c="${n.k}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" transform="rotate(8 13.5 11.5)"/><rect x="4" y="4.5" width="13" height="17" rx="2.5"/></svg> S'entraîner <span class="arx">تدرّب</span></button><button class="s liste" type="button">Liste des mots <span class="arx">قائمة الكلمات</span></button></div><div class="mots" hidden></div></details>`).join("");
  I.niveaux.forEach(n=>charger(n.k).then(niveauxPct));
  document.querySelectorAll("details.part").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;charger(d.dataset.k).then(L=>{d.querySelector(".mots").innerHTML=L.map((x,i)=>ligne(x,d.dataset.k,i)).join("")})}}));
+ afficherVueMots();
 });
 const charger=k=>NV[k]?Promise.resolve(NV[k]):fetch("vocab/"+k+".json").then(r=>r.json()).then(L=>NV[k]=L);
 const ra=r=>[...r].join(" ");
