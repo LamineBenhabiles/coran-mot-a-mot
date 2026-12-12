@@ -64,9 +64,27 @@ html:has(#fiche-jour[open]){overflow:hidden}
 .chiffres div+div{border-inline-start:1px solid var(--line)}.chiffres b{display:block;color:var(--red);font-size:20px}.chiffres small{font-size:12.5px;color:var(--mut)}.chiffres small .arx{font:14px Amiri,serif}
 html:not([data-langue=ar]) .arn{display:none}html[data-langue=ar] .eqv .frx{display:none}
 .detail p.eqv{color:var(--ink);font-size:15px;margin:10px 0 0}
-</style></head><body><main><h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1><nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a class="on" href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav><p class="lead">Activité de lecture · نشاط القراءة</p><section class="cal"><div class="mois"><button id="precedent" aria-label="Mois précédent">‹</button><strong id="titre"></strong><button id="suivant" aria-label="Mois suivant">›</button></div><div class="grille" id="grille"></div></section><dialog id="fiche-jour" aria-labelledby="date-jour">
-<div class="grab"></div><button class="sx" type="button" aria-label="Fermer">×</button>
-<div id="detail" class="detail"></div><details class="note"><summary>À propos du décompte</summary><p>Le symbole indique qu’un verset a été lu ou qu’un mot a été consulté ce jour-là. Chaque verset compte une seule fois par jour, y compris lors d'une relecture. Chaque clic sur un mot pendant la lecture compte, y compris si tu consultes plusieurs fois le même mot. Pour les jours antérieurs au compteur, le total est reconstitué à partir des mots datés encore présents dans l’historique. Les données restent sur cet appareil. L'historique commence avec l'installation de cette fonctionnalité.</p><p>× N : nombre de fois où la sourate a été lue en entier (tous ses versets affichés), depuis le 12 décembre 2026 ; les sourates déjà finies avant cette date comptent 1 au départ.</p><p>Mots lus : chaque verset affiché à l’écran ajoute tous ses mots, à chaque lecture (relire compte de nouveau). Le nombre de mots est celui de quran.com. « 7 jours » = ce jour-là et les 6 jours d’avant.</p></details></dialog>
+
+/* Activité : finitions (2026-12-12) */
+.jour.auj{border-color:#c9a04e;box-shadow:0 0 0 1px #c9a04e inset,0 0 12px -4px #d4af37;position:relative}
+.jour.auj::after{content:"";position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#d4af37}
+.jour.fut{opacity:.4;cursor:default}
+.mois button:disabled{opacity:.3;cursor:default}
+.bilan-mois{margin:12px 2px 0;font-size:13px;color:var(--mut);text-align:center}.bilan-mois .arx{font:15px Amiri,serif;margin:0 4px}
+#fiche-jour .grab{margin:2px auto 4px}
+#fiche-jour .tete{display:flex;align-items:flex-start;gap:8px}
+#fiche-jour .tete h2{flex:1;padding:0!important;margin:0 0 10px}
+#fiche-jour .tete .sx{position:static;flex:none;margin:-6px -8px 0 0}
+a.ls{color:inherit;text-decoration:none}
+a.ls .go{color:var(--red);font:22px/1 Georgia,serif;margin-inline-start:4px}
+a.ls:active{background:color-mix(in srgb,var(--or) 10%,transparent)}
+.hm small{font-size:12px;font-weight:400;color:var(--mut)}
+.ls b.x{font-weight:500;font-size:12px}
+.vide-jour{text-align:center;padding:8px 0 14px}.vide-jour p{color:var(--ink)!important;font-size:15px!important}.vide-jour .arx{display:block;font:18px Amiri,serif;color:var(--mut)}
+.vide-jour .lire{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:99px;background:var(--red);color:var(--card);text-decoration:none;font-weight:600}.vide-jour .lire .arx{display:inline;color:inherit;opacity:.9;font-size:16px}
+</style></head><body><main><h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1><nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a class="on" href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav><p class="lead">Activité de lecture · نشاط القراءة</p><section class="cal"><div class="mois"><button id="precedent" aria-label="Mois précédent">‹</button><strong id="titre"></strong><button id="suivant" aria-label="Mois suivant">›</button></div><div class="grille" id="grille"></div><p id="bilan-mois" class="bilan-mois"></p></section><dialog id="fiche-jour" aria-labelledby="date-jour">
+<div class="grab"></div>
+<div id="detail" class="detail"></div><details class="note"><summary>À propos du décompte</summary><p>Le symbole indique qu’un verset a été lu ou qu’un mot a été consulté ce jour-là. Chaque verset compte une seule fois par jour, y compris lors d'une relecture. Chaque clic sur un mot pendant la lecture compte, y compris si tu consultes plusieurs fois le même mot. Pour les jours antérieurs au compteur, le total est reconstitué à partir des mots datés encore présents dans l’historique. Les données restent sur cet appareil. L'historique commence avec l'installation de cette fonctionnalité.</p><p>✓ N lecture(s) complète(s) : nombre de fois où la sourate a été lue en entier (tous ses versets affichés), depuis le 12 décembre 2026 ; les sourates déjà finies avant cette date comptent 1 au départ.</p><p>Mots lus : chaque verset affiché à l’écran ajoute tous ses mots, à chaque lecture (relire compte de nouveau). Le nombre de mots est celui de quran.com. « 7 jours » = ce jour-là et les 6 jours d’avant.</p></details></dialog>
 </main><script src="sourates.js"></script><script>
 (function(){
 const $=id=>document.getElementById(id), now=new Date();let an=now.getFullYear(),mois=now.getMonth(),choisi=null;
@@ -90,7 +108,8 @@ function detail(j){const d=$("detail"),date=new Date(an,mois,j),k=cle(j),data=li
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
  const L=self.lecture&&lecture.lectures?lecture.lectures():{},P=self.SOURATES?Object.fromEntries(SOURATES.map(x=>[x.n,x])):{};
  const rows=Object.keys(data).sort((a,b)=>+a-+b).map(s=>{const n=Array.isArray(data[s])?new Set(data[s]).size:0;if(!n)return "";const c=noms[+s-1],tot=P[s]?P[s].versets:0,lc=(L[s]&&L[s].c)||0;
-  return `<div class="ls"><span class="n">${s}. ${esc(P[s]?.fr||(c&&c[1])||"Sourate "+s)}${lc?` <b class="x" title="Lue ${lc} fois en entier">× ${lc}</b>`:""}<small>${n}${tot?" / "+tot:""} verset${n>1?"s":""} ce jour-là</small></span><span class="ar">${esc(P[s]?.ar||"")}</span></div>`}).join("");
+  const vmax=Math.max(...data[s].map(Number));
+  return `<a class="ls" href="${P[s]?P[s].page:"./"}" data-s="${s}" data-v="${vmax}"><span class="n">${s}. ${esc(P[s]?.fr||(c&&c[1])||"Sourate "+s)}${lc?` <b class="x" title="Lue ${lc} fois en entier">✓ ${lc} lecture${lc>1?"s":""} complète${lc>1?"s":""}</b>`:""}<small>${n}${tot?" / "+tot:""} verset${n>1?"s":""} ce jour-là</small></span><span class="ar">${esc(P[s]?.ar||"")}</span><span class="go" aria-hidden="true">›</span></a>`}).join("");
  const ML=(()=>{try{const m=JSON.parse(localStorage.getItem("mots-lus")||"{}");return {t:+m.t||0,j:(m.j&&typeof m.j==="object")?m.j:{}}}catch(e){return {t:0,j:{}}}})();
  const fr=n=>n.toLocaleString("fr-FR"),cj=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
  const mj=ML.j[k]||0;let m7=0;for(let i=0;i<7;i++){const x=new Date(an,mois,j-i);m7+=ML.j[cj(x)]||0}
@@ -98,11 +117,13 @@ function detail(j){const d=$("detail"),date=new Date(an,mois,j),k=cle(j),data=li
  const eqv=t=>{if(t<15||!MS.length)return "";let best=0;for(let i=0;i<114;i++)if(MS[i]<=t&&(!best||MS[i]>MS[best-1]))best=i+1;const kk=Math.floor(t/15),plus=best&&best!==112,nb=P[best]||{};
   return `<p class="eqv"><span class="frx">Ce jour-là : autant de mots que <b>${fr(kk)} fois Al-Ikhlâṣ</b> (15 mots)${plus?`, soit au moins toute la sourate <b>${esc(nb.fr||"")}</b> (${fr(MS[best-1])} mots)`:""}.</span><span class="arn" dir="rtl">في ذلك اليوم: ما يعادل قراءة سورة الإخلاص <b>${kk}</b> مرة${plus?`، أي ما لا يقل عن سورة <b>${esc(nb.ar||"")}</b> كاملة`:""}.</span></p>`};
  const blocMots=`<h3 class="hm">Mots lus <span class="arx">الكلمات المقروءة</span></h3><div class="chiffres"><div><b>${fr(mj)}</b><small>Ce jour-là<br><span class="arx">ذلك اليوم</span></small></div><div><b>${fr(m7)}</b><small>7 jours<br><span class="arx">٧ أيام</span></small></div><div><b>${fr(ML.t)}</b><small>Depuis le début<br><span class="arx">المجموع</span></small></div></div>${eqv(mj)}`;
- d.innerHTML=`<h2 id="date-jour">${esc(date.toLocaleDateString("fr-CA",{day:"numeric",month:"long",year:"numeric"}))}</h2><p class="total">${t?t+" verset"+(t>1?"s":"")+" lu"+(t>1?"s":""):"Aucune lecture enregistrée."} · ${mots+(mots===1?" clic sur un mot":" clics sur des mots")}</p>`+blocMots+(rows?`<h3 class="hm">Sourates <span class="arx">السور</span></h3>`:"")+rows;
+ const titre=`<div class="tete"><h2 id="date-jour">${esc(date.toLocaleDateString("fr-CA",{day:"numeric",month:"long",year:"numeric"}))}</h2><button class="sx" type="button" aria-label="Fermer">×</button></div>`;
+ if(!t&&!mots&&!mj){const auj=k===cj(new Date());d.innerHTML=titre+`<div class="vide-jour"><p>${auj?"Pas encore de lecture aujourd’hui.":"Aucune lecture enregistrée ce jour-là."}<span class="arx">${auj?"لا قراءة اليوم بعد.":"لا قراءة مسجّلة في هذا اليوم."}</span></p><a class="lire" href="./">Lire aujourd’hui <span class="arx">اقرأ اليوم</span> ›</a></div>`;return}
+ d.innerHTML=titre+`<p class="total">${t?t+" verset"+(t>1?"s":"")+" lu"+(t>1?"s":""):"Aucun verset lu."} · ${mots+(mots===1?" clic sur un mot":" clics sur des mots")}</p>`+blocMots+(rows?`<h3 class="hm">Sourates <span class="arx">السور</span> <small>· toucher pour reprendre</small></h3>`:"")+rows;
 }
 const fiche=$("fiche-jour");
 let origine=null, declencheur=null;
-fiche.addEventListener("click",()=>fiche.close());
+fiche.addEventListener("click",e=>{const a=e.target.closest("a.ls");if(a&&self.lecture&&lecture.ouvrir){e.preventDefault();lecture.ouvrir(+a.dataset.s,+a.dataset.v,a.getAttribute("href"));return}if(e.target.closest("a"))return;fiche.close()});
 fiche.addEventListener("touchstart",e=>{
  origine=fiche.scrollTop<=0 && e.touches.length===1?e.touches[0]:null;
 },{passive:true});
@@ -112,9 +133,14 @@ fiche.addEventListener("touchend",e=>{
  origine=null;
 },{passive:true});
 fiche.addEventListener("close",()=>declencheur?.focus({preventScroll:true}));
-function dessiner(){const g=$("grille");g.innerHTML="";$("titre").textContent=new Date(an,mois,1).toLocaleDateString("fr-CA",{month:"long",year:"numeric"});["L","M","M","J","V","S","D"].forEach(n=>{let x=document.createElement("div");x.className="sem";x.textContent=n;g.appendChild(x)});let debut=(new Date(an,mois,1).getDay()+6)%7;for(let i=0;i<debut;i++){let x=document.createElement("div");x.className="vide";g.appendChild(x)}let max=new Date(an,mois+1,0).getDate(),hist=lire(),revisions=clicsParJour();for(let j=1;j<=max;j++){let t=total(hist[cle(j)]),m=revisions[cle(j)]||0,b=document.createElement("button");b.className="jour"+(t||m?" actif":"")+(j===choisi?" choisi":"");b.setAttribute("aria-label",j+" : "+t+(t===1?" verset lu, ":" versets lus, ")+m+(m===1?" clic sur un mot":" clics sur des mots"));if(t||m){let ic=document.createElement("span");ic.className="livre";ic.textContent="۞";ic.setAttribute("aria-hidden","true");b.appendChild(ic)}else{b.textContent=j}b.setAttribute("aria-haspopup","dialog");b.onclick=()=>{choisi=j;g.querySelector(".choisi")?.classList.remove("choisi");b.classList.add("choisi");declencheur=b;detail(j);fiche.showModal();fiche.scrollTop=0};g.appendChild(b)}}
+function dessiner(){const g=$("grille");g.innerHTML="";$("titre").textContent=new Date(an,mois,1).toLocaleDateString("fr-CA",{month:"long",year:"numeric"});["L","M","M","J","V","S","D"].forEach(n=>{let x=document.createElement("div");x.className="sem";x.textContent=n;g.appendChild(x)});let debut=(new Date(an,mois,1).getDay()+6)%7;for(let i=0;i<debut;i++){let x=document.createElement("div");x.className="vide";g.appendChild(x)}let max=new Date(an,mois+1,0).getDate(),hist=lire(),revisions=clicsParJour();const N=new Date(),estAuj=j=>an===N.getFullYear()&&mois===N.getMonth()&&j===N.getDate(),estFut=j=>new Date(an,mois,j)>N;
+ let actifs=0,vmois=0;
+ for(let j=1;j<=max;j++){let t=total(hist[cle(j)]),m=revisions[cle(j)]||0,b=document.createElement("button");if(t||m)actifs++;vmois+=t;b.className="jour"+(t||m?" actif":"")+(j===choisi?" choisi":"")+(estAuj(j)?" auj":"")+(estFut(j)?" fut":"");if(estFut(j))b.disabled=true;b.setAttribute("aria-label",j+" : "+t+(t===1?" verset lu, ":" versets lus, ")+m+(m===1?" clic sur un mot":" clics sur des mots"));if(t||m){let ic=document.createElement("span");ic.className="livre";ic.textContent="۞";ic.setAttribute("aria-hidden","true");b.appendChild(ic)}else{b.textContent=j}b.setAttribute("aria-haspopup","dialog");b.onclick=()=>{choisi=j;g.querySelector(".choisi")?.classList.remove("choisi");b.classList.add("choisi");declencheur=b;detail(j);fiche.showModal();fiche.scrollTop=0};g.appendChild(b)}
+ const nomMois=new Date(an,mois,1).toLocaleDateString("fr-CA",{month:"long"});
+ $("bilan-mois").innerHTML=actifs?`${actifs} jour${actifs>1?"s":""} de lecture en ${nomMois} · ${vmois} verset${vmois>1?"s":""} <span class="arx">أيام القراءة هذا الشهر</span>`:`<span class="arx">لا قراءة هذا الشهر</span> Aucune lecture en ${nomMois}`;
+ $("suivant").disabled=an>N.getFullYear()||(an===N.getFullYear()&&mois>=N.getMonth());}
 $("precedent").onclick=()=>{mois--;if(mois<0){mois=11;an--}choisi=null;dessiner()};
-$("suivant").onclick=()=>{mois++;if(mois>11){mois=0;an++}choisi=null;dessiner()};
+$("suivant").onclick=()=>{if($("suivant").disabled)return;mois++;if(mois>11){mois=0;an++}choisi=null;dessiner()};
 dessiner();
 addEventListener("pageshow",e=>{if(e.persisted)dessiner()});
 })();
