@@ -68,7 +68,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .cb{display:flex;gap:10px}.cb button{flex:1;min-height:52px;border-radius:14px;font:600 15px Literata,serif;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .cb .oui{background:var(--ok);border-color:var(--ok);color:var(--card)}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
-#revision{border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0 22px;background:var(--card)}#revision h2{font-size:21px;margin:0 0 8px}#revision .rev-note{font-size:14px;color:var(--mut);line-height:1.5}#revision .rev-carte{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:22px 12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}#revision .rev-ar{font:36px/1.6 "Amiri Quran",Amiri,serif}#revision .rev-fr{font-size:18px;font-weight:600}#revision .rev-actions{display:flex;gap:8px;flex-wrap:wrap}#revision button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:11px 13px;font:600 14px Literata,serif;cursor:pointer}#revision button.principal{background:var(--red);color:var(--card);border-color:var(--red)}#revision .rev-ref{font-size:12px;color:var(--mut)}
+#revision .rev-note{font-size:14px;color:var(--mut);line-height:1.5}#revision .rev-carte{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:22px 12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}#revision .rev-ar{font:36px/1.6 "Amiri Quran",Amiri,serif}#revision .rev-fr{font-size:18px;font-weight:600}#revision .rev-actions{display:flex;gap:8px;flex-wrap:wrap}#rev-contenu button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:11px 13px;font:600 14px Literata,serif;cursor:pointer}#revision button.principal{background:var(--red);color:var(--card);border-color:var(--red)}#revision .rev-ref{font-size:12px;color:var(--mut)}
 
 /* Navigation compacte : quatre entrées et menu secondaire. */
 .onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
@@ -110,14 +110,18 @@ h1.compact span{display:inline;font-size:18px;margin:0}
 .jauge.fine{padding:10px 14px;margin:0 0 12px}
 .jauge.fine p:first-child{display:none}
 .jauge.fine b{font-size:20px}.jauge.fine .barre{height:6px;margin-top:6px!important}.jauge.fine #nbc{font-size:13px;color:var(--mut);margin:6px 0 0!important}
-#revision{padding:14px 16px;margin:0 0 18px}#revision h2{font-size:18px!important;margin:0 0 4px!important}
-#revision .rev-carte{min-height:150px!important;max-height:42dvh;margin:8px 0!important;padding:18px 10px!important}
+#rev-dialog{box-sizing:border-box;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 16px)}
+html:has(#rev-dialog[open]){overflow:hidden}
+#rev-contenu{max-width:680px;margin:auto;display:flex;flex-direction:column;min-height:calc(100% - 44px)}
+#rev-contenu .rev-carte{flex:1;max-height:none}
+#revision .rev-ligne{display:flex;align-items:center;width:100%;text-align:start;gap:10px;color:var(--ink);background:none;border:0;padding:8px 2px;font:inherit;cursor:pointer}
+#revision .rev-ligne .se{min-width:0;overflow-wrap:anywhere}
+#revision .rev-ligne small{display:block;color:var(--mut)}
+#revision .rev-carte{min-height:150px!important;margin:8px 0!important;padding:18px 10px!important}
 .rev-eval .rv-nav{flex:0 0 44px;font:30px/1 Georgia,serif!important;color:var(--ink)}
 .rev-eval .rv-nav:disabled{opacity:.35}
 #revision .rev-ref{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0}
 @media(max-width:370px){
- #revision{padding:12px}
- #revision h2 .arx{display:block;margin:0}
  #revision .rev-eval{gap:4px}
  #revision .rev-eval button{padding:6px 2px;min-width:0;font-size:13px}
  #revision .rev-eval .rv-nav{flex-basis:36px}
@@ -141,7 +145,16 @@ html[data-langue=ar] #vues{grid-template-columns:repeat(4,1fr)}
 <button type="button" data-vue="avance" aria-controls="niv" aria-pressed="false"><span class="frx">Avancé</span><span class="arn" lang="ar">المتقدم</span></button>
 </div>
 <div class="jauge fine"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran reconnus</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
-<section id="revision" aria-label="Réviser les mots consultés"><h2>Réviser mes mots <span class="arx">مراجعة الكلمات</span></h2><div id="rev-contenu"><p class="rev-note">Aucun mot consulté pour le moment. Pendant la lecture, touche un mot arabe pour découvrir son sens : il apparaîtra ici.</p></div></section>
+<details class="part" id="revision">
+ <summary><h2>Réviser mes mots <span class="arx" style="display:block;margin:2px 0 0">مراجعة الكلمات</span></h2><small id="rev-total">0 mot</small></summary>
+ <p class="desc" id="rev-desc">Touche un mot pendant ta lecture pour retrouver son sens ici.</p>
+ <div id="rev-actions"></div>
+ <div class="mots" hidden></div>
+ <dialog id="rev-dialog" aria-labelledby="rev-titre">
+  <div class="ch"><b id="rev-titre">Réviser mes mots</b><button type="button" id="rev-fin">Fermer ×</button></div>
+  <div id="rev-contenu"></div>
+ </dialog>
+</details>
 
 <div id="niv" hidden></div>
 <details class="note calc"><summary><span class="frx">Comment est calculée ma progression ?</span> <span class="arx">كيف يُحسب تقدّمي؟</span></summary><p>Comptage fait sur les 77 429 mots du texte du site (quran.com). Un mot compte pour sa racine : connaître قول, c'est reconnaître قال, يقول, قل, قولوا… Les « petits mots » sont les mots sans racine les plus fréquents (de, dans, ceux qui…). Le sens donné est celui du mot à mot du site. Touche « Je connais » sur un mot ou entraîne-toi avec les cartes : la jauge suit tes progrès, sur ce téléphone seulement.</p></details>
@@ -149,11 +162,46 @@ html[data-langue=ar] #vues{grid-template-columns:repeat(4,1fr)}
 <div id="cartes" hidden><div class="ch"><b id="cn"></b><span id="cpos"></span><button id="cfin">Fermer ×</button></div><button type="button" class="cf" id="cf"></button><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
 <script src="sourates.js"></script>
 <script>
+function outilsMots(k){
+ return `<div class="outils"><button type="button" ${k ? 'data-c="'+k+'"' : 'id="entrainer-revision"'}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" transform="rotate(8 13.5 11.5)"/><rect x="4" y="4.5" width="13" height="17" rx="2.5"/></svg> S'entraîner <span class="arx">تدرّب</span></button><button class="s liste" aria-expanded="false" type="button">Liste des mots <span class="arx">قائمة الكلمات</span></button></div>`;
+}
 (function(){
  const zone=document.getElementById("rev-contenu");
  let liste=[];try{liste=JSON.parse(localStorage.getItem("mots-consultes")||"[]");if(!Array.isArray(liste))liste=[]}catch(e){}
  if(!liste.length)return;
+ const bloc=document.getElementById("revision"),dialogue=document.getElementById("rev-dialog");
+ const lignes=bloc.querySelector(".mots");
+ document.getElementById("rev-total").textContent=liste.length+(liste.length>1?" mots":" mot");
+ document.getElementById("rev-desc").textContent="Les mots consultés pendant ta lecture.";
+ document.getElementById("rev-actions").innerHTML='<div class="pn"><div class="barre"><i></i></div><span class="pt"></span></div>'+outilsMots();
+ function progression(){
+   const R=revus(),n=liste.filter(x=>R[x.id]==="ok").length;
+   bloc.querySelector(".pn i").style.width=(100*n/liste.length)+"%";
+   bloc.querySelector(".pt").textContent=n+" / "+liste.length+(liste.length===1?" connu":" connus");
+   lignes.querySelectorAll(".mot").forEach((el,j)=>el.classList.toggle("ok",R[liste[j].id]==="ok"));
+ }
+ bloc.querySelector(".liste").onclick=()=>{
+   if(lignes.childElementCount)return;
+   liste.forEach((x,j)=>{
+     const ligne=document.createElement("div");
+     ligne.className="mot";
+     ligne.innerHTML='<button class="rev-ligne" type="button"><span class="rg"></span><span class="ar" lang="ar"></span><span class="se"></span></button>';
+     ligne.querySelector(".rg").textContent=j+1;
+     ligne.querySelector(".ar").textContent=x.ar;
+     const sens=ligne.querySelector(".se"),ref=document.createElement("small");
+     sens.textContent=x.fr;
+     ref.textContent=(SOURATES.find(s=>s.n===Number(x.s))?.fr||"Sourate "+x.s)+" · verset "+x.v;
+     sens.append(ref);
+     ligne.querySelector("button").onclick=()=>{i=j;ouvrir()};
+     lignes.append(ligne);
+   });
+   progression();
+ };
  let i=0;
+ function ouvrir(){dessiner();dialogue.showModal()}
+ document.getElementById("entrainer-revision").onclick=ouvrir;
+ document.getElementById("rev-fin").onclick=()=>dialogue.close();
+ progression();
  zone.innerHTML='<p class="rev-note" aria-live="polite"></p><button type="button" class="rev-carte"></button><span class="rev-ref"></span><div class="rev-eval"><button type="button" class="rv-nav" aria-label="Précédent">‹</button><button type="button" class="rv-non">À revoir <span class="arx">للمراجعة</span></button><button type="button" class="rv-oui">Je connais <span class="arx">أعرفها</span></button><button type="button" class="rv-nav" aria-label="Suivant">›</button></div>';
  const carte=zone.querySelector(".rev-carte");
  const [precedent,suivant]=zone.querySelectorAll(".rev-eval .rv-nav");
@@ -185,8 +233,9 @@ html[data-langue=ar] #vues{grid-template-columns:repeat(4,1fr)}
  async function evaluer(oui){
    const x=liste[i],R=revus();R[x.id]=oui?"ok":"revoir";try{localStorage.setItem("mots-revus",JSON.stringify(R))}catch(e){}
    zone.querySelector(".rev-eval").dataset.st=R[x.id];
+   progression();
    if(oui&&self.connaitreForme)await self.connaitreForme(x.ar);
-   setTimeout(()=>{if(i<liste.length-1)avancer(1)},350);
+   setTimeout(()=>{if(dialogue.open&&liste[i]===x&&i<liste.length-1)avancer(1)},350);
  }
  dessiner();
 })();
@@ -229,9 +278,9 @@ vuesMots.addEventListener("click",e=>{
 addEventListener("hashchange",afficherVueMots);
 afficherVueMots();
 fetch("vocab/index.json").then(r=>r.json()).then(I=>{IDX=I;jauge();
- document.getElementById("niv").innerHTML=I.niveaux.map(n=>`<details class="part" data-k="${n.k}"><summary><h2>${esc(n.nom)} <span class="arx" style="display:block;margin:2px 0 0">${({p:"الكلمات الصغيرة","1":"المستوى ١ · الأساسيات","2":"المستوى ٢ · المتوسط","3":"المستوى ٣ · المتقدم"})[n.k]||""}</span></h2><small>${n.mots} mots<br>${n.cumul} % du Coran</small></summary><p class="desc">${esc(n.desc)}.</p><div class="pn"><div class="barre"><i style="width:0"></i></div><span class="pt">…</span></div><div class="outils"><button data-c="${n.k}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" transform="rotate(8 13.5 11.5)"/><rect x="4" y="4.5" width="13" height="17" rx="2.5"/></svg> S'entraîner <span class="arx">تدرّب</span></button><button class="s liste" type="button">Liste des mots <span class="arx">قائمة الكلمات</span></button></div><div class="mots" hidden></div></details>`).join("");
+ document.getElementById("niv").innerHTML=I.niveaux.map(n=>`<details class="part" data-k="${n.k}"><summary><h2>${esc(n.nom)} <span class="arx" style="display:block;margin:2px 0 0">${({p:"الكلمات الصغيرة","1":"المستوى ١ · الأساسيات","2":"المستوى ٢ · المتوسط","3":"المستوى ٣ · المتقدم"})[n.k]||""}</span></h2><small>${n.mots} mots<br>${n.cumul} % du Coran</small></summary><p class="desc">${esc(n.desc)}.</p><div class="pn"><div class="barre"><i style="width:0"></i></div><span class="pt">…</span></div>${outilsMots(n.k)}<div class="mots" hidden></div></details>`).join("");
  I.niveaux.forEach(n=>charger(n.k).then(niveauxPct));
- document.querySelectorAll("details.part").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;charger(d.dataset.k).then(L=>{d.querySelector(".mots").innerHTML=L.map((x,i)=>ligne(x,d.dataset.k,i)).join("")})}}));
+ document.querySelectorAll("#niv details.part").forEach(d=>d.addEventListener("toggle",()=>{if(d.open&&!d.dataset.ok){d.dataset.ok=1;charger(d.dataset.k).then(L=>{d.querySelector(".mots").innerHTML=L.map((x,i)=>ligne(x,d.dataset.k,i)).join("")})}}));
  afficherVueMots();
 });
 const charger=k=>NV[k]?Promise.resolve(NV[k]):fetch("vocab/"+k+".json").then(r=>r.json()).then(L=>NV[k]=L);
@@ -262,7 +311,7 @@ function montre(){
  presenterMot(ar,fr);
 }
 document.addEventListener("click",e=>{
- const lb=e.target.closest(".outils .liste");if(lb){const m=lb.closest("details.part").querySelector(".mots");m.hidden=!m.hidden;lb.classList.toggle("on",!m.hidden);return}
+ const lb=e.target.closest(".outils .liste");if(lb){const m=lb.closest("details.part").querySelector(".mots");m.hidden=!m.hidden;lb.classList.toggle("on",!m.hidden);lb.setAttribute("aria-expanded",String(!m.hidden));return}
  const c=e.target.closest(".outils button[data-c]");if(c){cartes(c.dataset.c,false);return}
 
  if(e.target.closest("#cfin")){document.getElementById("cartes").hidden=true;document.body.style.overflow="";document.querySelectorAll(`details.part[data-k="${QK}"] .mots`).forEach(m=>m.innerHTML=NV[QK].map((x,i)=>ligne(x,QK,i)).join(""));return}
