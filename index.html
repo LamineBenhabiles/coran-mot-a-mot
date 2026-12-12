@@ -174,6 +174,20 @@ main{padding-top:16px}
 .debut-juz{padding:12px 15px;text-align:start}
 .debut-juz span{flex:1}.debut-juz small{display:block}.debut-juz strong{color:var(--red);font-size:14px}
 #infos{font-size:13px;color:var(--mut);margin-top:16px}#infos summary{cursor:pointer;padding:10px 0}#infos .note{margin:6px 0}
+#triOuvrir{display:grid;place-items:center;background:none;border:0;border-inline-start:1px solid var(--line);color:var(--mut);min-width:44px;min-height:44px;cursor:pointer;padding:0;margin-inline-end:-8px}
+#triOuvrir[hidden]{display:none}
+#triOuvrir.actif{color:var(--red)}
+#triChoix{width:100%;max-width:620px;max-height:85dvh;overflow:auto;inset:auto 0 0;margin:0 auto;border:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);padding:10px 20px calc(20px + env(safe-area-inset-bottom))}
+#triChoix::backdrop{background:rgba(20,10,5,.45)}
+#triChoix::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+#triChoix h2{font-size:18px;margin:12px 0 18px}
+#triChoix button{background:none;color:inherit;border:0;font:inherit;cursor:pointer;min-height:46px}
+#triChoix button[data-tri]{display:flex;align-items:center;width:100%;text-align:start;border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+#triChoix button[aria-pressed=true]{color:var(--red);font-weight:600}
+#triChoix button[aria-pressed=true]::after{content:"✓";margin-inline-start:auto}
+#triFermer{float:right;width:44px;font-size:24px!important}
+#parts .tgi{flex-wrap:wrap}
+@media(max-width:390px){#surahSearch{gap:5px}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <header class="entete-accueil">
@@ -221,7 +235,18 @@ main{padding-top:16px}
 <button type="button" data-vue="sourates" aria-pressed="false">Sourates</button>
 <button type="button" data-vue="juz" aria-pressed="false">Juz’</button>
 </div>
-<div id="surahSearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="surahQuery" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nom ou numéro de sourate" aria-label="Rechercher une sourate"><button id="surahClear" type="button" aria-label="Effacer la recherche" hidden>×</button></div><p id="surahSearchMeta" aria-live="polite">114 sourates</p><p id="surahEmpty" role="status">Aucune sourate trouvée. Essayez un autre nom ou numéro.</p><div id="parts"></div>
+<div id="surahSearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="surahQuery" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nom ou numéro de sourate" aria-label="Rechercher une sourate"><button id="surahClear" type="button" aria-label="Effacer la recherche" hidden>×</button><button id="triOuvrir" type="button" aria-label="Trier les sourates" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M3 11h9M3 17h5M18 4v16m-4-4 4 4 4-4"/></svg></button></div>
+<dialog id="triChoix" aria-labelledby="triTitre">
+<button id="triFermer" type="button" aria-label="Fermer">×</button>
+<h2 id="triTitre">Trier les sourates</h2>
+<button data-tri="coran">Ordre du Coran</button>
+<button data-tri="v-asc">Versets · ordre croissant</button>
+<button data-tri="v-desc">Versets · ordre décroissant</button>
+<button data-tri="m-asc">Mots · ordre croissant</button>
+<button data-tri="m-desc">Mots · ordre décroissant</button>
+<button data-tri="alpha">Ordre alphabétique</button>
+</dialog>
+<p id="surahSearchMeta" aria-live="polite">114 sourates</p><p id="surahEmpty" role="status">Aucune sourate trouvée. Essayez un autre nom ou numéro.</p><div id="parts"></div>
 <button id="inst">Installer sur l'écran d'accueil</button>
 <details id="infos"><summary>Sources et méthode</summary><p class="note">La traduction française des versets est celle de Muhammad Hamidullah, accessible sur <a href="https://quranenc.com/fr/browse/french_hameedullah">QuranEnc</a>.</p>
 <p class="note">La traduction mot à mot est en cours de relecture. Les racines et les explications grammaticales aident à comprendre le sens des mots dans leur contexte.</p>
@@ -236,12 +261,14 @@ const grp=n=>GROUPES.filter(g=>g.n.includes(n)).map(g=>` · <span class="grp">${
 const ETF=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>`;
 const favS=()=>{try{return JSON.parse(localStorage.getItem("sourates-fav"))||[]}catch(e){return[]}};
 const etoile=n=>{const on=favS().includes(n);return `<span class="etf${on?" on":""}" data-fs="${n}" role="button" aria-pressed="${on}" aria-label="Sourate favorite" title="Sourate favorite · سورة مفضلة">${ETF}</span>`};
-const tile=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M";const h1=lecture.position(n,1).h,h2=lecture.position(n,v).h,hz=`<span class="tgh jz"><span class="tg"><i>حزب</i><b>${h1===h2?h1:h2===h1+1?h1+"</b></span><span class=\"tg\"><i>حزب</i><b>"+h2:h1+"–"+h2}</b></span></span>`;
- const inner=`<span class="num">${num}</span><span class="t"><span class="l1"><b>${d?d.fr:nom}</b><span class="ar">${ar}</span></span><small><span class="tgi"><span class="tg ay"><i>آية</i><b>${v}</b></span><span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}${(()=>{const c=lecture.coeurs(n);return `<span class="tg cr${c.k?" en":""}" title="${c.k} / ${c.t} cœurs"><i class="hc" style="--p:${c.fini?100:Math.round(100*c.k/c.t)}%"></i><b>${c.k}/${c.t}</b></span>`})()}</span>${etoile(n)}</small></span>`;
+// Nombre de mots arabes par sourate, somme des listes de mots des versets.
+const motsParSourate=[29,6116,3481,3747,2804,3050,3320,1233,2498,1833,1917,1777,853,830,655,1844,1556,1579,961,1335,1169,1274,1050,1316,893,1318,1151,1430,976,817,546,372,1287,883,775,725,860,733,1172,1219,794,860,830,346,488,643,539,560,347,373,360,312,360,342,351,379,574,472,445,348,221,175,180,241,287,249,333,300,258,217,226,285,199,255,164,243,181,173,179,133,104,80,169,107,109,61,72,92,137,82,54,71,40,27,34,72,30,94,36,40,36,28,14,33,23,17,25,10,26,19,23,15,23,20];
+const tile=(n,parMots=false)=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M";const h1=lecture.position(n,1).h,h2=lecture.position(n,v).h,hz=`<span class="tgh jz"><span class="tg"><i>حزب</i><b>${h1===h2?h1:h2===h1+1?h1+"</b></span><span class=\"tg\"><i>حزب</i><b>"+h2:h1+"–"+h2}</b></span></span>`;
+ const inner=`<span class="num">${num}</span><span class="t"><span class="l1"><b>${d?d.fr:nom}</b><span class="ar">${ar}</span></span><small><span class="tgi"><span class="tg ay"><i>${parMots?"كلمة":"آية"}</i><b>${parMots?motsParSourate[n-1].toLocaleString("fr-CA"):v}</b></span><span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}${(()=>{const c=lecture.coeurs(n);return `<span class="tg cr${c.k?" en":""}" title="${c.k} / ${c.t} cœurs"><i class="hc" style="--p:${c.fini?100:Math.round(100*c.k/c.t)}%"></i><b>${c.k}/${c.t}</b></span>`})()}</span>${etoile(n)}</small></span>`;
  return d?`<li data-n="${n}"><a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}" aria-expanded="false">${inner}</a><div class="fs" hidden></div></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
 const part=(titre,desc,nums,open)=>{const mk=nums.filter(n=>LIEU[n-1]==="M").length,md=nums.length-mk;
  const pt=nums[0]===1?0:nums[0]<=9?1:nums[0]<=17?2:nums[0]<=49?3:4;
- return `<details class="part" data-pt="${pt}"${open?" open":""}><summary><h2>${titre}</h2>${(()=>{let k=0,t=0;nums.forEach(x=>{const c=lecture.coeurs(x);k+=c.k;t+=c.t});return `<small class="pc" title="${k} / ${t} cœurs"><i class="hc" style="--p:${t?Math.round(100*k/t):0}%"></i> ${k} / ${t}</small>`})()}</summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(tile).join("")}</ul></details>`};
+ return `<details class="part" data-pt="${pt}"${open?" open":""}><summary><h2>${titre}</h2>${(()=>{let k=0,t=0;nums.forEach(x=>{const c=lecture.coeurs(x);k+=c.k;t+=c.t});return `<small class="pc" title="${k} / ${t} cœurs"><i class="hc" style="--p:${t?Math.round(100*k/t):0}%"></i> ${k} / ${t}</small>`})()}</summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(n=>tile(n)).join("")}</ul></details>`};
 const KAABA=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 5l9 3.5v10L12 22l-9-3.5z" fill="#1d1a17" stroke="#c9a14a" stroke-width=".8" stroke-linejoin="round"/><path d="M3 8.5 12 12l9-3.5L12 5z" fill="#3a332c"/><path d="M3 10.6 12 14.1l9-3.5v1.6l-9 3.5-9-3.5z" fill="#d4a73a"/><path d="M12 12v10" stroke="#000" stroke-width=".6"/></svg>`,DOME=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2a1.6 1.6 0 1 0 .01 0z" fill="#d4a73a"/><path d="M12 3.4v2" stroke="#d4a73a" stroke-width="1"/><path d="M4 17c0-5 3.6-9.6 8-11.2 4.4 1.6 8 6.2 8 11.2z" fill="#1f8a4c"/><path d="M7 14c.6-2.6 2.4-4.8 5-6.2" stroke="#7fd3a0" stroke-width="1" fill="none" stroke-linecap="round"/><rect x="3" y="17" width="18" height="4.5" rx="1" fill="#16693a"/></svg>`;
 const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un verset de prosternation (signe ۩ dans le texte)
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -309,7 +336,41 @@ const categories=()=>
  const boutons=[...document.querySelectorAll("#vues button")];
  try{const v=localStorage.getItem("accueil-vue");if(boutons.some(b=>b.dataset.vue===v))vue=v}catch{}
  if(new URLSearchParams(location.search).has("sourate"))vue="categories";
- const liste=nums=>"<ul>"+nums.map(tile).join("")+"</ul>";
+ const ouvrirTri=document.getElementById("triOuvrir"),dialogue=document.getElementById("triChoix");
+ const options=[...dialogue.querySelectorAll("[data-tri]")];
+ let tri="coran";
+ try{const valeur=localStorage.getItem("tri-sourates");if(options.some(b=>b.dataset.tri===valeur))tri=valeur}catch{}
+ const parMots=()=>tri.startsWith("m-");
+ const comparer=(a,b)=>{
+   if(tri==="coran")return a-b;
+   if(tri==="alpha")return DISPO[a].fr.localeCompare(DISPO[b].fr,"fr",{sensitivity:"base"})||a-b;
+   const taille=n=>parMots()?motsParSourate[n-1]:DISPO[n].versets;
+   return (taille(a)-taille(b))*(tri.endsWith("desc")?-1:1)||a-b;
+ };
+ const liste=nums=>{
+   if(vue==="sourates")nums.sort(comparer);
+   return "<ul>"+nums.map(n=>tile(n,vue==="sourates"&&parMots())).join("")+"</ul>";
+ };
+ ouvrirTri.onclick=()=>{dialogue.showModal();options.find(b=>b.dataset.tri===tri).focus()};
+ document.getElementById("triFermer").onclick=()=>dialogue.close();
+ dialogue.addEventListener("click",e=>{
+   const b=e.target.closest("[data-tri]");
+   if(b){
+     tri=b.dataset.tri;
+     try{localStorage.setItem("tri-sourates",tri)}catch{}
+     dialogue.close();run();
+   }else if(e.target===dialogue){
+     const r=dialogue.getBoundingClientRect();
+     if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)dialogue.close();
+   }
+ });
+ let departTri=null;
+ dialogue.addEventListener("touchstart",e=>{departTri=dialogue.scrollTop<=0?e.touches[0]:null},{passive:true});
+ dialogue.addEventListener("touchend",e=>{
+   const fin=e.changedTouches[0];
+   if(departTri&&fin&&fin.clientY-departTri.clientY>60&&Math.abs(fin.clientX-departTri.clientX)<45)dialogue.close();
+   departTri=null;
+ },{passive:true});
  const juz=()=>"<ul>"+range(1,30).map(j=>{
    const [s,v]=lecture.RUB[(j-1)*8],portion=lecture.juz(j);
    return `<li><button type="button" class="debut-juz" data-juz="${j}"><span><b>Juz’ ${j}</b><small>${DISPO[s].fr} · verset ${v}</small></span><strong>${lecture.pct(portion)} %</strong></button></li>`;
@@ -317,6 +378,9 @@ const categories=()=>
  function run(){
    const q=norm(input.value.trim().replace(/[٠-٩۰-۹]/g,x=>String(x.charCodeAt(0)%16)));
    clear.hidden=!input.value;
+   ouvrirTri.hidden=vue!=="sourates";
+   ouvrirTri.classList.toggle("actif",tri!=="coran");
+   options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tri===tri)));
    boutons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vue===vue)));
    meta.textContent="";
    empty.classList.remove("on");
@@ -326,6 +390,9 @@ const categories=()=>
      meta.textContent=nums.length?nums.length+(nums.length===1?" sourate trouvée":" sourates trouvées"):"";
      empty.classList.toggle("on",!nums.length);
    }else root.innerHTML=vue==="categories"?categories():vue==="sourates"?liste(range(1,114)):juz();
+   if(vue==="sourates"&&tri!=="coran"){
+     meta.textContent+=(meta.textContent?" · ":"")+options.find(b=>b.dataset.tri===tri).textContent;
+   }
  }
  boutons.forEach(b=>b.onclick=()=>{
    vue=b.dataset.vue;input.value="";
