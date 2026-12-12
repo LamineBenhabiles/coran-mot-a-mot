@@ -288,7 +288,6 @@
   }, true);
 
   // Le lecteur existant détermine la prochaine carte, y compris pour un verset découpé.
-  let basculerDefilement = null;
   function installerDefilement() {
     const ar = document.getElementById("ar");
     const suivant = document.getElementById("next");
@@ -376,7 +375,7 @@
         queueMicrotask(() => { automatique = false; });
       }, secondes * 1000);
     }
-    basculerDefilement = () => {
+    const basculerDefilement = () => {
       if (suivant.disabled || suivant.classList.contains("fin")) return false;
       pause = !pause;
       programmer();
@@ -415,7 +414,7 @@
     e.stopPropagation(); e.preventDefault();
     if (minuteur) { clearTimeout(minuteur); minuteur = null; if (!estFav()) basculer(); var g = document.createElement("div"); g.id = "gcoeur"; g.textContent = "♥"; var old = document.getElementById("gcoeur"); if (old) old.remove(); document.getElementById("page").appendChild(g); setTimeout(function () { g.remove(); }, 900); return; }
     var cible = e.target;
-    minuteur = setTimeout(function () { minuteur = null; if (basculerDefilement && basculerDefilement()) return; laisse = true; cible.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); laisse = false; }, 260);
+    minuteur = setTimeout(function () { minuteur = null; laisse = true; cible.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); laisse = false; }, 260);
   }, true);
   // toucher n'importe où sur la fiche d'un mot la ferme (sauf liens et boutons)
   document.addEventListener("click", function (e) {
