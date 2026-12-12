@@ -481,37 +481,16 @@
       ["Annonces", "annonces.html", "M3 9h5l12-5v15L8 14H3zM8 9v5m-3 0 2 6h4l-2-5"],
       ["Sîra", "sira.html", "M5 6h14v12H5zM5 6a2 2 0 0 1 0-4h14a2 2 0 0 1 0 4M5 18a2 2 0 0 0 0 4h14a2 2 0 0 0 0-4M9 10h6m-6 4h4"]
     ];
-    if (document.getElementById("menu-raccourcis")) return;
-    const menu = document.createElement("dialog");
-    menu.id = "menu-raccourcis";
-    menu.setAttribute("aria-label", "Plus");
-    menu.innerHTML = '<form method="dialog"><button aria-label="Fermer">×</button><strong>Plus</strong></form>';
-    menu.addEventListener("click", e => { if (e.target === menu) menu.close(); });
-    document.body.appendChild(menu);
-    function commande(nom, chemin, dessin) {
-      const el = document.createElement(chemin ? "a" : "button");
+    if (barre.dataset.installee) return;
+    barre.dataset.installee = "oui";
+    for (const [nom, chemin, dessin] of rubriques) {
+      const el = document.createElement("a");
       el.title = nom;
       el.setAttribute("aria-label", nom);
       el.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + dessin + '"/></svg>';
-      if (chemin) {
-        el.href = new URL(chemin, racine).href;
-        if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
-      } else {
-        el.type = "button";
-        el.setAttribute("aria-haspopup", "dialog");
-        el.onclick = () => menu.showModal();
-      }
+      el.href = new URL(chemin, racine).href;
+      if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
       barre.appendChild(el);
-    }
-    for (const ligne of rubriques.slice(0,3)) commande(...ligne);
-    commande("Plus", null, "M5 12h1m5.5 0h1m5.5 0h1");
-    for (const ligne of rubriques.slice(3)) commande(...ligne);
-    for (const lien of barre.querySelectorAll("a")) {
-      const copie = lien.cloneNode(true);
-      copie.removeAttribute("id");
-      copie.append(document.createTextNode(lien.title));
-      copie.addEventListener("click", () => menu.close());
-      menu.appendChild(copie);
     }
     barre.className = "raccourcis-accueil";
     barre.setAttribute("role", "navigation");
@@ -521,14 +500,7 @@
       body > .raccourcis-accueil{position:fixed;top:calc(34px + env(safe-area-inset-top,0px));right:max(calc(18px + env(safe-area-inset-right,0px)),calc(50% - 352px));z-index:8;display:grid;grid-template-columns:44px;gap:6px;direction:ltr;max-height:calc(100dvh - 48px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
       body:has(nav.bar) > .raccourcis-accueil{max-height:calc(100dvh - 122px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
       .raccourcis-accueil::-webkit-scrollbar{display:none}
-      #menu-raccourcis{box-sizing:border-box;width:min(310px,90vw);max-height:82dvh;border:1px solid var(--line);border-radius:20px;background:var(--card,var(--bg));color:var(--ink);padding:16px;font:inherit}
-      #menu-raccourcis::backdrop{background:#0009}
-      #menu-raccourcis form{line-height:44px}
-      #menu-raccourcis button{float:right;width:44px;height:44px;border:0;color:inherit;background:none;font-size:24px;cursor:pointer}
-      #menu-raccourcis a{display:flex;align-items:center;gap:14px;min-height:46px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
-      #menu-raccourcis a>:first-child{width:26px;text-align:center;color:var(--or,#d9b65a)}
       .raccourcis-accueil > a[aria-current=page]{border-color:var(--red);color:var(--red);background:var(--card)}
-      #menu-raccourcis a[aria-current=page]{font-weight:bold;color:var(--red)}
       body:has(.entete-accueil) > .raccourcis-accueil{right:max(calc(18px + env(safe-area-inset-right,0px)),calc(50% - 292px))}
       body > main{box-sizing:border-box;padding-right:calc(70px + env(safe-area-inset-right,0px))}
       .entete-accueil{grid-template-columns:minmax(0,1fr);min-height:144px}
