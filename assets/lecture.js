@@ -465,17 +465,28 @@
   }
   try { lectures(); } catch (e) {} // point de départ, avant toute nouvelle lecture
   var vuCle = "", compteCle = "", vuMinuteur = 0;
+  function motsDuVerset(v) {
+    try { if (typeof D !== "undefined" && D[v - 1] && D[v - 1].n === v && D[v - 1].w) return D[v - 1].w.length; } catch (e) {}
+    return 0;
+  }
+  function validerVerset(s, v) {
+    var k = s + ":" + v; if (k === compteCle) return;
+    clearTimeout(vuMinuteur); compteCle = k; ajouterMots(motsDuVerset(v)); passeVerset(s, v);
+  }
+  // Un verset compte quand il reste affiché le temps de le lire : 0,25 s par mot,
+  // entre 0,8 s et 2 s (un verset court comme ceux d'Al-Kawthar compte vite).
   function compterVerset(s, v) {
     var k = s + ":" + v; vuCle = k;
     if (k === compteCle) return;
     clearTimeout(vuMinuteur);
-    vuMinuteur = setTimeout(function () {
-      if (vuCle !== k || document.hidden) return;
-      var n = 0;
-      try { if (typeof D !== "undefined" && D[v - 1] && D[v - 1].n === v && D[v - 1].w) n = D[v - 1].w.length; } catch (e) {}
-      compteCle = k; ajouterMots(n); passeVerset(s, v);
-    }, 2000);
+    var attente = Math.min(2000, Math.max(800, 250 * motsDuVerset(v)));
+    vuMinuteur = setTimeout(function () { if (vuCle === k && !document.hidden) validerVerset(s, v); }, attente);
   }
+  // « Terminer » sur le dernier verset : il est lu, on le compte tout de suite.
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("#next.fin") || !vuCle || vuCle === compteCle) return;
+    var p = vuCle.split(":"); validerVerset(+p[0], +p[1]);
+  }, true);
   // Une relecture depuis le début recompte le verset 1, même si on y était déjà.
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".relire-fin, #bvre")) compteCle = ""; }, true);
 

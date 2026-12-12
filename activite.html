@@ -113,7 +113,7 @@ addEventListener("pageshow",e=>{if(e.persisted)dessiner()});
  const R=Object.entries(L).map(([n,e])=>({n:+n,c:+e.c||0,d:e.d||""})).filter(r=>r.c>0).sort((a,b)=>b.c-a.c||a.n-b.n);
  const tot=R.reduce((a,r)=>a+r.c,0);
  el.innerHTML=`<h2>Sourates lues <span class="arx">السور المقروءة</span></h2>`+(R.length?`<p class="total">${tot} lecture${tot>1?"s":""} complète${tot>1?"s":""} · ${R.length} sourate${R.length>1?"s":""}</p>`+R.map(r=>`<div class="ls"><span class="n">${r.n}. ${esc(P[r.n]?.fr||"")}${r.d?`<small>Dernière fois le ${date(r.d)}</small>`:""}</span><span class="ar">${esc(P[r.n]?.ar||"")}</span><b class="x">× ${r.c}</b></div>`).join(""):`<p>Aucune sourate lue en entier pour l’instant.</p>`)+
- `<p>Une sourate compte une fois de plus chaque fois que tous ses versets ont été lus (au moins 2 secondes chacun) depuis sa lecture complète précédente, dans l’ordre que tu veux. Ce décompte a commencé le 12 décembre 2026 : les sourates déjà finies avant cette date comptent 1 au départ.</p>`;
+ `<p>Une sourate compte une fois de plus chaque fois que tous ses versets ont été lus (chacun affiché le temps de le lire) depuis sa lecture complète précédente, dans l’ordre que tu veux. Ce décompte a commencé le 12 décembre 2026 : les sourates déjà finies avant cette date comptent 1 au départ.</p>`;
 }
 </script>
 </body></html>
