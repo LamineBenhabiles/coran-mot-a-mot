@@ -619,3 +619,56 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installerRaccourcis, {once:true});
   else installerRaccourcis();
 })();
+
+/* Commande commune aux versets du lecteur et aux extraits. */
+(() => {
+  const icone = '<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg>';
+  const style = document.createElement("style");
+  style.textContent = `
+    #retourner-verset,.tourner-extrait{display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;color:var(--red);padding:0;background:var(--card);width:42px;height:42px;border-radius:50%;border:1px solid var(--line)}
+    #retourner-verset{position:absolute;left:12px;bottom:12px;z-index:3}
+    .tourner-extrait{margin-inline-start:auto;border:none;background:transparent}
+    .fv .h button.tourner-extrait{color:var(--red)}
+    .tourner-extrait svg,#retourner-verset svg{pointer-events:none}
+    .ref:has(.tourner-extrait){align-items:center}
+    .contenu-biface{display:block;cursor:pointer}
+    .contenu-biface[data-face="fr"] > :first-child,.contenu-biface[data-face="ar"] > :last-child{display:none!important}
+    .vs .ouvrir-extrait{background:none;border:none;font:inherit;color:inherit;padding:0;cursor:pointer;text-align:start;flex:1}
+    @media(prefers-reduced-motion:no-preference){
+      .contenu-biface.change > *{animation:face-verset .28s ease-out}
+      @keyframes face-verset{from{transform:perspective(600px) rotateY(80deg);opacity:.3}to{transform:none;opacity:1}}
+    }
+  `;
+  document.head.appendChild(style);
+  window.boutonVerset = () => '<button type="button" class="tourner-extrait" aria-label="Retourner le verset" title="Retourner le verset" aria-pressed="'+!!self.frDabord?.()+'">'+icone+'</button>';
+  window.faceVerset = () => self.frDabord?.() ? 'fr' : 'ar';
+  document.addEventListener("click", e => {
+    const cible = e.target.closest(".tourner-extrait,.contenu-biface");
+    if (!cible) return;
+    const bloc = cible.closest(".fv,.vs") || cible.parentElement.parentElement;
+    const contenu = bloc.querySelector(".contenu-biface");
+    const bouton = bloc.querySelector(".tourner-extrait");
+    if (!contenu || !bouton) return;
+    e.stopPropagation();
+    const dos = contenu.dataset.face === "ar";
+    contenu.dataset.face = dos ? "fr" : "ar";
+    contenu.classList.add("change");
+    bouton.setAttribute("aria-pressed",String(dos));
+  },true);
+  document.addEventListener("DOMContentLoaded", () => {
+    const carte = document.getElementById("page"), flip = document.getElementById("flip");
+    if (!carte || !flip || typeof window.retourner !== "function") return;
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.id = "retourner-verset";
+    bouton.innerHTML = icone;
+    const actualiser = () => {
+      bouton.title = flip.classList.contains("inv") ? "Afficher le verset en arabe" : "Afficher la traduction française";
+      bouton.setAttribute("aria-label",bouton.title);
+    };
+    bouton.onclick = e => { e.stopPropagation(); window.retourner(); };
+    new MutationObserver(actualiser).observe(flip,{attributes:true,attributeFilter:["class"]});
+    actualiser();
+    carte.appendChild(bouton);
+  });
+})();
