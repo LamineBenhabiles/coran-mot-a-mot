@@ -12,11 +12,28 @@
   if (!reperes()) R.classList.add("sans-reperes");
   self.basculerReperes = function () { var on = !reperes(); set("reperes", on ? "oui" : "non"); R.classList.toggle("sans-reperes", !on); majRep(); };
   function majRep() { var b = document.getElementById("rep"); if (b) { b.innerHTML = rubHizb + " Juz’ et Ḥizb"; b.setAttribute("aria-pressed", reperes()); } }
-  var t = get("theme");
-  if (t === "dark" || t === "light" || t === "kenzy" || t === "soir" || t === "djohra" || t === "kaaba") R.dataset.theme = t;
+  const themesDisponibles = ["dark", "light", "kenzy", "soir", "djohra", "kaaba"];
+  function relireTheme() {
+    const choix = get("theme");
+    if (!themesDisponibles.includes(choix) || R.dataset.theme === choix) return;
+    R.dataset.theme = choix;
+    majTheme();
+  }
+  // Une page restaurée depuis l’historique conserve son ancien DOM.
+  relireTheme();
+  window.addEventListener("pageshow", relireTheme);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) relireTheme();
+  });
+  window.addEventListener("storage", e => {
+    if (e.key === "theme") relireTheme();
+  });
   function kenzy() { return R.dataset.theme === "kenzy"; }
   function sombre() { return R.dataset.theme ? R.dataset.theme !== "light" && R.dataset.theme !== "djohra" : matchMedia("(prefers-color-scheme: dark)").matches; }
   function majTheme() {
+    document.querySelectorAll("#rg .rond[data-t]").forEach(function (bouton) {
+      bouton.setAttribute("aria-pressed", bouton.dataset.t === R.dataset.theme);
+    });
     var b = document.getElementById("theme");
     if (b) { b.textContent = "🌙 Mode sombre"; b.setAttribute("aria-pressed", sombre() && !kenzy()); }
     var k = document.getElementById("kenzy"); if (k) { k.textContent = "❤️‍🔥 Kenzy"; k.setAttribute("aria-pressed", kenzy()); }
