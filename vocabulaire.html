@@ -114,6 +114,14 @@ h1.compact span{display:inline;font-size:18px;margin:0}
 #revision .rev-carte{min-height:150px!important;max-height:42dvh;margin:8px 0!important;padding:18px 10px!important}
 .rev-eval .rv-nav{flex:0 0 44px;font:30px/1 Georgia,serif!important;color:var(--ink)}
 .rev-eval .rv-nav:disabled{opacity:.35}
+#revision .rev-ref{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0}
+@media(max-width:370px){
+ #revision{padding:12px}
+ #revision h2 .arx{display:block;margin:0}
+ #revision .rev-eval{gap:4px}
+ #revision .rev-eval button{padding:6px 2px;min-width:0;font-size:13px}
+ #revision .rev-eval .rv-nav{flex-basis:36px}
+}
 </style></head><body><main>
 <h1 class="compact">Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a class="on" href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
@@ -139,7 +147,9 @@ h1.compact span{display:inline;font-size:18px;margin:0}
    const x=liste[i];
    const sourate=SOURATES.find(s=>s.n===Number(x.s));
    zone.querySelector(".rev-note").textContent=(i+1)+" / "+liste.length;
-   zone.querySelector(".rev-ref").textContent=(sourate?.fr||"Sourate "+x.s)+" · verset "+x.v;
+   const ref=zone.querySelector(".rev-ref"),nom=document.createElement("span");
+   nom.className="nom-sourate-ar arx";nom.lang="ar";nom.dir="rtl";nom.textContent=sourate?.ar||"";
+   ref.replaceChildren((sourate?.fr||"Sourate "+x.s)+" · verset "+x.v,nom);
    const ar=document.createElement("span"),fr=document.createElement("span");
    ar.className="rev-ar";ar.textContent=x.ar;
    fr.className="rev-fr";fr.textContent=x.fr;
@@ -187,7 +197,7 @@ const charger=k=>NV[k]?Promise.resolve(NV[k]):fetch("vocab/"+k+".json").then(r=>
 const ra=r=>[...r].join(" ");
 function ligne(x,k,i){const a=x.r?x.f[0][0]:x.a;return `<details class="mot${C[cle(x)]?" ok":""}" data-k="${k}" data-i="${i}"><summary><span class="rg">${x.rang}</span><span class="se">${esc(x.r?(x.rm||x.s):x.s)}</span><span class="ar">${esc(a)}</span><span class="nb">×${x.n}</span></summary><div class="fi"></div></details>`}
 function fiche(x){const e=x.ex;return (x.r?`<div class="rc">Racine <b>${esc(ra(x.r))}</b>${x.rm?" · idée de base : <i>"+esc(x.rm)+"</i>":""}</div><div class="fo">${x.f.map(f=>`<span><b>${esc(f[0])}</b>${esc(f[2])} ×${f[1]}</span>`).join("")}</div>`:`<div class="rc">Sens le plus courant : <i>${esc(x.s)}</i></div>`)+
- (e?`<div class="ex" data-s="${e[0]}" data-v="${e[1]}"><div class="ref" style="display:flex;align-items:center"><button class="ouvrir-extrait" type="button">${esc(P[e[0]]?.fr||e[0])} · verset ${e[1]} ›</button>${boutonVerset()}</div><div class="contenu-biface" data-face="${faceVerset()}"><span class="a">${e[3].map((w,j)=>e[2].includes(j)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(e[4])}</span></div></div>`:"")+
+ (e?`<div class="ex" data-s="${e[0]}" data-v="${e[1]}"><div class="ref" style="display:flex;align-items:center"><button class="ouvrir-extrait" type="button">${esc(P[e[0]]?.fr||e[0])} · verset ${e[1]} ›</button>${boutonVerset()}<span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[e[0]]?.ar||"")}</span></div><div class="contenu-biface" data-face="${faceVerset()}"><span class="a">${e[3].map((w,j)=>e[2].includes(j)?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</span><span class="f">${esc(e[4])}</span></div></div>`:"")+
  `<div class="lig">${x.r?`<a href="racine.html?r=${encodeURIComponent(x.r)}">Tous les mots de cette racine ›</a>`:""}<button class="conn">${C[cle(x)]?"Connu ✓":"Je connais"}</button></div>`}
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("mot")&&d.open){const x=NV[d.dataset.k][+d.dataset.i];d.querySelector(".fi").innerHTML=fiche(x)}},true);
 function marquer(x,oui){const k=cle(x);if(oui)C[k]=x.n;else delete C[k];set("vocab-connus",C);jauge();

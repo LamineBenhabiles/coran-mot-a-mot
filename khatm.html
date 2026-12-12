@@ -19,13 +19,13 @@ main{max-width:620px;margin:0 auto;padding:34px 18px 40px;text-align:center}main
 .ret{display:block;text-align:left;color:var(--mut);text-decoration:none;font-size:14px;margin-bottom:6px}
 .kt b{display:block;font:700 38px/1.3 Amiri,serif;background:linear-gradient(90deg,#8a5f1a,#d4a54a,#f0d590,#d4a54a,#8a5f1a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kt span{display:block;font:600 12px Literata,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-svg{display:block;width:min(330px,86vw);margin:6px auto 0;-webkit-tap-highlight-color:transparent}
+#vue svg{display:block;width:min(330px,86vw);margin:6px auto 0;-webkit-tap-highlight-color:transparent}
 .dots circle{fill:color-mix(in srgb,var(--mut) 22%,transparent)}.dots circle.en{fill:color-mix(in srgb,#d4a54a 55%,transparent)}.dots circle.ok{fill:url(#kor);filter:drop-shadow(0 0 2px rgba(214,170,80,.9))}
-.etoile{cursor:pointer}.pc{text-anchor:middle;font:700 26px Literata,serif;fill:#3d2803;pointer-events:none;opacity:0;transition:opacity .4s}.pc .u{font-size:14px}.vpc .pc{opacity:1}
-.aide{color:var(--mut);font-size:13px;margin:2px 0 16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.etoile{cursor:pointer}.pc{text-anchor:middle;font:700 26px Literata,serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;pointer-events:none;opacity:0;transition:opacity .4s}.pc .u{font-size:14px}.vpc .pc{opacity:1}
+.aide .arx{display:block;direction:rtl}.aide{color:var(--mut);font-size:13px;margin:2px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
 .stats div{border:1px solid var(--line);border-radius:14px;padding:10px 8px;background:var(--card)}
-.stats b{display:block;font:700 24px/1.2 Literata,serif;color:#b8862b}.stats b.cr{color:#e0245e}.stats small{display:block;color:var(--mut);font-size:13px}.stats small.arx{font-family:Amiri,serif;font-size:15px}
+.stats b{display:block;font:700 clamp(17px,5.3vw,24px)/1.2 Literata,serif;color:#b8862b}.stats b.cr{color:var(--ink)}.stats small{display:block;color:var(--mut);font-size:13px}.stats small.arx{font-family:Amiri,serif;font-size:15px}
 .expl{text-align:left;color:var(--mut);font-size:14px;line-height:1.6}.expl p.arx{text-align:right;direction:rtl;font:17px/1.8 Amiri,serif}
 h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
 h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
@@ -58,10 +58,10 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 <p class="arx">تضيء النجمة كلما قرأت، فتمتلئ ذهبًا آيةً بعد آية. وحولها ثلاثون نقطة تدور كالطواف، لكل جزء نقطة، تصير ذهبية إذا أتممت الجزء. في رمضان: جزء كل ليلة، فتختم القرآن. وكل قسم من السورة تتمّه يعطيك قلبًا.</p></div>
 </main>
 <script>
-(()=>{const V=document.getElementById("vue"),lu=lecture.lus(),N=lecture.total,f=lu/N,pc=f*100,txt=pc>=100?"100":pc<10&&lu?(Math.floor(pc*10)/10).toString().replace(".",","):Math.floor(pc)+"";
+(()=>{const V=document.getElementById("vue"),lu=lecture.lus(),N=lecture.total,f=lu/N,pc=f*100,txt=lu&&pc<0.1?"&lt; 0,1":pc>=100?"100":pc<10&&lu?(Math.floor(pc*10)/10).toString().replace(".",","):Math.floor(pc)+"";
  let jf=0,ds="";for(let j=1;j<=30;j++){const J=lecture.juz(j),ok=lecture.fini(J),en=!ok&&lecture.compte(J)>0;if(ok)jf++;
   const a=(-90-j*12+12)*Math.PI/180;ds+=`<circle cx="${(130+104*Math.cos(a)).toFixed(1)}" cy="${(130+104*Math.sin(a)).toFixed(1)}" r="${ok?6:en?4.6:3.6}" class="${ok?"ok":en?"en":""}"><title>Juz’ ${j}</title></circle>`}
- const sq=(r)=>`<rect x="${130-58}" y="${130-58}" width="116" height="116" rx="4" transform="rotate(${r} 130 130)"/>`,y=(188-136*f).toFixed(1);
+ const sq=(r)=>`<rect x="${130-58}" y="${130-58}" width="116" height="116" rx="4" transform="rotate(${r} 130 130)"/>`,y=(213-166*f).toFixed(1);
  V.innerHTML=`<svg viewBox="0 0 260 260" role="img" aria-label="${txt} % du Coran lu"><defs>
 <linearGradient id="kor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".45" stop-color="#d4a54a"/><stop offset="1" stop-color="#8a5f1a"/></linearGradient>
 <linearGradient id="kst" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".22" stop-color="#e6c06a"/><stop offset=".45" stop-color="#b8862b"/><stop offset=".62" stop-color="#e9c977"/><stop offset=".82" stop-color="#a27424"/><stop offset="1" stop-color="#6e4a12"/></linearGradient>
@@ -75,7 +75,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 <circle cx="130" cy="130" r="24" fill="none" stroke="#f3dc9a" stroke-width="1.6" opacity=".9"/></g>
 <text x="130" y="139" class="pc">${txt}<tspan class="u"> %</tspan></text></svg>`;
  let T=0,F=0;for(let s=1;s<=114;s++){const c=lecture.coeurs(s);T+=c.t;if(c.fini)F++}
- document.getElementById("stats").innerHTML=`<div><b>${txt} %</b><small class="frx">du Coran lu</small><small class="arx">من القرآن</small></div><div><b>${jf} / 30</b><small class="frx">juz’ terminés</small><small class="arx">جزءًا مكتملًا</small></div><div><b>${lu} / ${N}</b><small class="frx">versets lus</small><small class="arx">آية مقروءة</small></div><div><b class="cr">♥ ${lecture.totalCoeurs()} / ${T}</b><small class="frx">cœurs · ${F} sourates finies</small><small class="arx">قلوب · ${F} سورة مكتملة</small></div>`;
+ document.getElementById("stats").innerHTML=`<div><b>${txt} %</b><small class="frx">du Coran lu</small><small class="arx">من القرآن</small></div><div><b>${jf} / 30</b><small class="frx">juz’ terminés</small><small class="arx">جزءًا مكتملًا</small></div><div><b>${lu} / ${N}</b><small class="frx">versets lus</small><small class="arx">آية مقروءة</small></div><div><b class="cr"><i class="hc gain" aria-hidden="true"></i> ${lecture.totalCoeurs()} / ${T}</b><small class="frx">cœurs · ${F} sourates finies</small><small class="arx">قلوب · ${F} سورة مكتملة</small></div>`;
  const S=V.querySelector("svg"),R=document.getElementById("ronde");let t0=0,pcT=0;
  S.querySelector(".etoile").addEventListener("click",()=>{S.classList.toggle("vpc");clearTimeout(pcT);if(S.classList.contains("vpc"))pcT=setTimeout(()=>S.classList.remove("vpc"),4000)});
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const b=ts=>{if(!t0)t0=ts;R.setAttribute("transform",`rotate(${(-(ts-t0)/1000*9)%360} 130 130)`);requestAnimationFrame(b)};requestAnimationFrame(b)}

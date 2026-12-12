@@ -66,11 +66,21 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
  .jour .retourner.change :is(.a,.f){animation:tourner-jour .28s ease-out}
  @keyframes tourner-jour{from{transform:perspective(600px) rotateY(80deg);opacity:.3}to{transform:none;opacity:1}}
 }
+
+.sfav .sf{flex-wrap:wrap;gap:4px 8px;opacity:1;filter:none}
+.sf .sf-titre{flex:0 0 100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sf .etf{margin-right:auto;justify-content:flex-start}
+.sf .sf-titre .nom-sourate-ar,.fv .h .nom-sourate-ar{margin:0 0 0 auto;text-align:right;line-height:1.45}
+.fv .h{flex-wrap:wrap;gap:4px}
+.fv .h b{min-width:118px;overflow-wrap:anywhere}
+.fv .h .tourner-extrait{margin:0}
+.fv.nonlu{opacity:1;filter:none}
+
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-current="page">Favoris<small>المفضلة</small></a></div></details></nav>
 <div id="liste"></div>
-<p class="note">Touche ♡ en haut à droite de la carte d'un verset, ou l'étoile ☆ d'une sourate sur l'accueil, pour l'ajouter ici. Tes favoris restent sur ce téléphone.</p>
+<p class="note"><span class="frx">Touche le cœur en bas à droite d’un verset ou l’étoile d’une sourate pour l’ajouter aux favoris.</span><span class="arn" dir="rtl">اضغط على القلب أسفل يمين الآية أو على نجمة السورة لإضافتها إلى المفضلة.</span></p>
 </main>
 <script src="sourates.js"></script>
 <script>
@@ -86,10 +96,10 @@ const ETQ='<span class="lj"><span class="frx">✓ Lu aujourd’hui</span><span c
 const getS=()=>{try{return JSON.parse(localStorage.getItem("sourates-fav"))||[]}catch(e){return[]}};
 const ETF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>';
 function blocS(){const A=auj(),LS=self.lecture&&lecture.lectures?lecture.lectures():{},S=getS().slice().sort((a,b)=>a-b);if(!S.length)return "";
- return `<h2 class="hs"><span class="frx">Sourates favorites</span> <span class="arx">السور المفضلة</span></h2><div class="sfav">`+S.map(n=>{const q=luS(A,n),ok=q.t&&q.k>=q.t;return `<a class="sf${ok?" luj":" nonlu"}" href="${P[n]?P[n].page+(n===1?"#lire":""):"./"}"><span>${n}. ${esc(P[n]?P[n].fr:"")}</span><span class="arx">${esc(P[n]?P[n].ar:"")}</span><span class="etf on" data-fs="${n}" role="button" aria-label="Retirer des sourates favorites">${ETF}</span>${(LS[n]&&LS[n].c)?`<span class="nf" title="Lue ${LS[n].c} fois en entier · قُرئت ${LS[n].c} مرة">× ${LS[n].c}</span>`:""}${ok?'<span class="lj ok" title="Lu aujourd’hui · قُرئ اليوم">✓</span>':q.k?`<span class="lj part">${q.k}/${q.t}</span>`:""}</a>`}).join("")+`</div><h2 class="hs"><span class="frx">Versets favoris</span> <span class="arx">الآيات المفضلة</span></h2>`}
+ return `<h2 class="hs"><span class="frx">Sourates favorites</span> <span class="arx">السور المفضلة</span></h2><div class="sfav">`+S.map(n=>{const q=luS(A,n),ok=q.t&&q.k>=q.t;return `<a class="sf${ok?" luj":" nonlu"}" href="${P[n]?P[n].page+(n===1?"#lire":""):"./"}"><span class="sf-titre"><span>${n}. ${esc(P[n]?P[n].fr:"")}</span><span class="nom-sourate-ar arx" lang="ar" dir="rtl">${esc(P[n]?P[n].ar:"")}</span></span><span class="etf on" data-fs="${n}" role="button" aria-label="Retirer des sourates favorites">${ETF}</span>${(LS[n]&&LS[n].c)?`<span class="nf" title="Lue ${LS[n].c} fois en entier · قُرئت ${LS[n].c} مرة">× ${LS[n].c}</span>`:""}${ok?'<span class="lj ok" title="Lu aujourd’hui · قُرئ اليوم">✓</span>':q.k?`<span class="lj part">${q.k}/${q.t}</span>`:""}</a>`}).join("")+`</div><h2 class="hs"><span class="frx">Versets favoris</span> <span class="arx">الآيات المفضلة</span></h2>`}
 function aff(){const A=auj(),L=get(),el=document.getElementById("liste");J2=J+blocS();
  if(!L.length){el.innerHTML=J2+'<div class="vide"><b>♡</b>Aucun verset en favori pour l\'instant.</div>';return}
- el.innerHTML=J2+`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv${luV(A,f.s,f.v)?" luj":" nonlu"}"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} <span class="arx">${esc(P[f.s]?P[f.s].ar:"")}</span> · verset ${f.v}${luV(A,f.s,f.v)?"<br>"+ETQ:""}</b>${boutonVerset()}<button data-x="${i}" title="Retirer des favoris">♥</button></div><div class="contenu-biface" data-face="${faceVerset()}"><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div></div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}
+ el.innerHTML=J2+`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv${luV(A,f.s,f.v)?" luj":" nonlu"}"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} · verset ${f.v}</b><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[f.s]?.ar||"")}</span>${boutonVerset()}<button data-x="${i}" title="Retirer des favoris">♥</button></div>${luV(A,f.s,f.v)?ETQ:""}<div class="contenu-biface" data-face="${faceVerset()}"><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div></div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}
 aff();
 addEventListener("pageshow",e=>{if(e.persisted)aff()});
 // Verset du jour : un verset de « bonne nouvelle » qui contient un mot de la racine ر ح م, le même pour tous ce jour-là
@@ -98,7 +108,7 @@ fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const
  const dos=!!self.frDabord?.();
  J=`<div class="fv jour">
  <button type="button" class="retourner" aria-pressed="${dos}" aria-label="Retourner le verset du jour" aria-describedby="${dos?'jour-fr':'jour-ar'}">
- <span class="h"><b><span class="frx">Verset du jour</span> <span class="arx">آية اليوم</span><br>${esc(P[s]?.fr||String(s))} <span class="arx">${esc(P[s]?.ar||"")}</span> · verset ${v}</b>
+ <span class="h"><b><span class="frx">Verset du jour</span> <span class="arx">آية اليوم</span><br>${esc(P[s]?.fr||String(s))} · verset ${v}</b><span class="nom-sourate-ar arx" lang="ar" dir="rtl">${esc(P[s]?.ar||"")}</span>
  <span class="sol" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span></span>
  <span class="a" id="jour-ar" lang="ar" dir="rtl">${esc(ws.join(" "))}</span>
  <span class="f" id="jour-fr" lang="fr" dir="ltr">${esc(fr)}</span>

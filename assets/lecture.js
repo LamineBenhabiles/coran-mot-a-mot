@@ -11,7 +11,7 @@
   function reperes() { return get("reperes") === "oui"; }
   if (!reperes()) R.classList.add("sans-reperes");
   self.basculerReperes = function () { var on = !reperes(); set("reperes", on ? "oui" : "non"); R.classList.toggle("sans-reperes", !on); majRep(); };
-  function majRep() { var b = document.getElementById("rep"); if (b) { b.textContent = "۞ Juz’ et Ḥizb"; b.setAttribute("aria-pressed", reperes()); } }
+  function majRep() { var b = document.getElementById("rep"); if (b) { b.innerHTML = rubHizb + " Juz’ et Ḥizb"; b.setAttribute("aria-pressed", reperes()); } }
   var t = get("theme");
   if (t === "dark" || t === "light" || t === "kenzy" || t === "soir" || t === "djohra" || t === "kaaba") R.dataset.theme = t;
   function kenzy() { return R.dataset.theme === "kenzy"; }
@@ -37,6 +37,17 @@
   // Thème « Kenzy » (mode ado) : noir et rouge
   self.basculerKenzy = function () { if (kenzy()) { R.dataset.theme = get("theme-avant") || "dark"; } else { set("theme-avant", R.dataset.theme || (sombre() ? "dark" : "light")); R.dataset.theme = "kenzy"; } set("theme", R.dataset.theme); majTheme(); };
 
+  const rubHizb = `<svg class="rub-hizb" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="9" y="9" width="30" height="30" rx="2"/><rect x="9" y="9" width="30" height="30" rx="2" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="7"/>
+      </svg>`;
+  function anneau(k,t) {
+    const part=t>0 ? Math.min(100,Math.max(0,100*k/t)) : 0;
+    return `<svg class="anneau" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2.6">
+      <circle cx="12" cy="12" r="10" stroke="var(--line)"/>
+      ${part ? `<circle cx="12" cy="12" r="10" stroke="currentColor" transform="rotate(-90 12 12)" pathLength="100" stroke-dasharray="${part} 100"/>` : ""}
+      ${part===100 ? '<path d="M7 12l3.3 3.3L17 8.7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>' : ""}
+    </svg>`;
+  }
   var css = document.createElement("style");
   css.textContent =
     "html:root{--line:light-dark(#cbb899,#5b4b3c)}" +
@@ -133,6 +144,28 @@
     ".mihrab{display:inline-block;width:.85em;height:1.05em;background:currentColor;-webkit-mask:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2030%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%222.2%22%20r%3D%221.6%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%2029V14C2%208.5%207%205.5%2012%204C17%205.5%2022%208.5%2022%2014V29ZM6%2027V14.5C6%2011%209%209.2%2012%208C15%209.2%2018%2011%2018%2014.5V27Z%22/%3E%3Cpath%20d%3D%22M9.5%2027V17C9.5%2015.3%2010.6%2014.3%2012%2013.6C13.4%2014.3%2014.5%2015.3%2014.5%2017V27Z%22/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2030%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%222.2%22%20r%3D%221.6%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%2029V14C2%208.5%207%205.5%2012%204C17%205.5%2022%208.5%2022%2014V29ZM6%2027V14.5C6%2011%209%209.2%2012%208C15%209.2%2018%2011%2018%2014.5V27Z%22/%3E%3Cpath%20d%3D%22M9.5%2027V17C9.5%2015.3%2010.6%2014.3%2012%2013.6C13.4%2014.3%2014.5%2015.3%2014.5%2017V27Z%22/%3E%3C/svg%3E\") center/contain no-repeat;vertical-align:-.1em}" +
     ".toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--red);border-radius:14px;padding:10px 16px;font:600 15px Literata,serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);max-width:90vw;text-align:center}" +
     ".toast.on{transform:translate(-50%,0)}";
+  css.textContent += `
+    svg.rub-hizb{display:inline-block;width:1.25em;height:1.25em;vertical-align:middle;flex:none}
+    .etoile-fin svg.rub-hizb{display:block;width:100%;height:auto}
+    svg.anneau{display:inline-block;width:20px;height:20px;vertical-align:middle;flex:none;color:light-dark(#95660c,#e1bd57)}
+    .nom-sourate-ar{direction:rtl;unicode-bidi:isolate;text-align:right;margin-left:auto;white-space:nowrap;font:24px/1.45 Amiri,serif;color:var(--red)}
+    html[data-theme=kaaba][data-partie] .carte .page{background:linear-gradient(165deg,#151515,#030303);border-color:#6e5520}
+    .nom-sourate-ar.arx,.vs .hd>.nom-sourate-ar,.ref>.nom-sourate-ar{margin-left:auto;order:10;font:22px/1.4 Amiri,serif}
+    .vs .hd,.ref:has(.nom-sourate-ar){display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .hd:has(.nom-sourate-ar) .tourner-extrait,.ref:has(.nom-sourate-ar) .tourner-extrait{margin-inline-start:0}
+    @media(max-width:380px){
+      html body nav.bar button{padding-inline:4px;font-size:14px}
+      html body nav.bar .go{min-width:70px}
+      html body nav.bar{gap:5px}
+    }
+    .vs .hd:has(>.nom-sourate-ar){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 6px}
+    .vs .hd>.ouvrir-extrait,.vs .hd>.refs-sira{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+    .vs .hd .tg{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+    .vs .hd .nom-sourate-ar{grid-column:3}
+    .vs .hd .tourner-extrait{grid-column:2}
+    .vs .hd .tg.r .arx{margin:0}
+    .hc.gain{width:1.05em;height:.96em;--p:100%;vertical-align:-.09em}
+  `;
   document.head.appendChild(css);
 
   // ---- Repères et suivi ----
@@ -225,20 +258,18 @@
     d.className="fsour";
     d.setAttribute("aria-labelledby","fin-nom");
     d.innerHTML = `<div class="fc">
-      <svg class="etoile-fin" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <rect x="9" y="9" width="30" height="30" rx="2"/><rect x="9" y="9" width="30" height="30" rx="2" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="7"/>
-      </svg>
+      <div class="etoile-fin">${rubHizb}</div>
       <div id="fin-nom"><div class="arx" lang="ar" dir="rtl">أتممت قراءة سورة ${nom[1]}</div>
       <div class="frx">Sourate ${nom[0]} terminée</div></div>
       <div class="priere"><div class="arx" lang="ar" dir="rtl">تَقَبَّلَ اللَّهُ مِنْكَ</div>
       <div class="frx">Qu’Allah accepte ta lecture.</div></div>
       ${(()=>{const n=((lectures()[s]||{}).c)||0;return n?`<div class="fois-fin"><span class="frx">Lue ${n} fois en entier</span><span class="arn" lang="ar" dir="rtl">قرأتها كاملة ${n} مرة</span></div>`:""})()}
-      <div class="bilan-fin"><span class="frx">+${c.t} cœur${c.t>1?"s":""} · ${total} au total</span>
+      <div class="bilan-fin"><i class="hc gain" aria-hidden="true"></i> <span class="frx">+${c.t} cœur${c.t>1?"s":""} · ${total} au total</span>
       <span class="arn" lang="ar" dir="rtl">القلوب المكتسبة <bdi>+${c.t}</bdi> · المجموع ${total}</span></div>
       <div class="avance-fin"><span class="frx">Coran lu</span><span class="arn">نسبة القراءة</span><b>${pctTexte} %</b></div>
       <div class="piste"><div style="width:${p}%"></div></div>
       <button type="button" class="suite-fin" hidden></button>
-      <div class="liens-fin"><button type="button" class="relire-fin"><span class="frx">↻ Relire depuis le début</span><span class="arn">إعادة القراءة من البداية</span></button><button type="button" class="retour-sourates"><span class="frx">Toutes les sourates</span><span class="arn">جميع السور</span></button><button type="button" class="vers-favoris"><span class="frx">♥ Favoris</span><span class="arn">♥ المفضلة</span></button>
+      <div class="liens-fin"><button type="button" class="relire-fin"><span class="frx">↻ Relire depuis le début</span><span class="arn">إعادة القراءة من البداية</span></button><button type="button" class="retour-sourates"><span class="frx">Toutes les sourates</span><span class="arn">جميع السور</span></button><button type="button" class="vers-favoris"><span class="frx">Favoris</span><span class="arn">المفضلة</span></button>
       ${self.attestationSourate && c.fini ? '<button type="button" data-att="'+s+'"><span class="frx">Attestation et proposition</span><span class="arn">شهادة واقتراح</span></button>' : ""}</div>
     </div>`;
     const carte=d.querySelector(".fc"), suite=d.querySelector(".suite-fin");
@@ -291,7 +322,7 @@
     var seg = ""; for (k = 1; k <= tot; k++) seg += '<i class="' + (fini(t === "h" ? hizb(k) : juz(k)) ? "ok" : "") + (k === n ? " ici" : "") + '"></i>';
     var motA = t === "h" ? "الحزب" : "الجزء", motF = t === "h" ? "Ḥizb" : "Juz’";
     var d = document.createElement("div"); d.id = "felic"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", motF + " " + n + " lu en entier");
-    d.innerHTML = '<div class="fc"><div class="orn">۞</div><div class="fa">أتممتَ ' + motA + ' ' + ar(n) + '</div><div class="ff frx">' + motF + ' ' + n + ' lu en entier</div>' +
+    d.innerHTML = '<div class="fc"><div class="orn">' + rubHizb + '</div><div class="fa">أتممتَ ' + motA + ' ' + ar(n) + '</div><div class="ff frx">' + motF + ' ' + n + ' lu en entier</div>' +
       '<div class="fb">بارك الله فيك</div><div class="seg s' + tot + '">' + seg + '</div><div class="fp"><b>' + f + '</b> / ' + tot + ' <span class="frx">' + (t === "h" ? "ḥizb lus" : "juz’ lus") + '</span> <span class="arx">' + (t === "h" ? "حزبًا مقروءًا" : "جزءًا مقروءًا") + '</span></div>' +
       '<button type="button">Continuer <span class="arx">متابعة</span></button></div>';
     document.body.appendChild(d);
@@ -523,7 +554,7 @@
   }, true);
   self.lecture = {
     khatm: khatm, boutonKhatm: boutonKhatm, attestationKhatm: attestationKhatm,
-    classement, motsParSourate,
+    classement, motsParSourate, rubHizb, anneau,
     lectures: lectures,
     mots: { lus: motsLus, objectif: etatObjectif, choisir: choisirObjectif, nom: nomS },
     coeurs: coeurs, totalCoeurs: totalCoeurs,
@@ -564,7 +595,7 @@
         var txt = '<span class="tg' + (dj ? " deb" : "") + '" title="Juz’ ' + p.j + (dj ? " : début" : "") + '"><i>جزء</i><b>' + p.j + '</b></span>' +
           '<span class="tg' + (dh ? " deb" : "") + '" title="Ḥizb ' + p.h + (p.q ? " · " + Q[p.q] : "") + (dh ? " : début" : "") + '"><i>حزب</i><b>' + p.h + '</b><s style="--q:' + (p.q * 25) + '%" aria-hidden="true"></s></span>';
         var deb = "";
-        if (p.debut) deb = p.r % 8 === 0 ? "۞ Début du Juz’ " + p.j : p.q === 0 ? "۞ Début du Ḥizb " + p.h : "۞ " + Q[p.q] + " du Ḥizb " + p.h;
+        if (p.debut) deb = p.r % 8 === 0 ? rubHizb + " Début du Juz’ " + p.j : p.q === 0 ? rubHizb + " Début du Ḥizb " + p.h : rubHizb + " " + Q[p.q] + " du Ḥizb " + p.h;
         el.innerHTML = '<span class="tgs">' + txt + '</span>' + (deb && !el.classList.contains("haut") ? '<b class="deb">' + deb + "</b>" : "");
       }
       var attestation = cloturerKhatm();
@@ -778,6 +809,9 @@
       body > .raccourcis-accueil .ic-allah{display:block;height:22px;font:700 14.5px/26px Amiri,serif;overflow:visible}
       body:not(:has(.entete-accueil)) main > h1:not(.compact){font-size:15px!important;color:var(--mut);font-weight:600;display:flex!important;justify-content:space-between;align-items:center;gap:8px;padding-inline-end:44px;margin:0 0 8px!important;min-height:40px;line-height:1.2}
       body:not(:has(.entete-accueil)) main > h1:not(.compact) span{display:inline!important;font-size:18px!important;margin:0!important;text-align:end}
+      @media(max-width:365px){
+        body:not(:has(.entete-accueil)) main > h1:not(.compact){flex-direction:column;gap:1px;align-items:flex-start;justify-content:center}
+      }
       body:not(:has(.entete-accueil)) main{padding-top:calc(env(safe-area-inset-top,0px) + 14px)!important}
       body > #reglages.reglages-haut{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:12px;z-index:7;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;padding:0}
       body > #reglages.reglages-haut .lib{display:none}
