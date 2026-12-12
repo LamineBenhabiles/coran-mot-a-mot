@@ -54,14 +54,14 @@ html:has(#fiche-jour[open]){overflow:hidden}
 @keyframes monter{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#fiche-jour[open]{animation:none}}
 @media(max-height:740px){main{padding-top:14px}.jour{height:clamp(40px,7dvh,54px)}}
-#fiche-jour #lectures{border-top:1px solid var(--line);border-radius:0;margin-top:16px;padding-top:14px}#lectures h2 .arx{display:block;font:22px Amiri,serif;color:var(--red);direction:rtl;text-align:start}
-#lectures .ls{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
-#lectures .ls .n{flex:1;min-width:0}#lectures .ls .ar{font:22px Amiri,serif;color:var(--red);direction:rtl}
-#lectures .ls b.x{min-width:52px;text-align:center;border:1px solid var(--or);color:var(--or);border-radius:99px;padding:2px 10px;font-size:15px}
-#lectures .ls small{display:block;color:var(--mut);font-size:12.5px}
+.detail h2 .arx{display:block;font:22px Amiri,serif;color:var(--red);direction:rtl;text-align:start}
+.ls{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.ls .n{flex:1;min-width:0}.ls .ar{font:22px Amiri,serif;color:var(--red);direction:rtl}
+.ls b.x{min-width:52px;text-align:center;border:1px solid var(--or);color:var(--or);border-radius:99px;padding:2px 10px;font-size:15px}
+.ls small{display:block;color:var(--mut);font-size:12.5px}
 </style></head><body><main><h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1><nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a class="on" href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav><p class="lead">Activité de lecture · نشاط القراءة</p><section class="cal"><div class="mois"><button id="precedent" aria-label="Mois précédent">‹</button><strong id="titre"></strong><button id="suivant" aria-label="Mois suivant">›</button></div><div class="grille" id="grille"></div></section><dialog id="fiche-jour" aria-labelledby="date-jour">
 <div class="grab"></div><button class="sx" type="button" aria-label="Fermer">×</button>
-<div id="detail" class="detail"></div><section class="detail" id="lectures"></section><details class="note"><summary>À propos du décompte</summary><p>Le symbole indique qu’un verset a été lu ou qu’un mot a été consulté ce jour-là. Chaque verset compte une seule fois par jour, y compris lors d'une relecture. Chaque clic sur un mot pendant la lecture compte, y compris si tu consultes plusieurs fois le même mot. Pour les jours antérieurs au compteur, le total est reconstitué à partir des mots datés encore présents dans l’historique. Les données restent sur cet appareil. L'historique commence avec l'installation de cette fonctionnalité.</p></details></dialog>
+<div id="detail" class="detail"></div><details class="note"><summary>À propos du décompte</summary><p>Le symbole indique qu’un verset a été lu ou qu’un mot a été consulté ce jour-là. Chaque verset compte une seule fois par jour, y compris lors d'une relecture. Chaque clic sur un mot pendant la lecture compte, y compris si tu consultes plusieurs fois le même mot. Pour les jours antérieurs au compteur, le total est reconstitué à partir des mots datés encore présents dans l’historique. Les données restent sur cet appareil. L'historique commence avec l'installation de cette fonctionnalité.</p><p>× N : nombre de fois où la sourate a été lue en entier (tous ses versets affichés), depuis le 12 décembre 2026 ; les sourates déjà finies avant cette date comptent 1 au départ.</p></details></dialog>
 </main><script src="sourates.js"></script><script>
 (function(){
 const $=id=>document.getElementById(id), now=new Date();let an=now.getFullYear(),mois=now.getMonth(),choisi=null;
@@ -81,10 +81,12 @@ function clicsParJour(){
  const jours=new Set([...Object.keys(anciens),...Object.keys(nouveaux),...Object.keys(recuperes)]);
  return Object.fromEntries([...jours].map(jour=>[jour,Math.max(anciens[jour]||0,recuperes[jour]||0)+(nouveaux[jour]||0)]));
 }
-function detail(j){const d=$("detail"),date=new Date(an,mois,j),k=cle(j),data=lire()[k]||{},t=total(data);d.innerHTML="";let h=document.createElement("h2");h.id="date-jour";h.textContent=date.toLocaleDateString("fr-CA",{day:"numeric",month:"long",year:"numeric"});d.appendChild(h);let p=document.createElement("p");p.className="total";p.textContent=t?t+" verset"+(t>1?"s":"")+" lu"+(t>1?"s":""):"Aucune lecture enregistrée.";d.appendChild(p);
-const mots=clicsParJour()[k]||0;
-const revision=document.createElement("p");revision.className="total";revision.textContent=mots+(mots===1?" clic sur un mot":" clics sur des mots");d.appendChild(revision);
-Object.keys(data).sort((a,b)=>+a-+b).forEach(s=>{let n=Array.isArray(data[s])?new Set(data[s]).size:0;if(!n)return;let row=document.createElement("div");row.className="ligne";let nom=document.createElement("span");let c=noms[+s-1];nom.textContent=(c&&c[1])||("Sourate "+s);let cnt=document.createElement("span");cnt.textContent=n+" verset"+(n>1?"s":"");row.append(nom,cnt);d.appendChild(row)});
+function detail(j){const d=$("detail"),date=new Date(an,mois,j),k=cle(j),data=lire()[k]||{},t=total(data),mots=clicsParJour()[k]||0;
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+ const L=self.lecture&&lecture.lectures?lecture.lectures():{},P=self.SOURATES?Object.fromEntries(SOURATES.map(x=>[x.n,x])):{};
+ const rows=Object.keys(data).sort((a,b)=>+a-+b).map(s=>{const n=Array.isArray(data[s])?new Set(data[s]).size:0;if(!n)return "";const c=noms[+s-1],tot=P[s]?P[s].versets:0,lc=(L[s]&&L[s].c)||0;
+  return `<div class="ls"><span class="n">${s}. ${esc(P[s]?.fr||(c&&c[1])||"Sourate "+s)}<small>${n}${tot?" / "+tot:""} verset${n>1?"s":""} ce jour-là</small></span><span class="ar">${esc(P[s]?.ar||"")}</span>${lc?`<b class="x" title="Lue ${lc} fois en entier">× ${lc}</b>`:""}</div>`}).join("");
+ d.innerHTML=`<h2 id="date-jour">${esc(date.toLocaleDateString("fr-CA",{day:"numeric",month:"long",year:"numeric"}))}</h2><p class="total">${t?t+" verset"+(t>1?"s":"")+" lu"+(t>1?"s":""):"Aucune lecture enregistrée."} · ${mots+(mots===1?" clic sur un mot":" clics sur des mots")}</p>`+rows;
 }
 const fiche=$("fiche-jour");
 let origine=null, declencheur=null;
@@ -104,17 +106,4 @@ $("suivant").onclick=()=>{mois++;if(mois>11){mois=0;an++}choisi=null;dessiner()}
 dessiner();
 addEventListener("pageshow",e=>{if(e.persisted)dessiner()});
 })();
-</script><script>
-function sourateslues(){
- const el=document.getElementById("lectures"),P=Object.fromEntries(SOURATES.map(x=>[x.n,x]));
- const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
- const date=d=>d?new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"";
- const L=self.lecture&&lecture.lectures?lecture.lectures():{};
- const R=Object.entries(L).map(([n,e])=>({n:+n,c:+e.c||0,d:e.d||""})).filter(r=>r.c>0).sort((a,b)=>b.c-a.c||a.n-b.n);
- const tot=R.reduce((a,r)=>a+r.c,0);
- el.innerHTML=`<h2>Sourates lues <span class="arx">السور المقروءة</span></h2>`+(R.length?`<p class="total">${tot} lecture${tot>1?"s":""} complète${tot>1?"s":""} · ${R.length} sourate${R.length>1?"s":""}</p>`+R.map(r=>`<div class="ls"><span class="n">${r.n}. ${esc(P[r.n]?.fr||"")}${r.d?`<small>Dernière fois le ${date(r.d)}</small>`:""}</span><span class="ar">${esc(P[r.n]?.ar||"")}</span><b class="x">× ${r.c}</b></div>`).join(""):`<p>Aucune sourate lue en entier pour l’instant.</p>`)+
- `<p>Une sourate compte une fois de plus chaque fois que tous ses versets ont été affichés depuis sa lecture complète précédente, dans l’ordre que tu veux. Ce décompte a commencé le 12 décembre 2026 : les sourates déjà finies avant cette date comptent 1 au départ.</p>`;
-}
-sourateslues();addEventListener("pageshow",sourateslues);
-</script>
-</body></html>
+</script></body></html>
