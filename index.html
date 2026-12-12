@@ -246,17 +246,44 @@ const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const nom=n=>CHAPITRES[n-1][1];
 
 
-function accueil(){
+function etatLecture(s){
+ const nb=DISPO[s].versets;
+ let lus=0,premier=0;
+ for(let v=1;v<=nb;v++){
+   if(lecture.lu(s,v))lus++;
+   else if(!premier)premier=v;
+ }
+ return {s,nb,lus,premier};
+}
+function cibleLecture(){
  const dernier=lecture.dernier();
- const reprise=dernier && DISPO[dernier.s] && dernier.v>=1 && dernier.v<=CHAPITRES[dernier.s-1][3];
- const s=reprise?dernier.s:1,v=reprise?dernier.v:1,chap=DISPO[s],nb=CHAPITRES[s-1][3];
- const pc=reprise?Math.round(100*v/nb):0;
+ const valide=dernier && DISPO[dernier.s] && Number.isInteger(dernier.v) &&
+   dernier.v>=1 && dernier.v<=DISPO[dernier.s].versets;
+ const depart=valide?dernier.s:1;
+ for(let i=0;i<SOURATES.length;i++){
+   const etat=etatLecture((depart-1+i)%SOURATES.length+1);
+   if(!etat.premier)continue;
+   const reprendre=valide && i===0 && dernier.v<etat.nb;
+   return {...etat,v:reprendre?dernier.v:etat.premier,
+     action:reprendre?"Reprendre ma lecture":lecture.lus()?"Continuer ma lecture":"Commencer ma lecture"};
+ }
+ return null;
+}
+function accueil(){
+ const cible=cibleLecture();
  const bouton=document.getElementById("reprise");
- bouton.innerHTML=`<span class="action">${reprise?"Reprendre ma lecture":"Commencer ma lecture"}</span>
- <span class="nom"><b>${chap.fr}</b><b lang="ar" dir="rtl">${chap.ar}</b></span>
- <span class="position">Verset ${v} sur ${nb}<b>${pc} %</b></span>
- <span class="piste" aria-hidden="true"><i style="width:${pc}%"></i></span>`;
- bouton.onclick=()=>entrer(s,v);
+ if(cible){
+   const {s,v,nb,lus,action}=cible,chap=DISPO[s];
+   const pc=Math.floor(100*lus/nb);
+   bouton.innerHTML=`<span class="action">${action}</span>
+   <span class="nom"><b>${chap.fr}</b><b lang="ar" dir="rtl">${chap.ar}</b></span>
+   <span class="position">Verset ${v} sur ${nb}<b>${pc} %</b></span>
+   <span class="piste" aria-hidden="true"><i style="width:${pc}%"></i></span>`;
+   bouton.onclick=()=>entrer(s,v);
+ }else{
+   bouton.innerHTML='<span class="action">Lecture du Coran terminée</span><span class="nom">Voir mon bilan</span>';
+   bouton.onclick=()=>location.assign("khatm.html");
+ }
  let mots=0;
  try{const historique=JSON.parse(localStorage.getItem("mots-consultes"));if(Array.isArray(historique))mots=historique.length}catch{}
  const lu=lecture.lus(),pourcent=100*lu/lecture.total;
@@ -324,8 +351,9 @@ const ficheS=n=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="
  let pos="";try{const q=lecture.position(n,1);pos=`Commence dans le Juz’ ${q.j} · Ḥizb ${q.h}`}catch(e){}
  let h=pos?`<div class="fiche"><span>${pos}</span></div>`:"";
  if(self.DECOUVERTE&&DECOUVERTE[n])h+=`<div class="dec">${DECOUVERTE[n]}</div>`;
- const r=lecture.verset(n);
- h+=`<div class="acts"><button class="lire" data-v="1">Lire depuis le verset 1 ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div><p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
+ const etat=etatLecture(n),dernierVerset=lecture.verset(n);
+ const r=etat.premier && dernierVerset<etat.nb?dernierVerset:etat.premier;
+ h+=`<div class="acts"><button class="lire" data-v="1">${etat.premier?"Lire depuis le verset 1":"Relire la sourate"} ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div><p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
  return h};
 const entrer=(n,v)=>{const d=DISPO[n];lecture.ouvrir(n,v,d.page+(n===1?"#lire":""))};
 let tTap=null,nTap=0;
