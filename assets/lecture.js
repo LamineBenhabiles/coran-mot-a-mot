@@ -118,6 +118,7 @@
     #felic.fsour .arx{font:23px/1.45 Amiri,serif;color:#eccf79}
     #felic.fsour #fin-nom .arx{font-size:28px}
     #felic.fsour .priere{font-size:14px;color:#c7b588;margin:9px 0 14px}
+    #felic.fsour .fois-fin{display:inline-block;margin:0 0 10px;padding:3px 14px;border:1px solid #c9a227;border-radius:99px;color:#f0d686;font-weight:600;font-size:14.5px}
     #felic.fsour .bilan-fin{border-top:1px solid #564520;color:#f0d686;padding:10px 0;font-weight:600}
     #felic.fsour .avance-fin{display:flex;justify-content:space-between;font-size:14px;color:#dcc99a}
     #felic.fsour .piste{height:5px;background:#393324;border-radius:8px;margin:6px 0 14px;overflow:hidden}
@@ -231,6 +232,7 @@
       <div class="frx">Sourate ${nom[0]} terminée</div></div>
       <div class="priere"><div class="arx" lang="ar" dir="rtl">تَقَبَّلَ اللَّهُ مِنْكَ</div>
       <div class="frx">Qu’Allah accepte ta lecture.</div></div>
+      ${(()=>{const n=((lectures()[s]||{}).c)||0;return n?`<div class="fois-fin"><span class="frx">Lue ${n} fois en entier</span><span class="arn" lang="ar" dir="rtl">قرأتها كاملة ${n} مرة</span></div>`:""})()}
       <div class="bilan-fin"><span class="frx">+${c.t} cœur${c.t>1?"s":""} · ${total} au total</span>
       <span class="arn" lang="ar" dir="rtl">القلوب المكتسبة <bdi>+${c.t}</bdi> · المجموع ${total}</span></div>
       <div class="avance-fin"><span class="frx">Coran lu</span><span class="arn">نسبة القراءة</span><b>${pctTexte} %</b></div>
@@ -473,15 +475,9 @@
     var k = s + ":" + v; if (k === compteCle) return;
     clearTimeout(vuMinuteur); compteCle = k; ajouterMots(motsDuVerset(v)); passeVerset(s, v);
   }
-  // Un verset compte quand il reste affiché le temps de le lire : 0,25 s par mot,
-  // entre 0,8 s et 2 s (un verset court comme ceux d'Al-Kawthar compte vite).
-  function compterVerset(s, v) {
-    var k = s + ":" + v; vuCle = k;
-    if (k === compteCle) return;
-    clearTimeout(vuMinuteur);
-    var attente = Math.min(2000, Math.max(800, 250 * motsDuVerset(v)));
-    vuMinuteur = setTimeout(function () { if (vuCle === k && !document.hidden) validerVerset(s, v); }, attente);
-  }
+  // Un verset compte dès qu'il est affiché à l'écran (idée de Lamine : les mots qui passent sous les yeux),
+  // une fois par arrivée : revenir dessus plus tard, ou relire la sourate, le compte de nouveau.
+  function compterVerset(s, v) { vuCle = s + ":" + v; validerVerset(s, v); }
   // « Terminer » sur le dernier verset : il est lu, on le compte tout de suite.
   document.addEventListener("click", function (e) {
     if (!e.target.closest || !e.target.closest("#next.fin") || !vuCle || vuCle === compteCle) return;
