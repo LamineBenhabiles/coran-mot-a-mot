@@ -441,6 +441,29 @@
       toast(R.dataset.langue === "ar" ? "قرأتَ ما يعادل سورة " + nm[1] : "Équivalent de " + nm[0] + " atteint : " + apres.cible.toLocaleString("fr-FR") + " mots lus");
     }
   }
+  // Lectures complètes de chaque sourate : +1 chaque fois que tous ses versets ont été comptés
+  // (2 s à l'écran) depuis la lecture complète précédente. Au départ, une sourate déjà finie compte 1.
+  function lectures() {
+    var L; try { L = JSON.parse(get("lectures-sourates") || "null"); } catch (e) { L = null; }
+    if ((!L || typeof L !== "object") && !VC.length) return {};
+    if (!L || typeof L !== "object") {
+      L = {}; for (var n = 1; n <= VC.length; n++) if (fini(rng(n, 1, VC[n - 1]))) L[n] = { c: 1, d: "" };
+      set("lectures-sourates", JSON.stringify(L));
+    }
+    return L;
+  }
+  function passeVerset(s, v) {
+    var t = VC[s - 1]; if (!t) return;
+    var P; try { P = JSON.parse(get("passe-sourates") || "{}"); } catch (e) { P = {}; } if (!P || typeof P !== "object") P = {};
+    var b = typeof P[s] === "string" && P[s].length === t ? P[s] : new Array(t + 1).join("0");
+    b = b.slice(0, v - 1) + "1" + b.slice(v);
+    if (b.indexOf("0") === -1) {
+      var L = lectures(), e = L[s] || { c: 0 }; e.c = (e.c || 0) + 1; e.d = jourActivite(); L[s] = e;
+      set("lectures-sourates", JSON.stringify(L)); delete P[s];
+    } else P[s] = b;
+    set("passe-sourates", JSON.stringify(P));
+  }
+  try { lectures(); } catch (e) {} // point de départ, avant toute nouvelle lecture
   var vuCle = "", compteCle = "", vuMinuteur = 0;
   function compterVerset(s, v) {
     var k = s + ":" + v; vuCle = k;
@@ -450,7 +473,7 @@
       if (vuCle !== k || document.hidden) return;
       var n = 0;
       try { if (typeof D !== "undefined" && D[v - 1] && D[v - 1].n === v && D[v - 1].w) n = D[v - 1].w.length; } catch (e) {}
-      compteCle = k; ajouterMots(n);
+      compteCle = k; ajouterMots(n); passeVerset(s, v);
     }, 2000);
   }
   // Une relecture depuis le début recompte le verset 1, même si on y était déjà.
@@ -493,6 +516,7 @@
   self.lecture = {
     khatm: khatm, boutonKhatm: boutonKhatm, attestationKhatm: attestationKhatm,
     classement, motsParSourate,
+    lectures: lectures,
     mots: { lus: motsLus, objectif: etatObjectif, choisir: choisirObjectif, nom: nomS },
     coeurs: coeurs, totalCoeurs: totalCoeurs,
     terminerSourate: function (s) { if (!VC[s - 1]) return false; if (!fini(rng(s, 1, VC[s - 1]))) {
