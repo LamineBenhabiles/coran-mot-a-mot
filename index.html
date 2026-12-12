@@ -262,7 +262,7 @@ const ETF=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9
 const favS=()=>{try{return JSON.parse(localStorage.getItem("sourates-fav"))||[]}catch(e){return[]}};
 const etoile=n=>{const on=favS().includes(n);return `<span class="etf${on?" on":""}" data-fs="${n}" role="button" aria-pressed="${on}" aria-label="Sourate favorite" title="Sourate favorite · سورة مفضلة">${ETF}</span>`};
 // Nombre de mots arabes par sourate, somme des listes de mots des versets.
-const motsParSourate=[29,6116,3481,3747,2804,3050,3320,1233,2498,1833,1917,1777,853,830,655,1844,1556,1579,961,1335,1169,1274,1050,1316,893,1318,1151,1430,976,817,546,372,1287,883,775,725,860,733,1172,1219,794,860,830,346,488,643,539,560,347,373,360,312,360,342,351,379,574,472,445,348,221,175,180,241,287,249,333,300,258,217,226,285,199,255,164,243,181,173,179,133,104,80,169,107,109,61,72,92,137,82,54,71,40,27,34,72,30,94,36,40,36,28,14,33,23,17,25,10,26,19,23,15,23,20];
+const motsParSourate=lecture.motsParSourate;
 const tile=(n,parMots=false)=>{const [num,nom,ar,v]=CHAPITRES[n-1],d=DISPO[n],mk=LIEU[n-1]==="M";const h1=lecture.position(n,1).h,h2=lecture.position(n,v).h,hz=`<span class="tgh jz"><span class="tg"><i>حزب</i><b>${h1===h2?h1:h2===h1+1?h1+"</b></span><span class=\"tg\"><i>حزب</i><b>"+h2:h1+"–"+h2}</b></span></span>`;
  const inner=`<span class="num">${num}</span><span class="t"><span class="l1"><b>${d?d.fr:nom}</b><span class="ar">${ar}</span></span><small><span class="tgi"><span class="tg ay"><i>${parMots?"كلمة":"آية"}</i><b>${parMots?motsParSourate[n-1].toLocaleString("fr-CA"):v}</b></span><span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}${(()=>{const c=lecture.coeurs(n);return `<span class="tg cr${c.k?" en":""}" title="${c.k} / ${c.t} cœurs"><i class="hc" style="--p:${c.fini?100:Math.round(100*c.k/c.t)}%"></i><b>${c.k}/${c.t}</b></span>`})()}</span>${etoile(n)}</small></span>`;
  return d?`<li data-n="${n}"><a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}" aria-expanded="false">${inner}</a><div class="fs" hidden></div></li>`:`<li><span class="s wip" aria-label="${nom}, en cours">${inner}</span></li>`};
@@ -341,14 +341,8 @@ const categories=()=>
  let tri="coran";
  try{const valeur=localStorage.getItem("tri-sourates");if(options.some(b=>b.dataset.tri===valeur))tri=valeur}catch{}
  const parMots=()=>tri.startsWith("m-");
- const comparer=(a,b)=>{
-   if(tri==="coran")return a-b;
-   if(tri==="alpha")return DISPO[a].fr.localeCompare(DISPO[b].fr,"fr",{sensitivity:"base"})||a-b;
-   const taille=n=>parMots()?motsParSourate[n-1]:DISPO[n].versets;
-   return (taille(a)-taille(b))*(tri.endsWith("desc")?-1:1)||a-b;
- };
  const liste=nums=>{
-   if(vue==="sourates")nums.sort(comparer);
+   if(vue==="sourates")nums.sort(lecture.classement(tri,DISPO));
    return "<ul>"+nums.map(n=>tile(n,vue==="sourates"&&parMots())).join("")+"</ul>";
  };
  ouvrirTri.onclick=()=>{dialogue.showModal();options.find(b=>b.dataset.tri===tri).focus()};
