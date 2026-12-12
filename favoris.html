@@ -31,7 +31,13 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .fv .f{color:var(--mut);font-size:14px}
 .fv .l{display:block;margin-top:8px;border:0;background:none;color:var(--red);font:14px Literata,serif;cursor:pointer;padding:6px 0}
 .fv.jour{border-color:#d4af37;box-shadow:0 0 0 1px #d4af37 inset,0 10px 30px -22px rgba(184,134,11,.5)}
-.fv.jour .h b{color:light-dark(#8a6a10,#e6c25a)}.fv .h .sol{font-size:20px;min-width:40px;text-align:center}
+@media(max-height:670px){
+ .vf .fv{padding:6px 10px}
+ .vf .fv .h .nom-sourate-ar{font-size:20px}
+ .vf .fv .l{min-height:32px;padding:2px 0}
+ #liste .entete-fav{margin:2px 0}
+ #affichage{margin:2px 0}
+}
 .vide{text-align:center;color:var(--mut);padding:30px 10px}.vide b{font-size:40px;display:block;color:#d6264b}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
 .hs{font:600 17px Literata,serif;margin:18px 0 8px;color:var(--ink)}.hs .arx{font-family:Amiri,serif;color:var(--red);font-weight:400;font-size:20px}
@@ -57,20 +63,27 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
 .onglets .plus-links a small{font-size:17px;color:var(--mut)}
 .onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.fv.jour{padding:0;overflow:hidden}
-.jour .retourner{display:block;box-sizing:border-box;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:start;padding:12px 14px 5px;cursor:pointer}
-.jour .retourner:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:16px}
-.jour .retourner .a,.jour .retourner .f{display:block;margin:6px 0 0}
-.jour .retourner .a{line-height:1.95}
-.jour .retourner .f{line-height:1.6}
-.jour .retourner[aria-pressed=false] .f,.jour .retourner[aria-pressed=true] .a{display:none}
-.jour .retourner .sol{display:grid;place-items:center;color:var(--red)}
-.fv.jour .l{margin:0;padding:8px 14px 12px;min-height:44px}
-@media(prefers-reduced-motion:no-preference){
- .jour .retourner.change :is(.a,.f){animation:tourner-jour .28s ease-out}
- @keyframes tourner-jour{from{transform:perspective(600px) rotateY(80deg);opacity:.3}to{transform:none;opacity:1}}
-}
-
+#affichage{justify-content:center;margin:8px 0}
+#affichage .modes{margin:0;width:100%}
+#affichage button{flex:1;font-weight:600;font-size:14px}
+.entete-fav{display:flex;align-items:center;gap:4px;justify-content:space-between;margin:6px 0}
+.entete-fav .hs{margin:0;line-height:1.25;font-size:16px}
+.entete-fav .hs .arx{display:block;margin:0;line-height:1.2;font-size:18px}
+.entete-fav .parcours-bar{margin:0;flex-wrap:nowrap}
+.sfav.parcours-cartes{grid-template-columns:1fr}
+.vf .fv .h{display:grid;grid-template-columns:minmax(0,1fr) 42px 42px;gap:0}
+.vf .fv .h b{min-width:0}
+.vf .fv .h .nom-sourate-ar{grid-column:2/4;grid-row:1;white-space:normal}
+.vf .fv .h .ref-fav{color:var(--mut);font-size:13px}
+.vf .fv .h .etiquette{color:var(--or);font-size:13px;font-weight:600}
+.vf .fv .h button[aria-pressed=false][data-coeur]{color:var(--mut)}
+.vf .fv .l{min-height:clamp(32px,calc(10svh - 28px),40px);text-align:start;margin-top:0}
+.vf .fv .lj{align-self:start;margin:0}
+.vf .fv.jour{border-color:var(--or)}
+.vf .fv .h .tourner-extrait{grid-column:2;grid-row:2}
+.vf .fv .h [data-coeur]{grid-column:3;grid-row:2}
+.vf .fv .h .ref-fav{grid-column:1;grid-row:2}
+@media(max-width:360px){.entete-fav .hs{font-size:14px}.entete-fav .parcours-bar .fleche{min-width:30px}}
 .fv .h .nom-sourate-ar{margin:0 0 0 auto;text-align:right;line-height:1.45}
 .fv .h{flex-wrap:wrap;gap:4px}
 .fv .h b{min-width:118px;overflow-wrap:anywhere}
@@ -88,16 +101,33 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const get=()=>{try{return JSON.parse(localStorage.getItem("favoris"))||[]}catch(e){return[]}};
-let J="";
+let jours=[];
 // Lu aujourd'hui : d'après l'activité du jour (activite-versets), remis à zéro chaque jour.
 const auj=()=>{const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");try{const h=JSON.parse(localStorage.getItem("activite-versets")||"{}");return (h&&h[k])||{}}catch(e){return {}}};
 const luV=(A,s,v)=>Array.isArray(A[s])&&A[s].includes(v);
 const ETQ='<span class="lj"><span class="frx">✓ Lu aujourd’hui</span><span class="arx">قُرئ اليوم</span></span>';
 const getS=()=>{try{return JSON.parse(localStorage.getItem("sourates-fav"))||[]}catch(e){return[]}};
-function blocS(){
- const S=getS().map(Number).filter(n=>P[n]);
- if(!S.length)return get().length?'<h2 class="hs">Versets favoris <span class="arx">الآيات المفضلة</span></h2>':"";
- return `<h2 class="hs"><span class="frx">Sourates favorites</span> <span class="arx">السور المفضلة</span></h2><div class="sfav"></div><h2 class="hs"><span class="frx">Versets favoris</span> <span class="arx">الآيات المفضلة</span></h2>`}
+function versetDuJour(){
+ if(!jours.length)return null;
+ const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
+ const [s,v,,ws,fr]=jours[((j*37)%jours.length+jours.length)%jours.length];
+ return {s,v,a:ws.join(" "),fr,jour:true,date:j};
+}
+function entete(id,fr,ar){
+ return `<div class="entete-fav" id="titre-${id}"><h2 class="hs"><span class="frx">${fr}</span><span class="arx">${ar}</span></h2></div>`;
+}
+function verset(f,A){
+ const lu=luV(A,f.s,f.v),titre=f.favori?"Retirer des favoris":"Ajouter aux favoris";
+ return `<div data-s="${f.s}" data-v="${f.v}" class="fv${lu?" luj":" nonlu"}${f.jour?" jour":""}">
+  <div class="h">
+   <b>${f.s}. ${esc(P[f.s]?.fr||"")}</b><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[f.s]?.ar||"")}</span>
+   <span class="ref-fav">${f.jour?'<span class="etiquette"><span class="frx">Verset du jour</span><span class="arn">آية اليوم</span></span> · ':'<span class="frx">Verset </span><span class="arn">آية </span>'}${f.v}</span>
+   ${boutonVerset()}<button data-coeur aria-pressed="${f.favori}" title="${titre}" aria-label="${titre}">${f.favori?"♥":"♡"}</button>
+  </div>
+  ${lu?ETQ:""}
+  <div class="contenu-biface" data-face="${faceVerset()}"><div class="a" lang="ar" dir="rtl">${Parcours.mots((f.a||"").split(/\s+/),esc).join(" ")}</div><div class="f">${esc(f.fr||"")}</div></div>
+  <button class="l" data-lire>Lire dans la sourate ›</button></div>`;
+}
 function badges(){
  const lectures=lecture.lectures();
  const liste=document.querySelector(".sfav");
@@ -124,50 +154,60 @@ function badges(){
 let cycle;
 function aff(){
  cycle?.abort();cycle=new AbortController();
- const signal=cycle.signal,A=auj(),L=get(),el=document.getElementById("liste");
- el.innerHTML=J+blocS()+(L.length?'<section class="vf"></section>':'<div class="vide"><b>♡</b>Aucun verset en favori pour l’instant.</div>');
+ const signal=cycle.signal,A=auj(),el=document.getElementById("liste"),jour=versetDuJour();
+ const favoris=get(),meme=f=>jour&&f.s===jour.s&&f.v===jour.v;
+ const L=favoris.filter(f=>!meme(f)).map(f=>({...f,favori:true}));
+ if(jour){
+  L.unshift({...jour,favori:favoris.some(meme)});
+  try{
+   if(localStorage.getItem("jour-favoris")!==String(jour.date)){
+    localStorage.setItem("position-favoris-versets",JSON.stringify("jour"));
+    localStorage.setItem("jour-favoris",String(jour.date));
+   }
+  }catch{}
+ }
+ const avecS=getS().some(n=>P[n]);
+ el.innerHTML=`<div id="affichage" class="parcours-bar"><div class="modes"><button data-mode="cartes"><span class="frx">Cartes</span><span class="arn">بطاقات</span></button><button data-mode="liste"><span class="frx">Liste</span><span class="arn">قائمة</span></button></div></div>`
+  +(avecS?entete("sourates","Sourates favorites","السور المفضلة")+'<div class="sfav"></div>':"")
+  +entete("versets","Versets favoris","الآيات المفضلة")+(L.length?'<section class="vf"></section>':'<div class="vide">Aucun verset en favori pour l’instant.</div>');
+ const commun=el.querySelector("#affichage");
+ commun.hidden=!avecS&&!L.length;
  const zone=el.querySelector(".sfav");
  if(zone){
   const lectures=lecture.lectures(),total=n=>Number(lectures[n]?.c)||0;
   const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>Number(total(a)>0)-Number(total(b)>0)||total(b)-total(a)||a-b);
-  Parcours.parcours(zone,{nom:"favoris-sourates",items:S,identifiant:n=>n,signal,dessiner:groupe=>{
+  Parcours.parcours(zone,{commun,nom:"favoris-sourates",items:S,identifiant:n=>n,signal,dessiner:groupe=>{
    zone.insertAdjacentHTML("beforeend",groupe.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join(""));badges();
   }});
  }
  if(L.length){
   const vf=el.querySelector(".vf");
-  Parcours.parcours(vf,{nom:"favoris-versets",versets:true,items:L,signal,identifiant:f=>f.s+":"+f.v,
-   dessiner:(groupe,debut)=>vf.insertAdjacentHTML("beforeend",groupe.map((f,i)=>`<div data-s="${f.s}" data-v="${f.v}" class="fv${luV(A,f.s,f.v)?" luj":" nonlu"}"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} · verset ${f.v}</b><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[f.s]?.ar||"")}</span>${boutonVerset()}<button data-x="${i+debut}" title="Retirer des favoris">♥</button></div>${luV(A,f.s,f.v)?ETQ:""}<div class="contenu-biface" data-face="${faceVerset()}"><div class="a">${Parcours.mots((f.a||"").split(/\s+/),esc).join(" ")}</div><div class="f">${esc(f.fr||"")}</div></div><button class="l" data-i="${i+debut}">Lire dans la sourate ›</button></div>`).join(""))});
+  Parcours.parcours(vf,{commun,nom:"favoris-versets",versets:true,items:L,signal,identifiant:f=>f.jour?"jour":f.s+":"+f.v,
+   dessiner:groupe=>vf.insertAdjacentHTML("beforeend",groupe.map(f=>verset(f,A)).join(""))});
  }
 }
 aff();
 addEventListener("pageshow",e=>{if(e.persisted)aff()});
-addEventListener("storage",e=>{if(["lectures-sourates","sourates-fav","favoris"].includes(e.key))aff()});
-// Verset du jour : un verset de « bonne nouvelle » qui contient un mot de la racine ر ح م, le même pour tous ce jour-là
-fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
- const [s,v,h,ws,fr]=L[((j*37)%L.length+L.length)%L.length];
- const dos=!!self.frDabord?.();
- J=`<div class="fv jour">
- <button type="button" class="retourner" aria-pressed="${dos}" aria-label="Retourner le verset du jour" aria-describedby="${dos?'jour-fr':'jour-ar'}">
- <span class="h"><b><span class="frx">Verset du jour</span> <span class="arx">آية اليوم</span><br>${esc(P[s]?.fr||String(s))} · verset ${v}</b><span class="nom-sourate-ar arx" lang="ar" dir="rtl">${esc(P[s]?.ar||"")}</span>
- <span class="sol" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span></span>
- <span class="a" id="jour-ar" lang="ar" dir="rtl">${esc(ws.join(" "))}</span>
- <span class="f" id="jour-fr" lang="fr" dir="ltr">${esc(fr)}</span>
- </button><button class="l" data-j="${s}:${v}">Lire dans la sourate ›</button></div>`;document.getElementById("liste").insertAdjacentHTML("afterbegin",J)}).catch(()=>{});
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&jours.length&&String(versetDuJour().date)!==localStorage.getItem("jour-favoris"))aff();
+});
+addEventListener("storage",e=>{if(["lectures-sourates","sourates-fav","favoris","vue-favoris"].includes(e.key))aff()});
+fetch("annonces/jour.json").then(r=>r.json()).then(L=>{jours=L;aff()}).catch(()=>{});
 document.addEventListener("click",e=>{
- const carte=e.target.closest(".jour .retourner");
- if(carte){
-   const dos=carte.getAttribute("aria-pressed")!=="true";
-   carte.setAttribute("aria-pressed",String(dos));
-   carte.setAttribute("aria-describedby",dos?"jour-fr":"jour-ar");
-   carte.classList.add("change");
-   return;
- }
  const fs=e.target.closest("[data-fs]");if(fs){e.preventDefault();const n=+fs.dataset.fs;try{localStorage.setItem("sourates-fav",JSON.stringify(getS().filter(x=>+x!==n)))}catch(_){}aff();return}
  const fv=e.target.closest(".vf .fv");
  if(fv&&!e.target.closest("button")){fv.querySelector(".tourner-extrait").click();return}
- const x=e.target.closest("[data-x]");if(x){const L=get();L.splice(+x.dataset.x,1);try{localStorage.setItem("favoris",JSON.stringify(L))}catch(_){}aff();return}
- const jj=e.target.closest("[data-j]");if(jj){const[s,v]=jj.dataset.j.split(":").map(Number);lecture.ouvrir(s,v,P[s].page+(s===1?"#lire":""));return}
- const l=e.target.closest("[data-i]");if(l){const f=get()[+l.dataset.i];lecture.ouvrir(f.s,f.v,P[f.s].page+(f.s===1?"#lire":""))}});
+ if(!fv)return;
+ const s=+fv.dataset.s,v=+fv.dataset.v;
+ if(e.target.closest("[data-coeur]")){
+  const L=get(),i=L.findIndex(f=>f.s===s&&f.v===v);
+  if(i>=0)L.splice(i,1);
+  else L.unshift({s,v,a:fv.querySelector(".a").textContent,fr:fv.querySelector(".f").textContent,t:Date.now()});
+  try{localStorage.setItem("favoris",JSON.stringify(L))}catch{return}
+  if(fv.classList.contains("jour"))localStorage.setItem("position-favoris-versets",JSON.stringify("jour"));
+  aff();return;
+ }
+ if(e.target.closest("[data-lire]"))lecture.ouvrir(s,v,P[s].page+(s===1?"#lire":""));
+});
 </script>
 </body></html>

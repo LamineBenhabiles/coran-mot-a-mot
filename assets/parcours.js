@@ -17,11 +17,16 @@
  .parcours-bar output{font:600 13px Literata,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
  .parcours-bar [hidden],.parcours-bar[hidden],.parcours-suite[hidden]{display:none!important}
  .parcours-cartes{touch-action:pan-y;scroll-margin-top:100px}
- .parcours-cartes .contenu-biface{display:grid;align-items:center;min-height:125px;max-height:48vh;max-height:48dvh;overflow:auto;padding-block:6px;scrollbar-width:thin}
+ .parcours-cartes .contenu-biface{display:grid;align-items:center;min-height:0;flex:1 1 0;overflow:auto;padding-block:6px;scrollbar-width:thin}
  .parcours-cartes .contenu-biface>.f{font-size:16px;line-height:1.65;color:var(--ink)}
  .parcours-cartes .a{text-align:center}
  .parcours-cartes .contenu-biface{grid-template-columns:minmax(0,1fr)}
- .parcours-cartes .fv .contenu-biface{min-height:94px}
+ .parcours-cartes :is(.fv,.vs.vc){box-sizing:border-box;display:flex;flex-direction:column;height:clamp(205px,calc(100vh - var(--reserve,330px)),850px);height:clamp(205px,calc(100svh - var(--reserve,330px)),850px);overflow:auto}
+ .parcours-cartes :is(.fv,.vs.vc)>:not(.contenu-biface){flex:none}
+ .parcours-cartes .contenu-biface{grid-template-rows:minmax(min-content,1fr);align-items:safe center}
+ .parcours-cartes .contenu-biface>.a,.parcours-cartes .contenu-biface>.f{overflow-wrap:anywhere}
+ .parcours-cartes .contenu-biface>.f{padding-inline:2px}
+ .thc .parcours-cartes{--reserve:calc(337px + env(safe-area-inset-top) + env(safe-area-inset-bottom))}
  .parcours-cartes .vs .hd .ouvrir-extrait{gap:4px}
  .thc .tt h3:focus{outline:none}
  .parcours-bar .auto svg{vertical-align:middle}
@@ -131,7 +136,7 @@
   const mesures=lire("defilement-mesures",[]).filter(n=>n>=.2&&n<=2).slice(-10);
   return (mesures.reduce((a,b)=>a+b,0)+Math.max(0,5-mesures.length)*.6)/Math.max(5,mesures.length)+Math.min(1,Math.max(0,+lire("defilement-marge",0)||0));
  }
- function parcours(zone,{nom,items,identifiant,dessiner,versets=false,position=nom,signal}){
+ function parcours(zone,{nom,items,identifiant,dessiner,versets=false,position=nom,signal,commun=null}){
   const controle=new AbortController(), vie=controle.signal;
   const arreter=()=>controle.abort();
   if(signal)signal.addEventListener("abort",arreter,{once:true});
@@ -140,8 +145,8 @@
   bar.innerHTML=`<div class="modes"><button>${lib("Cartes","بطاقات")}</button><button>${lib("Liste","قائمة")}</button></div><button class="auto" hidden></button><button class="fleche" aria-label="${lib("Précédent","السابق")}">‹</button><output aria-live="polite"></output><button class="fleche" aria-label="${lib("Suivant","التالي")}">›</button>`;
   zone.before(bar);zone.after(suite);suite.className="parcours-suite";suite.textContent=lib("Voir plus","المزيد");
   const [cartes,liste,auto,avant,apres]=bar.querySelectorAll("button");
-  const mode="vue-"+nom,cle="position-"+position;
-  const sauvee=lire(cle);let unique=lire(mode,"cartes")!=="liste",index=Math.max(0,items.findIndex(x=>identifiant(x)===sauvee)),k=0;
+  const mode=commun?"vue-favoris":"vue-"+nom,cle="position-"+position;
+  const sauvee=lire(cle);let unique=lire(mode,commun?lire("vue-favoris-versets",lire("vue-favoris-sourates","cartes")):"cartes")!=="liste",index=Math.max(0,items.findIndex(x=>identifiant(x)===sauvee)),k=0;
   let lectureAuto=versets&&parametre("defilement-adaptatif")==="oui",timer,visible=false,animation;
   function pauseTimer(){clearTimeout(timer);cancelAnimationFrame(animation)}
   const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.6;programmer()},{threshold:[0,.6]});
@@ -192,8 +197,23 @@
    index+=n;sauver(cle,identifiant(items[index]));afficher();
    if(bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"center",behavior:"instant"});
   }
-  cartes.onclick=()=>{unique=true;sauver(mode,"cartes");afficher()};
-  liste.onclick=()=>{unique=false;sauver(mode,"liste");afficher()};
+  if(commun){
+   bar.querySelector(".modes").remove();
+   commun.parentElement.querySelector(versets?"#titre-versets":"#titre-sourates").append(bar);
+   const options=commun.querySelectorAll("button");
+   function appliquer(valeur){
+    unique=valeur==="cartes";
+    options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===valeur)));
+   }
+   appliquer(unique?"cartes":"liste");
+   commun.addEventListener("click",e=>{
+    const choix=e.target.closest("[data-mode]");if(!choix)return;
+    appliquer(choix.dataset.mode);sauver(mode,choix.dataset.mode);afficher();
+   },{signal:vie});
+  }else{
+   cartes.onclick=()=>{unique=true;sauver(mode,"cartes");afficher()};
+   liste.onclick=()=>{unique=false;sauver(mode,"liste");afficher()};
+  }
   avant.onclick=()=>avancer(-1);apres.onclick=()=>avancer(1);
   auto.onclick=()=>{
    const contenu=zone.querySelector(".contenu-biface");
@@ -207,7 +227,25 @@
   // Les gestes sont installés sur la zone stable, même lors des changements de carte.
   navigationCarte(zone,avancer,()=>unique);
   if(versets){
+   const faces=new MutationObserver(changements=>{
+    for(const changement of changements)changement.target.scrollTop=0;
+   });
+   faces.observe(zone,{attributes:true,attributeFilter:["data-face"],subtree:true});
+   vie.addEventListener("abort",()=>faces.disconnect());
    observer.observe(zone);
+   if(commun){
+    const ajuster=()=>{
+     if(!zone.isConnected)return;
+     const haut=zone.getBoundingClientRect().top+window.scrollY;
+     const bas=document.querySelector(".raccourcis-accueil")?.offsetHeight||64;
+     zone.style.setProperty("--reserve",Math.ceil(haut+bas+10)+"px");
+    };
+    const dimensions=new ResizeObserver(ajuster);
+    dimensions.observe(zone.closest("main"));
+    addEventListener("resize",ajuster,{signal:vie});
+    vie.addEventListener("abort",()=>dimensions.disconnect());
+    requestAnimationFrame(ajuster);
+   }
    for(const ev of ["visibilitychange","fin-fiche","click","toggle"])document.addEventListener(ev,()=>queueMicrotask(programmer),{capture:true,signal:vie});
    window.addEventListener("pageshow",programmer,{signal:vie});
    zone.addEventListener("touchstart",pauseTimer,{passive:true,signal:vie});
