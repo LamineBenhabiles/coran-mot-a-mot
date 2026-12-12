@@ -35,7 +35,9 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .note{color:var(--mut);font-size:13px;margin-top:22px}
 .hs{font:600 17px Literata,serif;margin:18px 0 8px;color:var(--ink)}.hs .arx{font-family:Amiri,serif;color:var(--red);font-weight:400;font-size:20px}
 /* Lu aujourd'hui (allumé) / pas encore (éteint) : remis à zéro chaque jour */
-.fv.luj{border-color:#d4af37;box-shadow:0 0 0 1px #d4af37 inset,0 0 18px -4px rgba(212,175,55,.65)}
+.sfav .s.nonlu{opacity:.62;filter:saturate(.35);box-shadow:none}
+.sfav .s.nonlu:focus-visible{opacity:1;filter:none}
+.sfav .s.luj,.fv.luj{border-color:#d4af37;box-shadow:0 0 0 1px #d4af37 inset,0 0 18px -4px rgba(212,175,55,.65)}
 .lj{display:inline-flex;gap:6px;align-items:baseline;font:600 12.5px Literata,serif;color:light-dark(#8a6a10,#e6c25a);border:1px solid currentColor;border-radius:99px;padding:1px 9px;margin-top:4px}
 .lj .arx{font:14px Amiri,serif}.sfav{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}
 
@@ -94,11 +96,32 @@ function blocS(){
  if(!S.length)return "";
  const cartes=S.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join("");
  return `<h2 class="hs"><span class="frx">Sourates favorites</span> <span class="arx">السور المفضلة</span></h2><div class="sfav">`+cartes+`</div><h2 class="hs"><span class="frx">Versets favoris</span> <span class="arx">الآيات المفضلة</span></h2>`}
-function aff(){const A=auj(),L=get(),el=document.getElementById("liste");J2=J+blocS();
+function eclairerSourates(A=auj()){
+ document.querySelectorAll(".sfav .s").forEach(carte=>{
+  const n=carte.querySelector("[data-fs]").dataset.fs;
+  const lus=Array.isArray(A[n])?new Set(A[n]).size:0;
+  const fin=lus===P[n].versets;
+  carte.classList.toggle("luj",fin);
+  carte.classList.toggle("nonlu",!fin);
+  carte.title=lus+" / "+P[n].versets+" versets lus aujourd’hui";
+ });
+}
+function aff(){
+ afficherListe();
+ eclairerSourates();
+}
+function afficherListe(){const A=auj(),L=get(),el=document.getElementById("liste");J2=J+blocS();
  if(!L.length){el.innerHTML=J2+'<div class="vide"><b>♡</b>Aucun verset en favori pour l\'instant.</div>';return}
  el.innerHTML=J2+`<p style="color:var(--mut);font-size:14px;margin:0 0 10px">${L.length} verset${L.length>1?"s":""}</p>`+L.map((f,i)=>`<div class="fv${luV(A,f.s,f.v)?" luj":" nonlu"}"><div class="h"><b>${f.s}. ${esc(P[f.s]?P[f.s].fr:"")} · verset ${f.v}</b><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[f.s]?.ar||"")}</span>${boutonVerset()}<button data-x="${i}" title="Retirer des favoris">♥</button></div>${luV(A,f.s,f.v)?ETQ:""}<div class="contenu-biface" data-face="${faceVerset()}"><div class="a">${esc(f.a||"")}</div><div class="f">${esc(f.fr||"")}</div></div><button class="l" data-i="${i}">Lire dans la sourate ›</button></div>`).join("")}
 aff();
 addEventListener("pageshow",e=>{if(e.persisted)aff()});
+addEventListener("storage",e=>{if(e.key==="activite-versets")eclairerSourates()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)eclairerSourates()});
+function prochainJour(){
+ const d=new Date();
+ setTimeout(()=>{eclairerSourates();prochainJour()},new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d+100);
+}
+prochainJour();
 // Verset du jour : un verset de « bonne nouvelle » qui contient un mot de la racine ر ح م, le même pour tous ce jour-là
 fetch("annonces/jour.json").then(r=>r.json()).then(L=>{if(!L.length)return;const d=new Date(),j=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);
  const [s,v,h,ws,fr]=L[((j*37)%L.length+L.length)%L.length];
