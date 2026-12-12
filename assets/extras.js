@@ -345,7 +345,9 @@
       if (e.key === "ArrowLeft") avancer();
       if (e.key === "ArrowRight") reculer();
     }, true);
-    const bloque = () => document.hidden || document.body.classList.contains("dec") ||
+    const flip = document.getElementById("flip");
+    const traduction = () => flip?.classList.contains("inv") === true;
+    const bloque = () => traduction() || document.hidden || document.body.classList.contains("dec") ||
       document.querySelector("#sheet.open,#felic,#sajda,#bravo,#son[aria-pressed=true]");
     function programmer() {
       clearTimeout(minuterie);
@@ -358,9 +360,9 @@
         automatique = false;
       }
       const fin = suivant.disabled || suivant.classList.contains("fin");
-      bouton.disabled = fin;
-      bouton.textContent = fin ? "■" : pause ? "▶" : "Ⅱ";
-      bouton.title = fin ? "Dernière carte" : pause ? "Reprendre le défilement" : "Mettre le défilement en pause";
+      bouton.disabled = fin || traduction();
+      bouton.textContent = fin ? "■" : pause || traduction() ? "▶" : "Ⅱ";
+      bouton.title = fin ? "Dernière carte" : traduction() ? "Défilement en pause sur la traduction" : pause ? "Reprendre le défilement" : "Mettre le défilement en pause";
       bouton.setAttribute("aria-label", bouton.title);
       if (pause || fin || bloque()) return;
       const mots = ar.querySelectorAll("button.w").length;
@@ -382,6 +384,7 @@
       return true;
     };
     bouton.onclick = e => { e.stopPropagation(); basculerDefilement(); };
+    if (flip) new MutationObserver(programmer).observe(flip, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(programmer).observe(ar, { childList: true });
     const fiche = document.getElementById("sheet");
     if (fiche) new MutationObserver(programmer).observe(fiche, { attributes: true, attributeFilter: ["class"] });
