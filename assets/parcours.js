@@ -14,14 +14,17 @@
  .parcours-bar [aria-pressed=true]{color:var(--card);background:var(--red)}
  .parcours-bar .fleche,.parcours-bar .auto{font:25px Georgia,serif;color:var(--red);min-width:36px;padding:0 5px}
  .parcours-bar .auto{font-size:17px}
+ .parcours-bar .etape{font:12px Literata,serif;color:var(--red);white-space:nowrap}
+ .thc .parcours-bar:has(.etape:not([hidden])){flex-wrap:wrap}
+ .thc .parcours-bar .etape{order:10;width:100%;text-align:center}
  .parcours-bar output{font:600 13px Literata,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
  .parcours-bar [hidden],.parcours-bar[hidden],.parcours-suite[hidden]{display:none!important}
  .parcours-cartes{touch-action:pan-y;scroll-margin-top:100px}
- .parcours-cartes .contenu-biface{display:grid;align-items:center;min-height:0;flex:1 1 0;overflow:auto;padding-block:6px;scrollbar-width:thin}
+ .parcours-cartes .contenu-biface{display:grid;align-items:center;min-height:0;flex:1 1 0;overflow:hidden;padding-block:6px;scrollbar-width:thin}
  .parcours-cartes .contenu-biface>.f{font-size:16px;line-height:1.65;color:var(--ink)}
  .parcours-cartes .a{text-align:center}
  .parcours-cartes .contenu-biface{grid-template-columns:minmax(0,1fr)}
- .parcours-cartes :is(.fv,.vs.vc){box-sizing:border-box;display:flex;flex-direction:column;height:clamp(205px,calc(100vh - var(--reserve,330px)),850px);height:clamp(205px,calc(100svh - var(--reserve,330px)),850px);overflow:auto}
+ .parcours-cartes :is(.fv,.vs.vc){box-sizing:border-box;display:flex;flex-direction:column;height:clamp(205px,calc(100vh - var(--reserve,330px)),850px);height:clamp(205px,calc(100svh - var(--reserve,330px)),850px);overflow:hidden}
  .parcours-cartes :is(.fv,.vs.vc)>:not(.contenu-biface){flex:none}
  .parcours-cartes .contenu-biface{grid-template-rows:minmax(min-content,1fr);align-items:safe center}
  .parcours-cartes .contenu-biface>.a,.parcours-cartes .contenu-biface>.f{overflow-wrap:anywhere}
@@ -110,7 +113,7 @@
  function favoris(b){
   const carte=b.closest(".vs"),s=+carte.dataset.s,v=+carte.dataset.v;
   const liste=lire("favoris",[]),i=liste.findIndex(f=>f.s===s&&f.v===v);
-  if(i===-1)liste.unshift({s,v,a:carte.querySelector(".a").textContent,fr:carte.querySelector(".f").textContent,t:Date.now()});
+  if(i===-1)liste.unshift({s,v,a:carte.querySelector(".a").dataset.complet||carte.querySelector(".a").textContent,fr:carte.querySelector(".f").dataset.complet||carte.querySelector(".f").textContent,t:Date.now()});
   else liste.splice(i,1);
   if(sauver("favoris",liste))coeur(b,i===-1);
  }
@@ -147,27 +150,78 @@
   const [cartes,liste,auto,avant,apres]=bar.querySelectorAll("button");
   const mode=commun?"vue-favoris":"vue-"+nom,cle="position-"+position;
   const sauvee=lire(cle);let unique=lire(mode,commun?lire("vue-favoris-versets",lire("vue-favoris-sourates","cartes")):"cartes")!=="liste",index=Math.max(0,items.findIndex(x=>identifiant(x)===sauvee)),k=0;
-  let lectureAuto=versets&&parametre("defilement-adaptatif")==="oui",timer,visible=false,animation;
-  function pauseTimer(){clearTimeout(timer);cancelAnimationFrame(animation)}
+  let lectureAuto=versets&&parametre("defilement-adaptatif")==="oui",timer,visible=false;
+  function pauseTimer(){clearTimeout(timer)}
   const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.6;programmer()},{threshold:[0,.6]});
+  // Mesurer la face visible avec sa vraie police, y compris les boutons de mots.
+  let pages=[],page=0,source,parties={ar:0,fr:0};
+  const etape=document.createElement("small");
+  etape.className="etape";etape.hidden=true;
+  bar.querySelector("output").after(etape);
+  function commandes(){
+   const derniere=page>=pages.length-1;
+   avant.disabled=!index&&!page;
+   apres.disabled=index===items.length-1&&derniere;
+   auto.hidden=!unique||!versets||(items.length<2&&pages.length<2);
+   etape.hidden=!unique||pages.length<2;
+   etape.textContent=lib("Partie ","جزء ")+(page+1)+"/"+pages.length;
+  }
+  function decouper(versFin=false){
+   const cadre=zone.querySelector(".contenu-biface");
+   if(!versets||!unique||zone.closest("details:not([open])")||!cadre?.clientHeight||vie.aborted)return;
+   const face=cadre.dataset.face,ar=face==="ar",texte=cadre.querySelector("."+ (ar?"a":"f"));
+   if(!source){
+    const a=cadre.querySelector(".a"),f=cadre.querySelector(".f");
+    source={ar:[...a.childNodes],fr:f.textContent.match(/\S+\s*|\s+/gu)||[]};
+    a.dataset.complet=a.textContent;f.dataset.complet=f.textContent;
+   }
+   const mots=source[face];
+   const afficherPlage=(debut,fin)=>{
+    const extrait=mots.slice(debut,fin);
+    if(ar)texte.replaceChildren(...extrait);
+    else texte.textContent=extrait.join("");
+   };
+   const hauteur=cadre.clientHeight-12;
+   const tient=(a,b)=>{
+    afficherPlage(a,b);
+    return texte.offsetHeight+10<=hauteur&&texte.scrollWidth<=texte.clientWidth+1;
+   };
+   pages=[];
+   let debut=0;
+   while(debut<mots.length){
+    let bas=debut,haut=mots.length;
+    while(bas<haut){
+     const milieu=Math.ceil((bas+haut)/2);
+     if(tient(debut,milieu))bas=milieu;
+     else haut=milieu-1;
+    }
+    let fin=Math.max(debut+1,bas);
+    if(fin<mots.length){
+     // Préférer un signe d’arrêt coranique ou une ponctuation française.
+     for(let j=fin-1;j>=debut+Math.floor((fin-debut)*.45);j--){
+      if(ar?/[ۖ-ۛ]/u.test(mots[j].textContent):/[.,!?…;:]\s*$/u.test(mots[j])){fin=j+1;break}
+     }
+    }
+    if(ar){
+     while(fin<mots.length&&mots[fin].nodeType===3&&!/\p{L}/u.test(mots[fin].textContent))fin++;
+    }
+    pages.push([debut,fin]);debut=fin;
+   }
+   if(!pages.length)pages.push([0,0]);
+   page=versFin?pages.length-1:Math.min(parties[face],pages.length-1);
+   parties[face]=page;
+   afficherPlage(...pages[page]);
+   commandes();programmer();
+  }
   function programmer(){
    pauseTimer();
    if(!unique||!versets||!items.length||vie.aborted)return;
-   const contenu=zone.querySelector(".contenu-biface"),fin=index===items.length-1;
-   const pause=!lectureAuto||contenu?.dataset.face!=="ar"||document.hidden||!visible||document.querySelector("dialog[open],.reg[open]");
+   const contenu=zone.querySelector(".contenu-biface"),fin=index===items.length-1&&page>=pages.length-1;
+   const pause=zone.closest("details:not([open])")||!lectureAuto||contenu?.dataset.face!=="ar"||document.hidden||!visible||document.querySelector("dialog[open],.reg[open]");
    auto.innerHTML='<svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="'+(fin?"M4 4h12v12H4z":pause?"M5 2L18 10L5 18Z":"M4 3h4v14H4zM12 3h4v14h-4z")+'"/></svg>';auto.disabled=fin;
    auto.ariaLabel=fin?lib("Dernier verset","الآية الأخيرة"):pause?lib("Reprendre le défilement en arabe","متابعة القراءة"):lib("Suspendre le défilement","إيقاف مؤقت");
    if(pause||fin)return;
    const duree=1000*Math.max(2,1+zone.querySelectorAll(".mot-extrait").length*rythme());
-   const depart=performance.now(),y=contenu.scrollTop,delta=contenu.scrollHeight-contenu.clientHeight-y;
-   if(delta>1){
-    const suivre=maintenant=>{
-     const progression=Math.min(1,Math.max(0,(maintenant-depart)/duree-.1)/.8);
-     contenu.scrollTop=y+delta*progression;
-     if(progression<1)animation=requestAnimationFrame(suivre);
-    };
-    animation=requestAnimationFrame(suivre);
-   }
    timer=setTimeout(()=>avancer(1),duree);
   }
   function ajouter(){
@@ -182,7 +236,8 @@
     });
    }
   }
-  function afficher(){
+  function afficher(versFin=false){
+   pages=[];source=null;page=0;parties={ar:0,fr:0};etape.hidden=true;
    pauseTimer();zone.replaceChildren();k=0;bar.hidden=suite.hidden=!items.length;
    if(!items.length)return;
    zone.classList.toggle("parcours-cartes",unique);
@@ -190,12 +245,17 @@
    auto.hidden=!unique||!versets||items.length<2;
    avant.hidden=apres.hidden=!unique;avant.disabled=!index;apres.disabled=index===items.length-1;
    bar.querySelector("output").textContent=(unique?(index+1)+" / ":"")+items.length;
-   ajouter();programmer();
+   ajouter();decouper(versFin);programmer();
   }
   function avancer(n){
-   if(!unique||index+n<0||index+n>=items.length)return;
-   index+=n;sauver(cle,identifiant(items[index]));afficher();
-   if(bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"center",behavior:"instant"});
+   if(!unique)return;
+   if(page+n>=0&&page+n<pages.length){
+    const face=zone.querySelector(".contenu-biface").dataset.face;
+    parties[face]=page+n;decouper();return;
+   }
+   if(index+n<0||index+n>=items.length)return;
+   index+=n;sauver(cle,identifiant(items[index]));afficher(n<0);
+   if(!commun&&bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"center",behavior:"instant"});
   }
   if(commun){
    bar.querySelector(".modes").remove();
@@ -227,25 +287,15 @@
   // Les gestes sont installés sur la zone stable, même lors des changements de carte.
   navigationCarte(zone,avancer,()=>unique);
   if(versets){
-   const faces=new MutationObserver(changements=>{
-    for(const changement of changements)changement.target.scrollTop=0;
-   });
+   const faces=new MutationObserver(()=>decouper());
    faces.observe(zone,{attributes:true,attributeFilter:["data-face"],subtree:true});
-   vie.addEventListener("abort",()=>faces.disconnect());
+   const dimensions=new ResizeObserver(()=>decouper());
+   dimensions.observe(zone);
+   zone.closest("details")?.addEventListener("toggle",()=>decouper(),{signal:vie});
+   document.fonts?.ready.then(()=>decouper());
+   document.fonts?.addEventListener("loadingdone",()=>decouper(),{signal:vie});
+   vie.addEventListener("abort",()=>{faces.disconnect();dimensions.disconnect()});
    observer.observe(zone);
-   if(commun){
-    const ajuster=()=>{
-     if(!zone.isConnected)return;
-     const haut=zone.getBoundingClientRect().top+window.scrollY;
-     const bas=document.querySelector(".raccourcis-accueil")?.offsetHeight||64;
-     zone.style.setProperty("--reserve",Math.ceil(haut+bas+10)+"px");
-    };
-    const dimensions=new ResizeObserver(ajuster);
-    dimensions.observe(zone.closest("main"));
-    addEventListener("resize",ajuster,{signal:vie});
-    vie.addEventListener("abort",()=>dimensions.disconnect());
-    requestAnimationFrame(ajuster);
-   }
    for(const ev of ["visibilitychange","fin-fiche","click","toggle"])document.addEventListener(ev,()=>queueMicrotask(programmer),{capture:true,signal:vie});
    window.addEventListener("pageshow",programmer,{signal:vie});
    zone.addEventListener("touchstart",pauseTimer,{passive:true,signal:vie});

@@ -90,6 +90,40 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .fv .h .tourner-extrait{margin:0}
 .fv.nonlu{opacity:1;filter:none}
 
+.part{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -22px #20150766}
+.part>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary h2{margin:0;flex:1;line-height:1.5}
+.part>summary .arx{display:block;margin:2px 0 0;line-height:1.45}
+.part>summary .arx{text-align:start;direction:inherit}.part>summary small{color:var(--mut);font-size:13px;text-align:end}
+.part>summary::after{content:"›";color:var(--mut);transform:rotate(90deg)}
+.part:not([open])>summary::after{transform:none}
+.espace-fav{padding:0 10px 10px}
+.espace-fav .parcours-bar{justify-content:center;gap:14px;margin:0}
+.fermer-lecture{display:none}
+html:has(#versets[open] .vf.parcours-cartes){overflow:hidden}
+#versets[open]:has(.parcours-cartes) .espace-fav{
+ position:fixed;inset:0;z-index:30;box-sizing:border-box;height:100vh;height:100dvh;
+ background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ padding:env(safe-area-inset-top) 12px calc(5px + env(safe-area-inset-bottom));gap:6px;touch-action:manipulation
+}
+#versets[open]:has(.parcours-cartes) .espace-fav>*{max-width:680px;width:100%;margin:0 auto;min-width:0}
+#versets[open]:has(.parcours-cartes) .fermer-lecture{display:flex;align-items:center;justify-content:space-between;min-height:42px;color:var(--red);background:none;border:0;cursor:pointer;font:15px Literata,serif}
+.fermer-lecture b{font:25px Georgia,serif}
+#versets:has(.parcours-cartes) #titre-versets{grid-row:3}
+#versets .vf.parcours-cartes{grid-row:2;min-height:0;touch-action:pinch-zoom}
+#versets .vf.parcours-cartes .fv{height:100%;margin:0;padding:12px 15px}
+#versets .parcours-cartes .a{font-size:calc(clamp(27px,7.8vw,40px)*var(--tx,1));line-height:2}
+#versets .parcours-cartes .f{font-size:clamp(17px,4.4vw,21px)}
+#versets .parcours-bar{gap:clamp(4px,2vw,12px)}
+#versets .parcours-bar .fleche{min-width:44px;min-height:46px;border:1px solid var(--line);background:var(--card)}
+@media(max-height:500px){
+ #versets[open]:has(.parcours-cartes) .espace-fav{gap:2px}
+ #versets .vf.parcours-cartes .fv{padding:3px 10px}
+ #versets .parcours-cartes .h{display:flex;flex-wrap:nowrap;gap:6px}
+ #versets .parcours-cartes .a{font-size:23px;line-height:1.85}
+ #versets .parcours-cartes .l{min-height:27px}
+}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-current="page">Favoris<small>المفضلة</small></a></div></details></nav>
@@ -113,8 +147,15 @@ function versetDuJour(){
  const [s,v,,ws,fr]=jours[((j*37)%jours.length+jours.length)%jours.length];
  return {s,v,a:ws.join(" "),fr,jour:true,date:j};
 }
-function entete(id,fr,ar){
- return `<div class="entete-fav" id="titre-${id}"><h2 class="hs"><span class="frx">${fr}</span><span class="arx">${ar}</span></h2></div>`;
+function volet(id,fr,ar,n,contenu,ouvert){
+ const unite=id==="versets"?"verset":"sourate";
+ return `<details class="part" id="${id}" ${ouvert?"open":""}>
+  <summary><h2 class="hs"><span class="frx">${fr}</span><span class="arx" lang="ar">${ar}</span></h2>
+  <small>${n}<span class="frx"> ${unite}${n>1?"s":""}</span></small></summary>
+  <div class="espace-fav">
+   ${id==="versets"?'<button class="fermer-lecture"><span class="frx">‹ Favoris</span><span class="arn">المفضلة</span><b>×</b></button>':""}
+   <div id="titre-${id}"></div>${contenu}
+  </div></details>`;
 }
 function verset(f,A){
  const lu=luV(A,f.s,f.v),titre=f.favori?"Retirer des favoris":"Ajouter aux favoris";
@@ -153,6 +194,7 @@ function badges(){
 }
 let cycle;
 function aff(){
+ const ouverts=new Set([...document.querySelectorAll("#liste details[open]")].map(d=>d.id));
  cycle?.abort();cycle=new AbortController();
  const signal=cycle.signal,A=auj(),el=document.getElementById("liste"),jour=versetDuJour();
  const favoris=get(),meme=f=>jour&&f.s===jour.s&&f.v===jour.v;
@@ -168,8 +210,14 @@ function aff(){
  }
  const avecS=getS().some(n=>P[n]);
  el.innerHTML=`<div id="affichage" class="parcours-bar"><div class="modes"><button data-mode="cartes"><span class="frx">Cartes</span><span class="arn">بطاقات</span></button><button data-mode="liste"><span class="frx">Liste</span><span class="arn">قائمة</span></button></div></div>`
-  +(avecS?entete("sourates","Sourates favorites","السور المفضلة")+'<div class="sfav"></div>':"")
-  +entete("versets","Versets favoris","الآيات المفضلة")+(L.length?'<section class="vf"></section>':'<div class="vide">Aucun verset en favori pour l’instant.</div>');
+  +volet("sourates","Sourates favorites","السور المفضلة",getS().length,avecS?'<div class="sfav"></div>':'<p class="vide">Aucune sourate en favori.</p>',ouverts.has("sourates"))
+  +volet("versets","Versets favoris","الآيات المفضلة",L.length,L.length?'<section class="vf"></section>':'<p class="vide">Aucun verset en favori.</p>',ouverts.has("versets"));
+ const panneau=el.querySelector("#versets"),retour=el.querySelector(".fermer-lecture");
+ retour.onclick=()=>{panneau.open=false;panneau.querySelector("summary").focus({preventScroll:true})};
+ panneau.ontoggle=()=>{if(panneau.open&&retour.offsetWidth)retour.focus({preventScroll:true})};
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&retour.offsetWidth&&!document.querySelector("dialog[open]"))retour.click();
+ },{signal});
  const commun=el.querySelector("#affichage");
  commun.hidden=!avecS&&!L.length;
  const zone=el.querySelector(".sfav");
@@ -202,7 +250,7 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-coeur]")){
   const L=get(),i=L.findIndex(f=>f.s===s&&f.v===v);
   if(i>=0)L.splice(i,1);
-  else L.unshift({s,v,a:fv.querySelector(".a").textContent,fr:fv.querySelector(".f").textContent,t:Date.now()});
+  else L.unshift({s,v,a:fv.querySelector(".a").dataset.complet||fv.querySelector(".a").textContent,fr:fv.querySelector(".f").dataset.complet||fv.querySelector(".f").textContent,t:Date.now()});
   try{localStorage.setItem("favoris",JSON.stringify(L))}catch{return}
   if(fv.classList.contains("jour"))localStorage.setItem("position-favoris-versets",JSON.stringify("jour"));
   aff();return;
