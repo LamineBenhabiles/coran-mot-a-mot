@@ -135,8 +135,9 @@
  function mots(html,echapper){
   let i=0;
   return html.map(m=>{
-   const txt=echapper(m);
-   return /\p{L}/u.test(m)?'<button type="button" class="mot-extrait" data-mot="'+i+++'">'+txt+'</button>':txt;
+   const txt=signesTexte(echapper(m));
+   const classe=lecture.estAllah(m)?" al":lecture.estRahman(m)?" rh":"";
+   return /\p{L}/u.test(m)?'<button type="button" class="mot-extrait'+classe+'" data-mot="'+i+++'">'+txt+'</button>':txt;
   });
  }
  function rythme(){

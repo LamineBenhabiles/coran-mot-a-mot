@@ -79,17 +79,14 @@
     ".arx{font-family:Amiri,serif;font-weight:400;color:var(--red);margin-inline-start:6px;letter-spacing:0;text-transform:none}nav.onglets a{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}nav.onglets a small{font:400 12px/1.3 Amiri,serif;opacity:.85}#rg .rond small{display:block;font:400 12px Amiri,serif;color:var(--mut)}#rg .lg span .arx{font-size:.95em}" +
     "nav.bar button,nav.bar a{white-space:nowrap}nav.onglets a{padding-left:5px!important;padding-right:5px!important}nav.onglets{justify-content:space-between}" +
     "html[data-theme=soir][data-partie]{--pt-f:#1d150e}html[data-theme=soir][data-partie=\"0\"]{--pt-b:#7d6a3e}html[data-theme=soir][data-partie=\"1\"]{--pt-b:#7a5560}html[data-theme=soir][data-partie=\"2\"]{--pt-b:#7a5f44}html[data-theme=soir][data-partie=\"3\"]{--pt-b:#5f6e60}html[data-theme=soir][data-partie=\"4\"]{--pt-b:#5a6676}" +
-    ":root[data-theme=soir] .page .ar,:root[data-theme=soir] #ar{font-size:calc(clamp(30px,8vw,42px) * var(--tx,1) * 1.15)!important;line-height:2.4}" +
     ":root[data-theme=soir] *,:root[data-theme=soir] *::before,:root[data-theme=soir] *::after{animation:none!important;transition:none!important}" +
     ":root[data-theme=soir] .coeurs,:root[data-theme=soir] #fete,:root[data-theme=soir] #gcoeur{display:none!important}" +
     ":root[data-theme=soir] .vj{box-shadow:none}:root[data-theme=soir] .vj .in{background:#2a1d10}:root[data-theme=soir] .vj .a,:root[data-theme=soir] .vj .f{color:#cdb68f}" +
-    ":root[data-theme=soir] #ar .w.al:not(.on),:root[data-theme=soir] #sheet .big.al{background-image:linear-gradient(170deg,#c9a65a,#d8bd7e,#b08a3e);filter:none}" +
-    ":root[data-theme=soir] #ar .w.rh{text-shadow:none;color:#c98f9c}" +
-    "/* thème Kaaba : noir de la kiswa, versets en or */:root[data-theme=kaaba]{color-scheme:dark;--bg:#000;--card:#0b0b0b;--ink:#efe3c2;--mut:#a8935f;--red:#d9b44a;--line:#5a4718;--or:#d9b44a;--pt-f:#0b0b0b;--hi:#2a2210}" +
+    ":root[data-theme=soir] #sheet .big.al{background-image:linear-gradient(170deg,#c9a65a,#d8bd7e,#b08a3e);filter:none}" +
+    "/* thème Kaaba : noir de la kiswa et ornements dorés */:root[data-theme=kaaba]{color-scheme:dark;--bg:#000;--card:#0b0b0b;--ink:#efe3c2;--mut:#a8935f;--red:#d9b44a;--line:#5a4718;--or:#d9b44a;--pt-f:#0b0b0b;--hi:#2a2210}" +
     ":root[data-theme=kaaba] body{background:#000}html[data-theme=kaaba][data-partie]{--pt-b:#8a6d2b;--pt-f:#0b0b0b}" +
     ":root[data-theme=kaaba] .page,:root[data-theme=kaaba] .part,:root[data-theme=kaaba] details.so,:root[data-theme=kaaba] .fv,:root[data-theme=kaaba] .jauge,:root[data-theme=kaaba] .choix button,:root[data-theme=kaaba] .carte .page,:root[data-theme=kaaba] .vs{background:linear-gradient(165deg,#151515,#030303);border-color:#6e5520;box-shadow:inset 0 1px 0 rgba(217,180,74,.18),0 12px 30px -16px rgba(217,180,74,.25)}" +
     ":root[data-theme=kaaba] h1,:root[data-theme=kaaba] h2{color:#e8cf86}" +
-    ":root[data-theme=kaaba] :is(#ar,.vs .a,.fv .a,.vj .a,.carte .a,.page .ar){color:#e2c063;text-shadow:0 0 10px rgba(226,192,99,.25)}" +
     "#kenzy[aria-pressed=true]{border-color:#ff4d55;background:linear-gradient(160deg,#ff4d55,#a3121b);color:#fff;font-weight:600;box-shadow:0 0 16px rgba(255,60,70,.5)}#kenzy[aria-pressed=true]::after{content:\" ✓\"}" +
     ".cc{flex-wrap:wrap}" +
     "html.sans-reperes .jz{display:none}" +
@@ -243,6 +240,36 @@
     ${racine} #felic.fsour :is(.etoile-fin,.arx,.fois-fin,.bilan-fin,.avance-fin,.liens-fin button,.priere){color:var(--lumiere);border-color:color-mix(in srgb,var(--lumiere) 55%,transparent)}
     ${racine} #felic.fsour .suite-fin{background:var(--lumiere);color:var(--fond1)}
     ${racine} #felic.fsour .piste div{background:var(--lumiere)}
+  `;
+  // Lecture confortable. Le découpage doit mesurer la même police que la carte.
+  css.textContent += `
+    :root{
+      --verset-nom:light-dark(#795000,#ffd166);
+      --verset-pause:light-dark(#11664c,#78c6a3);
+      --verset-taille:calc(clamp(32px,8.6vw,44px) * var(--tx,1))
+    }
+    :root[data-theme=kaaba]{--c-allah:#ffd166;--c-signe:#78c6a3}
+    :root[data-theme=kaaba] :is(#ar,.vs .a,.fv .a,.vj .a,.carte .va,.page .ar){color:#f5ebd0}
+    :root[data-theme=kaaba] #ar .end{color:#c9a64b}
+    html:root[data-theme=kaaba] .carte.nom:not(.sajda) .page{
+      background:linear-gradient(155deg,#262a2e,#111315 50%,#1d2023)!important
+    }
+    html:root :is(#ar,#mesure-ar){
+      font-size:var(--verset-taille)!important;line-height:2.38;word-spacing:.045em
+    }
+    html:root[data-theme=soir] :is(#ar,#mesure-ar){font-size:calc(clamp(30px,8vw,42px) * var(--tx,1) * 1.15)!important;line-height:2.4}
+    html:root :is(.vs,.fv,.carte) :is(.contenu-biface>.a,.va){line-height:2.26;word-spacing:.045em}
+    html:root .parcours-cartes .contenu-biface>.a{font-size:var(--verset-taille)!important}
+    @media(max-height:520px){
+      html:root .parcours-cartes .contenu-biface>.a{font-size:calc(24px * var(--tx,1))!important;line-height:2}
+    }
+    html:not(.sans-couleurs) #ar .w:is(.al,.rh,.c-allah),
+    html:not(.sans-couleurs) .contenu-biface .a :is(.al,.rh){color:var(--verset-nom)}
+    html:not(.sans-couleurs) :is(#ar,.contenu-biface) .sg{color:var(--verset-pause)}
+    html.sans-couleurs .contenu-biface .sg{color:inherit}
+    html #ar .w.on,.contenu-biface .mot-extrait:is(:active,:focus-visible){
+      background:color-mix(in srgb,var(--verset-nom) 17%,transparent)
+    }
   `;
   document.head.appendChild(css);
 
@@ -718,7 +745,10 @@
     compterClicMot();
     memoriserMot(num,verset,index,arabe,fr);
   }
+  function estAllah(t) { return /^[وفبتأك]{0,2}(الله|لله)م?$/.test(t.replace(/[^\u0621-\u063A\u0641-\u064A\u0671]/g, "").replace(/\u0671/g, "ا")); }
+  function estRahman(t) { return t.replace(/[^ء-غف-يٱ]/g, "").slice(-4) === "رحمن"; }
   self.lecture = {
+    estAllah,estRahman,
     consulterMot,
     khatm: khatm, boutonKhatm: boutonKhatm, attestationKhatm: attestationKhatm, apercuAttestation,
     classement, motsParSourate, rubHizb, anneau,

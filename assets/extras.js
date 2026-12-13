@@ -119,20 +119,17 @@
     c.appendChild(o);
   }
 
-  // Ar-Raḥmân : le mot garde une lueur rose, et à l'arrivée sur le verset quelques cœurs montent
+  // Ar-Raḥmân : à l'arrivée sur le verset quelques cœurs montent
   // Le mot Allah (الله, لله, بالله, والله, تالله, اللهم…) : en or, reflet fixe
-  function estAllah(t) { return /^[وفبتأك]{0,2}(الله|لله)م?$/.test(t.replace(/[^\u0621-\u063A\u0641-\u064A\u0671]/g, "").replace(/\u0671/g, "ا")); }
-  function estRahman(t) { return t.replace(/[^ء-غف-يٱ]/g, "").slice(-4) === "رحمن"; }
+  const {estAllah,estRahman}=lecture;
   (function () {
     var st = document.createElement("style");
-    st.textContent = "#ar .w.rh{text-shadow:0 0 14px #ff7aa8,0 0 4px #ff9ec0;color:light-dark(#c2185b,#ff9ec0)}" +
-      ":root[data-theme=kenzy] #ar .w.rh{color:#ff8fb3}" +
-      ".coeurs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6;border-radius:inherit}" +
+    st.textContent = ".coeurs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6;border-radius:inherit}" +
       ".coeurs i{position:absolute;bottom:-30px;font-style:normal;color:#ff6f9f;text-shadow:0 0 8px #ffb3cd;opacity:0;animation:cMonte 2.2s ease-out forwards}" +
       "@keyframes cMonte{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.95}100%{transform:translateY(-62vh) translateX(var(--dx)) scale(1.1);opacity:0}}" +
       "@media (prefers-reduced-motion:reduce){.coeurs{display:none}}" +
-      "#ar .w.al:not(.on),#sheet .big.al{background:linear-gradient(170deg,light-dark(#7a5806,#f3d77a) 10%,light-dark(#c99a1c,#fff3c4) 45%,light-dark(#8a6a10,#d4af37) 80%);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 2px light-dark(rgba(201,154,28,.35),rgba(247,224,138,.45)))}" +
-      ":root[data-theme=kenzy] #ar .w.al:not(.on),:root[data-theme=kenzy] #sheet .big.al{background-image:linear-gradient(170deg,#f3d77a 10%,#fff3c4 45%,#e0b83e 80%)}" +
+      "#sheet .big.al{background:linear-gradient(170deg,light-dark(#7a5806,#f3d77a) 10%,light-dark(#c99a1c,#fff3c4) 45%,light-dark(#8a6a10,#d4af37) 80%);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 2px light-dark(rgba(201,154,28,.35),rgba(247,224,138,.45)))}" +
+      ":root[data-theme=kenzy] #sheet .big.al{background-image:linear-gradient(170deg,#f3d77a 10%,#fff3c4 45%,#e0b83e 80%)}" +
       "#sheet:has(.big.al) .tag{background:linear-gradient(135deg,#8a6a10,#d4af37,#b8860b)!important}";
     document.head.appendChild(st);
     var go2 = function () { var ar = document.getElementById("ar"); if (!ar) return;
@@ -145,11 +142,11 @@
   function rahman() {
     var x = verset(), c = document.getElementById("page");
     if (!c || !x || !x.w.some(function (w) { return estRahman(w.a); })) return;
-    var z = document.createElement("div"); z.className = "coeurs";
-    for (var k = 0; k < 12; k++) {
+    var z = document.createElement("div"); z.className = "coeurs"; z.setAttribute("aria-hidden","true");
+    for (var k = 0; k < 6; k++) {
       var i = document.createElement("i"); i.textContent = "♥";
-      i.style.left = (8 + Math.random() * 84) + "%"; i.style.fontSize = (14 + Math.random() * 16) + "px";
-      i.style.animationDelay = (Math.random() * .9) + "s"; i.style.setProperty("--dx", (Math.random() * 60 - 30) + "px");
+      i.style[k % 2 ? "right" : "left"] = "2px"; i.style.fontSize = "12px";
+      i.style.animationDelay = (k * .18) + "s"; i.style.setProperty("--dx", "0px");
       z.appendChild(i);
     }
     c.appendChild(z); setTimeout(function () { z.remove(); }, 3400);
