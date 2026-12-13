@@ -10,6 +10,7 @@
  }
   // perspective d'un verset (icône lampe) : contenu dans perspective.js
   if (!self.PERSPECTIVE) { var sp = document.createElement("script"); sp.src = new URL("perspective.js", document.currentScript.src).href; sp.onload = function () { majLampe(); }; document.head.append(sp); }
+  document.addEventListener("perspective-pret", function () { majLampe(); });
   var S = 0, V = 0;
   self.LU = function (v) { try { return !!S && lecture.lu(S, v); } catch (e) { return false; } };
   // mesure réelle : le morceau d'arabe tient-il sur la carte sans descendre ?
