@@ -155,8 +155,19 @@
   const libelle = (fr,ar) => document.documentElement.dataset.langue==="ar" ? ar : fr;
   const styleGuide=document.createElement("style");
   styleGuide.textContent=`
-    #aide-lecture{display:inline-grid;place-items:center;vertical-align:middle;width:42px;height:42px;padding:0;margin:0 0 0 6px;color:var(--red);border:1px solid var(--line);border-radius:50%;background:var(--card);font:600 19px Literata,serif;cursor:pointer}
-    body.dec #aide-lecture{display:none}
+    #aide-lecture{position:absolute;bottom:12px;left:62px;z-index:3;display:grid;place-items:center;width:42px;height:42px;padding:0;margin:0;color:var(--red);border:1px solid var(--line);border-radius:50%;background:var(--card);font:600 19px Literata,serif;cursor:pointer}
+    @media(max-width:350px){
+      #page{--pas-action:calc((100% - 12px) / 6)}
+      #page :is(#retourner-verset,#aide-lecture,#auto-lecture,#son,#partage,#coeur){
+        width:min(42px,calc(var(--pas-action) - 4px));aspect-ratio:1;height:auto;bottom:12px
+      }
+      #page #retourner-verset{left:8px}
+      #page #aide-lecture{left:calc(8px + var(--pas-action))}
+      #page #coeur{right:8px}
+      #page #partage{right:calc(8px + var(--pas-action))}
+      #page #son{right:calc(8px + 2 * var(--pas-action))}
+      #page #auto-lecture{right:calc(8px + 3 * var(--pas-action))}
+    }
     #ligne button.cz{cursor:pointer;direction:ltr;color:var(--red);font-family:Literata,serif}
     #ligne .cz span{display:flex;align-items:center;gap:4px}
     #ligne .cz .anneau{width:16px;height:16px;margin:0}
@@ -579,9 +590,8 @@
     aide.type="button";aide.id="aide-lecture";aide.textContent=libelle("?","؟");
     aide.setAttribute("aria-label",libelle("Légende du tajwîd et des couleurs","دليل التجويد والألوان"));
     aide.setAttribute("aria-haspopup","dialog");
-    aide.onclick=()=>guide(false);
-    const accueil=document.querySelector("body>a.home:not(.dlink)");
-    if(accueil)accueil.after(aide);else document.body.prepend(aide);
+    aide.onclick=e=>{e.stopPropagation();guide(false)};
+    c.appendChild(aide);
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
     // toucher l'étiquette سورة = retour à toutes les sourates (voulu par Lamine) ; les autres étiquettes font comme un toucher sur la carte (sur iPhone, sans cela, il pouvait « glisser » vers le lien « Toutes les sourates » juste au-dessus)
     lg.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (e.target.closest(".cz")) { guide(true); return; } if (e.target.closest(".so")) { location.href = "../"; return; } var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
