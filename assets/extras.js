@@ -151,6 +151,124 @@
     }
     c.appendChild(z); setTimeout(function () { z.remove(); }, 3400);
   }
+  // Aide et sommaire du lecteur, sans quitter le verset.
+  const libelle = (fr,ar) => document.documentElement.dataset.langue==="ar" ? ar : fr;
+  const styleGuide=document.createElement("style");
+  styleGuide.textContent=`
+    #aide-lecture{display:inline-grid;place-items:center;vertical-align:middle;width:42px;height:42px;padding:0;margin:0 0 0 6px;color:var(--red);border:1px solid var(--line);border-radius:50%;background:var(--card);font:600 19px Literata,serif;cursor:pointer}
+    body.dec #aide-lecture{display:none}
+    #ligne button.cz{cursor:pointer;direction:ltr;color:var(--red);font-family:Literata,serif}
+    #ligne .cz span{display:flex;align-items:center;gap:4px}
+    #ligne .cz .anneau{width:16px;height:16px;margin:0}
+    #ligne .cz b{font-size:13px}
+    #ligne .cz small{margin-top:4px;color:var(--ink);font-size:11px}
+    @media(max-width:380px){
+      #ligne .tg{padding-inline:4px;min-width:38px}
+      #ligne .tg.so b{font-size:18px}
+      #ligne .cz b{font-size:12px}
+      #ligne .cz span{gap:2px}
+    }
+    @media(max-width:350px){
+      body>a.home.retour-acc{margin-left:5px;padding-inline:7px}
+      body>a.dlink{padding-inline:5px;font-size:12px}
+      #ligne{left:6px;right:6px;gap:3px}
+      #ligne .tg{padding-inline:2px;min-width:35px}
+    }
+    html:has(#guide-lecture[open]){overflow:hidden}
+    #guide-lecture{position:fixed;inset:auto 0 0;margin:0 auto;padding:0 18px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;width:min(100%,580px);max-width:100%;max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);font:15px/1.6 Literata,Georgia,serif}
+    #guide-lecture::backdrop{background:#0009}
+    #guide-lecture .entete-retour{position:sticky;top:0;background:var(--card);padding:14px 0;z-index:1;border-bottom:1px solid var(--line)}
+    #guide-lecture h3{font-size:16px;color:var(--red);margin:16px 0 6px}
+    #guide-lecture p{font-size:14px;margin:10px 0}
+    #guide-lecture .repere{display:flex;align-items:center;gap:12px;padding:5px 0}
+    #guide-lecture .repere>span{display:grid;place-items:center;white-space:nowrap;flex:none;width:48px;font:26px/1.55 Amiri,serif;color:var(--verset-pause)}
+    #guide-lecture .repere i.puce{width:14px;height:14px;border-radius:50%;background:currentColor}
+    #guide-lecture .repere i.trait{width:20px;border-bottom:2px solid currentColor}
+    #guide-lecture .section-lecture{display:block;width:100%;text-align:start;cursor:pointer;padding:12px;margin-top:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font:inherit;color:inherit}
+    #guide-lecture .section-lecture[aria-current]{border-color:var(--red);background:var(--hi)}
+    #guide-lecture .section-lecture small{display:flex;justify-content:space-between;gap:6px;align-items:center;color:var(--red);margin-bottom:6px}
+    #guide-lecture .section-lecture bdi{display:block;text-align:right;color:var(--red);font:21px/1.6 Amiri,serif}
+    #guide-lecture:lang(ar){font:20px/1.5 Amiri,serif}
+  `;
+  document.head.append(styleGuide);
+  function guide(parties){
+    if(document.getElementById("guide-lecture"))return;
+    const d=document.createElement("dialog");
+    d.id="guide-lecture";
+    d.setAttribute("aria-labelledby","guide-titre");
+    d.lang=libelle("fr","ar");
+    d.dir=libelle("ltr","rtl");
+    const ajouter=(parent,type,texte,classe)=>{
+      const el=document.createElement(type);
+      if(classe)el.className=classe;
+      if(texte)el.textContent=texte;
+      parent.append(el);
+      return el;
+    };
+    const tete=ajouter(d,"div","","entete-retour");
+    const retour=lecture.retour(ajouter(tete,"button"));
+    retour.onclick=()=>d.close();
+    ajouter(tete,"strong",parties?libelle("Parties de la sourate","مقاطع السورة"):libelle("Légende du tajwîd","دليل التجويد")).id="guide-titre";
+    if(parties){
+      const progression=lecture.coeurs(S);
+      ajouter(d,"p",libelle("Parties lues en entier","المقاطع المكتملة")+" · "+progression.k+" / "+progression.t);
+      const portions=self.PARTIESV?.[S]||[[1,D.length,"",""]];
+      portions.forEach(([a,b,fr,ar],index)=>{
+        let lus=0;
+        for(let v=a;v<=b;v++)if(lecture.lu(S,v))lus++;
+        const total=b-a+1, ici=V>=a&&V<=b;
+        const bouton=ajouter(d,"button","","section-lecture");
+        if(ici)bouton.setAttribute("aria-current","true");
+        const ligne=ajouter(bouton,"small");
+        const plage=a===b?libelle("Verset ","الآية ")+a:libelle("Versets ","الآيات ")+"\u2066"+a+"–"+b+"\u2069";
+        ajouter(ligne,"span",(index+1)+" · "+plage);
+        ajouter(ligne,"span",(ici?libelle("Ici · ","هنا · "):"")+(lus===total?"✓ ":"")+lus+"/"+total).dir="ltr";
+        if(fr)ajouter(bouton,"span",fr,"frx");
+        if(ar)ajouter(bouton,"bdi",ar,"arx").dir="rtl";
+        bouton.onclick=()=>{d.close();go(a-1)};
+      });
+    }else{
+      function repere(symbole,fr,ar,couleur){
+        const ligne=ajouter(d,"div","","repere");
+        const icone=ajouter(ligne,"span",symbole);
+        icone.dir="rtl";
+        if(couleur){
+          icone.style.color="var(--"+couleur+")";
+          ajouter(icone,"i","",couleur==="c-ordre"?"trait":"puce");
+        }
+        ajouter(ligne,"div",libelle(fr,ar));
+        return icone;
+      }
+      ajouter(d,"h3",libelle("Signes de pause","علامات الوقف"));
+      repere("ج","Tu peux t’arrêter ou continuer.","يجوز الوقف أو الوصل.");
+      repere("م","Au-dessus de la ligne, marque un arrêt pour préserver le sens.","علامة الوقف اللازم فوق السطر.");
+      repere("لا","Poursuis la lecture sans t’arrêter ici.","لا تقف هنا.");
+      repere("صلى","Il est préférable de continuer.","الوصل أولى.");
+      repere("قلى","Il est préférable de s’arrêter.","الوقف أولى.");
+      repere("∴","Deux signes rapprochés permettent une pause à l’un ou à l’autre, jamais aux deux.","يجوز الوقف عند إحدى العلامتين دون الأخرى.");
+      ajouter(d,"h3",libelle("Prononciation et repères","النطق والعلامات"));
+      repere("نۢ ب","Le petit م associé au nûn ou au tanwîn devant ب indique l’iqlâb. Prononce un son m nasal, sans faire de pause.","الميم الصغيرة مع النون الساكنة أو التنوين قبل الباء تدل على الإقلاب مع الغنة.");
+      repere("س","Comme signe de sakta, il indique une brève pause sans reprendre ton souffle.","علامة السكتة القصيرة من غير تنفس.");
+      repere("۞","Début d’un quart de ḥizb.","بداية ربع حزب.");
+      repere("","Verset de prosternation.","آية سجدة.").innerHTML='<i class="mihrab"></i>';
+      ajouter(d,"h3",libelle("Couleurs du lecteur","ألوان القراءة"));
+      ajouter(d,"p",libelle("Les couleurs des mots indiquent leur thème. Les signes de récitation ont leur propre couleur.","تدل ألوان الكلمات على معانيها، ولعلامات التلاوة لون خاص."));
+      if(document.documentElement.classList.contains("sans-couleurs"))ajouter(d,"p",libelle("Les couleurs sont désactivées dans tes paramètres.","الألوان معطلة في إعداداتك."));
+      repere("","Signes de lecture","علامات التلاوة","verset-pause");
+      const noms={allah:"أسماء الله",personne:"نبي أو شخص مذكور",paradis:"الجنة والثواب",enfer:"النار والعقاب",jour:"اليوم الآخر",ordre:"أمر الله"};
+      for(const [cle,item] of Object.entries(COULEURS)){
+        repere("",item.nom,noms[cle],cle==="allah"?"verset-nom":item.var.slice(2));
+      }
+    }
+    d.onkeydown=e=>e.stopPropagation();
+    d.onclick=e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()};
+    d.onclose=()=>d.remove();
+    document.body.append(d);
+    d.showModal();
+    const actif=d.querySelector("[aria-current]");
+    if(actif)d.scrollTop=Math.max(0,actif.offsetTop-tete.offsetHeight-10);
+  }
+
   // ligne du haut (de droite à gauche) : ḥizb, juz’, sourate, verset
   var NOM = null;
   function ligne() {
@@ -165,7 +283,9 @@
     } catch (e) {}
     h += '<span class="tg so" lang="ar" dir="rtl" title="Sourate ' + S + '"><i>سورة ' + S + '</i><b>' + NOM + '</b></span>';
     h += '<span class="tg vs"><i>آية' + (part ? " · " + part : "") + '</i><b>' + V + '</b></span>';
-    try { var cz = lecture.coeurs(S); h += '<span class="tg cz" title="' + cz.k + ' / ' + cz.t + ' parties lues">' + lecture.anneau(cz.k,cz.t) + '<b>' + cz.k + '/' + cz.t + '</b></span>'; } catch (e) {}
+    const cz=lecture.coeurs(S);
+    const nomCompteur=libelle("Voir les parties de la sourate. Parties lues en entier","عرض مقاطع السورة. المقاطع المكتملة");
+    h+=`<button type="button" class="tg cz" aria-haspopup="dialog" aria-label="${nomCompteur} · ${cz.k} / ${cz.t}"><span>${lecture.anneau(cz.k,cz.t)}<b>${cz.k}/${cz.t}</b></span><small>${libelle("Parties","المقاطع")}</small></button>`;
     L.innerHTML = h;
   }
 
@@ -317,7 +437,7 @@
     const flip = document.getElementById("flip");
     const traduction = () => flip?.classList.contains("inv") === true;
     const bloque = () => traduction() || document.hidden || document.body.classList.contains("dec") ||
-      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#classer,#son[aria-pressed=true]");
+      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#guide-lecture,#classer,#son[aria-pressed=true]");
     function programmer() {
       clearTimeout(minuterie);
       mesurer();
@@ -365,7 +485,7 @@
     new MutationObserver(changements => {
       for (const changement of changements) {
         const elements = [...changement.addedNodes, ...changement.removedNodes];
-        if (elements.some(element => element.matches?.("#felic,#sajda,#bravo,#classer"))) {
+        if (elements.some(element => element.matches?.("#felic,#sajda,#bravo,#guide-lecture,#classer"))) {
           programmer();
           break;
         }
@@ -455,9 +575,16 @@
     var proxy = { setAttribute: function (k, v) { sn.setAttribute(k, v); sn.innerHTML = String(v) === "true" ? IC.on : IC.off; }, set textContent(x) {} };
     sn.addEventListener("click", function (e) { e.stopPropagation(); if (self.lecture && S) lecture.ecouter(S, V, proxy); });
     c.appendChild(sn);
+    const aide=document.createElement("button");
+    aide.type="button";aide.id="aide-lecture";aide.textContent=libelle("?","؟");
+    aide.setAttribute("aria-label",libelle("Légende du tajwîd et des couleurs","دليل التجويد والألوان"));
+    aide.setAttribute("aria-haspopup","dialog");
+    aide.onclick=()=>guide(false);
+    const accueil=document.querySelector("body>a.home:not(.dlink)");
+    if(accueil)accueil.after(aide);else document.body.prepend(aide);
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
     // toucher l'étiquette سورة = retour à toutes les sourates (voulu par Lamine) ; les autres étiquettes font comme un toucher sur la carte (sur iPhone, sans cela, il pouvait « glisser » vers le lien « Toutes les sourates » juste au-dessus)
-    lg.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (e.target.closest(".so")) { location.href = "../"; return; } var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
+    lg.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (e.target.closest(".cz")) { guide(true); return; } if (e.target.closest(".so")) { location.href = "../"; return; } var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
     // si un morceau sans signe d'arrêt ne tient pas, on réduit un peu l'arabe (jamais sous 22 px) plutôt que de faire descendre
     var arE = document.getElementById("ar"), navE = document.querySelector("nav.bar"), ajuste = false;
     var ajuster = function () {
