@@ -168,6 +168,10 @@
       #page #son{right:calc(8px + 2 * var(--pas-action))}
       #page #auto-lecture{right:calc(8px + 3 * var(--pas-action))}
     }
+    body:not(.dec)>a.home:is([href="../"],.dlink){display:none!important}
+    #ligne .tg.so{color:var(--red);text-decoration:none;touch-action:manipulation}
+    #ligne .tg.so i{display:flex;align-items:center;gap:4px;white-space:nowrap}
+    #ligne .tg.so svg{color:var(--red);width:14px;height:14px}
     #ligne button.cz{cursor:pointer;direction:ltr;color:var(--red);font-family:Literata,serif}
     #ligne .cz span{display:flex;align-items:center;gap:4px}
     #ligne .cz .anneau{width:16px;height:16px;margin:0}
@@ -181,7 +185,7 @@
     }
     @media(max-width:350px){
       body>a.home.retour-acc{margin-left:5px;padding-inline:7px}
-      body>a.dlink{padding-inline:5px;font-size:12px}
+
       #ligne{left:6px;right:6px;gap:3px}
       #ligne .tg{padding-inline:2px;min-width:35px}
     }
@@ -236,7 +240,10 @@
       h += '<span class="tg rp' + (dj ? " deb" : "") + '" title="Juz’ ' + p.j + '"><i>جزء</i><b>' + p.j + '</b></span>';
       h += '<span class="tg rp' + (dh ? " deb" : "") + '" title="Ḥizb ' + p.h + '"><i>حزب</i><b>' + p.h + '</b>' + (p.q ? '<s style="--q:' + p.q * 25 + '%"></s>' : "") + '</span>';
     } catch (e) {}
-    h += '<span class="tg so" lang="ar" dir="rtl" title="Sourate ' + S + '"><i>سورة ' + S + '</i><b>' + NOM + '</b></span>';
+    const accueil=libelle("Accueil","الرئيسية");
+    h += `<a class="tg so" href="../" dir="rtl" title="${accueil}" aria-label="${accueil} · ${NOM}">
+      <i lang="ar">سورة ${S}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg></i>
+      <b lang="ar">${NOM}</b></a>`;
     h += '<span class="tg vs"><i>آية' + (part ? " · " + part : "") + '</i><b>' + V + '</b></span>';
     const cz=lecture.coeurs(S);
     const nomCompteur=libelle("Voir les parties de la sourate. Parties lues en entier","عرض مقاطع السورة. المقاطع المكتملة");
@@ -538,7 +545,7 @@
     c.appendChild(aide);
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
     // toucher l'étiquette سورة = retour à toutes les sourates (voulu par Lamine) ; les autres étiquettes font comme un toucher sur la carte (sur iPhone, sans cela, il pouvait « glisser » vers le lien « Toutes les sourates » juste au-dessus)
-    lg.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (e.target.closest(".cz")) { guide(true); return; } if (e.target.closest(".so")) { location.href = "../"; return; } var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
+    lg.addEventListener("click", function (e) { e.stopPropagation(); if(e.target.closest(".so"))return; e.preventDefault(); if (e.target.closest(".cz")) { guide(true); return; }  var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
     // si un morceau sans signe d'arrêt ne tient pas, on réduit un peu l'arabe (jamais sous 22 px) plutôt que de faire descendre
     var arE = document.getElementById("ar"), navE = document.querySelector("nav.bar"), ajuste = false;
     var ajuster = function () {
