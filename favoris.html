@@ -94,6 +94,15 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 #vues button{min-width:0;padding:0 2px;font-size:clamp(12px,3.45vw,14px)}
 
 #vues .arn{font:19px Amiri,serif}
+#vues.avec-affichage{grid-template-columns:1fr 1.1fr 1.32fr 40px}
+#vues #affichage{color:var(--red);background:var(--bg);border:1px solid var(--line);padding:0}
+#affichage svg{display:block;margin:auto;width:21px;height:21px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#affichage[data-vue-active="liste"] .icone-liste,#affichage[data-vue-active="dossiers"] .icone-dossiers{display:none}
+#tri-favoris:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+#tri-favoris label{font-size:14px;color:var(--mut)}
+#tri-favoris select{color:var(--red);background:var(--card);border:1px solid var(--line);border-radius:12px;font:600 14px Literata,serif;padding:6px 10px;min-height:42px;max-width:100%}
+#vues button:focus-visible,#tri-favoris select:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+@media(max-width:355px){#vues.avec-affichage button{font-size:11px;padding:0}#vues.avec-affichage .arn{font-size:16px}}
 #versets{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:5px;height:max(335px,calc(100dvh - 205px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 #versets .parcours-bar{grid-row:3;margin:0;justify-content:center}
 #versets .vf.parcours-cartes{grid-row:2;min-height:0;touch-action:pinch-zoom}
@@ -140,7 +149,12 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 <button data-vue="versets"><span class="frx">Versets</span><span class="arn">الآيات</span></button>
 <button data-vue="sourates"><span class="frx">Sourates</span><span class="arn">السور</span></button>
 <button data-vue="collections"><span class="frx">Collections</span><span class="arn">المجموعات</span></button>
+<button id="affichage" type="button" aria-controls="liste" hidden>
+<svg class="icone-liste" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+<svg class="icone-dossiers" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z M2 10h20"/></svg>
+</button>
 </div>
+<div id="tri-favoris" hidden><label for="ordre-favoris"></label><select id="ordre-favoris" aria-controls="liste"></select></div>
 <div id="liste"></div>
 </main>
 <script src="sourates.js"></script>
@@ -211,9 +225,56 @@ document.getElementById("vues").onclick=e=>{
 addEventListener("hashchange",()=>{selection=null;aff()});
 document.addEventListener("classement-modifie",()=>{if(vue()==="collections")aff()});
 const ouverts=new Set(lecture.reprisePage?.ouverts||[]);
+const affichage=document.getElementById("affichage"),triFavoris=document.getElementById("tri-favoris"),ordre=document.getElementById("ordre-favoris");
+const cleVue="favoris-sourates-vue",cleTri="favoris-sourates-tri";
+function preference(cle,valeur){try{return localStorage.getItem(cle)===valeur}catch{return false}}
+function memoriser(cle,valeur){try{localStorage.setItem(cle,valeur)}catch{}}
+let enListe=preference(cleVue,"liste");
+triFavoris.querySelector("label").textContent=lib("Trier par","ترتيب حسب");
+ordre.add(new Option(lib("Numéro de sourate","رقم السورة"),"numero"));
+ordre.add(new Option(lib("Avancement ↓","نسبة القراءة ↓"),"avancement"));
+if(preference(cleTri,"avancement"))ordre.value="avancement";
+affichage.onclick=()=>{
+ enListe=!enListe;
+ memoriser(cleVue,enListe?"liste":"dossiers");
+ aff();
+};
+ordre.onchange=()=>{memoriser(cleTri,ordre.value);aff()};
+function reglerVue(surSourates){
+ affichage.hidden=!surSourates;
+ document.getElementById("vues").classList.toggle("avec-affichage",surSourates);
+ affichage.dataset.vueActive=enListe?"liste":"dossiers";
+ affichage.title=enListe?lib("Vue Dossiers","عرض المجلدات"):lib("Vue Liste","عرض القائمة");
+ affichage.setAttribute("aria-label",affichage.title);
+ triFavoris.hidden=!surSourates||!enListe||!getS().length;
+}
+function dessinerSourates(zone,items){
+ zone.insertAdjacentHTML("beforeend",items.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join(""));
+ badges(zone);
+}
 function sourates(signal){
  const lectures=lecture.lectures(),total=n=>Number(lectures[n]?.c)||0;
  const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>total(b)-total(a)||a-b);
+ if(enListe){
+  if(!S.length){
+   const note=document.createElement("p");note.className="note";
+   note.textContent=lib("Ajoute une sourate avec son étoile.","أضف سورة بالضغط على النجمة.");
+   el.append(note);return;
+  }
+  if(ordre.value==="avancement"){
+   // Proportion exacte de versets lus dans la lecture en cours.
+   const progression=new Map(S.map(n=>{
+    let lus=0;
+    for(let v=1;v<=P[n].versets;v++)if(lecture.lu(n,v))lus++;
+    return [n,lus/P[n].versets];
+   }));
+   S.sort((a,b)=>progression.get(b)-progression.get(a)||a-b);
+  }else S.sort((a,b)=>a-b);
+  const zone=document.createElement("div");
+  zone.className="sfav";el.append(zone);
+  dessinerSourates(zone,S);
+  return;
+ }
  const groupes=[[],[],[]];
  for(const n of S){
   let enCours=false;
@@ -240,9 +301,7 @@ function sourates(signal){
   }
   const zone=document.createElement("div");
   zone.className="sfav";bloc.append(zone);
-  Parcours.parcours(zone,{modeFixe:"liste",nom:"favoris-sourates",items,identifiant:n=>n,signal,dessiner:groupe=>{
-   zone.insertAdjacentHTML("beforeend",groupe.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join(""));badges(zone);
-  }});
+  Parcours.parcours(zone,{modeFixe:"liste",nom:"favoris-sourates",items,identifiant:n=>n,signal,dessiner:groupe=>dessinerSourates(zone,groupe)});
  });
 }
 function collections(data){
@@ -262,7 +321,8 @@ function collections(data){
 function aff(){
  cycle?.abort();cycle=new AbortController();
  const signal=cycle.signal,onglet=vue();
- for(const b of document.querySelectorAll("#vues button"))b.setAttribute("aria-pressed",b.dataset.vue===onglet);
+ reglerVue(onglet==="sourates");
+ for(const b of document.querySelectorAll("#vues [data-vue]"))b.setAttribute("aria-pressed",b.dataset.vue===onglet);
  el.replaceChildren();
  if(onglet==="sourates")return sourates(signal);
  const favoris=get(),A=auj();
