@@ -53,7 +53,7 @@
     "#ligne .tg.so{order:-2}#ligne .tg.vs{order:-1}#ligne .tg.so b{line-height:1.3}#ligne .tg.cz b{direction:ltr;font-size:15px}#ligne .tg.cz .anneau{margin-bottom:3px}#ligne .tg{padding-inline:clamp(4px,1.6vw,10px)}" +
     "#ligne .tg.deb{outline:2px solid var(--red);outline-offset:1px}" +
     "#ligne .tg s{position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--red) 60%,transparent);background:conic-gradient(var(--red) var(--q),var(--card) 0)}" +
-    "html.sans-reperes #ligne .rp{display:none}" +
+
     ".flip:not(.inv) .face:not(.dos),.flip.inv .face.dos{min-height:var(--hc,0px);justify-content:center}" +
     "#coeur{position:absolute;bottom:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
     "#ecoute{display:none!important}#son,#auto-lecture{position:absolute;bottom:12px;right:112px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#auto-lecture{right:162px;font-size:18px;line-height:1;color:var(--red)}#son[aria-pressed=true]{color:var(--card);background:var(--red);border-color:var(--red)}" +
@@ -169,7 +169,12 @@
       #page #auto-lecture{right:calc(8px + 3 * var(--pas-action))}
     }
     body:not(.dec)>a.home{display:none!important}
-    #ligne .tg.maison{order:2;margin-inline-start:auto;flex:none;width:50px;padding:0;color:var(--red);touch-action:manipulation}
+    #ligne .tg.maison{order:-3;flex:none;width:50px;padding:0;color:var(--red);touch-action:manipulation}
+    #ligne .tg.vs{cursor:pointer;min-width:54px;font-family:inherit}
+    #ligne .vs i::after{content:"";display:inline-block;margin-inline-start:5px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+    #ligne .vs[aria-expanded=true] i::after{transform:rotate(225deg)}
+    #infos-verset:not([hidden]){position:absolute;top:calc(100% + 8px);right:0;display:flex;gap:8px;background:var(--card);padding:10px;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #0006;cursor:default}
+    #ligne #infos-verset .rp{display:inline-flex;min-width:54px}
     #ligne .maison svg{width:23px;height:23px}
     #ligne .tg.so i{white-space:nowrap}
     @media(max-width:465px){
@@ -251,14 +256,18 @@
       h += '<span class="tg rp' + (dj ? " deb" : "") + '" title="Juz’ ' + p.j + '"><i>جزء</i><b>' + p.j + '</b></span>';
       h += '<span class="tg rp' + (dh ? " deb" : "") + '" title="Ḥizb ' + p.h + '"><i>حزب</i><b>' + p.h + '</b>' + (p.q ? '<s style="--q:' + p.q * 25 + '%"></s>' : "") + '</span>';
     } catch (e) {}
+    const reperes=h;
+    h="";
     const accueil=libelle("Accueil","الرئيسية");
     h += `<span class="tg so" lang="ar" dir="rtl"><i>سورة ${S}</i><b>${NOM}</b></span>
       <a class="tg maison" href="../" title="${accueil}" aria-label="${accueil}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg></a>`;
-    h += '<span class="tg vs"><i>آية' + (part ? " · " + part : "") + '</i><b>' + V + '</b></span>';
+    const info=libelle("Verset "+V+" · Juz’, Ḥizb et parties","الآية "+V+" · الجزء والحزب والمقاطع");
+    h += `<button type="button" class="tg vs" aria-label="${info}" aria-controls="infos-verset" aria-expanded="false"><i>آية${part?" · "+part:""}</i><b>${V}</b></button>
+      <div id="infos-verset" hidden>${reperes}`;
     const cz=lecture.coeurs(S);
     const nomCompteur=libelle("Voir les parties de la sourate. Parties lues en entier","عرض مقاطع السورة. المقاطع المكتملة");
     h+=`<button type="button" class="tg cz" aria-haspopup="dialog" aria-label="${nomCompteur} · ${cz.k} / ${cz.t}"><span>${lecture.anneau(cz.k,cz.t)}<b>${cz.k}/${cz.t}</b></span><small>${libelle("Parties","المقاطع")}</small></button>`;
-    L.innerHTML = h;
+    L.innerHTML = h+"</div>";
   }
 
   // ---- partager le verset (image : arabe, français, référence)
@@ -409,7 +418,7 @@
     const flip = document.getElementById("flip");
     const traduction = () => flip?.classList.contains("inv") === true;
     const bloque = () => traduction() || document.hidden || document.body.classList.contains("dec") ||
-      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#guide-lecture,#classer,#son[aria-pressed=true]");
+      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#guide-lecture,#infos-verset:not([hidden]),#classer,#son[aria-pressed=true]");
     function programmer() {
       clearTimeout(minuterie);
       mesurer();
@@ -463,6 +472,7 @@
         }
       }
     }).observe(document.body, { childList: true });
+    document.addEventListener("infos-verset-change", programmer);
     document.addEventListener("visibilitychange", programmer);
     window.addEventListener("hashchange", programmer);
     window.addEventListener("pagehide", () => { mesurer(); clearTimeout(minuterie); });
@@ -554,8 +564,37 @@
     aide.onclick=e=>{e.stopPropagation();guide(false)};
     c.appendChild(aide);
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
-    // toucher l'étiquette سورة = retour à toutes les sourates (voulu par Lamine) ; les autres étiquettes font comme un toucher sur la carte (sur iPhone, sans cela, il pouvait « glisser » vers le lien « Toutes les sourates » juste au-dessus)
-    lg.addEventListener("click", function (e) { e.stopPropagation(); if(e.target.closest(".maison"))return; e.preventDefault(); if (e.target.closest(".cz")) { guide(true); return; }  var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
+    function afficherInfos(ouvert){
+      const panneau=lg.querySelector("#infos-verset");
+      if(!panneau || panneau.hidden===!ouvert)return;
+      panneau.hidden=!ouvert;
+      lg.querySelector(".vs").setAttribute("aria-expanded",String(ouvert));
+      document.dispatchEvent(new Event("infos-verset-change"));
+    }
+    document.addEventListener("click",e=>{
+      if(!lg.contains(e.target))afficherInfos(false);
+    },true);
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape" && lg.querySelector("#infos-verset:not([hidden])")){
+        afficherInfos(false);
+        lg.querySelector(".vs").focus();
+        e.stopPropagation();
+      }
+    },true);
+    lg.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if(e.target.closest(".maison"))return;
+      e.preventDefault();
+      if(e.target.closest(".vs")){afficherInfos(lg.querySelector("#infos-verset").hidden);return}
+      if(e.target.closest(".cz")){
+        afficherInfos(false);
+        lg.querySelector(".vs").focus({preventScroll:true});
+        guide(true);
+        return;
+      }
+      if(e.target.closest("#infos-verset"))return;
+      afficherInfos(false);
+      var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
     // si un morceau sans signe d'arrêt ne tient pas, on réduit un peu l'arabe (jamais sous 22 px) plutôt que de faire descendre
     var arE = document.getElementById("ar"), navE = document.querySelector("nav.bar"), ajuste = false;
     var ajuster = function () {
