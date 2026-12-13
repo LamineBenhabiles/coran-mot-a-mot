@@ -169,9 +169,18 @@
       #page #auto-lecture{right:calc(8px + 3 * var(--pas-action))}
     }
     body:not(.dec)>a.home{display:none!important}
-    #ligne .tg.so{color:var(--red);text-decoration:none;touch-action:manipulation}
-    #ligne .tg.so i{display:flex;align-items:center;gap:4px;white-space:nowrap}
-    #ligne .tg.so svg{color:var(--red);width:14px;height:14px}
+    #ligne .tg.maison{order:2;margin-inline-start:auto;flex:none;width:50px;padding:0;color:var(--red);touch-action:manipulation}
+    #ligne .maison svg{width:23px;height:23px}
+    #ligne .tg.so i{white-space:nowrap}
+    @media(max-width:465px){
+      #ligne{gap:4px;left:8px;right:8px}
+      #ligne .tg{min-width:39px;padding-inline:4px}
+      #ligne .tg.so b{font-size:19px}
+    }
+    @media(max-width:365px){
+      #ligne .tg.maison{width:42px;height:42px;align-self:center}
+      #ligne .tg.so b{font-size:16px}
+    }
     #ligne button.cz{cursor:pointer;direction:ltr;color:var(--red);font-family:Literata,serif}
     #ligne .cz span{display:flex;align-items:center;gap:4px}
     #ligne .cz .anneau{width:16px;height:16px;margin:0}
@@ -185,8 +194,11 @@
     }
     @media(max-width:350px){
 
-      #ligne{left:6px;right:6px;gap:3px}
-      #ligne .tg{padding-inline:2px;min-width:35px}
+      #ligne{left:4px;right:4px;gap:2px}
+      #ligne .tg{padding-inline:2px;min-width:33px}
+      #ligne .tg.so b{font-size:16px}
+      #ligne .tg.rp b,#ligne .tg.vs b{font-size:16px}
+      #ligne .tg.cz b{font-size:12px}
     }
   `;
   document.head.append(styleGuide);
@@ -240,9 +252,8 @@
       h += '<span class="tg rp' + (dh ? " deb" : "") + '" title="Ḥizb ' + p.h + '"><i>حزب</i><b>' + p.h + '</b>' + (p.q ? '<s style="--q:' + p.q * 25 + '%"></s>' : "") + '</span>';
     } catch (e) {}
     const accueil=libelle("Accueil","الرئيسية");
-    h += `<a class="tg so" href="../" dir="rtl" title="${accueil}" aria-label="${accueil} · ${NOM}">
-      <i lang="ar">سورة ${S}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg></i>
-      <b lang="ar">${NOM}</b></a>`;
+    h += `<span class="tg so" lang="ar" dir="rtl"><i>سورة ${S}</i><b>${NOM}</b></span>
+      <a class="tg maison" href="../" title="${accueil}" aria-label="${accueil}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg></a>`;
     h += '<span class="tg vs"><i>آية' + (part ? " · " + part : "") + '</i><b>' + V + '</b></span>';
     const cz=lecture.coeurs(S);
     const nomCompteur=libelle("Voir les parties de la sourate. Parties lues en entier","عرض مقاطع السورة. المقاطع المكتملة");
@@ -544,7 +555,7 @@
     c.appendChild(aide);
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
     // toucher l'étiquette سورة = retour à toutes les sourates (voulu par Lamine) ; les autres étiquettes font comme un toucher sur la carte (sur iPhone, sans cela, il pouvait « glisser » vers le lien « Toutes les sourates » juste au-dessus)
-    lg.addEventListener("click", function (e) { e.stopPropagation(); if(e.target.closest(".so"))return; e.preventDefault(); if (e.target.closest(".cz")) { guide(true); return; }  var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
+    lg.addEventListener("click", function (e) { e.stopPropagation(); if(e.target.closest(".maison"))return; e.preventDefault(); if (e.target.closest(".cz")) { guide(true); return; }  var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
     // si un morceau sans signe d'arrêt ne tient pas, on réduit un peu l'arabe (jamais sous 22 px) plutôt que de faire descendre
     var arE = document.getElementById("ar"), navE = document.querySelector("nav.bar"), ajuste = false;
     var ajuster = function () {
