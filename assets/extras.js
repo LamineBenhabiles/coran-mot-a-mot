@@ -8,6 +8,8 @@
   script.src=new URL("collections.js",document.currentScript.src).href;
   document.head.append(script);
  }
+  // perspective d'un verset (icône lampe) : contenu dans perspective.js
+  if (!self.PERSPECTIVE) { var sp = document.createElement("script"); sp.src = new URL("perspective.js", document.currentScript.src).href; sp.onload = function () { majLampe(); }; document.head.append(sp); }
   var S = 0, V = 0;
   self.LU = function (v) { try { return !!S && lecture.lu(S, v); } catch (e) { return false; } };
   // mesure réelle : le morceau d'arabe tient-il sur la carte sans descendre ?
@@ -93,9 +95,19 @@
     set("favoris", L); majCoeur();
     var b = document.getElementById("coeur"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
   }
+  function majLampe() {
+    var b = document.getElementById("lampe"); if (!b) return;
+    b.hidden = !(S && self.PERSPECTIVE && self.PERSPECTIVE[S + ":" + V]);
+  }
+  function ouvrirPerspective() {
+    var h = self.perspectiveHTML && self.perspectiveHTML(S, V); if (!h) return;
+    var sb = document.getElementById("sb"), sh = document.getElementById("sheet"), sc = document.getElementById("scrim"); if (!sb || !sh) return;
+    sb.innerHTML = h; sh.classList.add("open"); if (sc) sc.classList.add("open"); sh.scrollTop = 0;
+    var x = document.getElementById("sx"); if (x) x.focus({ preventScroll: true });
+  }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); nom(); basmala(); if (nouv) { sajda(); rahman(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { sajda(); rahman(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
   // grille « Aller au verset » : cases argentées pour ces versets
@@ -557,6 +569,10 @@
     var proxy = { setAttribute: function (k, v) { sn.setAttribute(k, v); sn.innerHTML = String(v) === "true" ? IC.on : IC.off; }, set textContent(x) {} };
     sn.addEventListener("click", function (e) { e.stopPropagation(); if (self.lecture && S) lecture.ecouter(S, V, proxy); });
     c.appendChild(sn);
+    var lp = document.createElement("button"); lp.id = "lampe"; lp.type = "button"; lp.hidden = true; lp.title = "Perspective du verset"; lp.setAttribute("aria-label", "Perspective du verset");
+    lp.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
+    lp.addEventListener("click", function (e) { e.stopPropagation(); ouvrirPerspective(); });
+    c.appendChild(lp); majLampe();
     const aide=document.createElement("button");
     aide.type="button";aide.id="aide-lecture";aide.textContent=libelle("?","؟");
     aide.setAttribute("aria-label",libelle("Légende du tajwîd et des couleurs","دليل التجويد والألوان"));
