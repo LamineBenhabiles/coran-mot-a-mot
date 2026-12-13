@@ -296,7 +296,6 @@ html[data-langue=ar] #tableau #khatm .arx{display:inline}
 <p class="note">Les sourates sont réparties en quatre groupes pour faciliter la lecture. Cette répartition s’inspire des catégories traditionnelles et adapte leurs limites à la structure du site.</p>
 </details></main>
 <script src="sourates.js"></script>
-<script src="assets/decouverte.js"></script>
 <script>
 document.getElementById("repere-hizb").innerHTML=lecture.rubHizb;
 const DISPO=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
@@ -305,7 +304,7 @@ const favS=()=>{try{return JSON.parse(localStorage.getItem("sourates-fav"))||[]}
 const tile=(n,parMots=false)=>`<li data-n="${n}">${carteSourate(n,DISPO[n],{parMots,favori:favS().includes(n)})}<div class="fs" hidden></div></li>`;
 const part=(titre,desc,nums,open)=>{
  const pt=nums[0]===1?0:nums[0]<=9?1:nums[0]<=17?2:nums[0]<=49?3:4;
- return `<details class="part" data-pt="${pt}"${open?" open":""}><summary><h2>${titre}</h2>${(()=>{let k=0,t=0;nums.forEach(x=>{const c=lecture.coeurs(x);k+=c.k;t+=c.t});return `<small class="pc${t&&k>=t?" ok":""}" title="${k} / ${t} parties lues">${lecture.anneau(k,t)} ${k} / ${t}</small>`})()}</summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(n=>tile(n)).join("")}</ul></details>`};
+ return `<details class="part" data-pt="${pt}"${open?" open":""}><summary><h2>${titre}</h2>${(()=>{let k=0,t=0;nums.forEach(x=>{const c=lecture.coeurs(x);k+=c.k;t+=c.t});return `<small ${nums.length===1?attributsParties(nums[0],k,t):""} class="pc${t&&k>=t?" ok":""}" title="${k} / ${t} parties lues">${lecture.anneau(k,t)} ${k} / ${t}</small>`})()}</summary>${desc?`<p class="desc">${desc}</p>`:""}<ul>${nums.map(n=>tile(n)).join("")}</ul></details>`};
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const nom=n=>CHAPITRES[n-1][1];
 
@@ -480,7 +479,6 @@ const categories=()=>
 const ficheS=n=>{const d=DISPO[n];
  let pos="";try{const q=lecture.position(n,1);pos=`Commence dans le Juz’ ${q.j} · Ḥizb ${q.h}`}catch(e){}
  let h=pos?`<div class="fiche"><span>${pos}</span></div>`:"";
- if(self.DECOUVERTE&&DECOUVERTE[n])h+=`<div class="dec">${DECOUVERTE[n]}</div>`;
  const etat=etatLecture(n),dernierVerset=lecture.verset(n);
  const r=etat.premier && dernierVerset<etat.nb?dernierVerset:etat.premier;
  h+=`<div class="acts"><button class="lire" data-v="1">${etat.premier?"Lire depuis le verset 1":"Relire la sourate"} ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div><p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
@@ -490,7 +488,6 @@ let tTap=null,nTap=0;
 document.getElementById("parts").addEventListener("click",e=>{
  const st=e.target.closest("[data-fs]");if(st){e.preventDefault();e.stopPropagation();const n=+st.dataset.fs;let L=favS();const on=!L.includes(n);L=on?[...L,n]:L.filter(x=>x!==n);try{localStorage.setItem("sourates-fav",JSON.stringify(L))}catch(_){}st.classList.toggle("on",on);st.setAttribute("aria-pressed",on);return}
  const lb=e.target.closest(".fs .lire");if(lb){e.preventDefault();entrer(+lb.closest("li[data-n]").dataset.n,+lb.dataset.v);return}
- const iv=e.target.closest(".fs [data-iv]");if(iv){entrer(+iv.closest("li[data-n]").dataset.n,+iv.dataset.iv+1);return}
  const fs=e.target.closest(".fs");if(fs&&!e.target.closest("button,a,summary")){const li=fs.closest("li[data-n]");fs.hidden=true;li.classList.remove("ouv");li.querySelector("a.s").setAttribute("aria-expanded","false");return}
  const a=e.target.closest("a.s");if(!a)return;e.preventDefault();
  const li=a.closest("li[data-n]"),n=+li.dataset.n;

@@ -6,11 +6,24 @@ const KAABA=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un verset de prosternation (signe ۩ dans le texte)
   const etoile=(n,on,direct)=>`<span class="etf${on?" on":""}" data-fs="${n}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${direct?"Retirer des sourates favorites":"Sourate favorite"}" title="Sourate favorite · سورة مفضلة">${ETF}</span>`;
   document.addEventListener("keydown",e=>{
-    if(e.target.matches?.("[data-fs]") && (e.key==="Enter" || e.key===" ")){
+    if(e.target.matches?.("[data-fs],[data-parties]") && (e.key==="Enter" || e.key===" ")){
       e.preventDefault();
       if(!e.repeat)e.target.click();
     }
   });
+  self.attributsParties=(n,k,t)=>{
+    const label=document.documentElement.dataset.langue==="ar"?"عرض مقاطع السورة":"Voir les parties de la sourate";
+    return `data-parties="${n}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${label} · ${k}/${t}"`;
+  };
+  document.addEventListener("click",e=>{
+    const badge=e.target.closest?.("[data-parties]");
+    if(!badge)return;
+    e.preventDefault();
+    e.stopPropagation();
+    const n=Number(badge.dataset.parties);
+    const page=badge.closest("a.s")?.getAttribute("href") || SOURATES.find(s=>s.n===n).page+(n===1?"#lire":"");
+    lecture.guide({sourate:n,ouvrir:v=>lecture.ouvrir(n,v,page)});
+  },true);
   self.carteSourate=(n,d,{parMots=false,favori=false,direct=false}={})=>{
     const [num,nom,ar,v]=CHAPITRES[n-1],mk=LIEU[n-1]==="M";
     const c=lecture.coeurs(n);
@@ -21,7 +34,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
         <span class="tg ay"><i>${parMots?"كلمة":"آية"}</i><b>${nombre}</b></span>
         <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
         ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}
-        <span class="tg avance" title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>
+        <span class="tg avance" ${attributsParties(n,c.k,c.t)} title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>
       </span>${etoile(n,favori,direct)}</small></span>`;
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
     return `<a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;

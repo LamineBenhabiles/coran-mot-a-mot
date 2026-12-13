@@ -805,6 +805,7 @@
       else if (!avantH && fini(H)) felicite("h", p.h);
     },
     // ouvrir une sourate à un verset précis
+    partiesDe: partsDe,
     verset: function (s) { return +get(cle(s) + "-v") || 0; },
     ouvrir: function (s, v, page) { set(cle(s) + "-v", v); location.href = page; },
     // écouter un verset (récitation de Mishary Alafasy, fichiers de quran.com)
@@ -1229,4 +1230,78 @@
    });
   }
  });
+})();
+
+// Panneau commun au lecteur et aux cartes de sourates.
+;(()=>{
+  const libelle = (fr,ar) => document.documentElement.dataset.langue==="ar" ? ar : fr;
+  const styleGuide=document.createElement("style");
+  styleGuide.textContent=`
+    [data-parties]{cursor:pointer;touch-action:manipulation;pointer-events:auto}
+    [data-parties]:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+    html:has(#guide-lecture[open]){overflow:hidden}
+    #guide-lecture{position:fixed;inset:auto 0 0;margin:0 auto;padding:0 18px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;width:min(100%,580px);max-width:100%;max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);font:15px/1.6 Literata,Georgia,serif}
+    #guide-lecture::backdrop{background:#0009}
+    #guide-lecture .entete-retour{position:sticky;top:0;background:var(--card);padding:14px 0;z-index:1;border-bottom:1px solid var(--line)}
+    #guide-lecture h3{font-size:16px;color:var(--red);margin:16px 0 6px}
+    #guide-lecture p{font-size:14px;margin:10px 0}
+    #guide-lecture .repere{display:flex;align-items:center;gap:12px;padding:5px 0}
+    #guide-lecture .repere>span{display:grid;place-items:center;white-space:nowrap;flex:none;width:48px;font:26px/1.55 Amiri,serif;color:var(--verset-pause)}
+    #guide-lecture .repere i.puce{width:14px;height:14px;border-radius:50%;background:currentColor}
+    #guide-lecture .repere i.trait{width:20px;border-bottom:2px solid currentColor}
+    #guide-lecture .section-lecture{display:block;width:100%;text-align:start;cursor:pointer;padding:12px;margin-top:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font:inherit;color:inherit}
+    #guide-lecture .section-lecture[aria-current]{border-color:var(--red);background:var(--hi)}
+    #guide-lecture .section-lecture small{display:flex;justify-content:space-between;gap:6px;align-items:center;color:var(--red);margin-bottom:6px}
+    #guide-lecture .section-lecture bdi{display:block;text-align:right;color:var(--red);font:21px/1.6 Amiri,serif}
+    #guide-lecture:lang(ar){font:20px/1.5 Amiri,serif}
+  `;
+  document.head.append(styleGuide);
+  lecture.guide=({sourate:S,verset:V=0,ouvrir,legende})=>{
+    const parties=!legende;
+    if(document.getElementById("guide-lecture"))return;
+    const d=document.createElement("dialog");
+    d.id="guide-lecture";
+    d.setAttribute("aria-labelledby","guide-titre");
+    d.lang=libelle("fr","ar");
+    d.dir=libelle("ltr","rtl");
+    const ajouter=(parent,type,texte,classe)=>{
+      const el=document.createElement(type);
+      if(classe)el.className=classe;
+      if(texte)el.textContent=texte;
+      parent.append(el);
+      return el;
+    };
+    const tete=ajouter(d,"div","","entete-retour");
+    const retour=lecture.retour(ajouter(tete,"button"));
+    retour.onclick=()=>d.close();
+    ajouter(tete,"strong",parties?libelle("Parties de la sourate","مقاطع السورة"):libelle("Légende du tajwîd","دليل التجويد")).id="guide-titre";
+    if(parties){
+      const progression=lecture.coeurs(S);
+      ajouter(d,"p",libelle("Parties lues en entier","المقاطع المكتملة")+" · "+progression.k+" / "+progression.t);
+      const portions=lecture.partiesDe(S);
+      portions.forEach(([a,b,fr,ar],index)=>{
+        let lus=0;
+        for(let v=a;v<=b;v++)if(lecture.lu(S,v))lus++;
+        const total=b-a+1, ici=V>=a&&V<=b;
+        const bouton=ajouter(d,"button","","section-lecture");
+        if(ici)bouton.setAttribute("aria-current","true");
+        const ligne=ajouter(bouton,"small");
+        const plage=a===b?libelle("Verset ","الآية ")+a:libelle("Versets ","الآيات ")+"\u2066"+a+"–"+b+"\u2069";
+        ajouter(ligne,"span",(index+1)+" · "+plage);
+        ajouter(ligne,"span",(ici?libelle("Ici · ","هنا · "):"")+(lus===total?"✓ ":"")+lus+"/"+total).dir="ltr";
+        if(fr)ajouter(bouton,"span",fr,"frx");
+        if(ar)ajouter(bouton,"bdi",ar,"arx").dir="rtl";
+        bouton.onclick=()=>{d.close();ouvrir(a)};
+      });
+    }else{
+      legende(d,ajouter);
+    }
+    d.onkeydown=e=>e.stopPropagation();
+    d.onclick=e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()};
+    d.onclose=()=>d.remove();
+    document.body.append(d);
+    d.showModal();
+    const actif=d.querySelector("[aria-current]");
+    if(actif)d.scrollTop=Math.max(0,actif.offsetTop-tete.offsetHeight-10);
+  };
 })();
