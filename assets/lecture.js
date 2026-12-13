@@ -1242,7 +1242,8 @@
     html:has(#guide-lecture[open]){overflow:hidden}
     #guide-lecture{position:fixed;inset:auto 0 0;margin:0 auto;padding:0 18px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;width:min(100%,580px);max-width:100%;max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);font:15px/1.6 Literata,Georgia,serif}
     #guide-lecture::backdrop{background:#0009}
-    #guide-lecture .entete-retour{position:sticky;top:0;background:var(--card);padding:14px 0;z-index:1;border-bottom:1px solid var(--line)}
+    #guide-lecture .guide-entete::before{content:"";display:block;background:var(--line);width:44px;height:5px;border-radius:8px;margin:0 auto 10px}
+    #guide-lecture .guide-entete{cursor:pointer;text-align:center;position:sticky;top:0;background:var(--card);padding:14px 0;z-index:1;border-bottom:1px solid var(--line)}
     #guide-lecture h3{font-size:16px;color:var(--red);margin:16px 0 6px}
     #guide-lecture p{font-size:14px;margin:10px 0}
     #guide-lecture .repere{display:flex;align-items:center;gap:12px;padding:5px 0}
@@ -1271,9 +1272,9 @@
       parent.append(el);
       return el;
     };
-    const tete=ajouter(d,"div","","entete-retour");
-    const retour=lecture.retour(ajouter(tete,"button"));
-    retour.onclick=()=>d.close();
+    const tete=ajouter(d,"div","","guide-entete");
+    tete.tabIndex=-1;
+    tete.autofocus=true;
     ajouter(tete,"strong",parties?libelle("Parties de la sourate","مقاطع السورة"):libelle("Légende du tajwîd","دليل التجويد")).id="guide-titre";
     if(parties){
       const progression=lecture.coeurs(S);
@@ -1297,7 +1298,10 @@
       legende(d,ajouter);
     }
     d.onkeydown=e=>e.stopPropagation();
-    d.onclick=e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()};
+    d.onclick=e=>{
+      e.stopPropagation();
+      if(!e.target.closest("button,a,input,select,textarea,summary"))d.close();
+    };
     d.onclose=()=>d.remove();
     document.body.append(d);
     d.showModal();
