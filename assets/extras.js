@@ -168,7 +168,7 @@
       #page #son{right:calc(8px + 2 * var(--pas-action))}
       #page #auto-lecture{right:calc(8px + 3 * var(--pas-action))}
     }
-    body:not(.dec)>a.home:is([href="../"],.dlink){display:none!important}
+    body:not(.dec)>a.home{display:none!important}
     #ligne .tg.so{color:var(--red);text-decoration:none;touch-action:manipulation}
     #ligne .tg.so i{display:flex;align-items:center;gap:4px;white-space:nowrap}
     #ligne .tg.so svg{color:var(--red);width:14px;height:14px}
@@ -184,7 +184,6 @@
       #ligne .cz span{gap:2px}
     }
     @media(max-width:350px){
-      body>a.home.retour-acc{margin-left:5px;padding-inline:7px}
 
       #ligne{left:6px;right:6px;gap:3px}
       #ligne .tg{padding-inline:2px;min-width:35px}
