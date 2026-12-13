@@ -5,7 +5,7 @@
 (function () {
   self.PERSPECTIVE = self.PERSPECTIVE || {};
   // sourates qui ont déjà leur perspective : un fichier par sourate, chargé seulement sur sa page
-  var DISPO = [1,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114];
+  var DISPO = [1,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114];
   var mS = location.pathname.match(/sourates\/(\d{3})-/), nS = mS ? +mS[1] : 0;
   if (nS && DISPO.indexOf(nS) >= 0) {
     var src = (document.currentScript && document.currentScript.src) || "";
