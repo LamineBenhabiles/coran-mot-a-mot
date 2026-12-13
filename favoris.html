@@ -113,10 +113,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 @media(max-width:340px){
  #filtres button{font-size:11px}
 }
-#tri-favoris:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px;flex-wrap:wrap}
-#tri-favoris label{font-size:14px;color:var(--mut)}
-#tri-favoris select{color:var(--red);background:var(--card);border:1px solid var(--line);border-radius:12px;font:600 14px Literata,serif;padding:6px 10px;min-height:42px;max-width:100%}
-#vues button:focus-visible,#tri-favoris select:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#vues button:focus-visible,#filtres button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 #versets{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:5px;height:max(335px,calc(100dvh - 205px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 #versets .parcours-bar{grid-row:3;margin:0;justify-content:center}
 #versets .vf.parcours-cartes{grid-row:2;min-height:0;touch-action:pinch-zoom}
@@ -164,7 +161,6 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 <button data-vue="sourates"><span class="frx">Sourates</span><span class="arn">السور</span></button>
 <button data-vue="collections"><span class="frx">Collections</span><span class="arn">المجموعات</span></button>
 </div>
-<div id="tri-favoris" hidden><label for="ordre-favoris"></label><select id="ordre-favoris" aria-controls="liste"></select></div>
 <div id="filtres" role="group" hidden></div>
 <div id="liste"></div>
 </main>
@@ -235,14 +231,6 @@ document.getElementById("vues").onclick=e=>{
 };
 addEventListener("hashchange",()=>{selection=null;aff()});
 document.addEventListener("classement-modifie",()=>{if(vue()==="collections")aff()});
-const triFavoris=document.getElementById("tri-favoris"),ordre=document.getElementById("ordre-favoris");
-const cleTri="favoris-sourates-tri";
-function preference(cle,valeur){try{return localStorage.getItem(cle)===valeur}catch{return false}}
-function memoriser(cle,valeur){try{localStorage.setItem(cle,valeur)}catch{}}
-triFavoris.querySelector("label").textContent=lib("Trier par","ترتيب حسب");
-ordre.add(new Option(lib("Numéro de sourate","رقم السورة"),"numero"));
-ordre.add(new Option(lib("Avancement ↓","نسبة القراءة ↓"),"avancement"));
-if(preference(cleTri,"avancement"))ordre.value="avancement";
 const filtres=document.getElementById("filtres");
 let filtre=lecture.reprisePage?.filtre??-1;
 const titres=[["À lire","للقراءة"],["En cours","قيد القراءة"],["Déjà lues","تمت قراءتها"]];
@@ -255,24 +243,17 @@ filtres.setAttribute("aria-label",lib("État de lecture","حالة القراء�
  bouton.onclick=()=>{filtre=i-1;aff()};
  filtres.append(bouton);
 });
-ordre.onchange=()=>{memoriser(cleTri,ordre.value);aff()};
-function reglerVue(surSourates){
- filtres.hidden=true;
- triFavoris.hidden=!surSourates||!getS().length;
-}
 function dessinerSourates(zone,items){
  zone.insertAdjacentHTML("beforeend",items.map(n=>carteSourate(n,P[n],{favori:true,direct:true})).join(""));
  badges(zone);
 }
 function sourates(){
  const lectures=lecture.lectures(),total=n=>Number(lectures[n]?.c)||0;
- const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>total(b)-total(a)||a-b);
- const groupes=[[],[],[]],progression=new Map(),etats=new Map();
+ const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>a-b);
+ const groupes=[[],[],[]],etats=new Map();
  for(const n of S){
-  let lus=0;
-  for(let v=1;v<=P[n].versets;v++)if(lecture.lu(n,v))lus++;
-  progression.set(n,lus/P[n].versets);
-  const etat=total(n)?2:lus?1:0;
+  let etat=total(n)?2:0;
+  if(!etat)for(let v=1;v<=P[n].versets;v++)if(lecture.lu(n,v)){etat=1;break}
   groupes[etat].push(n);
   etats.set(n,etat);
  }
@@ -290,8 +271,6 @@ function sourates(){
   b.disabled=!items.length;
  });
  const items=filtre===-1?S:groupes[filtre];
- if(ordre.value==="avancement")items.sort((a,b)=>progression.get(b)-progression.get(a)||a-b);
- else items.sort((a,b)=>a-b);
  const zone=document.createElement("div");
  zone.className="sfav";el.append(zone);
  dessinerSourates(zone,items);
@@ -320,7 +299,7 @@ function collections(data){
 function aff(){
  cycle?.abort();cycle=new AbortController();
  const signal=cycle.signal,onglet=vue();
- reglerVue(onglet==="sourates");
+ filtres.hidden=true;
  for(const b of document.querySelectorAll("#vues [data-vue]"))b.setAttribute("aria-pressed",b.dataset.vue===onglet);
  el.replaceChildren();
  if(onglet==="sourates")return sourates();
