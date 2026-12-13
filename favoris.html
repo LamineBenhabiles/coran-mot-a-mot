@@ -94,10 +94,37 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 #vues button{min-width:0;padding:0 2px;font-size:clamp(12px,3.45vw,14px)}
 
 #vues .arn{font:19px Amiri,serif}
-#vues.avec-affichage{grid-template-columns:1fr 1.1fr 1.32fr 40px}
-#vues #affichage{color:var(--red);background:var(--bg);border:1px solid var(--line);padding:0}
-#affichage svg{display:block;margin:auto;width:21px;height:21px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#affichage[data-vue-active="liste"] .icone-liste,#affichage[data-vue-active="dossiers"] .icone-dossiers{display:none}
+#vues.avec-affichage{grid-template-columns:1fr 1.12fr 1.4fr auto}
+#affichage:not([hidden]){display:flex;gap:2px;padding:2px;margin-inline-start:3px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+#affichage button{width:40px;min-height:38px;padding:0;flex:none}
+#affichage svg{display:block;margin:auto;width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#filtres:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:12px}
+#filtres button{display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:500 13px Literata,serif;min-height:42px;padding:4px 1px}
+#filtres b{font-variant-numeric:tabular-nums;color:var(--ink)}
+#filtres button[aria-pressed=true]{color:var(--red);border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card))}
+#filtres button[aria-pressed=true] b{color:inherit}
+#filtres button:disabled{opacity:.6;cursor:default}
+#liste .etat-lecture{display:flex;align-items:center;gap:6px;color:var(--ink);font:500 12px Literata,serif;margin-bottom:4px}
+#liste .etat-lecture::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mut)}
+#liste .etat-lecture[data-etat="1"]::before{background:light-dark(#087969,#78c6a3)}
+#liste .etat-lecture[data-etat="2"]::before{background:var(--red)}
+#liste .etat-lecture .cumul{margin-inline-start:auto;padding:1px 8px;border:1px solid var(--line);border-radius:12px}
+#liste .sfav .avance{margin-inline-start:4px}
+@media(max-width:480px){
+ #filtres button{flex-direction:column;gap:1px;font-size:12px;border-radius:16px}
+ #filtres b{font-size:14px}
+}
+@media(max-width:380px){
+ #vues.avec-affichage{gap:1px;padding:3px}
+ #affichage button{width:34px}
+ #vues.avec-affichage button[data-vue]{font-size:11.5px;padding:0}
+}
+@media(max-width:340px){
+ #vues.avec-affichage{grid-template-columns:1fr 1.15fr 1.45fr auto}
+ #affichage:not([hidden]){margin:0;padding:1px;gap:0}
+ #affichage button{width:32px}
+ #filtres button{font-size:11px}
+}
 #tri-favoris:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px;flex-wrap:wrap}
 #tri-favoris label{font-size:14px;color:var(--mut)}
 #tri-favoris select{color:var(--red);background:var(--card);border:1px solid var(--line);border-radius:12px;font:600 14px Literata,serif;padding:6px 10px;min-height:42px;max-width:100%}
@@ -149,12 +176,17 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 <button data-vue="versets"><span class="frx">Versets</span><span class="arn">الآيات</span></button>
 <button data-vue="sourates"><span class="frx">Sourates</span><span class="arn">السور</span></button>
 <button data-vue="collections"><span class="frx">Collections</span><span class="arn">المجموعات</span></button>
-<button id="affichage" type="button" aria-controls="liste" hidden>
+<div id="affichage" role="group" hidden>
+<button type="button" data-mode="liste" aria-controls="liste">
 <svg class="icone-liste" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+</button>
+<button type="button" data-mode="dossiers" aria-controls="liste">
 <svg class="icone-dossiers" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z M2 10h20"/></svg>
 </button>
 </div>
+</div>
 <div id="tri-favoris" hidden><label for="ordre-favoris"></label><select id="ordre-favoris" aria-controls="liste"></select></div>
+<div id="filtres" role="group" hidden></div>
 <div id="liste"></div>
 </main>
 <script src="sourates.js"></script>
@@ -212,7 +244,7 @@ function badges(liste){
 const lib=Classement.langue,el=document.getElementById("liste");
 const vue=()=>["sourates","collections"].includes(location.hash.slice(1))?location.hash.slice(1):"versets";
 let cycle,selection=lecture.reprisePage?.selection||null,depart=lecture.reprisePage?.depart||0;
-lecture.memoriserPage(()=>({selection,depart,ouverts:[...ouverts]}));
+lecture.memoriserPage(()=>({selection,depart,filtre,ouverts:[...ouverts]}));
 function naviguer(id,groupe=null){
  selection=groupe;
  history.replaceState(history.state,"","#"+id);
@@ -234,18 +266,35 @@ triFavoris.querySelector("label").textContent=lib("Trier par","ترتيب حسب
 ordre.add(new Option(lib("Numéro de sourate","رقم السورة"),"numero"));
 ordre.add(new Option(lib("Avancement ↓","نسبة القراءة ↓"),"avancement"));
 if(preference(cleTri,"avancement"))ordre.value="avancement";
-affichage.onclick=()=>{
- enListe=!enListe;
- memoriser(cleVue,enListe?"liste":"dossiers");
- aff();
-};
+const filtres=document.getElementById("filtres");
+let filtre=lecture.reprisePage?.filtre??-1;
+const titres=[["À lire","للقراءة"],["En cours","قيد القراءة"],["Déjà lues","تمت قراءتها"]];
+affichage.setAttribute("aria-label",lib("Affichage des sourates","طريقة عرض السور"));
+filtres.setAttribute("aria-label",lib("État de lecture","حالة القراءة"));
+for(const bouton of affichage.children){
+ const liste=bouton.dataset.mode==="liste";
+ bouton.title=liste?lib("Vue Liste","عرض القائمة"):lib("Vue Dossiers","عرض المجلدات");
+ bouton.setAttribute("aria-label",bouton.title);
+ bouton.onclick=()=>{
+  enListe=liste;
+  memoriser(cleVue,bouton.dataset.mode);
+  aff();
+ };
+}
+[["Toutes","الكل"],...titres].forEach((titre,i)=>{
+ const bouton=document.createElement("button");
+ bouton.type="button";
+ bouton.setAttribute("aria-controls","liste");
+ bouton.append(lib(...titre),document.createElement("b"));
+ bouton.onclick=()=>{filtre=i-1;aff()};
+ filtres.append(bouton);
+});
 ordre.onchange=()=>{memoriser(cleTri,ordre.value);aff()};
 function reglerVue(surSourates){
  affichage.hidden=!surSourates;
  document.getElementById("vues").classList.toggle("avec-affichage",surSourates);
- affichage.dataset.vueActive=enListe?"liste":"dossiers";
- affichage.title=enListe?lib("Vue Dossiers","عرض المجلدات"):lib("Vue Liste","عرض القائمة");
- affichage.setAttribute("aria-label",affichage.title);
+ for(const b of affichage.children)b.setAttribute("aria-pressed",(b.dataset.mode==="liste")===enListe);
+ filtres.hidden=true;
  triFavoris.hidden=!surSourates||!enListe||!getS().length;
 }
 function dessinerSourates(zone,items){
@@ -255,33 +304,44 @@ function dessinerSourates(zone,items){
 function sourates(signal){
  const lectures=lecture.lectures(),total=n=>Number(lectures[n]?.c)||0;
  const S=getS().map(Number).filter(n=>P[n]).sort((a,b)=>total(b)-total(a)||a-b);
+ const groupes=[[],[],[]],progression=new Map(),etats=new Map();
+ for(const n of S){
+  let lus=0;
+  for(let v=1;v<=P[n].versets;v++)if(lecture.lu(n,v))lus++;
+  progression.set(n,lus/P[n].versets);
+  const etat=total(n)?2:lus?1:0;
+  groupes[etat].push(n);
+  etats.set(n,etat);
+ }
  if(enListe){
   if(!S.length){
    const note=document.createElement("p");note.className="note";
    note.textContent=lib("Ajoute une sourate avec son étoile.","أضف سورة بالضغط على النجمة.");
    el.append(note);return;
   }
-  if(ordre.value==="avancement"){
-   // Proportion exacte de versets lus dans la lecture en cours.
-   const progression=new Map(S.map(n=>{
-    let lus=0;
-    for(let v=1;v<=P[n].versets;v++)if(lecture.lu(n,v))lus++;
-    return [n,lus/P[n].versets];
-   }));
-   S.sort((a,b)=>progression.get(b)-progression.get(a)||a-b);
-  }else S.sort((a,b)=>a-b);
+  if(!groupes[filtre]?.length)filtre=-1;
+  filtres.hidden=false;
+  [S,...groupes].forEach((items,i)=>{
+   const b=filtres.children[i];
+   b.querySelector("b").textContent=items.length;
+   b.setAttribute("aria-pressed",filtre===i-1);
+   b.disabled=!items.length;
+  });
+  const items=filtre===-1?S:groupes[filtre];
+  if(ordre.value==="avancement")items.sort((a,b)=>progression.get(b)-progression.get(a)||a-b);
+  else items.sort((a,b)=>a-b);
   const zone=document.createElement("div");
   zone.className="sfav";el.append(zone);
-  dessinerSourates(zone,S);
+  dessinerSourates(zone,items);
+  zone.querySelectorAll(".s").forEach((carte,i)=>{
+   const etat=etats.get(items[i]),ligne=document.createElement("span");
+   ligne.className="etat-lecture";
+   ligne.dataset.etat=etat;
+   ligne.append(etat===2?lib("Déjà lue","تمت قراءتها"):lib(...titres[etat]),carte.querySelector(".cumul"));
+   carte.querySelector(".l1").after(ligne);
+  });
   return;
  }
- const groupes=[[],[],[]];
- for(const n of S){
-  let enCours=false;
-  if(!total(n))for(let v=1;v<=P[n].versets;v++)if(lecture.lu(n,v)){enCours=true;break}
-  groupes[total(n)?2:enCours?1:0].push(n);
- }
- const titres=[["À lire","للقراءة"],["En cours","قيد القراءة"],["Déjà lues","تمت قراءتها"]];
  const vides=[
   lib("Aucune sourate favorite en attente de lecture.","لا توجد سور مفضلة بانتظار القراءة."),
   lib("Aucune sourate favorite en cours de lecture.","لا توجد سور مفضلة قيد القراءة."),
