@@ -219,10 +219,10 @@
     #aide-lecture{position:absolute;bottom:12px;left:62px;z-index:3;display:grid;place-items:center;width:42px;height:42px;padding:0;margin:0;color:var(--red);border:1px solid var(--line);border-radius:50%;background:var(--card);font:600 19px Literata,serif;cursor:pointer}
     @media(max-width:350px){
       #page{--pas-action:calc((100% - 12px) / 6)}
-      #page :is(#retourner-verset,#aide-lecture,#auto-lecture,#son,#partage,#coeur){
+      #page :is(#retourner-verset,#repeter-sourate,#aide-lecture,#auto-lecture,#son,#partage,#coeur){
         width:min(42px,calc(var(--pas-action) - 4px));aspect-ratio:1;height:auto;bottom:12px
       }
-      #page #retourner-verset{left:8px}
+      #page :is(#retourner-verset,#repeter-sourate){left:8px}
       #page #aide-lecture{left:calc(8px + var(--pas-action))}
       #page #coeur{right:8px}
       #page #partage{right:calc(8px + var(--pas-action))}
@@ -433,6 +433,8 @@
     let minuterie;
     const lire = cle => { try { return localStorage.getItem(cle); } catch { return null; } };
     const intelligent = () => lire("defilement-mode") !== "rapide";
+    const boucle = () => (self.repetition ? self.repetition.reste() : 0) > 0;
+    const auBout = () => suivant.disabled || (suivant.classList.contains("fin") && !boucle());
     let mesures = [];
     try {
       mesures = JSON.parse(lire("defilement-mesures") || "[]")
@@ -454,7 +456,7 @@
       debut = null;
     }
     function avancer() {
-      if (automatique || pause || bloque() || !intelligent() || suivant.classList.contains("fin")) return;
+      if (automatique || pause || bloque() || !intelligent() || auBout()) return;
       const n = ar.querySelectorAll("button.w").length;
       const temps = lu + (debut === null ? 0 : (performance.now()-debut)/1000);
       if (!n || temps < 1 || temps > 60) return;
@@ -490,7 +492,7 @@
         retourAuto = automatique;
         automatique = false;
       }
-      const fin = suivant.disabled || suivant.classList.contains("fin");
+      const fin = auBout();
       bouton.disabled = fin || traduction();
       bouton.textContent = fin ? "■" : pause || traduction() ? "▶" : "Ⅱ";
       bouton.title = fin ? "Dernière carte" : traduction() ? "Défilement en pause sur la traduction" : pause ? "Reprendre le défilement" : "Mettre le défilement en pause";
@@ -502,14 +504,14 @@
       const secondes = Math.max(0.35, Math.max(2, 1 + mots * vitesse) - lu);
       debut = performance.now();
       minuterie = setTimeout(() => {
-        if (pause || bloque() || !actif() || suivant.disabled || suivant.classList.contains("fin")) return;
+        if (pause || bloque() || !actif() || auBout()) return;
         automatique = true;
         suivant.click();
         queueMicrotask(() => { automatique = false; });
       }, secondes * 1000);
     }
     const basculerDefilement = () => {
-      if (suivant.disabled || suivant.classList.contains("fin")) return false;
+      if (auBout()) return false;
       pause = !pause;
       programmer();
       return true;
@@ -534,6 +536,7 @@
       }
     }).observe(document.body, { childList: true });
     document.addEventListener("infos-verset-change", programmer);
+    document.addEventListener("repetition-change", programmer);
     document.addEventListener("visibilitychange", programmer);
     window.addEventListener("hashchange", programmer);
     window.addEventListener("pagehide", () => { mesurer(); clearTimeout(minuterie); });
@@ -594,7 +597,7 @@
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#next.fin");
-    if (b) { e.preventDefault(); e.stopPropagation(); if (self.lecture && lecture.terminerSourate && lecture.terminerSourate(S)) return; fete(); }
+    if (b) { e.preventDefault(); e.stopPropagation(); if (self.repetition && self.repetition.boucler()) return; if (self.lecture && lecture.terminerSourate && lecture.terminerSourate(S)) return; fete(); }
   }, true);
 
   // ---- balayer
