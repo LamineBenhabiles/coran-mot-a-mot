@@ -59,6 +59,7 @@ html:has(#fiche-jour[open]){overflow:hidden}
 .ls .n{flex:1;min-width:0}.ls .ar{font:22px Amiri,serif;color:var(--red);direction:rtl}
 .ls b.x{display:inline-block;margin-inline-start:6px;vertical-align:2px;border:1px solid var(--or);color:var(--or);border-radius:99px;padding:0 8px;font-size:13px;font-weight:600}.ls .ar{margin-inline-start:auto;text-align:right}
 .ls small{display:block;color:var(--mut);font-size:12.5px}
+.ls .cumul{display:inline-block;margin-inline-start:6px;vertical-align:2px;direction:ltr;padding:1px 8px;border:1px solid var(--line);border-radius:12px;font:600 13px/1.2 Literata,serif;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}.ls .cumul.luj{border-color:var(--or);color:var(--or);background:color-mix(in srgb,var(--or) 12%,transparent)}
 .hm{font-size:16px;font-weight:600;margin:18px 0 8px}.hm .arx{font:19px Amiri,serif;color:var(--red);margin-inline-start:6px}
 .chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;text-align:center;padding:10px 0}
 .chiffres div+div{border-inline-start:1px solid var(--line)}.chiffres b{display:block;color:var(--red);font-size:20px}.chiffres small{font-size:12.5px;color:var(--mut)}.chiffres small .arx{font:14px Amiri,serif}
@@ -113,9 +114,11 @@ function clicsParJour(){
 function detail(j){const d=$("detail"),date=new Date(an,mois,j),k=cle(j),data=lire()[k]||{},t=total(data),mots=clicsParJour()[k]||0;
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
  const P=self.SOURATES?Object.fromEntries(SOURATES.map(x=>[x.n,x])):{};
+ const LC=lecture.lectures?lecture.lectures():{},ar=document.documentElement.dataset.langue==="ar";
+ const cumul=s=>{const t=Number(LC[s]?.c)||0,l=ar?"عدد القراءات الكاملة: "+t:t+(t>1?" lectures complètes":" lecture complète")+" au total";return `<span class="cumul${t?" luj":""}" title="${l}" aria-label="${l}">× ${t}</span>`};
  const rows=Object.keys(data).sort((a,b)=>+a-+b).map(s=>{const n=Array.isArray(data[s])?new Set(data[s]).size:0;if(!n)return "";const c=noms[+s-1],tot=P[s]?P[s].versets:0,complete=tot>0&&n===tot;
   const vmax=Math.max(...data[s].map(Number));
-  return `<a class="ls" href="${P[s]?P[s].page:"./"}" data-s="${s}" data-v="${vmax}"><span class="n">${s}. ${esc(P[s]?.fr||(c&&c[1])||"Sourate "+s)}${complete?'<b class="x">✓ Lecture complète</b>':""}<small>${n}${tot?" / "+tot:""} verset${n>1?"s":""} ce jour-là</small></span><span class="ar nom-sourate-ar" lang="ar" dir="rtl">${esc(P[s]?.ar||"")}</span></a>`}).join("");
+  return `<a class="ls" href="${P[s]?P[s].page:"./"}" data-s="${s}" data-v="${vmax}"><span class="n">${s}. ${esc(P[s]?.fr||(c&&c[1])||"Sourate "+s)}${cumul(s)}${complete?'<b class="x">✓ Lecture complète</b>':""}<small>${n}${tot?" / "+tot:""} verset${n>1?"s":""} ce jour-là</small></span><span class="ar nom-sourate-ar" lang="ar" dir="rtl">${esc(P[s]?.ar||"")}</span></a>`}).join("");
  const ML=(()=>{try{const m=JSON.parse(localStorage.getItem("mots-lus")||"{}");return {t:+m.t||0,j:(m.j&&typeof m.j==="object")?m.j:{}}}catch(e){return {t:0,j:{}}}})();
  const fr=n=>n.toLocaleString("fr-FR"),cj=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
  const mj=ML.j[k]||0;let m7=0;for(let i=0;i<7;i++){const x=new Date(an,mois,j-i);m7+=ML.j[cj(x)]||0}
