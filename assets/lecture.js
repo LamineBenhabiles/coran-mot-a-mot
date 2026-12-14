@@ -1226,16 +1226,16 @@
       "#compteur-tesbih b::before{content:'×';font-weight:400;font-size:12px}#compteur-tesbih.fini b::before{content:none}" +
       "#compteur-tesbih.fini b{background:var(--red);color:var(--card)}#compteur-tesbih:active b{transform:scale(.92)}" +
       // paquet de cartes : deux cartes fantômes dessous ; à chaque compte, la carte du dessus s'envole et la suivante monte
-      "html.tesbih #page{box-shadow:0 9px 0 -4px var(--card),0 9px 0 -3px var(--line),0 18px 0 -9px var(--card),0 18px 0 -8px var(--line),0 18px 30px -18px rgba(0,0,0,.35)}" +
+      "html.tesbih main{padding-bottom:30px}html.tesbih #page{--fantome:color-mix(in srgb,var(--red) 55%,var(--line));box-shadow:0 12px 0 -5px var(--card),0 12px 0 -3px var(--fantome),0 24px 0 -11px var(--card),0 24px 0 -9px color-mix(in srgb,var(--fantome) 70%,transparent),0 26px 34px -16px rgba(0,0,0,.45)}" +
       "html.tesbih #page:is(.gl-d,.gl-g){animation:none}" +
-      "#page.tesbih-monte{animation:tesbihMonte .28s ease-out}@keyframes tesbihMonte{from{transform:translateY(7px) scale(.975);opacity:.75}}" +
-      ".tesbih-vol{position:fixed!important;margin:0!important;z-index:60;pointer-events:none;box-sizing:border-box;animation:tesbihVol .36s cubic-bezier(.25,.7,.45,1) forwards}" +
+      "#page.tesbih-monte{animation:tesbihMonte .42s cubic-bezier(.2,.8,.3,1)}@keyframes tesbihMonte{from{transform:translateY(14px) scale(.94);opacity:.55}}" +
+      ".tesbih-vol{position:fixed!important;margin:0!important;z-index:60;pointer-events:none;box-sizing:border-box;box-shadow:0 20px 40px -10px rgba(0,0,0,.55)!important;animation:tesbihVol .55s cubic-bezier(.3,.6,.35,1) forwards}" +
       ".tesbih-vol.g{animation-name:tesbihVolG}" +
-      "@keyframes tesbihVol{to{transform:translateX(115vw) rotate(9deg);opacity:.2}}@keyframes tesbihVolG{to{transform:translateX(-115vw) rotate(-9deg);opacity:.2}}" +
+      "@keyframes tesbihVol{0%{transform:none}25%{transform:translate(18vw,-8px) rotate(5deg)}100%{transform:translate(125vw,-40px) rotate(22deg);opacity:.6}}@keyframes tesbihVolG{to{transform:translateX(-115vw) rotate(-9deg);opacity:.2}}" +
       "@media(prefers-reduced-motion:reduce){.tesbih-vol{animation-duration:.01s}#page.tesbih-monte{animation:none}}" +
       "@media(max-width:350px){#page #compteur-tesbih{width:min(42px,calc(var(--pas-action) - 4px));height:auto;aspect-ratio:1;left:8px}}";
     document.head.appendChild(st);
-    const index = () => { const e = parent.cadreEtat && parent.cadreEtat(); return e && typeof e.index === "number" ? e.index : 0; };
+    const index = () => { const e = parent.cadreEtat && parent.cadreEtat(), p = e && typeof e.index === "number" ? e.index : 0; return T.ordre ? T.ordre[p] : p; };
     const reste = i => Math.max(0, T.objectif(i) - T.compte(i));
     const fois = n => n > 1 ? "fois" : "fois";
     const maj = () => {
@@ -1282,7 +1282,7 @@
       maj();
       if (!r) {
         clearTimeout(suite);
-        const dernier = i === T.liste.length - 1;
+        const dernier = T.ordre ? i === T.ordre[T.ordre.length - 1] : i === T.liste.length - 1;
         info(dernier ? "Tesbih terminé · بارك الله فيك" : `${f.fr} · ${T.objectif(i)} ✓`, dernier ? "تمّ التسبيح" : `${f.ar} ✓`);
         suite = setTimeout(() => parent.cadreAller && parent.cadreAller(1), 900);
       }
