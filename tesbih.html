@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tesbih · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<link rel="stylesheet" href="assets/carte-sourate.css">
+<script src="assets/carte-sourate.js"></script>
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/carte-cadre.js"></script>
+<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+.hs{font:600 17px Literata,serif;margin:18px 0 8px;color:var(--ink)}.hs .arx{font-family:Amiri,serif;color:var(--red);font-weight:400;font-size:20px}
+.onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.onglets>a,.onglets .plus-menu>summary{min-width:0;text-align:center;padding:8px 3px;display:block;font-size:14px;line-height:1.3;white-space:nowrap;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;text-decoration:none}
+.onglets>a.on,.onglets .plus-menu>summary.on,.onglets .plus-menu[open]>summary{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.onglets .plus-menu{min-width:0;position:relative}
+.onglets .plus-menu>summary{cursor:pointer;list-style:none}
+.onglets .plus-menu>summary::-webkit-details-marker{display:none}
+.onglets .plus-menu small{display:block;font:14px/1.3 Amiri,serif;text-align:center;direction:rtl}
+.onglets .plus-links{position:absolute;z-index:90;right:0;top:100%;width:min(270px,85vw);padding:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.onglets .plus-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;text-decoration:none;color:var(--ink);border-radius:9px;font-size:15px;white-space:normal}
+.onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
+.onglets .plus-links a small{font-size:17px;color:var(--mut)}
+.onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.intro{color:var(--mut);font-size:14px;margin:4px 0 12px}
+#commencer{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 14px;border:1px solid var(--red);border-radius:12px;background:var(--red);color:var(--card);font:600 16px Literata,serif;cursor:pointer}
+#commencer .arx{color:inherit;font-size:19px}
+#formules{display:grid;gap:8px}
+#formules .s{width:100%;text-align:left;cursor:pointer;font:inherit}
+#formules .s .ar{font-family:"Amiri Quran",Amiri,serif!important;font-size:22px!important;white-space:normal;line-height:1.7}
+#formules .tg.fait{border-color:var(--or);background:color-mix(in srgb,var(--or) 18%,transparent)}
+#formules .tg.fait b{color:var(--or)}
+#formules .ref{font-size:12.5px;color:var(--mut);margin-inline-start:4px}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html" aria-current="page">Tesbih<small>التسبيح</small></a></div></details></nav>
+<h2 class="hs">Tesbih <span class="arx">التسبيح</span></h2>
+<p class="intro">Chaque formule s’affiche dans le verset du Coran où elle se trouve. Comme pour répéter une sourate : le bouton rond en bas à gauche de la carte dit combien de fois (un toucher = une fois de plus, par exemple 50 au lieu de 33 ; appui long = recommencer). « Suivant » ou balayer = une fois dite ; quand le nombre arrive à 0, la formule suivante arrive. Le compte repart de zéro chaque jour, les objectifs restent.</p>
+<button type="button" id="commencer"></button>
+<div id="formules"></div>
+<p class="note">Formules prises dans le Coran (texte et versets : quran.com). Quand la formule elle-même n’est pas mot pour mot dans le Coran, c’est indiqué : le verset est celui qui l’ordonne.</p>
+</main>
+<script src="sourates.js"></script>
+<script>
+// Formules : s:v = verset où elle se trouve, n = objectif par jour, exact = la formule est mot pour mot dans le verset
+const TESBIH={liste:[
+ {s:30,v:17,n:33,exact:1,fr:"Gloire à Allah",ar:"سُبْحَـٰنَ ٱللَّهِ"},
+ {s:1,v:2,n:33,exact:1,fr:"Louange à Allah",ar:"ٱلْحَمْدُ لِلَّهِ"},
+ {s:17,v:111,n:34,fr:"Allah est le plus Grand",ar:"اللهُ أَكْبَرُ"},
+ {s:47,v:19,n:33,exact:1,fr:"Pas de divinité sauf Allah",ar:"لَآ إِلَـٰهَ إِلَّا ٱللَّهُ"},
+ {s:71,v:10,n:33,fr:"Je demande pardon à Allah",ar:"أَسْتَغْفِرُ اللهَ"},
+ {s:3,v:173,n:33,exact:1,fr:"Allah nous suffit, quel excellent Garant",ar:"حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ"},
+ {s:18,v:39,n:33,exact:1,fr:"Pas de force sinon par Allah",ar:"لَا قُوَّةَ إِلَّا بِٱللَّهِ"},
+ {s:21,v:87,n:33,exact:1,fr:"L’invocation de Yûnus",ar:"لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ"},
+ {s:56,v:74,n:33,fr:"Gloire à mon Seigneur, l’Immense",ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ"},
+ {s:87,v:1,n:33,fr:"Gloire à mon Seigneur, le Très-Haut",ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى"}
+]};
+(()=>{
+ const CLE="tesbih",jour=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+ const lire=()=>{let e;try{e=JSON.parse(localStorage.getItem(CLE))}catch{}if(!e||e.jour!==jour())e={jour:jour(),c:{}};return e};
+ const ecrire=e=>{try{localStorage.setItem(CLE,JSON.stringify(e))}catch{}};
+ const L=TESBIH.liste,id=x=>x.s+":"+x.v;
+ TESBIH.compte=i=>lire().c[i]||0;
+ TESBIH.plus=i=>{const e=lire();e.c[i]=(e.c[i]||0)+1;ecrire(e);return e.c[i]};
+ TESBIH.zero=i=>{const e=lire();delete e.c[i];ecrire(e)};
+ // objectif de chaque formule : réglable avec le bouton rond de la carte, gardé d'un jour à l'autre
+ const OBJ="tesbih-objectifs",objs=()=>{try{return JSON.parse(localStorage.getItem(OBJ))||{}}catch{return{}}};
+ TESBIH.objectif=(i,n)=>{if(n==null)return objs()[i]||L[i].n;const o=objs();o[i]=n;try{localStorage.setItem(OBJ,JSON.stringify(o))}catch{}return n};
+ window.TESBIH=TESBIH;
+ const NOM=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+ const prochain=()=>{const i=L.findIndex((f,k)=>TESBIH.compte(k)<TESBIH.objectif(k));return i<0?0:i};
+ function ouvrir(i){
+  // la carte s'ouvre sur la formule i (position mémorisée par la carte commune)
+  try{localStorage.setItem("position-tesbih",JSON.stringify(id(L[i])))}catch{}
+  CarteCadre.plein({items:L,cle:"tesbih",identifiant:id,query:"&tesbih=1",apres:afficher});
+ }
+ function afficher(){
+  const fait=L.reduce((a,f,k)=>a+Math.min(TESBIH.compte(k),TESBIH.objectif(k)),0),total=L.reduce((a,f,k)=>a+TESBIH.objectif(k),0);
+  const btn=document.getElementById("commencer");
+  btn.innerHTML=fait?(fait>=total?'✓ Tout est fait aujourd’hui · Recommencer <span class="arx">من جديد</span>':'Reprendre <span class="arx">متابعة</span> · '+fait+' / '+total):'Commencer <span class="arx">ابدأ</span>';
+  btn.onclick=()=>{if(fait>=total){const e=lire();e.c={};ecrire(e);ouvrir(0)}else ouvrir(prochain())};
+  document.getElementById("formules").innerHTML=L.map((f,k)=>{
+   const n=TESBIH.compte(k),o=TESBIH.objectif(k),ok=n>=o,so=NOM[f.s];
+   return `<button type="button" class="s mk" data-i="${k}"><span class="num">${k+1}</span><span class="t"><span class="l1"><b>${f.fr}</b><span class="ar" dir="rtl" lang="ar">${f.ar}</span></span><small><span class="tgi"><span class="tg ay${ok?" fait":""}"><b>${ok?"✓ ":""}${n} / ${o}</b></span></span><span class="ref">${so?so.fr:""} ${f.s}:${f.v}${f.exact?"":" · d’après le verset"}</span></small></span></button>`;
+  }).join("");
+ }
+ document.getElementById("formules").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)ouvrir(+b.dataset.i)});
+ afficher();
+ // depuis l'accueil, ça commence tout de suite
+ document.addEventListener("DOMContentLoaded",()=>{if(!/[?&]liste=1/.test(location.search))ouvrir(prochain())});
+})();
+</script>
+</body></html>
