@@ -1214,29 +1214,37 @@
     maj();
     carte.appendChild(b);
   }
-  // Tesbih (tesbih.html) : même carte ; le bouton rond en bas à gauche compte les formules.
-  // Toucher = +1 ; objectif atteint = carte suivante ; appui long = remise à zéro de cette formule.
+  // Tesbih (tesbih.html) : même carte, même principe que la répétition des sourates.
+  // Bouton rond en bas à gauche = combien de fois (toucher = +1 à l'objectif, mémorisé ; appui long = recommencer).
+  // « Suivant » (ou balayer) = une fois dite : le nombre restant baisse ; à 0, la formule suivante arrive.
   function boutonTesbih(carte) {
     const T = parent.TESBIH, b = document.createElement("button");
     b.type = "button"; b.id = "compteur-tesbih";
     const st = document.createElement("style");
     st.textContent = "#compteur-tesbih{position:absolute;left:12px;bottom:12px;z-index:3;width:42px;height:42px;padding:3px;border:0;border-radius:50%;cursor:pointer;color:var(--red);background:conic-gradient(var(--red) calc(var(--p,0) * 1turn),var(--line) 0);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}" +
-      "#compteur-tesbih b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);font:700 15px/1 Literata,serif;pointer-events:none}" +
+      "#compteur-tesbih b{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:var(--card);font:700 15px/1 Literata,serif;pointer-events:none}" +
+      "#compteur-tesbih b::before{content:'×';font-weight:400;font-size:12px}#compteur-tesbih.fini b::before{content:none}" +
       "#compteur-tesbih.fini b{background:var(--red);color:var(--card)}#compteur-tesbih:active b{transform:scale(.92)}" +
+      "#page.tesbih-plus{animation:tesbihPlus .25s}@keyframes tesbihPlus{50%{transform:scale(.985)}}" +
       "@media(max-width:350px){#page #compteur-tesbih{width:min(42px,calc(var(--pas-action) - 4px));height:auto;aspect-ratio:1;left:8px}}";
     document.head.appendChild(st);
     const index = () => { const e = parent.cadreEtat && parent.cadreEtat(); return e && typeof e.index === "number" ? e.index : 0; };
+    const reste = i => Math.max(0, T.objectif(i) - T.compte(i));
+    const fois = n => n > 1 ? "fois" : "fois";
     const maj = () => {
-      const i = index(), f = T.liste[i] || T.liste[0], n = T.compte(i);
-      b.style.setProperty("--p", Math.min(1, n / f.n));
-      b.classList.toggle("fini", n >= f.n);
-      b.innerHTML = `<b>${n >= f.n ? "✓" : n}</b>`;
-      b.title = `${f.fr} · ${n} / ${f.n} (appui long : remettre à zéro)`;
+      const i = index(), o = T.objectif(i), r = reste(i);
+      b.style.setProperty("--p", o ? Math.min(1, T.compte(i) / o) : 0);
+      b.classList.toggle("fini", !r);
+      b.innerHTML = `<b>${r ? r : "✓"}</b>`;
+      b.title = `${T.liste[i].fr} · encore ${r} sur ${o} (toucher : +1 · appui long : recommencer)`;
       b.setAttribute("aria-label", b.title);
     };
-    const annoncer = () => { const i = index(), f = T.liste[i]; if (f) info(`${f.fr} · ${T.compte(i)} / ${f.n}`, `${f.ar} · ${arN(T.compte(i))} / ${arN(f.n)}`, "Touche le bouton rond pour compter"); };
+    const annoncer = () => {
+      const i = index(), f = T.liste[i], r = reste(i); if (!f) return;
+      info(r ? `${f.fr} · ${r} ${fois(r)}` : `${f.fr} · fait ✓`, `${f.ar} · ${arN(r)}`, r ? "« Suivant » (ou balayer) = une fois · le rond = +1 à l’objectif" : "« Suivant » pour la formule suivante");
+    };
     let appui, debut = 0, remiseA = 0, suite;
-    const remettre = () => { remiseA = Date.now(); const i = index(); if (!T.compte(i)) return; T.zero(i); maj(); info("Compteur remis à zéro", "أُعيد العدّ"); };
+    const remettre = () => { remiseA = Date.now(); const i = index(); T.zero(i); maj(); info("On recommence cette formule", "من جديد", `${T.objectif(i)} fois`); };
     b.addEventListener("pointerdown", () => { if (Date.now() - remiseA < 1000) return; debut = Date.now(); clearTimeout(appui); appui = setTimeout(remettre, 600); });
     for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => clearTimeout(appui));
     b.addEventListener("contextmenu", e => e.preventDefault());
@@ -1247,17 +1255,31 @@
       if (Date.now() - remiseA < 1000) return;
       if (debut && Date.now() - debut >= 500) { debut = 0; remettre(); return; }
       debut = 0;
-      const i = index(), f = T.liste[i], n = T.plus(i);
-      try { navigator.vibrate && navigator.vibrate(n === f.n ? [40, 60, 40] : 12); } catch {}
-      maj();
-      if (n === f.n) {
-        clearTimeout(suite);
-        const dernier = i === T.liste.length - 1;
-        info(dernier ? "Tesbih terminé · بارك الله فيك" : `${f.fr} · ${f.n} ✓`, dernier ? "تمّ التسبيح" : `${f.ar} ✓`);
-        suite = setTimeout(() => parent.cadreAller && parent.cadreAller(1), 900);
-      }
+      const i = index(), f = T.liste[i], o = Math.min(999, T.objectif(i) + 1);
+      T.objectif(i, o); maj();
+      info(`${f.fr} : ${o} fois`, `${f.ar} ${arN(o)} مرة`, `encore ${reste(i)} · appui long pour recommencer`);
     }
     b.onclick = e => { e.stopPropagation(); if (e.pointerType === "touch" || b.dataset.tactile) return; toucher(); };
+    // « Suivant » compte une fois tant qu'il en reste (seulement sur la dernière partie d'un long verset)
+    addEventListener("click", e => {
+      const t = e.target.closest && e.target.closest("#next");
+      if (!t) return;
+      const vn = document.getElementById("vn"), p = vn && vn.textContent.match(/partie (\d+)\/(\d+)/);
+      if (p && +p[1] < +p[2]) return;
+      const i = index(), f = T.liste[i];
+      if (!f || !reste(i)) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      T.plus(i); const r = reste(i);
+      try { navigator.vibrate && navigator.vibrate(r ? 12 : [40, 60, 40]); } catch {}
+      carte.classList.remove("tesbih-plus"); void carte.offsetWidth; carte.classList.add("tesbih-plus");
+      maj();
+      if (!r) {
+        clearTimeout(suite);
+        const dernier = i === T.liste.length - 1;
+        info(dernier ? "Tesbih terminé · بارك الله فيك" : `${f.fr} · ${T.objectif(i)} ✓`, dernier ? "تمّ التسبيح" : `${f.ar} ✓`);
+        suite = setTimeout(() => parent.cadreAller && parent.cadreAller(1), 900);
+      }
+    }, true);
     carte.appendChild(b);
     maj(); annoncer();
     const vn = document.getElementById("vn");
