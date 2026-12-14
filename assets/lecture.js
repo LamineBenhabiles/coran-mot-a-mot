@@ -1049,8 +1049,16 @@
   const icone = '<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg>';
   const style = document.createElement("style");
   style.textContent = `
-    #retourner-verset,.tourner-extrait{display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;color:var(--red);padding:0;background:var(--card);width:42px;height:42px;border-radius:50%;border:1px solid var(--line)}
-    #retourner-verset{position:absolute;left:12px;bottom:12px;z-index:3}
+    #retourner-verset,#repeter-sourate,.tourner-extrait{display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;color:var(--red);padding:0;background:var(--card);width:42px;height:42px;border-radius:50%;border:1px solid var(--line)}
+    #retourner-verset,#repeter-sourate{position:absolute;left:12px;bottom:12px;z-index:3}
+    #repeter-sourate{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    #repeter-sourate svg{pointer-events:none}
+    #repeter-sourate[data-n]:not([data-n="0"]){background:var(--red);border-color:var(--red);color:var(--card)}
+    #repeter-sourate b{font:700 17px/1 Literata,serif;pointer-events:none}
+    #repeter-sourate b::before{content:"×";font-weight:400;font-size:13px;margin-inline-end:1px}
+    #info-repetition{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:70;width:max-content;max-width:90vw;box-sizing:border-box;padding:8px 15px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:600 14px/1.4 Literata,serif;text-align:center;box-shadow:0 8px 28px #0005;pointer-events:none}
+    #info-repetition small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+    #info-repetition .arx{display:block;font:18px/1.4 Amiri,serif;color:var(--red)}
     .tourner-extrait{margin-inline-start:auto;border:none;background:transparent}
     .fv .h button.tourner-extrait{color:var(--red)}
     .tourner-extrait svg,#retourner-verset svg{pointer-events:none}
@@ -1149,9 +1157,58 @@
     contenu.classList.add("change");
     bouton.setAttribute("aria-pressed",String(dos));
   },true);
+  // Répéter la sourate : chaque toucher ajoute un tour ; à « Terminer », la lecture reprend au verset 1
+  // et le compteur baisse d'un. Appui long = remise à zéro. Pas dans une carte affichée par Thèmes (cadre).
+  let tours = 0, infoMinuterie;
+  const arN = n => String(n).replace(/\d/g, c => "٠١٢٣٤٥٦٧٨٩"[c]);
+  const enArabe = () => document.documentElement.dataset.langue === "ar";
+  function info(fr, ar, aide) {
+    let o = document.getElementById("info-repetition");
+    if (!o) { o = document.createElement("div"); o.id = "info-repetition"; o.setAttribute("role", "status"); document.body.appendChild(o); }
+    o.innerHTML = (enArabe() ? "" : `<span class="frx">${fr}</span>`) + (document.documentElement.dataset.langue === "fr" ? "" : `<span class="arx" lang="ar" dir="rtl">${ar}</span>`) + (aide && !enArabe() ? `<small>${aide}</small>` : "");
+    clearTimeout(infoMinuterie); infoMinuterie = setTimeout(() => o.remove(), 2200);
+  }
+  self.repetition = {
+    reste: () => tours,
+    // appelé quand on touche « Terminer » : vrai si la sourate repart du début
+    boucler() {
+      if (tours <= 0 || typeof self.go !== "function") return false;
+      tours--; maj(); self.go(0);
+      info(tours ? `Depuis le début · encore ${tours} fois` : "Depuis le début · dernier tour",
+           tours ? `من البداية · بقي ${arN(tours)}` : "من البداية · المرة الأخيرة");
+      return true;
+    }
+  };
+  let maj = () => {};
+  function boutonRepeter(carte) {
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "repeter-sourate";
+    maj = () => {
+      b.dataset.n = tours;
+      b.innerHTML = tours ? `<b>${tours}</b>` : icone;
+      b.title = tours ? `Répéter la sourate encore ${tours} fois (appui long : remettre à zéro)` : "Répéter la sourate depuis le début";
+      b.setAttribute("aria-label", b.title);
+      document.dispatchEvent(new Event("repetition-change"));
+    };
+    let appui, long = false;
+    b.addEventListener("pointerdown", () => { long = false; clearTimeout(appui); appui = setTimeout(() => {
+      long = true; if (!tours) return; tours = 0; maj(); info("Répétition arrêtée", "أُلغي التكرار");
+    }, 650); });
+    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => clearTimeout(appui));
+    b.addEventListener("contextmenu", e => e.preventDefault());
+    b.onclick = e => {
+      e.stopPropagation();
+      if (long) { long = false; return; }
+      tours = Math.min(99, tours + 1); maj();
+      info(`Répéter la sourate : ${tours} fois`, `تكرار السورة ${arN(tours)} ${tours > 1 && tours < 11 ? "مرات" : "مرة"}`, "À la fin, elle reprend au verset 1 · appui long pour annuler");
+    };
+    maj();
+    carte.appendChild(b);
+  }
   document.addEventListener("DOMContentLoaded", () => {
     const carte = document.getElementById("page"), flip = document.getElementById("flip");
     if (!carte || !flip || typeof window.retourner !== "function") return;
+    if (!self.CADRE && typeof self.go === "function") { boutonRepeter(carte); return; }
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.id = "retourner-verset";
