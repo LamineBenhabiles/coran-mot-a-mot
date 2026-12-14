@@ -1262,7 +1262,7 @@
       if (Date.now() - remiseA < 1000) return;
       if (debut && Date.now() - debut >= 500) { debut = 0; remettre(); return; }
       debut = 0;
-      const i = index(), f = T.liste[i], o = Math.min(999, T.objectif(i) + 1);
+      const i = index(), f = T.liste[i], o = Math.min(9999, T.objectif(i) + 1);
       T.objectif(i, o); maj(); document.dispatchEvent(new Event("tesbih-compte"));
       info(`${f.fr} : ${o} fois`, `${f.ar} ${arN(o)} مرة`, `encore ${reste(i)} · appui long pour recommencer`);
     }
