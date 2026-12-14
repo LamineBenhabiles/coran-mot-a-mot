@@ -1225,7 +1225,14 @@
       "#compteur-tesbih b{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:var(--card);font:700 15px/1 Literata,serif;pointer-events:none}" +
       "#compteur-tesbih b::before{content:'×';font-weight:400;font-size:12px}#compteur-tesbih.fini b::before{content:none}" +
       "#compteur-tesbih.fini b{background:var(--red);color:var(--card)}#compteur-tesbih:active b{transform:scale(.92)}" +
-      "#page.tesbih-plus{animation:tesbihPlus .25s}@keyframes tesbihPlus{50%{transform:scale(.985)}}" +
+      // paquet de cartes : deux cartes fantômes dessous ; à chaque compte, la carte du dessus s'envole et la suivante monte
+      "html.tesbih #page{box-shadow:0 9px 0 -4px var(--card),0 9px 0 -3px var(--line),0 18px 0 -9px var(--card),0 18px 0 -8px var(--line),0 18px 30px -18px rgba(0,0,0,.35)}" +
+      "html.tesbih #page:is(.gl-d,.gl-g){animation:none}" +
+      "#page.tesbih-monte{animation:tesbihMonte .28s ease-out}@keyframes tesbihMonte{from{transform:translateY(7px) scale(.975);opacity:.75}}" +
+      ".tesbih-vol{position:fixed!important;margin:0!important;z-index:60;pointer-events:none;box-sizing:border-box;animation:tesbihVol .36s cubic-bezier(.25,.7,.45,1) forwards}" +
+      ".tesbih-vol.g{animation-name:tesbihVolG}" +
+      "@keyframes tesbihVol{to{transform:translateX(115vw) rotate(9deg);opacity:.2}}@keyframes tesbihVolG{to{transform:translateX(-115vw) rotate(-9deg);opacity:.2}}" +
+      "@media(prefers-reduced-motion:reduce){.tesbih-vol{animation-duration:.01s}#page.tesbih-monte{animation:none}}" +
       "@media(max-width:350px){#page #compteur-tesbih{width:min(42px,calc(var(--pas-action) - 4px));height:auto;aspect-ratio:1;left:8px}}";
     document.head.appendChild(st);
     const index = () => { const e = parent.cadreEtat && parent.cadreEtat(); return e && typeof e.index === "number" ? e.index : 0; };
@@ -1271,7 +1278,7 @@
       e.preventDefault(); e.stopImmediatePropagation();
       T.plus(i); const r = reste(i);
       try { navigator.vibrate && navigator.vibrate(r ? 12 : [40, 60, 40]); } catch {}
-      carte.classList.remove("tesbih-plus"); void carte.offsetWidth; carte.classList.add("tesbih-plus");
+      envoler();
       maj();
       if (!r) {
         clearTimeout(suite);
@@ -1308,6 +1315,19 @@
       e.stopImmediatePropagation();
       if (typeof window.retourner === "function") window.retourner();
     }, true);
+    // la carte du dessus (copie figée) glisse hors de l'écran ; la vraie carte, déjà à jour, monte du paquet
+    function envoler() {
+      const r = carte.getBoundingClientRect(), copie = carte.cloneNode(true);
+      // les id restent sur la copie (mise en page « #page … ») ; getElementById trouve toujours la vraie carte, placée avant
+      copie.classList.remove("gl-d", "gl-g", "tesbih-monte");
+      copie.setAttribute("aria-hidden", "true");
+      copie.classList.add("carte", "tesbih-vol");
+      const cs = getComputedStyle(carte);
+      Object.assign(copie.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", background: cs.backgroundImage !== "none" ? cs.background : "var(--card)", backgroundColor: cs.backgroundColor === "rgba(0, 0, 0, 0)" ? "var(--card)" : cs.backgroundColor, borderRadius: cs.borderRadius, border: cs.border });
+      carte.after(copie);
+      setTimeout(() => copie.remove(), 450);
+      carte.classList.remove("tesbih-monte"); void carte.offsetWidth; carte.classList.add("tesbih-monte");
+    }
     carte.appendChild(b);
     formule(); maj(); annoncer();
     const vn = document.getElementById("vn"), arEl = document.getElementById("ar");
