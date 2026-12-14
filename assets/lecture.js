@@ -1280,10 +1280,39 @@
         suite = setTimeout(() => parent.cadreAller && parent.cadreAller(1), 900);
       }
     }, true);
+    // La carte montre la formule seule (pas tout le verset) ; le verset où elle se trouve reste en petit dessous.
+    const st2 = document.createElement("style");
+    st2.textContent = "#ar.tesbih-ar{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}" +
+      "#ar.tesbih-ar .tesbih-f{display:block;font-size:1.35em;line-height:1.9}#ar.tesbih-ar .w{cursor:inherit}" +
+      "#ar.tesbih-ar .tesbih-ref,.tesbih-ref-fr{display:block;margin-top:14px;font:400 14px/1.4 Literata,serif;color:var(--mut);direction:ltr}" +
+      "html.tesbih #mam{display:none!important}html.tesbih #tr{text-align:center;font-size:1.25em}html.tesbih #tr i{display:block;color:var(--mut);font-size:.8em;margin-top:6px}";
+    document.head.appendChild(st2);
+    document.documentElement.classList.add("tesbih");
+    const echap = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    let pose = false;
+    function formule() {
+      const i = index(), f = T.liste[i], ar = document.getElementById("ar"), tr = document.getElementById("tr");
+      if (!f || !ar) return;
+      const nom = (parent.SOURATES || []).find(x => x.n === f.s), ref = `${nom ? nom.fr + " · " : ""}${f.s}:${f.v}${f.exact ? "" : " · d’après le verset"}`;
+      pose = true;
+      ar.classList.add("tesbih-ar");
+      ar.innerHTML = `<span class="tesbih-f" dir="rtl" lang="ar">${f.ar.split(" ").map(m => `<span class="w">${echap(m)}</span>`).join(" ")}</span><small class="tesbih-ref">${echap(ref)}</small>`;
+      if (tr) tr.innerHTML = `${echap(f.sens || f.fr)}<i>${echap(f.tr || "")}</i><small class="tesbih-ref-fr">${echap(ref)}</small>`;
+      const h = document.querySelector("#fAr .hint"); if (h) h.textContent = "« Suivant » = une fois · ↻ Français";
+      const cr = document.querySelector("#fFr .trv > small"); if (cr) cr.hidden = true;
+      pose = false;
+    }
+    // toucher la formule retourne la carte (pas de fiche de mot : ce n'est pas le texte du verset)
+    addEventListener("click", e => {
+      if (!e.target.closest || !e.target.closest("#ar.tesbih-ar")) return;
+      e.stopImmediatePropagation();
+      if (typeof window.retourner === "function") window.retourner();
+    }, true);
     carte.appendChild(b);
-    maj(); annoncer();
-    const vn = document.getElementById("vn");
+    formule(); maj(); annoncer();
+    const vn = document.getElementById("vn"), arEl = document.getElementById("ar");
     if (vn) new MutationObserver(() => { maj(); }).observe(vn, { childList: true, characterData: true, subtree: true });
+    if (arEl) new MutationObserver(() => { if (!pose && !arEl.querySelector(".tesbih-f")) formule(); }).observe(arEl, { childList: true });
   }
   document.addEventListener("DOMContentLoaded", () => {
     const carte = document.getElementById("page"), flip = document.getElementById("flip");
