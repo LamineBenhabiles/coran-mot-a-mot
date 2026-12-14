@@ -50,7 +50,11 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 #formules .pas button{width:34px;height:34px;border:0;border-radius:50%;background:color-mix(in srgb,var(--or) 18%,transparent);color:var(--ink);font:600 20px/1 Literata,serif;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
 #formules .pas button:active{background:var(--or);color:var(--card)}
 #formules .pas b{min-width:30px;text-align:center;font:700 15px/1 Literata,serif;font-variant-numeric:tabular-nums}
-#formules .s.saute{opacity:.55}#formules .s.saute .pas{opacity:1}
+#formules .s.saute .l1,#formules .s.saute .tgi,#formules .s.saute .ref{opacity:.55}
+#formules .ordre{display:inline-flex;gap:4px;flex:none}
+#formules .ordre button{width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--red);font:600 18px Georgia,serif;cursor:pointer;touch-action:manipulation}
+#formules .ordre button:disabled{opacity:.35;cursor:default}
+#formules .ordre button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #commencer:disabled{opacity:.6;cursor:default}
 #formules .s .t>small{flex-wrap:wrap;row-gap:6px;gap:6px}#formules .ref{font-size:12.5px;color:var(--mut);margin-inline-start:4px}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
@@ -91,7 +95,16 @@ const TESBIH={liste:[
  window.TESBIH=TESBIH;
  const NOM=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
  // formules lancées sur les cartes = celles dont l'objectif n'est pas 0 ; la carte lit TESBIH.ordre (position → formule)
- const actives=()=>L.map((f,k)=>k).filter(k=>TESBIH.objectif(k)>0);
+ // Les indices d'origine restent les clés des compteurs et des objectifs.
+ const CLE_ORDRE="tesbih-ordre";
+ const indices=L.map((_,k)=>k);
+ let sauvegarde=[];
+ try{sauvegarde=JSON.parse(localStorage.getItem(CLE_ORDRE))}catch{}
+ const ordre=[...new Set([
+  ...(Array.isArray(sauvegarde)?sauvegarde.filter(k=>indices.includes(k)):[]),
+  ...indices
+ ])];
+ const actives=()=>ordre.filter(k=>TESBIH.objectif(k)>0);
  const prochain=()=>{const A=actives(),i=A.find(k=>TESBIH.compte(k)<TESBIH.objectif(k));return i==null?A[0]:i};
  function ouvrir(i){
   // la carte s'ouvre sur la formule i (position mémorisée par la carte commune)
@@ -106,13 +119,32 @@ const TESBIH={liste:[
   btn.disabled=!total;
   btn.innerHTML=!total?'Mets au moins une formule au-dessus de 0':fait?(fait>=total?'✓ Tout est fait aujourd’hui · Recommencer <span class="arx">من جديد</span>':'Reprendre <span class="arx">متابعة</span> · '+fait+' / '+total):'Commencer <span class="arx">ابدأ</span>';
   btn.onclick=()=>{if(!total)return;if(fait>=total){const e=lire();e.c={};ecrire(e);ouvrir(actives()[0])}else ouvrir(prochain())};
-  document.getElementById("formules").innerHTML=L.map((f,k)=>{
+  document.getElementById("formules").innerHTML=ordre.map((k,position)=>{
+   const f=L[k];
    const n=TESBIH.compte(k),o=TESBIH.objectif(k),ok=o>0&&n>=o,so=NOM[f.s];
-   return `<div class="s mk${o?"":" saute"}" data-i="${k}" role="button" tabindex="0"><span class="num">${k+1}</span><span class="t"><span class="l1"><b>${f.fr}</b><span class="ar" dir="rtl" lang="ar">${f.ar}</span></span><small><span class="tgi"><span class="tg ay${ok?" fait":""}"><b>${ok?"✓ ":""}${o?(n+" / "+o):"sautée"}</b></span></span><span class="ref">${so?so.fr:""} ${f.s}:${f.v}${f.exact?"":" · d’après le verset"}</span><span class="pas" aria-label="Nombre de fois"><button type="button" data-d="-1" aria-label="Une fois de moins">−</button><b>${o}</b><button type="button" data-d="1" aria-label="Une fois de plus">+</button></span></small></span></div>`;
+   return `<div class="s mk${o?"":" saute"}" data-i="${k}" role="button" tabindex="0"><span class="num">${position+1}</span><span class="t"><span class="l1"><b>${f.fr}</b><span class="ar" dir="rtl" lang="ar">${f.ar}</span></span><small><span class="tgi"><span class="tg ay${ok?" fait":""}"><b>${ok?"✓ ":""}${o?(n+" / "+o):"sautée"}</b></span></span><span class="ref">${so?so.fr:""} ${f.s}:${f.v}${f.exact?"":" · d’après le verset"}</span><span class="pas" aria-label="Nombre de fois"><button type="button" data-d="-1" aria-label="Une fois de moins">−</button><b>${o}</b><button type="button" data-d="1" aria-label="Une fois de plus">+</button></span>
+   <span class="ordre"><button type="button" data-deplacer="-1" aria-label="Monter la formule" title="Monter"${position===0?" disabled":""}>↑</button><button type="button" data-deplacer="1" aria-label="Descendre la formule" title="Descendre"${position===ordre.length-1?" disabled":""}>↓</button></span></small></span></div>`;
   }).join("");
  }
  const F=document.getElementById("formules");
- F.addEventListener("click",e=>{if(e.target.closest(".pas"))return;const b=e.target.closest("[data-i]");if(b&&TESBIH.objectif(+b.dataset.i)>0)ouvrir(+b.dataset.i)});
+ F.addEventListener("click",e=>{
+  const ligne=e.target.closest("[data-i]");
+  if(!ligne || e.target.closest(".pas"))return;
+  const k=Number(ligne.dataset.i);
+  const commande=e.target.closest("[data-deplacer]");
+  if(commande){
+   const position=ordre.indexOf(k),direction=Number(commande.dataset.deplacer);
+   const cible=position+direction;
+   if(cible<0 || cible>=ordre.length)return;
+   [ordre[position],ordre[cible]]=[ordre[cible],ordre[position]];
+   try{localStorage.setItem(CLE_ORDRE,JSON.stringify(ordre))}catch{}
+   afficher();
+   const boutons=F.querySelectorAll(`[data-i="${k}"] [data-deplacer]:not(:disabled)`);
+   (Array.from(boutons).find(b=>b.dataset.deplacer===commande.dataset.deplacer) || boutons[0])?.focus({preventScroll:true});
+   return;
+  }
+  if(TESBIH.objectif(k)>0)ouvrir(k);
+ });
  // − / + : un toucher = 1 ; appui maintenu = ça défile
  function regler(k,d){const o=Math.max(0,Math.min(999,TESBIH.objectif(k)+d));TESBIH.objectif(k,o);afficher()}
  let rep,dep;
