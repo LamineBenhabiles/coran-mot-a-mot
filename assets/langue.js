@@ -38,7 +38,7 @@
     "De Qaf (50) à An-Nas (114).": "من ق (50) إلى الناس (114).",
     "Installer sur l'écran d'accueil": "تثبيت على الشاشة الرئيسية",
     "Lire depuis le verset 1 ›": "القراءة من الآية 1 ›", "Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.": "اضغط مرتين على سورة لفتحها مباشرة · اضغط هذه البطاقة لإغلاقها.", "Les parties": "", "Reprendre": "متابعة القراءة",
-    "Fermer ×": "إغلاق ×", "Fermer": "إغلاق", "Voir plus": "المزيد", "Chargement…": "جارٍ التحميل…", "Thème introuvable.": "الموضوع غير موجود.",
+    "Fermer ×": "إغلاق ×", "Fermer": "إغلاق", "Lire la question": "اقرأ السؤال", "Voir la réponse du Coran": "جواب القرآن", "Revoir la question": "العودة إلى السؤال", "Questions du Coran": "أسئلة القرآن", "Voir plus": "المزيد", "Chargement…": "جارٍ التحميل…", "Thème introuvable.": "الموضوع غير موجود.",
     "Comment ce thème est fait": "كيف صُنع هذا الموضوع", "suite du passage": "تتمة المقطع",
     "La bonne nouvelle": "البشارة", "L'avertissement": "النذارة", "Les deux ensemble": "الاثنتان معًا",
     "Comment ces listes sont faites": "كيف صُنعت هذه القوائم",
