@@ -44,19 +44,17 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 #formules{display:grid;gap:8px}
 #formules .s{width:100%;text-align:left;cursor:pointer;font:inherit}
 #formules .s .ar{font-family:"Amiri Quran",Amiri,serif!important;font-size:22px!important;white-space:normal;line-height:1.7}
-#formules .tg.fait{border-color:var(--or);background:color-mix(in srgb,var(--or) 18%,transparent)}
-#formules .tg.fait b{color:var(--or)}
 #formules .pas{margin-left:auto;flex:none;display:flex;align-items:center;gap:2px;border:1px solid color-mix(in srgb,var(--or) 70%,transparent);border-radius:99px;background:var(--card);padding:2px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #formules .pas button{width:34px;height:34px;border:0;border-radius:50%;background:color-mix(in srgb,var(--or) 18%,transparent);color:var(--ink);font:600 20px/1 Literata,serif;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
 #formules .pas button:active{background:var(--or);color:var(--card)}
 #formules .pas b{min-width:30px;text-align:center;font:700 15px/1 Literata,serif;font-variant-numeric:tabular-nums}
-#formules .s.saute .l1,#formules .s.saute .tgi,#formules .s.saute .ref{opacity:.55}
+#formules .s.saute .l1{opacity:.55}
 #formules .ordre{display:inline-flex;gap:4px;flex:none}
 #formules .ordre button{width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--red);font:600 18px Georgia,serif;cursor:pointer;touch-action:manipulation}
 #formules .ordre button:disabled{opacity:.35;cursor:default}
 #formules .ordre button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #commencer:disabled{opacity:.6;cursor:default}
-#formules .s .t>small{flex-wrap:wrap;row-gap:6px;gap:6px}#formules .ref{font-size:12.5px;color:var(--mut);margin-inline-start:4px}
+#formules .s .t>small{flex-wrap:wrap;justify-content:flex-end;gap:6px}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html" aria-current="page">Tesbih<small>التسبيح</small></a></div></details></nav>
@@ -93,7 +91,6 @@ const TESBIH={liste:[
  const OBJ="tesbih-objectifs",objs=()=>{try{return JSON.parse(localStorage.getItem(OBJ))||{}}catch{return{}}};
  TESBIH.objectif=(i,n)=>{if(n==null){const o=objs();return i in o?o[i]:L[i].n}const o=objs();o[i]=n;try{localStorage.setItem(OBJ,JSON.stringify(o))}catch{}return n};
  window.TESBIH=TESBIH;
- const NOM=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
  // formules lancées sur les cartes = celles dont l'objectif n'est pas 0 ; la carte lit TESBIH.ordre (position → formule)
  // Les indices d'origine restent les clés des compteurs et des objectifs.
  const CLE_ORDRE="tesbih-ordre";
@@ -121,8 +118,8 @@ const TESBIH={liste:[
   btn.onclick=()=>{if(!total)return;if(fait>=total){const e=lire();e.c={};ecrire(e);ouvrir(actives()[0])}else ouvrir(prochain())};
   document.getElementById("formules").innerHTML=ordre.map((k,position)=>{
    const f=L[k];
-   const n=TESBIH.compte(k),o=TESBIH.objectif(k),ok=o>0&&n>=o,so=NOM[f.s];
-   return `<div class="s mk${o?"":" saute"}" data-i="${k}" role="button" tabindex="0"><span class="num">${position+1}</span><span class="t"><span class="l1"><b>${f.fr}</b><span class="ar" dir="rtl" lang="ar">${f.ar}</span></span><small><span class="tgi"><span class="tg ay${ok?" fait":""}"><b>${ok?"✓ ":""}${o?(n+" / "+o):"sautée"}</b></span></span><span class="ref">${so?so.fr:""} ${f.s}:${f.v}${f.exact?"":" · d’après le verset"}</span><span class="pas" aria-label="Nombre de fois"><button type="button" data-d="-1" aria-label="Une fois de moins">−</button><b>${o}</b><button type="button" data-d="1" aria-label="Une fois de plus">+</button></span>
+   const o=TESBIH.objectif(k);
+   return `<div class="s mk${o?"":" saute"}" data-i="${k}" role="button" tabindex="0"><span class="t"><span class="l1"><b>${f.fr}</b><span class="ar" dir="rtl" lang="ar">${f.ar}</span></span><small><span class="pas" aria-label="Nombre de fois"><button type="button" data-d="-1" aria-label="Une fois de moins">−</button><b>${o}</b><button type="button" data-d="1" aria-label="Une fois de plus">+</button></span>
    <span class="ordre"><button type="button" data-deplacer="-1" aria-label="Monter la formule" title="Monter"${position===0?" disabled":""}>↑</button><button type="button" data-deplacer="1" aria-label="Descendre la formule" title="Descendre"${position===ordre.length-1?" disabled":""}>↓</button></span></small></span></div>`;
   }).join("");
  }
