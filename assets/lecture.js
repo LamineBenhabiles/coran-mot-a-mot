@@ -906,6 +906,34 @@
       if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
       liens.set(chemin, el);
     }
+    // Badge du nombre de sourates favorites (clé « sourates-fav ») sur l'étoile Favoris
+    const favLien = liens.get("favoris.html");
+    const badgeFav = document.createElement("b");
+    badgeFav.className = "badge-fav";
+    badgeFav.setAttribute("aria-hidden", "true");
+    favLien.append(badgeFav);
+    function majBadgeFav() {
+      let n = 0;
+      try { const L = JSON.parse(localStorage.getItem("sourates-fav")); if (Array.isArray(L)) n = new Set(L).size; } catch {}
+      badgeFav.hidden = !n;
+      badgeFav.textContent = n > 99 ? "99+" : String(n);
+      favLien.setAttribute("aria-label", n ? "Favoris, " + n + " sourate" + (n > 1 ? "s" : "") + " favorite" + (n > 1 ? "s" : "") : "Favoris");
+    }
+    majBadgeFav();
+    window.addEventListener("pageshow", majBadgeFav);
+    window.addEventListener("storage", e => { if (e.key === "sourates-fav" || e.key === null) majBadgeFav(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) majBadgeFav(); });
+    document.addEventListener("click", () => setTimeout(majBadgeFav, 0));
+    // Tesbih dans l'en-tête de l'accueil, sous l'engrenage des réglages
+    if (document.querySelector(".entete-accueil") && !document.getElementById("tesbih-haut")) {
+      const t = document.createElement("a");
+      t.id = "tesbih-haut";
+      t.href = new URL("tesbih.html", racine).href;
+      t.title = "Tesbih التسبيح";
+      t.setAttribute("aria-label", "Tesbih");
+      t.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2"/><circle cx="7.5" cy="6" r="1.6"/><circle cx="16.5" cy="6" r="1.6"/><circle cx="5" cy="10.5" r="1.6"/><circle cx="19" cy="10.5" r="1.6"/><circle cx="6.5" cy="15" r="1.6"/><circle cx="17.5" cy="15" r="1.6"/><path d="M12 16v6" stroke="currentColor" stroke-width="1.8"/></svg>';
+      document.body.append(t);
+    }
     const cle = "coran-menu-bas-v1";
     const defaut = [...liens.keys()].slice(0,5);
     let choix = defaut;
@@ -1014,7 +1042,14 @@
       body:not(:has(.entete-accueil)) main{padding-top:calc(env(safe-area-inset-top,0px) + 14px)!important}
       body > #reglages.reglages-haut{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:12px;z-index:7;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;padding:0}
       body > #reglages.reglages-haut .lib{display:none}
-      body:has(.entete-accueil) > #reglages.reglages-haut{top:calc(env(safe-area-inset-top,0px) + 34px)}
+      body:has(.entete-accueil) > #reglages.reglages-haut{top:calc(env(safe-area-inset-top,0px) + 6px)}
+      body > #tesbih-haut{position:absolute;top:calc(env(safe-area-inset-top,0px) + 48px);right:12px;z-index:7;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--mut);text-decoration:none}
+      body > #tesbih-haut svg{width:22px;height:22px}
+      body > #tesbih-haut:focus-visible{outline:2px solid currentColor}
+      body:has(#tesbih-haut) .entete-accueil h1{padding-inline:56px}
+      body > .raccourcis-accueil > #raccourci-favoris{position:relative}
+      body > .raccourcis-accueil .badge-fav{position:absolute;top:3px;left:calc(50% + 5px);min-width:17px;height:17px;box-sizing:border-box;padding:0 4px;border-radius:9px;background:var(--red);color:var(--bg);border:1.5px solid var(--card,var(--bg));font:700 10px/14px system-ui,-apple-system,sans-serif;text-align:center;letter-spacing:0;pointer-events:none;font-variant-numeric:tabular-nums}
+      body > .raccourcis-accueil .badge-fav[hidden]{display:none}
       body > #reglages.reglages-haut:focus-visible{outline:2px solid currentColor}
       body > .raccourcis-accueil > :is(a,button) > svg{width:22px;height:22px;flex:none}
       body > .raccourcis-accueil .lib{font:10.5px/1.1 Literata,Georgia,serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
