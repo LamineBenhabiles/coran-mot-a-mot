@@ -1263,15 +1263,14 @@
       // paquet de cartes : deux cartes fantômes dessous ; à chaque compte, la carte du dessus s'envole et la suivante monte
       "html.tesbih main{padding-bottom:30px}html.tesbih #page{--fantome:color-mix(in srgb,var(--red) 55%,var(--line));box-shadow:0 12px 0 -5px var(--card),0 12px 0 -3px var(--fantome),0 24px 0 -11px var(--card),0 24px 0 -9px color-mix(in srgb,var(--fantome) 70%,transparent),0 26px 34px -16px rgba(0,0,0,.45)}" +
       "html.tesbih #page:is(.gl-d,.gl-g){animation:none}" +
-      "#page.tesbih-monte{animation:tesbihMonte .42s cubic-bezier(.2,.8,.3,1)}@keyframes tesbihMonte{from{transform:translateY(14px) scale(.94);opacity:.55}}" +
+      "#page.tesbih-monte{animation:tesbihMonte .42s cubic-bezier(.2,.8,.3,1)}@keyframes tesbihMonte{from{transform:translateY(8px) scale(.985)}}" +
       ".tesbih-vol{position:fixed!important;margin:0!important;z-index:60;pointer-events:none;box-sizing:border-box;box-shadow:0 20px 40px -10px rgba(0,0,0,.55)!important;animation:tesbihVol .55s cubic-bezier(.3,.6,.35,1) forwards}" +
       ".tesbih-vol.g{animation-name:tesbihVolG}" +
       "@keyframes tesbihVol{" +
-      "0%{transform:none;filter:none}" +
-      "18%{border-color:var(--or,var(--red));filter:drop-shadow(0 0 8px color-mix(in srgb,var(--or,var(--red)) 58%,transparent))}" +
+      "0%{transform:none}" +
       "25%{transform:translate(18vw,-8px) rotate(5deg)}" +
-      "100%{transform:translate(125vw,-40px) rotate(22deg);opacity:0;filter:none}}" +
-      "@keyframes tesbihVolG{to{transform:translateX(-115vw) rotate(-9deg);opacity:.2}}" +
+      "100%{transform:translate(125vw,-40px) rotate(12deg)}}" +
+      "@keyframes tesbihVolG{to{transform:translateX(-115vw) rotate(-9deg)}}" +
       "@media(prefers-reduced-motion:reduce){.tesbih-vol{animation-duration:.01s}#page.tesbih-monte{animation:none}}" +
       "@media(max-width:350px){#page #compteur-tesbih{width:min(42px,calc(var(--pas-action) - 4px));height:auto;aspect-ratio:1;left:8px}}";
     document.head.appendChild(st);
@@ -1361,7 +1360,7 @@
       copie.setAttribute("aria-hidden", "true");
       copie.classList.add("carte", "tesbih-vol");
       const cs = getComputedStyle(carte);
-      Object.assign(copie.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", background: cs.backgroundImage !== "none" ? cs.background : "var(--card)", backgroundColor: cs.backgroundColor === "rgba(0, 0, 0, 0)" ? "var(--card)" : cs.backgroundColor, borderRadius: cs.borderRadius, border: cs.border });
+      Object.assign(copie.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", background: "color-mix(in srgb, var(--card) 78%, var(--or, var(--red)))", opacity: "1", borderRadius: cs.borderRadius, border: cs.border });
       carte.after(copie);
       copie.addEventListener("animationend", e => { if (e.target === copie) copie.remove(); });
       setTimeout(() => copie.remove(), 650);
