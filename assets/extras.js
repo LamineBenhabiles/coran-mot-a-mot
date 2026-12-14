@@ -434,18 +434,19 @@
     const suivant = document.getElementById("next");
     const carteLecture = document.getElementById("page");
     if (!ar || !carteLecture || !suivant) return;
-    const actif = () => localStorage.getItem("defilement-adaptatif") === "oui";
+    const tesbih = self.tesbihLecture;
+    const actif = () => Boolean(tesbih) || localStorage.getItem("defilement-adaptatif") === "oui";
     try { if (!actif()) return; } catch { return; }
     const bouton = document.createElement("button");
     bouton.id = "auto-lecture";
     bouton.type = "button";
     carteLecture.appendChild(bouton);
-    let pause = false;
+    let pause = tesbih ? !tesbih.session.defilement : false;
     let minuterie;
     const lire = cle => { try { return localStorage.getItem(cle); } catch { return null; } };
     const intelligent = () => lire("defilement-mode") !== "rapide";
     const boucle = () => (self.repetition ? self.repetition.reste() : 0) > 0;
-    const auBout = () => suivant.disabled || (suivant.classList.contains("fin") && !boucle());
+    const auBout = () => tesbih ? tesbih.reste() === 0 : suivant.disabled || (suivant.classList.contains("fin") && !boucle());
     let mesures = [];
     try {
       mesures = JSON.parse(lire("defilement-mesures") || "[]")
@@ -467,7 +468,7 @@
       debut = null;
     }
     function avancer() {
-      if (automatique || pause || bloque() || !intelligent() || auBout()) return;
+      if (tesbih || automatique || pause || bloque() || !intelligent() || auBout()) return;
       const n = ar.querySelectorAll("button.w").length;
       const temps = lu + (debut === null ? 0 : (performance.now()-debut)/1000);
       if (!n || temps < 1 || temps > 60) return;
@@ -509,7 +510,7 @@
       bouton.title = fin ? "Dernière carte" : traduction() ? "Défilement en pause sur la traduction" : pause ? "Reprendre le défilement" : "Mettre le défilement en pause";
       bouton.setAttribute("aria-label", bouton.title);
       if (pause || fin || bloque()) return;
-      const mots = ar.querySelectorAll("button.w").length;
+      const mots = ar.querySelectorAll(tesbih ? ".tesbih-f .w" : "button.w").length;
       if (!mots) return;
       const vitesse = intelligent() ? rythme() + marge : 0.4;
       const secondes = Math.max(0.35, Math.max(2, 1 + mots * vitesse) - lu);
@@ -524,6 +525,7 @@
     const basculerDefilement = () => {
       if (auBout()) return false;
       pause = !pause;
+      if (tesbih) tesbih.session.defilement = !pause;
       programmer();
       return true;
     };
@@ -548,6 +550,7 @@
     }).observe(document.body, { childList: true });
     document.addEventListener("infos-verset-change", programmer);
     document.addEventListener("repetition-change", programmer);
+    if (tesbih) document.addEventListener("tesbih-compte", () => { debut = null; lu = 0; programmer(); });
     document.addEventListener("visibilitychange", programmer);
     window.addEventListener("hashchange", programmer);
     window.addEventListener("pagehide", () => { mesurer(); clearTimeout(minuterie); });

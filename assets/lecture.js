@@ -1237,7 +1237,7 @@
     document.head.appendChild(st);
     const index = () => { const e = parent.cadreEtat && parent.cadreEtat(), p = e && typeof e.index === "number" ? e.index : 0; return T.ordre ? T.ordre[p] : p; };
     const reste = i => Math.max(0, T.objectif(i) - T.compte(i));
-    const fois = n => n > 1 ? "fois" : "fois";
+    self.tesbihLecture = { session: T, reste: () => reste(index()) };
     const maj = () => {
       const i = index(), o = T.objectif(i), r = reste(i);
       b.style.setProperty("--p", o ? Math.min(1, T.compte(i) / o) : 0);
@@ -1248,10 +1248,10 @@
     };
     const annoncer = () => {
       const i = index(), f = T.liste[i], r = reste(i); if (!f) return;
-      info(r ? `${f.fr} · ${r} ${fois(r)}` : `${f.fr} · fait ✓`, `${f.ar} · ${arN(r)}`, r ? "« Suivant » (ou balayer) = une fois · le rond = +1 à l’objectif" : "« Suivant » pour la formule suivante");
+      info(r ? `${f.fr} · ${r} fois` : `${f.fr} · fait ✓`, `${f.ar} · ${arN(r)}`, r ? "« Suivant » (ou balayer) = une fois · le rond = +1 à l’objectif" : "« Suivant » pour la formule suivante");
     };
     let appui, debut = 0, remiseA = 0, suite;
-    const remettre = () => { remiseA = Date.now(); const i = index(); T.zero(i); maj(); info("On recommence cette formule", "من جديد", `${T.objectif(i)} fois`); };
+    const remettre = () => { remiseA = Date.now(); const i = index(); T.zero(i); maj(); document.dispatchEvent(new Event("tesbih-compte")); info("On recommence cette formule", "من جديد", `${T.objectif(i)} fois`); };
     b.addEventListener("pointerdown", () => { if (Date.now() - remiseA < 1000) return; debut = Date.now(); clearTimeout(appui); appui = setTimeout(remettre, 600); });
     for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => clearTimeout(appui));
     b.addEventListener("contextmenu", e => e.preventDefault());
@@ -1263,7 +1263,7 @@
       if (debut && Date.now() - debut >= 500) { debut = 0; remettre(); return; }
       debut = 0;
       const i = index(), f = T.liste[i], o = Math.min(999, T.objectif(i) + 1);
-      T.objectif(i, o); maj();
+      T.objectif(i, o); maj(); document.dispatchEvent(new Event("tesbih-compte"));
       info(`${f.fr} : ${o} fois`, `${f.ar} ${arN(o)} مرة`, `encore ${reste(i)} · appui long pour recommencer`);
     }
     b.onclick = e => { e.stopPropagation(); if (e.pointerType === "touch" || b.dataset.tactile) return; toucher(); };
@@ -1271,8 +1271,6 @@
     addEventListener("click", e => {
       const t = e.target.closest && e.target.closest("#next");
       if (!t) return;
-      const vn = document.getElementById("vn"), p = vn && vn.textContent.match(/partie (\d+)\/(\d+)/);
-      if (p && +p[1] < +p[2]) return;
       const i = index(), f = T.liste[i];
       if (!f || !reste(i)) return;
       e.preventDefault(); e.stopImmediatePropagation();
@@ -1280,6 +1278,7 @@
       try { navigator.vibrate && navigator.vibrate(r ? 12 : [40, 60, 40]); } catch {}
       envoler();
       maj();
+      document.dispatchEvent(new Event("tesbih-compte"));
       if (!r) {
         clearTimeout(suite);
         const dernier = T.ordre ? i === T.ordre[T.ordre.length - 1] : i === T.liste.length - 1;
@@ -1287,11 +1286,11 @@
         suite = setTimeout(() => parent.cadreAller && parent.cadreAller(1), 900);
       }
     }, true);
-    // La carte montre la formule seule (pas tout le verset) ; le verset où elle se trouve reste en petit dessous.
+    // Afficher la formule et sa traduction sans les références du lecteur.
     const st2 = document.createElement("style");
     st2.textContent = "#ar.tesbih-ar{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}" +
       "#ar.tesbih-ar .tesbih-f{display:block;font-size:1.35em;line-height:1.9}#ar.tesbih-ar .w{cursor:inherit}" +
-      "#ar.tesbih-ar .tesbih-ref,.tesbih-ref-fr{display:block;margin-top:14px;font:400 14px/1.4 Literata,serif;color:var(--mut);direction:ltr}" +
+      "html.tesbih #ligne :is(.so,.vs,#infos-verset),html.tesbih #jz,html.tesbih #vn{display:none!important}" +
       "html.tesbih #mam{display:none!important}html.tesbih #tr{text-align:center;font-size:1.25em}html.tesbih #tr i{display:block;color:var(--mut);font-size:.8em;margin-top:6px}";
     document.head.appendChild(st2);
     document.documentElement.classList.add("tesbih");
@@ -1300,11 +1299,10 @@
     function formule() {
       const i = index(), f = T.liste[i], ar = document.getElementById("ar"), tr = document.getElementById("tr");
       if (!f || !ar) return;
-      const nom = (parent.SOURATES || []).find(x => x.n === f.s), ref = `${nom ? nom.fr + " · " : ""}${f.s}:${f.v}${f.exact ? "" : " · d’après le verset"}`;
       pose = true;
       ar.classList.add("tesbih-ar");
-      ar.innerHTML = `<span class="tesbih-f" dir="rtl" lang="ar">${f.ar.split(" ").map(m => `<span class="w">${echap(m)}</span>`).join(" ")}</span><small class="tesbih-ref">${echap(ref)}</small>`;
-      if (tr) tr.innerHTML = `${echap(f.sens || f.fr)}<i>${echap(f.tr || "")}</i><small class="tesbih-ref-fr">${echap(ref)}</small>`;
+      ar.innerHTML = `<span class="tesbih-f" dir="rtl" lang="ar">${f.ar.split(" ").map(m => `<span class="w">${echap(m)}</span>`).join(" ")}</span>`;
+      if (tr) tr.innerHTML = `${echap(f.sens || f.fr)}<i>${echap(f.tr || "")}</i>`;
       const h = document.querySelector("#fAr .hint"); if (h) h.textContent = "« Suivant » = une fois · ↻ Français";
       const cr = document.querySelector("#fFr .trv > small"); if (cr) cr.hidden = true;
       pose = false;

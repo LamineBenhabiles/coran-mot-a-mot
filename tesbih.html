@@ -74,7 +74,7 @@ const TESBIH={liste:[
  {s:47,v:19,n:33,exact:1,fr:"Pas de divinité sauf Allah",tr:"Lâ ilâha illa-llâh",ar:"لَآ إِلَـٰهَ إِلَّا ٱللَّهُ"},
  {s:71,v:10,n:33,fr:"Je demande pardon à Allah",tr:"Astaghfiru-llâh",ar:"أَسْتَغْفِرُ اللهَ"},
  {s:3,v:173,n:33,exact:1,fr:"Allah nous suffit, quel excellent Garant",tr:"Ḥasbuna-llâhu wa niʿma-l-wakîl",ar:"حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ"},
- {s:18,v:39,n:33,exact:1,fr:"Pas de force sinon par Allah",tr:"Lâ quwwata illâ bi-llâh",ar:"لَا قُوَّةَ إِلَّا بِٱللَّهِ"},
+ {s:18,v:39,n:33,fr:"Il n’y a de force ni de puissance qu’en Allah",tr:"Lâ ḥawla wa lâ quwwata illâ bi-llâh",ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"},
  {s:21,v:87,n:33,exact:1,fr:"L’invocation de Yûnus",sens:"Pas de divinité sauf Toi ; gloire à Toi ; j’ai été parmi les injustes",tr:"Lâ ilâha illâ anta subḥânaka innî kuntu mina-ẓ-ẓâlimîn",ar:"لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ"},
  {s:56,v:74,n:33,fr:"Gloire à mon Seigneur, l’Immense",tr:"Subḥâna rabbiya-l-ʿaẓîm",ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ"},
  {s:87,v:1,n:33,fr:"Gloire à mon Seigneur, le Très-Haut",tr:"Subḥâna rabbiya-l-aʿlâ",ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى"}
@@ -107,6 +107,7 @@ const TESBIH={liste:[
   // la carte s'ouvre sur la formule i (position mémorisée par la carte commune)
   const A=actives();if(!A.length)return;if(!A.includes(i))i=A[0];
   TESBIH.ordre=A;
+  TESBIH.defilement=false;
   try{localStorage.setItem("position-tesbih",JSON.stringify(id(L[i])))}catch{}
   CarteCadre.plein({items:A.map(k=>L[k]),cle:"tesbih",identifiant:id,query:"&tesbih=1",apres:afficher});
  }
