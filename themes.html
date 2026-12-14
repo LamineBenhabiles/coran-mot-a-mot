@@ -113,6 +113,9 @@ html:has(#lecture-theme[open]){overflow:hidden}
 #lecture-theme .vs.vc{height:100%;margin:0;overflow-wrap:anywhere}
 #lecture-theme .a{font-size:calc(clamp(26px,7.8vw,40px)*var(--tx,1))}
 #lecture-theme .f{font-size:clamp(17px,4.4vw,21px)}
+#lecture-theme .lecteur{grid-row:2;grid-column:1;visibility:hidden;pointer-events:none}
+#lecture-theme .carte-cadre{grid-row:2;grid-column:1;width:100%;height:100%;border:0;background:var(--bg);color-scheme:normal}
+#lecture-theme .parcours-bar .auto{display:none!important}
 #lecture-theme mark.cible{background:var(--hi);border-bottom:2px solid currentColor}
 @media(max-width:360px){.sous-themes{padding-inline:5px}.thc>summary{gap:6px;padding-inline:10px}.thc .outils button{font-size:13px;padding-inline:3px}#lecture-theme .parcours-bar{gap:4px}}
 </style></head><body><main>
@@ -134,7 +137,20 @@ const titre=nom=>esc(nom).replace(/[ʿʾ]/g,'<span class="phon">$&</span>');
 let requete,courant;
 const lecteur=document.getElementById("lecture-theme");
 lecture.retour(lecteur.querySelector("header button")).onclick=()=>lecteur.close();
-let origineLecture=0;
+let origineLecture=0,cadreCarte=null;
+// Appels de la carte de sourate ouverte dans le cadre (voir le début de assets/extras.js).
+window.cadreEtat=()=>cadreCarte?.etat;
+window.cadreAller=n=>cadreCarte?.aller(n);
+window.cadreFermer=()=>lecteur.close();
+window.cadreOuvrir=(s,v)=>lecture.ouvrir(s,v,P[s].page+(s===1?"#lire":""));
+lecteur.addEventListener("click",e=>{
+ // ‹ › passent par la carte : elle montre d'abord les parties d'un long verset, puis demande le verset suivant.
+ const b=e.target.closest(".parcours-bar .fleche"),w=lecteur.querySelector(".carte-cadre")?.contentWindow;
+ if(!b||!cadreCarte||cadreCarte.passe||!w?.CADRE)return;
+ const c=w.document.getElementById(b===b.parentNode.querySelector(".fleche")?"prev":"next");
+ if(!c)return;
+ e.stopImmediatePropagation();e.preventDefault();c.click();
+},true);
 let repriseTheme=lecture.reprisePage;
 lecture.memoriserPage(()=>({
  theme:courant?.dataset.t,cartes:lecteur.open,origineLecture,
@@ -219,10 +235,9 @@ function ouvrir(id,scroll=true){
   let L,arreter,forme="",finCartes;
   const lire=zone.querySelector(".lire"),bouton=zone.querySelector(".liste");
   const carte=x=>`<div class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><button type="button" class="ouvrir-extrait"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")}</span><span class="tg r"><span class="frx">Verset ${x[1]}</span><span class="dx"> · </span><b class="arx">آية<span class="arn"> ${x[1]}</span></b></span>${x[5]?'<i class="su">suite du passage</i>':""}</button>${boutonVerset()}<button type="button" class="favori-extrait"></button><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[x[0]]?.ar||"")}</span></span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${Parcours.mots(x[3],esc).map((w,i)=>x[2].includes(i)?(forme&&lexeme(x[3][i])===forme?'<mark class="cible">':"<mark>")+w+"</mark>":w).join(" ")}</span><span class="f">${esc(x[4])}</span></span></div>`;
-  function parcours(cible,modeFixe){
+  function parcours(cible,modeFixe,dessiner=groupe=>cible.insertAdjacentHTML("beforeend",groupe.map(carte).join(""))){
    return Parcours.parcours(cible,{nom:"themes",modeFixe,position:"theme-"+id+(forme||select.value?"-filtre-"+select.value+"-"+forme:""),
-    versets:true,items:L,identifiant:x=>x[0]+":"+x[1],signal:controle.signal,
-    dessiner:groupe=>cible.insertAdjacentHTML("beforeend",groupe.map(carte).join(""))});
+    versets:true,items:L,identifiant:x=>x[0]+":"+x[1],signal:controle.signal,dessiner});
   }
   function afficherListe(visible){
    arreter?.();
@@ -240,8 +255,25 @@ function ouvrir(id,scroll=true){
    const cadre=document.createElement("section");cadre.className="lecteur";
    lecteur.querySelector(".lecteur").replaceWith(cadre);
    lecteur.showModal();
-   finCartes=parcours(cadre,"cartes");
-   lecteur.onclose=()=>{finCartes?.();cadre.replaceChildren();
+   // Même carte que dans la sourate : la page de la sourate est ouverte dans un cadre, au verset voulu.
+   const vue=document.createElement("iframe");vue.className="carte-cadre";vue.title=lecteur.querySelector("strong").textContent;
+   vue.allow="web-share; autoplay; clipboard-write";
+   cadre.after(vue);
+   let vueS=0,precedent=-1;
+   const fleches=()=>lecteur.querySelectorAll(".parcours-bar .fleche");
+   cadreCarte={
+    etat:{premier:true,dernier:true},
+    aller(n){const b=fleches()[n>0?1:0];if(b&&!b.disabled){cadreCarte.passe=true;b.click();cadreCarte.passe=false}},
+    montrer(x,debut){
+     const recul=debut<precedent;precedent=debut;
+     cadreCarte.etat={premier:debut===0,dernier:debut===L.length-1};
+     const w=vue.contentWindow;
+     if(vueS===x[0]&&w?.CADRE&&typeof w.go==="function"){w.CADRE.v=x[1];w.go(x[1]-1,undefined,recul?99:0);w.CADRE.bornes?.()}
+     else{vueS=x[0];vue.src=P[x[0]].page+"?cadre=1&v="+x[1]+(x[0]===1?"#lire":"")}
+    }
+   };
+   finCartes=parcours(cadre,"cartes",(groupe,debut)=>cadreCarte.montrer(groupe[0],debut));
+   lecteur.onclose=()=>{finCartes?.();cadre.replaceChildren();vue.remove();cadreCarte=null;
     if(lire.isConnected){lire.focus({preventScroll:true});lecture.replacer(origineLecture)}
    };
   };
@@ -276,7 +308,7 @@ function ouvrir(id,scroll=true){
    }
    if(r.cartes&&L.length){
     lire.click();origineLecture=r.origineLecture;
-    if(r.face&&lecteur.querySelector(".contenu-biface")?.dataset.face!==r.face)lecteur.querySelector(".tourner-extrait").click();
+    if(r.face&&lecteur.querySelector(".contenu-biface")&&lecteur.querySelector(".contenu-biface").dataset.face!==r.face)lecteur.querySelector(".tourner-extrait")?.click();
    }
    lecture.replacer(r.cartes?r.origineLecture:r.y);
    return;
