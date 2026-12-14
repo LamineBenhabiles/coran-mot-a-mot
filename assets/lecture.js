@@ -1190,18 +1190,26 @@
       b.setAttribute("aria-label", b.title);
       document.dispatchEvent(new Event("repetition-change"));
     };
-    let appui, long = false;
-    b.addEventListener("pointerdown", () => { long = false; clearTimeout(appui); appui = setTimeout(() => {
-      long = true; if (!tours) return; tours = 0; maj(); info("Répétition arrêtée", "أُلغي التكرار");
-    }, 650); });
+    // Appui long = remise à zéro. Sur iPhone, le toucher qui suit un appui long peut arriver comme un
+    // « click » (parfois précédé d'un second pointerdown) : on l'ignore s'il suit une remise à zéro ou s'il a duré.
+    let appui, debut = 0, remiseA = 0;
+    const remettre = () => { remiseA = Date.now(); if (!tours) return; tours = 0; maj(); info("Répétition arrêtée", "أُلغي التكرار"); };
+    b.addEventListener("pointerdown", () => { if (Date.now() - remiseA < 1000) return; debut = Date.now(); clearTimeout(appui); appui = setTimeout(remettre, 600); });
     for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => clearTimeout(appui));
     b.addEventListener("contextmenu", e => e.preventDefault());
-    b.onclick = e => {
-      e.stopPropagation();
-      if (long) { long = false; return; }
+    b.addEventListener("touchstart", e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    b.addEventListener("touchend", e => { if (e.cancelable) e.preventDefault(); clearTimeout(appui); toucher(); }, { passive: false });
+    function toucher() {
+      clearTimeout(appui);
+      if (Date.now() - remiseA < 1000) return;
+      if (debut && Date.now() - debut >= 500) { debut = 0; remettre(); return; }
+      debut = 0;
       tours = Math.min(99, tours + 1); maj();
       info(`Répéter la sourate : ${tours} fois`, `تكرار السورة ${arN(tours)} ${tours > 1 && tours < 11 ? "مرات" : "مرة"}`, "À la fin, elle reprend au verset 1 · appui long pour annuler");
-    };
+    }
+    // sur écran tactile, touchend gère tout (le click est empêché) ; à la souris, le click
+    b.onclick = e => { e.stopPropagation(); if (e.pointerType === "touch" || b.dataset.tactile) return; toucher(); };
+    b.addEventListener("touchstart", () => { b.dataset.tactile = "1"; }, { passive: true });
     maj();
     carte.appendChild(b);
   }
