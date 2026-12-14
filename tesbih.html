@@ -115,7 +115,11 @@ const TESBIH={liste:[
   const fait=L.reduce((a,f,k)=>a+Math.min(TESBIH.compte(k),TESBIH.objectif(k)),0),total=L.reduce((a,f,k)=>a+TESBIH.objectif(k),0);
   const btn=document.getElementById("commencer");
   btn.disabled=!total;
-  btn.innerHTML=!total?'Mets au moins une formule au-dessus de 0':fait?(fait>=total?'✓ Tout est fait aujourd’hui · Recommencer <span class="arx">من جديد</span>':'Reprendre <span class="arx">متابعة</span> · '+fait+' / '+total):'Commencer <span class="arx">ابدأ</span>';
+  btn.innerHTML=!total
+   ? 'Mets au moins une formule au-dessus de 0'
+   : fait>=total
+    ? 'Relancer <span class="arx">من جديد</span>'
+    : 'Lancer <span class="arx">ابدأ</span>' + (fait ? ' · '+fait+' / '+total : '');
   btn.onclick=()=>{if(!total)return;if(fait>=total){const e=lire();e.c={};ecrire(e);ouvrir(actives()[0])}else ouvrir(prochain())};
   document.getElementById("formules").innerHTML=ordre.map((k,position)=>{
    const f=L[k];
@@ -151,8 +155,6 @@ const TESBIH={liste:[
  for(const ev of["pointerup","pointercancel","pointerleave"])F.addEventListener(ev,stop);
  addEventListener("blur",stop);
  afficher();
- // depuis l'accueil, ça commence tout de suite
- document.addEventListener("DOMContentLoaded",()=>{if(!/[?&]liste=1/.test(location.search))ouvrir(prochain())});
 })();
 </script>
 </body></html>
