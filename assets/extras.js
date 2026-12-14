@@ -25,12 +25,14 @@
   if (new URLSearchParams(location.search).get("dialogue") === "1") {
     const style = document.createElement("style");
     style.textContent = "#ar .w.dialogue-reponse{background:color-mix(in srgb,var(--red) 13%,transparent);border-radius:5px}" +
-      "#ar .w.dialogue-repere{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.22em}";
+      "#ar .w.dialogue-repere{border-radius:6px;background:rgba(224,165,38,.32)}" +
+      "#ar .w.dialogue-repere.dialogue-intro-reponse{background:rgba(46,160,90,.30)}";
     document.head.append(style);
-    self.dialogueRepere = (reperes, depuis, jusqua) => {
+    self.dialogueRepere = (reperes, depuis, jusqua, reponses = []) => {
       for (const mot of document.querySelectorAll("#ar button.w[data-i]")) {
         const i = Number(mot.dataset.i);
         mot.classList.toggle("dialogue-repere", reperes.includes(i));
+        mot.classList.toggle("dialogue-intro-reponse", reponses.includes(i));
         mot.classList.toggle("dialogue-reponse", depuis !== null && i >= depuis && (jusqua == null || i < jusqua));
       }
     };
@@ -229,6 +231,31 @@
     var sh = document.getElementById("sheet");
     if (sh) { var m2 = function () { var g = sh.querySelector(".big"); if (g) { var o = estAllah(g.textContent); if (g.classList.contains("al") !== o) g.classList.toggle("al", o); } }; new MutationObserver(m2).observe(sh, { childList: true, subtree: true }); } };
     if (document.getElementById("ar")) go2(); else document.addEventListener("DOMContentLoaded", go2);
+  })();
+  // Repères de dialogue (réglage, actif par défaut) : les verbes qui introduisent une parole ou une question
+  // (قال، قالوا، يقولون، يسألونك، وما أدراك…) en ambre, « dis / dites » (قل، قولوا) en vert. Le texte ne change pas.
+  (function () {
+    var actif = true;
+    try { actif = localStorage.getItem("reperes-dialogue") !== "non"; } catch (e) {}
+    if (!actif || self.dialogueRepere) return;
+    var st = document.createElement("style");
+    st.textContent = "#ar .w.dq{border-radius:6px;background:rgba(224,165,38,.32)}#ar .w.dr{border-radius:6px;background:rgba(46,160,90,.30)}";
+    document.head.appendChild(st);
+    var norme = function (a) { return a.replace(/[^\u0621-\u063A\u0641-\u064A\u0671\u0622\u0623\u0625]/g, "").replace(/[\u0671\u0622\u0623\u0625]/g, "\u0627"); };
+    var PAROLE = /^[وف]?س?(قال|قالا|قالت|قالتا|قالوا|قيل|يقول|يقولا|يقولون|يقولوا|تقول|تقولون|تقولوا|نقول|اقول|قلنا|قلتم|قلت|يسلونك|يسلك|سالك|سالتهم|سالهم|يستفتونك|ادرىك|يدريك)$/;
+    var DIS = /^[وف]?(قل|قولوا|قولا|قولي)$/;
+    self.repereDialogue = function (mot) {
+      var n = norme(mot);
+      if (PAROLE.test(n)) return "dq";
+      if (DIS.test(n) && mot.indexOf("\u0642\u064F") >= 0) return "dr";
+      return "";
+    };
+    var go3 = function () {
+      var ar = document.getElementById("ar"); if (!ar) return;
+      var marque = function () { ar.querySelectorAll(".w").forEach(function (b) { var r = repereDialogue(b.textContent); if (b.classList.contains("dq") !== (r === "dq")) b.classList.toggle("dq", r === "dq"); if (b.classList.contains("dr") !== (r === "dr")) b.classList.toggle("dr", r === "dr"); }); };
+      new MutationObserver(marque).observe(ar, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }); marque();
+    };
+    if (document.getElementById("ar")) go3(); else document.addEventListener("DOMContentLoaded", go3);
   })();
   function rahman() {
     var x = verset(), c = document.getElementById("page");
