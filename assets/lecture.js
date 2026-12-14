@@ -885,6 +885,7 @@
       ["Thèmes", "themes.html", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","المواضيع"],
       ["Annonces", "annonces.html", "M3 9h5l12-5v15L8 14H3zM8 9v5m-3 0 2 6h4l-2-5","بشارة ونذارة"],
       ["Sîra", "sira.html", "M5 6h14v12H5zM5 6a2 2 0 0 1 0-4h14a2 2 0 0 1 0 4M5 18a2 2 0 0 0 0 4h14a2 2 0 0 0 0-4M9 10h6m-6 4h4","السيرة"],
+      ["Tesbih", "tesbih.html", "M12 3a2 2 0 1 0 .01 0M7.5 5.5a1.6 1.6 0 1 0 .01 0M16.5 5.5a1.6 1.6 0 1 0 .01 0M5 10a1.6 1.6 0 1 0 .01 0M19 10a1.6 1.6 0 1 0 .01 0M6 14.6a1.6 1.6 0 1 0 .01 0M18 14.6a1.6 1.6 0 1 0 .01 0M12 17v4m-2 0h4","التسبيح"],
       ["Terminer le Coran", "khatm.html", "M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z","ختم القرآن"]
     ];
     if (barre.dataset.installee) return;
@@ -899,7 +900,7 @@
       if (dessin) el.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + dessin + '"/></svg>';
       else if (chemin === "favoris.html") el.innerHTML = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>';
       else el.innerHTML = '<span class="ic-allah" lang="ar" dir="rtl" aria-hidden="true">الله</span>';
-      const court = {"./":"Sourates","vocabulaire.html":"Mots","activite.html":"Activité","favoris.html":"Favoris","noms-allah.html":"Allah","themes.html":"Thèmes","annonces.html":"Annonces","sira.html":"Sîra","khatm.html":"Khatm"}[chemin];
+      const court = {"./":"Sourates","vocabulaire.html":"Mots","activite.html":"Activité","favoris.html":"Favoris","noms-allah.html":"Allah","themes.html":"Thèmes","annonces.html":"Annonces","sira.html":"Sîra","tesbih.html":"Tesbih","khatm.html":"Khatm"}[chemin];
       const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = court; el.append(lib);
       el.href = new URL(chemin, racine).href;
       if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
@@ -1213,10 +1214,60 @@
     maj();
     carte.appendChild(b);
   }
+  // Tesbih (tesbih.html) : même carte ; le bouton rond en bas à gauche compte les formules.
+  // Toucher = +1 ; objectif atteint = carte suivante ; appui long = remise à zéro de cette formule.
+  function boutonTesbih(carte) {
+    const T = parent.TESBIH, b = document.createElement("button");
+    b.type = "button"; b.id = "compteur-tesbih";
+    const st = document.createElement("style");
+    st.textContent = "#compteur-tesbih{position:absolute;left:12px;bottom:12px;z-index:3;width:42px;height:42px;padding:3px;border:0;border-radius:50%;cursor:pointer;color:var(--red);background:conic-gradient(var(--red) calc(var(--p,0) * 1turn),var(--line) 0);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}" +
+      "#compteur-tesbih b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);font:700 15px/1 Literata,serif;pointer-events:none}" +
+      "#compteur-tesbih.fini b{background:var(--red);color:var(--card)}#compteur-tesbih:active b{transform:scale(.92)}" +
+      "@media(max-width:350px){#page #compteur-tesbih{width:min(42px,calc(var(--pas-action) - 4px));height:auto;aspect-ratio:1;left:8px}}";
+    document.head.appendChild(st);
+    const index = () => { const e = parent.cadreEtat && parent.cadreEtat(); return e && typeof e.index === "number" ? e.index : 0; };
+    const maj = () => {
+      const i = index(), f = T.liste[i] || T.liste[0], n = T.compte(i);
+      b.style.setProperty("--p", Math.min(1, n / f.n));
+      b.classList.toggle("fini", n >= f.n);
+      b.innerHTML = `<b>${n >= f.n ? "✓" : n}</b>`;
+      b.title = `${f.fr} · ${n} / ${f.n} (appui long : remettre à zéro)`;
+      b.setAttribute("aria-label", b.title);
+    };
+    const annoncer = () => { const i = index(), f = T.liste[i]; if (f) info(`${f.fr} · ${T.compte(i)} / ${f.n}`, `${f.ar} · ${arN(T.compte(i))} / ${arN(f.n)}`, "Touche le bouton rond pour compter"); };
+    let appui, debut = 0, remiseA = 0, suite;
+    const remettre = () => { remiseA = Date.now(); const i = index(); if (!T.compte(i)) return; T.zero(i); maj(); info("Compteur remis à zéro", "أُعيد العدّ"); };
+    b.addEventListener("pointerdown", () => { if (Date.now() - remiseA < 1000) return; debut = Date.now(); clearTimeout(appui); appui = setTimeout(remettre, 600); });
+    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => clearTimeout(appui));
+    b.addEventListener("contextmenu", e => e.preventDefault());
+    b.addEventListener("touchstart", e => { b.dataset.tactile = "1"; if (e.cancelable) e.preventDefault(); }, { passive: false });
+    b.addEventListener("touchend", e => { if (e.cancelable) e.preventDefault(); clearTimeout(appui); toucher(); }, { passive: false });
+    function toucher() {
+      clearTimeout(appui);
+      if (Date.now() - remiseA < 1000) return;
+      if (debut && Date.now() - debut >= 500) { debut = 0; remettre(); return; }
+      debut = 0;
+      const i = index(), f = T.liste[i], n = T.plus(i);
+      try { navigator.vibrate && navigator.vibrate(n === f.n ? [40, 60, 40] : 12); } catch {}
+      maj();
+      if (n === f.n) {
+        clearTimeout(suite);
+        const dernier = i === T.liste.length - 1;
+        info(dernier ? "Tesbih terminé · بارك الله فيك" : `${f.fr} · ${f.n} ✓`, dernier ? "تمّ التسبيح" : `${f.ar} ✓`);
+        suite = setTimeout(() => parent.cadreAller && parent.cadreAller(1), 900);
+      }
+    }
+    b.onclick = e => { e.stopPropagation(); if (e.pointerType === "touch" || b.dataset.tactile) return; toucher(); };
+    carte.appendChild(b);
+    maj(); annoncer();
+    const vn = document.getElementById("vn");
+    if (vn) new MutationObserver(() => { maj(); }).observe(vn, { childList: true, characterData: true, subtree: true });
+  }
   document.addEventListener("DOMContentLoaded", () => {
     const carte = document.getElementById("page"), flip = document.getElementById("flip");
     if (!carte || !flip || typeof window.retourner !== "function") return;
     if (!self.CADRE && typeof self.go === "function") { boutonRepeter(carte); return; }
+    if (self.CADRE && /[?&]tesbih=1(&|$)/.test(location.search) && parent.TESBIH) { boutonTesbih(carte); return; }
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.id = "retourner-verset";

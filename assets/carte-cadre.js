@@ -15,7 +15,7 @@
   "dialog.carte-plein{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:var(--bg)}"+
   "html:has(dialog.carte-plein[open]){overflow:hidden}";
  document.head.append(css);
- function monter(hote,{items,identifiant=x=>x.s+":"+x.v,cle,fermer}){
+ function monter(hote,{items,identifiant=x=>x.s+":"+x.v,cle,fermer,query=""}){
   actif?.detruire();
   const vue=document.createElement("iframe");
   vue.className="carte-cadre";vue.allow="web-share; autoplay; clipboard-write";vue.title="Verset";
@@ -27,11 +27,11 @@
    if(cle)sauver("position-"+cle,identifiant(x));
    const w=vue.contentWindow;
    if(vueS===x.s&&w&&w.CADRE&&typeof w.go==="function"){w.CADRE.v=x.v;w.go(x.v-1,undefined,recul?99:0);w.CADRE.bornes&&w.CADRE.bornes()}
-   else{vueS=x.s;vue.src=page(x.s)+"?cadre=1&v="+x.v+(recul?"&fin=1":"")+(x.s===1?"#lire":"")}
+   else{vueS=x.s;vue.src=page(x.s)+"?cadre=1&v="+x.v+query+(recul?"&fin=1":"")+(x.s===1?"#lire":"")}
   }
   const moi=actif={
    fermer,
-   etat:()=>({premier:index===0,dernier:index===items.length-1,pos:(index+1)+" / "+items.length,fermer:!!fermer}),
+   etat:()=>({index,premier:index===0,dernier:index===items.length-1,pos:(index+1)+" / "+items.length,fermer:!!fermer}),
    aller(n){
     if(index+n>=items.length){fermer&&fermer();return}
     if(index+n<0)return;
