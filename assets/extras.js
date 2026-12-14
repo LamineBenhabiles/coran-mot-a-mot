@@ -22,6 +22,25 @@
   st.textContent = "html.cadre body{padding-bottom:0!important}html.cadre :is(a.home,body>header,.src,#cc,#legende){display:none!important}html.cadre main{padding-top:14px!important}";
   document.head.appendChild(st);
   var base = document.createElement("base"); base.target = "_top"; document.head.appendChild(base);
+  if (new URLSearchParams(location.search).get("dialogue") === "1") {
+    const style = document.createElement("style");
+    style.textContent = "#ar .w.dialogue-reponse{background:color-mix(in srgb,var(--red) 13%,transparent);border-radius:5px}" +
+      "#ar .w.dialogue-repere{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.22em}";
+    document.head.append(style);
+    self.dialogueRepere = (reperes, depuis) => {
+      for (const mot of document.querySelectorAll("#ar button.w[data-i]")) {
+        const i = Number(mot.dataset.i);
+        mot.classList.toggle("dialogue-repere", reperes.includes(i));
+        mot.classList.toggle("dialogue-reponse", depuis !== null && i >= depuis);
+      }
+    };
+    self.dialogueAller = (v, mot) => {
+      const mots = D[v - 1].w;
+      const parties = self.morceaux ? morceaux(mots) : [[0, mots.length]];
+      const partie = parties.findIndex(([debut, fin]) => debut <= mot && mot < fin);
+      go(v - 1, undefined, Math.max(0, partie));
+    };
+  }
   function etat() { return (hote.cadreEtat && hote.cadreEtat()) || {}; }
   // Précédent / Suivant (boutons, balayage, défilement) : les parties d'un long verset restent ici, le verset d'à côté vient de la page hôte
   document.addEventListener("click", function (e) {
@@ -433,7 +452,7 @@
     const ar = document.getElementById("ar");
     const suivant = document.getElementById("next");
     const carteLecture = document.getElementById("page");
-    if (!ar || !carteLecture || !suivant) return;
+    if (!ar || !carteLecture || !suivant || self.dialogueRepere) return;
     const tesbih = self.tesbihLecture;
     const actif = () => Boolean(tesbih) || localStorage.getItem("defilement-adaptatif") === "oui";
     try { if (!actif()) return; } catch { return; }

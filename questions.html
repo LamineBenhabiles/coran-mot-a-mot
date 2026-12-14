@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions du Coran · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<script src="assets/couleurs.js"></script>
+<script src="assets/lecture.js"></script>
+<script src="assets/langue.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif}
+main{max-width:620px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 96px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:20px 0 8px}
+h2{font-size:19px;margin:24px 0 8px}
+.intro,.reference,.repere{color:var(--mut);font-size:.875rem}
+[lang=ar]{font-family:Amiri,serif;color:var(--red)}
+details{margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+summary{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 14px;cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";color:var(--red)}
+details[open]>summary::after{transform:rotate(90deg)}
+.reference{display:block;font-weight:400;margin-top:3px}
+.contenu{padding:0 14px 14px}
+.repere{margin:0 0 12px}
+.lire,.dialogue-action{border:1px solid var(--red);border-radius:10px;background:var(--card);color:var(--red);padding:9px 12px;min-height:42px;font:600 .875rem Literata,serif;cursor:pointer}
+dialog.dialogue-lecteur[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.dialogue-commandes{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px;background:var(--bg);border-top:1px solid var(--line)}
+.dialogue-action.principale{background:var(--red);color:var(--card)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<a class="retour-acc" href="./">Accueil <span lang="ar" dir="rtl">الرئيسية</span></a>
+<h1>Questions du Coran</h1>
+<p class="intro">Les titres reformulent les questions. Ouvre un passage pour lire les mots arabes et voir comment la réponse est formulée.</p>
+<section aria-labelledby="objections">
+<h2 id="objections">Objections et réponses</h2>
+<details>
+ <summary><span>Comment des ossements peuvent-ils revivre ?<small class="reference">Yâ-Sîn · 36:78–79</small></span></summary>
+ <div class="contenu"><p class="repere"><b lang="ar" dir="rtl">قَالَ</b> (« il a dit ») introduit l’objection. <b lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="resurrection">Lire la question</button></div>
+</details>
+<details>
+ <summary><span>Pourquoi le Coran a-t-il été révélé progressivement ?<small class="reference">Al-Furqân · 25:32</small></span></summary>
+ <div class="contenu"><p class="repere"><b lang="ar" dir="rtl">وَقَالَ</b> (« et ils ont dit » dans ce passage) introduit l’objection. Repère <b lang="ar" dir="rtl">كَذَٰلِكَ</b> (« ainsi »), qui marque le début de la réponse.</p>
+ <button class="lire" type="button" data-parcours="revelation">Lire la question</button></div>
+</details>
+</section>
+<section aria-labelledby="questions">
+<h2 id="questions">Questions posées au Prophète</h2>
+<details>
+ <summary><span>Allah est-Il proche quand je L’invoque ?<small class="reference">Al-Baqara · 2:186</small></span></summary>
+ <div class="contenu"><p class="repere">Après <b lang="ar" dir="rtl">سَأَلَكَ</b> (« t’interroge »), la réponse vient directement avec <b lang="ar" dir="rtl">فَإِنِّي قَرِيبٌ</b> (« alors Je suis proche »).</p>
+ <button class="lire" type="button" data-parcours="proximite">Lire la question</button></div>
+</details>
+</section>
+</main>
+<script src="sourates.js"></script>
+<script src="assets/carte-cadre.js"></script>
+<script>
+const parcours={
+ resurrection:{s:36,question:78,reponse:79,depuis:0,reperes:{78:[5],79:[0]}},
+ revelation:{s:25,question:32,reponse:32,depuis:9,reperes:{32:[0]}},
+ proximite:{s:2,question:186,reponse:186,depuis:4,reperes:{186:[1]}}
+};
+function ouvrirParcours(p,declencheur){
+ const separe=p.question!==p.reponse;
+ const versets=separe?[p.question,p.reponse]:[p.question];
+ const cadre=CarteCadre.plein({items:versets.map(v=>({s:p.s,v})),query:"&dialogue=1"});
+ const dialogue=document.querySelector("dialog.carte-plein[open]");
+ const vue=dialogue.querySelector("iframe");
+ dialogue.classList.add("dialogue-lecteur");
+ dialogue.setAttribute("aria-label",declencheur.closest("details").querySelector("summary").textContent.trim());
+ const commandes=document.createElement("div");
+ commandes.className="dialogue-commandes";
+ commandes.innerHTML='<button type="button" class="dialogue-action">Fermer</button><button type="button" class="dialogue-action principale">Voir la réponse du Coran</button>';
+ const [fermer,reponse]=commandes.querySelectorAll("button");
+ dialogue.append(commandes);
+ let phaseReponse=false;
+ function mettreEnValeur(){
+  const v=versets[cadre.etat().index];
+  const montrerReponse=separe?v===p.reponse:phaseReponse;
+  reponse.textContent=montrerReponse?"Revoir la question":"Voir la réponse du Coran";
+  vue.contentWindow.dialogueRepere?.(p.reperes[v]||[],montrerReponse?p.depuis:null);
+ }
+ vue.addEventListener("load",()=>{
+  mettreEnValeur();
+  const arabe=vue.contentDocument.getElementById("ar");
+  if(arabe)new vue.contentWindow.MutationObserver(mettreEnValeur).observe(arabe,{childList:true});
+ });
+ fermer.onclick=()=>dialogue.close();
+ reponse.onclick=()=>{
+  if(separe){
+   cadre.aller(cadre.etat().index===0?1:-1);
+  }else{
+   phaseReponse=!phaseReponse;
+   vue.contentWindow.dialogueAller?.(p.question,phaseReponse?p.depuis:0);
+  }
+  mettreEnValeur();
+ };
+}
+document.querySelectorAll("[data-parcours]").forEach(b=>{
+ b.onclick=()=>ouvrirParcours(parcours[b.dataset.parcours],b);
+});
+</script>
+</body>
+</html>
