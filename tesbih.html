@@ -51,7 +51,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html" aria-current="page">Tesbih<small>التسبيح</small></a></div></details></nav>
 <h2 class="hs">Tesbih <span class="arx">التسبيح</span></h2>
-<p class="intro">Chaque formule s’affiche dans le verset du Coran où elle se trouve. Comme pour répéter une sourate : le bouton rond en bas à gauche de la carte dit combien de fois (un toucher = une fois de plus, par exemple 50 au lieu de 33 ; appui long = recommencer). « Suivant » ou balayer = une fois dite ; quand le nombre arrive à 0, la formule suivante arrive. Le compte repart de zéro chaque jour, les objectifs restent.</p>
+<p class="intro">Chaque formule s’affiche seule sur la carte, avec en petit le verset du Coran où elle se trouve. Comme pour répéter une sourate : le bouton rond en bas à gauche de la carte dit combien de fois (un toucher = une fois de plus, par exemple 50 au lieu de 33 ; appui long = recommencer). « Suivant » ou balayer = une fois dite ; quand le nombre arrive à 0, la formule suivante arrive. Le compte repart de zéro chaque jour, les objectifs restent.</p>
 <button type="button" id="commencer"></button>
 <div id="formules"></div>
 <p class="note">Formules prises dans le Coran (texte et versets : quran.com). Quand la formule elle-même n’est pas mot pour mot dans le Coran, c’est indiqué : le verset est celui qui l’ordonne.</p>
@@ -60,16 +60,16 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 <script>
 // Formules : s:v = verset où elle se trouve, n = objectif par jour, exact = la formule est mot pour mot dans le verset
 const TESBIH={liste:[
- {s:30,v:17,n:33,exact:1,fr:"Gloire à Allah",ar:"سُبْحَـٰنَ ٱللَّهِ"},
- {s:1,v:2,n:33,exact:1,fr:"Louange à Allah",ar:"ٱلْحَمْدُ لِلَّهِ"},
- {s:17,v:111,n:34,fr:"Allah est le plus Grand",ar:"اللهُ أَكْبَرُ"},
- {s:47,v:19,n:33,exact:1,fr:"Pas de divinité sauf Allah",ar:"لَآ إِلَـٰهَ إِلَّا ٱللَّهُ"},
- {s:71,v:10,n:33,fr:"Je demande pardon à Allah",ar:"أَسْتَغْفِرُ اللهَ"},
- {s:3,v:173,n:33,exact:1,fr:"Allah nous suffit, quel excellent Garant",ar:"حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ"},
- {s:18,v:39,n:33,exact:1,fr:"Pas de force sinon par Allah",ar:"لَا قُوَّةَ إِلَّا بِٱللَّهِ"},
- {s:21,v:87,n:33,exact:1,fr:"L’invocation de Yûnus",ar:"لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ"},
- {s:56,v:74,n:33,fr:"Gloire à mon Seigneur, l’Immense",ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ"},
- {s:87,v:1,n:33,fr:"Gloire à mon Seigneur, le Très-Haut",ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى"}
+ {s:30,v:17,n:33,exact:1,fr:"Gloire à Allah",tr:"Subḥâna-llâh",ar:"سُبْحَـٰنَ ٱللَّهِ"},
+ {s:1,v:2,n:33,exact:1,fr:"Louange à Allah",tr:"Al-ḥamdu li-llâh",ar:"ٱلْحَمْدُ لِلَّهِ"},
+ {s:17,v:111,n:34,fr:"Allah est le plus Grand",tr:"Allâhu akbar",ar:"اللهُ أَكْبَرُ"},
+ {s:47,v:19,n:33,exact:1,fr:"Pas de divinité sauf Allah",tr:"Lâ ilâha illa-llâh",ar:"لَآ إِلَـٰهَ إِلَّا ٱللَّهُ"},
+ {s:71,v:10,n:33,fr:"Je demande pardon à Allah",tr:"Astaghfiru-llâh",ar:"أَسْتَغْفِرُ اللهَ"},
+ {s:3,v:173,n:33,exact:1,fr:"Allah nous suffit, quel excellent Garant",tr:"Ḥasbuna-llâhu wa niʿma-l-wakîl",ar:"حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ"},
+ {s:18,v:39,n:33,exact:1,fr:"Pas de force sinon par Allah",tr:"Lâ quwwata illâ bi-llâh",ar:"لَا قُوَّةَ إِلَّا بِٱللَّهِ"},
+ {s:21,v:87,n:33,exact:1,fr:"L’invocation de Yûnus",sens:"Pas de divinité sauf Toi ; gloire à Toi ; j’ai été parmi les injustes",tr:"Lâ ilâha illâ anta subḥânaka innî kuntu mina-ẓ-ẓâlimîn",ar:"لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ"},
+ {s:56,v:74,n:33,fr:"Gloire à mon Seigneur, l’Immense",tr:"Subḥâna rabbiya-l-ʿaẓîm",ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ"},
+ {s:87,v:1,n:33,fr:"Gloire à mon Seigneur, le Très-Haut",tr:"Subḥâna rabbiya-l-aʿlâ",ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى"}
 ]};
 (()=>{
  const CLE="tesbih",jour=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
