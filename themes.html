@@ -7,6 +7,7 @@
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
 <script src="assets/parcours.js?v=themes2"></script>
+<script src="assets/carte-cadre.js"></script>
 <script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -113,9 +114,9 @@ html:has(#lecture-theme[open]){overflow:hidden}
 #lecture-theme .vs.vc{height:100%;margin:0;overflow-wrap:anywhere}
 #lecture-theme .a{font-size:calc(clamp(26px,7.8vw,40px)*var(--tx,1))}
 #lecture-theme .f{font-size:clamp(17px,4.4vw,21px)}
-#lecture-theme .lecteur{grid-row:2;grid-column:1;visibility:hidden;pointer-events:none}
-#lecture-theme .carte-cadre{grid-row:2;grid-column:1;width:100%;height:100%;border:0;background:var(--bg);color-scheme:normal}
-#lecture-theme .parcours-bar .auto{display:none!important}
+#lecture-theme[open]{display:block;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#lecture-theme>:not(.carte-cadre){display:none}
+#lecture-theme>.carte-cadre{max-width:none;height:100%}
 #lecture-theme mark.cible{background:var(--hi);border-bottom:2px solid currentColor}
 @media(max-width:360px){.sous-themes{padding-inline:5px}.thc>summary{gap:6px;padding-inline:10px}.thc .outils button{font-size:13px;padding-inline:3px}#lecture-theme .parcours-bar{gap:4px}}
 </style></head><body><main>
@@ -137,20 +138,7 @@ const titre=nom=>esc(nom).replace(/[ʿʾ]/g,'<span class="phon">$&</span>');
 let requete,courant;
 const lecteur=document.getElementById("lecture-theme");
 lecture.retour(lecteur.querySelector("header button")).onclick=()=>lecteur.close();
-let origineLecture=0,cadreCarte=null;
-// Appels de la carte de sourate ouverte dans le cadre (voir le début de assets/extras.js).
-window.cadreEtat=()=>cadreCarte?.etat;
-window.cadreAller=n=>cadreCarte?.aller(n);
-window.cadreFermer=()=>lecteur.close();
-window.cadreOuvrir=(s,v)=>lecture.ouvrir(s,v,P[s].page+(s===1?"#lire":""));
-lecteur.addEventListener("click",e=>{
- // ‹ › passent par la carte : elle montre d'abord les parties d'un long verset, puis demande le verset suivant.
- const b=e.target.closest(".parcours-bar .fleche"),w=lecteur.querySelector(".carte-cadre")?.contentWindow;
- if(!b||!cadreCarte||cadreCarte.passe||!w?.CADRE)return;
- const c=w.document.getElementById(b===b.parentNode.querySelector(".fleche")?"prev":"next");
- if(!c)return;
- e.stopImmediatePropagation();e.preventDefault();c.click();
-},true);
+let origineLecture=0;
 let repriseTheme=lecture.reprisePage;
 lecture.memoriserPage(()=>({
  theme:courant?.dataset.t,cartes:lecteur.open,origineLecture,
@@ -255,25 +243,9 @@ function ouvrir(id,scroll=true){
    const cadre=document.createElement("section");cadre.className="lecteur";
    lecteur.querySelector(".lecteur").replaceWith(cadre);
    lecteur.showModal();
-   // Même carte que dans la sourate : la page de la sourate est ouverte dans un cadre, au verset voulu.
-   const vue=document.createElement("iframe");vue.className="carte-cadre";vue.title=lecteur.querySelector("strong").textContent;
-   vue.allow="web-share; autoplay; clipboard-write";
-   cadre.after(vue);
-   let vueS=0,precedent=-1;
-   const fleches=()=>lecteur.querySelectorAll(".parcours-bar .fleche");
-   cadreCarte={
-    etat:{premier:true,dernier:true},
-    aller(n){const b=fleches()[n>0?1:0];if(b&&!b.disabled){cadreCarte.passe=true;b.click();cadreCarte.passe=false}},
-    montrer(x,debut){
-     const recul=debut<precedent;precedent=debut;
-     cadreCarte.etat={premier:debut===0,dernier:debut===L.length-1};
-     const w=vue.contentWindow;
-     if(vueS===x[0]&&w?.CADRE&&typeof w.go==="function"){w.CADRE.v=x[1];w.go(x[1]-1,undefined,recul?99:0);w.CADRE.bornes?.()}
-     else{vueS=x[0];vue.src=P[x[0]].page+"?cadre=1&v="+x[1]+(x[0]===1?"#lire":"")}
-    }
-   };
-   finCartes=parcours(cadre,"cartes",(groupe,debut)=>cadreCarte.montrer(groupe[0],debut));
-   lecteur.onclose=()=>{finCartes?.();cadre.replaceChildren();vue.remove();cadreCarte=null;
+   // Même carte que dans la sourate (assets/carte-cadre.js), avec sa barre Précédent / n / Suivant.
+   const carteCadre=CarteCadre.monter(lecteur,{items:L.map(x=>({s:x[0],v:x[1]})),cle:"theme-"+id+(forme||select.value?"-filtre-"+select.value+"-"+forme:""),fermer:()=>lecteur.close()});
+   lecteur.onclose=()=>{carteCadre.detruire();
     if(lire.isConnected){lire.focus({preventScroll:true});lecture.replacer(origineLecture)}
    };
   };
