@@ -27,11 +27,11 @@
     style.textContent = "#ar .w.dialogue-reponse{background:color-mix(in srgb,var(--red) 13%,transparent);border-radius:5px}" +
       "#ar .w.dialogue-repere{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.22em}";
     document.head.append(style);
-    self.dialogueRepere = (reperes, depuis) => {
+    self.dialogueRepere = (reperes, depuis, jusqua) => {
       for (const mot of document.querySelectorAll("#ar button.w[data-i]")) {
         const i = Number(mot.dataset.i);
         mot.classList.toggle("dialogue-repere", reperes.includes(i));
-        mot.classList.toggle("dialogue-reponse", depuis !== null && i >= depuis);
+        mot.classList.toggle("dialogue-reponse", depuis !== null && i >= depuis && (jusqua == null || i < jusqua));
       }
     };
     self.dialogueAller = (v, mot) => {
