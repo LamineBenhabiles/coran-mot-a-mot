@@ -1,3 +1,51 @@
+/* Carte d'une sourate affichée dans un autre écran (ex. Thèmes > Lire en cartes) : page ouverte avec ?cadre=1&v=N.
+   Même carte que dans la sourate ; la page qui l'accueille garde sa propre navigation et la position de lecture de la sourate n'est pas touchée. */
+(function () {
+  if (!/[?&]cadre=1(&|$)/.test(location.search) || parent === self) return;
+  var hote = parent, v0 = +new URLSearchParams(location.search).get("v") || 1;
+  self.CADRE = { v: v0 };
+  document.documentElement.classList.add("cadre");
+  // la position (sNNN-v) et les versets vus de la sourate restent ceux de la vraie lecture
+  var SP = Storage.prototype, lireCle = SP.getItem, ecrireCle = SP.setItem, cle = /^s\d+-(v|seen)$/;
+  SP.getItem = function (k) { if (this === localStorage && cle.test(k)) return /-v$/.test(k) ? String(CADRE.v) : null; return lireCle.apply(this, arguments); };
+  SP.setItem = function (k) { if (this === localStorage && cle.test(k)) return; return ecrireCle.apply(this, arguments); };
+  // comme avant dans les thèmes : regarder une carte ne compte pas comme une lecture de la sourate
+  if (self.lecture) {
+    lecture.vu = function () {};
+    var guide0 = lecture.guide;
+    if (guide0) lecture.guide = function (o) {
+      if (o && o.ouvrir && o.sourate) { var s = o.sourate; o = Object.assign({}, o, { ouvrir: function (v) { hote.cadreOuvrir && hote.cadreOuvrir(s, v); } }); }
+      return guide0.call(this, o);
+    };
+  }
+  var st = document.createElement("style");
+  st.textContent = "html.cadre body{padding-bottom:0!important}html.cadre :is(nav.bar,a.home,body>header,.src,#cc,#legende){display:none!important}html.cadre main{padding-top:8px}";
+  document.head.appendChild(st);
+  var base = document.createElement("base"); base.target = "_top"; document.head.appendChild(base);
+  function etat() { return (hote.cadreEtat && hote.cadreEtat()) || {}; }
+  // Précédent / Suivant (boutons, balayage, défilement) : les parties d'un long verset restent ici, le verset d'à côté vient de la page hôte
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("#next,#prev,.maison");
+    if (!t) return;
+    if (t.classList.contains("maison")) { e.preventDefault(); e.stopImmediatePropagation(); hote.cadreFermer && hote.cadreFermer(); return; }
+    var vn = document.getElementById("vn"), p = vn && vn.textContent.match(/partie (\d+)\/(\d+)/);
+    var k = p ? +p[1] : 1, n = p ? +p[2] : 1, suivant = t.id === "next";
+    if (suivant ? k < n : k > 1) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    hote.cadreAller && hote.cadreAller(suivant ? 1 : -1);
+  }, true);
+  // fin de sourate ≠ fin du parcours : « Suivant » reste actif tant que la page hôte a une carte après
+  function bornes() {
+    var nx = document.getElementById("next"), pv = document.getElementById("prev"), e = etat();
+    if (nx && nx.classList.contains("fin") && !e.dernier) { nx.classList.remove("fin"); nx.textContent = "Suivant ›"; }
+    if (pv && pv.disabled && !e.premier) pv.disabled = false;
+  }
+  self.CADRE.bornes = bornes;
+  document.addEventListener("DOMContentLoaded", function () {
+    ["next", "prev"].forEach(function (id) { var b = document.getElementById(id); if (b) new MutationObserver(bornes).observe(b, { attributes: true, childList: true, attributeFilter: ["class", "disabled"] }); });
+    bornes();
+  });
+})();
 /*NOM*/self.NOMS={"2":[67,68,69,71],"3":[33,35],"4":[1,3,4,7,11,19,22,24,32,34,43,75,98,127,129,176],"5":[112,114],"6":[136,138,139,142],"7":[46,48],"8":[1],"9":[104],"10":[98],"11":[50,53,58,60,89],"12":[4,7,8,9,10,11,17,21,29,46,51,56,58,69,76,77,80,84,85,87,89,90,94,99],"13":[13],"14":[35],"15":[80],"16":[68],"18":[9,10,11,16,17,25],"19":[16,27,34],"20":[1],"22":[27],"23":[1,38],"24":[35,40],"25":[1],"26":[224],"27":[18],"28":[25],"29":[41],"30":[2],"31":[12,13],"33":[20,22],"34":[15],"35":[1],"36":[1],"37":[1],"38":[1],"39":[71,73],"40":[3],"41":[3,44],"42":[38],"43":[35],"44":[10],"45":[28],"46":[21],"47":[2],"48":[1,18,27],"49":[4],"50":[1],"51":[1],"52":[1],"53":[1],"54":[1],"55":[1],"56":[1],"57":[25],"59":[2],"61":[4],"62":[9],"63":[1,7,8],"64":[9],"67":[1],"68":[1],"69":[1,2,3],"70":[3],"71":[1,21,26],"72":[1,5,6],"73":[1],"74":[1],"75":[1,6],"76":[1,2],"77":[1],"78":[2],"79":[1],"80":[1],"83":[1],"85":[1],"86":[1,2],"87":[1],"88":[1],"89":[1],"90":[1,2],"91":[1],"93":[1],"95":[1],"96":[2],"97":[1,2,3],"98":[1,4],"100":[1],"101":[1,2,3],"102":[1],"103":[1],"104":[1],"105":[1],"106":[1],"107":[7],"108":[1],"109":[1],"110":[1],"111":[5],"113":[1],"114":[1,2,3,5,6]};/*FIN NOM*/
 /* Balayer (droite = suivant, gauche = précédent) pour changer de verset, cœur pour les favoris, fête en fin de sourate */
 (function () {
