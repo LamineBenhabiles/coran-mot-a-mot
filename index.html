@@ -230,6 +230,20 @@ html[data-langue=ar] #tableau #khatm .arx{display:inline}
 #tableau #bilan b.cr{color:var(--ink)}
 #khatm .anneau{width:22px;height:22px}
 #khatm .compteur-juz{white-space:nowrap}
+
+.fa-study{margin-top:14px;cursor:auto;line-height:1.55;text-align:start;color:var(--ink)}
+.fa-study [hidden],.fa-ar,html[data-langue=ar] .fa-fr{display:none!important}
+html[data-langue=ar] .fa-ar{display:inline!important}
+.fa-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.fa-study button{background:none;color:inherit;font:inherit;border:0;padding:0}
+.fa-tabs button{flex:1;min-height:44px;font:600 clamp(11px,3.4vw,14px) system-ui;border-bottom:3px solid transparent}
+.fa-tabs button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+.fa-study strong,.fa-study small{display:block;margin-bottom:4px}
+.fa-study small{color:var(--red)}
+.fa-study .fa-part,.fa-study details,.fa-key{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;text-align:start;font-size:14px}
+.fa-study summary{cursor:pointer;font-weight:600}
+.fa-study details[open] summary{margin-bottom:10px}
+.fa-key,.fa-study .fa-part:hover{border-color:var(--red)}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <header class="entete-accueil">
@@ -480,17 +494,55 @@ const categories=()=>
 (()=>{const v=document.getElementById("txv"),m=t=>v.textContent=Math.round(t*100)+" %";m(tailleTexte());document.getElementById("txm").onclick=()=>m(changerTaille(-1));document.getElementById("txp").onclick=()=>m(changerTaille(1))})();
 
 // Un toucher sur une sourate : sa fiche s'ouvre dessous. Deux touchers rapides : on entre au verset 1.
+
+// Fiche pédagogique d’Al-Fatiha. Les plages suivent la progression de lecture.
+function ficheFatiha(){
+ const duo=(fr,ar)=>`<span class="fa-fr" lang="fr" dir="ltr">${fr}</span><span class="fa-ar" lang="ar" dir="rtl">${ar}</span>`;
+ const items=[
+ [duo("La louange à Allah, Maître du Jour de la rétribution","الثناء على الله مالك يوم الدين"),duo("On commence au nom d’Allah. On Le loue comme Seigneur des mondes, on rappelle Sa miséricorde et Sa souveraineté au Jour de la rétribution.","نبدأ باسم الله، ونحمده ربّ العالمين، ونذكر رحمته وملكه ليوم الدين."),duo("Que rappelle-t-on d’Allah avant de s’adresser à Lui ?","بماذا نثني على الله قبل أن نخاطبه؟")],
+ [duo("L’adoration et la demande d’aide à Allah seul","إفراد الله بالعبادة والاستعانة"),duo("Le mot « إِيَّاكَ » revient deux fois. Nous affirmons que nous adorons Allah seul et que c’est à Lui seul que nous demandons de l’aide.","تتكرر «إيّاك» مرتين، الأولى للعبادة والثانية للاستعانة."),duo("Quelles sont les deux actions associées à « Toi seul » ?","ما الفعلان اللذان يأتيان بعد «إيّاك»؟")],
+ [duo("Guide-nous sur le droit chemin","اهدنا الصراط المستقيم"),duo("Nous demandons à Allah de nous guider sur le chemin de ceux qu’Il a comblés de bienfaits, loin de celui de ceux qui ont encouru Sa colère et de ceux qui se sont égarés.","نسأل الله أن يهدينا طريق الذين أنعم عليهم، غير المغضوب عليهم ولا الضالين."),duo("Que demandons-nous et comment le dernier verset précise-t-il ce chemin ?","ماذا نطلب وكيف تصف الآية الأخيرة هذا الصراط؟")]
+ ];
+ const tabs=[duo("Comprendre","افهم"),duo("Parcourir","تصفّح"),duo("Mémoriser","تذكّر")];
+ const parts=lecture.partiesDe(1);
+ const range=(a,b)=>a===b?duo("Verset "+a,"الآية "+a):duo("Versets "+a+"–"+b,"الآيات "+a+"–"+b);
+ return `<div class="fa-study">
+ <div class="fa-tabs" role="group">${tabs.map((t,i)=>`<button type="button" data-fa-tab="${i}" aria-pressed="${i===1}">${t}</button>`).join("")}</div>
+ <section hidden data-fa-panel="0">
+ <strong>${duo("Al-Fatiha, l’ouverture du Coran","الفاتحة، فاتحة القرآن")}</strong>
+ <p>${duo("Comment passe-t-on de la louange à une demande de guidée ?","كيف ننتقل من الثناء إلى طلب الهداية؟")}</p>
+ <p>${duo("Aux versets 1 à 4, nous parlons d’Allah. Au verset 5, nous nous adressons directement à Lui. Écoute le mot <bdi lang='ar'>إِيَّاكَ</bdi> (« Toi seul »), répété deux fois.","في الآيات ١ إلى ٤ نثني على الله، وفي الآية ٥ نخاطبه مباشرة. لاحظ تكرار «إيّاك» مرتين.")}</p>
+ <p>${duo("Quelle aide demandons-nous ensuite ? Les versets 6 et 7 donnent la réponse. Nous demandons à Allah de nous guider sur le chemin de ceux qu’Il a comblés de bienfaits.","فما العون الذي نطلبه؟ في الآيتين ٦ و٧ نسأل الله الهداية إلى صراط الذين أنعم عليهم.")}</p>
+ <div class="fa-key">${duo("Pour retenir l’ordre<br>Nous Te louons → Nous T’adorons et sollicitons Ton aide → Guide-nous","لتذكّر الترتيب<br>نحمدك ← نعبدك ونستعين بك ← اهدنا")}</div></section>
+ <section data-fa-panel="1">${parts.map(([a,b],i)=>{
+ let read=0;for(let v=a;v<=b;v++)if(lecture.lu(1,v))read++;
+ return `<button class="fa-part" data-fa-read="${a}"><small>${range(a,b)} · ${read===b-a+1?"♥":"♡"} <bdi>${read}/${b-a+1}</bdi></small><strong>${items[i][0]}</strong>${items[i][1]}</button>`
+ }).join("")}</section>
+ <section hidden data-fa-panel="2"><p>${duo("Réponds de mémoire, puis touche la question pour vérifier.","أجب من ذاكرتك ثم اضغط على السؤال للتحقق.")}</p>
+ ${items.map(([title,desc,q],i)=>`<details><summary>${q}</summary><small>${range(...parts[i])}</small><strong>${title}</strong>${desc}</details>`).join("")}
+ <details><summary>${duo("Dans quel ordre viennent les trois parties ?","ما ترتيب المقاطع الثلاثة؟")}</summary>${items.map(([t],i)=>`<p>${i+1}. ${t}</p>`).join("")}</details></section></div>`;
+}
 const ficheS=n=>{const d=DISPO[n];
  let pos="";try{const q=lecture.position(n,1);pos=`Commence dans le Juz’ ${q.j} · Ḥizb ${q.h}`}catch(e){}
  let h=pos?`<div class="fiche"><span>${pos}</span></div>`:"";
  const etat=etatLecture(n),dernierVerset=lecture.verset(n);
  const r=etat.premier && dernierVerset<etat.nb?dernierVerset:etat.premier;
- h+=`<div class="acts"><button class="lire" data-v="1">${etat.premier?"Lire depuis le verset 1":"Relire la sourate"} ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div><p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
+ h+=`<div class="acts"><button class="lire" data-v="1">${etat.premier?"Lire depuis le verset 1":"Relire la sourate"} ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div>${n===1?ficheFatiha():""}<p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
  return h};
 const entrer=(n,v)=>{const d=DISPO[n];lecture.ouvrir(n,v,d.page+(n===1?"#lire":""))};
 let tTap=null,nTap=0;
 document.getElementById("parts").addEventListener("click",e=>{
  const st=e.target.closest("[data-fs]");if(st){e.preventDefault();e.stopPropagation();const n=+st.dataset.fs;let L=favS();const on=!L.includes(n);L=on?[...L,n]:L.filter(x=>x!==n);try{localStorage.setItem("sourates-fav",JSON.stringify(L))}catch(_){}st.classList.toggle("on",on);st.setAttribute("aria-pressed",on);return}
+ const study=e.target.closest(".fa-study");
+ if(study){
+   const tab=e.target.closest("[data-fa-tab]"),read=e.target.closest("[data-fa-read]");
+   if(tab){
+     study.querySelectorAll("[data-fa-tab]").forEach(b=>b.setAttribute("aria-pressed",b===tab));
+     study.querySelectorAll("[data-fa-panel]").forEach(p=>p.hidden=p.dataset.faPanel!==tab.dataset.faTab);
+   }
+   if(read)entrer(1,+read.dataset.faRead);
+   return;
+ }
  const lb=e.target.closest(".fs .lire");if(lb){e.preventDefault();entrer(+lb.closest("li[data-n]").dataset.n,+lb.dataset.v);return}
  const fs=e.target.closest(".fs");if(fs&&!e.target.closest("button,a,summary")){const li=fs.closest("li[data-n]");fs.hidden=true;li.classList.remove("ouv");li.querySelector("a.s").setAttribute("aria-expanded","false");return}
  const a=e.target.closest("a.s");if(!a)return;e.preventDefault();
