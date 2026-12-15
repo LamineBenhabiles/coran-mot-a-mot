@@ -38,7 +38,7 @@
     "De Qaf (50) à An-Nas (114).": "من ق (50) إلى الناس (114).",
     "Installer sur l'écran d'accueil": "تثبيت على الشاشة الرئيسية",
     "Lire depuis le verset 1 ›": "القراءة من الآية 1 ›", "Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.": "اضغط مرتين على سورة لفتحها مباشرة · اضغط هذه البطاقة لإغلاقها.", "Les parties": "", "Reprendre": "متابعة القراءة",
-    "Fermer ×": "إغلاق ×", "Fermer": "إغلاق", "Lire la question": "اقرأ السؤال", "Voir la réponse du Coran": "جواب القرآن", "Revoir la question": "العودة إلى السؤال", "Questions du Coran": "أسئلة القرآن", "Voir plus": "المزيد", "Chargement…": "جارٍ التحميل…", "Thème introuvable.": "الموضوع غير موجود.",
+    "Fermer ×": "إغلاق ×", "Fermer": "إغلاق", "Lire la question": "اقرأ السؤال", "Voir la réponse du Coran": "جواب القرآن", "Revoir la question": "العودة إلى السؤال", "Questions du Coran": "أسئلة القرآن", "Dans ma vie": "في حياتي", "Ma vie": "حياتي", "‹ Toutes les situations": "‹ كل المواقف", "▶ Lire les versets": "▶ اقرأ الآيات", "Voir plus": "المزيد", "Chargement…": "جارٍ التحميل…", "Thème introuvable.": "الموضوع غير موجود.",
     "Comment ce thème est fait": "كيف صُنع هذا الموضوع", "Source": "المصدر", "suite du passage": "تتمة المقطع",
     "La bonne nouvelle": "البشارة", "L'avertissement": "النذارة", "Les deux ensemble": "الاثنتان معًا",
     "Comment ces listes sont faites": "كيف صُنعت هذه القوائم",
@@ -78,6 +78,7 @@
   var N = function (n) { return String(n); };
   // Motifs (nombres)
   var M = [
+    [/^(\d+) versets · touche un verset pour le lire en carte$/, function (m) { return m[1] + " آية · المس آية لقراءتها في بطاقة"; }],
     [/^(Mecquoise|Médinoise) · (\d+) versets?( ·)?$/, function (m) { return (m[1] === "Mecquoise" ? "مكية" : "مدنية") + " · " + m[2] + " آية" + (m[3] || ""); }],
     [/^(\d+) sourates? · (\d+) mecq\. · (\d+) méd\.$/, function (m) { return m[1] + " سورة · " + m[2] + " مكية · " + m[3] + " مدنية"; }],
     [/^(\d+) sourates? · (mecquoises?|médinoises?)$/, function (m) { return m[1] + " سورة · " + (m[2][0] === "m" && m[2][1] === "e" ? "مكية" : "مدنية"); }],

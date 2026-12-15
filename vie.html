@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dans ma vie · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="assets/couleurs.js"></script>
+<script src="assets/lecture.js"></script>
+<script src="assets/langue.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif}
+main{max-width:620px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 96px}
+h1{font-size:clamp(26px,7vw,34px);line-height:1.2;margin:18px 0 4px}
+h1 .arx{display:block;font:400 32px/1.4 Amiri,serif;color:var(--red)}
+.intro{color:var(--mut);font-size:15px;margin:6px 0 4px}
+.intro .arx{display:block;font:400 19px/1.6 Amiri,serif;direction:rtl}
+h2{font-size:17px;margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+h2 .arx{font:400 22px Amiri,serif;color:var(--red)}
+/* Grosses tuiles, faciles à toucher */
+.choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choix button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:124px;width:100%;text-align:center;cursor:pointer;font-family:Literata,serif;line-height:1.25}
+.choix .em{font-size:36px;line-height:1.1;margin-bottom:4px}
+.choix .fr{font-size:17px;font-weight:600}
+.choix .arx{display:block;font:400 23px/1.4 Amiri,serif;color:var(--red);direction:rtl}
+.choix small.nb{font-size:12.5px;color:var(--mut);font-weight:400;margin-top:2px}
+/* Une situation ouverte */
+#situation[hidden],#accueil-vie[hidden]{display:none}
+.retour{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--red);border-radius:99px;padding:8px 16px;min-height:44px;font:600 15px Literata,serif;cursor:pointer;margin-top:6px}
+.retour .arx{font:400 17px Amiri,serif}
+.tete{text-align:center;margin:18px 0 8px}
+.tete .em{font-size:54px;line-height:1.1}
+.tete h1{margin:6px 0 0}
+.tete p{color:var(--mut);margin:6px 0 0;font-size:14px}
+.lire-tout{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin:14px 0 18px;border:0;border-radius:16px;background:var(--red);color:var(--card);font:600 18px Literata,serif;cursor:pointer}
+.lire-tout .arx{font:400 21px Amiri,serif;color:inherit}
+.verset{display:block;width:100%;text-align:start;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;padding:14px 16px;margin:0 0 12px;cursor:pointer;font:inherit}
+.verset .dit{display:block;font-weight:600;font-size:17px;line-height:1.45}
+.verset .mot{display:inline-flex;align-items:baseline;gap:8px;margin:8px 0 2px;padding:2px 12px;border:1px solid color-mix(in srgb,var(--red) 45%,var(--line));border-radius:99px;font-size:13.5px;color:var(--mut)}
+.verset .mot b{font:400 21px/1.5 "Amiri Quran",Amiri,serif;color:var(--red)}
+.verset .a{display:block;direction:rtl;text-align:right;font:400 calc(23px * var(--tx,1))/2.1 "Amiri Quran",Amiri,serif;margin:6px 0 2px}
+.verset .a mark{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);border-radius:6px;padding:0 2px}
+.verset .f{display:block;color:var(--mut);font-size:14.5px}
+.verset .ref{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--red);font-weight:600}
+.verset .ref .arx{font:400 17px Amiri,serif}
+.note{color:var(--mut);font-size:13px;margin:26px 2px 0}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<section id="accueil-vie">
+<a class="retour-acc" href="./">Accueil <span lang="ar" dir="rtl">الرئيسية</span></a>
+<h1>Dans ma vie <span class="arx">في حياتي</span></h1>
+<p class="intro"><span class="frx">Choisis ce que tu vis. Le Coran en parle : voici les versets, tels qu’ils sont écrits.</span> <span class="arx">اختر ما تعيشه، وهذه الآيات التي تتحدث عنه</span></p>
+<div id="groupes"></div>
+<p class="note">Chaque situation mène à des versets dont les mots en parlent directement (le mot est surligné). La phrase en gras redit simplement ce que dit le verset, sans commentaire. Texte arabe de quran.com, traduction de Hamidullah.</p>
+</section>
+<section id="situation" hidden></section>
+</main>
+<script src="sourates.js"></script>
+<script src="assets/carte-cadre.js"></script>
+<script>
+(async()=>{
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const nom=s=>SOURATES.find(x=>x.n===s)||{fr:"Sourate "+s,ar:""};
+ const data=await fetch("vie/data.json").then(r=>r.json());
+ const tout=new Map();
+ const accueil=document.getElementById("accueil-vie"),vue=document.getElementById("situation");
+ document.getElementById("groupes").innerHTML=data.groupes.map(g=>{
+  g.s.forEach(s=>tout.set(s.id,s));
+  return '<h2><span class="frx">'+esc(g.fr)+'</span> <span class="arx">'+esc(g.ar)+'</span></h2><div class="choix">'+
+   g.s.map(s=>'<button type="button" data-s="'+s.id+'"><span class="em" aria-hidden="true">'+s.e+'</span><span class="fr frx">'+esc(s.fr)+'</span><span class="arx">'+esc(s.ar)+'</span><small class="nb">'+s.v.length+' versets</small></button>').join("")+'</div>';
+ }).join("");
+ document.getElementById("groupes").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-s]");if(b){depuisGrille=true;location.hash=b.dataset.s}
+ });
+ let depuisGrille=false;
+ const ident=x=>x.s+":"+x.v;
+ function lire(s,depuis){
+  if(depuis)try{localStorage.setItem("position-vie-"+s.id,JSON.stringify(depuis))}catch{}
+  CarteCadre.plein({items:s.v.map(x=>({s:x.s,v:x.v})),cle:"vie-"+s.id,identifiant:ident});
+ }
+ function montrer(){
+  const s=tout.get(decodeURIComponent(location.hash.slice(1)));
+  if(!s){vue.hidden=true;accueil.hidden=false;return}
+  vue.innerHTML='<button type="button" class="retour" id="retour-vie">‹ Toutes les situations <span class="arx">كل المواقف</span></button>'+
+   '<div class="tete"><div class="em" aria-hidden="true">'+s.e+'</div><h1><span class="frx">'+esc(s.fr)+'</span> <span class="arx">'+esc(s.ar)+'</span></h1><p>'+s.v.length+' versets · touche un verset pour le lire en carte</p></div>'+
+   '<button type="button" class="lire-tout" id="lire-tout">▶ Lire les versets <span class="arx">اقرأ الآيات</span></button>'+
+   s.v.map((x,i)=>{
+    const n=nom(x.s);
+    const a=x.a.map((w,j)=>j===x.k?'<mark>'+esc(w)+'</mark>':esc(w)).join(" ");
+    return '<button type="button" class="verset" data-i="'+i+'"><span class="dit">'+esc(x.p)+'</span>'+
+     (x.k!=null?'<span class="mot"><b lang="ar" dir="rtl">'+esc(x.a[x.k].replace(/\s+\S*$/,m=>/[ء-ي]/.test(m)?m:""))+'</b>'+esc(x.kf)+'</span>':'')+
+     '<span class="a" lang="ar">'+a+'</span><span class="f">'+esc(x.fr)+'</span>'+
+     '<span class="ref"><span>'+esc(n.fr)+' · '+x.s+':'+x.v+'</span><span class="arx">'+esc(n.ar)+'</span></span></button>';
+   }).join("");
+  accueil.hidden=true;vue.hidden=false;scrollTo(0,0);
+  document.getElementById("retour-vie").onclick=()=>{if(depuisGrille){depuisGrille=false;history.back()}else location.hash=""};
+  document.getElementById("lire-tout").onclick=()=>lire(s,ident(s.v[0]));
+  vue.querySelectorAll(".verset").forEach(b=>b.onclick=()=>lire(s,ident(s.v[+b.dataset.i])));
+ }
+ addEventListener("hashchange",montrer);
+ montrer();
+})();
+</script>
+</body>
+</html>
