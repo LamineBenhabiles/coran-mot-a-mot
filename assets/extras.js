@@ -509,13 +509,14 @@
     const carteLecture = document.getElementById("page");
     if (!ar || !carteLecture || !suivant || self.dialogueRepere) return;
     const tesbih = self.tesbihLecture;
-    const actif = () => Boolean(tesbih) || localStorage.getItem("defilement-adaptatif") === "oui";
-    try { if (!actif()) return; } catch { return; }
+    const actif = () => { try { return Boolean(tesbih) || localStorage.getItem("defilement-adaptatif") === "oui"; } catch { return false; } };
+    // Le bouton est toujours sur la carte, pour que le défilement se trouve sur chaque appareil
+    // (le réglage est gardé par appareil) : réglage coupé = bouton ▶ en pause, le toucher l'allume.
     const bouton = document.createElement("button");
     bouton.id = "auto-lecture";
     bouton.type = "button";
     carteLecture.appendChild(bouton);
-    let pause = tesbih ? !tesbih.session.defilement : false;
+    let pause = tesbih ? !tesbih.session.defilement : !actif();
     let minuterie;
     const lire = cle => { try { return localStorage.getItem(cle); } catch { return null; } };
     const intelligent = () => lire("defilement-mode") !== "rapide";
@@ -600,6 +601,7 @@
       if (auBout()) return false;
       pause = !pause;
       if (tesbih) tesbih.session.defilement = !pause;
+      else if (!pause && !actif()) { try { localStorage.setItem("defilement-adaptatif", "oui"); } catch {} }
       programmer();
       return true;
     };
