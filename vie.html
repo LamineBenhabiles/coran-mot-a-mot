@@ -98,7 +98,7 @@ h2 .arx{font:400 22px Amiri,serif;color:var(--red)}
     const n=nom(x.s);
     const a=x.a.map((w,j)=>j===x.k?'<mark>'+esc(w)+'</mark>':esc(w)).join(" ");
     return '<button type="button" class="verset" data-i="'+i+'"><span class="dit">'+esc(x.p)+'</span>'+
-     (x.k!=null?'<span class="mot"><b lang="ar" dir="rtl">'+esc(x.a[x.k].replace(/\s+\S*$/,m=>/[ء-ي]/.test(m)?m:""))+'</b>'+esc(x.kf)+'</span>':'')+
+     (x.k!=null?'<span class="mot"><b lang="ar" dir="rtl">'+esc(x.a[x.k].split(/\s+/).filter(m=>/[\u0621-\u064A\u0671]/.test(m)).join(" "))+'</b>'+esc(x.kf)+'</span>':'')+
      '<span class="a" lang="ar">'+a+'</span><span class="f">'+esc(x.fr)+'</span>'+
      '<span class="ref"><span>'+esc(n.fr)+' · '+x.s+':'+x.v+'</span><span class="arx">'+esc(n.ar)+'</span></span></button>';
    }).join("");
