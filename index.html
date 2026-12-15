@@ -8,7 +8,7 @@
 <script src="assets/carte-sourate.js"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
-<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script>
+<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script><script src="assets/fiches-etude.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
@@ -231,6 +231,11 @@ html[data-langue=ar] #tableau #khatm .arx{display:inline}
 #khatm .anneau{width:22px;height:22px}
 #khatm .compteur-juz{white-space:nowrap}
 
+.fs .fa-study .plan-etude{display:block;list-style:decimal;padding-inline-start:24px}
+.fs .fa-study .plan-etude li{margin:8px 0}
+.fs .fa-study .fa-review{display:block;color:var(--red);min-height:44px;text-decoration:underline}
+.fa-study .repere-ar{font:20px/1.9 Amiri,serif}
+.fa-study .fa-tabs button{min-width:0;overflow-wrap:anywhere}
 .fa-study{margin-top:14px;cursor:auto;line-height:1.55;text-align:start;color:var(--ink)}
 .fa-study [hidden],.fa-ar,html[data-langue=ar] .fa-fr{display:none!important}
 html[data-langue=ar] .fa-ar{display:inline!important}
@@ -527,7 +532,7 @@ const ficheS=n=>{const d=DISPO[n];
  let h=pos?`<div class="fiche"><span>${pos}</span></div>`:"";
  const etat=etatLecture(n),dernierVerset=lecture.verset(n);
  const r=etat.premier && dernierVerset<etat.nb?dernierVerset:etat.premier;
- h+=`<div class="acts"><button class="lire" data-v="1">${etat.premier?"Lire depuis le verset 1":"Relire la sourate"} ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div>${n===1?ficheFatiha():""}<p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
+ h+=`<div class="acts"><button class="lire" data-v="1">${etat.premier?"Lire depuis le verset 1":"Relire la sourate"} ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div>${n===1?ficheFatiha():(self.ficheEtude?.(n)||"")}<p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
  return h};
 const entrer=(n,v)=>{const d=DISPO[n];lecture.ouvrir(n,v,d.page+(n===1?"#lire":""))};
 let tTap=null,nTap=0;
@@ -540,7 +545,7 @@ document.getElementById("parts").addEventListener("click",e=>{
      study.querySelectorAll("[data-fa-tab]").forEach(b=>b.setAttribute("aria-pressed",b===tab));
      study.querySelectorAll("[data-fa-panel]").forEach(p=>p.hidden=p.dataset.faPanel!==tab.dataset.faTab);
    }
-   if(read)entrer(1,+read.dataset.faRead);
+   if(read)entrer(+study.closest("li[data-n]").dataset.n,+read.dataset.faRead);
    return;
  }
  const lb=e.target.closest(".fs .lire");if(lb){e.preventDefault();entrer(+lb.closest("li[data-n]").dataset.n,+lb.dataset.v);return}
