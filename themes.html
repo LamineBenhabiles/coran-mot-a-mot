@@ -118,6 +118,28 @@ html:has(#lecture-theme[open]){overflow:hidden}
 #lecture-theme>:not(.carte-cadre){display:none}
 #lecture-theme>.carte-cadre{max-width:none;height:100%}
 #lecture-theme mark.cible{background:var(--hi);border-bottom:2px solid currentColor}
+.resume{margin:0 10px 12px;background:color-mix(in srgb,var(--or,#c9a24a) 9%,var(--card));border:1px solid color-mix(in srgb,var(--or,#c9a24a) 55%,var(--line));border-radius:14px}
+.resume>summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:10px}
+.resume>summary::-webkit-details-marker{display:none}
+.resume>summary .rt{flex:1;min-width:0;font-weight:600;font-size:16px}
+.resume>summary .rt .arx{display:block;font:400 1.15em/1.45 Amiri,serif;color:var(--red)}
+.resume>summary small{color:var(--mut);font-size:12.5px;text-align:end}
+.resume>summary::after{content:"›";color:var(--mut);transform:rotate(90deg);transition:transform .2s}
+.resume:not([open])>summary::after{transform:none}
+.resume .ri{margin:0 14px 10px;color:var(--mut);font-size:13.5px;line-height:1.5}
+.rst{border-top:1px solid var(--line)}
+.rst>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;align-items:baseline;gap:8px}
+.rst>summary::-webkit-details-marker{display:none}
+.rst>summary b{flex:1;min-width:0;font-weight:600;font-size:15px}
+.rst>summary b .arx{display:block;font:400 1.1em/1.4 Amiri,serif;color:var(--red)}
+.rst>summary small{color:var(--mut);font-size:12.5px;white-space:nowrap}
+.rst ul{margin:0;padding:0 14px 12px 32px}
+.rst li{margin:0 0 9px;font-size:15px;line-height:1.55}
+.rst li.rn{list-style:none;margin-left:-18px;padding:8px 10px;border-left:3px solid var(--or,#c9a24a);background:color-mix(in srgb,var(--or,#c9a24a) 8%,transparent);border-radius:0 10px 10px 0;font-size:13.5px;color:var(--mut)}
+.rst li.rn a{color:var(--red)}
+.refs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:4px;vertical-align:baseline}
+.refs button{border:1px solid var(--line);background:var(--card);color:var(--red);border-radius:99px;padding:0 8px;min-height:26px;font:600 12.5px Literata,serif;cursor:pointer}
+.refs button.vu{color:var(--mut)}
 @media(max-width:360px){.sous-themes{padding-inline:5px}.thc>summary{gap:6px;padding-inline:10px}.thc .outils button{font-size:13px;padding-inline:3px}#lecture-theme .parcours-bar{gap:4px}}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
@@ -167,7 +189,7 @@ function lexeme(mot){
 fetch("themes/index.json").then(r=>r.json()).then(I=>{
  const racine=document.getElementById("liste");
  racine.innerHTML=I.map(g=>`<details class="part categorie"><summary><h2>${esc(g.g)}${g.ar?` <b class="tar">${esc(g.ar)}</b>`:""}</h2><small>${g.t.length} thème${g.t.length>1?"s":""} · ${g.n} versets</small></summary>
- <div class="sous-themes">${[...g.t].sort((x,y)=>y.n-x.n).map(t=>`<details class="part thc" data-t="${esc(t.id)}"><summary><h3><span class="frx">${titre(t.nom)}</span><span class="arx" lang="ar">${esc(t.ar||"")}</span></h3><small>${t.n} verset${t.n>1?"s":""}</small></summary><div class="resultats"></div></details>`).join("")}</div></details>`).join("");
+ <div class="resume-zone" data-g="${esc(g.g)}"></div><div class="sous-themes">${[...g.t].sort((x,y)=>y.n-x.n).map(t=>`<details class="part thc" data-t="${esc(t.id)}"><summary><h3><span class="frx">${titre(t.nom)}</span><span class="arx" lang="ar">${esc(t.ar||"")}</span></h3><small>${t.n} verset${t.n>1?"s":""}</small></summary><div class="resultats"></div></details>`).join("")}</div></details>`).join("");
  racine.addEventListener("toggle",e=>{
   const th=e.target;
   if(th.matches(".categorie")&&!th.open&&th.contains(courant))fermer();
@@ -176,6 +198,7 @@ fetch("themes/index.json").then(r=>r.json()).then(I=>{
   else if(!th.open&&courant===th){fermer();if(th.getBoundingClientRect().top<0)remonter(th,false)}
  },true);
  if(location.hash.length>1)ouvrir(location.hash.slice(1),false);
+ resumes();
 });
 addEventListener("hashchange",()=>{
  if(location.hash)ouvrir(location.hash.slice(1));
@@ -289,6 +312,31 @@ function ouvrir(id,scroll=true){
   if(th.getBoundingClientRect().top>50)remonter(th,scroll);
  }).catch(()=>{if(!controle.signal.aborted)zone.innerHTML='<p class="cpt">Impossible de charger le thème.</p>'});
 }
+// Résumés « Ce que disent les versets » (themes/resumes/*.json, outils/resumes/resumes.py).
+function resumes(){
+ fetch("themes/resumes/index.json").then(r=>r.ok?r.json():{}).then(R=>{
+  document.querySelectorAll(".resume-zone").forEach(z=>{
+   const id=R[z.dataset.g];if(!id)return;
+   z.innerHTML=`<details class="resume"><summary><span class="rt"><span class="frx">📖 Ce que disent les versets</span><span class="arx" lang="ar">ما تقوله الآيات</span></span><small></small></summary><div class="rc"></div></details>`;
+   const d=z.firstElementChild;
+   const remplir=x=>{
+    d.querySelector("small").textContent=x.st.length+" thèmes · "+x.st.reduce((a,s)=>a+s.p.filter(p=>!p.note).length,0)+" points";
+    d.querySelector(".rc").innerHTML=`<p class="ri">${esc(x.intro)}</p>`+x.st.map(s=>`<details class="rst"><summary><b>${s.e?s.e+" ":""}<span class="frx">${titre(s.nom)}</span><span class="arx" lang="ar">${esc(s.ar)}</span></b><small>${s.p.filter(p=>!p.note).length} points</small></summary><ul>${s.p.map(p=>`<li${p.note?' class="rn"':""}>${esc(p.t)}${p.src?` <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a>`:""}<span class="refs">${p.r.map(r=>`<button type="button" data-r="${r}" data-l="${p.r.join(",")}">${r}</button>`).join("")}</span></li>`).join("")}</ul></details>`).join("");
+    marquerLus(d);
+   };
+   fetch("themes/resumes/"+id+".json").then(r=>r.json()).then(remplir);
+  });
+ }).catch(()=>{});
+}
+function marquerLus(zone){
+ zone.querySelectorAll(".refs button").forEach(b=>{const[s,v]=b.dataset.r.split(":");b.classList.toggle("vu",!!lecture.lu(+s,+v))});
+}
+document.getElementById("liste").addEventListener("click",e=>{
+ const b=e.target.closest(".refs button");if(!b)return;
+ const items=b.dataset.l.split(",").map(r=>{const[s,v]=r.split(":");return{s:+s,v:+v}});
+ try{localStorage.setItem("position-resume",JSON.stringify(b.dataset.r))}catch{}
+ CarteCadre.plein({items,cle:"resume",apres:()=>{b.focus({preventScroll:true});marquerLus(b.closest(".resume"))}});
+});
 document.addEventListener("click",e=>{
  const v=e.target.closest(".vs");if(v&&!e.target.closest(".ouvrir-extrait")){v.querySelector(".tourner-extrait").click();return}if(v){const s=+v.dataset.s;lecture.ouvrir(s,+v.dataset.v,P[s].page+(s===1?"#lire":""))}
 });
