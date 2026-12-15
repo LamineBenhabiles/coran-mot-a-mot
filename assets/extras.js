@@ -232,15 +232,27 @@
     if (sh) { var m2 = function () { var g = sh.querySelector(".big"); if (g) { var o = estAllah(g.textContent); if (g.classList.contains("al") !== o) g.classList.toggle("al", o); } }; new MutationObserver(m2).observe(sh, { childList: true, subtree: true }); } };
     if (document.getElementById("ar")) go2(); else document.addEventListener("DOMContentLoaded", go2);
   })();
-  // Repères de dialogue (réglage, actif par défaut) : les verbes qui introduisent une parole ou une question
-  // (قال، قالوا، يقولون، يسألونك، وما أدراك…) en ambre, « dis / dites » (قل، قولوا) en vert. Le texte ne change pas.
+  // Repères (réglages ⚙, tous actifs par défaut) : seul le mot repère reçoit un fond coloré, le texte ne change pas.
+  // Dialogue : parole / question (قال، قالوا، يسألونك، وما أدراك…) en ambre, « dis » (قل، قولوا) en vert — par règle.
+  // Appel (bleu), serment (violet), parabole (orange), invocation (rose) — liste REPERES (assets/reperes.js).
   (function () {
-    var actif = true;
-    try { actif = localStorage.getItem("reperes-dialogue") !== "non"; } catch (e) {}
-    if (!actif || self.dialogueRepere) return;
-    var st = document.createElement("style");
-    st.textContent = "#ar .w.dq{border-radius:6px;background:rgba(224,165,38,.32)}#ar .w.dr{border-radius:6px;background:rgba(46,160,90,.30)}";
-    document.head.appendChild(st);
+    var FAM = {
+      dq: { cle: "dialogue", fr: "Parole ou question", ar: "قول أو سؤال", bg: "rgba(224,165,38,.32)" },
+      dr: { cle: "dialogue", fr: "« Dis » : la réponse", ar: "قل", bg: "rgba(46,160,90,.30)" },
+      a: { cle: "appel", fr: "Appel", ar: "نداء", bg: "rgba(52,120,220,.28)" },
+      s: { cle: "serment", fr: "Serment", ar: "قسم", bg: "rgba(140,80,200,.30)" },
+      p: { cle: "parabole", fr: "Parabole", ar: "مثل", bg: "rgba(235,120,30,.32)" },
+      i: { cle: "invocation", fr: "Invocation", ar: "دعاء", bg: "rgba(230,80,150,.28)" }
+    };
+    var off = function (cle) { try { return localStorage.getItem("reperes-tous") === "non" || localStorage.getItem("reperes-" + cle) === "non"; } catch (e) { return false; } };
+    self.reperesFamilles = FAM;
+    if (self.dialogueRepere) return;
+    var actives = Object.keys(FAM).filter(function (f) { return !off(FAM[f].cle); });
+    if (!actives.length) return;
+    var css = actives.map(function (f) { return "#ar .w.rp-" + f + "{border-radius:6px;background:" + FAM[f].bg + "}"; }).join("") +
+      "#sb .rpx{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:var(--mut)}#sb .rpx i{display:inline-block;width:16px;height:16px;border-radius:5px;flex:none}#sb .rpx .arx{font-size:17px}";
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    if (!self.REPERES) { var sr = document.createElement("script"); sr.src = new URL("reperes.js", document.currentScript.src).href; sr.onload = function () { var ar = document.getElementById("ar"); if (ar && ar.__rp) ar.__rp(); }; document.head.append(sr); }
     var norme = function (a) { return a.replace(/[^\u0621-\u063A\u0641-\u064A\u0671\u0622\u0623\u0625]/g, "").replace(/[\u0671\u0622\u0623\u0625]/g, "\u0627"); };
     var PAROLE = /^[وف]?س?(قال|قالا|قالت|قالتا|قالوا|قيل|يقول|يقولا|يقولون|يقولوا|تقول|تقولون|تقولوا|نقول|اقول|قلنا|قلتم|قلت|يسلونك|يسلك|سالك|سالتهم|سالهم|يستفتونك|ادرىك|يدريك)$/;
     var DIS = /^[وف]?(قل|قولوا|قولا|قولي)$/;
@@ -250,10 +262,26 @@
       if (DIS.test(n) && mot.indexOf("\u0642\u064F") >= 0) return "dr";
       return "";
     };
+    function famille(b) {
+      var liste = self.REPERES && S && self.REPERES[S + ":" + V], i = b.dataset.i, f = "";
+      if (liste) { var m = ("," + liste + ",").match(new RegExp("," + i + "([aspi]),")); if (m) f = m[1]; }
+      if (!f) f = repereDialogue(b.textContent);
+      return f && actives.indexOf(f) >= 0 ? f : "";
+    }
     var go3 = function () {
       var ar = document.getElementById("ar"); if (!ar) return;
-      var marque = function () { ar.querySelectorAll(".w").forEach(function (b) { var r = repereDialogue(b.textContent); if (b.classList.contains("dq") !== (r === "dq")) b.classList.toggle("dq", r === "dq"); if (b.classList.contains("dr") !== (r === "dr")) b.classList.toggle("dr", r === "dr"); }); };
-      new MutationObserver(marque).observe(ar, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }); marque();
+      var marque = function () { ar.querySelectorAll(".w").forEach(function (b) { var f = famille(b); if (b.dataset.rp !== f) { if (b.dataset.rp) b.classList.remove("rp-" + b.dataset.rp); if (f) b.classList.add("rp-" + f); b.dataset.rp = f; } }); };
+      ar.__rp = marque;
+      new MutationObserver(marque).observe(ar, { childList: true }); marque();
+      // légende : la fiche du mot dit de quel repère il s'agit
+      var sb = document.getElementById("sb"); if (!sb) return;
+      new MutationObserver(function () {
+        if (sb.querySelector(".rpx")) return;
+        var w = ar.querySelector(".w.on"), f = w && w.dataset.rp; if (!f) return;
+        var x = FAM[f], d = document.createElement("div"); d.className = "rpx";
+        d.innerHTML = '<i style="background:' + x.bg + '"></i><span>Repère : ' + x.fr + ' <span class="arx">' + x.ar + '</span></span>';
+        sb.append(d);
+      }).observe(sb, { childList: true });
     };
     if (document.getElementById("ar")) go3(); else document.addEventListener("DOMContentLoaded", go3);
   })();
