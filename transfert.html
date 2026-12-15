@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Transférer mon historique · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/parties.js"></script><script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
+<script src="assets/transfert.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px;text-align:center}main>h1,.onglets{text-align:left}
+.ret{display:block;text-align:left;color:var(--mut);text-decoration:none;font-size:14px;margin-bottom:6px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 12px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
+.onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.onglets>a,.onglets .plus-menu>summary{min-width:0;text-align:center;padding:8px 3px;display:block;font-size:14px;line-height:1.3;white-space:nowrap;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;text-decoration:none}
+.onglets>a.on,.onglets .plus-menu>summary.on,.onglets .plus-menu[open]>summary{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.onglets .plus-menu{min-width:0;position:relative}
+.onglets .plus-menu>summary{cursor:pointer;list-style:none}
+.onglets .plus-menu>summary::-webkit-details-marker{display:none}
+.onglets .plus-menu small{display:block;font:14px/1.3 Amiri,serif;text-align:center;direction:rtl}
+.onglets .plus-links{position:absolute;z-index:90;right:0;top:100%;width:min(270px,85vw);padding:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.onglets .plus-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;text-decoration:none;color:var(--ink);border-radius:9px;font-size:15px;white-space:normal}
+.onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
+.onglets .plus-links a small{font-size:17px;color:var(--mut)}
+.onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main>a.retour-acc{float:left}main>h1{clear:both}
+
+.tt{margin:18px 0 4px}.tt b{display:block;font:700 30px/1.3 Amiri,serif;color:#b8862b}.tt span{display:block;font:600 13px Literata,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.intro{color:var(--mut);font-size:14px;margin:6px 0 16px}.intro .arx{display:block;direction:rtl;font-size:17px;margin:2px 0 0}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.choix button{min-height:64px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Literata,serif;cursor:pointer;line-height:1.25}
+.choix button small{display:block;font:400 18px Amiri,serif;color:var(--red)}
+.choix button[aria-pressed=true]{border:2px solid var(--red)!important;background:color-mix(in srgb,var(--red) 14%,var(--card))!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
+.vue{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 14px 18px}
+.vue[hidden]{display:none}
+.resume{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.resume div{border:1px solid var(--line);border-radius:12px;padding:8px 4px}.resume b{display:block;font:700 20px Literata,serif;color:#b8862b}.resume small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+#qr{display:block;margin:4px auto 6px;width:min(300px,78vw);height:auto;aspect-ratio:1;border-radius:12px;background:#fff;image-rendering:pixelated}
+#partie{font-size:13px;color:var(--mut);min-height:1.4em}
+.etapes{text-align:left;color:var(--mut);font-size:14px;line-height:1.55;margin:10px 0 0;padding-left:20px}.etapes li{margin:3px 0}
+.etapes-ar{text-align:right;direction:rtl;font:17px/1.8 Amiri,serif;color:var(--mut);margin:6px 0 0;padding-right:20px}
+.bt{display:block;width:100%;min-height:50px;margin:12px 0 0;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Literata,serif;cursor:pointer}
+.bt.p{background:var(--red);border-color:var(--red);color:#fff}
+.bt small{font:400 17px Amiri,serif;margin-inline-start:6px}
+.ou{color:var(--mut);font-size:13px;margin:14px 0 0}
+#camera{position:relative;margin:4px auto 0;width:min(320px,82vw);aspect-ratio:1;border-radius:16px;overflow:hidden;background:#000}
+#camera[hidden]{display:none}
+#camera video{width:100%;height:100%;object-fit:cover;display:block}
+#camera i{position:absolute;inset:14%;border:3px solid rgba(255,255,255,.85);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+#progres{margin:10px 0 0;font-size:15px;min-height:1.5em}
+.barre{height:8px;border-radius:5px;background:color-mix(in srgb,var(--mut) 22%,transparent);overflow:hidden;margin:6px 0 0}.barre[hidden]{display:none}.barre i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8862b,#e9c46a);transition:width .25s}
+.msg{margin:12px 0 0;font-size:14px;color:var(--red)}.msg.ok{color:var(--ok)}
+#fichier{display:none}.arx.bl{display:block;direction:rtl;margin:2px 0 0}.bt.p .arx{color:#fff}#dlg{z-index:1000}
+#avant{margin:22px 0 0;font-size:13px;color:var(--mut)}#avant button{background:none;border:0;color:var(--red);text-decoration:underline;font:inherit;cursor:pointer;padding:4px}
+#dlg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#dlg[hidden]{display:none}
+#dlg .f{width:min(560px,100%);background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -10px 30px rgba(0,0,0,.3)}
+#dlg h2{margin:0 0 4px;font-size:20px}#dlg h2 .arx{display:block;font-size:22px}
+#dlg p{color:var(--mut);font-size:14px;margin:4px 0 12px}
+#dlg .bt{margin-top:8px}#dlg .bt span.d{display:block;font:400 12px Literata,serif;opacity:.85}
+</style></head><body><main>
+<a class="retour-acc" href="./">Accueil</a>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html">Tesbih<small>التسبيح</small></a></div></details></nav>
+<div class="tt"><b class="arx">نقل سجلّي</b><span class="frx">Transférer mon historique</span></div>
+<p class="intro"><span class="frx">Pour retrouver tes lectures, favoris, Tesbih et réglages sur ton iPhone et ton iPad. Rien ne passe par internet : tout va d'un appareil à l'autre.</span><span class="arx">لتجد قراءاتك ومفضلتك وتسبيحك وإعداداتك على الآيفون والآيباد. لا يمرّ شيء عبر الإنترنت.</span></p>
+<div class="choix" role="group"><button type="button" id="bEnv" aria-pressed="true">Envoyer<small>إرسال</small></button><button type="button" id="bRec" aria-pressed="false">Recevoir<small>استقبال</small></button></div>
+
+<section class="vue" id="vEnv">
+<canvas id="qr" width="10" height="10" aria-label="QR code de ton historique"></canvas>
+<div id="partie"></div>
+<div class="resume" id="resume"></div>
+<ol class="etapes frx"><li>Sur l'autre appareil, ouvre le site (depuis l'écran d'accueil s'il y est installé).</li><li>Touche ⚙ Réglages › Transférer mon historique › <b>Recevoir</b>.</li><li>Touche « Scanner » et vise ce code jusqu'à la fin.</li></ol>
+<ol class="etapes-ar arx"><li>على الجهاز الآخر، افتح الموقع.</li><li>الإعدادات ⚙ › نقل سجلّي › <b>استقبال</b>.</li><li>المس « مسح » ووجّه الكاميرا إلى هذا الرمز حتى النهاية.</li></ol>
+<p class="ou"><span class="frx">Ou bien</span> <span class="arx">أو</span></p>
+<button type="button" class="bt" id="bFichier">📄 Envoyer en fichier (AirDrop)<small class="arx">إرسال كملف</small></button>
+</section>
+
+<section class="vue" id="vRec" hidden>
+<div id="camera" hidden><video id="video" playsinline muted autoplay></video><i></i></div>
+<div class="barre" id="barre" hidden><i></i></div>
+<div id="progres"></div>
+<button type="button" class="bt p" id="bScan">📷 Scanner le QR code<small class="arx">مسح الرمز</small></button>
+<p class="ou"><span class="frx">Ou bien, si tu as reçu un fichier</span> <span class="arx">أو إن استلمت ملفًا</span></p>
+<button type="button" class="bt" id="bOuvrir">📂 Ouvrir le fichier<small class="arx">فتح الملف</small></button>
+<input type="file" id="fichier">
+<div class="msg" id="msg"></div>
+</section>
+<div id="avant" hidden></div>
+</main>
+
+<div id="dlg" hidden><div class="f" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+<h2 id="dlgT"><span class="frx">Historique reçu</span> <span class="arx">تم استلام السجلّ</span></h2>
+<p id="dlgR"></p>
+<button type="button" class="bt p" id="bFus">Fusionner (conseillé) <small class="arx">دمج</small><span class="d frx">Tu gardes tout : ce qui est ici et ce qui arrive.</span></button>
+<button type="button" class="bt" id="bRemp">Remplacer <small class="arx">استبدال</small><span class="d frx">Cet appareil devient la copie exacte de l'autre.</span></button>
+<button type="button" class="bt" id="bAnn">Annuler <small class="arx">إلغاء</small></button>
+</div></div>
+
+<script src="assets/vendor/qrcode.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), T=self.Transfert;
+const ar=()=>document.documentElement.dataset.langue==="ar";
+const tx=(fr,a)=>`<span class="frx">${fr}</span><span class="arx bl">${a}</span>`;
+const nb=n=>Number(n).toLocaleString(ar()?"ar":"fr-FR");
+
+// --- Envoyer ---
+let minuteur=0, parties=[];
+function resumer(k){const r=T.resume(k);const c=(n,fr,a)=>`<div><b>${nb(n)}</b><small class="frx">${fr}</small><small class="arx">${a}</small></div>`;return c(r.versets,"versets lus","آية مقروءة")+c(r.favoris+r.souratesFav,"favoris","المفضلة")+c(r.jours,"jours d'activité","أيام النشاط")}
+function dessiner(texte){
+ const q=qrcode(0,"L");q.addData(texte,"Byte");q.make();
+ const n=q.getModuleCount(),m=4,c=$("qr"),px=Math.max(2,Math.floor(600/(n+2*m)));
+ c.width=c.height=(n+2*m)*px;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect((x+m)*px,(y+m)*px,px,px);
+}
+async function preparerEnvoi(){
+ clearInterval(minuteur);
+ const p=T.paquet();$("resume").innerHTML=resumer(p.k);
+ const base=new URL("transfert.html",location.href).href;
+ parties=T.decouper(await T.encoder(p)).map(x=>base+"#t="+x);
+ let i=0;const montrer=()=>{dessiner(parties[i]);$("partie").innerHTML=parties.length>1?tx(`Partie ${i+1} / ${parties.length} · les codes défilent tout seuls`,`الجزء ${nb(i+1)} / ${nb(parties.length)}`):"";i=(i+1)%parties.length};
+ montrer();if(parties.length>1)minuteur=setInterval(montrer,700);
+}
+$("bFichier").onclick=async()=>{
+ const p=T.paquet(),d=new Date(),j=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const f=new File([JSON.stringify(p)],`historique-coran-${j}.json`,{type:"application/json"});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mon historique · Le Coran mot à mot"});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+};
+
+// --- Recevoir ---
+const C=T.collecteur();let flux=null, boucle=0, recu=null;
+function message(t,ok){const m=$("msg");m.innerHTML=t||"";m.className="msg"+(ok?" ok":"")}
+function avancer(){
+ const n=C.total(),k=C.recues();
+ $("barre").hidden=!n;$("barre").firstChild.style.width=(n?100*k/n:0)+"%";
+ $("progres").innerHTML=n?tx(`${k} / ${n} parties reçues`,`${nb(k)} / ${nb(n)} أجزاء مستلمة`):"";
+}
+async function termine(){
+ arreter();
+ try{const p=await T.decoder(C.texte());if(!T.valide(p))throw 0;C.vider();avancer();proposer(p)}
+ catch(e){C.vider();avancer();message(tx("Le code n'a pas pu être lu. Recommence.","تعذّرت قراءة الرمز. أعد المحاولة."))}
+}
+function recevoirTexte(t){
+ const p=T.lirePartie(t);if(!p)return false;
+ C.ajouter(p);avancer();if(navigator.vibrate)navigator.vibrate(30);
+ if(C.complet())termine();return true;
+}
+function arreter(){cancelAnimationFrame(boucle);if(flux){flux.getTracks().forEach(t=>t.stop());flux=null}$("camera").hidden=true;$("bScan").hidden=false}
+let jsqr=null;
+function chargerLecteur(){return jsqr||(jsqr=new Promise((ok,ko)=>{const s=document.createElement("script");s.src="assets/vendor/jsQR.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)}))}
+$("bScan").onclick=async()=>{
+ message("");
+ try{
+  await chargerLecteur();
+  flux=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280},height:{ideal:720}},audio:false});
+ }catch(e){message(tx("La caméra n'est pas disponible. Autorise-la dans les réglages, ou utilise le fichier.","الكاميرا غير متاحة. اسمح بها أو استعمل الملف."));return}
+ const v=$("video");v.srcObject=flux;$("camera").hidden=false;$("bScan").hidden=true;await v.play().catch(()=>{});
+ const c=document.createElement("canvas"),g=c.getContext("2d",{willReadFrequently:true});
+ const tour=()=>{
+  if(!flux)return;
+  if(v.readyState>=2&&v.videoWidth){
+   const s=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*s|0;c.height=v.videoHeight*s|0;
+   g.drawImage(v,0,0,c.width,c.height);
+   const r=jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:"dontInvert"});
+   if(r&&r.data&&!recevoirTexte(r.data))message(tx("Ce QR code ne vient pas du site.","هذا الرمز ليس من الموقع."));
+   if(!flux)return;
+  }
+  boucle=requestAnimationFrame(tour);
+ };
+ if(!C.total())$("progres").innerHTML=tx("Vise le QR code de l'autre appareil.","وجّه الكاميرا إلى رمز الجهاز الآخر.");
+ tour();
+};
+$("bOuvrir").onclick=()=>$("fichier").click();
+$("fichier").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{const p=JSON.parse(await f.text());if(!T.valide(p))throw 0;proposer(p)}
+ catch(x){message(tx("Ce fichier n'est pas un historique du site.","هذا الملف ليس سجلًّا من الموقع."))}
+};
+
+// --- Importer ---
+function proposer(p){
+ recu=p;const r=T.resume(p.k),d=p.date?new Date(p.date):null;
+ $("dlgR").innerHTML=tx(`${nb(r.versets)} versets lus · ${nb(r.favoris+r.souratesFav)} favoris · ${nb(r.jours)} jours d'activité`,`${nb(r.versets)} آية · ${nb(r.favoris+r.souratesFav)} مفضلة · ${nb(r.jours)} يوم`)+(d&&!isNaN(d)?"<small style=display:block;margin-top:4px>"+d.toLocaleString(ar()?"ar":"fr-FR",{dateStyle:"short",timeStyle:"short"})+"</small>":"");
+ $("dlg").hidden=false;
+}
+function fermer(){$("dlg").hidden=true;recu=null}
+function importer(mode){
+ if(!recu)return;let r;
+ try{r=T.importer(recu,mode)}catch(e){fermer();message(tx("L'import n'a pas marché.","فشل الاستيراد."));return}
+ fermer();montrerAvant();
+ message(tx(`C'est fait. ${r.ajoutees+r.changees} éléments mis à jour. Ton historique est maintenant sur cet appareil.`,`تمّ. ${nb(r.ajoutees+r.changees)} عنصرًا. سجلّك الآن على هذا الجهاز.`),true);
+}
+$("bFus").onclick=()=>importer("fusion");$("bRemp").onclick=()=>importer("remplacer");$("bAnn").onclick=fermer;
+$("dlg").onclick=e=>{if(e.target===$("dlg"))fermer()};
+function montrerAvant(){
+ const d=T.sauvegarde(),a=$("avant");a.hidden=!d;if(!d)return;
+ a.innerHTML=`<button type="button" id="bAvant">Revenir à l'état d'avant le dernier import <span class="arx">الرجوع إلى ما قبل آخر استيراد</span></button>`;
+ $("bAvant").onclick=()=>{if(T.annuler()){a.hidden=true;message(tx("Cet appareil est revenu à son état d'avant.","عاد الجهاز إلى حالته السابقة."),true)}};
+}
+
+// --- Onglets Envoyer / Recevoir ---
+function vue(rec){$("bEnv").setAttribute("aria-pressed",!rec);$("bRec").setAttribute("aria-pressed",rec);$("vEnv").hidden=rec;$("vRec").hidden=!rec;if(rec){clearInterval(minuteur)}else{arreter();preparerEnvoi()}}
+$("bEnv").onclick=()=>vue(false);$("bRec").onclick=()=>vue(true);
+addEventListener("pagehide",arreter);
+montrerAvant();
+
+// Ouverte par l'appareil photo de l'iPhone (lien d'un QR code) : on garde la partie et on continue ici.
+function lien(){
+ if(!location.hash.startsWith("#t="))return false;
+ const t=location.hash;history.replaceState(null,"",location.pathname);vue(true);
+ if(!recevoirTexte(t))message(tx("Ce lien n'est pas valide.","هذا الرابط غير صالح."));
+ else if(!C.complet())$("progres").innerHTML+=tx("touche Scanner pour lire les autres parties","المس مسح لقراءة بقية الأجزاء");
+ return true;
+}
+addEventListener("hashchange",lien);
+if(!lien()){if(C.total()&&!C.complet()){vue(true);avancer()}else vue(false)}
+})();
+</script>
+</body></html>
