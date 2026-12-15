@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions du Coran · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<script src="assets/couleurs.js"></script>
+<script src="assets/lecture.js"></script>
+<script src="assets/langue.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif}
+main{max-width:620px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 96px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:20px 0 8px}
+h2{font-size:19px;margin:24px 0 8px}
+.intro,.reference,.repere,.note{color:var(--mut);font-size:.875rem}
+[lang=ar]{font-family:Amiri,serif;color:var(--red)}
+details{margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+summary{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 14px;cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";color:var(--red)}
+details[open]>summary::after{transform:rotate(90deg)}
+.reference{display:block;font-weight:400;margin-top:3px}
+.qar{display:block;font:400 21px/1.7 Amiri,serif;color:var(--red);direction:rtl;text-align:right;margin-top:4px}
+h2 .arx{font:400 20px Amiri,serif}
+.note{margin:22px 2px 0}
+.kq,.kr{border-radius:6px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kq{background:rgba(224,165,38,.32)}
+.kr{background:rgba(46,160,90,.30)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 6px;font-size:.875rem;color:var(--mut)}
+.legende .arx{font-size:15px}
+.legende b{font:400 19px Amiri,serif}
+.contenu{padding:0 14px 14px}
+.repere{margin:0 0 12px}
+.lire,.dialogue-action{border:1px solid var(--red);border-radius:10px;background:var(--card);color:var(--red);padding:9px 12px;min-height:42px;font:600 .875rem Literata,serif;cursor:pointer}
+dialog.dialogue-lecteur[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.dialogue-commandes{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px;background:var(--bg);border-top:1px solid var(--line)}
+.dialogue-action.principale{background:var(--red);color:var(--card)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<a class="retour-acc" href="./">Accueil <span lang="ar" dir="rtl">الرئيسية</span></a>
+<h1>Questions du Coran <span class="arx">أسئلة القرآن</span></h1>
+<p class="intro">Les titres reformulent les questions. Ouvre un passage pour lire les mots arabes et voir comment la réponse est formulée.</p>
+<p class="legende"><span><b class="kq" lang="ar" dir="rtl">قَالُوا۟</b> introduit la question <span class="arx">يُقدِّم السؤال</span></span><span><b class="kr" lang="ar" dir="rtl">قُلْ</b> introduit la réponse <span class="arx">يُقدِّم الجواب</span></span></p>
+<section aria-labelledby="objections">
+<h2 id="objections"><span class="frx">Objections et réponses</span> <span class="arx">اعتراضات وردود</span></h2>
+<details>
+ <summary><span><span class="frx">Le Feu ne les touchera-t-il que quelques jours ?</span><span class="tar qar"><span class="kq">وَقَالُوا۟</span> لَن تَمَسَّنَا ٱلنَّارُ إِلَّآ أَيَّامًۭا مَّعْدُودَةًۭ ۚ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:80</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَقَالُوا۟</b> (« et ils ont dit ») introduit l’affirmation. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="feu-jours">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Seuls les Juifs ou les Chrétiens entreront-ils au Paradis ?</span><span class="tar qar"><span class="kq">وَقَالُوا۟</span> لَن يَدْخُلَ ٱلْجَنَّةَ إِلَّا مَن كَانَ هُودًا أَوْ نَصَـٰرَىٰ ۗ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:111</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَقَالُوا۟</b> (« et ils ont dit ») introduit l’affirmation. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="paradis-reserve">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce qui les a détournés de leur direction de prière ?</span><span class="tar qar"><span class="kq">۞ سَيَقُولُ</span> ٱلسُّفَهَآءُ مِنَ ٱلنَّاسِ مَا وَلَّىٰهُمْ عَن قِبْلَتِهِمُ ٱلَّتِى كَانُوا۟ عَلَيْهَا ۚ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:142</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">۞ سَيَقُولُ</b> (« diront ») annonce la question. <b class="kr" lang="ar" dir="rtl">قُل</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="qibla">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Pourquoi aucun signe n’est-il descendu sur lui ?</span><span class="tar qar"><span class="kq">وَقَالُوا۟</span> لَوْلَا نُزِّلَ عَلَيْهِ ءَايَةٌۭ مِّن رَّبِّهِۦ ۚ</span><small class="reference">Al-Anʿâm <span class="arx">الأنعام</span> · 6:37</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَقَالُوا۟</b> (« et ils dirent ») introduit la demande. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="signe">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Quand viendra cette promesse ? (Yûnus)</span><span class="tar qar"><span class="kq">وَيَقُولُونَ</span> <span class="kq">مَتَىٰ</span> هَـٰذَا ٱلْوَعْدُ إِن كُنتُمْ صَـٰدِقِينَ</span><small class="reference">Yûnus <span class="arx">يونس</span> · 10:48–49</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَيَقُولُونَ</b> (« et disent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُل</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="quand-promesse">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Serons-nous ressuscités après être devenus os et poussière ?</span><span class="tar qar"><span class="kq">وَقَالُوٓا۟</span> أَءِذَا كُنَّا عِظَـٰمًۭا وَرُفَـٰتًا أَءِنَّا لَمَبْعُوثُونَ خَلْقًۭا جَدِيدًۭا</span><small class="reference">Al-Isrâʾ <span class="arx">الإسراء</span> · 17:49–50</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَقَالُوٓا۟</b> (« et ils dirent ») introduit l’objection. <b class="kr" lang="ar" dir="rtl">۞ قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="os-poussiere">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qui nous fera revenir ?</span><span class="tar qar"><span class="kq">فَسَيَقُولُونَ</span> مَن يُعِيدُنَا ۖ</span><small class="reference">Al-Isrâʾ <span class="arx">الإسراء</span> · 17:51</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">فَسَيَقُولُونَ</b> (« alors ils diront ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلِ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="qui-ramene">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Quand cela arrivera-t-il ? (Al-Isrâʾ)</span><span class="tar qar"><span class="kq">وَيَقُولُونَ</span> مَتَىٰ هُوَ ۖ</span><small class="reference">Al-Isrâʾ <span class="arx">الإسراء</span> · 17:51</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَيَقُولُونَ</b> (« et disent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="quand-retour">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Pourquoi le Coran a-t-il été révélé progressivement ?</span><span class="tar qar"><span class="kq">وَقَالَ</span> ٱلَّذِينَ كَفَرُوا۟ لَوْلَا نُزِّلَ عَلَيْهِ ٱلْقُرْءَانُ جُمْلَةًۭ وَٰحِدَةًۭ ۚ</span><small class="reference">Al-Furqân <span class="arx">الفرقان</span> · 25:32</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَقَالَ</b> (« et ils ont dit » dans ce passage) introduit l’objection. Repère <b class="kr" lang="ar" dir="rtl">كَذَٰلِكَ</b> (« ainsi »), qui marque le début de la réponse.</p>
+ <button class="lire" type="button" data-parcours="revelation">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">L’Heure ne viendra-t-elle pas ?</span><span class="tar qar"><span class="kq">وَقَالَ</span> ٱلَّذِينَ كَفَرُوا۟ لَا تَأْتِينَا ٱلسَّاعَةُ ۖ</span><small class="reference">Sabaʾ <span class="arx">سبأ</span> · 34:3</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَقَالَ</b> (« et dit ») introduit l’affirmation. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="heure-viendra">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Comment des ossements peuvent-ils revivre ?</span><span class="tar qar"><span class="kq">قَالَ</span> مَن يُحْىِ ٱلْعِظَـٰمَ وَهِىَ رَمِيمٌۭ</span><small class="reference">Yâ-Sîn <span class="arx">يس</span> · 36:78–79</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">قَالَ</b> (« il a dit ») introduit l’objection. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="resurrection">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Ne seront-ils pas ressuscités ?</span><span class="tar qar"><span class="kq">زَعَمَ</span> ٱلَّذِينَ كَفَرُوٓا۟ أَن لَّن يُبْعَثُوا۟ ۚ</span><small class="reference">At-Taghâbun <span class="arx">التغابن</span> · 64:7</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">زَعَمَ</b> (« ont prétendu ») introduit l’affirmation. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="pas-ressuscites">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Quand viendra cette promesse ? (Al-Mulk)</span><span class="tar qar"><span class="kq">وَيَقُولُونَ</span> <span class="kq">مَتَىٰ</span> هَـٰذَا ٱلْوَعْدُ إِن كُنتُمْ صَـٰدِقِينَ</span><small class="reference">Al-Mulk <span class="arx">الملك</span> · 67:25–26</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَيَقُولُونَ</b> (« et disent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="quand-promesse-67">Lire la question</button></div>
+</details>
+</section>
+<section aria-labelledby="prophete">
+<h2 id="prophete"><span class="frx">Questions posées au Prophète</span> <span class="arx">يسألونك</span></h2>
+<details>
+ <summary><span><span class="frx">Allah est-Il proche quand je L’invoque ?</span><span class="tar qar">وَإِذَا <span class="kq">سَأَلَكَ</span> عِبَادِى عَنِّى</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:186</small></span></summary>
+ <div class="contenu"><p class="repere">Après <b class="kq" lang="ar" dir="rtl">سَأَلَكَ</b> (« t’interroge »), la réponse vient directement avec <b class="kr" lang="ar" dir="rtl">فَإِنِّي قَرِيبٌ</b> (« alors Je suis proche »).</p>
+ <button class="lire" type="button" data-parcours="proximite">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">À quoi servent les nouvelles lunes ?</span><span class="tar qar"><span class="kq">۞ يَسْـَٔلُونَكَ</span> عَنِ ٱلْأَهِلَّةِ ۖ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:189</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">۞ يَسْـَٔلُونَكَ</b> (« ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="lunes">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Que faut-il dépenser, et pour qui ?</span><span class="tar qar"><span class="kq">يَسْـَٔلُونَكَ</span> مَاذَا يُنفِقُونَ ۖ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:215</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">يَسْـَٔلُونَكَ</b> (« ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="depenser">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Peut-on combattre pendant le mois sacré ?</span><span class="tar qar"><span class="kq">يَسْـَٔلُونَكَ</span> عَنِ ٱلشَّهْرِ ٱلْحَرَامِ قِتَالٍۢ فِيهِ ۖ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:217</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">يَسْـَٔلُونَكَ</b> (« ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="mois-sacre">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Que dire du vin et des jeux de hasard ?</span><span class="tar qar"><span class="kq">۞ يَسْـَٔلُونَكَ</span> عَنِ ٱلْخَمْرِ وَٱلْمَيْسِرِ ۖ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:219</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">۞ يَسْـَٔلُونَكَ</b> (« ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="vin-jeu">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Que faut-il dépenser ? (le surplus)</span><span class="tar qar"><span class="kq">وَيَسْـَٔلُونَكَ</span> مَاذَا يُنفِقُونَ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:219</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَيَسْـَٔلُونَكَ</b> (« et ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلِ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="surplus">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Comment agir envers les orphelins ?</span><span class="tar qar"><span class="kq">وَيَسْـَٔلُونَكَ</span> عَنِ ٱلْيَتَـٰمَىٰ ۖ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:220</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَيَسْـَٔلُونَكَ</b> (« et ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="orphelins">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Que dire de la menstruation ?</span><span class="tar qar"><span class="kq">وَيَسْـَٔلُونَكَ</span> عَنِ ٱلْمَحِيضِ ۖ</span><small class="reference">Al-Baqara <span class="arx">البقرة</span> · 2:222</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَيَسْـَٔلُونَكَ</b> (« et ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="menstrues">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce qui est permis ?</span><span class="tar qar"><span class="kq">يَسْـَٔلُونَكَ</span> مَاذَآ أُحِلَّ لَهُمْ ۖ</span><small class="reference">Al-Mâʾida <span class="arx">المائدة</span> · 5:4</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">يَسْـَٔلُونَكَ</b> (« ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="permis">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Quand l’Heure arrivera-t-elle ? (Al-Aʿrâf)</span><span class="tar qar"><span class="kq">يَسْـَٔلُونَكَ</span> عَنِ ٱلسَّاعَةِ أَيَّانَ مُرْسَىٰهَا ۖ</span><small class="reference">Al-Aʿrâf <span class="arx">الأعراف</span> · 7:187</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">يَسْـَٔلُونَكَ</b> (« ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="heure-quand">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">À qui revient le butin ?</span><span class="tar qar"><span class="kq">يَسْـَٔلُونَكَ</span> عَنِ ٱلْأَنفَالِ ۖ</span><small class="reference">Al-Anfâl <span class="arx">الأنفال</span> · 8:1</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">يَسْـَٔلُونَكَ</b> (« ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلِ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="butin">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que l’esprit (ar-rûḥ) ?</span><span class="tar qar"><span class="kq">وَيَسْـَٔلُونَكَ</span> عَنِ ٱلرُّوحِ ۖ</span><small class="reference">Al-Isrâʾ <span class="arx">الإسراء</span> · 17:85</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَيَسْـَٔلُونَكَ</b> (« et ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلِ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="esprit">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qui était Dhû-l-Qarnayn ?</span><span class="tar qar"><span class="kq">وَيَسْـَٔلُونَكَ</span> عَن ذِى ٱلْقَرْنَيْنِ ۖ</span><small class="reference">Al-Kahf <span class="arx">الكهف</span> · 18:83</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَيَسْـَٔلُونَكَ</b> (« et ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="dhul-qarnayn">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Que deviendront les montagnes ?</span><span class="tar qar"><span class="kq">وَيَسْـَٔلُونَكَ</span> عَنِ ٱلْجِبَالِ</span><small class="reference">Ṭâ-Hâ <span class="arx">طه</span> · 20:105</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَيَسْـَٔلُونَكَ</b> (« et ils t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">فَقُلْ</b> (« et dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="montagnes">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Quand l’Heure arrivera-t-elle ? (Al-Aḥzâb)</span><span class="tar qar"><span class="kq">يَسْـَٔلُكَ</span> ٱلنَّاسُ عَنِ ٱلسَّاعَةِ ۖ</span><small class="reference">Al-Aḥzâb <span class="arx">الأحزاب</span> · 33:63</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">يَسْـَٔلُكَ</b> (« t&#x27;interrogent ») introduit la question. <b class="kr" lang="ar" dir="rtl">قُلْ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="heure-gens">Lire la question</button></div>
+</details>
+</section>
+<section aria-labelledby="madraka">
+<h2 id="madraka"><span class="frx">« Et qui te dira ce qu’est… ? »</span> <span class="arx">وما أدراك</span></h2>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que Saqar ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا سَقَرُ</span><small class="reference">Al-Muddaththir <span class="arx">المدثر</span> · 74:27–28</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») (« et qui te dira ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="saqar">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que le Jour de la rétribution ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا يَوْمُ ٱلدِّينِ</span><small class="reference">Al-Infiṭâr <span class="arx">الانفطار</span> · 82:17–19</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») pose la question, reprise au verset 18 avec <b class="kq" lang="ar" dir="rtl">ثُمَّ</b> (« puis »). La réponse vient au verset 19.</p>
+ <button class="lire" type="button" data-parcours="jour-retribution">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que Sijjîn ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا سِجِّينٌۭ</span><small class="reference">Al-Muṭaffifîn <span class="arx">المطففين</span> · 83:8–9</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») (« et qui te dira ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="sijjin">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que ʿIlliyyûn ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا عِلِّيُّونَ</span><small class="reference">Al-Muṭaffifîn <span class="arx">المطففين</span> · 83:19–20</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») (« et qui te dira ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="illiyyun">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que l’astre nocturne (aṭ-Ṭâriq) ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا ٱلطَّارِقُ</span><small class="reference">Aṭ-Ṭâriq <span class="arx">الطارق</span> · 86:2–3</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») (« et qui te dira ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="tariq">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que la voie difficile (al-ʿAqaba) ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا ٱلْعَقَبَةُ</span><small class="reference">Al-Balad <span class="arx">البلد</span> · 90:12–16</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») (« et qui te dira ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="aqaba">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que la Nuit du Destin ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا لَيْلَةُ ٱلْقَدْرِ</span><small class="reference">Al-Qadr <span class="arx">القدر</span> · 97:2–3</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») (« et qui te dira ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="qadr">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que le Fracas (al-Qâriʿa) ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا ٱلْقَارِعَةُ</span><small class="reference">Al-Qâriʿa <span class="arx">القارعة</span> · 101:3–5</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») (« et qui te dira ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="qaria">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que l’abîme (hâwiya) ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا هِيَهْ</span><small class="reference">Al-Qâriʿa <span class="arx">القارعة</span> · 101:10–11</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») (« et qui te dira ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="hawiya">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qu’est-ce que la Ḥuṭama ?</span><span class="tar qar"><span class="kq">وَمَآ</span> <span class="kq">أَدْرَىٰكَ</span> مَا ٱلْحُطَمَةُ</span><small class="reference">Al-Humaza <span class="arx">الهمزة</span> · 104:5–7</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">وَمَآ أَدْرَىٰكَ</b> (« et qu&#x27;est-ce qui te fera savoir ») (« et qui te dira ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="hutama">Lire la question</button></div>
+</details>
+</section>
+<section aria-labelledby="coran">
+<h2 id="coran"><span class="frx">Le Coran pose la question et y répond</span> <span class="arx">سؤال يجيب عنه القرآن</span></h2>
+<details>
+ <summary><span><span class="frx">Qu’y a-t-il de meilleur que les biens de ce monde ?</span><span class="tar qar">۞ قُلْ <span class="kq">أَؤُنَبِّئُكُم</span> بِخَيْرٍۢ مِّن ذَٰلِكُمْ ۚ</span><small class="reference">Âl ʿImrân <span class="arx">آل عمران</span> · 3:15</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">أَؤُنَبِّئُكُم</b> (« vous informerai-je ») pose la question. <b class="kr" lang="ar" dir="rtl">لِلَّذِينَ</b> (« à ceux qui ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="demeilleur">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">À qui appartient ce qui est dans les cieux et la terre ?</span><span class="tar qar"><span class="kq">قُل</span> لِّمَن مَّا فِى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ</span><small class="reference">Al-Anʿâm <span class="arx">الأنعام</span> · 6:12</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">قُل</b> (« dis ») pose la question. Le second <b class="kr" lang="ar" dir="rtl">قُل</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="a-qui-cieux">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Quel est le plus grand témoignage ?</span><span class="tar qar"><span class="kq">قُلْ</span> أَىُّ شَىْءٍ أَكْبَرُ شَهَـٰدَةًۭ ۖ</span><small class="reference">Al-Anʿâm <span class="arx">الأنعام</span> · 6:19</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">قُلْ</b> (« dis ») pose la question. Le second <b class="kr" lang="ar" dir="rtl">قُلِ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="temoin">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qui vous sauve des ténèbres de la terre et de la mer ?</span><span class="tar qar"><span class="kq">قُلْ</span> <span class="kq">مَن</span> يُنَجِّيكُم مِّن ظُلُمَـٰتِ ٱلْبَرِّ وَٱلْبَحْرِ</span><small class="reference">Al-Anʿâm <span class="arx">الأنعام</span> · 6:63–64</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">قُلْ</b> (« dis ») pose la question. <b class="kr" lang="ar" dir="rtl">قُلِ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="qui-sauve">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qui commence la création puis la refait ?</span><span class="tar qar"><span class="kq">قُلْ</span> هَلْ مِن شُرَكَآئِكُم مَّن يَبْدَؤُا۟ ٱلْخَلْقَ ثُمَّ يُعِيدُهُۥ ۚ</span><small class="reference">Yûnus <span class="arx">يونس</span> · 10:34</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">قُلْ</b> (« dis ») pose la question. Le second <b class="kr" lang="ar" dir="rtl">قُلِ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="commence-creation">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qui guide vers la vérité ?</span><span class="tar qar"><span class="kq">قُلْ</span> هَلْ مِن شُرَكَآئِكُم مَّن يَهْدِىٓ إِلَى ٱلْحَقِّ ۚ</span><small class="reference">Yûnus <span class="arx">يونس</span> · 10:35</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">قُلْ</b> (« dis ») pose la question. Le second <b class="kr" lang="ar" dir="rtl">قُلِ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="guide-verite">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qui est le Seigneur des cieux et de la terre ?</span><span class="tar qar"><span class="kq">قُلْ</span> مَن رَّبُّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ</span><small class="reference">Ar-Raʿd <span class="arx">الرعد</span> · 13:16</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">قُلْ</b> (« dis ») pose la question. Le second <b class="kr" lang="ar" dir="rtl">قُلِ</b> (« dis ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="seigneur-cieux">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Qui sont les plus grands perdants ?</span><span class="tar qar"><span class="kq">قُلْ</span> <span class="kq">هَلْ</span> نُنَبِّئُكُم بِٱلْأَخْسَرِينَ أَعْمَـٰلًا</span><small class="reference">Al-Kahf <span class="arx">الكهف</span> · 18:103–104</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">هَلْ</b> (« est-ce que ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="perdants">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Sur qui descendent les démons ?</span><span class="tar qar"><span class="kq">هَلْ</span> <span class="kq">أُنَبِّئُكُمْ</span> عَلَىٰ مَن تَنَزَّلُ ٱلشَّيَـٰطِينُ</span><small class="reference">Ash-Shuʿarâʾ <span class="arx">الشعراء</span> · 26:221–222</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">هَلْ أُنَبِّئُكُمْ</b> (« est-ce que vous informerai-je ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="demons">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">À qui appartient la royauté ce jour-là ?</span><span class="tar qar"><span class="kq">لِّمَنِ</span> ٱلْمُلْكُ ٱلْيَوْمَ ۖ</span><small class="reference">Ghâfir <span class="arx">غافر</span> · 40:16</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">لِّمَنِ</b> (« à qui ») pose la question. <b class="kr" lang="ar" dir="rtl">لِلَّهِ</b> (« pour Allah ») ouvre la réponse.</p>
+ <button class="lire" type="button" data-parcours="royaute">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Quel commerce sauve d’un châtiment douloureux ?</span><span class="tar qar"><span class="kq">هَلْ</span> <span class="kq">أَدُلُّكُمْ</span> عَلَىٰ تِجَـٰرَةٍۢ تُنجِيكُم مِّنْ عَذَابٍ أَلِيمٍۢ</span><small class="reference">Aṣ-Ṣaff <span class="arx">الصف</span> · 61:10–11</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">هَلْ أَدُلُّكُمْ</b> (« est-ce que vous indiquerai-je ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="commerce">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">Sur quoi s’interrogent-ils ?</span><span class="tar qar"><span class="kq">عَمَّ</span> يَتَسَآءَلُونَ</span><small class="reference">An-Nabaʾ <span class="arx">النبأ</span> · 78:1–2</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">عَمَّ</b> (« sur quoi ») pose la question. La réponse vient au verset suivant.</p>
+ <button class="lire" type="button" data-parcours="nouvelle">Lire la question</button></div>
+</details>
+</section>
+<section aria-labelledby="dialogues">
+<h2 id="dialogues"><span class="frx">Dialogues : question et réponse</span> <span class="arx">حوار : سؤال وجواب</span></h2>
+<details>
+ <summary><span><span class="frx">« Avez-vous trouvé vrai ce que votre Seigneur avait promis ? »</span><span class="tar qar"><span class="kq">فَهَلْ</span> وَجَدتُّم مَّا وَعَدَ رَبُّكُمْ حَقًّۭا ۖ</span><small class="reference">Al-Aʿrâf <span class="arx">الأعراف</span> · 7:44</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">فَهَلْ</b> (« vois-tu ») pose la question. <b class="kr" lang="ar" dir="rtl">قَالُوا۟ نَعَمْ ۚ</b> (« ils diront oui ») donne la réponse.</p>
+ <button class="lire" type="button" data-parcours="promesse-vraie">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">« Ne suis-Je pas votre Seigneur ? »</span><span class="tar qar"><span class="kq">أَلَسْتُ</span> بِرَبِّكُمْ ۖ</span><small class="reference">Al-Aʿrâf <span class="arx">الأعراف</span> · 7:172</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">أَلَسْتُ</b> (« ne suis-Je pas ») pose la question. <b class="kr" lang="ar" dir="rtl">قَالُوا۟ بَلَىٰ ۛ</b> (« ils dirent mais si ! ») donne la réponse.</p>
+ <button class="lire" type="button" data-parcours="alastu">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">« Des messagers ne sont-ils pas venus à vous ? »</span><span class="tar qar"><span class="kq">أَلَمْ</span> يَأْتِكُمْ رُسُلٌۭ مِّنكُمْ يَتْلُونَ عَلَيْكُمْ ءَايَـٰتِ رَبِّكُمْ وَيُنذِرُونَكُمْ لِقَآءَ يَوْمِكُمْ هَـٰذَا ۚ</span><small class="reference">Az-Zumar <span class="arx">الزمر</span> · 39:71</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">أَلَمْ</b> (« n&#x27;avons-Nous pas ») pose la question. <b class="kr" lang="ar" dir="rtl">قَالُوا۟ بَلَىٰ</b> (« ils disent mais si ! ») donne la réponse.</p>
+ <button class="lire" type="button" data-parcours="messagers">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">« Aucun avertisseur n’est-il venu à vous ? »</span><span class="tar qar"><span class="kq">أَلَمْ</span> يَأْتِكُمْ نَذِيرٌۭ</span><small class="reference">Al-Mulk <span class="arx">الملك</span> · 67:8–9</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">أَلَمْ</b> (« n&#x27;avons-Nous pas ») pose la question. <b class="kr" lang="ar" dir="rtl">قَالُوا۟ بَلَىٰ</b> (« ils disent mais si ! ») donne la réponse.</p>
+ <button class="lire" type="button" data-parcours="avertisseur">Lire la question</button></div>
+</details>
+<details>
+ <summary><span><span class="frx">« Qu’est-ce qui vous a menés à Saqar ? »</span><span class="tar qar"><span class="kq">مَا</span> <span class="kq">سَلَكَكُمْ</span> فِى سَقَرَ</span><small class="reference">Al-Muddaththir <span class="arx">المدثر</span> · 74:42–47</small></span></summary>
+ <div class="contenu"><p class="repere"><b class="kq" lang="ar" dir="rtl">مَا سَلَكَكُمْ</b> (« ce que vous a menés ») pose la question. <b class="kr" lang="ar" dir="rtl">قَالُوا۟</b> (« ils disent ») introduit la réponse.</p>
+ <button class="lire" type="button" data-parcours="saqar-pourquoi">Lire la question</button></div>
+</details>
+</section>
+<p class="note">Seuls les passages où le texte donne lui-même la réponse sont retenus. La citation arabe reprend le texte du verset tel qu’il est écrit (quran.com) ; le titre français la reformule.</p>
+</main>
+<script src="sourates.js"></script>
+<script src="assets/carte-cadre.js"></script>
+<script>
+const parcours={
+ "resurrection":{s:36,question:78,reponse:79,depuis:0,reperes:{78:[5],79:[0]}},
+ "revelation":{s:25,question:32,reponse:32,depuis:9,reperes:{32:[0,9]}},
+ "feu-jours":{s:2,question:80,reponse:80,depuis:7,reperes:{80:[0,7]}},
+ "paradis-reserve":{s:2,question:111,reponse:111,depuis:12,reperes:{111:[0,12]}},
+ "qibla":{s:2,question:142,reponse:142,depuis:11,reperes:{142:[0,11]}},
+ "signe":{s:6,question:37,reponse:37,depuis:7,reperes:{37:[0,7]}},
+ "quand-promesse":{s:10,question:48,reponse:49,depuis:0,reperes:{48:[0,1],49:[0]}},
+ "os-poussiere":{s:17,question:49,reponse:50,depuis:0,reperes:{49:[0],50:[0]}},
+ "qui-ramene":{s:17,question:51,reponse:51,depuis:9,reperes:{51:[6,9]},debut:6,jusqua:14},
+ "quand-retour":{s:17,question:51,reponse:51,depuis:20,reperes:{51:[17,20]},debut:17},
+ "heure-viendra":{s:34,question:3,reponse:3,depuis:6,reperes:{3:[0,6]}},
+ "pas-ressuscites":{s:64,question:7,reponse:7,depuis:6,reperes:{7:[0,6]}},
+ "quand-promesse-67":{s:67,question:25,reponse:26,depuis:0,reperes:{25:[0,1],26:[0]}},
+ "proximite":{s:2,question:186,reponse:186,depuis:4,reperes:{186:[1,4]}},
+ "lunes":{s:2,question:189,reponse:189,depuis:3,reperes:{189:[0,3]}},
+ "depenser":{s:2,question:215,reponse:215,depuis:3,reperes:{215:[0,3]}},
+ "mois-sacre":{s:2,question:217,reponse:217,depuis:6,reperes:{217:[0,6]}},
+ "vin-jeu":{s:2,question:219,reponse:219,depuis:4,reperes:{219:[0,4]},jusqua:14},
+ "surplus":{s:2,question:219,reponse:219,depuis:17,reperes:{219:[14,17]},debut:14,jusqua:19},
+ "orphelins":{s:2,question:220,reponse:220,depuis:6,reperes:{220:[3,6]},debut:3},
+ "menstrues":{s:2,question:222,reponse:222,depuis:3,reperes:{222:[0,3]}},
+ "permis":{s:5,question:4,reponse:4,depuis:4,reperes:{4:[0,4]}},
+ "heure-quand":{s:7,question:187,reponse:187,depuis:5,reperes:{187:[0,5]}},
+ "butin":{s:8,question:1,reponse:1,depuis:3,reperes:{1:[0,3]}},
+ "esprit":{s:17,question:85,reponse:85,depuis:3,reperes:{85:[0,3]}},
+ "dhul-qarnayn":{s:18,question:83,reponse:83,depuis:4,reperes:{83:[0,4]}},
+ "montagnes":{s:20,question:105,reponse:105,depuis:3,reperes:{105:[0,3]}},
+ "heure-gens":{s:33,question:63,reponse:63,depuis:4,reperes:{63:[0,4]}},
+ "saqar":{s:74,question:27,reponse:28,depuis:0,reperes:{27:[0,1]}},
+ "jour-retribution":{s:82,question:17,reponse:19,depuis:0,reperes:{17:[0,1],18:[0,1,2]}},
+ "sijjin":{s:83,question:8,reponse:9,depuis:0,reperes:{8:[0,1]}},
+ "illiyyun":{s:83,question:19,reponse:20,depuis:0,reperes:{19:[0,1]}},
+ "tariq":{s:86,question:2,reponse:3,depuis:0,reperes:{2:[0,1]}},
+ "aqaba":{s:90,question:12,reponse:13,depuis:0,reperes:{12:[0,1]},fin:16},
+ "qadr":{s:97,question:2,reponse:3,depuis:0,reperes:{2:[0,1]}},
+ "qaria":{s:101,question:3,reponse:4,depuis:0,reperes:{3:[0,1]},fin:5},
+ "hawiya":{s:101,question:10,reponse:11,depuis:0,reperes:{10:[0,1]}},
+ "hutama":{s:104,question:5,reponse:6,depuis:0,reperes:{5:[0,1]},fin:7},
+ "perdants":{s:18,question:103,reponse:104,depuis:0,reperes:{103:[0,1]}},
+ "demeilleur":{s:3,question:15,reponse:15,depuis:5,reperes:{15:[1,5]}},
+ "a-qui-cieux":{s:6,question:12,reponse:12,depuis:6,reperes:{12:[0,6]},jusqua:8},
+ "temoin":{s:6,question:19,reponse:19,depuis:5,reperes:{19:[0,5]},jusqua:10},
+ "qui-sauve":{s:6,question:63,reponse:64,depuis:0,reperes:{63:[0,1],64:[0,1]}},
+ "commence-creation":{s:10,question:34,reponse:34,depuis:9,reperes:{34:[0,9]},jusqua:15},
+ "guide-verite":{s:10,question:35,reponse:35,depuis:8,reperes:{35:[0,8]},jusqua:12},
+ "seigneur-cieux":{s:13,question:16,reponse:16,depuis:5,reperes:{16:[0,5]},jusqua:7},
+ "demons":{s:26,question:221,reponse:222,depuis:0,reperes:{221:[0,1]}},
+ "royaute":{s:40,question:16,reponse:16,depuis:12,reperes:{16:[9,12]},debut:9},
+ "commerce":{s:61,question:10,reponse:11,depuis:0,reperes:{10:[3,4]}},
+ "nouvelle":{s:78,question:1,reponse:2,depuis:0,reperes:{1:[0]}},
+ "alastu":{s:7,question:172,reponse:172,depuis:14,reperes:{172:[12,14]},debut:12,jusqua:17},
+ "promesse-vraie":{s:7,question:44,reponse:44,depuis:18,reperes:{44:[12,18]},debut:12,jusqua:20},
+ "messagers":{s:39,question:71,reponse:71,depuis:26,reperes:{71:[14,26]},debut:14},
+ "avertisseur":{s:67,question:8,reponse:9,depuis:0,reperes:{8:[8,10],9:[0,1]},debut:8},
+ "saqar-pourquoi":{s:74,question:42,reponse:43,depuis:0,reperes:{42:[0,1],43:[0]},fin:47}
+};
+function ouvrirParcours(p,declencheur){
+ const fin=p.fin||p.reponse;
+ const versets=[];for(let v=p.question;v<=fin;v++)versets.push(v);
+ const separe=versets.length>1;
+ const iReponse=versets.indexOf(p.reponse);
+ const debut=p.debut||0;
+ const cadre=CarteCadre.plein({items:versets.map(v=>({s:p.s,v})),query:"&dialogue=1"});
+ const dialogue=document.querySelector("dialog.carte-plein[open]");
+ const vue=dialogue.querySelector("iframe");
+ dialogue.classList.add("dialogue-lecteur");
+ dialogue.setAttribute("aria-label",declencheur.closest("details").querySelector("summary").textContent.trim());
+ const commandes=document.createElement("div");
+ commandes.className="dialogue-commandes";
+ commandes.innerHTML='<button type="button" class="dialogue-action">Fermer</button><button type="button" class="dialogue-action principale">Voir la réponse du Coran</button>';
+ const [fermer,reponse]=commandes.querySelectorAll("button");
+ dialogue.append(commandes);
+ let phaseReponse=false,premier=true;
+ function mettreEnValeur(){
+  const v=versets[cadre.etat().index];
+  const montrerReponse=separe?v>=p.reponse:phaseReponse;
+  reponse.textContent=montrerReponse?"Revoir la question":"Voir la réponse du Coran";
+  // la réponse est mise en valeur depuis « depuis » dans son verset, en entier dans les versets qui la suivent
+  const depuis=!montrerReponse?null:v===p.reponse?p.depuis:0;
+  const jusqua=v===fin?p.jusqua:undefined;
+  // mots qui introduisent la réponse (les autres repères introduisent la question)
+  const reponses=(p.reperes[v]||[]).filter(i=>v>p.reponse||(v===p.reponse&&i>=p.depuis));
+  vue.contentWindow.dialogueRepere?.(p.reperes[v]||[],depuis,jusqua,reponses);
+ }
+ vue.addEventListener("load",()=>{
+  if(premier&&debut)vue.contentWindow.dialogueAller?.(p.question,debut);
+  premier=false;
+  mettreEnValeur();
+  const arabe=vue.contentDocument.getElementById("ar");
+  if(arabe)new vue.contentWindow.MutationObserver(mettreEnValeur).observe(arabe,{childList:true});
+ });
+ fermer.onclick=()=>dialogue.close();
+ reponse.onclick=()=>{
+  if(separe){
+   const i=cadre.etat().index;
+   if(versets[i]>=p.reponse){cadre.aller(-i);vue.contentWindow.dialogueAller?.(p.question,debut)}
+   else{cadre.aller(iReponse-i);vue.contentWindow.dialogueAller?.(p.reponse,p.depuis)}
+  }else{
+   phaseReponse=!phaseReponse;
+   vue.contentWindow.dialogueAller?.(p.question,phaseReponse?p.depuis:debut);
+  }
+  mettreEnValeur();
+ };
+}
+document.querySelectorAll("[data-parcours]").forEach(b=>{
+ b.onclick=()=>ouvrirParcours(parcours[b.dataset.parcours],b);
+});
+</script>
+</body>
+</html>

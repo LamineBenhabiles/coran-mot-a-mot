@@ -10,6 +10,7 @@
 <script src="assets/couleurs.js"></script>
 <script src="assets/collections.js"></script>
 <script src="assets/parcours.js?v=collections1"></script>
+<script src="assets/carte-cadre.js"></script>
 <script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -67,6 +68,8 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .entete-fav .hs{margin:0;line-height:1.25;font-size:16px}
 .entete-fav .hs .arx{display:block;margin:0;line-height:1.2;font-size:18px}
 .entete-fav .parcours-bar{margin:0;flex-wrap:nowrap}
+.vf .lire-cartes{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:100%;min-height:64px;margin:8px 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--or) 20%,var(--card)),color-mix(in srgb,var(--or) 7%,var(--card)));color:var(--red);font:600 17px Literata,serif;cursor:pointer}
+.vf .lire-cartes small{flex-basis:100%;color:var(--mut);font:13px Literata,serif}
 .vf .fv .h{display:grid;grid-template-columns:minmax(0,1fr) 42px 42px;gap:0}
 .vf .fv .h b{min-width:0}
 .vf .fv .h .nom-sourate-ar{grid-column:2/4;grid-row:1;white-space:normal}
@@ -142,7 +145,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 }
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-current="page">Favoris<small>المفضلة</small></a></div></details></nav>
+<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-current="page">Favoris<small>المفضلة</small></a><a href="tesbih.html">Tesbih<small>التسبيح</small></a></div></details></nav>
 <div id="vues" role="group" aria-label="Favoris">
 <button data-vue="versets"><span class="frx">Versets</span><span class="arn">الآيات</span></button>
 <button data-vue="sourates"><span class="frx">Sourates</span><span class="arn">السور</span></button>
@@ -323,8 +326,11 @@ function aff(){
  }
  const cadre=document.createElement("div"),vf=document.createElement("section");
  cadre.id="versets";vf.className="vf";if(retour)cadre.append(retour);cadre.append(vf);el.append(cadre);
- Parcours.parcours(vf,{modeFixe:"cartes",nom,versets:true,items:L,signal,identifiant:f=>f.jour?"jour":f.s+":"+f.v,
-  dessiner:groupe=>vf.insertAdjacentHTML("beforeend",groupe.map(f=>verset(f,A)).join(""))});
+ // Même carte que dans la sourate (assets/carte-cadre.js) : plein écran, barre Précédent / n / Suivant.
+ const lire=document.createElement("button");lire.type="button";lire.className="lire-cartes";
+ lire.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" transform="rotate(8 13.5 11.5)"/><rect x="4" y="4.5" width="13" height="17" rx="2.5"/></svg> <span class="frx">Lire en cartes</span> <span class="arx">قراءة بالبطاقات</span><small>'+L.length+(L.length>1?" versets":" verset")+'</small>';
+ lire.onclick=()=>CarteCadre.plein({items:L,cle:nom,identifiant:f=>f.jour?"jour":f.s+":"+f.v,apres:()=>lire.focus({preventScroll:true})});
+ vf.append(lire);
 }
 aff();lecture.replacer();
 addEventListener("pageshow",e=>{if(e.persisted)aff()});

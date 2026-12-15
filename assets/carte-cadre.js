@@ -1,0 +1,55 @@
+// Carte de verset commune (Thèmes, Favoris) : la page de la sourate est ouverte dans un cadre
+// (?cadre=1&v=N, voir le début de extras.js). La carte et la barre Précédent / n / Suivant sont
+// donc exactement celles de la sourate ; seul le compteur suit la liste (thème, favoris…).
+(() => {
+ const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+ const sauver=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+ const page=s=>{const x=SOURATES.find(a=>a.n===s);return x?x.page:null};
+ let actif=null;
+ window.cadreEtat=()=>actif&&actif.etat();
+ window.cadreAller=n=>actif&&actif.aller(n);
+ window.cadreFermer=()=>actif&&actif.fermer&&actif.fermer();
+ window.cadreOuvrir=(s,v)=>lecture.ouvrir(s,v,page(s)+(s===1?"#lire":""));
+ const css=document.createElement("style");
+ css.textContent=".carte-cadre{display:block;width:100%;height:100%;border:0;background:var(--bg)}"+
+  "dialog.carte-plein{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:var(--bg)}"+
+  "html:has(dialog.carte-plein[open]){overflow:hidden}";
+ document.head.append(css);
+ function monter(hote,{items,identifiant=x=>x.s+":"+x.v,cle,fermer,query=""}){
+  actif?.detruire();
+  const vue=document.createElement("iframe");
+  vue.className="carte-cadre";vue.allow="web-share; autoplay; clipboard-write";vue.title="Verset";
+  hote.append(vue);
+  const sauvee=cle?lire("position-"+cle):null;
+  let index=Math.max(0,items.findIndex(x=>identifiant(x)===sauvee)),vueS=0;
+  function montrer(recul){
+   const x=items[index];if(!x)return;
+   if(cle)sauver("position-"+cle,identifiant(x));
+   const w=vue.contentWindow;
+   if(vueS===x.s&&w&&w.CADRE&&typeof w.go==="function"){w.CADRE.v=x.v;w.go(x.v-1,undefined,recul?99:0);w.CADRE.bornes&&w.CADRE.bornes()}
+   else{vueS=x.s;vue.src=page(x.s)+"?cadre=1&v="+x.v+query+(recul?"&fin=1":"")+(x.s===1?"#lire":"")}
+  }
+  const moi=actif={
+   fermer,
+   etat:()=>({index,premier:index===0,dernier:index===items.length-1,pos:(index+1)+" / "+items.length,fermer:!!fermer}),
+   aller(n){
+    if(index+n>=items.length){fermer&&fermer();return}
+    if(index+n<0)return;
+    index+=n;montrer(n<0);
+   },
+   detruire(){vue.remove();if(actif===moi)actif=null}
+  };
+  montrer(false);
+  return moi;
+ }
+ // Plein écran, comme la page de la sourate ; la maison de la carte le referme.
+ function plein(options){
+  const d=document.createElement("dialog");d.className="carte-plein";
+  document.body.append(d);
+  const c=monter(d,{...options,fermer:()=>d.close()});
+  d.addEventListener("close",()=>{c.detruire();d.remove();options.apres&&options.apres()});
+  d.showModal();
+  return c;
+ }
+ window.CarteCadre={monter,plein};
+})();

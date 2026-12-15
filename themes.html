@@ -7,6 +7,7 @@
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
 <script src="assets/parcours.js?v=themes2"></script>
+<script src="assets/carte-cadre.js"></script>
 <script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -113,11 +114,14 @@ html:has(#lecture-theme[open]){overflow:hidden}
 #lecture-theme .vs.vc{height:100%;margin:0;overflow-wrap:anywhere}
 #lecture-theme .a{font-size:calc(clamp(26px,7.8vw,40px)*var(--tx,1))}
 #lecture-theme .f{font-size:clamp(17px,4.4vw,21px)}
+#lecture-theme[open]{display:block;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#lecture-theme>:not(.carte-cadre){display:none}
+#lecture-theme>.carte-cadre{max-width:none;height:100%}
 #lecture-theme mark.cible{background:var(--hi);border-bottom:2px solid currentColor}
 @media(max-width:360px){.sous-themes{padding-inline:5px}.thc>summary{gap:6px;padding-inline:10px}.thc .outils button{font-size:13px;padding-inline:3px}#lecture-theme .parcours-bar{gap:4px}}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html" aria-current="page">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a></div></details></nav>
+<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html" aria-current="page">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html">Tesbih<small>التسبيح</small></a></div></details></nav>
 <div id="liste"></div>
 
 <p class="note">Un verset apparaît dans un thème s'il contient un des mots retenus pour ce thème (touche « Comment ce thème est fait » pour voir lesquels). Les versets qui n'ont aucun de ces mots sont rattachés au passage où ils se trouvent (« suite du passage »), pour que chaque verset soit dans au moins un thème. Aucun verset n'est ajouté par interprétation.</p>
@@ -219,10 +223,9 @@ function ouvrir(id,scroll=true){
   let L,arreter,forme="",finCartes;
   const lire=zone.querySelector(".lire"),bouton=zone.querySelector(".liste");
   const carte=x=>`<div class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><button type="button" class="ouvrir-extrait"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")}</span><span class="tg r"><span class="frx">Verset ${x[1]}</span><span class="dx"> · </span><b class="arx">آية<span class="arn"> ${x[1]}</span></b></span>${x[5]?'<i class="su">suite du passage</i>':""}</button>${boutonVerset()}<button type="button" class="favori-extrait"></button><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[x[0]]?.ar||"")}</span></span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${Parcours.mots(x[3],esc).map((w,i)=>x[2].includes(i)?(forme&&lexeme(x[3][i])===forme?'<mark class="cible">':"<mark>")+w+"</mark>":w).join(" ")}</span><span class="f">${esc(x[4])}</span></span></div>`;
-  function parcours(cible,modeFixe){
+  function parcours(cible,modeFixe,dessiner=groupe=>cible.insertAdjacentHTML("beforeend",groupe.map(carte).join(""))){
    return Parcours.parcours(cible,{nom:"themes",modeFixe,position:"theme-"+id+(forme||select.value?"-filtre-"+select.value+"-"+forme:""),
-    versets:true,items:L,identifiant:x=>x[0]+":"+x[1],signal:controle.signal,
-    dessiner:groupe=>cible.insertAdjacentHTML("beforeend",groupe.map(carte).join(""))});
+    versets:true,items:L,identifiant:x=>x[0]+":"+x[1],signal:controle.signal,dessiner});
   }
   function afficherListe(visible){
    arreter?.();
@@ -240,8 +243,9 @@ function ouvrir(id,scroll=true){
    const cadre=document.createElement("section");cadre.className="lecteur";
    lecteur.querySelector(".lecteur").replaceWith(cadre);
    lecteur.showModal();
-   finCartes=parcours(cadre,"cartes");
-   lecteur.onclose=()=>{finCartes?.();cadre.replaceChildren();
+   // Même carte que dans la sourate (assets/carte-cadre.js), avec sa barre Précédent / n / Suivant.
+   const carteCadre=CarteCadre.monter(lecteur,{items:L.map(x=>({s:x[0],v:x[1]})),cle:"theme-"+id+(forme||select.value?"-filtre-"+select.value+"-"+forme:""),fermer:()=>lecteur.close()});
+   lecteur.onclose=()=>{carteCadre.detruire();
     if(lire.isConnected){lire.focus({preventScroll:true});lecture.replacer(origineLecture)}
    };
   };
@@ -276,7 +280,7 @@ function ouvrir(id,scroll=true){
    }
    if(r.cartes&&L.length){
     lire.click();origineLecture=r.origineLecture;
-    if(r.face&&lecteur.querySelector(".contenu-biface")?.dataset.face!==r.face)lecteur.querySelector(".tourner-extrait").click();
+    if(r.face&&lecteur.querySelector(".contenu-biface")&&lecteur.querySelector(".contenu-biface").dataset.face!==r.face)lecteur.querySelector(".tourner-extrait")?.click();
    }
    lecture.replacer(r.cartes?r.origineLecture:r.y);
    return;

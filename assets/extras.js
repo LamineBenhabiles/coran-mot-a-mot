@@ -1,3 +1,83 @@
+/* Carte d'une sourate affichée dans un autre écran (ex. Thèmes > Lire en cartes) : page ouverte avec ?cadre=1&v=N.
+   Même carte que dans la sourate ; la page qui l'accueille garde sa propre navigation et la position de lecture de la sourate n'est pas touchée. */
+(function () {
+  if (!/[?&]cadre=1(&|$)/.test(location.search) || parent === self) return;
+  var hote = parent, v0 = +new URLSearchParams(location.search).get("v") || 1;
+  self.CADRE = { v: v0 };
+  document.documentElement.classList.add("cadre");
+  // la position (sNNN-v) et les versets vus de la sourate restent ceux de la vraie lecture
+  var SP = Storage.prototype, lireCle = SP.getItem, ecrireCle = SP.setItem, cle = /^s\d+-(v|seen)$/;
+  SP.getItem = function (k) { if (this === localStorage && cle.test(k)) return /-v$/.test(k) ? String(CADRE.v) : null; return lireCle.apply(this, arguments); };
+  SP.setItem = function (k) { if (this === localStorage && cle.test(k)) return; return ecrireCle.apply(this, arguments); };
+  // comme avant dans les thèmes : regarder une carte ne compte pas comme une lecture de la sourate
+  if (self.lecture) {
+    lecture.vu = function () {};
+    var guide0 = lecture.guide;
+    if (guide0) lecture.guide = function (o) {
+      if (o && o.ouvrir && o.sourate) { var s = o.sourate; o = Object.assign({}, o, { ouvrir: function (v) { hote.cadreOuvrir && hote.cadreOuvrir(s, v); } }); }
+      return guide0.call(this, o);
+    };
+  }
+  var st = document.createElement("style");
+  st.textContent = "html.cadre body{padding-bottom:0!important}html.cadre :is(a.home,body>header,.src,#cc,#legende){display:none!important}html.cadre main{padding-top:14px!important}";
+  document.head.appendChild(st);
+  var base = document.createElement("base"); base.target = "_top"; document.head.appendChild(base);
+  if (new URLSearchParams(location.search).get("dialogue") === "1") {
+    const style = document.createElement("style");
+    style.textContent = "#ar .w.dialogue-reponse{background:color-mix(in srgb,var(--red) 13%,transparent);border-radius:5px}" +
+      "#ar .w.dialogue-repere{border-radius:6px;background:rgba(224,165,38,.32)}" +
+      "#ar .w.dialogue-repere.dialogue-intro-reponse{background:rgba(46,160,90,.30)}";
+    document.head.append(style);
+    self.dialogueRepere = (reperes, depuis, jusqua, reponses = []) => {
+      for (const mot of document.querySelectorAll("#ar button.w[data-i]")) {
+        const i = Number(mot.dataset.i);
+        mot.classList.toggle("dialogue-repere", reperes.includes(i));
+        mot.classList.toggle("dialogue-intro-reponse", reponses.includes(i));
+        mot.classList.toggle("dialogue-reponse", depuis !== null && i >= depuis && (jusqua == null || i < jusqua));
+      }
+    };
+    self.dialogueAller = (v, mot) => {
+      const mots = D[v - 1].w;
+      const parties = self.morceaux ? morceaux(mots) : [[0, mots.length]];
+      const partie = parties.findIndex(([debut, fin]) => debut <= mot && mot < fin);
+      go(v - 1, undefined, Math.max(0, partie));
+    };
+  }
+  function etat() { return (hote.cadreEtat && hote.cadreEtat()) || {}; }
+  // Précédent / Suivant (boutons, balayage, défilement) : les parties d'un long verset restent ici, le verset d'à côté vient de la page hôte
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("#next,#prev,#go,.maison");
+    if (!t) return;
+    if (t.classList.contains("maison")) { if (etat().fermer) { e.preventDefault(); e.stopImmediatePropagation(); hote.cadreFermer(); } return; }
+    if (t.id === "go") { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    var vn = document.getElementById("vn"), p = vn && vn.textContent.match(/partie (\d+)\/(\d+)/);
+    var k = p ? +p[1] : 1, n = p ? +p[2] : 1, suivant = t.id === "next";
+    if (suivant ? k < n : k > 1) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    hote.cadreAller && hote.cadreAller(suivant ? 1 : -1);
+  }, true);
+  // fin de sourate ≠ fin du parcours : « Suivant » reste actif tant que la page hôte a une carte après
+  function bornes() {
+    var nx = document.getElementById("next"), pv = document.getElementById("prev"), e = etat();
+    var p = vnPartie(), finVerset = p[0] >= p[1];
+    if (nx && finVerset) {
+      var fin = !!(e.dernier && e.fermer), txt = fin ? "Terminer" : "Suivant ›";
+      if (nx.classList.contains("fin") !== fin) nx.classList.toggle("fin", fin);
+      if (nx.textContent !== txt) nx.textContent = txt;
+      var off = !!(e.dernier && !e.fermer); if (nx.disabled !== off) nx.disabled = off;
+    }
+    if (pv && pv.disabled && !e.premier) pv.disabled = false;
+    var go = document.getElementById("go"); if (go && e.pos && go.textContent !== e.pos) go.textContent = e.pos;
+  }
+  function vnPartie() { var vn = document.getElementById("vn"), p = vn && vn.textContent.match(/partie (\d+)\/(\d+)/); return p ? [+p[1], +p[2]] : [1, 1]; }
+  self.CADRE.bornes = bornes;
+  document.addEventListener("DOMContentLoaded", function () {
+    ["next", "prev", "go"].forEach(function (id) { var b = document.getElementById(id); if (b) new MutationObserver(bornes).observe(b, { attributes: true, childList: true, attributeFilter: ["class", "disabled"] }); });
+    bornes();
+    // arrivée par « Précédent » sur un long verset : montrer sa dernière partie, comme dans la sourate
+    if (/[?&]fin=1/.test(location.search) && document.fonts) document.fonts.ready.then(function () { setTimeout(function () { try { go(CADRE.v - 1, undefined, 99); } catch (e) {} }, 120); });
+  });
+})();
 /*NOM*/self.NOMS={"2":[67,68,69,71],"3":[33,35],"4":[1,3,4,7,11,19,22,24,32,34,43,75,98,127,129,176],"5":[112,114],"6":[136,138,139,142],"7":[46,48],"8":[1],"9":[104],"10":[98],"11":[50,53,58,60,89],"12":[4,7,8,9,10,11,17,21,29,46,51,56,58,69,76,77,80,84,85,87,89,90,94,99],"13":[13],"14":[35],"15":[80],"16":[68],"18":[9,10,11,16,17,25],"19":[16,27,34],"20":[1],"22":[27],"23":[1,38],"24":[35,40],"25":[1],"26":[224],"27":[18],"28":[25],"29":[41],"30":[2],"31":[12,13],"33":[20,22],"34":[15],"35":[1],"36":[1],"37":[1],"38":[1],"39":[71,73],"40":[3],"41":[3,44],"42":[38],"43":[35],"44":[10],"45":[28],"46":[21],"47":[2],"48":[1,18,27],"49":[4],"50":[1],"51":[1],"52":[1],"53":[1],"54":[1],"55":[1],"56":[1],"57":[25],"59":[2],"61":[4],"62":[9],"63":[1,7,8],"64":[9],"67":[1],"68":[1],"69":[1,2,3],"70":[3],"71":[1,21,26],"72":[1,5,6],"73":[1],"74":[1],"75":[1,6],"76":[1,2],"77":[1],"78":[2],"79":[1],"80":[1],"83":[1],"85":[1],"86":[1,2],"87":[1],"88":[1],"89":[1],"90":[1,2],"91":[1],"93":[1],"95":[1],"96":[2],"97":[1,2,3],"98":[1,4],"100":[1],"101":[1,2,3],"102":[1],"103":[1],"104":[1],"105":[1],"106":[1],"107":[7],"108":[1],"109":[1],"110":[1],"111":[5],"113":[1],"114":[1,2,3,5,6]};/*FIN NOM*/
 /* Balayer (droite = suivant, gauche = précédent) pour changer de verset, cœur pour les favoris, fête en fin de sourate */
 (function () {
@@ -8,6 +88,9 @@
   script.src=new URL("collections.js",document.currentScript.src).href;
   document.head.append(script);
  }
+  // perspective d'un verset (icône lampe) : contenu dans perspective.js
+  if (!self.PERSPECTIVE) { var sp = document.createElement("script"); sp.src = new URL("perspective.js", document.currentScript.src).href; sp.onload = function () { majLampe(); }; document.head.append(sp); }
+  document.addEventListener("perspective-pret", function () { majLampe(); });
   var S = 0, V = 0;
   self.LU = function (v) { try { return !!S && lecture.lu(S, v); } catch (e) { return false; } };
   // mesure réelle : le morceau d'arabe tient-il sur la carte sans descendre ?
@@ -93,9 +176,19 @@
     set("favoris", L); majCoeur();
     var b = document.getElementById("coeur"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
   }
+  function majLampe() {
+    var b = document.getElementById("lampe"); if (!b) return;
+    b.hidden = !(S && self.PERSPECTIVE && self.PERSPECTIVE[S + ":" + V]);
+  }
+  function ouvrirPerspective() {
+    var h = self.perspectiveHTML && self.perspectiveHTML(S, V); if (!h) return;
+    var sb = document.getElementById("sb"), sh = document.getElementById("sheet"), sc = document.getElementById("scrim"); if (!sb || !sh) return;
+    sb.innerHTML = h; sh.classList.add("open"); if (sc) sc.classList.add("open"); sh.scrollTop = 0;
+    var x = document.getElementById("sx"); if (x) x.focus({ preventScroll: true });
+  }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); ligne(); nom(); basmala(); if (nouv) { sajda(); rahman(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { sajda(); rahman(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
   // grille « Aller au verset » : cases argentées pour ces versets
@@ -139,6 +232,59 @@
     if (sh) { var m2 = function () { var g = sh.querySelector(".big"); if (g) { var o = estAllah(g.textContent); if (g.classList.contains("al") !== o) g.classList.toggle("al", o); } }; new MutationObserver(m2).observe(sh, { childList: true, subtree: true }); } };
     if (document.getElementById("ar")) go2(); else document.addEventListener("DOMContentLoaded", go2);
   })();
+  // Repères (réglages ⚙, tous actifs par défaut) : seul le mot repère reçoit un fond coloré, le texte ne change pas.
+  // Dialogue : parole / question (قال، قالوا، يسألونك، وما أدراك…) en ambre, « dis » (قل، قولوا) en vert — par règle.
+  // Appel (bleu), serment (violet), parabole (orange), invocation (rose) — liste REPERES (assets/reperes.js).
+  (function () {
+    var FAM = {
+      dq: { cle: "dialogue", fr: "Parole ou question", ar: "قول أو سؤال", bg: "rgba(224,165,38,.32)" },
+      dr: { cle: "dialogue", fr: "« Dis » : la réponse", ar: "قل", bg: "rgba(46,160,90,.30)" },
+      a: { cle: "appel", fr: "Appel", ar: "نداء", bg: "rgba(52,120,220,.28)" },
+      s: { cle: "serment", fr: "Serment", ar: "قسم", bg: "rgba(140,80,200,.30)" },
+      p: { cle: "parabole", fr: "Parabole", ar: "مثل", bg: "rgba(235,120,30,.32)" },
+      i: { cle: "invocation", fr: "Invocation", ar: "دعاء", bg: "rgba(230,80,150,.28)" }
+    };
+    var off = function (cle) { try { return localStorage.getItem("reperes-tous") === "non" || localStorage.getItem("reperes-" + cle) === "non"; } catch (e) { return false; } };
+    self.reperesFamilles = FAM;
+    if (self.dialogueRepere) return;
+    var actives = Object.keys(FAM).filter(function (f) { return !off(FAM[f].cle); });
+    if (!actives.length) return;
+    var css = actives.map(function (f) { return "#ar .w.rp-" + f + "{border-radius:6px;background:" + FAM[f].bg + "}"; }).join("") +
+      "#sb .rpx{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:var(--mut)}#sb .rpx i{display:inline-block;width:16px;height:16px;border-radius:5px;flex:none}#sb .rpx .arx{font-size:17px}";
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    if (!self.REPERES) { var sr = document.createElement("script"); sr.src = new URL("reperes.js", document.currentScript.src).href; sr.onload = function () { var ar = document.getElementById("ar"); if (ar && ar.__rp) ar.__rp(); }; document.head.append(sr); }
+    var norme = function (a) { return a.replace(/[^\u0621-\u063A\u0641-\u064A\u0671\u0622\u0623\u0625]/g, "").replace(/[\u0671\u0622\u0623\u0625]/g, "\u0627"); };
+    var PAROLE = /^[وف]?س?(قال|قالا|قالت|قالتا|قالوا|قيل|يقول|يقولا|يقولون|يقولوا|تقول|تقولون|تقولوا|نقول|اقول|قلنا|قلتم|قلت|يسلونك|يسلك|سالك|سالتهم|سالهم|يستفتونك|ادرىك|يدريك)$/;
+    var DIS = /^[وف]?(قل|قولوا|قولا|قولي)$/;
+    self.repereDialogue = function (mot) {
+      var n = norme(mot);
+      if (PAROLE.test(n)) return "dq";
+      if (DIS.test(n) && mot.indexOf("\u0642\u064F") >= 0) return "dr";
+      return "";
+    };
+    function famille(b) {
+      var liste = self.REPERES && S && self.REPERES[S + ":" + V], i = b.dataset.i, f = "";
+      if (liste) { var m = ("," + liste + ",").match(new RegExp("," + i + "([aspi]),")); if (m) f = m[1]; }
+      if (!f) f = repereDialogue(b.textContent);
+      return f && actives.indexOf(f) >= 0 ? f : "";
+    }
+    var go3 = function () {
+      var ar = document.getElementById("ar"); if (!ar) return;
+      var marque = function () { ar.querySelectorAll(".w").forEach(function (b) { var f = famille(b); if (b.dataset.rp !== f) { if (b.dataset.rp) b.classList.remove("rp-" + b.dataset.rp); if (f) b.classList.add("rp-" + f); b.dataset.rp = f; } }); };
+      ar.__rp = marque;
+      new MutationObserver(marque).observe(ar, { childList: true }); marque();
+      // légende : la fiche du mot dit de quel repère il s'agit
+      var sb = document.getElementById("sb"); if (!sb) return;
+      new MutationObserver(function () {
+        if (sb.querySelector(".rpx")) return;
+        var w = ar.querySelector(".w.on"), f = w && w.dataset.rp; if (!f) return;
+        var x = FAM[f], d = document.createElement("div"); d.className = "rpx";
+        d.innerHTML = '<i style="background:' + x.bg + '"></i><span>Repère : ' + x.fr + ' <span class="arx">' + x.ar + '</span></span>';
+        sb.append(d);
+      }).observe(sb, { childList: true });
+    };
+    if (document.getElementById("ar")) go3(); else document.addEventListener("DOMContentLoaded", go3);
+  })();
   function rahman() {
     var x = verset(), c = document.getElementById("page");
     if (!c || !x || !x.w.some(function (w) { return estRahman(w.a); })) return;
@@ -158,10 +304,10 @@
     #aide-lecture{position:absolute;bottom:12px;left:62px;z-index:3;display:grid;place-items:center;width:42px;height:42px;padding:0;margin:0;color:var(--red);border:1px solid var(--line);border-radius:50%;background:var(--card);font:600 19px Literata,serif;cursor:pointer}
     @media(max-width:350px){
       #page{--pas-action:calc((100% - 12px) / 6)}
-      #page :is(#retourner-verset,#aide-lecture,#auto-lecture,#son,#partage,#coeur){
+      #page :is(#retourner-verset,#repeter-sourate,#aide-lecture,#auto-lecture,#son,#partage,#coeur){
         width:min(42px,calc(var(--pas-action) - 4px));aspect-ratio:1;height:auto;bottom:12px
       }
-      #page #retourner-verset{left:8px}
+      #page :is(#retourner-verset,#repeter-sourate){left:8px}
       #page #aide-lecture{left:calc(8px + var(--pas-action))}
       #page #coeur{right:8px}
       #page #partage{right:calc(8px + var(--pas-action))}
@@ -361,17 +507,21 @@
     const ar = document.getElementById("ar");
     const suivant = document.getElementById("next");
     const carteLecture = document.getElementById("page");
-    if (!ar || !carteLecture || !suivant) return;
-    const actif = () => localStorage.getItem("defilement-adaptatif") === "oui";
-    try { if (!actif()) return; } catch { return; }
+    if (!ar || !carteLecture || !suivant || self.dialogueRepere) return;
+    const tesbih = self.tesbihLecture;
+    const actif = () => { try { return Boolean(tesbih) || localStorage.getItem("defilement-adaptatif") === "oui"; } catch { return false; } };
+    // Le bouton est toujours sur la carte, pour que le défilement se trouve sur chaque appareil
+    // (le réglage est gardé par appareil) : réglage coupé = bouton ▶ en pause, le toucher l'allume.
     const bouton = document.createElement("button");
     bouton.id = "auto-lecture";
     bouton.type = "button";
     carteLecture.appendChild(bouton);
-    let pause = false;
+    let pause = tesbih ? !tesbih.session.defilement : !actif();
     let minuterie;
     const lire = cle => { try { return localStorage.getItem(cle); } catch { return null; } };
     const intelligent = () => lire("defilement-mode") !== "rapide";
+    const boucle = () => (self.repetition ? self.repetition.reste() : 0) > 0;
+    const auBout = () => tesbih ? tesbih.reste() === 0 : suivant.disabled || (suivant.classList.contains("fin") && !boucle());
     let mesures = [];
     try {
       mesures = JSON.parse(lire("defilement-mesures") || "[]")
@@ -393,7 +543,7 @@
       debut = null;
     }
     function avancer() {
-      if (automatique || pause || bloque() || !intelligent() || suivant.classList.contains("fin")) return;
+      if (tesbih || automatique || pause || bloque() || !intelligent() || auBout()) return;
       const n = ar.querySelectorAll("button.w").length;
       const temps = lu + (debut === null ? 0 : (performance.now()-debut)/1000);
       if (!n || temps < 1 || temps > 60) return;
@@ -429,27 +579,29 @@
         retourAuto = automatique;
         automatique = false;
       }
-      const fin = suivant.disabled || suivant.classList.contains("fin");
+      const fin = auBout();
       bouton.disabled = fin || traduction();
       bouton.textContent = fin ? "■" : pause || traduction() ? "▶" : "Ⅱ";
       bouton.title = fin ? "Dernière carte" : traduction() ? "Défilement en pause sur la traduction" : pause ? "Reprendre le défilement" : "Mettre le défilement en pause";
       bouton.setAttribute("aria-label", bouton.title);
       if (pause || fin || bloque()) return;
-      const mots = ar.querySelectorAll("button.w").length;
+      const mots = ar.querySelectorAll(tesbih ? ".tesbih-f .w" : "button.w").length;
       if (!mots) return;
       const vitesse = intelligent() ? rythme() + marge : 0.4;
       const secondes = Math.max(0.35, Math.max(2, 1 + mots * vitesse) - lu);
       debut = performance.now();
       minuterie = setTimeout(() => {
-        if (pause || bloque() || !actif() || suivant.disabled || suivant.classList.contains("fin")) return;
+        if (pause || bloque() || !actif() || auBout()) return;
         automatique = true;
         suivant.click();
         queueMicrotask(() => { automatique = false; });
       }, secondes * 1000);
     }
     const basculerDefilement = () => {
-      if (suivant.disabled || suivant.classList.contains("fin")) return false;
+      if (auBout()) return false;
       pause = !pause;
+      if (tesbih) tesbih.session.defilement = !pause;
+      else if (!pause && !actif()) { try { localStorage.setItem("defilement-adaptatif", "oui"); } catch {} }
       programmer();
       return true;
     };
@@ -473,6 +625,8 @@
       }
     }).observe(document.body, { childList: true });
     document.addEventListener("infos-verset-change", programmer);
+    document.addEventListener("repetition-change", programmer);
+    if (tesbih) document.addEventListener("tesbih-compte", () => { debut = null; lu = 0; programmer(); });
     document.addEventListener("visibilitychange", programmer);
     window.addEventListener("hashchange", programmer);
     window.addEventListener("pagehide", () => { mesurer(); clearTimeout(minuterie); });
@@ -533,7 +687,7 @@
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#next.fin");
-    if (b) { e.preventDefault(); e.stopPropagation(); if (self.lecture && lecture.terminerSourate && lecture.terminerSourate(S)) return; fete(); }
+    if (b) { e.preventDefault(); e.stopPropagation(); if (self.repetition && self.repetition.boucler()) return; if (self.lecture && lecture.terminerSourate && lecture.terminerSourate(S)) return; fete(); }
   }, true);
 
   // ---- balayer
@@ -557,6 +711,10 @@
     var proxy = { setAttribute: function (k, v) { sn.setAttribute(k, v); sn.innerHTML = String(v) === "true" ? IC.on : IC.off; }, set textContent(x) {} };
     sn.addEventListener("click", function (e) { e.stopPropagation(); if (self.lecture && S) lecture.ecouter(S, V, proxy); });
     c.appendChild(sn);
+    var lp = document.createElement("button"); lp.id = "lampe"; lp.type = "button"; lp.hidden = true; lp.title = "Perspective du verset"; lp.setAttribute("aria-label", "Perspective du verset");
+    lp.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
+    lp.addEventListener("click", function (e) { e.stopPropagation(); ouvrirPerspective(); });
+    c.appendChild(lp); majLampe();
     const aide=document.createElement("button");
     aide.type="button";aide.id="aide-lecture";aide.textContent=libelle("?","؟");
     aide.setAttribute("aria-label",libelle("Légende du tajwîd et des couleurs","دليل التجويد والألوان"));

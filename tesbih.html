@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tesbih · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<link rel="stylesheet" href="assets/carte-sourate.css">
+<script src="assets/carte-sourate.js"></script>
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/carte-cadre.js"></script>
+<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+.hs{font:600 17px Literata,serif;margin:18px 0 8px;color:var(--ink)}.hs .arx{font-family:Amiri,serif;color:var(--red);font-weight:400;font-size:20px}
+.onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.onglets>a,.onglets .plus-menu>summary{min-width:0;text-align:center;padding:8px 3px;display:block;font-size:14px;line-height:1.3;white-space:nowrap;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;text-decoration:none}
+.onglets>a.on,.onglets .plus-menu>summary.on,.onglets .plus-menu[open]>summary{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.onglets .plus-menu{min-width:0;position:relative}
+.onglets .plus-menu>summary{cursor:pointer;list-style:none}
+.onglets .plus-menu>summary::-webkit-details-marker{display:none}
+.onglets .plus-menu small{display:block;font:14px/1.3 Amiri,serif;text-align:center;direction:rtl}
+.onglets .plus-links{position:absolute;z-index:90;right:0;top:100%;width:min(270px,85vw);padding:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.onglets .plus-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;text-decoration:none;color:var(--ink);border-radius:9px;font-size:15px;white-space:normal}
+.onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
+.onglets .plus-links a small{font-size:17px;color:var(--mut)}
+.onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.intro{color:var(--mut);font-size:14px;margin:4px 0 12px}
+#commencer{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 14px;border:1px solid var(--red);border-radius:12px;background:var(--red);color:var(--card);font:600 16px Literata,serif;cursor:pointer}
+#commencer .arx{color:inherit;font-size:19px}
+#formules{display:grid;gap:8px}
+#formules .s{width:100%;text-align:left;cursor:pointer;font:inherit}
+#formules .s .ar{font-family:"Amiri Quran",Amiri,serif!important;font-size:22px!important;white-space:normal;line-height:1.7}
+#formules .pas{margin-left:auto;flex:none;display:flex;align-items:center;gap:2px;border:1px solid color-mix(in srgb,var(--or) 70%,transparent);border-radius:99px;background:var(--card);padding:2px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#formules .pas button{width:34px;height:34px;border:0;border-radius:50%;background:color-mix(in srgb,var(--or) 18%,transparent);color:var(--ink);font:600 20px/1 Literata,serif;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+#formules .pas button:active{background:var(--or);color:var(--card)}
+#formules .pas b{min-width:30px;text-align:center;font:700 15px/1 Literata,serif;font-variant-numeric:tabular-nums}
+#formules .s.saute .l1{opacity:.55}
+#formules .ordre{display:inline-flex;gap:4px;flex:none}
+#formules .ordre button{width:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--mut);font:400 16px Georgia,serif;cursor:pointer;touch-action:manipulation}
+#formules .ordre button:disabled{opacity:.35;cursor:default}
+#formules .ordre button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#commencer:disabled{opacity:.6;cursor:default}
+#formules .s .t>small{flex-wrap:wrap;justify-content:flex-end;gap:6px}
+ .prereglages{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+ .prereglages button,#reset-tesbih,#objectif-dialog button{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+ #reset-tesbih{margin:0 0 12px;color:var(--mut);font-size:13px}
+ #reset-tesbih:disabled{display:none}
+ #formules .pas [data-saisie]{width:auto;min-width:40px;padding:0 5px;background:transparent;color:var(--ink);font:600 16px Literata,serif}
+ #formules .progres-formule{margin-inline-end:auto;color:var(--mut);font-size:12px}
+ #formules .progres-formule.fait{color:var(--ok)}
+ #objectif-dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:calc(100% - 24px)}
+ #objectif-dialog::backdrop{background:#0008}
+ #objectif-dialog form{display:grid;gap:12px}
+ #objectif-dialog input{width:100%;font:inherit;padding:8px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html" aria-current="page">Tesbih<small>التسبيح</small></a></div></details></nav>
+<h2 class="hs">Tesbih <span class="arx">التسبيح</span></h2>
+<p class="intro">Règle tes objectifs (0 = ignoré), puis lance la séance. Les comptes repartent à zéro chaque jour.</p>
+<div class="prereglages" aria-label="Préréglages">
+ <button type="button" id="apres-priere">Après la prière · 33–33–34</button>
+ <button type="button" id="tout-zero">Tout à 0</button>
+</div>
+<button type="button" id="commencer"></button>
+<button type="button" id="reset-tesbih">Réinitialiser les comptes du jour</button>
+<div id="formules"></div>
+<dialog id="objectif-dialog" aria-labelledby="objectif-label">
+ <form method="dialog">
+  <label id="objectif-label" for="objectif-nombre">Nombre de répétitions</label>
+  <input id="objectif-nombre" type="number" inputmode="numeric" min="0" max="9999" step="1" required autofocus>
+  <div><button type="button" id="objectif-annuler">Annuler</button> <button type="submit">Enregistrer</button></div>
+ </form>
+</dialog>
+
+</main>
+<script src="sourates.js"></script>
+<script>
+// s et v servent de point d’ouverture pour la carte. n est l’objectif par jour.
+const TESBIH={liste:[
+ {s:30,v:17,n:33,exact:1,fr:"Gloire à Allah",tr:"Subḥâna-llâh",ar:"سُبْحَـٰنَ ٱللَّهِ"},
+ {s:1,v:2,n:33,exact:1,fr:"Louange à Allah",tr:"Al-ḥamdu li-llâh",ar:"ٱلْحَمْدُ لِلَّهِ"},
+ {s:17,v:111,n:34,fr:"Allah est le plus Grand",tr:"Allâhu akbar",ar:"اللهُ أَكْبَرُ"},
+ {s:47,v:19,n:33,exact:1,fr:"Pas de divinité sauf Allah",tr:"Lâ ilâha illa-llâh",ar:"لَآ إِلَـٰهَ إِلَّا ٱللَّهُ"},
+ {s:71,v:10,n:33,fr:"Je demande pardon à Allah",tr:"Astaghfiru-llâh",ar:"أَسْتَغْفِرُ اللهَ"},
+ {s:3,v:173,n:33,exact:1,fr:"Allah nous suffit, quel excellent Garant",tr:"Ḥasbuna-llâhu wa niʿma-l-wakîl",ar:"حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ"},
+ {s:18,v:39,n:33,fr:"Il n’y a de force ni de puissance qu’en Allah",tr:"Lâ ḥawla wa lâ quwwata illâ bi-llâh",ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"},
+ {s:21,v:87,n:33,exact:1,fr:"L’invocation de Yûnus",sens:"Pas de divinité sauf Toi ; gloire à Toi ; j’ai été parmi les injustes",tr:"Lâ ilâha illâ anta subḥânaka innî kuntu mina-ẓ-ẓâlimîn",ar:"لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ"},
+ {s:56,v:74,n:33,fr:"Gloire à mon Seigneur, l’Immense",tr:"Subḥâna rabbiya-l-ʿaẓîm",ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ"},
+ {s:87,v:1,n:33,fr:"Gloire à mon Seigneur, le Très-Haut",tr:"Subḥâna rabbiya-l-aʿlâ",ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى"},
+ {"s":64,"v":1,"n":33,"fr":"Allah seul, sans associé","sens":"Il n’y a de divinité qu’Allah, Lui seul, sans associé. À Lui la royauté et la louange, et Il est capable de toute chose.","tr":"Lâ ilâha illa-llâhu waḥdahu lâ sharîka lah, lahu-l-mulku wa lahu-l-ḥamdu wa huwa ʿalâ kulli shayʾin qadîr.","ar":"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ"}
+]};
+(()=>{
+ const CLE="tesbih",jour=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+ const lire=()=>{let e;try{e=JSON.parse(localStorage.getItem(CLE))}catch{}if(!e||e.jour!==jour())e={jour:jour(),c:{}};return e};
+ const ecrire=e=>{try{localStorage.setItem(CLE,JSON.stringify(e))}catch{}};
+ const L=TESBIH.liste,id=x=>x.s+":"+x.v;
+ TESBIH.compte=i=>lire().c[i]||0;
+ TESBIH.plus=i=>{const e=lire();e.c[i]=(e.c[i]||0)+1;ecrire(e);return e.c[i]};
+ TESBIH.zero=i=>{const e=lire();delete e.c[i];ecrire(e)};
+ // objectif de chaque formule (0 = sautée) : réglable dans la liste (− / +) ou avec le bouton rond de la carte, gardé d'un jour à l'autre
+ const OBJ="tesbih-objectifs",objs=()=>{try{return JSON.parse(localStorage.getItem(OBJ))||{}}catch{return{}}};
+ TESBIH.objectif=(i,n)=>{if(n==null){const o=objs();return i in o?o[i]:L[i].n}const o=objs();o[i]=n;try{localStorage.setItem(OBJ,JSON.stringify(o))}catch{}return n};
+ window.TESBIH=TESBIH;
+ // formules lancées sur les cartes = celles dont l'objectif n'est pas 0 ; la carte lit TESBIH.ordre (position → formule)
+ // Les indices d'origine restent les clés des compteurs et des objectifs.
+ const CLE_ORDRE="tesbih-ordre";
+ const indices=L.map((_,k)=>k);
+ let sauvegarde=[];
+ try{sauvegarde=JSON.parse(localStorage.getItem(CLE_ORDRE))}catch{}
+ const ordre=[...new Set([
+  ...(Array.isArray(sauvegarde)?sauvegarde.filter(k=>indices.includes(k)):[]),
+  ...indices
+ ])];
+ const actives=()=>ordre.filter(k=>TESBIH.objectif(k)>0);
+ const prochain=()=>{const A=actives(),i=A.find(k=>TESBIH.compte(k)<TESBIH.objectif(k));return i==null?A[0]:i};
+ function ouvrir(i){
+  // la carte s'ouvre sur la formule i (position mémorisée par la carte commune)
+  const A=actives();if(!A.length)return;if(!A.includes(i))i=A[0];
+  TESBIH.ordre=A;
+  TESBIH.defilement=false;
+  try{localStorage.setItem("position-tesbih",JSON.stringify(id(L[i])))}catch{}
+  CarteCadre.plein({items:A.map(k=>L[k]),cle:"tesbih",identifiant:id,query:"&tesbih=1",apres:afficher});
+ }
+ function afficher(){
+  const fait=L.reduce((a,f,k)=>a+Math.min(TESBIH.compte(k),TESBIH.objectif(k)),0),total=L.reduce((a,f,k)=>a+TESBIH.objectif(k),0);
+  const btn=document.getElementById("commencer");
+  btn.disabled=!total;
+  document.getElementById("reset-tesbih").disabled=!Object.values(lire().c).some(n=>n>0);
+  btn.innerHTML=!total
+   ? 'Mets au moins une formule au-dessus de 0'
+   : fait>=total
+    ? 'Relancer <span class="arx">من جديد</span>'
+    : 'Lancer <span class="arx">ابدأ</span>' + (fait ? ' · '+fait+' / '+total : '');
+  btn.onclick=()=>{if(!total)return;if(fait>=total){const e=lire();e.c={};ecrire(e);ouvrir(actives()[0])}else ouvrir(prochain())};
+  document.getElementById("formules").innerHTML=ordre.map((k,position)=>{
+   const f=L[k];
+   const o=TESBIH.objectif(k), n=Math.min(o,TESBIH.compte(k));
+   return `<div class="s mk${o?"":" saute"}" data-i="${k}" role="button" tabindex="0"><span class="t"><span class="l1"><b>${f.fr}</b><span class="ar" dir="rtl" lang="ar">${f.ar}</span></span><small>${n>0?`<span class="progres-formule${n===o?" fait":""}">${n===o?"✓ ":""}${n} / ${o} aujourd’hui</span>`:""}<span class="pas" aria-label="Nombre de fois"><button type="button" data-d="-1" aria-label="Une fois de moins">−</button><button type="button" data-saisie aria-label="Modifier l’objectif de ${f.fr}">${o}</button><button type="button" data-d="1" aria-label="Une fois de plus">+</button></span>
+   <span class="ordre"><button type="button" data-deplacer="-1" aria-label="Monter la formule" title="Monter"${position===0?" disabled":""}>↑</button><button type="button" data-deplacer="1" aria-label="Descendre la formule" title="Descendre"${position===ordre.length-1?" disabled":""}>↓</button></span></small></span></div>`;
+  }).join("");
+ }
+ const F=document.getElementById("formules");
+ const dialogue=document.getElementById("objectif-dialog");
+ const nombre=document.getElementById("objectif-nombre");
+ let cibleObjectif;
+ dialogue.querySelector("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!nombre.checkValidity())return;
+  TESBIH.objectif(cibleObjectif,nombre.valueAsNumber);
+  dialogue.close();
+  afficher();
+  F.querySelector(`[data-i="${cibleObjectif}"] [data-saisie]`)?.focus({preventScroll:true});
+ });
+ document.getElementById("objectif-annuler").onclick=()=>dialogue.close();
+ function appliquerObjectifs(valeurs){
+  const objectifs=Object.fromEntries(indices.map(k=>[k,valeurs[k]??0]));
+  try{localStorage.setItem(OBJ,JSON.stringify(objectifs))}catch{}
+  afficher();
+ }
+ document.getElementById("apres-priere").onclick=()=>appliquerObjectifs([33,33,34]);
+ document.getElementById("tout-zero").onclick=()=>appliquerObjectifs([]);
+ document.getElementById("reset-tesbih").onclick=()=>{
+  if(!confirm("Remettre à zéro les comptes de Tesbih d’aujourd’hui ?"))return;
+  const e=lire();
+  e.c={};
+  ecrire(e);
+  afficher();
+ };
+ F.addEventListener("click",e=>{
+  const ligne=e.target.closest("[data-i]");
+  if(!ligne)return;
+  const k=Number(ligne.dataset.i);
+  if(e.target.closest("[data-saisie]")){
+   cibleObjectif=k;
+   nombre.value=TESBIH.objectif(k);
+   dialogue.showModal();
+   nombre.select();
+   return;
+  }
+  if(e.target.closest(".pas"))return;
+  const commande=e.target.closest("[data-deplacer]");
+  if(commande){
+   const position=ordre.indexOf(k),direction=Number(commande.dataset.deplacer);
+   const cible=position+direction;
+   if(cible<0 || cible>=ordre.length)return;
+   [ordre[position],ordre[cible]]=[ordre[cible],ordre[position]];
+   try{localStorage.setItem(CLE_ORDRE,JSON.stringify(ordre))}catch{}
+   afficher();
+   const boutons=F.querySelectorAll(`[data-i="${k}"] [data-deplacer]:not(:disabled)`);
+   (Array.from(boutons).find(b=>b.dataset.deplacer===commande.dataset.deplacer) || boutons[0])?.focus({preventScroll:true});
+   return;
+  }
+  if(TESBIH.objectif(k)>0)ouvrir(k);
+ });
+ // − / + : un toucher = 1 ; appui maintenu = ça défile
+ function regler(k,d){const o=Math.max(0,Math.min(9999,TESBIH.objectif(k)+d));TESBIH.objectif(k,o);afficher()}
+ let rep,dep;
+ const stop=()=>{clearTimeout(dep);clearInterval(rep)};
+ F.addEventListener("pointerdown",e=>{const b=e.target.closest(".pas button[data-d]");if(!b)return;e.preventDefault();const k=+b.closest("[data-i]").dataset.i,d=+b.dataset.d;stop();regler(k,d);dep=setTimeout(()=>{rep=setInterval(()=>regler(k,d),90)},420)});
+ for(const ev of["pointerup","pointercancel","pointerleave"])F.addEventListener(ev,stop);
+ addEventListener("blur",stop);
+ afficher();
+})();
+</script>
+</body></html>
