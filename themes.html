@@ -141,6 +141,28 @@ html:has(#lecture-theme[open]){overflow:hidden}
 .refs button{border:1px solid var(--line);background:var(--card);color:var(--red);border-radius:99px;padding:0 8px;min-height:26px;font:600 12.5px Literata,serif;cursor:pointer}
 .refs button.vu{color:var(--mut)}
 @media(max-width:360px){.sous-themes{padding-inline:5px}.thc>summary{gap:6px;padding-inline:10px}.thc .outils button{font-size:13px;padding-inline:3px}#lecture-theme .parcours-bar{gap:4px}}
+
+.cmp-nav{display:flex;margin:0 10px 14px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.cmp-nav button,.cmp-go,.cmp-ligne button{border:0;background:transparent;color:var(--red);cursor:pointer;font:inherit;min-height:44px}
+.cmp-nav button{flex:1;color:var(--mut);border-bottom:3px solid transparent}
+.cmp-nav button[aria-pressed=true]{color:var(--red);border-color:currentColor;font-weight:bold}
+.cmp-go{margin-inline:12px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.cmp-zone{margin:0 12px 16px;color:var(--ink);font-size:15px;line-height:1.55}
+.cmp-zone[hidden],.resume-zone[hidden],.sous-themes[hidden]{display:none!important}
+.cmp-zone select{display:block;background:var(--card);color:var(--ink);font:inherit;font-size:16px;width:100%;min-height:46px;margin-top:5px;border:1px solid var(--line);border-radius:12px;padding:8px}
+.cmp-zone p{margin:6px 0 12px}
+.cmp-note,.cmp-total,.cmp-carte small{color:var(--mut);font-size:13px}
+.cmp-carte{border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:9px;background:var(--card)}
+.cmp-carte summary{list-style:none;cursor:pointer;padding:12px 24px 12px 0;position:relative}
+.cmp-carte summary::-webkit-details-marker{display:none}
+.cmp-carte summary::after{content:"+";position:absolute;right:0;top:16px;color:var(--red);font-size:21px}
+.cmp-carte[open] summary::after{content:"−"}
+.cmp-carte strong{display:block;font-size:16px}
+.cmp-carte .cmp-question{border-inline-start:3px solid var(--red);padding-inline-start:10px;margin-top:0}
+.cmp-ligne{border-top:1px solid var(--line)}
+.cmp-ligne button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:600;text-align:start;padding:4px 0}
+.cmp-ligne button span:last-child{white-space:nowrap;font-size:13px}
+.cmp-ligne p{margin-top:0}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html" aria-current="page">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html">Tesbih<small>التسبيح</small></a><a href="vie.html">Dans ma vie<small>في حياتي</small></a></div></details></nav>
@@ -170,6 +192,104 @@ lecture.memoriserPage(()=>({
  nombre:courant?.querySelectorAll(".vl .vs").length,
  face:lecteur.querySelector(".contenu-biface")?.dataset.face
 }));
+// Comparaisons éditoriales. Les références incluent les deux bornes.
+const episodesProphetes=[
+ {"ids":["moise"],"who":"Moussa","title":"Le feu aperçu en chemin","q":"Quel détail donne le contexte du voyage ?","type":"Même épisode","refs":[[20,9,36,"Le nom de la vallée, Touwa, et les sandales à retirer. Moussa demande ensuite que sa poitrine soit ouverte et que Haroun le seconde."],[27,7,12,"L’annonce faite à sa famille, la bénédiction près du feu et les deux signes parmi les neuf destinés à Fir‘awn et à son peuple."],[28,29,35,"Moussa vient d’achever son engagement à Madyan. Il rappelle l’homme qu’il a tué et explique que Haroun parle mieux que lui."]]},
+ {"ids":["moise"],"who":"Moussa","title":"La mère de Moussa et le fleuve","q":"Dans quel récit suit-on la sœur de Moussa ?","type":"Même épisode","refs":[[20,37,40,"Allah rappelle à Moussa adulte le coffre confié au fleuve, sa sœur et son retour auprès de sa mère."],[28,7,13,"Le récit suit la mère inquiète et la sœur qui observe de loin. Le refus des nourrices permet à l’enfant de retrouver sa mère."]]},
+ {"ids":["moise"],"who":"Moussa","title":"Les magiciens devant Moussa","q":"Qui a peur et qui change de conviction ?","type":"Même épisode","refs":[[7,113,126,"Les magiciens négocient leur récompense avec Fir‘awn. Après leur prosternation, ils demandent à Allah de leur accorder la patience."],[20,65,73,"Les cordes semblent bouger. Moussa éprouve une peur intérieure et reçoit une parole rassurante avant que les magiciens ne croient."],[26,38,51,"La foule est invitée au spectacle. Les magiciens invoquent d’abord la puissance de Fir‘awn puis espèrent le pardon de leur Seigneur."]]},
+ {"ids":["moise"],"who":"Moussa","title":"La traversée de la mer","q":"Qui parle au bord de la mer ?","type":"Même épisode","refs":[[2,49,50,"Les enfants d’Israël sont invités à se souvenir de leur délivrance et de la noyade de leurs poursuivants sous leurs yeux."],[20,77,79,"L’ordre donné à Moussa précise que le chemin sera sec et qu’il n’aura à craindre ni poursuite ni danger."],[26,60,68,"Les compagnons se croient rattrapés. Moussa affirme sa confiance avant que la mer ne s’ouvre en masses semblables à des montagnes."],[10,90,92,"Le récit suit Fir‘awn au moment de la noyade et rapporte sa déclaration de foi tardive."]]},
+ {"ids":["moise","aaron"],"who":"Moussa et Haroun","title":"Le veau et le retour de Moussa","q":"Comment Haroun explique-t-il son attitude ?","type":"Même épisode","refs":[[7,148,154,"Les parures deviennent un veau. Haroun explique que le peuple l’a affaibli et a failli le tuer. Moussa demande pardon pour eux deux."],[20,83,98,"Le récit rapporte l’avertissement de Haroun, sa crainte de diviser les enfants d’Israël et les explications d’As-Samiri."]]},
+ {"ids":["aaron","moise"],"who":"Haroun et Moussa","title":"Pourquoi Moussa demande-t-il Haroun ?","q":"Quelle qualité de Haroun est précisée ?","type":"Même épisode","refs":[[20,25,36,"Moussa demande un soutien dans sa famille pour partager sa mission et multiplier ensemble le rappel d’Allah."],[26,12,17,"La peur d’être démenti, la poitrine serrée et la difficulté à parler motivent sa demande."],[28,33,35,"Moussa cite expressément l’éloquence supérieure de son frère et demande qu’il le seconde pour confirmer ses paroles."]]},
+ {"ids":["abraham"],"who":"Ibrahim","title":"Ibrahim face aux idoles","q":"Comment Ibrahim amène-t-il ses interlocuteurs à réfléchir ?","type":"Même épisode","refs":[[19,41,48,"Il s’adresse à son père avec douceur et l’interroge sur ce qui ne peut ni entendre ni voir."],[21,51,67,"Il épargne la plus grande statue et invite son peuple à interroger les idoles. Les gens reconnaissent qu’elles ne parlent pas."],[26,69,82,"Après les questions sur les idoles, Ibrahim décrit Celui qui le nourrit, le guérit et lui redonnera la vie."]]},
+ {"ids":["abraham","isaac","jacob"],"who":"Ibrahim, Ishaq et Ya‘qoub","title":"Les visiteurs et l’annonce d’un fils","q":"Dans quel passage le fils et le petit-fils sont-ils nommés ?","type":"Même épisode","refs":[[11,69,76,"Les mains des visiteurs ne touchent pas au veau. L’épouse d’Ibrahim reçoit l’annonce d’Ishaq puis de Ya‘qoub après lui."],[15,51,60,"Ibrahim s’étonne de recevoir cette annonce dans sa vieillesse. Ses visiteurs l’invitent à garder espoir."],[51,24,37,"Ibrahim apporte un veau gras. Son épouse se frappe le visage et rappelle sa vieillesse et sa stérilité."]]},
+ {"ids":["abraham","ismael"],"who":"Ibrahim et Ismaïl","title":"La Maison et l’invocation","q":"Où les deux noms apparaissent-ils ensemble ?","type":"Même épisode","refs":[[2,125,129,"Ibrahim et Ismaïl reçoivent l’ordre de purifier la Maison. Ensemble, ils en élèvent les fondations et demandent que leur œuvre soit acceptée."],[14,35,41,"Ibrahim prie pour la sécurité de la cité et sa descendance dans une vallée sans culture. Il remercie Allah pour Ismaïl et Ishaq."],[22,26,29,"Ibrahim reçoit l’emplacement de la Maison et l’ordre d’appeler les hommes au pèlerinage. Ismaïl n’est pas nommé ici."]]},
+ {"ids":["noe"],"who":"Nouh","title":"L’appel à son peuple","q":"À quelle objection Nouh répond-il ?","type":"Même épisode","refs":[[7,59,64,"Les notables l’accusent d’égarement. Nouh explique sa mission de conseil et d’avertissement."],[11,25,31,"Les notables déprécient ses compagnons. Nouh refuse de chasser ceux qui ont cru."],[71,5,20,"Nouh raconte comment il a appelé de nuit et de jour, en public et en secret, et décrit les gestes de refus de son peuple."]]},
+ {"ids":["noe"],"who":"Nouh","title":"Le déluge et l’arche","q":"Quel récit fait entendre le dialogue entre le père et le fils ?","type":"Même épisode","refs":[[11,36,48,"La construction suscite les moqueries. Le fils croit trouver refuge sur une montagne et une vague les sépare. L’arche s’arrête sur le Joudi."],[23,26,29,"Les instructions pour embarquer sont suivies de paroles de gratitude et d’une invocation pour le débarquement."],[54,9,15,"L’eau du ciel rejoint les sources de la terre. L’arche est décrite par ses planches et ses clous."]]},
+ {"ids":["adam"],"who":"Adam","title":"La prosternation et le refus d’Iblis","q":"Quel motif Iblis avance-t-il ?","type":"Même épisode","refs":[[2,30,34,"L’enseignement des noms à Adam précède la prosternation des anges et le refus orgueilleux d’Iblis."],[7,11,18,"Iblis oppose le feu à l’argile, réclame un délai puis décrit les directions par lesquelles il tentera les hommes."],[38,71,85,"Après le rappel de la création d’Adam, Iblis jure par la puissance d’Allah d’égarer les hommes, sauf les serviteurs sincères."]]},
+ {"ids":["adam"],"who":"Adam","title":"L’arbre et la tentation","q":"Comment la promesse du tentateur est-elle formulée ?","type":"Même épisode","refs":[[2,35,39,"La faute est suivie des paroles reçues par Adam, du repentir accepté et de la promesse d’une guidée."],[7,19,25,"Le tentateur parle de devenir anges ou immortels. Le couple reconnaît ensemble avoir agi à son propre détriment."],[20,115,123,"L’oubli d’Adam ouvre le récit. Satan lui propose l’arbre de l’immortalité et une royauté impérissable."]]},
+ {"ids":["marie","jesus"],"who":"Maryam et Issa","title":"L’annonce de la naissance d’Issa","q":"Quelle scène précède la question de Maryam ?","type":"Même épisode","refs":[[3,42,51,"Les anges annoncent le nom et le rang d’Issa. Sa parole au berceau et les signes de sa mission sont annoncés."],[19,16,22,"Maryam se retire et cherche refuge auprès du Tout Miséricordieux quand l’Esprit se présente sous forme humaine. Elle demande comment elle aura un fils."]]},
+ {"ids":["jesus","marie"],"who":"Issa et Maryam","title":"La parole au berceau","q":"Où lit-on les paroles prononcées par Issa ?","type":"Même épisode","refs":[[3,45,46,"La parole d’Issa au berceau et à l’âge adulte est annoncée à Maryam."],[19,27,34,"Maryam désigne l’enfant devant son peuple. Issa déclare être serviteur d’Allah et évoque le Livre, la prière et sa mère."],[5,110,110,"Allah rappelle à Issa les bienfaits reçus et sa parole au berceau parmi d’autres signes."]]},
+ {"ids":["jesus"],"who":"Issa","title":"Les signes accordés à Issa","q":"Qui raconte les miracles ?","type":"Même épisode","refs":[[3,49,51,"Issa s’adresse aux enfants d’Israël. Il évoque aussi ce qu’ils mangent et gardent dans leurs maisons."],[5,110,110,"Allah rappelle à Issa le soutien de l’Esprit saint, les guérisons et le retour des morts à la vie, avec Sa permission."]]},
+ {"ids":["zacharie","jean"],"who":"Zakariya et Yahya","title":"La prière pour un héritier","q":"Quel détail distingue les deux formulations du signe ?","type":"Même épisode","refs":[[3,37,41,"La nourriture auprès de Maryam précède la prière de Zakariya. Le signe est formulé en trois jours, avec communication par gestes."],[19,2,15,"L’invocation secrète évoque les os affaiblis et les cheveux blancs. Le signe est formulé en trois nuits. Le récit présente ensuite les qualités de Yahya."],[21,89,90,"La demande de ne pas rester seul est suivie de la réponse, du don de Yahya et de l’évocation de leur empressement à faire le bien."]]},
+ {"ids":["lot"],"who":"Lout","title":"Les visiteurs et le départ nocturne","q":"Quand les visiteurs révèlent-ils leur mission ?","type":"Même épisode","refs":[[11,77,83,"Lout s’inquiète face à la foule. Les messagers le rassurent et précisent que le rendez-vous est fixé au matin."],[15,61,77,"Les visiteurs lui demandent de marcher derrière les siens. Le récit évoque ensuite les gens de la ville et les traces visibles du désastre."],[29,31,35,"Ibrahim s’inquiète pour Lout avant l’arrivée des messagers chez lui. Ceux-ci annoncent qui sera sauvé et qui restera."]]},
+ {"ids":["joseph","jacob"],"who":"Youssouf et Ya‘qoub","title":"Le rêve et son accomplissement","q":"Quels éléments relient les deux extrémités du récit ?","type":"Écho dans une même sourate","refs":[[12,4,6,"Onze étoiles, le soleil et la lune se prosternent. Ya‘qoub conseille à Youssouf de taire sa vision devant ses frères."],[12,99,101,"Au moment des retrouvailles, Youssouf reconnaît le sens de sa première vision et remercie Allah."]]},
+ {"ids":["joseph"],"who":"Youssouf","title":"La chemise à trois moments du récit","q":"Que permet de comprendre chaque chemise ?","type":"Motif dans une même sourate","refs":[[12,16,18,"La chemise tachée de faux sang sert à appuyer le récit des frères sur le loup."],[12,25,29,"La déchirure dans le dos permet de départager deux versions de la scène."],[12,93,96,"La chemise apportée à Ya‘qoub accompagne le retour de sa vue."]]},
+ {"ids":["joseph"],"who":"Youssouf","title":"Deux regards sur la mission de Youssouf","q":"Qui parle et à quel public ?","type":"Deux contextes","refs":[[12,36,42,"En prison, Youssouf invite ses deux compagnons à réfléchir à l’unicité d’Allah avant d’interpréter leurs rêves."],[40,28,35,"Un croyant de la famille de Fir‘awn rappelle à son peuple les preuves venues avec Youssouf et les doutes qui ont persisté après sa mort."]]},
+ {"ids":["david","salomon"],"who":"Daoud et Soulayman","title":"Le savoir et les dons reçus","q":"Que reçoit chacun et que partagent-ils ?","type":"Portraits complémentaires","refs":[[21,78,82,"Tous deux jugent une affaire de troupeau. Soulayman reçoit la compréhension du cas. Chacun reçoit jugement et savoir."],[27,15,19,"Ils remercient Allah pour le savoir. Soulayman comprend les oiseaux et entend la fourmi avertir les siens."],[34,10,14,"Le fer est assoupli pour Daoud. Le vent et le cuivre sont mis au service de Soulayman. Sa mort révèle les limites du savoir des djinns."]]},
+ {"ids":["david"],"who":"Daoud","title":"Les montagnes et les oiseaux","q":"Quel don accompagne leur glorification ?","type":"Même épisode","refs":[[21,79,80,"Les montagnes et les oiseaux glorifient Allah avec Daoud. Il apprend à fabriquer des protections."],[34,10,11,"Les montagnes et les oiseaux sont appelés à reprendre la louange avec lui. Le fer devient malléable."],[38,17,20,"Le matin et le soir sont précisés. Le passage évoque aussi sa royauté, sa sagesse et son discernement."]]},
+ {"ids":["salomon"],"who":"Soulayman","title":"Le vent soumis à Soulayman","q":"Quelle propriété du vent chaque texte souligne-t-il ?","type":"Même épisode","refs":[[21,81,81,"Le vent impétueux se dirige sur son ordre vers une terre bénie."],[34,12,12,"Le trajet du matin et celui du soir correspondent chacun à un mois de marche."],[38,35,36,"Après la demande d’un royaume sans pareil, le vent souffle doucement où Soulayman le dirige."]]},
+ {"ids":["hud"],"who":"Houd","title":"Les ‘Ad et leur confiance dans leur force","q":"Que leur rappelle Houd avant le châtiment ?","type":"Même épisode","refs":[[7,65,72,"Houd rappelle la succession du peuple de Nouh et la stature accordée aux ‘Ad."],[26,123,140,"Il les interroge sur leurs monuments en hauteur et leur ambition de durer, puis rappelle troupeaux, enfants et jardins."],[46,21,26,"Dans les dunes, le peuple prend le nuage qui arrive pour une promesse de pluie. Le vent apporte le châtiment."]]},
+ {"ids":["salih"],"who":"Salih","title":"La chamelle des Thamoud","q":"Quelle règle les habitants devaient-ils respecter ?","type":"Même épisode","refs":[[7,73,79,"Salih demande de laisser la chamelle paître sans lui faire de mal. Les notables interrogent les croyants les plus faibles."],[11,64,68,"Après la mise à mort de la chamelle, Salih annonce un délai de trois jours."],[26,155,159,"Le partage de l’eau est précisé. La chamelle et le peuple ont chacun un jour pour boire."],[54,27,31,"La chamelle est présentée comme une épreuve et le peuple appelle l’un des siens pour s’en prendre à elle."]]},
+ {"ids":["chuayb"],"who":"Chouayb","title":"Les mesures et la justice dans les échanges","q":"Quel argument ses interlocuteurs opposent-ils au messager ?","type":"Appels comparés","refs":[[7,85,93,"À Madyan, Chouayb condamne aussi les menaces sur les chemins. Les notables envisagent de l’expulser avec les croyants."],[11,84,95,"Ses interlocuteurs lui demandent si sa prière lui ordonne de contester leur usage des biens. Il expose son intention de réformer."],[26,176,191,"Devant les gens d’Al-Ayka, Chouayb demande une balance juste. Ils réclament un fragment du ciel et le jour de l’ombre est évoqué."]]},
+ {"ids":["job"],"who":"Ayyoub","title":"L’invocation dans la souffrance","q":"Quel passage décrit le moyen du soulagement ?","type":"Même épisode","refs":[[21,83,84,"Ayyoub mentionne le mal qui le touche et la miséricorde d’Allah. La réponse résume la délivrance et le retour de sa famille."],[38,41,44,"Le récit précise le geste du pied, l’eau pour se laver et boire et l’éloge de sa patience."]]},
+ {"ids":["jonas"],"who":"Younous","title":"Le poisson et la délivrance","q":"Où retrouve-t-on les mots de son invocation ?","type":"Même épisode","refs":[[37,139,148,"Le bateau chargé, le tirage au sort, le poisson puis la plante sur le rivage donnent les étapes du récit."],[21,87,88,"L’homme au poisson invoque dans les ténèbres. Il affirme l’unicité d’Allah et reconnaît son tort."],[68,48,50,"Le souvenir de l’homme au poisson devient un appel à la patience adressé au Prophète."]]},
+ {"ids":["muhammad"],"who":"Muhammad","title":"L’expulsion et la grotte","q":"Comment les deux passages évoquent-ils le danger et le secours ?","type":"Deux moments liés","refs":[[8,30,30,"Le texte rappelle les projets de ceux qui voulaient retenir le Prophète, le tuer ou l’expulser."],[9,40,40,"Dans la grotte, le Prophète rassure son compagnon en rappelant la présence d’Allah. Le secours et la sérénité sont évoqués."]]},
+ {"ids":["muhammad"],"who":"Muhammad","title":"Le secours à Badr","q":"Qu’est-ce qui rassure les croyants ?","type":"Passages rapprochés","refs":[[3,123,127,"Badr est nommée. Le passage rappelle la faiblesse initiale et évoque la patience, la piété et le renfort des anges."],[8,9,12,"La scène commence par une demande de secours. Le sommeil et la pluie accompagnent la réponse. Le nom de Badr ne figure pas dans ces versets."]]},
+ {"ids":["muhammad"],"who":"Muhammad","title":"La mission du Messager","q":"Quels rôles sont mis en avant ?","type":"Portraits complémentaires","refs":[[3,164,164,"Le Messager récite les versets, purifie et enseigne le Livre et la sagesse."],[33,45,48,"Le Prophète est témoin, annonciateur, avertisseur et lampe éclairante."],[48,29,29,"Muhammad est nommé. Ses compagnons sont décrits dans leur prière et comparés à une pousse qui se fortifie."]]},
+ {"ids":["idris","kifl","ismael"],"who":"Idris, Dhoul-Kifl et Ismaïl","title":"La patience et les qualités individuelles","q":"Quelle qualité est commune et que dit chaque autre mention ?","type":"Mentions comparées","refs":[[21,85,86,"Ismaïl, Idris et Dhoul-Kifl sont réunis parmi les patients et les vertueux."],[19,54,57,"Ismaïl tient sa promesse et recommande la prière et la zakat. Idris est qualifié de véridique et de prophète, puis élevé à un haut rang."],[38,48,48,"Ismaïl, Al-Yasa‘ et Dhoul-Kifl sont cités parmi les meilleurs."]]},
+ {"ids":["elie"],"who":"Ilyas","title":"Un nom dans une liste et un appel à son peuple","q":"Où trouve-t-on le nom de Baal ?","type":"Mentions comparées","refs":[[6,85,85,"Ilyas est cité avec Zakariya, Yahya et Issa parmi les vertueux."],[37,123,132,"Ilyas interroge son peuple sur le culte de Baal et rappelle le Seigneur de leurs ancêtres."]]},
+ {"ids":["elisee"],"who":"Al-Yasa‘","title":"Deux listes où figure Al-Yasa‘","q":"Quels noms entourent Al-Yasa‘ ?","type":"Mentions comparées","refs":[[6,86,86,"Al-Yasa‘ figure avec Ismaïl, Younous et Lout parmi ceux qu’Allah a favorisés."],[38,48,48,"Il est nommé entre Ismaïl et Dhoul-Kifl parmi les meilleurs. Ces deux versets ne racontent pas de scène de sa vie."]]},
+ {"ids":["isaac","jacob"],"who":"Ishaq et Ya‘qoub","title":"La descendance accordée à Ibrahim","q":"Quelles fonctions leur sont attribuées ?","type":"Mentions comparées","refs":[[19,49,50,"Après la séparation d’Ibrahim d’avec son peuple, Ishaq et Ya‘qoub lui sont accordés et chacun devient prophète."],[21,72,73,"Les deux noms reviennent avec la droiture, la responsabilité de guider, la prière et la zakat."],[38,45,47,"Ibrahim, Ishaq et Ya‘qoub sont réunis par la force, la clairvoyance et le rappel de la demeure dernière."]]},
+ {"ids":["jean","jesus"],"who":"Yahya et Issa","title":"La naissance, la mort et la résurrection","q":"Qui prononce les paroles de paix ?","type":"Écho dans une même sourate","refs":[[19,12,15,"Le récit décrit la bonté de Yahya envers ses parents et évoque la paix sur lui à trois moments de son existence."],[19,30,33,"Issa parle à la première personne. Après avoir évoqué sa bonté envers sa mère, il reprend les trois mêmes moments."]]}
+];
+const nomsComparaison="Adam|Idris|Nouh|Houd|Salih|Ibrahim|Ismaïl|Ishaq|Lout|Ya‘qoub|Youssouf|Chouayb|Ayyoub|Moussa|Haroun|Daoud|Soulayman|Ilyas|Al-Yasa‘|Dhoul-Kifl|Younous|Zakariya|Yahya|Maryam|Issa|Muhammad".split("|");
+const nomParId={"adam":0,"idris":1,"noe":2,"hud":3,"salih":4,"abraham":5,"ismael":6,"isaac":7,"lot":8,"jacob":9,"joseph":10,"chuayb":11,"job":12,"moise":13,"aaron":14,"david":15,"salomon":16,"elie":17,"elisee":18,"kifl":19,"jonas":20,"zacharie":21,"jean":22,"marie":23,"jesus":24,"muhammad":25};
+function carteComparaison(ep,i){
+ const lignes=ep.refs.map(([s,a,b,texte])=>{
+  const ref=s+":"+a+(b===a?"":"–"+b);
+  return `<div class="cmp-ligne"><button type="button" data-plage="${s},${a},${b}" aria-label="Lire ${esc(P[s].fr)} ${ref}"><span>${titre(P[s].fr)} · <bdi>${ref}</bdi></span><span>Lire ›</span></button><p>${esc(texte)}</p></div>`;
+ }).join("");
+ return `<details class="cmp-carte"${i===0?" open":""}><summary><small>${esc(ep.type)} · ${ep.refs.length} passages</small><strong>${esc(ep.title)}</strong></summary><p class="cmp-question">${esc(ep.q)}</p>${lignes}</details>`;
+}
+function installerComparaisons(g){
+ const zone=[...document.querySelectorAll(".resume-zone")].find(z=>z.dataset.g===g.g);
+ const cat=zone.closest(".categorie"), liste=cat.querySelector(".sous-themes");
+ const nom=t=>nomsComparaison[nomParId[t.id]]||t.nom;
+ const choix=g.t.slice().sort((a,b)=>nom(a).localeCompare(nom(b),"fr")).map(t=>`<option value="${esc(t.id)}">${esc(nom(t))} · ${esc(t.ar)}</option>`).join("");
+ const nav=document.createElement("div");
+ nav.className="cmp-nav";
+ nav.innerHTML='<button type="button" aria-pressed="true">Prophètes</button><button type="button" aria-pressed="false">Comparer</button>';
+ const panneau=document.createElement("section");
+ panneau.hidden=true;panneau.className="cmp-zone";panneau.lang="fr";panneau.dir="ltr";
+ panneau.innerHTML=`<label for="cmp-personne">Comparer les passages sur</label><select id="cmp-personne">${choix}</select><p class="cmp-note">Choisis une scène, puis touche une référence pour lire ses versets. Les repères proposés résument les différences entre les passages.</p><div class="cmp-total" role="status"></div><div class="cmp-liste"></div>`;
+ zone.before(nav,panneau);
+ const select=panneau.querySelector("select"), [base,compar]=nav.children;
+ select.value="moise";
+ function dessiner(){
+  const cas=episodesProphetes.filter(ep=>ep.ids.includes(select.value));
+  panneau.querySelector(".cmp-total").textContent=cas.length+(cas.length>1?" comparaisons":" comparaison");
+  panneau.querySelector(".cmp-liste").innerHTML=cas.map(carteComparaison).join("");
+ }
+ function afficher(on,id){
+  if(id)select.value=id;
+  if(on&&(id||!panneau.querySelector(".cmp-carte")))dessiner();
+  zone.hidden=liste.hidden=on;panneau.hidden=!on;
+  base.setAttribute("aria-pressed",String(!on));compar.setAttribute("aria-pressed",String(on));
+ }
+ select.onchange=dessiner;
+ base.onclick=()=>afficher(false);
+ compar.onclick=()=>{if(panneau.hidden)afficher(true,courant&&cat.contains(courant)?courant.dataset.t:null)};
+ cat.addEventListener("click",e=>{
+  const raccourci=e.target.closest("[data-comparer]");
+  if(raccourci){afficher(true,raccourci.dataset.comparer);compar.focus({preventScroll:true});remonter(nav,false);return}
+  const b=e.target.closest("[data-plage]");if(!b)return;
+  const [s,a,fin]=b.dataset.plage.split(",").map(Number);
+  const items=Array.from({length:fin-a+1},(_,j)=>({s,v:a+j}));
+  CarteCadre.plein({items,apres:()=>{b.focus({preventScroll:true});marquerLus(zone)}});
+ });
+ cat.addEventListener("toggle",e=>{if(e.target.matches(".thc")&&e.target.open)afficher(false)},true);
+ const raccourci=(id)=>`<button class="cmp-go" type="button" data-comparer="${esc(id)}">Comparer les passages ›</button>`;
+ const observer=new MutationObserver(()=>{
+  zone.querySelectorAll(".rst").forEach(d=>{
+   if(d.querySelector("[data-comparer]"))return;
+   const t=g.t.find(t=>t.ar===d.querySelector(".arx")?.textContent);
+   if(t)d.querySelector("summary").insertAdjacentHTML("afterend",raccourci(t.id));
+  });
+ });
+ observer.observe(zone,{childList:true,subtree:true});
+ liste.querySelectorAll(".thc").forEach(d=>d.querySelector("summary").insertAdjacentHTML("afterend",raccourci(d.dataset.t)));
+}
+
 function nettoyer(){
  requete?.abort();
  if(lecteur.open)lecteur.close();
@@ -197,6 +317,7 @@ fetch("themes/index.json").then(r=>r.json()).then(I=>{
   if(th.open&&courant!==th)ouvrir(th.dataset.t);
   else if(!th.open&&courant===th){fermer();if(th.getBoundingClientRect().top<0)remonter(th,false)}
  },true);
+ const groupeProphetes=I.find(g=>g.g==="Les prophètes");if(groupeProphetes)installerComparaisons(groupeProphetes);
  if(location.hash.length>1)ouvrir(location.hash.slice(1),false);
  resumes();
 });
