@@ -266,6 +266,8 @@ html[data-langue=ar] #tableau #khatm .arx{display:inline}
 </select>
 <small id="aide-rythme" style="display:block;color:var(--mut);margin-bottom:12px" aria-live="polite"></small>
 </div>
+<button type="button" id="dialogues" hidden aria-pressed="true"></button>
+<div class="lg" data-b="dialogues" role="switch"><span>💬 Repères de dialogue <b class="arx">علامات الحوار</b><small>« il dit », « ils t’interrogent » en ambre · « dis » en vert</small></span><i class="sw"></i></div>
 <div class="lg" data-b="frd" role="switch"><span>🇫🇷 Français d'abord <b class="arx">الفرنسية أولًا</b><small>La carte commence par la traduction</small></span><i class="sw"></i></div>
 <h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
 </div>
@@ -501,6 +503,13 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
 (()=>{const P=document.getElementById("rg"),S=document.getElementById("rgScrim"),$=id=>document.getElementById(id);
  const defilement = $("defilement");
  try { defilement.setAttribute("aria-pressed", localStorage.getItem("defilement-adaptatif") === "oui"); } catch {}
+ const dialogues = $("dialogues");
+ try { dialogues.setAttribute("aria-pressed", localStorage.getItem("reperes-dialogue") !== "non"); } catch {}
+ dialogues.onclick = () => {
+   const actif = dialogues.getAttribute("aria-pressed") !== "true";
+   try { localStorage.setItem("reperes-dialogue", actif ? "oui" : "non"); } catch {}
+   dialogues.setAttribute("aria-pressed", String(actif));
+ };
  const rythme = $("rythme");
  function afficherRythme() {
    $("rythmes").hidden = defilement.getAttribute("aria-pressed") !== "true";
