@@ -45,8 +45,10 @@ self.SIGNES = {
   "۬": ["۬", "Tas-hîl : la deuxième hamza se prononce adoucie, entre hamza et alif."],
 };
 self.signesTexte = function (h) {
-  return h.replace(/(^|\s)([ۖ-ۜ۞۩])(?=\s|$)/g, '$1<span class="sg">$2</span>')
-          .replace(/[\u06E2\u06ED]/g, '<span class="sg">$&</span>');
+  // Les petits م (U+06E2, U+06ED) restent DANS le mot, sans balise : une balise au
+  // milieu du mot coupe les liaisons sur Safari (ex. « تقي ا » en 19:13). Ils restent
+  // affichés tels quels et expliqués dans la fiche du mot.
+  return h.replace(/(^|\s)([ۖ-ۜ۞۩])(?=\s|$)/g, '$1<span class="sg">$2</span>');
 };
 self.signesFiche = function (a) {
   const vus = [];
