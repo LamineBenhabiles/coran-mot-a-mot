@@ -8,7 +8,7 @@
 <script src="assets/carte-sourate.js"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
-<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script><script src="assets/fiches-etude.js?v=enseignement-tawba29"></script>
+<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script><script src="assets/fiches-etude.js?v=etude-deux-modes"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
@@ -231,8 +231,6 @@ html[data-langue=ar] #tableau #khatm .arx{display:inline}
 #khatm .anneau{width:22px;height:22px}
 #khatm .compteur-juz{white-space:nowrap}
 
-.fa-ar,html[data-langue=ar] .fa-fr{display:none!important}
-html[data-langue=ar] .fa-ar{display:inline!important}
 .fs .study-menu{display:grid;gap:7px;margin-top:12px}
 .fs .study-menu button{display:flex;align-items:center;text-align:start;gap:12px;width:100%;padding:10px 14px;min-height:46px;background:var(--card);border:1px solid var(--line);border-radius:13px;color:var(--ink);font:600 15px/1.4 system-ui}
 .study-menu svg{width:20px;height:20px;flex:none;color:var(--red)}
@@ -256,8 +254,6 @@ html:has(#study-reader[open]){overflow:hidden}
 #study-reader .study-content small{display:block;color:var(--red);font:600 14px/1.6 system-ui;margin-bottom:12px}
 #study-reader .study-content button{display:block;width:100%;margin-top:18px;color:var(--red);border-color:currentColor;line-height:1.55}
 #study-reader .study-content [lang=ar],#study-reader .repere-ar{font:22px/1.7 Amiri,serif}
-#study-reader .study-content summary{cursor:pointer;font-weight:600}
-#study-reader .study-content details:not([open]) summary::after{content:attr(data-hint);display:block;margin-top:24px;color:var(--red);font:600 15px system-ui}
 #study-reader .study-nav button{flex:1;min-width:0;padding-inline:4px}
 #study-reader .study-nav button:last-child{background:var(--red);color:var(--card);border-color:var(--red)}
 #study-reader button:disabled{opacity:.4;cursor:default}
@@ -519,40 +515,17 @@ const categories=()=>
 // Un toucher sur une sourate : sa fiche s'ouvre dessous. Deux touchers rapides : on entre au verset 1.
 
 // Fiche pédagogique d’Al-Fatiha. Les plages suivent la progression de lecture.
-function ficheFatiha(){
- const duo=(fr,ar)=>`<span class="fa-fr" lang="fr" dir="ltr">${fr}</span><span class="fa-ar" lang="ar" dir="rtl">${ar}</span>`;
- const items=[
- [duo("La louange à Allah, Maître du Jour de la rétribution","الثناء على الله مالك يوم الدين"),duo("On commence au nom d’Allah. On Le loue comme Seigneur des mondes, on rappelle Sa miséricorde et Sa souveraineté au Jour de la rétribution.","نبدأ باسم الله، ونحمده ربّ العالمين، ونذكر رحمته وملكه ليوم الدين."),duo("Que rappelle-t-on d’Allah avant de s’adresser à Lui ?","بماذا نثني على الله قبل أن نخاطبه؟")],
- [duo("L’adoration et la demande d’aide à Allah seul","إفراد الله بالعبادة والاستعانة"),duo("Le mot « إِيَّاكَ » revient deux fois. Nous affirmons que nous adorons Allah seul et que c’est à Lui seul que nous demandons de l’aide.","تتكرر «إيّاك» مرتين، الأولى للعبادة والثانية للاستعانة."),duo("Quelles sont les deux actions associées à « Toi seul » ?","ما الفعلان اللذان يأتيان بعد «إيّاك»؟")],
- [duo("Guide-nous sur le droit chemin","اهدنا الصراط المستقيم"),duo("Nous demandons à Allah de nous guider sur le chemin de ceux qu’Il a comblés de bienfaits, loin de celui de ceux qui ont encouru Sa colère et de ceux qui se sont égarés.","نسأل الله أن يهدينا طريق الذين أنعم عليهم، غير المغضوب عليهم ولا الضالين."),duo("Que demandons-nous et comment le dernier verset précise-t-il ce chemin ?","ماذا نطلب وكيف تصف الآية الأخيرة هذا الصراط؟")]
- ];
- const tabs=[duo("Comprendre","افهم"),duo("Enseignements","الدروس المستفادة"),duo("Mémoriser","تذكّر")];
- const parts=lecture.partiesDe(1);
- const range=(a,b)=>a===b?duo("Verset "+a,"الآية "+a):duo("Versets "+a+"–"+b,"الآيات "+a+"–"+b);
- return `<div class="fa-study">
- <div class="fa-tabs" role="group">${tabs.map((t,i)=>`<button type="button" data-fa-tab="${i}" aria-pressed="${i===1}">${t}</button>`).join("")}</div>
- <section hidden data-fa-panel="0">${self.filSourate?.(1) || `
- <strong>${duo("Al-Fatiha, l’ouverture du Coran","الفاتحة، فاتحة القرآن")}</strong>
- <p>${duo("Comment passe-t-on de la louange à une demande de guidée ?","كيف ننتقل من الثناء إلى طلب الهداية؟")}</p>
- <p>${duo("Aux versets 1 à 4, nous parlons d’Allah. Au verset 5, nous nous adressons directement à Lui. Écoute le mot <bdi lang='ar'>إِيَّاكَ</bdi> (« Toi seul »), répété deux fois.","في الآيات ١ إلى ٤ نثني على الله، وفي الآية ٥ نخاطبه مباشرة. لاحظ تكرار «إيّاك» مرتين.")}</p>
- <p>${duo("Quelle aide demandons-nous ensuite ? Les versets 6 et 7 donnent la réponse. Nous demandons à Allah de nous guider sur le chemin de ceux qu’Il a comblés de bienfaits.","فما العون الذي نطلبه؟ في الآيتين ٦ و٧ نسأل الله الهداية إلى صراط الذين أنعم عليهم.")}</p>
- <div class="fa-key">${duo("Pour retenir l’ordre<br>Nous Te louons → Nous T’adorons et sollicitons Ton aide → Guide-nous","لتذكّر الترتيب<br>نحمدك ← نعبدك ونستعين بك ← اهدنا")}</div>`}</section>
- <section data-fa-panel="1">${self.enseignementsSourate(1)}</section>
- <section hidden data-fa-panel="2"><p>${duo("Réponds de mémoire, puis touche la question pour vérifier.","أجب من ذاكرتك ثم اضغط على السؤال للتحقق.")}</p>
- ${items.map(([title,desc,q],i)=>`<details><summary>${q}</summary><small>${range(...parts[i])}</small><strong>${title}</strong>${desc}</details>`).join("")}
- <details><summary>${duo("Dans quel ordre viennent les trois parties ?","ما ترتيب المقاطع الثلاثة؟")}</summary>${items.map(([t],i)=>`<p>${i+1}. ${t}</p>`).join("")}</details></section></div>`;
-}
 function etudeLibelles(){
- return document.documentElement.dataset.langue==="ar"?["افهم","الدروس المستفادة","تذكّر"]:["Comprendre","Enseignements","Mémoriser"];
+ return document.documentElement.dataset.langue==="ar"?["افهم","الدروس المستفادة"]:["Comprendre","Enseignements"];
 }
 function menuEtude(){
- const icons=["M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4","M6 4h12a1 1 0 0 1 1 1v16l-7-5-7 5V5a1 1 0 0 1 1-1Z"];
+ const icons=["M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"];
  return '<div class="study-menu" dir="'+(document.documentElement.dataset.langue==="ar"?"rtl":"ltr")+'">'+etudeLibelles().map((t,i)=>`<button type="button" data-study="${i}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[i]}"/></svg>${t}</button>`).join("")+'</div>';
 }
 // Réutiliser les fiches bilingues sans déployer leurs panneaux dans la liste.
 function cartesEtude(n,mode,ar){
  const source=document.createElement("template");
- source.innerHTML=n===1?ficheFatiha():self.ficheEtude(n);
+ source.innerHTML=n===1?`<section data-fa-panel="${mode}">${mode===0?self.filSourate(1):self.enseignementsSourate(1)}</section>`:self.ficheEtude(n);
  const panel=source.content.querySelector('[data-fa-panel="'+mode+'"]');
  const cartes=[];
  const boite=()=>document.createElement("div");
@@ -586,18 +559,6 @@ function cartesEtude(n,mode,ar){
      }
    }
    vider();
- }else{
-   for(const el of [...panel.children]){
-     if(el.matches("button.fa-part")){
-       const lire=document.createElement("button");
-       lire.type="button";lire.dataset.faRead=el.dataset.faRead;
-       lire.textContent=ar?"اقرأ المقطع":"Lire le passage";
-       ajouter(...el.childNodes,lire);
-     }else if(el.matches("details")){
-       el.querySelector("summary").dataset.hint=ar?"اضغط لإظهار الإجابة":"Toucher pour voir la réponse";
-       ajouter(el);
-     }else if(el.matches(".fa-key"))ajouter(el);
-   }
  }
  return cartes;
 }
