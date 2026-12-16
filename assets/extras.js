@@ -117,7 +117,8 @@
         document.querySelector("#sheet.open,#classer,#guide-lecture,#sajda,#bravo,#felic")) return;
     const suivant = Number(V) + 1;
     const lien = self.transitionsLecture?.[S]?.[suivant];
-    if (!lien || typeof part !== "number" || part !== NM - 1 ||
+    // Le lecteur garde part et NM dans un bloc privé. Seule la dernière carte porte la fin du verset.
+    if (!lien || !document.querySelector("#ar .end") ||
         !self.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -183,7 +184,7 @@
     if (dialogueLien || e.key !== "ArrowLeft" || !liensActifs() || self.CADRE ||
         self.tesbihLecture || self.dialogueRepere || document.querySelector("#sheet.open,#classer,#guide-lecture")) return;
     const bouton = document.getElementById("next");
-    if (bouton && typeof part === "number" && part < NM - 1) {
+    if (bouton && document.querySelector("#ar .suite")) {
       e.preventDefault();
       e.stopImmediatePropagation();
       bouton.click();
