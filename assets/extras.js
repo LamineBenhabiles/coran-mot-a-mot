@@ -93,7 +93,20 @@
   document.addEventListener("perspective-pret", function () { majLampe(); });
   var S = 0, V = 0;
   // Le lien porte sur deux parties consécutives, jamais sur deux fragments du même verset.
-  const sourceLiens = new URL("transitions.js", document.currentScript.src).href;
+  const liensAr = document.documentElement.dataset.langue === "ar";
+  const sourceLiens = new URL(liensAr ? "transitions.js?v=ouverture2" : "fiches-etude.js?v=ouverture2", document.currentScript.src).href;
+  let reperesFr, ouvertureVue = false;
+  function entreeLecture() {
+    if (!S || !V || !document.body || document.body.classList.contains("dec") || ouvertureVue) return;
+    if (Number(V)!==1) { ouvertureVue=true; return; }
+    if (!liensActifs() || self.CADRE || self!==top || self.dialogueRepere || self.tesbihLecture) return;
+    if (document.querySelector("#guide-lecture[open],dialog[open],#sheet.open,#classer,#sajda,#bravo,#felic")) return;
+    proposerLien(null,null,true);
+  }
+  function programmerEntree(){queueMicrotask(entreeLecture)}
+  document.addEventListener("DOMContentLoaded",programmerEntree);
+  window.addEventListener("hashchange",programmerEntree);
+  document.addEventListener("close",programmerEntree,true);
   const liensActifs = () => {
     try { return localStorage.getItem("transitions-lecture") === "oui"; }
     catch { return false; }
@@ -104,6 +117,7 @@
     const script = document.createElement("script");
     script.dataset.liensLecture = "1";
     script.src = sourceLiens;
+    script.onload = programmerEntree;
     script.onerror = () => script.remove();
     document.head.append(script);
   }
@@ -111,18 +125,21 @@
   window.addEventListener("pageshow", chargerLiens);
   window.addEventListener("storage", chargerLiens);
   let dialogueLien = null, suiteConfirmee = false;
-  function proposerLien(e, bouton) {
-    if (suiteConfirmee || !bouton || bouton.disabled || bouton.classList.contains("fin") ||
+  function proposerLien(e, bouton, debut=false) {
+    if (!debut && (suiteConfirmee || !bouton || bouton.disabled || bouton.classList.contains("fin") ||
         self.CADRE || self.dialogueRepere || self.tesbihLecture || !liensActifs() ||
-        document.querySelector("#sheet.open,#classer,#guide-lecture,#sajda,#bravo,#felic")) return;
-    const suivant = Number(V) + 1;
-    const lien = self.transitionsLecture?.[S]?.[suivant];
+        document.querySelector("#sheet.open,#classer,#guide-lecture[open],#sajda,#bravo,#felic"))) return;
+    const suivant = debut ? 1 : Number(V) + 1;
+    const ar = liensAr;
+    if (!ar && !reperesFr && self.transitionsEtude) reperesFr=self.transitionsEtude(Number(S));
+    const arabe = self.transitionsLecture?.[S]?.[suivant];
+    const lien = ar ? arabe && {titre:arabe[3],blocs:[arabe[1]],fin:arabe[4],numero:arabe[5],total:arabe[6]} : reperesFr?.[suivant];
     // Le lecteur garde part et NM dans un bloc privé. Seule la dernière carte porte la fin du verset.
-    if (!lien || !document.querySelector("#ar .end") ||
+    if (!lien || (!debut && !document.querySelector("#ar .end")) ||
         !self.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
+    if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
     if (dialogueLien) return;
+    if (debut) ouvertureVue=true;
     const point = S + ":" + V;
     const d = dialogueLien = document.createElement("dialog");
     d.id = "transition-lecture";
@@ -132,23 +149,34 @@
       #transition-lecture{width:min(92vw,440px);max-height:85vh;max-height:85dvh;overflow:auto;box-sizing:border-box;padding:24px;border-radius:22px;color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:0 16px 70px #0004;text-align:start}
       #transition-lecture::backdrop{background:#14110c88}
       #transition-lecture header{position:static;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mut);background:none;padding:0}
+      #transition-lecture .precedent{display:block;margin:14px 0 0;color:var(--mut);font-size:.9rem}
+      #transition-lecture [hidden]{display:none!important}
       #transition-lecture h2{font-size:1.3rem;line-height:1.4;margin:16px 0 10px;color:inherit}
       #transition-lecture p{font-size:1.05rem;line-height:1.65;margin:0 0 20px}
       #transition-lecture div{display:flex;flex-wrap:wrap;gap:10px}
       #transition-lecture button{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;min-height:46px;padding:10px 14px;cursor:pointer}
       #transition-lecture button:first-child{flex:auto;background:var(--ink);color:var(--card)}
     </style><header><strong></strong><bdi dir="ltr"></bdi></header>
-    <h2 id="titre-transition"></h2><p id="texte-transition"></p>
+    <small class="precedent" hidden></small><h2 id="titre-transition"></h2><p id="texte-transition"></p>
     <div><button type="button" autofocus></button><button type="button"></button></div>`;
-    const ar = document.documentElement.dataset.langue === "ar";
     d.dir = ar ? "rtl" : "ltr";
     d.lang = ar ? "ar" : "fr";
-    d.querySelector("strong").textContent = ar ? "خيط السورة" : "Fil conducteur";
-    d.querySelector("bdi").textContent = point + " → " + S + ":" + suivant;
-    d.querySelector("h2").textContent = lien[ar ? 3 : 2];
-    d.querySelector("p").textContent = lien[ar ? 1 : 0];
+    d.querySelector("strong").textContent = (ar ? "المقطع " : "Partie ") + lien.numero + "/" + lien.total;
+    d.querySelector("bdi").textContent = S + ":" + suivant + (lien.fin>suivant ? "–"+lien.fin : "");
+    const avant=d.querySelector(".precedent");
+    if(lien.avant){avant.hidden=false;avant.textContent="Tu viens de lire · "+lien.avant}
+    d.querySelector("h2").textContent = lien.titre;
+    const texte=d.querySelector("p");
+    lien.blocs.forEach((bloc,i)=>{
+      const ligne=document.createElement("span");
+      ligne.style.display="block";
+      if(i)ligne.style.marginTop=".65em";
+      ligne.textContent=bloc;
+      texte.append(ligne);
+    });
     const [continuer,retour] = d.querySelectorAll("button");
-    continuer.textContent = (ar ? "متابعة إلى الآية " : "Continuer au verset ") + suivant;
+    continuer.textContent = debut ? (ar ? "ابدأ بالآية ١" : "Lire le verset 1") : (ar ? "متابعة إلى الآية " : "Continuer au verset ") + suivant;
+    retour.hidden=debut;
     retour.textContent = ar ? "رجوع" : "Retour";
     const signal = () => document.dispatchEvent(new Event("transition-lecture-change"));
     function fermer(avancer) {
@@ -157,7 +185,7 @@
       d.close();
       d.remove();
       signal();
-      if (avancer && point === S + ":" + V) {
+      if (!debut && avancer && point === S + ":" + V) {
         suiteConfirmee = true;
         try { bouton.click(); } finally { suiteConfirmee = false; }
       }
@@ -287,7 +315,7 @@
   }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { sajda(); rahman(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { sajda(); rahman(); if(!ouvertureVue) programmerEntree(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
   // grille « Aller au verset » : cases argentées pour ces versets
