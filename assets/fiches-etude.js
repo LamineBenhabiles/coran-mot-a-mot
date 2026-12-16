@@ -1723,7 +1723,4346 @@ function introductionFil(n,ar){
  const extrait=k=>`<p>${esc(ctx[(ar?2:0)+(k===0?0:1)])}</p><button type="button" class="fa-review" data-fa-read="${p[k]}"><bdi dir="ltr">${n}:${p[k]}</bdi> · <bdi lang="ar">${esc(p[k+1])}</bdi>${ar?"":"<br>"+esc(p[k+2])}</button>`;
  return `<strong>${esc(head[ar?3:0])}</strong>${head[ar?4:1].split("\n").map(t=>"<p>"+esc(t)+"</p>").join("")}<div class="fa-key"><strong>${ar?"آيتان للتأمّل":"Deux passages à mettre en regard"}</strong>${extrait(0)}${extrait(3)}</div>`;
 }
+// Parcours français alignés sur les débuts de passages de Découverte.
+// Mots issus des versets du site, avec leur racine et une note de sens en contexte.
+const parcoursFr={
+ 1: {
+  "idee": "Avant de demander notre chemin, nous reconnaissons à qui nous pouvons le demander.",
+  "contexte": null,
+  "etapes": [
+   1,
+   5,
+   6
+  ],
+  "liens": {
+   "1": "La miséricorde ouvre la prière. Le rappel du Jugement donne du poids aux choix que nous allons faire.",
+   "5": "Après avoir parlé d’Allah, nous Lui parlons directement. Deux fois, « Toi seul » unit l’adoration et la demande d’aide.",
+   "6": "L’aide demandée prend la forme d’un chemin. Pour comprendre où il mène, regardons les personnes qu’Allah a comblées."
+  },
+  "mots": [
+   [
+    2,
+    "ٱلْحَمْدُ",
+    "ح م د",
+    "Louange, reconnaître ce qui rend Allah digne d’être loué."
+   ],
+   [
+    5,
+    "نَسْتَعِينُ",
+    "ع و ن",
+    "Aide, demandée à Celui que nous adorons."
+   ],
+   [
+    6,
+    "ٱهْدِنَا",
+    "ه د ي",
+    "Guide-nous, une demande au pluriel qui inclut les autres."
+   ]
+  ],
+  "lecon": 1
+ },
+ 3: {
+  "scenes": {
+   "33": "La mère de Maryam consacre son enfant à Allah. Zakariya, chargé de veiller sur Maryam, découvre auprès d’elle une nourriture dont il ignore la provenance.",
+   "42": "Les anges annoncent à Maryam un fils nommé Issa. Elle s’étonne, car aucun homme ne l’a touchée.",
+   "152": "Au moment où la victoire semble acquise, les croyants se divisent. Certains veulent le butin et quittent leur position. La peur et la tristesse suivent."
+  },
+  "idee": "La confiance qui pousse Zakariya à prier quand tout semble impossible aide les croyants à se relever après Ouhoud.",
+  "contexte": [
+   153,
+   4561,
+   "À Ouhoud, les rangs se dispersent alors que le Prophète appelle les siens. C’est après ce revers qu’il reçoit l’ordre de leur pardonner et de les consulter encore."
+  ],
+  "etapes": [
+   1,
+   33,
+   64,
+   121,
+   176
+  ],
+  "liens": {
+   "1": "La prière du verset 8 donne un exemple de cette humilité. Ceux qui savent demandent encore à être guidés.",
+   "10": "Ce qui vaut pour la connaissance vaut pour le pouvoir. Celui qui le possède aujourd’hui peut le perdre demain.",
+   "33": "Au sanctuaire, Zakariya voit Maryam recevoir sa subsistance. Il ose alors demander à Allah un enfant malgré son âge.",
+   "42": "Après Yahya, une naissance plus surprenante encore. Allah crée Issa sans père et rappelle qu’Il a créé Adam sans parents.",
+   "64": "Le débat sur Issa débouche sur un terrain commun. Ibrahim adorait Allah seul, avant les divisions ultérieures.",
+   "102": "La corde que tous doivent saisir représente le lien qui a réconcilié d’anciens ennemis. Le lâcher, ce serait se diviser à nouveau.",
+   "121": "Cette unité va être éprouvée. Le souvenir de Badr rappelle aux croyants inquiets que leur faiblesse ne les avait pas privés du secours d’Allah.",
+   "130": "Le passage des blessures au pardon commence par un geste difficile, maîtriser sa colère quand on pourrait riposter.",
+   "152": "Après leur désaccord et leur désobéissance, le Prophète est invité à pardonner aux siens et à les consulter encore.",
+   "176": "La défaite ne donne pas le dernier mot aux adversaires. Le résultat définitif d’une vie apparaît au Jugement.",
+   "190": "Devant l’alternance des nuits et des jours, les croyants comprennent que la création a un but. Leur méditation devient prière et Allah leur répond."
+  },
+  "mots": [
+   [
+    8,
+    "تُزِغْ",
+    "ز ي غ",
+    "Dévier, le risque de perdre une orientation déjà reçue."
+   ],
+   [
+    103,
+    "بِحَبْلِ",
+    "ح ب ل",
+    "Corde, ce qui tient ensemble des gens autrefois ennemis."
+   ],
+   [
+    159,
+    "وَشَاوِرْهُمْ",
+    "ش و ر",
+    "Consulter, rendre la parole au groupe après son erreur."
+   ]
+  ],
+  "lecon": 3
+ },
+ 4: {
+  "idee": "La justice commence quand le droit d’une autre personne dépend de nous, même si notre intérêt nous pousse à le négliger.",
+  "contexte": [
+   127,
+   4600,
+   "Un tuteur pouvait vouloir épouser une orpheline pour garder la main sur leurs biens communs. Le rappel de ses droits vise aussi ce conflit d’intérêts."
+  ],
+  "etapes": [
+   1,
+   29,
+   71,
+   105,
+   153
+  ],
+  "liens": {
+   "1": "Une origine humaine commune précède les règles de partage. La vulnérabilité d’un enfant ne permet pas au tuteur de prendre sa part.",
+   "15": "Comme les biens de l’orphelin, ce qui revient à l’épouse ne peut être repris sous pression.",
+   "29": "Du couple, le cercle s’élargit aux parents, aux voisins et au voyageur. La proximité crée aussi des devoirs.",
+   "43": "Les obligations envers les autres s’accompagnent d’un rendez-vous avec Allah. Même sans eau, une purification reste possible.",
+   "58": "À la purification du corps répond une exigence de probité. Rendre un dépôt et juger demandent la même loyauté.",
+   "71": "La justice conduit à entendre ceux qui appellent au secours. Même en danger, la prière se poursuit sous une forme adaptée.",
+   "105": "Défendre les faibles ne justifie jamais de couvrir une trahison. Une conversation secrète peut au contraire servir à réconcilier.",
+   "127": "La question revient au foyer. Lorsqu’un couple craint la rupture, un accord est possible sans laisser une épouse dans l’incertitude.",
+   "135": "Le témoin ne peut favoriser ni un proche ni une personne fortunée ou pauvre. Le droit de chacun passe avant les affinités.",
+   "153": "Le devoir de témoigner éclaire la suite. À propos d’Issa, la sourate distingue une affirmation assurée de ce que ses auteurs savent réellement.",
+   "163": "Le rappel des messagers situe Issa parmi eux. La dernière question d’héritage ramène cette fidélité à Allah au partage familial."
+  },
+  "mots": [
+   [
+    2,
+    "ٱلْيَتَـٰمَىٰٓ",
+    "ي ت م",
+    "Orphelins, ici propriétaires de biens confiés à des adultes."
+   ],
+   [
+    58,
+    "ٱلْأَمَـٰنَـٰتِ",
+    "أ م ن",
+    "Dépôts, ce dont on répond devant autrui."
+   ],
+   [
+    135,
+    "بِٱلْقِسْطِ",
+    "ق س ط",
+    "Équité, jusque dans un témoignage défavorable aux siens."
+   ]
+  ],
+  "lecon": 3
+ },
+ 5: {
+  "scenes": {
+   "12": "Après avoir rappelé les engagements des communautés qui ont reçu le Livre, le récit montre Moussa appelant les siens à entrer en Terre sainte.",
+   "109": "Les disciples voudraient manger de la table venue du ciel, apaiser leurs cœurs et témoigner de ce miracle. Issa demande qu’elle soit une fête et un signe."
+  },
+  "idee": "Tenir parole envers Allah se vérifie quand la peur, la haine ou l’intérêt rendent l’obéissance difficile.",
+  "contexte": [
+   1,
+   0,
+   "L’appel à tenir ses engagements ouvre la sourate. La peur du peuple de Moussa puis la demande des disciples d’Issa montrent ce que cette parole exige."
+  ],
+  "etapes": [
+   1,
+   12,
+   41,
+   87,
+   109
+  ],
+  "liens": {
+   "1": "Un premier exemple touche les adversaires. Avoir été empêché d’accéder au sanctuaire ne donne pas le droit de se venger.",
+   "6": "L’eau prépare à la prière. Mais une fois devant un adversaire, c’est le refus de l’injustice qui manifeste la fidélité à Allah.",
+   "12": "La peur révèle la fragilité de l’engagement. « Nous restons ici », répond le peuple à Moussa en refusant d’entrer en Terre sainte. L’errance durera quarante ans.",
+   "27": "Après la peur, la jalousie. Le meurtrier doit apprendre d’un corbeau comment ensevelir son frère. La sourate rappelle alors le prix d’une vie sauvée.",
+   "41": "Après la violence entre frères vient la question du jugement. Les révélations reçues obligent à juger avec justice, même quand la décision déplaît.",
+   "51": "Comment rester fidèle à ce qui a été reçu quand des alliés le tournent en dérision ? Le texte invite à choisir ses appuis avec discernement.",
+   "67": "Face aux moqueries, le Messager doit transmettre. La nourriture dont Issa et Maryam avaient besoin rappelle leur condition humaine.",
+   "87": "La fidélité se traduit aussi à table. On ne s’interdit pas arbitrairement le licite. Un serment délibéré rompu demande réparation.",
+   "109": "Le peuple de Moussa avait reculé par peur. Les disciples d’Issa, eux, réclament un signe. Allah les avertit que renier la foi après avoir reçu la table les exposerait à un châtiment exceptionnel."
+  },
+  "mots": [
+   [
+    1,
+    "بِٱلْعُقُودِ",
+    "ع ق د",
+    "Engagements, des liens qu’on accepte d’honorer."
+   ],
+   [
+    8,
+    "ٱعْدِلُوا۟",
+    "ع د ل",
+    "Justice, même envers celui qu’on déteste."
+   ],
+   [
+    114,
+    "عِيدًۭا",
+    "ع و د",
+    "Fête, un signe dont les générations pourront se souvenir."
+   ]
+  ],
+  "lecon": 4
+ },
+ 6: {
+  "idee": "Reconnaître Allah comme Créateur conduit Ibrahim à L’adorer seul et interdit d’inventer en Son nom des règles sur Ses dons.",
+  "contexte": null,
+  "etapes": [
+   1,
+   74,
+   111,
+   151
+  ],
+  "liens": {
+   "1": "Les ténèbres et la lumière ont le même Créateur. Comment mettre sur le même plan Celui qui crée et ce qui est créé ? Rien de créé ne Lui est égal.",
+   "12": "Puisque tout Lui appartient, le texte précise comment Il traite les créatures. Il S’est prescrit la miséricorde et les rassemblera.",
+   "33": "Ce rassemblement concerne même les animaux. L’être humain n’est pas la seule créature dont Allah prend soin.",
+   "59": "De peuples entiers, le regard descend jusqu’à une seule feuille. Rien de ce qui nous échappe ne Lui échappe.",
+   "74": "Ibrahim examine à son tour ce qu’il voit. Chaque astre disparaît. Il se tourne donc vers Celui qui les a tous créés.",
+   "91": "De l’astre qui se couche à l’aube qui se lève, les phénomènes observés deviennent des signes du Créateur.",
+   "111": "Les signes ne forcent personne à croire. La poitrine serrée comme en altitude rend sensible la difficulté intérieure d’accueillir la vérité.",
+   "136": "Ce refus a des effets concrets. Des hommes répartissent les récoltes entre Allah et des idoles, puis attribuent leurs propres interdits à Allah.",
+   "151": "Aux interdits inventés succèdent des obligations précises. Préserver la vie, les biens des orphelins et la justesse des mesures trace un seul chemin.",
+   "158": "Ibrahim revient à la fin. Le choix qu’il avait fait devant les astres engage maintenant la prière, la vie et la mort du croyant."
+  },
+  "mots": [
+   [
+    76,
+    "أَفَلَ",
+    "أ ف ل",
+    "Disparaître à l’horizon, la limite d’un astre pris pour guide."
+   ],
+   [
+    95,
+    "فَالِقُ",
+    "ف ل ق",
+    "Fendre, ouvrir la graine pour laisser surgir la vie."
+   ],
+   [
+    162,
+    "وَنُسُكِى",
+    "ن س ك",
+    "Rite, ici consacré à Allah comme toute la vie."
+   ]
+  ],
+  "lecon": 3
+ },
+ 7: {
+  "idee": "D’Adam aux cités disparues, la différence décisive se voit dans la manière de réagir lorsqu’Allah rappelle une faute.",
+  "contexte": null,
+  "etapes": [
+   1,
+   54,
+   103,
+   157,
+   189
+  ],
+  "liens": {
+   "1": "La balance donne du poids aux choix humains. L’histoire d’Adam va montrer comment ces choix se forment.",
+   "11": "Iblis justifie son refus par sa prétendue supériorité. Adam et son épouse reconnaissent au contraire avoir été injustes envers eux-mêmes.",
+   "26": "Après la nudité découverte au jardin, le vêtement protège le corps. La conscience d’Allah protège aussi des pièges qui ont surpris Adam.",
+   "37": "Les conséquences apparaissent dans le dialogue entre les groupes. Depuis les hauteurs, des hommes reconnaissent les uns et les autres à leurs signes.",
+   "54": "Comment imaginer ce retour à la vie ? Le vent porte l’eau vers un sol mort qui produit à nouveau des fruits.",
+   "59": "À la terre qui reçoit la pluie répond un peuple qui reçoit un avertissement. Ceux qui croient Nouh embarquent et sont sauvés.",
+   "65": "Les ‘Ad succèdent au peuple de Nouh. Leur force devait les rendre reconnaissants. Ils s’en servent pour contester Houd.",
+   "73": "Après la force des ‘Ad, les demeures taillées dans la roche des Thamoud. Elles ne les protègent pas après qu’ils tuent la chamelle.",
+   "80": "Cette fois, le peuple veut expulser ceux qui cherchent à rester purs. Allah sauve Lout et les siens, sauf son épouse.",
+   "85": "À Madyan, le refus du message se lit sur la balance du marchand. Donner moins que le poids dû lèse les autres.",
+   "94": "Ces histoires permettent de relire la prospérité. Une période facile après la détresse peut encore être une épreuve.",
+   "103": "Chez Pharaon, le refus vient du pouvoir. Les magiciens reconnaissent pourtant le signe de Moussa et se prosternent malgré les menaces.",
+   "138": "Même ceux qui ont traversé la mer peuvent s’égarer. Pendant l’absence de Moussa, ils prennent un veau pour objet d’adoration.",
+   "157": "L’épreuve revient sous une autre forme. Quand les poissons abondent le jour du sabbat, respecter l’interdit devient coûteux.",
+   "172": "Le récit d’un peuple s’élargit à toute l’humanité. Le témoignage rendu à Allah empêche de rejeter toute la responsabilité sur ses ancêtres.",
+   "189": "La sourate revient à l’écoute demandée au début. Face aux suggestions du mal, chercher refuge auprès d’Allah permet de retrouver son discernement."
+  },
+  "mots": [
+   [
+    8,
+    "وَٱلْوَزْنُ",
+    "و ز ن",
+    "Pesée, ce qui donne leur vraie valeur aux actes."
+   ],
+   [
+    26,
+    "لِبَاسًۭا",
+    "ل ب س",
+    "Vêtement, protection du corps et image de la conscience morale."
+   ],
+   [
+    204,
+    "وَأَنصِتُوا۟",
+    "ن ص ت",
+    "Faire silence pour laisser place à l’écoute."
+   ]
+  ],
+  "lecon": 2
+ },
+ 8: {
+  "idee": "À Badr, le partage du butin oblige les croyants à reconnaître d’où vient la victoire et à préserver leurs liens.",
+  "contexte": [
+   1,
+   0,
+   "Les croyants interrogent le Prophète sur le butin. Avant d’en détailler la répartition, la sourate revient sur leur désaccord et sur la rencontre de Badr."
+  ],
+  "etapes": [
+   1,
+   20,
+   55
+  ],
+  "liens": {
+   "1": "Avant de dire qui recevra quoi, la sourate demande de réparer les relations que le partage menace.",
+   "5": "Pour comprendre cette priorité, retour au moment où certains craignaient la rencontre. Ils ont eux-mêmes eu besoin de secours.",
+   "20": "Puisque le secours a été reçu, écouter engage à répondre. Une parole entendue sans effet sur la conduite perd son utilité.",
+   "30": "La protection à Badr rappelle une délivrance antérieure. Les adversaires voulaient retenir, tuer ou expulser le Messager. Leur projet a échoué.",
+   "41": "Le récit revient alors au butin. Une part est destinée notamment aux orphelins, aux pauvres et aux voyageurs.",
+   "55": "Même dans le conflit, la loyauté compte. Une rupture doit être annoncée clairement et une offre de paix accueillie.",
+   "67": "Après le sort des captifs, la sourate montre une autre conséquence du déplacement. Ceux qui ont accueilli les émigrés sont devenus leurs soutiens."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْأَنفَالِ",
+    "ن ف ل",
+    "Butin, ce dont l’attribution suscite une dispute."
+   ],
+   [
+    1,
+    "وَأَصْلِحُوا۟",
+    "ص ل ح",
+    "Réparer, ici rétablir les liens entre les personnes."
+   ],
+   [
+    61,
+    "لِلسَّلْمِ",
+    "س ل م",
+    "Paix, une ouverture à laquelle répondre."
+   ]
+  ],
+  "lecon": 2
+ },
+ 9: {
+  "scenes": {
+   "25": "Juste avant ce récit, les croyants sont avertis que leurs biens et leurs proches peuvent les retenir. À Hounayn, l’épreuve vient au contraire d’un excès de confiance."
+  },
+  "idee": "Quand la sécurité, le confort ou le prestige sont en jeu, les actes révèlent la sincérité des engagements et le repentir reste possible.",
+  "contexte": [
+   40,
+   4663,
+   "Dans la grotte, Abou Bakr craint que leurs poursuivants ne les aperçoivent. Le Prophète le rassure en lui rappelant la présence d’Allah."
+  ],
+  "etapes": [
+   1,
+   38,
+   73,
+   111
+  ],
+  "liens": {
+   "1": "Le texte distingue les groupes qui ont rompu leurs pactes de ceux qui les ont respectés. Pour ces derniers, la parole donnée tient jusqu’au terme prévu.",
+   "17": "Après la fidélité aux traités, la fidélité dans le culte. Donner à boire aux pèlerins ne dispense pas de s’engager quand cela coûte.",
+   "25": "À Hounayn, les croyants se croient forts parce qu’ils sont nombreux. Ils fuient pourtant, puis Allah leur rend la quiétude. Leur nombre ne garantissait rien.",
+   "38": "La grotte renverse la scène de Hounayn. Avec un seul compagnon, le Prophète garde confiance. La multitude n’avait pas suffi, la solitude apparente n’empêche pas le secours.",
+   "60": "Certains critiquent la distribution selon ce qu’ils reçoivent. Le verset 60 recentre la décision sur huit catégories de bénéficiaires.",
+   "73": "Comme pour les dons, le geste visible peut tromper. Certains restent par confort, d’autres pleurent de ne pouvoir partir faute de moyens.",
+   "100": "Même un édifice religieux peut diviser. Bâtir au bord d’une falaise qui s’effondre représente la fragilité d’un projet fondé sur la tromperie.",
+   "111": "À l’inverse des faux prétextes, les trois hommes affrontent leur faute. La terre semble se resserrer autour d’eux, image de leur détresse. Allah accueille leur repentir."
+  },
+  "mots": [
+   [
+    26,
+    "سَكِينَتَهُۥ",
+    "س ك ن",
+    "Quiétude, le calme rendu après la panique."
+   ],
+   [
+    118,
+    "ضَاقَتْ",
+    "ض ي ق",
+    "Étroitesse, l’angoisse qui rend le monde trop petit."
+   ],
+   [
+    118,
+    "تَابَ",
+    "ت و ب",
+    "Revenir, le retour du croyant rendu possible par l’accueil d’Allah."
+   ]
+  ],
+  "lecon": 5
+ },
+ 10: {
+  "idee": "La confiance véritable se reconnaît à terre, quand le danger qui nous faisait prier en mer est passé.",
+  "contexte": null,
+  "etapes": [
+   1,
+   31,
+   71,
+   94
+  ],
+  "liens": {
+   "1": "Le calcul des années repose sur des cycles visibles. Ce même Créateur annonce le retour que certains jugent impossible.",
+   "11": "En mer, ceux qui doutaient se tournent vers Allah seul. Sauvés, ils oublient leur promesse.",
+   "31": "Ils reconnaissent pourtant Celui qui les nourrit. La question devient alors celle de la cohérence de leur conduite.",
+   "57": "Le Livre contesté propose un remède à cette contradiction en soignant les doutes du cœur.",
+   "71": "Nouh illustre cette assurance. Malgré l’hostilité des siens, il continue à les avertir sans attendre de salaire.",
+   "75": "Pharaon attend de se noyer pour déclarer sa foi. La question du moment où l’on croit devient décisive.",
+   "94": "Le peuple de Younous, lui, croit à temps. Le châtiment est écarté et sa vie se poursuit."
+  },
+  "mots": [
+   [
+    22,
+    "دَعَوُا۟",
+    "د ع و",
+    "Invoquer, ici sans autre recours."
+   ],
+   [
+    57,
+    "وَشِفَآءٌۭ",
+    "ش ف ي",
+    "Guérison, qui touche ici les cœurs."
+   ],
+   [
+    98,
+    "كَشَفْنَا",
+    "ك ش ف",
+    "Lever, écarter un châtiment qui menaçait."
+   ]
+  ],
+  "lecon": 1
+ },
+ 11: {
+  "idee": "Rester droit comme Allah le demande, c’est continuer à faire le bien même quand ses proches ou tout un peuple refusent de suivre.",
+  "contexte": null,
+  "etapes": [
+   1,
+   25,
+   69,
+   84,
+   100
+  ],
+  "liens": {
+   "1": "Le contraste entre ceux qui voient et ceux qui restent aveugles évoque deux manières de recevoir le même avertissement.",
+   "25": "Le fils de Nouh voit la montée des eaux mais se fie à une montagne. Même son père ne peut le sauver.",
+   "50": "Après la montagne, une autre fausse sécurité apparaît, la puissance des ‘Ad. Houd s’en remet au Seigneur qui les gouverne.",
+   "61": "Les Thamoud réclament un signe puis tuent la chamelle. Le délai de trois jours rend l’avertissement imminent.",
+   "69": "Les messagers venus annoncer le jugement du peuple de Lout rassurent d’abord Ibrahim et annoncent la naissance d’Ishaq.",
+   "77": "Les mêmes visiteurs arrivent chez Lout. Celui qui voulait protéger ses hôtes apprend qu’ils sont venus le sauver.",
+   "84": "À Madyan, la droiture demandée prend une mesure concrète. Chouayb refuse de pratiquer lui-même ce qu’il interdit aux autres.",
+   "96": "Après les intérêts marchands, l’autorité politique égare aussi. Pharaon entraîne son peuple jusque dans le Feu.",
+   "100": "Ces récits soutiennent le cœur du Prophète. Tenir bon passe désormais par la prière et les bonnes actions qui effacent les mauvaises."
+  },
+  "mots": [
+   [
+    43,
+    "يَعْصِمُنِى",
+    "ع ص م",
+    "Protéger, ce que la montagne ne peut faire."
+   ],
+   [
+    88,
+    "ٱلْإِصْلَـٰحَ",
+    "ص ل ح",
+    "Réformer, dans la mesure de ses capacités."
+   ],
+   [
+    112,
+    "فَٱسْتَقِمْ",
+    "ق و م",
+    "Rester droit, maintenir une conduite dans la durée."
+   ]
+  ],
+  "lecon": 1
+ },
+ 12: {
+  "scenes": {
+   "7": "Les frères de Youssouf le jettent dans un puits et présentent à leur père une chemise tachée de faux sang. Une caravane recueille l’enfant et l’emmène en Égypte.",
+   "21": "La femme qui cherche à séduire Youssouf le poursuit vers la porte. Devant son mari, elle accuse Youssouf d’avoir voulu lui faire du mal.",
+   "43": "Le roi voit sept vaches maigres dévorer sept vaches grasses. Youssouf annonce sept années de récoltes suivies de sept années de disette."
+  },
+  "idee": "Ce que Youssouf ne comprend pas au fond du puits prend sens quand il peut enfin retrouver ses frères et leur pardonner.",
+  "contexte": [
+   4,
+   0,
+   "Youssouf confie un rêve à son père. Garde en mémoire le nombre d’étoiles et les deux autres astres. La scène finale éclairera la première."
+  ],
+  "etapes": [
+   1,
+   21,
+   36,
+   58,
+   83
+  ],
+  "liens": {
+   "1": "Ya‘qoub comprend que le rêve annonce un avenir particulier. Il craint surtout la réaction des frères.",
+   "7": "Leur jalousie les conduit à éloigner Youssouf. La chemise censée prouver sa mort cache en réalité leur mensonge.",
+   "21": "En Égypte, une autre chemise révèle cette fois la vérité. Déchirée par derrière, elle indique que Youssouf cherchait à fuir.",
+   "36": "Malgré cet indice, il est emprisonné. Ses compagnons lui font confiance, ce qui lui permet de parler d’Allah avant d’expliquer leurs rêves.",
+   "43": "L’un des anciens détenus se souvient de lui. Youssouf traduit le rêve du roi en un plan pour traverser la famine.",
+   "58": "La famine fait venir ses frères. Ils dépendent maintenant de celui qu’ils avaient abandonné, sans le reconnaître.",
+   "83": "La disparition du second fils ravive le premier chagrin. Ya‘qoub garde espoir et Youssouf choisit de pardonner.",
+   "99": "Les onze étoiles, le soleil et la lune prennent sens quand sa famille réunie s’incline devant lui.",
+   "102": "La fin invite à relire tout le parcours. Le puits et la prison étaient des impasses apparentes dont Allah a fait des étapes."
+  },
+  "mots": [
+   [
+    5,
+    "كَيْدًا",
+    "ك ي د",
+    "Ruse, projet qu’on prépare à l’insu d’autrui."
+   ],
+   [
+    18,
+    "فَصَبْرٌۭ",
+    "ص ب ر",
+    "Patience, ici sans vengeance ni désespoir."
+   ],
+   [
+    92,
+    "تَثْرِيبَ",
+    "ث ر ب",
+    "Reproche, auquel Youssouf renonce malgré son pouvoir."
+   ]
+  ],
+  "lecon": 2
+ },
+ 13: {
+  "idee": "Comme l’eau utile qui demeure après la disparition de l’écume, la vérité se reconnaît à ce qui reste et porte du fruit.",
+  "contexte": null,
+  "etapes": [
+   1,
+   5,
+   19
+  ],
+  "liens": {
+   "1": "Une même pluie nourrit des fruits différents. De même, les hommes ne répondent pas tous de la même façon au rappel.",
+   "5": "L’écume occupe la surface du torrent, puis disparaît. L’eau qui profite aux gens reste, comme la vérité face au faux.",
+   "19": "Ce qui reste se voit dans les liens entretenus, les promesses tenues et le mal repoussé par le bien.",
+   "30": "À ceux qui réclament encore un miracle, la fin rappelle que le Messager transmet et qu’Allah juge de la réponse."
+  },
+  "mots": [
+   [
+    17,
+    "زَبَدًۭا",
+    "ز ب د",
+    "Écume, ce qui attire le regard puis disparaît."
+   ],
+   [
+    17,
+    "فَيَمْكُثُ",
+    "م ك ث",
+    "Demeurer, rester utile une fois l’agitation passée."
+   ],
+   [
+    28,
+    "بِذِكْرِ",
+    "ذ ك ر",
+    "Rappel, présence d’Allah à l’esprit."
+   ]
+  ],
+  "lecon": 1
+ },
+ 14: {
+  "idee": "La gratitude donne des racines à la foi et la fait fructifier jusque dans la vie de ceux qui viennent après nous.",
+  "contexte": null,
+  "etapes": [
+   1,
+   9,
+   24
+  ],
+  "liens": {
+   "1": "La lumière représente une direction devenue visible pour qui ne savait plus où aller.",
+   "5": "Moussa rend cette image concrète en rappelant le passage de l’oppression à la liberté.",
+   "9": "Certains refusent pourtant qu’un homme comme eux les guide. Les messagers répondent qu’ils dépendent eux aussi d’Allah.",
+   "22": "Au Jugement, Satan reconnaît avoir seulement invité. Ceux qui l’ont suivi découvrent la part de leur propre décision.",
+   "24": "À l’invitation trompeuse s’oppose la parole vraie. Comme un arbre bien enraciné, elle produit régulièrement des actes utiles.",
+   "35": "Dans une vallée sans culture, Ibrahim demande des fruits pour sa famille et surtout des descendants fidèles à la prière.",
+   "42": "La demande de pardon d’Ibrahim prépare la scène du Jugement. Le délai accordé aux injustes ne signifie pas que leurs actes sont oubliés."
+  },
+  "mots": [
+   [
+    7,
+    "شَكَرْتُمْ",
+    "ش ك ر",
+    "Gratitude, reconnaître de qui vient le bien."
+   ],
+   [
+    24,
+    "أَصْلُهَا",
+    "أ ص ل",
+    "Racine, appui invisible qui fait tenir l’arbre."
+   ],
+   [
+    40,
+    "ذُرِّيَّتِى",
+    "ذ ر ر",
+    "Descendance, ceux que la prière embrasse au-delà de soi."
+   ]
+  ],
+  "lecon": 1
+ },
+ 15: {
+  "idee": "Quand les moqueries pèsent au Prophète, Allah lui rappelle qu’Il veille sur le message et lui indique comment tenir bon.",
+  "contexte": null,
+  "etapes": [
+   1,
+   26,
+   51
+  ],
+  "liens": {
+   "1": "Ceux qui se moquent réclament des anges. La conservation du Rappel ne dépend pourtant pas de leur approbation.",
+   "16": "La protection du Livre se prolonge par le regard sur le ciel et l’eau dont personne ne maîtrise les réserves.",
+   "26": "Après les ressources offertes à l’homme vient son origine. Iblis réduit Adam à sa matière et refuse l’ordre d’Allah.",
+   "45": "À l’hostilité d’Iblis répond une scène de paix. Au Paradis, même le ressentiment a disparu des cœurs.",
+   "51": "Miséricorde et jugement vont se croiser chez les mêmes visiteurs. Chez Ibrahim, ils annoncent une naissance malgré son âge.",
+   "61": "Chez Lout, leur venue signifie le départ des siens avant la destruction de la cité.",
+   "78": "Les maisons creusées dans le roc n’ont pas davantage protégé les habitants d’Al-Hijr.",
+   "85": "Après ces refus, le texte revient à la peine du Prophète. La louange et la prosternation lui donnent une réponse aux moqueries."
+  },
+  "mots": [
+   [
+    9,
+    "لَحَـٰفِظُونَ",
+    "ح ف ظ",
+    "Préserver, ici le Rappel lui-même."
+   ],
+   [
+    56,
+    "يَقْنَطُ",
+    "ق ن ط",
+    "Désespérer, perdre de vue la miséricorde."
+   ],
+   [
+    97,
+    "يَضِيقُ",
+    "ض ي ق",
+    "Se serrer, image de la peine ressentie."
+   ]
+  ],
+  "lecon": 1
+ },
+ 16: {
+  "idee": "Reconnaître les dons d’Allah change la manière de recevoir un enfant, de tenir parole et de répondre à un adversaire.",
+  "contexte": null,
+  "etapes": [
+   1,
+   22,
+   63,
+   90
+  ],
+  "liens": {
+   "1": "Du lait au transport, un seul animal rend de multiples services. Compter ces dons dépasse nos capacités.",
+   "22": "Les dons sont visibles, mais le message qui en révèle la source est accueilli comme un bien ou écarté comme une vieille histoire.",
+   "41": "Certains quittent leur maison pour leur foi. Même les ombres qui s’inclinent illustrent la soumission de la création.",
+   "51": "Quelle contradiction de prêter à Allah des filles quand on accueille soi-même leur naissance avec honte ! La sourate condamne ce jugement.",
+   "63": "Le lait et le miel ramènent aux dons reçus sans les avoir fabriqués nous-mêmes. L’abeille suit l’inspiration de son Seigneur.",
+   "84": "Ces dons engagent la responsabilité. Chaque peuple sera confronté au témoignage de son messager.",
+   "90": "Défaire son fil après l’avoir solidement tissé, c’est détruire par un serment trompeur la confiance patiemment construite.",
+   "101": "La parole arrachée sous contrainte est distinguée du reniement choisi. Allah connaît la conviction du cœur.",
+   "112": "La faim et la peur enveloppent la cité comme un vêtement. Elle mesure alors la valeur de la sécurité perdue.",
+   "120": "À l’ingratitude de la cité répond la reconnaissance d’Ibrahim. Inviter à sa voie demande de parler avec sagesse."
+  },
+  "mots": [
+   [
+    18,
+    "نِعْمَةَ",
+    "ن ع م",
+    "Bienfait, dont le compte nous échappe."
+   ],
+   [
+    68,
+    "وَأَوْحَىٰ",
+    "و ح ي",
+    "Inspirer, ici guider l’abeille dans son activité."
+   ],
+   [
+    92,
+    "نَقَضَتْ",
+    "ن ق ض",
+    "Défaire, annuler soi-même un travail accompli."
+   ]
+  ],
+  "lecon": 1
+ },
+ 17: {
+  "idee": "Le voyage nocturne ouvre une sourate où la dignité donnée à l’être humain l’oblige à répondre de ses propres actes.",
+  "contexte": null,
+  "etapes": [
+   1,
+   22,
+   40,
+   78
+  ],
+  "liens": {
+   "1": "Après le voyage du serviteur d’Allah, le Livre donné à Moussa rappelle qu’un peuple répond de ce qu’il en fait.",
+   "9": "De l’histoire collective, le regard passe à chacun. Le livre ouvert rend visibles des actes qu’on ne peut attribuer au voisin.",
+   "22": "Le premier lieu de cette responsabilité est la maison. Abaisser l’aile devant ses parents âgés signifie les traiter avec douceur.",
+   "40": "Le cercle s’élargit au monde entier. Même ce dont nous ne comprenons pas la louange glorifie Allah.",
+   "61": "Une exception éclaire le danger de l’orgueil. Iblis refuse de s’incliner devant celui qu’Allah a honoré.",
+   "66": "L’homme honoré reste dépendant. En pleine mer, il appelle Celui qu’il oublie parfois une fois revenu à terre.",
+   "78": "Pour maintenir cette relation hors du danger, les prières rythment la journée et une partie de la nuit.",
+   "85": "Le peu de savoir reçu sur l’Esprit invite à l’humilité. Exiger un prodige à volonté inverse le rôle du messager.",
+   "101": "Moussa avait déjà présenté neuf signes. Leur nombre n’a pas empêché Pharaon de s’obstiner.",
+   "105": "Le Coran est transmis peu à peu pour être récité avec soin. Ceux qui le reconnaissent répondent en se prosternant."
+  },
+  "mots": [
+   [
+    1,
+    "أَسْرَىٰ",
+    "س ر ي",
+    "Voyager de nuit, ici par la volonté d’Allah."
+   ],
+   [
+    24,
+    "وَٱخْفِضْ",
+    "خ ف ض",
+    "Abaisser, image d’une tendresse sans domination."
+   ],
+   [
+    70,
+    "كَرَّمْنَا",
+    "ك ر م",
+    "Honorer, dignité accordée aux enfants d’Adam."
+   ]
+  ],
+  "lecon": 1
+ },
+ 18: {
+  "scenes": {
+   "60": "Le compagnon de Moussa abîme le bateau de pauvres gens, tue un garçon puis relève gratuitement un mur. Moussa proteste à chaque étape. Le serviteur explique ensuite qu’il n’a pas agi de sa propre initiative."
+  },
+  "idee": "La foi des jeunes, les jardins, le voyage de Moussa et le pouvoir de Dhoul-Qarnayn révèlent combien nos premières impressions sont fragiles.",
+  "contexte": [
+   22,
+   0,
+   "Les gens discutent du nombre des jeunes de la Caverne. Le texte écarte les conjectures et réoriente le regard vers leur foi."
+  ],
+  "etapes": [
+   1,
+   27,
+   60,
+   83
+  ],
+  "liens": {
+   "1": "La beauté du monde met nos choix à l’épreuve. Les jeunes vont quitter ce qui paraît sûr pour préserver leur foi.",
+   "9": "La caverne devient un refuge. Leur réveil après des siècles rend concevable la résurrection que d’autres contestent.",
+   "27": "Comme ces jeunes réunis par leur foi, le Prophète est invité à choisir ses compagnons sans se laisser séduire par le prestige.",
+   "32": "Le propriétaire confond abondance et sécurité. Son compagnon l’invite à reconnaître que la force vient d’Allah avant que le jardin ne disparaisse.",
+   "45": "Les débris emportés par le vent étendent le sort du jardin à toute richesse. Seules les œuvres gardent leur valeur.",
+   "50": "Iblis avait méprisé Adam. Le prendre pour protecteur revient à confier sa sécurité à un ennemi.",
+   "60": "Moussa découvre ce qui lui échappait. Une avarie préserve le bateau d’une saisie. Pour le garçon, le serviteur évoque les parents croyants et l’espoir d’un enfant meilleur. Le mur protège le trésor de deux orphelins.",
+   "83": "Après les limites du savoir, celles du pouvoir. Dhoul-Qarnayn sait que même sa barrière finira par tomber quand Allah le voudra.",
+   "99": "La chute de la barrière annonce le rassemblement. Croire avoir réussi ne suffit pas si l’on a perdu de vue Celui qu’on doit rencontrer."
+  },
+  "mots": [
+   [
+    10,
+    "ٱلْكَهْفِ",
+    "ك ه ف",
+    "Caverne, un refuge à l’écart du pouvoir."
+   ],
+   [
+    10,
+    "رَشَدًۭا",
+    "ر ش د",
+    "Juste orientation, même sans connaître l’issue."
+   ],
+   [
+    68,
+    "تَصْبِرُ",
+    "ص ب ر",
+    "Patience, ici suspendre son jugement faute de savoir."
+   ]
+  ],
+  "lecon": 2
+ },
+ 19: {
+  "scenes": {
+   "1": "Zakariya craint pour les siens après lui. Il demande un héritier qui poursuivra sa mission, alors que son épouse est stérile et qu’il est déjà très âgé.",
+   "41": "Ibrahim appelle plusieurs fois son père avec tendresse. Il lui explique que les idoles n’entendent pas, ne voient pas et ne peuvent lui venir en aide."
+  },
+  "idee": "Les naissances de Yahya et d’Issa préparent la réponse à celui qui doute de renaître après sa mort.",
+  "contexte": [
+   2,
+   0,
+   "Au début, Zakariya prie à voix basse. La réponse à cet homme âgé prépare une seconde annonce, celle que Maryam va recevoir."
+  ],
+  "etapes": [
+   1,
+   41,
+   59,
+   88
+  ],
+  "liens": {
+   "1": "Zakariya ne cache ni ses forces déclinantes ni sa crainte pour l’avenir. Allah lui annonce Yahya et rappelle qu’Il l’a déjà créé lui-même.",
+   "16": "Après un couple qui ne pouvait espérer d’enfant, une naissance sans père. Issa prend la parole pour défendre Maryam et se présente comme serviteur d’Allah.",
+   "41": "Du fils qui parle au berceau, on passe au fils qui parle à son père. Malgré les menaces, Ibrahim lui souhaite la paix.",
+   "51": "Après le rejet familial, d’autres liens apparaissent. Moussa reçoit l’appui de son frère et Ismaïl veille à la prière des siens.",
+   "59": "Une génération pieuse ne garantit pas la suivante. À ceux qui ont négligé la prière, le repentir ouvre encore le retour.",
+   "66": "La question des naissances revient. Celui qui s’étonne de sortir vivant de terre oublie qu’il a déjà été créé alors qu’il n’était rien.",
+   "88": "Attribuer un enfant au Tout Miséricordieux est présenté comme un bouleversement cosmique. Même Issa, né sans père, se tient devant Allah comme serviteur."
+  },
+  "mots": [
+   [
+    3,
+    "خَفِيًّۭا",
+    "خ ف ي",
+    "Discret, un appel qu’Allah entend même à voix basse."
+   ],
+   [
+    4,
+    "وَهَنَ",
+    "و ه ن",
+    "Faiblir, jusque dans les os de Zakariya."
+   ],
+   [
+    9,
+    "هَيِّنٌۭ",
+    "ه و ن",
+    "Facile, pour Celui qui a déjà créé à partir de rien."
+   ]
+  ],
+  "lecon": 0
+ },
+ 20: {
+  "idee": "Le rappel soutient le Prophète comme il a soutenu Moussa dans sa peur et relevé Adam après son oubli.",
+  "contexte": null,
+  "etapes": [
+   1,
+   42,
+   83,
+   115
+  ],
+  "liens": {
+   "1": "Le Coran n’est pas descendu pour accabler le Prophète. L’histoire de Moussa montre comment un ordre difficile s’accompagne de soutien.",
+   "9": "Venu chercher du feu, Moussa reçoit une mission. Il demande de pouvoir parler clairement et d’être épaulé par Haroun.",
+   "37": "Avant de l’envoyer, Allah lui rappelle un secours ancien. Le fleuve où sa mère l’avait confié ne les a pas séparés pour toujours.",
+   "42": "Rassurés, les deux frères doivent parler avec douceur même devant Pharaon. Sa puissance ne le prive pas d’une occasion d’écouter.",
+   "57": "Ceux que Pharaon avait réunis pour vaincre Moussa reconnaissent le signe. Ils refusent de renier leur foi malgré ses menaces.",
+   "77": "Le passage s’ouvre aux croyants et se referme sur leurs poursuivants. La délivrance est suivie d’un avertissement contre l’ingratitude.",
+   "83": "L’avertissement prend sens quand le peuple adore un veau qui mugit mais ne répond pas. Moussa confronte As-Samiri.",
+   "99": "Le récit devient un rappel pour l’auditeur. Même les montagnes, symboles de stabilité, disparaîtront au rassemblement.",
+   "115": "Le peuple de Moussa avait oublié. Adam aussi, trompé par la promesse de durer toujours. Allah accueille son retour et lui indique la voie.",
+   "128": "Pour entretenir cette mémoire, la fin conseille au Prophète de persévérer dans la prière avec les siens."
+  },
+  "mots": [
+   [
+    2,
+    "لِتَشْقَىٰٓ",
+    "ش ق و",
+    "Souffrir, ce que la révélation ne vise pas."
+   ],
+   [
+    25,
+    "ٱشْرَحْ",
+    "ش ر ح",
+    "Ouvrir la poitrine, donner l’assurance nécessaire."
+   ],
+   [
+    115,
+    "فَنَسِىَ",
+    "ن س ي",
+    "Oublier, ici perdre de vue un engagement."
+   ]
+  ],
+  "lecon": 1
+ },
+ 21: {
+  "idee": "Les prophètes connaissent des détresses différentes mais tous invoquent le même Seigneur, capable de rendre la vie et de répondre.",
+  "contexte": null,
+  "etapes": [
+   1,
+   48,
+   74,
+   92
+  ],
+  "liens": {
+   "1": "Le compte approche alors que certains écoutent en jouant. Leur distraction introduit la question du sérieux de la création.",
+   "16": "Un monde créé avec un but ne relève pas du jeu. Plusieurs maîtres rivaux auraient détruit son ordre.",
+   "30": "L’eau rend visible la vie reçue. Même les messagers meurent et chacun est éprouvé autant par le bonheur que par la peine.",
+   "48": "Pour discerner ces épreuves, Moussa et Haroun ont reçu une lumière qui permet de s’orienter.",
+   "51": "Ibrahim met ce discernement en pratique. Il invite les siens à interroger la grande idole. Ils reconnaissent eux-mêmes que les statues ne parlent pas.",
+   "74": "Ce Dieu qui entend répond à Ayyoub malade, à Younous dans les ténèbres et à Zakariya sans enfant.",
+   "92": "Ces prières différentes montrent l’unité des messagers. La mission de Muhammad est présentée comme une miséricorde pour les mondes."
+  },
+  "mots": [
+   [
+    1,
+    "غَفْلَةٍۢ",
+    "غ ف ل",
+    "Insouciance, vivre comme si le compte était loin."
+   ],
+   [
+    48,
+    "ٱلْفُرْقَانَ",
+    "ف ر ق",
+    "Discernement, distinguer le juste du faux."
+   ],
+   [
+    107,
+    "رَحْمَةًۭ",
+    "ر ح م",
+    "Miséricorde, portée de la mission du Prophète."
+   ]
+  ],
+  "lecon": 1
+ },
+ 22: {
+  "idee": "Le pèlerinage rassemble des hommes qui devront tous revenir devant Allah et dont Il regarde la piété jusque dans le sacrifice.",
+  "contexte": null,
+  "etapes": [
+   1,
+   26,
+   38,
+   58
+  ],
+  "liens": {
+   "1": "Pour comprendre comment les morts revivront, observons un sol desséché qui se soulève et reverdit sous la pluie.",
+   "8": "Adorer au bord d’une pente, c’est garder un équilibre précaire. Le premier revers fait basculer celui qui ne croit que dans la facilité.",
+   "17": "Face aux divisions, le sanctuaire rappelle une égalité concrète entre celui qui y réside et celui qui vient de loin.",
+   "26": "Ibrahim appelle donc les gens à venir. De l’animal sacrifié, la viande nourrit les pauvres. C’est la piété qui parvient à Allah.",
+   "38": "Après le lieu de pèlerinage viennent d’autres lieux de culte. Le texte évoque ceux qui ont été expulsés pour avoir confessé leur foi.",
+   "49": "Devant l’opposition, le Messager avertit. Le délai avant le jugement ne rend pas l’avertissement moins vrai.",
+   "58": "Ce délai n’efface pas les sacrifices de ceux qui ont quitté leur foyer. Allah promet de pourvoir à leurs besoins.",
+   "67": "Celui qui fait vivre la terre est opposé aux idoles incapables de créer une seule mouche ou de lui reprendre ce qu’elle emporte."
+  },
+  "mots": [
+   [
+    1,
+    "ٱتَّقُوا۟",
+    "و ق ي",
+    "Prémunissez-vous, une vigilance face au Jour annoncé."
+   ],
+   [
+    32,
+    "شَعَـٰٓئِرَ",
+    "ش ع ر",
+    "Symboles, rites visibles qui rappellent Allah."
+   ],
+   [
+    32,
+    "ٱلْقُلُوبِ",
+    "ق ل ب",
+    "Cœurs, lieu où les rites prennent leur sens."
+   ]
+  ],
+  "lecon": 1
+ },
+ 23: {
+  "idee": "La réussite annoncée au début se construit dans la prière, la fidélité et les actes qu’on ne pourra plus refaire après la mort.",
+  "contexte": null,
+  "etapes": [
+   1,
+   23,
+   51,
+   93
+  ],
+  "liens": {
+   "1": "Le portrait commence et finit par la prière. Entre les deux, il inclut les paroles évitées, la pudeur et les engagements tenus.",
+   "12": "Ceux qui prient dépendent d’Allah depuis leur formation et jusque dans l’eau qu’ils boivent.",
+   "23": "L’eau qui fait vivre porte aussi l’arche où Nouh et les croyants trouvent refuge.",
+   "31": "Après Nouh revient la même objection. Des hommes qui mangent comme nous pourraient-ils nous guider ? Leur humanité ne contredit pas leur mission.",
+   "45": "Pharaon méprise lui aussi deux messagers humains. Puis Issa et sa mère sont présentés ensemble comme un signe.",
+   "51": "Les messagers eux-mêmes mangent et agissent. Le vrai signe de réussite est de se hâter vers le bien, pas d’accumuler des biens.",
+   "78": "Leurs interlocuteurs reconnaissent qu’Allah possède la terre. Celui qui l’a créée a donc le pouvoir de les ramener à la vie.",
+   "93": "À la mort, celui qui voudrait revenir pour bien agir rencontre une barrière. La prière finale demande pardon pendant qu’il est encore temps."
+  },
+  "mots": [
+   [
+    1,
+    "أَفْلَحَ",
+    "ف ل ح",
+    "Réussir, résultat que les versets suivants précisent."
+   ],
+   [
+    2,
+    "خَـٰشِعُونَ",
+    "خ ش ع",
+    "Recueillement, humilité au cœur de la prière."
+   ],
+   [
+    10,
+    "ٱلْوَٰرِثُونَ",
+    "و ر ث",
+    "Hériter, recevoir le Paradis comme demeure."
+   ]
+  ],
+  "lecon": 1
+ },
+ 24: {
+  "scenes": {
+   "35": "Le verset compare la lumière à une lampe dans une niche, derrière un verre brillant comme un astre. L’huile semble prête à éclairer avant même que le feu la touche."
+  },
+  "idee": "La lumière de la foi éclaire ce que nous faisons des secrets, de la réputation et de l’intimité des autres.",
+  "contexte": [
+   11,
+   4750,
+   "Au retour d’une expédition, Aïcha est visée par une calomnie. Les versets 11 à 20 interpellent aussi ceux qui ont relayé le récit sans preuve."
+  ],
+  "etapes": [
+   1,
+   27,
+   35,
+   47
+  ],
+  "liens": {
+   "1": "La gravité d’une accusation explique pourquoi la parole d’une seule personne ne suffit pas à établir les faits.",
+   "11": "À défaut de témoins, chacun pouvait arrêter la rumeur en refusant de répéter ce qu’il ignorait.",
+   "27": "Avant même la parole vient le regard. Demander à entrer laisse à l’autre le choix d’être vu.",
+   "35": "La niche abrite la lampe et le verre en diffuse l’éclat. Cette lumière qui s’ajoute à la lumière rend sensible la clarté du guide divin.",
+   "47": "Cette clarté se vérifie dans un litige. Accepter le jugement seulement quand il nous avantage trahit une fidélité conditionnelle.",
+   "58": "Le principe revient jusque chez soi. Même les familiers doivent respecter les moments où l’on se dévêt."
+  },
+  "mots": [
+   [
+    11,
+    "بِٱلْإِفْكِ",
+    "أ ف ك",
+    "Calomnie, une réalité renversée par un mensonge."
+   ],
+   [
+    30,
+    "يَغُضُّوا۟",
+    "غ ض ض",
+    "Baisser, retenir volontairement son regard."
+   ],
+   [
+    35,
+    "نُورُ",
+    "ن و ر",
+    "Lumière, ce qui rend la direction visible."
+   ]
+  ],
+  "lecon": 1
+ },
+ 25: {
+  "idee": "Le Coran apprend à distinguer le vrai du faux jusque dans le choix d’un ami ou la réponse à une provocation.",
+  "contexte": null,
+  "etapes": [
+   1,
+   21,
+   45,
+   63
+  ],
+  "liens": {
+   "1": "Manger et faire ses courses n’empêchent pas de transmettre le message. Les messagers précédents le faisaient aussi.",
+   "21": "Le refus peut venir d’une amitié. Au Jugement, se mordre les mains traduit le regret d’avoir laissé un ami détourner du rappel.",
+   "35": "Les ruines rendent déjà visible ce que ce regret signifie pour tout un peuple.",
+   "45": "Face aux ruines, l’ombre et l’eau montrent au contraire ce qui soutient la vie jour après jour.",
+   "63": "Le discernement devient visible dans une démarche humble et une réponse paisible à qui provoque."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْفُرْقَانَ",
+    "ف ر ق",
+    "Discernement, capacité de distinguer."
+   ],
+   [
+    30,
+    "مَهْجُورًۭا",
+    "ه ج ر",
+    "Délaisser, laisser le Coran sans effet sur soi."
+   ],
+   [
+    63,
+    "هَوْنًۭا",
+    "ه و ن",
+    "Douceur, ici dans la démarche."
+   ]
+  ],
+  "lecon": 1
+ },
+ 26: {
+  "idee": "Les mêmes refus se répètent devant les messagers, mais la vérité de leur parole se reconnaît aussi à leur conduite.",
+  "contexte": [
+   214,
+   4971,
+   "Chargé d’avertir ses proches, le Prophète les rassemble sur le mont Safa. Abou Lahab le rejette devant les siens."
+  ],
+  "etapes": [
+   1,
+   69,
+   123,
+   192
+  ],
+  "liens": {
+   "1": "Le Prophète souffre de ne pas convaincre. Les récits vont montrer ce qui dépend de lui et ce qui lui échappe.",
+   "10": "Même face à Pharaon, les magiciens changent de camp. Leur foi naît là où Moussa rencontrait le plus d’opposition.",
+   "69": "Ibrahim pose un autre critère. Les statues entendent-elles les prières ? Lui se tourne vers Celui qui nourrit et guérit.",
+   "105": "Si Allah connaît chacun, Nouh ne peut exclure ceux que les notables méprisent.",
+   "123": "Ce mépris des faibles réapparaît dans les monuments et la brutalité des ‘Ad.",
+   "141": "Après les monuments, les maisons dans le roc. La vraie épreuve des Thamoud tient pourtant au partage de l’eau.",
+   "160": "À la violence exercée contre la chamelle succède la menace d’expulser Lout parce qu’il désapprouve les siens.",
+   "176": "La justice se mesure aussi dans un échange où l’acheteur peut être trompé.",
+   "192": "Le refrain des messagers éclaire la source du Coran. L’Esprit fidèle le dépose sur le cœur du Prophète.",
+   "213": "La fin distingue ceux qui disent sans faire des poètes croyants dont les actes confirment les paroles."
+  },
+  "mots": [
+   [
+    3,
+    "بَـٰخِعٌۭ",
+    "ب خ ع",
+    "Se consumer, image d’un chagrin excessif."
+   ],
+   [
+    107,
+    "أَمِينٌۭ",
+    "أ م ن",
+    "Digne de confiance, qualité revendiquée par le messager."
+   ],
+   [
+    224,
+    "وَٱلشُّعَرَآءُ",
+    "ش ع ر",
+    "Poètes, ici jugés sur le rapport entre paroles et actes."
+   ]
+  ],
+  "lecon": 1
+ },
+ 27: {
+  "scenes": {
+   "15": "La huppe rapporte que la reine et son peuple adorent le soleil. Soulayman vérifie la nouvelle par une lettre. La reine consulte ses conseillers et se rend auprès de lui."
+  },
+  "idee": "La reine de Saba accepte de revoir son jugement, tandis que d’autres s’obstinent devant des signes qu’ils reconnaissent.",
+  "contexte": null,
+  "etapes": [
+   1,
+   15,
+   45,
+   82
+  ],
+  "liens": {
+   "1": "Le guide profite à ceux qui admettent qu’ils auront à répondre de leurs choix.",
+   "7": "Pharaon fournit le contre-exemple. Il rejette des signes dont les siens ont pourtant acquis la certitude.",
+   "15": "À l’inverse, Soulayman remercie Allah d’entendre une fourmi. La reine, trompée par un sol de verre, reconnaît elle aussi sa méprise et se soumet à Allah.",
+   "45": "À Saba, une reine consulte. Chez les Thamoud, neuf hommes se concertent pour éliminer Salih. Leur complot se retourne contre eux.",
+   "54": "Lout est lui aussi menacé par les siens. Ceux qui voulaient l’expulser ne décident finalement pas du sort de sa famille.",
+   "59": "Ces délivrances répondent à la question. C’est Allah qui secourt celui qui L’appelle dans la détresse.",
+   "67": "Celui qui crée et secourt peut aussi recommencer la création. Ignorer la date du retour ne le rend pas impossible.",
+   "82": "Les montagnes paraissent immobiles et passent comme des nuages. Même nos repères les plus solides changeront."
+  },
+  "mots": [
+   [
+    18,
+    "ٱلنَّمْلِ",
+    "ن م ل",
+    "Fourmis, une communauté avertie du danger par l’une des siennes."
+   ],
+   [
+    19,
+    "أَشْكُرَ",
+    "ش ك ر",
+    "Remercier, ici par une œuvre qui plaît à Allah."
+   ],
+   [
+    44,
+    "وَأَسْلَمْتُ",
+    "س ل م",
+    "Se soumettre, avec Soulayman au même Seigneur."
+   ]
+  ],
+  "lecon": 1
+ },
+ 28: {
+  "idee": "Allah fait grandir Moussa chez celui qui voulait sa perte et montre ainsi que le pouvoir visible ne décide pas de tout.",
+  "contexte": null,
+  "etapes": [
+   1,
+   22,
+   43,
+   76
+  ],
+  "liens": {
+   "1": "Diviser les habitants permet à Pharaon de maintenir un groupe dans la faiblesse. C’est de ce groupe que viendra Moussa.",
+   "7": "Le fleuve redouté conduit le bébé chez son ennemi. Son refus des nourrices le ramène ensuite à sa mère.",
+   "14": "Devenu fort, Moussa porte un coup mortel. Sa force ne le préserve ni du regret ni de la fuite.",
+   "22": "À Madyan, il emploie cette fois sa force pour aider. Ce service lui ouvre un foyer.",
+   "29": "Celui qui avait fui reçoit l’ordre de retourner devant Pharaon. Haroun l’accompagnera.",
+   "43": "Le Prophète n’assistait pas à ces scènes. Leur transmission ramène à la question de l’accueil du Coran.",
+   "57": "Certains craignent de perdre leur territoire en suivant le guide. Le sanctuaire où affluent les fruits rappelle d’où vient leur sécurité.",
+   "76": "Qaroun croyait sa richesse acquise par son seul savoir. Quand la terre l’engloutit, ceux qui l’enviaient comprennent leur erreur.",
+   "83": "Pharaon dominait par la force et Qaroun par la richesse. La fin promet l’autre demeure à ceux qui renoncent à dominer."
+  },
+  "mots": [
+   [
+    7,
+    "خِفْتِ",
+    "خ و ف",
+    "Peur, ici pour l’avenir de l’enfant."
+   ],
+   [
+    7,
+    "رَآدُّوهُ",
+    "ر د د",
+    "Rendre, promesse de réunir mère et fils."
+   ],
+   [
+    83,
+    "عُلُوًّۭا",
+    "ع ل و",
+    "Domination, vouloir se placer au-dessus des autres."
+   ]
+  ],
+  "lecon": 1
+ },
+ 29: {
+  "idee": "L’épreuve rend visible ce qui soutient réellement notre foi quand les protections familières cèdent.",
+  "contexte": null,
+  "etapes": [
+   1,
+   14,
+   41,
+   56
+  ],
+  "liens": {
+   "1": "Dire « nous croyons » ouvre une épreuve. Même l’attachement aux parents peut entrer en tension avec cette parole.",
+   "14": "Chez Nouh, l’épreuve prend la forme du temps. Neuf cent cinquante ans parmi les siens ne forcent personne à croire.",
+   "16": "Chez Ibrahim, la pression devient violence. Le feu ne peut empêcher Allah de le sauver.",
+   "28": "Lout, qui avait cru en la parole d’Ibrahim, connaît à son tour la peur pour ses hôtes. Ce sont eux qui le rassurent.",
+   "36": "D’autres peuples se croyaient protégés par leurs richesses ou leur autorité. Chacun rencontre les conséquences de ses actes.",
+   "41": "La toile semble une maison mais offre peu d’abri. Ainsi les protecteurs choisis en dehors d’Allah font défaut au moment décisif.",
+   "45": "À ce refuge fragile répond un soutien quotidien. La prière détourne du mal et le dialogue réclame la meilleure manière.",
+   "56": "Si rester empêche d’adorer Allah, la terre est vaste. Les animaux qui ne stockent pas leur nourriture rappellent que la subsistance vient de Lui."
+  },
+  "mots": [
+   [
+    2,
+    "يُفْتَنُونَ",
+    "ف ت ن",
+    "Éprouver, révéler une conviction par les faits."
+   ],
+   [
+    41,
+    "أَوْهَنَ",
+    "و ه ن",
+    "Fragile, incapable ici de servir de refuge."
+   ],
+   [
+    69,
+    "جَـٰهَدُوا۟",
+    "ج ه د",
+    "S’efforcer, persévérer pour Allah."
+   ]
+  ],
+  "lecon": 1
+ },
+ 30: {
+  "idee": "Les revers des peuples et les saisons de notre vie rappellent que rien de ce qui nous paraît définitif ne limite Allah.",
+  "contexte": null,
+  "etapes": [
+   1,
+   20,
+   41
+  ],
+  "liens": {
+   "1": "Une défaite connue ouvre sur une victoire encore invisible. Le lecteur apprend à distinguer l’état présent de l’issue finale.",
+   "11": "Le renversement le plus difficile à imaginer est celui de la mort. La première création en donne la clé.",
+   "20": "Cette puissance se découvre chez soi, dans l’affection du couple et la diversité des langues et des couleurs.",
+   "28": "Ces différences renvoient à une origine commune. Se tourner vers Allah, c’est retrouver cette disposition.",
+   "41": "Quand les choix humains dérèglent leur milieu, en éprouver les conséquences peut les conduire à revenir.",
+   "54": "Notre propre corps résume ces changements. La force entre deux fragilités ne dure pas, mais Celui qui la donne peut nous relever."
+  },
+  "mots": [
+   [
+    2,
+    "غُلِبَتِ",
+    "غ ل ب",
+    "Vaincus, avant le renversement annoncé."
+   ],
+   [
+    21,
+    "لِّتَسْكُنُوٓا۟",
+    "س ك ن",
+    "Trouver le repos auprès de l’autre."
+   ],
+   [
+    21,
+    "مَّوَدَّةًۭ",
+    "و د د",
+    "Affection, lien qui accompagne la miséricorde."
+   ]
+  ],
+  "lecon": 1
+ },
+ 31: {
+  "idee": "Louqman apprend à son fils à relier la reconnaissance envers Allah aux gestes les plus discrets, jusqu’au volume de sa voix.",
+  "contexte": null,
+  "etapes": [
+   1,
+   12,
+   20
+  ],
+  "liens": {
+   "1": "Le Livre guide ceux qui font le bien. Un père va montrer comment transmettre ce bien dans une conversation.",
+   "12": "Même enfoui dans une roche, un grain infime reste connu d’Allah. Aucun geste n’est trop petit pour compter, même la manière de marcher ou de parler.",
+   "20": "Du grain minuscule aux océans changés en encre, l’échelle s’inverse. Toutes les plumes du monde n’épuiseraient pas les paroles d’Allah.",
+   "33": "À cette immensité répond une limite familière. Même un père avisé ignore ce qu’il gagnera demain et ne pourra répondre à la place de son enfant."
+  },
+  "mots": [
+   [
+    12,
+    "ٱلْحِكْمَةَ",
+    "ح ك م",
+    "Sagesse, ici liée à la reconnaissance."
+   ],
+   [
+    16,
+    "لَطِيفٌ",
+    "ل ط ف",
+    "Subtil, Celui à qui le plus petit détail n’échappe pas."
+   ],
+   [
+    19,
+    "وَٱغْضُضْ",
+    "غ ض ض",
+    "Baisser, modérer volontairement sa voix."
+   ]
+  ],
+  "lecon": 1
+ },
+ 32: {
+  "idee": "Celui qui reconnaît dès aujourd’hui son Créateur se prosterne librement avant le jour où l’évidence ne laissera plus de temps pour agir.",
+  "contexte": null,
+  "etapes": [
+   1,
+   15,
+   23
+  ],
+  "liens": {
+   "1": "L’argile évoque notre commencement. Le retour du corps à la terre ne peut donc empêcher une nouvelle création.",
+   "10": "Ceux qui doutaient voudraient retourner agir une fois convaincus. Le récit déplace l’attention vers ce qui reste possible aujourd’hui.",
+   "15": "Ceux qui se lèvent la nuit renoncent librement au repos. À leur œuvre discrète répond une joie encore cachée.",
+   "23": "La patience des guides d’autrefois et l’eau qui rejoint un sol aride invitent à attendre sans exiger de voir déjà le résultat."
+  },
+  "mots": [
+   [
+    7,
+    "طِينٍۢ",
+    "ط ي ن",
+    "Argile, origine terrestre de l’homme."
+   ],
+   [
+    15,
+    "سُجَّدًۭا",
+    "س ج د",
+    "Se prosterner, réponse du corps au rappel."
+   ],
+   [
+    16,
+    "خَوْفًۭا",
+    "خ و ف",
+    "Crainte, associée ici à l’espoir."
+   ]
+  ],
+  "lecon": 0
+ },
+ 33: {
+  "idee": "Dans la famille comme au cœur du siège, la parole donnée oblige à préférer la vérité aux apparences et à la peur du regard des autres.",
+  "contexte": [
+   9,
+   0,
+   "Les croyants se voient encerclés et la peur gagne les cœurs. Les versets 9 à 27 reviennent sur ce siège pour montrer ce que chacun a fait de sa parole."
+  ],
+  "etapes": [
+   1,
+   9,
+   28,
+   41
+  ],
+  "liens": {
+   "1": "Appeler quelqu’un son fils ne modifie pas sa filiation. Préserver son origine n’empêche pas de le traiter en frère.",
+   "9": "Au siège, les cœurs montent à la gorge. L’image rend la panique sensible et les promesses sont mises à l’épreuve.",
+   "28": "Après la pression extérieure, le choix entre le confort et la vie auprès du Prophète se pose dans son foyer.",
+   "36": "Le mariage après le divorce de Zayd applique la distinction initiale entre fils adoptif et fils biologique.",
+   "41": "Le Prophète est comparé à une lampe. Par son exemple, la direction à prendre devient visible.",
+   "49": "Honorer ce guide implique aussi de respecter son intimité. La fin du repas marque le moment de partir.",
+   "56": "Le respect de sa maison s’élargit à l’interdiction de nuire aux croyants et aux croyantes.",
+   "63": "Le dépôt accepté par l’homme donne tout son poids à cette responsabilité. Chacun répondra de ses paroles."
+  },
+  "mots": [
+   [
+    4,
+    "قَلْبَيْنِ",
+    "ق ل ب",
+    "Cœur, ici l’impossibilité de deux fidélités contradictoires."
+   ],
+   [
+    21,
+    "أُسْوَةٌ",
+    "أ س و",
+    "Exemple, une conduite à suivre dans l’épreuve."
+   ],
+   [
+    72,
+    "ٱلْأَمَانَةَ",
+    "أ م ن",
+    "Dépôt, charge dont il faut répondre."
+   ]
+  ],
+  "lecon": 1
+ },
+ 34: {
+  "idee": "La gratitude se mesure à ce que l’on fait de son pouvoir et de ses ressources avant de les perdre.",
+  "contexte": null,
+  "etapes": [
+   1,
+   10,
+   22
+  ],
+  "liens": {
+   "1": "Rien, même le poids d’une poussière, n’échappe à Allah. Il connaît donc l’usage de chaque bienfait.",
+   "10": "Les djinns continuent à travailler après la mort de Soulayman. La chute de son bâton révèle les limites de leur savoir.",
+   "15": "La famille de Daoud devait remercier en agissant. À Saba, l’ingratitude transforme l’abondance des jardins en pénurie.",
+   "22": "Si même les puissants dépendent d’Allah, les associés invoqués ne possèdent pas de quoi garantir leur secours.",
+   "31": "Les suiveurs découvrent cette impuissance quand leurs chefs refusent de porter leur responsabilité.",
+   "43": "Pour échapper à cet entraînement collectif, la fin invite à examiner calmement le message, seul ou à deux."
+  },
+  "mots": [
+   [
+    13,
+    "ٱعْمَلُوٓا۟",
+    "ع م ل",
+    "Agir, la forme concrète de la gratitude."
+   ],
+   [
+    13,
+    "شُكْرًۭا",
+    "ش ك ر",
+    "Reconnaissance, demandée à toute une famille."
+   ],
+   [
+    15,
+    "بَلْدَةٌۭ",
+    "ب ل د",
+    "Pays, lieu de vie reçu comme un bienfait."
+   ]
+  ],
+  "lecon": 0
+ },
+ 35: {
+  "idee": "Tout être dépend d’Allah pour vivre et chacun répond personnellement de ce qu’il fait des dons reçus.",
+  "contexte": null,
+  "etapes": [
+   1,
+   18,
+   27
+  ],
+  "liens": {
+   "1": "Nul ne peut retenir la miséricorde qu’Allah ouvre. Le texte demande donc à qui nous devons notre subsistance.",
+   "9": "La pluie répond sous nos yeux. Un sol sans vie reverdit, rendant imaginable notre propre résurrection.",
+   "18": "Revenir ensemble ne signifie pas partager les fautes. Même un proche ne portera pas notre charge à notre place.",
+   "27": "Les couleurs des montagnes et des êtres vivants invitent à connaître leur Créateur. Ce savoir nourrit la révérence.",
+   "36": "Quand les regrets apparaissent, les idoles ne peuvent offrir un nouveau délai. L’avertissement reçu donnait déjà le temps de changer."
+  },
+  "mots": [
+   [
+    1,
+    "فَاطِرِ",
+    "ف ط ر",
+    "Créateur, Celui qui donne leur origine aux cieux et à la terre."
+   ],
+   [
+    15,
+    "ٱلْفُقَرَآءُ",
+    "ف ق ر",
+    "Démunis, dépendants même dans l’abondance."
+   ],
+   [
+    18,
+    "وِزْرَ",
+    "و ز ر",
+    "Fardeau, responsabilité qu’on ne peut transférer."
+   ]
+  ],
+  "lecon": 0
+ },
+ 36: {
+  "idee": "La terre qui reverdit répond à la question finale sur les os desséchés et donne tout son sérieux à l’appel des messagers.",
+  "contexte": null,
+  "etapes": [
+   1,
+   33,
+   55,
+   77
+  ],
+  "liens": {
+   "1": "Le serment par le Coran plein de sagesse confirme la mission du Prophète. Même les traces laissées par nos actes seront inscrites.",
+   "13": "Un habitant traverse la ville pour défendre les envoyés. Même accueilli au Paradis, il souhaite que son peuple sache ce qui lui a été accordé.",
+   "33": "Le signe qu’il espérait leur faire reconnaître se retrouve dans chaque récolte issue d’une terre morte.",
+   "45": "On peut pourtant négliger ces signes. Le cri surprend les hommes en pleine dispute et les prive du temps de régler leurs affaires.",
+   "55": "Au temps des disputes succède celui du témoignage. Les bouches se taisent et les mains dévoilent les actes.",
+   "66": "Avant ce jour, les troupeaux permettent déjà de réfléchir à la puissance qui les a mis à notre service.",
+   "77": "La réponse à celui qui présente un os décomposé tient en une phrase. Celui qui l’a créé la première fois le fera revivre."
+  },
+  "mots": [
+   [
+    33,
+    "أَحْيَيْنَـٰهَا",
+    "ح ي ي",
+    "Rendre la vie, déjà visible dans les récoltes."
+   ],
+   [
+    12,
+    "وَءَاثَـٰرَهُمْ",
+    "أ ث ر",
+    "Traces, ce que nos actes laissent après nous."
+   ],
+   [
+    78,
+    "رَمِيمٌۭ",
+    "ر م م",
+    "Réduit en poussière, état des os invoqué contre la résurrection."
+   ]
+  ],
+  "lecon": 0
+ },
+ 37: {
+  "idee": "Les récits des prophètes donnent un visage à la confiance qui permet de résister à la pression du groupe.",
+  "contexte": null,
+  "etapes": [
+   1,
+   40,
+   75,
+   149
+  ],
+  "liens": {
+   "1": "Le serment par les rangs et ceux qui récitent le rappel souligne l’unité du Seigneur auquel cet ordre obéit.",
+   "11": "Devant un ciel aussi vaste, recréer des hommes faits d’argile ne dépasse pas le Créateur. Un cri suffit à les rassembler.",
+   "40": "Au Paradis, un homme mesure combien un compagnon qui niait la résurrection avait failli l’entraîner.",
+   "62": "Au repas partagé dans la joie s’oppose un arbre dont le fruit nourrit la souffrance. Le contraste rend le choix présent concret.",
+   "75": "Comment trouver secours ? Nouh appelle Allah et sa famille échappe à la détresse.",
+   "83": "Après le salut de Nouh, Ibrahim confie son rêve à son fils. Tous deux acceptent l’épreuve et Allah substitue une victime au fils.",
+   "114": "La délivrance s’élargit encore. Deux frères sont sauvés avec leur peuple et reçoivent de quoi le guider.",
+   "123": "Ilyas rappelle alors la première question de la sourate. Pourquoi invoquer Baal en délaissant le Créateur ? Lui seul mérite le culte.",
+   "133": "Chez Lout, la parenté seule ne suffit pas. Les voyageurs passent encore devant les traces de ce refus.",
+   "139": "Younous est sauvé après avoir été englouti. Sa faiblesse n’empêche pas que sa mission reprenne auprès d’un peuple qui croit.",
+   "149": "La fin revient aux rangs initiaux. Les anges se présentent comme serviteurs d’Allah, ce qui dément la filiation qu’on leur prête."
+  },
+  "mots": [
+   [
+    1,
+    "صَفًّۭا",
+    "ص ف ف",
+    "Rangs, image d’un ordre collectif."
+   ],
+   [
+    103,
+    "أَسْلَمَا",
+    "س ل م",
+    "Se soumettre, ici un choix du père et du fils."
+   ],
+   [
+    115,
+    "وَنَجَّيْنَـٰهُمَا",
+    "ن ج و",
+    "Sauver, une délivrance qui s’étend à tout un peuple."
+   ]
+  ],
+  "lecon": 0
+ },
+ 38: {
+  "idee": "Daoud, Soulayman et Ayyoub reviennent vers Allah dans des situations opposées, tandis qu’Iblis s’enferme dans sa justification.",
+  "contexte": null,
+  "etapes": [
+   1,
+   17,
+   49
+  ],
+  "liens": {
+   "1": "Le serment par le Coran porteur de rappel précède le diagnostic. L’orgueil empêche les notables d’écouter.",
+   "17": "Daoud dispose pourtant du pouvoir. Devant la plainte du propriétaire d’une seule brebis, il reconnaît une épreuve et demande pardon.",
+   "30": "Son fils revient lui aussi vers Allah. Même lorsqu’il demande un royaume exceptionnel, il commence par demander pardon.",
+   "41": "Après le roi comblé vient l’homme souffrant. Ayyoub exprime son mal et reçoit un moyen concret de se soulager.",
+   "49": "Ces retours préparent le contraste entre ceux qui trouvent un refuge et ceux qui se reprochent de s’être entraînés dans l’erreur.",
+   "65": "Le Messager avertit avant cette séparation. Un dernier récit va montrer d’où vient le refus.",
+   "71": "Iblis se croit supérieur parce qu’il est de feu. Contrairement aux prophètes, il invoque son origine pour justifier sa faute."
+  },
+  "mots": [
+   [
+    17,
+    "أَوَّابٌ",
+    "أ و ب",
+    "Revenir sans cesse, qualité de Daoud."
+   ],
+   [
+    21,
+    "ٱلْخَصْمِ",
+    "خ ص م",
+    "Adversaires, deux parties venues demander justice."
+   ],
+   [
+    75,
+    "أَسْتَكْبَرْتَ",
+    "ك ب ر",
+    "S’enorgueillir, refuser par sentiment de supériorité."
+   ]
+  ],
+  "lecon": 0
+ },
+ 39: {
+  "idee": "Si le culte revient à Allah seul, même celui qui a commis de graves fautes peut revenir directement vers Lui.",
+  "contexte": null,
+  "etapes": [
+   1,
+   36,
+   53,
+   71
+  ],
+  "liens": {
+   "1": "Ceux qui invoquent des intermédiaires disent vouloir se rapprocher d’Allah. La sourate demande de Lui consacrer directement leur adoration.",
+   "10": "Cette sincérité s’éprouve dans l’écoute. Entendre plusieurs paroles engage à suivre la meilleure.",
+   "21": "La pluie pénètre la terre. De même, le rappel touche jusqu’à la peau, puis laisse les cœurs s’apaiser.",
+   "36": "Chaque sommeil rappelle que l’âme peut être retenue. Se réveiller donne un nouveau temps pour agir.",
+   "53": "Que faire de ce délai après une faute grave ? Revenir maintenant, sans confondre le pardon offert avec la permission de remettre à demain.",
+   "62": "Le temps du retour volontaire s’achève. La terre éclairée et le registre déposé rendent les actes visibles.",
+   "71": "Les deux cortèges aboutissent à deux accueils. Les uns reconnaissent avoir été avertis, les autres remercient Allah d’avoir tenu Sa promesse."
+  },
+  "mots": [
+   [
+    3,
+    "ٱلْخَالِصُ",
+    "خ ل ص",
+    "Pur, un culte sans intermédiaire adoré."
+   ],
+   [
+    53,
+    "تَقْنَطُوا۟",
+    "ق ن ط",
+    "Désespérer, croire la porte du pardon fermée."
+   ],
+   [
+    71,
+    "زُمَرًا",
+    "ز م ر",
+    "Groupes, ceux qui arrivent ensemble au terme de leurs choix."
+   ]
+  ],
+  "lecon": 1
+ },
+ 40: {
+  "idee": "Au milieu d’un pouvoir qui menace Moussa, un homme jusque-là discret montre comment la foi peut devenir une parole de courage.",
+  "contexte": null,
+  "etapes": [
+   1,
+   23,
+   47
+  ],
+  "liens": {
+   "1": "Les anges demandent pour ceux qui reviennent à Allah ce que le début annonce, le pardon.",
+   "10": "Le temps de demander pardon contraste avec celui où toute dissimulation devient impossible.",
+   "23": "Pour comprendre le danger de l’orgueil, le récit revient à Pharaon qui veut faire tuer Moussa.",
+   "28": "Un homme de son entourage rompt le silence. Même dans le doute, explique-t-il, tuer Moussa expose à rejeter une parole vraie.",
+   "47": "L’homme avait osé contredire les puissants. Ceux qui les ont suivis découvrent trop tard qu’ils ne peuvent alléger leur peine.",
+   "56": "À ces appels sans secours répond une invitation encore ouverte au lecteur. Allah invite à L’invoquer et promet de répondre.",
+   "69": "La fin précise l’urgence. Attendre de voir le châtiment pour croire prive la décision de sa portée."
+  },
+  "mots": [
+   [
+    3,
+    "غَافِرِ",
+    "غ ف ر",
+    "Pardonner, associé ici à l’accueil du repentir."
+   ],
+   [
+    28,
+    "يَكْتُمُ",
+    "ك ت م",
+    "Cacher, ici une foi gardée secrète."
+   ],
+   [
+    44,
+    "وَأُفَوِّضُ",
+    "ف و ض",
+    "Confier, remettre son sort à Allah après avoir parlé."
+   ]
+  ],
+  "lecon": 1
+ },
+ 41: {
+  "idee": "Fermer ses oreilles au rappel ne fait pas taire les signes présents dans le monde et jusque dans notre propre corps.",
+  "contexte": null,
+  "etapes": [
+   1,
+   19,
+   37
+  ],
+  "liens": {
+   "1": "Certains parlent d’un voile entre eux et le Messager. L’image décrit leur refus de laisser le message les atteindre.",
+   "9": "Ce qu’ils refusent d’entendre, ils peuvent pourtant le voir dans la terre qui les nourrit.",
+   "13": "Les ‘Ad se croyaient les plus forts. Ils oubliaient que Celui qui leur avait donné cette force les dépassait.",
+   "19": "Les oreilles fermées au début deviennent témoins. Même le corps que chacun croyait maîtriser révèle sa conduite.",
+   "30": "À ceux qui ont tenu bon, les anges annoncent la paix. Répondre au mal par le bien peut déjà transformer une inimitié.",
+   "37": "Choisir le bien demande de reconnaître la source de ce qui impressionne. Le soleil se couche, son Créateur demeure.",
+   "45": "Les signes extérieurs rejoignent finalement ceux qui sont en nous. Observer son propre comportement dans l’épreuve en fait partie."
+  },
+  "mots": [
+   [
+    3,
+    "فُصِّلَتْ",
+    "ف ص ل",
+    "Détailler, rendre distinct ce qui est expliqué."
+   ],
+   [
+    20,
+    "شَهِدَ",
+    "ش ه د",
+    "Témoigner, ici contre ses propres actes."
+   ],
+   [
+    34,
+    "ٱدْفَعْ",
+    "د ف ع",
+    "Repousser, choisir une meilleure réponse au mal."
+   ]
+  ],
+  "lecon": 0
+ },
+ 42: {
+  "idee": "Le même Seigneur révèle une voie commune aux prophètes et apprend aux croyants à régler leurs différends sans se déchirer.",
+  "contexte": null,
+  "etapes": [
+   1,
+   20,
+   36
+  ],
+  "liens": {
+   "1": "La diversité des destinataires ne change pas la source du message. Rien ne ressemble à Celui qui le révèle.",
+   "13": "De Nouh à Issa, le commandement d’établir la religion rend plus grave la division par rivalité.",
+   "20": "Choisir sa récolte, c’est orienter ses efforts vers un gain immédiat ou durable. Même les immenses navires dépendent du vent.",
+   "36": "Cette dépendance invite à écouter les autres. Face à une injustice, se défendre est permis et le pardon qui répare est valorisé.",
+   "44": "Décider ensemble reste possible maintenant. Au retour, personne ne pourra annuler la décision d’Allah.",
+   "51": "La fin revient à la révélation. Inspiration, parole derrière un voile et envoyé sont trois manières de recevoir une direction d’Allah."
+  },
+  "mots": [
+   [
+    38,
+    "شُورَىٰ",
+    "ش و ر",
+    "Consultation, décision construite à plusieurs."
+   ],
+   [
+    40,
+    "عَفَا",
+    "ع ف و",
+    "Pardonner, ici en cherchant la réconciliation."
+   ],
+   [
+    52,
+    "نُورًۭا",
+    "ن و ر",
+    "Lumière, ce qui permet de trouver une direction."
+   ]
+  ],
+  "lecon": 1
+ },
+ 43: {
+  "idee": "L’éclat de l’or peut fausser notre jugement sur un messager, un chef et même un ami.",
+  "contexte": null,
+  "etapes": [
+   1,
+   26,
+   57
+  ],
+  "liens": {
+   "1": "Le serment par le Livre clair invite à comprendre. Monter sur un animal rappelle déjà qu’un jour nous retournerons vers Allah.",
+   "15": "Ce rappel demande de penser par soi-même. Une coutume ancienne ne prouve pas qu’elle soit vraie.",
+   "26": "Ibrahim rompt avec l’héritage de son père. Même un toit en argent ne confère aucune valeur spirituelle à son propriétaire.",
+   "46": "Pharaon commet précisément cette erreur. Il oppose son royaume et ses fleuves à Moussa pour discréditer le message.",
+   "57": "Issa aussi est jugé à travers de fausses comparaisons. Il invite à adorer Celui qui est son Seigneur et le nôtre.",
+   "67": "Quand cette vérité apparaît, les compagnons qui se confortaient dans l’erreur se reprochent leur influence mutuelle.",
+   "81": "La fin revient au Seigneur des cieux. Ceux qui Le reconnaissent comme Créateur sont appelés à tirer les conséquences de leur réponse."
+  },
+  "mots": [
+   [
+    35,
+    "مَتَـٰعُ",
+    "م ت ع",
+    "Jouissance, avantage limité à la vie présente."
+   ],
+   [
+    22,
+    "ءَاثَـٰرِهِم",
+    "أ ث ر",
+    "Traces, habitudes héritées que l’on suit."
+   ],
+   [
+    67,
+    "ٱلْأَخِلَّآءُ",
+    "خ ل ل",
+    "Amis intimes, que leurs choix peuvent séparer."
+   ]
+  ],
+  "lecon": 0
+ },
+ 44: {
+  "idee": "L’avertissement donné par miséricorde invite à changer avant que les avantages dont on se croyait maître ne disparaissent.",
+  "contexte": null,
+  "etapes": [
+   1,
+   17,
+   34
+  ],
+  "liens": {
+   "1": "Le serment par le Livre clair souligne le sérieux du message révélé de nuit. Face à la fumée, les hommes promettent de croire si elle se dissipe.",
+   "17": "Une autre nuit, Moussa part avec les siens. Les poursuivants laissent derrière eux jardins et richesses.",
+   "34": "Ces disparitions répondent à ceux qui ne voient rien après la mort. La création a un but et un jour départagera les hommes.",
+   "43": "La nourriture comparée au métal fondu fait sentir une souffrance intérieure que l’ancien prestige ne peut atténuer.",
+   "51": "À cette fausse sécurité répond une demeure où l’on peut demander des fruits sans craindre de tout perdre."
+  },
+  "mots": [
+   [
+    3,
+    "مُّبَـٰرَكَةٍ",
+    "ب ر ك",
+    "Bénie, une nuit porteuse de bien."
+   ],
+   [
+    10,
+    "بِدُخَانٍۢ",
+    "د خ ن",
+    "Fumée, menace qui enveloppe les gens."
+   ],
+   [
+    51,
+    "أَمِينٍۢ",
+    "أ م ن",
+    "Sécurité, fin de la peur pour les pieux."
+   ]
+  ],
+  "lecon": 0
+ },
+ 45: {
+  "idee": "Prendre ses désirs pour guide empêche de lire les signes du monde et prépare la surprise de retrouver ses actes inscrits.",
+  "contexte": null,
+  "etapes": [
+   1,
+   16,
+   21
+  ],
+  "liens": {
+   "1": "La pluie et les vents sont familiers. Les reconnaître comme des signes demande pourtant de dépasser l’habitude.",
+   "16": "Recevoir un Livre ne suffit pas davantage. La rivalité peut diviser ceux qui possèdent déjà la connaissance.",
+   "21": "Le registre met fin aux prétentions. À genoux, chaque communauté découvre ce qu’elle a fait du savoir reçu."
+  },
+  "mots": [
+   [
+    3,
+    "لَـَٔايَـٰتٍۢ",
+    "أ ي ي",
+    "Signes, indices visibles qui invitent à réfléchir."
+   ],
+   [
+    23,
+    "هَوَىٰهُ",
+    "ه و ي",
+    "Penchant, ici érigé en autorité."
+   ],
+   [
+    28,
+    "جَاثِيَةًۭ",
+    "ج ث و",
+    "À genoux, posture d’attente devant le jugement."
+   ]
+  ],
+  "lecon": 0
+ },
+ 46: {
+  "idee": "Un proche peut rejeter un appel bienveillant tandis que des auditeurs inattendus l’écoutent et le transmettent.",
+  "contexte": null,
+  "etapes": [
+   1,
+   21,
+   29
+  ],
+  "liens": {
+   "1": "Le Messager s’inscrit dans une continuité. Il suit ce qui lui est révélé sans prétendre maîtriser l’avenir.",
+   "15": "La réponse au message divise jusque dans les foyers. Un enfant prie pour ses parents, un autre raille leur appel à croire au retour.",
+   "21": "Les ‘Ad aussi interprètent tout selon leurs attentes. Le nuage espéré comme pluie apporte le vent annoncé par Houd.",
+   "29": "Les djinns, eux, demandent le silence puis retournent avertir les leurs. Le Prophète peut donc patienter même quand les siens refusent."
+  },
+  "mots": [
+   [
+    29,
+    "يَسْتَمِعُونَ",
+    "س م ع",
+    "Écouter, ici avec attention avant de transmettre."
+   ],
+   [
+    15,
+    "كُرْهًۭا",
+    "ك ر ه",
+    "Peine, effort physique de la mère."
+   ],
+   [
+    35,
+    "فَٱصْبِرْ",
+    "ص ب ر",
+    "Tenir bon, sans hâter l’issue."
+   ]
+  ],
+  "lecon": 0
+ },
+ 47: {
+  "idee": "La manière d’écouter, d’obéir et de donner révèle si la foi a vraiment changé nos priorités.",
+  "contexte": null,
+  "etapes": [
+   1,
+   16,
+   32
+  ],
+  "liens": {
+   "1": "Le contraste entre les œuvres perdues et les œuvres préservées devient sensible dans la description de l’eau, du lait, du vin et du miel du Paradis.",
+   "16": "Certains sortent sans savoir ce qui vient d’être dit. Le verrou sur le cœur décrit le refus de réfléchir malgré une écoute apparente.",
+   "32": "L’appel à donner révèle ce blocage. Celui qui garde tout croit gagner, mais se prive lui-même du bien de son geste."
+  },
+  "mots": [
+   [
+    33,
+    "تُبْطِلُوٓا۟",
+    "ب ط ل",
+    "Annuler, priver ses œuvres de leur fruit."
+   ],
+   [
+    24,
+    "أَقْفَالُهَآ",
+    "ق ف ل",
+    "Verrous, image d’une compréhension bloquée."
+   ],
+   [
+    38,
+    "يَبْخَلُ",
+    "ب خ ل",
+    "Avarice, dont le premier perdant est celui qui retient."
+   ]
+  ],
+  "lecon": 0
+ },
+ 48: {
+  "idee": "Ce qui paraît un retard peut ouvrir un chemin de paix et préparer une victoire que les croyants ne voient pas encore.",
+  "contexte": [
+   1,
+   4834,
+   "Les croyants n’ont pas pu entrer à La Mecque cette année-là. Anas identifie la victoire annoncée dès le premier verset à l’accord de paix de Houdaybiya."
+  ],
+  "etapes": [
+   1,
+   11,
+   27
+  ],
+  "liens": {
+   "1": "Les croyants ont été empêchés d’atteindre le sanctuaire. Pourtant, Allah parle déjà de victoire et apaise leurs cœurs.",
+   "11": "Ceux qui sont restés pensaient que le Prophète et ses compagnons ne reviendraient pas. Leur excuse masque cette attente.",
+   "18": "Sous l’arbre, les présents s’engagent malgré l’incertitude. Allah connaît leur intention et leur donne la sérénité.",
+   "27": "L’entrée annoncée se fera en sécurité. Comme une jeune pousse qui épaissit avant de tenir debout, la communauté se fortifie progressivement."
+  },
+  "mots": [
+   [
+    1,
+    "فَتْحًۭا",
+    "ف ت ح",
+    "Ouverture, ici une issue favorable."
+   ],
+   [
+    4,
+    "ٱلسَّكِينَةَ",
+    "س ك ن",
+    "Sérénité, calme qui renforce la foi."
+   ],
+   [
+    18,
+    "يُبَايِعُونَكَ",
+    "ب ي ع",
+    "Prêter allégeance, donner sa parole publiquement."
+   ]
+  ],
+  "lecon": 0
+ },
+ 49: {
+  "idee": "Préserver la fraternité commence par savoir quand baisser la voix, vérifier une nouvelle ou garder le silence.",
+  "contexte": [
+   2,
+   4845,
+   "Lors de la visite d’une délégation des Banou Tamim, Abou Bakr et Omar élèvent la voix en présence du Prophète. Le début de la sourate appelle à la retenue."
+  ],
+  "etapes": [
+   1,
+   6,
+   11
+  ],
+  "liens": {
+   "1": "Devant le Prophète, le respect du message passe déjà par le volume de la voix et la patience devant sa porte.",
+   "6": "Le même frein s’applique aux nouvelles. Vérifier avant de réagir évite de blesser des innocents puis d’avoir à réparer.",
+   "11": "Médire ressemble à manger la chair d’un frère mort. Absent, il ne peut se défendre. Les différences entre peuples appellent la connaissance mutuelle.",
+   "14": "Le dernier mot concerne ce que chacun dit de lui-même. Affirmer sa foi ne prouve pas encore qu’elle a pénétré le cœur."
+  },
+  "mots": [
+   [
+    6,
+    "فَتَبَيَّنُوٓا۟",
+    "ب ي ن",
+    "Vérifier, rendre les faits clairs avant d’agir."
+   ],
+   [
+    10,
+    "فَأَصْلِحُوا۟",
+    "ص ل ح",
+    "Réconcilier, réparer une relation rompue."
+   ],
+   [
+    13,
+    "لِتَعَارَفُوٓا۟",
+    "ع ر ف",
+    "Se connaître mutuellement, vocation de la diversité."
+   ]
+  ],
+  "lecon": 2
+ },
+ 50: {
+  "idee": "Celui qui fait revivre la terre connaît déjà nos paroles les plus discrètes et nous ramènera devant Lui.",
+  "contexte": null,
+  "etapes": [
+   1,
+   16,
+   30
+  ],
+  "liens": {
+   "1": "Le serment par le Coran glorieux précède une objection. Comment retrouver les corps dispersés ? Allah sait exactement ce que la terre en retire.",
+   "6": "La terre qui semblait morte produit pourtant des palmiers chargés de fruits. Voilà comment envisager la sortie des tombes.",
+   "12": "Les peuples précédents avaient aussi rejeté les avertissements. La première création n’a pourtant pas épuisé Celui qui peut la renouveler.",
+   "16": "La veine jugulaire évoque une proximité intime. Même la pensée intérieure est connue, et deux anges recueillent les paroles.",
+   "19": "Au moment du retour, le voile levé signifie que ce que l’homme pouvait ignorer devient évident.",
+   "30": "Le Feu demande encore des occupants tandis que le Paradis est rapproché de ceux qui revenaient déjà vers Allah.",
+   "36": "Le cri que tous entendront contraste avec la liberté présente. Aujourd’hui le Prophète rappelle le Coran sans contraindre à croire."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْمَجِيدِ",
+    "م ج د",
+    "Glorieux, grandeur du Coran invoqué en ouverture."
+   ],
+   [
+    16,
+    "ٱلْوَرِيدِ",
+    "و ر د",
+    "Veine jugulaire, image de proximité."
+   ],
+   [
+    18,
+    "رَقِيبٌ",
+    "ر ق ب",
+    "Observateur, qui ne laisse pas échapper la parole."
+   ]
+  ],
+  "lecon": 0
+ },
+ 51: {
+  "idee": "Puisque la subsistance vient d’Allah, l’homme peut consacrer ses nuits à la prière et réserver une part de ses biens au démuni.",
+  "contexte": null,
+  "etapes": [
+   1,
+   24,
+   47
+  ],
+  "liens": {
+   "1": "Les serments évoquent des forces qui dispersent, portent et répartissent. Cet ordre en mouvement souligne la certitude de la rétribution.",
+   "15": "Cette certitude change deux habitudes privées, le sommeil et l’usage de l’argent.",
+   "24": "Le partage prend un visage quand Ibrahim sert spontanément ses visiteurs. Ceux-ci annoncent une naissance et une mission auprès du peuple de Lout.",
+   "38": "Après ce peuple viennent d’autres avertissements. Même le vent qui transporte peut devenir destructeur.",
+   "47": "Celui qui déploie le ciel n’a pas besoin de notre nourriture. L’adoration répond à notre vocation, pas à un manque chez Lui."
+  },
+  "mots": [
+   [
+    1,
+    "وَٱلذَّٰرِيَـٰتِ",
+    "ذ ر و",
+    "Disperser, mouvement des vents."
+   ],
+   [
+    19,
+    "حَقٌّۭ",
+    "ح ق ق",
+    "Droit, ce qui revient au nécessiteux."
+   ],
+   [
+    58,
+    "ٱلرَّزَّاقُ",
+    "ر ز ق",
+    "Pourvoyeur, Celui qui nourrit sans avoir besoin d’être nourri."
+   ]
+  ],
+  "lecon": 0
+ },
+ 52: {
+  "idee": "Les objections contre le Messager ramènent chacun à une évidence, personne n’a pu se donner lui-même l’existence.",
+  "contexte": null,
+  "etapes": [
+   1,
+   17,
+   29
+  ],
+  "liens": {
+   "1": "Le mont, le Livre et la mer sont pris à témoin. Même ce qui semble inébranlable bougera quand le jugement arrivera.",
+   "17": "À l’effondrement des repères répond la joie des familles réunies. Elles se souviennent d’avoir craint ce jour ensemble.",
+   "29": "Les contestataires sont ramenés à leur propre origine. Ils n’ont créé ni leur personne ni les cieux. Leurs accusations ne leur donnent aucune autorité sur la révélation.",
+   "45": "Puisque le Messager ne maîtrise pas l’échéance, la réponse immédiate est de patienter et de louer Allah au fil du jour."
+  },
+  "mots": [
+   [
+    1,
+    "وَٱلطُّورِ",
+    "ط و ر",
+    "Mont, lieu évoqué dans le serment."
+   ],
+   [
+    21,
+    "رَهِينٌۭ",
+    "ر ه ن",
+    "Gage, chacun engagé par ses actes."
+   ],
+   [
+    35,
+    "خُلِقُوا۟",
+    "خ ل ق",
+    "Créer, donner existence à ce qui n’était pas."
+   ]
+  ],
+  "lecon": 0
+ },
+ 53: {
+  "idee": "La certitude du message reçu par le Prophète contraste avec les suppositions sur lesquelles les hommes fondent leurs cultes.",
+  "contexte": null,
+  "etapes": [
+   1,
+   19,
+   33
+  ],
+  "liens": {
+   "1": "Le serment par l’étoile qui descend appuie la fiabilité du Messager. Son regard n’a pas dévié de ce qui lui a été montré.",
+   "19": "À ce témoignage s’opposent des noms transmis sans preuve. Donner un nom à une idole ne lui confère aucun pouvoir.",
+   "33": "Les feuillets anciens apportent un critère plus solide. Nul ne portera le fardeau d’un autre et chacun retrouvera son effort.",
+   "56": "Si mes actes m’engagent personnellement, la prosternation finale est une réponse que personne ne peut donner à ma place."
+  },
+  "mots": [
+   [
+    3,
+    "ٱلْهَوَىٰٓ",
+    "ه و ي",
+    "Désir, inclination personnelle distinguée du message."
+   ],
+   [
+    23,
+    "ٱلظَّنَّ",
+    "ظ ن ن",
+    "Supposition, croyance sans preuve."
+   ],
+   [
+    39,
+    "سَعَىٰ",
+    "س ع ي",
+    "Effort, ce vers quoi chacun tend activement."
+   ]
+  ],
+  "lecon": 0
+ },
+ 54: {
+  "idee": "À chaque récit, le même refrain offre au lecteur la possibilité d’entendre aujourd’hui ce que d’autres ont refusé hier.",
+  "contexte": null,
+  "etapes": [
+   1,
+   9,
+   41
+  ],
+  "liens": {
+   "1": "Un signe peut être vu et aussitôt écarté comme magie. Les récits montrent les conséquences de ce réflexe.",
+   "9": "Nouh, traité de fou, appelle au secours. Les eaux du ciel et du sol se rejoignent tandis que l’arche le porte.",
+   "18": "Après l’eau, le vent. Les hommes arrachés comme des troncs de palmiers paraissaient pourtant solidement établis.",
+   "23": "Cette fois, l’eau est à partager. Le refus des tours d’eau aboutit à la mise à mort de la chamelle.",
+   "33": "Au milieu de la destruction, le salut de la famille de Lout rappelle que la reconnaissance a aussi des conséquences.",
+   "41": "Après Pharaon, le rappel s’adresse aux auditeurs eux-mêmes. Leur nombre ne les met pas à l’abri.",
+   "47": "La répétition des avertissements aboutit à cette précision. Même les plus petits actes sont inscrits."
+  },
+  "mots": [
+   [
+    1,
+    "ٱقْتَرَبَتِ",
+    "ق ر ب",
+    "Approcher, urgence de l’Heure."
+   ],
+   [
+    17,
+    "يَسَّرْنَا",
+    "ي س ر",
+    "Faciliter, ici rendre le rappel accessible."
+   ],
+   [
+    49,
+    "بِقَدَرٍۢ",
+    "ق د ر",
+    "Mesure, ordre auquel rien n’échappe."
+   ]
+  ],
+  "lecon": 0
+ },
+ 55: {
+  "idee": "Le refrain adressé aux humains et aux djinns invite à reconnaître la miséricorde dans les dons reçus, la justice et la promesse du retour.",
+  "contexte": null,
+  "etapes": [
+   1,
+   14,
+   26,
+   46
+  ],
+  "liens": {
+   "1": "La balance relie le ciel à l’étal du marchand. L’ordre établi dans la création appelle chacun à peser honnêtement.",
+   "14": "Argile et feu rappellent les origines différentes des deux destinataires. Le même refrain les invite à reconnaître les dons qui les entourent.",
+   "26": "Même ces merveilles passent. Seul demeure le Seigneur vers qui se tournent les créatures et devant qui elles répondront.",
+   "46": "La crainte de comparaître change alors de perspective. Elle ouvre sur des jardins où l’eau et les fruits sont à portée de main.",
+   "62": "Deux autres jardins prolongent l’invitation. Le refrain qui accompagnait les dons présents revient devant les dons promis."
+  },
+  "mots": [
+   [
+    4,
+    "ٱلْبَيَانَ",
+    "ب ي ن",
+    "Expression, capacité de rendre sa pensée claire."
+   ],
+   [
+    7,
+    "ٱلْمِيزَانَ",
+    "و ز ن",
+    "Balance, ordre et exigence d’équité."
+   ],
+   [
+    26,
+    "فَانٍۢ",
+    "ف ن ي",
+    "Périssable, voué à disparaître."
+   ]
+  ],
+  "lecon": 1
+ },
+ 56: {
+  "idee": "Les gestes ordinaires de semer, boire et allumer un feu préparent à reconnaître Celui dont dépend aussi notre dernier souffle.",
+  "contexte": null,
+  "etapes": [
+   1,
+   57,
+   75
+  ],
+  "liens": {
+   "1": "L’événement renverse les rangs humains. Les montagnes deviennent poussière et trois groupes apparaissent.",
+   "11": "Ceux qui prenaient les devants sont désormais les plus proches. Leur parole est débarrassée de toute blessure.",
+   "27": "Le deuxième groupe reçoit l’ombre et l’eau abondantes, images d’un repos sans menace de manque.",
+   "41": "La même attente d’ombre et d’eau tourne au désarroi pour ceux qui niaient le retour. Fumée et eau brûlante ne soulagent rien.",
+   "57": "Avant le dernier souffle, un simple champ révèle déjà la limite de notre pouvoir. Nous semons sans pouvoir garantir la germination.",
+   "75": "Le serment par les positions des étoiles souligne la grandeur du Coran. Au chevet du mourant, aucun témoin ne peut faire revenir l’âme.",
+   "88": "Les trois groupes du début reparaissent. L’événement cosmique rejoint ainsi l’expérience la plus personnelle, la fin de chaque vie."
+  },
+  "mots": [
+   [
+    10,
+    "وَٱلسَّـٰبِقُونَ",
+    "س ب ق",
+    "Devancer, prendre les devants dans le bien."
+   ],
+   [
+    64,
+    "تَزْرَعُونَهُۥٓ",
+    "ز ر ع",
+    "Faire pousser, au-delà du geste de semer."
+   ],
+   [
+    85,
+    "أَقْرَبُ",
+    "ق ر ب",
+    "Plus proche, une proximité qui échappe aux témoins."
+   ]
+  ],
+  "lecon": 0
+ },
+ 57: {
+  "idee": "Ce que nous possédons nous est confié pour un temps et prend sa valeur dans ce que nous en faisons pour la justice.",
+  "contexte": null,
+  "etapes": [
+   1,
+   12,
+   25
+  ],
+  "liens": {
+   "1": "Le Premier et le Dernier connaît même ce qui entre dans la terre. Nos possessions s’inscrivent dans une histoire plus longue que nous.",
+   "7": "Ce qui nous est parvenu passera à d’autres. Le don est appelé un beau prêt pour rendre sensible la promesse d’une récompense multipliée.",
+   "12": "La lumière des croyants rend visible ce qu’ils ont préparé. Derrière le mur, les autres découvrent qu’on ne peut emprunter cette lumière au dernier moment.",
+   "16": "Le cœur peut encore revivre comme un sol arrosé. En revanche, le prestige de ce monde jaunit comme une récolte.",
+   "25": "Le Livre donne des repères, la balance figure l’équité et le fer rappelle les moyens concrets dont les hommes disposent pour agir."
+  },
+  "mots": [
+   [
+    7,
+    "مُّسْتَخْلَفِينَ",
+    "خ ل ف",
+    "Successeurs, dépositaires après d’autres."
+   ],
+   [
+    11,
+    "قَرْضًا",
+    "ق ر ض",
+    "Prêt, image du don dont Allah promet la récompense."
+   ],
+   [
+    16,
+    "تَخْشَعَ",
+    "خ ش ع",
+    "S’adoucir, devenir réceptif au rappel."
+   ]
+  ],
+  "lecon": 0
+ },
+ 58: {
+  "idee": "Allah entend la plainte d’une femme isolée aussi bien que les conversations dont un groupe voudrait exclure les autres.",
+  "contexte": [
+   1,
+   0,
+   "Une femme conteste auprès du Prophète une formule prononcée par son époux qui la prive de vie conjugale. Le texte commence par reconnaître que sa plainte a été entendue."
+  ],
+  "etapes": [
+   1,
+   5,
+   14
+  ],
+  "liens": {
+   "1": "Comparer son épouse à sa mère ne la transforme pas en mère. Cette parole injuste exige réparation avant la reprise de la vie intime.",
+   "5": "Puisqu’Allah entend les propos privés, les confidences doivent servir le bien. Faire une place dans l’assemblée traduit le même souci d’inclusion.",
+   "14": "À l’inverse, les faux serments servent de bouclier à ceux qui veulent cacher leur conduite. Ils ne peuvent la dissimuler à Allah."
+  },
+  "mots": [
+   [
+    1,
+    "سَمِعَ",
+    "س م ع",
+    "Entendre, jusque dans une plainte privée."
+   ],
+   [
+    9,
+    "تَنَـٰجَيْتُمْ",
+    "ن ج و",
+    "Confidence, échange soustrait aux autres."
+   ],
+   [
+    11,
+    "تَفَسَّحُوا۟",
+    "ف س ح",
+    "Faire place, ici dans une assemblée."
+   ]
+  ],
+  "lecon": 1
+ },
+ 59: {
+  "idee": "L’expulsion d’un groupe retranché et l’accueil des émigrés montrent la différence entre se croire protégé et protéger réellement autrui.",
+  "contexte": null,
+  "etapes": [
+   1,
+   6,
+   18
+  ],
+  "liens": {
+   "1": "Les forteresses paraissaient garantir la sécurité. Pourtant, leurs habitants finissent par démolir leurs propres maisons.",
+   "6": "Que faire des biens laissés ? Leur répartition évite qu’ils circulent seulement entre les riches. Les habitants qui accueillent les émigrés partagent malgré leurs propres besoins.",
+   "11": "À cet accueil réel s’opposent des alliés qui promettent de partir ensemble mais abandonnent les leurs au moment critique.",
+   "18": "La montagne qui se fendrait sous le poids du rappel invite à examiner son propre cœur. La fin nomme Celui qui connaît le visible et le caché."
+  },
+  "mots": [
+   [
+    2,
+    "حُصُونُهُم",
+    "ح ص ن",
+    "Forteresses, sécurité que l’on croyait absolue."
+   ],
+   [
+    9,
+    "وَيُؤْثِرُونَ",
+    "أ ث ر",
+    "Préférer, donner priorité à autrui."
+   ],
+   [
+    18,
+    "لِغَدٍۢ",
+    "غ د و",
+    "Demain, image du jour où l’on retrouvera ses actes."
+   ]
+  ],
+  "lecon": 1
+ },
+ 60: {
+  "idee": "La fidélité à Allah demande de distinguer une hostilité réelle d’une simple différence de croyance.",
+  "contexte": [
+   12,
+   4891,
+   "Aïcha rapporte que le Prophète recevait l’engagement des croyantes venues le rejoindre en se référant aux conditions du verset 12."
+  ],
+  "etapes": [
+   1,
+   8,
+   10
+  ],
+  "liens": {
+   "1": "Le début parle d’adversaires qui ont expulsé le Messager et les croyants. Leur communiquer des secrets expose la communauté.",
+   "4": "Ibrahim refuse le culte de son peuple mais s’en remet à Allah. L’hostilité présente peut encore laisser place à l’affection.",
+   "8": "La distinction est explicite. À qui ne combat ni n’expulse, le texte permet la bienveillance et recommande l’équité.",
+   "10": "Dans le cas des femmes venues chercher refuge, cette équité implique de considérer leur foi déclarée et les droits matériels liés aux unions précédentes."
+  },
+  "mots": [
+   [
+    1,
+    "بِٱلْمَوَدَّةِ",
+    "و د د",
+    "Affection, ici exploitée dans un conflit."
+   ],
+   [
+    8,
+    "تَبَرُّوهُمْ",
+    "ب ر ر",
+    "Bien agir, bienveillance active envers les gens pacifiques."
+   ],
+   [
+    8,
+    "وَتُقْسِطُوٓا۟",
+    "ق س ط",
+    "Être équitable, respecter les droits d’autrui."
+   ]
+  ],
+  "lecon": 0
+ },
+ 61: {
+  "idee": "Une parole de foi prend sa force lorsque des personnes agissent ensemble pour tenir ce qu’elles ont promis.",
+  "contexte": null,
+  "etapes": [
+   1,
+   5,
+   10
+  ],
+  "liens": {
+   "1": "Les pierres d’un édifice se soutiennent mutuellement. L’image donne à voir la solidité d’un groupe dont les actes suivent les paroles.",
+   "5": "Les gens de Moussa savaient qu’il était envoyé et lui faisaient pourtant du tort. Issa confirme ce qui précède et annonce Ahmad.",
+   "10": "Le commerce proposé engage les biens et les personnes en vue du pardon. Les disciples d’Issa en donnent l’exemple en répondant à son appel."
+  },
+  "mots": [
+   [
+    3,
+    "مَقْتًا",
+    "م ق ت",
+    "Vive réprobation, devant l’écart entre dire et faire."
+   ],
+   [
+    4,
+    "صَفًّۭا",
+    "ص ف ف",
+    "Rang, cohésion de ceux qui agissent ensemble."
+   ],
+   [
+    10,
+    "تِجَـٰرَةٍۢ",
+    "ت ج ر",
+    "Commerce, image d’un engagement qui porte du fruit."
+   ]
+  ],
+  "lecon": 0
+ },
+ 62: {
+  "idee": "Le vendredi révèle ce que signifie avoir appris le Livre quand un gain immédiat réclame notre attention.",
+  "contexte": [
+   11,
+   0,
+   "Alors que le Prophète se tient debout, des auditeurs le quittent pour une activité marchande ou une distraction. La fin éclaire le rappel concernant la prière du vendredi."
+  ],
+  "etapes": [
+   1,
+   9
+  ],
+  "liens": {
+   "1": "Le Messager récite, purifie et enseigne. Recevoir des mots n’est donc qu’un commencement.",
+   "5": "L’âne transporte des livres sans rien apprendre. L’image vise ceux qui ont reçu une responsabilité et n’en font rien.",
+   "9": "La caravane qui attire les auditeurs met cette leçon à l’épreuve. Le commerce peut reprendre après la prière."
+  },
+  "mots": [
+   [
+    2,
+    "وَيُعَلِّمُهُمُ",
+    "ع ل م",
+    "Enseigner, rendre le Livre et la sagesse accessibles."
+   ],
+   [
+    5,
+    "يَحْمِلُ",
+    "ح م ل",
+    "Porter, ici sans profiter de ce que l’on transporte."
+   ],
+   [
+    9,
+    "فَٱسْعَوْا۟",
+    "س ع ي",
+    "Se diriger résolument vers le rappel."
+   ]
+  ],
+  "lecon": 0
+ },
+ 63: {
+  "idee": "Ce que l’on fait de son argent et du temps qui reste révèle davantage que les déclarations les plus convaincantes.",
+  "contexte": null,
+  "etapes": [
+   1,
+   9
+  ],
+  "liens": {
+   "1": "Les poutres appuyées impressionnent mais ne se tiennent pas seules. Ceux qui parlent si bien pensent que chaque cri les vise et veulent priver les autres de ressources.",
+   "9": "L’avertissement se tourne alors vers les croyants. Donner aujourd’hui évite d’avoir à réclamer un délai quand la mort arrive."
+  },
+  "mots": [
+   [
+    2,
+    "جُنَّةًۭ",
+    "ج ن ن",
+    "Bouclier, usage défensif des serments."
+   ],
+   [
+    4,
+    "خُشُبٌۭ",
+    "خ ش ب",
+    "Bois, apparence imposante sans vie intérieure."
+   ],
+   [
+    9,
+    "تُلْهِكُمْ",
+    "ل ه و",
+    "Distraire, détourner de l’essentiel."
+   ]
+  ],
+  "lecon": 0
+ },
+ 64: {
+  "idee": "Le vrai gain apparaît au rassemblement et se prépare dans notre manière de traverser une perte, de pardonner et de partager.",
+  "contexte": null,
+  "etapes": [
+   1,
+   11
+  ],
+  "liens": {
+   "1": "Le Créateur connaît ce qu’on ne dit pas. Il peut donc évaluer autrement que nous une vie apparemment réussie.",
+   "5": "Ceux qui niaient le retour verront ce qu’ils ont réellement gagné ou perdu.",
+   "11": "Une famille aimée peut devenir une épreuve. La réponse proposée allie vigilance, pardon et générosité selon ses moyens."
+  },
+  "mots": [
+   [
+    9,
+    "يَجْمَعُكُمْ",
+    "ج م ع",
+    "Rassembler, réunir tous les hommes."
+   ],
+   [
+    9,
+    "ٱلتَّغَابُنِ",
+    "غ ب ن",
+    "Perte, écart entre gain apparent et résultat réel."
+   ],
+   [
+    16,
+    "شُحَّ",
+    "ش ح ح",
+    "Avidité, tendance à retenir pour soi."
+   ]
+  ],
+  "lecon": 0
+ },
+ 65: {
+  "idee": "La rupture du couple ne suspend pas les obligations envers la personne dont on se sépare.",
+  "contexte": null,
+  "etapes": [
+   1,
+   8
+  ],
+  "liens": {
+   "1": "Compter le délai protège le logement et laisse ouverte une réconciliation. Si les parents se séparent, l’allaitement demande encore concertation et prise en charge.",
+   "8": "Le rappel des cités qui ont négligé les commandements donne du poids à ces règles domestiques. Allah connaît aussi ce qui se passe dans une maison."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْعِدَّةَ",
+    "ع د د",
+    "Compter, respecter la durée du délai."
+   ],
+   [
+    2,
+    "مَخْرَجًۭا",
+    "خ ر ج",
+    "Issue, possibilité qui s’ouvre dans la difficulté."
+   ],
+   [
+    7,
+    "سَعَةٍۢ",
+    "و س ع",
+    "Aisance, mesure des moyens dont on dispose."
+   ]
+  ],
+  "lecon": 0
+ },
+ 66: {
+  "idee": "Même dans la maison d’un prophète, la confiance se répare par le repentir et chacun demeure responsable de sa foi.",
+  "contexte": [
+   1,
+   4912,
+   "Aïcha rapporte un épisode où le Prophète renonce à du miel après des remarques de ses épouses. Ce récit éclaire la distinction entre un choix personnel et un interdit."
+  ],
+  "etapes": [
+   1,
+   6,
+   10
+  ],
+  "liens": {
+   "1": "Le désir de satisfaire ses proches ne transforme pas le permis en interdit. La divulgation d’une confidence appelle ensuite un retour sincère.",
+   "6": "Le passage du foyer du Prophète à toutes les familles élargit la responsabilité. Chacun commence par se corriger lui-même.",
+   "10": "Être épouse d’un prophète ne sauve pas automatiquement. À l’inverse, l’épouse de Pharaon peut demander une demeure auprès d’Allah. Maryam illustre à son tour une foi personnelle."
+  },
+  "mots": [
+   [
+    1,
+    "تُحَرِّمُ",
+    "ح ر م",
+    "Interdire, ici se priver de ce qui est permis."
+   ],
+   [
+    3,
+    "أَسَرَّ",
+    "س ر ر",
+    "Confier un secret à quelqu’un."
+   ],
+   [
+    8,
+    "نَّصُوحًا",
+    "ن ص ح",
+    "Sincère, qualité du repentir demandé."
+   ]
+  ],
+  "lecon": 0
+ },
+ 67: {
+  "idee": "Le ciel, les oiseaux et l’eau sous nos pieds révèlent combien notre sécurité quotidienne dépend de Celui qui éprouve nos actes.",
+  "contexte": null,
+  "etapes": [
+   1,
+   6,
+   15
+  ],
+  "liens": {
+   "1": "La vie est une épreuve de qualité. Le regard invité à chercher une faille dans le ciel revient épuisé, sans en découvrir.",
+   "6": "À ce regard attentif s’oppose le regret de ceux qui n’ont voulu ni écouter ni réfléchir.",
+   "12": "L’écoute sincère change les choix faits loin des regards. Le Créateur connaît même les intentions cachées.",
+   "15": "Ce même Seigneur soutient les oiseaux quand ils replient leurs ailes et rend la terre praticable. Cette stabilité est un don.",
+   "23": "La dernière question ramène à un verre d’eau. Si toute l’eau devenait inaccessible, aucun de nos prétendus protecteurs ne pourrait en garantir le retour."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْمُلْكُ",
+    "م ل ك",
+    "Royauté, pouvoir qui embrasse toute chose."
+   ],
+   [
+    2,
+    "أَحْسَنُ",
+    "ح س ن",
+    "Meilleur, critère de qualité des actes."
+   ],
+   [
+    30,
+    "غَوْرًۭا",
+    "غ و ر",
+    "Enfoncé, hors de portée dans le sol."
+   ]
+  ],
+  "lecon": 1
+ },
+ 68: {
+  "idee": "La noblesse du caractère se mesure au traitement des plus faibles, surtout lorsqu’on croit pouvoir agir sans témoin.",
+  "contexte": null,
+  "etapes": [
+   1,
+   17,
+   34
+  ],
+  "liens": {
+   "1": "Le serment par la plume et ce qu’on écrit donne du poids au témoignage sur le caractère du Prophète face aux accusations.",
+   "8": "À ce caractère s’oppose celui qui jure beaucoup mais sème la médisance. Son assurance ne mérite pas la confiance.",
+   "17": "Les propriétaires jurent de récolter tôt pour écarter les pauvres. Au matin, le jardin dévasté leur fait reconnaître leur propre injustice.",
+   "34": "Le jardin perdu dément l’idée qu’être riche garantit un accueil favorable. Aucune promesse ne rend justes et coupables interchangeables.",
+   "48": "Devant ces résistances, le Prophète est invité à patienter. L’histoire de Younous rappelle aussi qu’Allah peut relever celui qui L’appelle dans la détresse."
+  },
+  "mots": [
+   [
+    1,
+    "وَٱلْقَلَمِ",
+    "ق ل م",
+    "Plume, instrument qui garde la trace des mots."
+   ],
+   [
+    4,
+    "خُلُقٍ",
+    "خ ل ق",
+    "Caractère, manière durable d’agir."
+   ],
+   [
+    25,
+    "حَرْدٍۢ",
+    "ح ر د",
+    "Détermination, ici au service du refus de partager."
+   ]
+  ],
+  "lecon": 0
+ },
+ 69: {
+  "idee": "Le Jugement qui semblait lointain devient personnel au moment où chacun reçoit le récit de sa propre vie.",
+  "contexte": null,
+  "etapes": [
+   1,
+   19,
+   38
+  ],
+  "liens": {
+   "1": "Le titre répété éveille l’attention. Les peuples qui avaient traité le jugement de mensonge n’ont pu empêcher leur propre chute.",
+   "13": "Les désastres locaux laissent place à un bouleversement qui touche la terre et les montagnes ensemble.",
+   "19": "La scène se resserre sur une personne. Heureuse de s’être préparée, elle invite les autres à lire son livre.",
+   "25": "L’autre voudrait n’avoir rien reçu. Son argent et son autorité ne compensent pas son indifférence envers le pauvre.",
+   "38": "Le serment par le visible et l’invisible garantit le sérieux de cet avertissement. Il vient du Seigneur des mondes."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْحَآقَّةُ",
+    "ح ق ق",
+    "Inévitable, une réalité qui s’imposera."
+   ],
+   [
+    19,
+    "كِتَـٰبَهُۥ",
+    "ك ت ب",
+    "Livre, ici le bilan que chacun reçoit."
+   ],
+   [
+    20,
+    "حِسَابِيَهْ",
+    "ح س ب",
+    "Compte, rencontre à laquelle le croyant se préparait."
+   ]
+  ],
+  "lecon": 0
+ },
+ 70: {
+  "idee": "Contre l’impatience qui nous affole dans le manque et nous ferme dans l’abondance, la sourate propose la constance et le partage.",
+  "contexte": null,
+  "etapes": [
+   1,
+   19,
+   36
+  ],
+  "liens": {
+   "1": "Un homme réclame que le châtiment arrive. L’ascension des anges rappelle que notre mesure du temps ne fixe pas l’échéance d’Allah.",
+   "8": "Le ciel semble fondre et les montagnes perdent la consistance de la roche. Même les liens familiaux ne garantissent plus de protection.",
+   "19": "Comment sortir de la panique ? La prière régulière, les droits accordés au pauvre et les engagements tenus transforment les habitudes.",
+   "36": "Se presser autour du Messager ne suffit donc pas. À la sortie des tombes, chacun retrouvera ce qu’il a préparé."
+  },
+  "mots": [
+   [
+    19,
+    "هَلُوعًا",
+    "ه ل ع",
+    "Inquiet, tiraillé par la peur de manquer."
+   ],
+   [
+    23,
+    "دَآئِمُونَ",
+    "د و م",
+    "Assidus, fidèles dans la durée."
+   ],
+   [
+    24,
+    "حَقٌّۭ",
+    "ح ق ق",
+    "Droit, part reconnue au démuni."
+   ]
+  ],
+  "lecon": 1
+ },
+ 71: {
+  "idee": "Nouh varie les moments, les mots et la manière d’appeler son peuple sans pouvoir choisir la réponse à sa place.",
+  "contexte": null,
+  "etapes": [
+   1,
+   5,
+   21
+  ],
+  "liens": {
+   "1": "Nouh avertit avant le châtiment. Le temps qui reste permet encore de demander pardon.",
+   "5": "Aux doigts dans les oreilles et aux vêtements rabattus pour ne pas entendre, il répond par de nouvelles approches, de l’entretien discret à l’appel public.",
+   "21": "L’influence des chefs et des idoles explique cet enfermement. Après avoir exposé ses efforts, Nouh remet leur sort à Allah et demande pardon pour les croyants."
+  },
+  "mots": [
+   [
+    5,
+    "دَعَوْتُ",
+    "د ع و",
+    "Appeler, ici un effort renouvelé chaque jour."
+   ],
+   [
+    10,
+    "ٱسْتَغْفِرُوا۟",
+    "غ ف ر",
+    "Pardonner, ouvrir un avenir malgré les fautes."
+   ],
+   [
+    7,
+    "وَٱسْتَكْبَرُوا۟",
+    "ك ب ر",
+    "S’enorgueillir, se fermer délibérément au rappel."
+   ]
+  ],
+  "lecon": 0
+ },
+ 72: {
+  "idee": "En écoutant le Coran, des djinns apprennent à distinguer la direction venue d’Allah des prétentions à connaître l’invisible.",
+  "contexte": null,
+  "etapes": [
+   1,
+   16
+  ],
+  "liens": {
+   "1": "Ces auditeurs inattendus révisent les propos qu’ils acceptaient autrefois. Ils reconnaissent aussi que tous les djinns ne font pas les mêmes choix.",
+   "16": "L’eau abondante elle-même peut devenir une épreuve. L’essentiel reste de savoir qui l’on invoque quand on entre dans un lieu de prière.",
+   "20": "Le Messager répond en son propre nom. Il invoque Allah seul et ne connaît pas de lui-même la date de ce qui est annoncé."
+  },
+  "mots": [
+   [
+    1,
+    "عَجَبًۭا",
+    "ع ج ب",
+    "Étonnant, ce qui interrompt les habitudes d’écoute."
+   ],
+   [
+    2,
+    "ٱلرُّشْدِ",
+    "ر ش د",
+    "Rectitude, direction qu’ils reconnaissent aussitôt."
+   ],
+   [
+    26,
+    "ٱلْغَيْبِ",
+    "غ ي ب",
+    "Invisible, ce qui échappe aux créatures."
+   ]
+  ],
+  "lecon": 0
+ },
+ 73: {
+  "idee": "La récitation patiente de la nuit prépare à supporter les paroles difficiles du jour, selon les forces de chacun.",
+  "contexte": [
+   20,
+   0,
+   "Le dernier verset évoque des croyants qui veillent une grande partie de la nuit. La maladie, les voyages et d’autres obligations expliquent l’allègement final."
+  ],
+  "etapes": [
+   1,
+   10,
+   20
+  ],
+  "liens": {
+   "1": "Quand les occupations se taisent, la voix et l’attention peuvent mieux se rejoindre. Cette préparation soutient une lourde mission.",
+   "10": "La première épreuve de cette préparation est d’entendre le démenti sans répondre avec brutalité. Le sort de Pharaon rappelle que le jugement appartient à Allah.",
+   "20": "Le dernier verset tient compte de la maladie et des voyages. L’allègement permet de garder le lien avec le Coran malgré des capacités différentes."
+  },
+  "mots": [
+   [
+    4,
+    "وَرَتِّلِ",
+    "ر ت ل",
+    "Réciter distinctement, laisser chaque mot se déployer."
+   ],
+   [
+    5,
+    "ثَقِيلًا",
+    "ث ق ل",
+    "Lourd, le poids de la parole à transmettre."
+   ],
+   [
+    20,
+    "تَيَسَّرَ",
+    "ي س ر",
+    "Accessible, ce qu’on peut réellement réciter."
+   ]
+  ],
+  "lecon": 0
+ },
+ 74: {
+  "scenes": {
+   "32": "Les gens des jardins interrogent ceux qui se trouvent dans le Feu. Leur réponse relie le refus du Jour du compte à leur manière de vivre."
+  },
+  "idee": "Se lever pour avertir exige de purifier sa conduite et de rester lucide devant ceux qui refusent d’écouter.",
+  "contexte": [
+   1,
+   4925,
+   "Après une interruption de la révélation, le Prophète revoit l’ange. Effrayé, il demande qu’on le couvre. L’ordre de se lever pour avertir prend alors tout son sens."
+  ],
+  "etapes": [
+   1,
+   32
+  ],
+  "liens": {
+   "1": "Celui qui s’enveloppe est invité à se lever. Avant le discours aux autres viennent la grandeur d’Allah, la propreté et la patience.",
+   "8": "Un homme réfléchit longuement mais utilise sa réflexion pour disqualifier le message comme magie. Sa richesse n’empêche pas son erreur.",
+   "32": "La lune, la nuit et l’aube sont prises à témoin de la gravité de l’avertissement. Les intéressés reconnaissent avoir négligé la prière et le pauvre et nié le Jugement.",
+   "49": "Les ânes sauvages qui fuient le lion rendent visible le paradoxe. On fuit le rappel comme un danger alors qu’il avertit du danger."
+  },
+  "mots": [
+   [
+    2,
+    "فَأَنذِرْ",
+    "ن ذ ر",
+    "Avertir, prévenir avant que le mal arrive."
+   ],
+   [
+    4,
+    "فَطَهِّرْ",
+    "ط ه ر",
+    "Purifier, jusque dans le vêtement."
+   ],
+   [
+    38,
+    "رَهِينَةٌ",
+    "ر ه ن",
+    "En gage, chacun lié à ses propres choix."
+   ]
+  ],
+  "lecon": 0
+ },
+ 75: {
+  "idee": "Celui qui a formé notre corps jusque dans les détails peut nous relever et nous faire reconnaître ce que nous avons fait.",
+  "contexte": null,
+  "etapes": [
+   1,
+   16,
+   26
+  ],
+  "liens": {
+   "1": "Les serments par la Résurrection et l’âme qui se blâme rapprochent le compte futur d’une expérience présente, le reproche intérieur.",
+   "16": "Celui qui peut réunir les os assure aussi au Prophète qu’Il rassemblera la récitation. Il peut donc écouter sans précipiter sa langue.",
+   "20": "Une autre hâte apparaît chez ceux qui préfèrent l’immédiat. Le contraste entre les visages lumineux et assombris dévoile le résultat de ce choix.",
+   "26": "Au dernier souffle, personne ne peut retenir la vie. Celui qui l’avait donnée à partir d’une goutte peut la rendre."
+  },
+  "mots": [
+   [
+    2,
+    "ٱللَّوَّامَةِ",
+    "ل و م",
+    "Se reprocher, mouvement intérieur de la conscience."
+   ],
+   [
+    4,
+    "بَنَانَهُۥ",
+    "ب ن ن",
+    "Extrémités des doigts, détail de la création."
+   ],
+   [
+    20,
+    "ٱلْعَاجِلَةَ",
+    "ع ج ل",
+    "Immédiat, ce que l’on préfère à la vie future."
+   ]
+  ],
+  "lecon": 0
+ },
+ 76: {
+  "idee": "La reconnaissance prend sa forme la plus désintéressée lorsqu’on nourrit quelqu’un sans même attendre son merci.",
+  "contexte": null,
+  "etapes": [
+   1,
+   5,
+   23
+  ],
+  "liens": {
+   "1": "L’homme a reçu de quoi entendre, voir et choisir sa route. Ses dons lui permettent de répondre librement.",
+   "5": "Les justes utilisent cette liberté pour nourrir même un captif. Ils ne demandent rien aux bénéficiaires et Allah reconnaît Lui-même leur effort.",
+   "23": "La patience et le rappel quotidien entretiennent cette liberté face à l’attrait du gain immédiat."
+  },
+  "mots": [
+   [
+    2,
+    "أَمْشَاجٍۢ",
+    "م ش ج",
+    "Mélange, origine modeste de l’être humain."
+   ],
+   [
+    8,
+    "وَيُطْعِمُونَ",
+    "ط ع م",
+    "Nourrir, faire parvenir le repas à l’autre."
+   ],
+   [
+    9,
+    "شُكُورًا",
+    "ش ك ر",
+    "Remerciement, auquel les donateurs renoncent."
+   ]
+  ],
+  "lecon": 0
+ },
+ 77: {
+  "idee": "Chaque retour du refrain invite à reconsidérer un signe du jugement avant qu’il ne soit trop tard pour répondre.",
+  "contexte": null,
+  "etapes": [
+   1,
+   16,
+   29
+  ],
+  "liens": {
+   "1": "Les serments enchaînent des mouvements d’envoi, de dispersion et de séparation. Leur cadence prépare l’affirmation que le rendez-vous annoncé aura lieu.",
+   "16": "Le rappel passe des peuples disparus à notre propre origine. La même terre accueille les vivants et les morts.",
+   "29": "L’ombre attendue ne protège même pas des flammes. L’image retourne en déception l’espoir d’un abri de dernière minute.",
+   "41": "À cette ombre trompeuse répondent l’ombre fraîche et les sources des pieux. Le refrain invite à croire avant de constater la différence."
+  },
+  "mots": [
+   [
+    1,
+    "وَٱلْمُرْسَلَـٰتِ",
+    "ر س ل",
+    "Envoyés, ouverture sur une succession ordonnée."
+   ],
+   [
+    13,
+    "ٱلْفَصْلِ",
+    "ف ص ل",
+    "Décision, moment où les différends seront tranchés."
+   ],
+   [
+    15,
+    "لِّلْمُكَذِّبِينَ",
+    "ك ذ ب",
+    "Démentir, traiter de mensonge l’avertissement."
+   ]
+  ],
+  "lecon": 0
+ },
+ 78: {
+  "idee": "Le rythme du sommeil et du réveil prépare à comprendre la grande nouvelle disputée au début, celle de la résurrection.",
+  "contexte": null,
+  "etapes": [
+   1,
+   17,
+   37
+  ],
+  "liens": {
+   "1": "La nouvelle divise les auditeurs. Avant d’en décrire l’accomplissement, la sourate leur fait regarder une journée ordinaire.",
+   "6": "La terre est comparée à un lit et les montagnes à des piquets. La nuit couvre les activités comme un vêtement et le jour les relance.",
+   "17": "Au réveil quotidien succède un réveil collectif. La Trompe rassemble les hommes et les montagnes elles-mêmes semblent devenir un mirage.",
+   "21": "Ce qui paraissait oublié est alors retrouvé dans un registre. Les transgresseurs n’attendaient aucun compte.",
+   "31": "Au manque d’eau fraîche répondent les jardins. Le don du Seigneur dépasse la seule idée d’un décompte.",
+   "37": "Même les anges attendent la permission de parler. Souhaiter devenir poussière exprime le regret extrême de celui qui voit ses actes."
+  },
+  "mots": [
+   [
+    2,
+    "ٱلنَّبَإِ",
+    "ن ب أ",
+    "Nouvelle, annonce d’une importance décisive."
+   ],
+   [
+    9,
+    "سُبَاتًۭا",
+    "س ب ت",
+    "Repos, interruption des activités."
+   ],
+   [
+    17,
+    "ٱلْفَصْلِ",
+    "ف ص ل",
+    "Décision, séparation entre des issues différentes."
+   ]
+  ],
+  "lecon": 0
+ },
+ 79: {
+  "idee": "La question urgente porte sur ce que chacun prépare pour l’Heure dont seul Allah connaît le moment.",
+  "contexte": null,
+  "etapes": [
+   1,
+   15,
+   27
+  ],
+  "liens": {
+   "1": "Les serments évoquent des mouvements puissants et ordonnés. Ils préparent le passage soudain de l’immobilité des tombes au rassemblement.",
+   "6": "Ceux qui trouvent impossible de revenir à partir d’os usés découvrent qu’un seul cri suffit.",
+   "15": "Pharaon illustre le refus de toute limite. Moussa l’invite à se purifier mais il proclame sa propre suprématie.",
+   "27": "La hauteur du ciel remet cette prétention à sa place. Celui qui l’a construit peut aisément recréer l’homme.",
+   "34": "La véritable différence se situe donc dans nos choix. Préférer l’immédiat ou retenir un désir conduit à deux demeures différentes.",
+   "42": "La date appartient à Allah. Le Messager peut déjà nous avertir et une vie entière semblera alors aussi courte qu’un soir."
+  },
+  "mots": [
+   [
+    19,
+    "فَتَخْشَىٰ",
+    "خ ش ي",
+    "Révérence, fruit attendu de la connaissance."
+   ],
+   [
+    17,
+    "طَغَىٰ",
+    "ط غ ي",
+    "Dépasser la limite, ici par abus de pouvoir."
+   ],
+   [
+    40,
+    "ٱلْهَوَىٰ",
+    "ه و ي",
+    "Passion, désir que l’on peut retenir."
+   ]
+  ],
+  "lecon": 0
+ },
+ 80: {
+  "idee": "La personne qui cherche sincèrement à apprendre mérite l’attention même quand quelqu’un de plus influent occupe déjà la conversation.",
+  "contexte": [
+   1,
+   0,
+   "Un aveugle vient chercher un enseignement pendant que l’attention se porte sur une personne qui se croit sans besoin."
+  ],
+  "etapes": [
+   1,
+   17,
+   33
+  ],
+  "liens": {
+   "1": "L’aveugle fait la démarche de venir. L’autre se croit sans besoin. Le reproche réoriente l’attention vers la disponibilité de l’auditeur.",
+   "17": "Celui qui se croit indépendant est invité à regarder son commencement. Il n’a maîtrisé ni sa naissance ni le terme de sa vie.",
+   "24": "Pour s’en convaincre, un repas suffit. Avant le fruit, il a fallu la pluie, la terre ouverte et la pousse.",
+   "33": "Ceux qui partageaient la même table auront chacun leur préoccupation. Les visages révèlent alors la joie ou l’angoisse."
+  },
+  "mots": [
+   [
+    1,
+    "عَبَسَ",
+    "ع ب س",
+    "Froncer les sourcils, un refus perceptible avant les mots."
+   ],
+   [
+    3,
+    "يَزَّكَّىٰٓ",
+    "ز ك و",
+    "Se purifier, progresser grâce à ce qu’on reçoit."
+   ],
+   [
+    8,
+    "يَسْعَىٰ",
+    "س ع ي",
+    "S’empresser, effort de celui qui vient apprendre."
+   ]
+  ],
+  "lecon": 0
+ },
+ 81: {
+  "idee": "Le bouleversement du monde dévoile les actes cachés et donne toute son urgence au message transmis fidèlement.",
+  "contexte": null,
+  "etapes": [
+   1,
+   15
+  ],
+  "liens": {
+   "1": "Au milieu des astres bouleversés, la question adressée à la fillette enterrée vivante révèle son innocence et met en cause ses meurtriers.",
+   "15": "Les serments par les astres, la nuit et l’aube qui respire soulignent la fiabilité de la transmission. Comme le jour qui se lève, le message rend la route visible."
+  },
+  "mots": [
+   [
+    1,
+    "كُوِّرَتْ",
+    "ك و ر",
+    "Enrouler, image du soleil dont la lumière disparaît."
+   ],
+   [
+    8,
+    "ٱلْمَوْءُۥدَةُ",
+    "و أ د",
+    "Enterrée vivante, la victime à qui la parole revient."
+   ],
+   [
+    18,
+    "وَٱلصُّبْحِ",
+    "ص ب ح",
+    "Matin, lumière qui se déploie comme un souffle."
+   ]
+  ],
+  "lecon": 0
+ },
+ 82: {
+  "idee": "Le Créateur qui nous a façonnés avec soin nous invite à ne pas prendre Sa générosité pour une absence de jugement.",
+  "contexte": null,
+  "etapes": [
+   1,
+   6,
+   13
+  ],
+  "liens": {
+   "1": "Le ciel s’ouvre et les tombes se retournent. Ce qui était enfoui ressort, y compris les conséquences laissées derrière soi.",
+   "6": "Le regard revient du ciel au corps harmonieusement formé. La générosité du Créateur n’empêche pas les témoins de consigner nos choix.",
+   "13": "Les registres conduisent à des issues différentes. Même la personne la plus proche ne pourra décider du sort d’une autre."
+  },
+  "mots": [
+   [
+    1,
+    "ٱنفَطَرَتْ",
+    "ف ط ر",
+    "Se fendre, rupture de l’ordre familier."
+   ],
+   [
+    6,
+    "غَرَّكَ",
+    "غ ر ر",
+    "Tromper, donner une fausse assurance."
+   ],
+   [
+    11,
+    "كَـٰتِبِينَ",
+    "ك ت ب",
+    "Écrire, conserver la trace des actes."
+   ]
+  ],
+  "lecon": 0
+ },
+ 83: {
+  "idee": "Le commerçant qui veut tout recevoir et donne moins oublie qu’il devra lui aussi rendre des comptes.",
+  "contexte": null,
+  "etapes": [
+   1,
+   7,
+   29
+  ],
+  "liens": {
+   "1": "Le même homme change de mesure selon son intérêt. La question du réveil après la mort révèle pourquoi ce détail compte.",
+   "7": "La rouille ne couvre pas le métal en un instant. À force de répéter une faute, le cœur peine à reconnaître le vrai.",
+   "18": "Au registre des actes injustes répond celui des justes. Leurs visages expriment déjà le bonheur de l’accueil reçu.",
+   "29": "Le renversement final rappelle la balance du début. Ceux qui se croyaient en position de juger les croyants découvrent leur propre résultat."
+  },
+  "mots": [
+   [
+    1,
+    "لِّلْمُطَفِّفِينَ",
+    "ط ف ف",
+    "Frauder, retrancher même une petite quantité."
+   ],
+   [
+    2,
+    "يَسْتَوْفُونَ",
+    "و ف ي",
+    "Exiger la pleine mesure pour soi."
+   ],
+   [
+    14,
+    "رَانَ",
+    "ر ي ن",
+    "Rouille, effet cumulatif des fautes sur le cœur."
+   ]
+  ],
+  "lecon": 0
+ },
+ 84: {
+  "idee": "Chaque effort nous rapproche d’une rencontre avec Allah, même quand nous pensons avancer sans destination.",
+  "contexte": null,
+  "etapes": [
+   1,
+   6,
+   16
+  ],
+  "liens": {
+   "1": "Ciel et terre répondent à leur Seigneur. L’homme suit lui aussi une trajectoire dont il ne choisit pas le terme.",
+   "6": "Recevoir le registre derrière le dos rend visible l’échec de celui qui pensait ne jamais revenir. L’autre rejoint les siens dans la joie.",
+   "16": "Crépuscule, nuit et pleine lune sont pris à témoin du passage d’un état à l’autre. Refuser de se prosterner ne suspend pas cette progression."
+  },
+  "mots": [
+   [
+    6,
+    "كَادِحٌ",
+    "ك د ح",
+    "Peiner, avancer au prix d’un effort."
+   ],
+   [
+    8,
+    "يَسِيرًۭا",
+    "ي س ر",
+    "Facile, compte accueilli avec indulgence."
+   ],
+   [
+    19,
+    "طَبَقًا",
+    "ط ب ق",
+    "Étape, état auquel succède un autre."
+   ]
+  ],
+  "lecon": 0
+ },
+ 85: {
+  "idee": "Les persécuteurs qui regardent les croyants souffrir oublient qu’ils sont eux-mêmes vus par Allah.",
+  "contexte": null,
+  "etapes": [
+   1,
+   12
+  ],
+  "liens": {
+   "1": "Le serment par le témoin et ce dont il témoigne éclaire la scène. Les persécuteurs sont assis devant les fosses mais Allah voit aussi ce qu’ils font.",
+   "12": "Celui qui peut recommencer la création peut rendre justice aux victimes. La porte du repentir est encore mentionnée pour les coupables.",
+   "17": "Pharaon et les Thamoud rappellent les limites de la puissance. Le Coran demeure préservé malgré ceux qui le démentent."
+  },
+  "mots": [
+   [
+    3,
+    "وَشَاهِدٍۢ",
+    "ش ه د",
+    "Témoin, thème qui revient dans le récit."
+   ],
+   [
+    8,
+    "نَقَمُوا۟",
+    "ن ق م",
+    "Reprocher, ici sans autre grief que la foi."
+   ],
+   [
+    14,
+    "ٱلْوَدُودُ",
+    "و د د",
+    "Aimant, qualité associée au pardon."
+   ]
+  ],
+  "lecon": 0
+ },
+ 86: {
+  "idee": "Comme l’étoile perce la nuit, le Jour du retour révélera les secrets que nous pensions invisibles.",
+  "contexte": null,
+  "etapes": [
+   1,
+   11
+  ],
+  "liens": {
+   "1": "Le serment par l’astre visible dans le noir rappelle que chaque âme est gardée. Celui qui nous a créés d’un liquide peut nous rendre à la vie.",
+   "11": "La pluie revient et la terre se fend pour laisser sortir les pousses. Ce second serment souligne qu’une parole qui tranche mérite d’être prise au sérieux."
+  },
+  "mots": [
+   [
+    1,
+    "وَٱلطَّارِقِ",
+    "ط ر ق",
+    "Visiteur nocturne, identifié ensuite comme un astre."
+   ],
+   [
+    3,
+    "ٱلثَّاقِبُ",
+    "ث ق ب",
+    "Perçant, éclat qui traverse l’obscurité."
+   ],
+   [
+    9,
+    "ٱلسَّرَآئِرُ",
+    "س ر ر",
+    "Secrets, ce qui sera mis à découvert."
+   ]
+  ],
+  "lecon": 0
+ },
+ 87: {
+  "idee": "Le Créateur qui oriente chaque être donne aussi à l’homme un rappel pour choisir ce qui demeure.",
+  "contexte": null,
+  "etapes": [
+   1,
+   6,
+   14
+  ],
+  "liens": {
+   "1": "Le pâturage verdoyant devient un amas sombre. Cette transformation prépare la distinction finale entre ce qui passe et ce qui demeure.",
+   "6": "Après la croissance guidée des plantes, Allah rassure le Prophète sur la récitation et le charge de rappeler.",
+   "14": "Recevoir le rappel conduit à se purifier et à prier. Les feuillets d’Ibrahim et de Moussa portaient déjà cet appel à préférer le durable."
+  },
+  "mots": [
+   [
+    1,
+    "سَبِّحِ",
+    "س ب ح",
+    "Glorifier, reconnaître la perfection du Seigneur."
+   ],
+   [
+    3,
+    "قَدَّرَ",
+    "ق د ر",
+    "Mesurer, donner à chaque chose sa détermination."
+   ],
+   [
+    17,
+    "وَأَبْقَىٰٓ",
+    "ب ق ي",
+    "Plus durable, critère de choix entre les deux vies."
+   ]
+  ],
+  "lecon": 0
+ },
+ 88: {
+  "idee": "Le Prophète attire l’attention sur des signes accessibles à tous et laisse à Allah le jugement des réponses.",
+  "contexte": null,
+  "etapes": [
+   1,
+   17,
+   21
+  ],
+  "liens": {
+   "1": "Le Jour qui enveloppe tout apparaît d’abord à travers des visages épuisés. L’eau brûlante et la nourriture sans force prolongent cette détresse.",
+   "8": "D’autres visages sont heureux de l’effort accompli. À la soif répond une source et à l’épuisement le repos.",
+   "17": "Pour envisager ces deux issues, le regard revient à ce qui est proche, l’animal familier, le ciel et le relief.",
+   "21": "Montrer ces signes donne au Messager sa tâche. Rappeler lui appartient, contraindre les consciences ne lui appartient pas."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْغَـٰشِيَةِ",
+    "غ ش ي",
+    "Envelopper, événement qui atteint chacun."
+   ],
+   [
+    9,
+    "لِّسَعْيِهَا",
+    "س ع ي",
+    "Effort, dont le fruit réjouit enfin."
+   ],
+   [
+    21,
+    "فَذَكِّرْ",
+    "ذ ك ر",
+    "Rappeler, mission distincte de la contrainte."
+   ]
+  ],
+  "lecon": 0
+ },
+ 89: {
+  "idee": "L’abondance et la privation sont deux épreuves dont la réponse se lit dans le sort réservé au pauvre et à l’orphelin.",
+  "contexte": null,
+  "etapes": [
+   1,
+   15,
+   21
+  ],
+  "liens": {
+   "1": "Le serment par l’aube et la nuit qui passe invite à réfléchir au temps qui emporte même les grandeurs apparemment durables.",
+   "6": "Ni les colonnes ni les édifices taillés dans le roc n’ont protégé ceux qui ont abusé de leur puissance.",
+   "15": "L’erreur des puissants se répète à petite échelle quand on confond richesse et honneur. L’orphelin négligé révèle cette erreur.",
+   "21": "Quand la terre est broyée, celui qui accumulait voudrait avoir préparé quelque chose pour sa vie véritable.",
+   "27": "Au regret d’avoir tout gardé répond un tout autre retour. L’âme apaisée est invitée à rejoindre les serviteurs d’Allah."
+  },
+  "mots": [
+   [
+    1,
+    "وَٱلْفَجْرِ",
+    "ف ج ر",
+    "Aube, seuil entre nuit et jour."
+   ],
+   [
+    15,
+    "ٱبْتَلَىٰهُ",
+    "ب ل و",
+    "Éprouver, aussi bien par le don que par la restriction."
+   ],
+   [
+    28,
+    "رَاضِيَةًۭ",
+    "ر ض و",
+    "Satisfaite, accueillie avec agrément."
+   ]
+  ],
+  "lecon": 0
+ },
+ 90: {
+  "idee": "La montée difficile consiste à employer ses moyens pour rendre la liberté à quelqu’un ou nourrir une personne quand la nourriture manque.",
+  "contexte": null,
+  "etapes": [
+   1,
+   11
+  ],
+  "liens": {
+   "1": "Le serment par la cité et la filiation situe l’effort dans une vie partagée. Deux yeux et une langue donnent des moyens de choisir sa route.",
+   "11": "La pente devient un geste concret. Libérer ou nourrir coûte à celui qui donne et soulage celui qui reçoit. La patience et la compassion se soutiennent mutuellement."
+  },
+  "mots": [
+   [
+    4,
+    "كَبَدٍ",
+    "ك ب د",
+    "Peine, effort inhérent à la vie."
+   ],
+   [
+    11,
+    "ٱلْعَقَبَةَ",
+    "ع ق ب",
+    "Passage escarpé, image d’un choix coûteux."
+   ],
+   [
+    17,
+    "بِٱلْمَرْحَمَةِ",
+    "ر ح م",
+    "Compassion, disposition que l’on s’encourage à garder."
+   ]
+  ],
+  "lecon": 0
+ },
+ 91: {
+  "idee": "Comme le jour révèle et la nuit recouvre, nos choix peuvent faire grandir ce qu’il y a de bon en nous ou l’enfouir.",
+  "contexte": null,
+  "etapes": [
+   1,
+   11
+  ],
+  "liens": {
+   "1": "Les serments passent du soleil à la lune, du jour à la nuit, puis à l’âme. Les contrastes visibles préparent à reconnaître en soi le bien et le mal.",
+   "11": "Les Thamoud connaissaient la part d’eau de la chamelle. En la tuant, ils montrent comment une limite connue peut être volontairement franchie."
+  },
+  "mots": [
+   [
+    7,
+    "وَنَفْسٍۢ",
+    "ن ف س",
+    "Âme, lieu du choix moral."
+   ],
+   [
+    9,
+    "زَكَّىٰهَا",
+    "ز ك و",
+    "Purifier, faire grandir le bien."
+   ],
+   [
+    10,
+    "دَسَّىٰهَا",
+    "د س س",
+    "Enfouir, étouffer ce qui devrait grandir."
+   ]
+  ],
+  "lecon": 0
+ },
+ 92: {
+  "idee": "Deux personnes peuvent employer leurs forces dans des directions opposées selon qu’elles donnent ou se croient à l’abri du besoin.",
+  "contexte": null,
+  "etapes": [
+   1,
+   12
+  ],
+  "liens": {
+   "1": "Le serment oppose nuit et jour, masculin et féminin. Ces contrastes préparent celui des conduites. L’un donne avec confiance, l’autre retient en se croyant indépendant.",
+   "12": "Le dernier donateur ne rembourse aucun service. Il donne pour plaire à Allah, ce qui explique comment il peut agir sans attendre de contrepartie."
+  },
+  "mots": [
+   [
+    4,
+    "لَشَتَّىٰ",
+    "ش ت ت",
+    "Divers, efforts orientés vers des fins opposées."
+   ],
+   [
+    7,
+    "لِلْيُسْرَىٰ",
+    "ي س ر",
+    "Facilité, voie rendue praticable."
+   ],
+   [
+    20,
+    "وَجْهِ",
+    "و ج ه",
+    "Visage, ici rechercher l’agrément du Seigneur."
+   ]
+  ],
+  "lecon": 0
+ },
+ 93: {
+  "idee": "Pour rassurer le Prophète sur son avenir, Allah lui rappelle les secours déjà reçus et l’invite à les prolonger envers autrui.",
+  "contexte": [
+   3,
+   4951,
+   "Une femme fait remarquer au Prophète que son compagnon tarde à venir. Le verset 3 répond à la crainte d’un abandon."
+  ],
+  "etapes": [
+   1,
+   6,
+   9
+  ],
+  "liens": {
+   "1": "Le serment rapproche l’éclat du matin et le calme de la nuit. Le silence de la nuit n’est pas un abandon. Le Seigneur n’a pas délaissé Son Prophète.",
+   "6": "À la promesse d’un avenir meilleur répondent trois souvenirs. Orphelin, il a trouvé refuge. En quête de direction, il a été guidé. Dans le besoin, il a reçu de quoi vivre.",
+   "9": "À son tour, il peut protéger l’orphelin, accueillir celui qui demande et parler du bienfait reçu. La mémoire du secours devient une façon de traiter les autres."
+  },
+  "mots": [
+   [
+    3,
+    "وَدَّعَكَ",
+    "و د ع",
+    "Délaisser, ce que le Seigneur dément."
+   ],
+   [
+    6,
+    "فَـَٔاوَىٰ",
+    "أ و ي",
+    "Abriter, offrir un refuge à l’orphelin."
+   ],
+   [
+    9,
+    "تَقْهَرْ",
+    "ق ه ر",
+    "Dominer, profiter de la faiblesse d’un autre."
+   ]
+  ],
+  "lecon": 0
+ },
+ 94: {
+  "idee": "Quand la charge paraît écrasante, la sourate invite à reconnaître le soutien déjà présent dans la difficulté et à se tourner vers Allah.",
+  "contexte": null,
+  "etapes": [
+   1,
+   5,
+   7
+  ],
+  "liens": {
+   "1": "La poitrine ouverte et le dos libéré rendent sensible le soulagement du Prophète. Une mission demeure, mais son poids devient supportable.",
+   "5": "La formule répétée dit « avec » la difficulté. Elle invite à repérer une aide qui peut déjà coexister avec l’épreuve.",
+   "7": "Le soulagement retrouvé permet de reprendre l’effort. La dernière phrase indique vers qui diriger son désir au terme de chaque tâche."
+  },
+  "mots": [
+   [
+    1,
+    "نَشْرَحْ",
+    "ش ر ح",
+    "Ouvrir la poitrine, donner de l’aisance intérieure."
+   ],
+   [
+    2,
+    "وِزْرَكَ",
+    "و ز ر",
+    "Fardeau, ce qui pesait sur le Prophète."
+   ],
+   [
+    5,
+    "يُسْرًا",
+    "ي س ر",
+    "Facilité, associée à la difficulté elle-même."
+   ]
+  ],
+  "lecon": 0
+ },
+ 95: {
+  "idee": "La dignité reçue à la création donne tout son sens à la responsabilité de croire et de bien agir.",
+  "contexte": null,
+  "etapes": [
+   1,
+   4
+  ],
+  "liens": {
+   "1": "Le serment fait passer de fruits familiers au Sinaï et à la cité sûre. Ces repères de nourriture, de révélation et de sécurité préparent une affirmation sur l’être humain.",
+   "4": "La belle constitution reçue n’est pas à elle seule une garantie. La foi et les bonnes œuvres conduisent à une récompense durable, auprès du plus juste des juges."
+  },
+  "mots": [
+   [
+    4,
+    "تَقْوِيمٍۢ",
+    "ق و م",
+    "Constitution, harmonie donnée à l’être humain."
+   ],
+   [
+    6,
+    "مَمْنُونٍۢ",
+    "م ن ن",
+    "Interrompre, ici une récompense qui ne cesse pas."
+   ],
+   [
+    8,
+    "بِأَحْكَمِ",
+    "ح ك م",
+    "Juger, attribuer à chacun ce qui est juste."
+   ]
+  ],
+  "lecon": 0
+ },
+ 96: {
+  "idee": "Le savoir rapproche d’Allah quand on se souvient de Qui nous l’enseigne, mais l’illusion de se suffire à soi-même conduit à dominer autrui.",
+  "contexte": [
+   1,
+   3,
+   "Dans la grotte de Hira, l’ange demande au Prophète de lire. Aïcha rapporte cette rencontre au début de la révélation. Le récit concerne les premiers versets."
+  ],
+  "etapes": [
+   1,
+   6
+  ],
+  "liens": {
+   "1": "L’ordre de lire est donné au nom du Créateur. Entre l’origine fragile de l’homme et sa capacité d’écrire se mesure le don reçu.",
+   "6": "Celui qui oublie avoir appris ce qu’il ignorait peut se croire indépendant. Le rappel du retour corrige cette illusion.",
+   "9": "L’orgueil conduit à empêcher un autre de prier. Face à la menace, la réponse est de se prosterner. En s’abaissant devant Allah, le serviteur se rapproche de Lui."
+  },
+  "mots": [
+   [
+    1,
+    "ٱقْرَأْ",
+    "ق ر أ",
+    "Lire ou réciter, en commençant par le nom du Seigneur."
+   ],
+   [
+    4,
+    "بِٱلْقَلَمِ",
+    "ق ل م",
+    "Plume, moyen de transmettre le savoir."
+   ],
+   [
+    19,
+    "وَٱقْتَرِب",
+    "ق ر ب",
+    "Se rapprocher, ici par la prosternation."
+   ]
+  ],
+  "lecon": 0
+ },
+ 97: {
+  "idee": "La valeur d’une nuit ne tient pas à sa durée mais à ce qu’Allah y fait descendre.",
+  "contexte": null,
+  "etapes": [
+   1,
+   4
+  ],
+  "liens": {
+   "1": "La révélation du Coran donne à cette nuit son importance. La comparaison avec mille mois bouleverse notre manière habituelle de mesurer le temps.",
+   "4": "La descente des anges et de l’Esprit répond à celle du Coran au début. La paix dure jusqu’à la première lumière du matin."
+  },
+  "mots": [
+   [
+    1,
+    "أَنزَلْنَـٰهُ",
+    "ن ز ل",
+    "Faire descendre, ici le Coran."
+   ],
+   [
+    1,
+    "ٱلْقَدْرِ",
+    "ق د ر",
+    "Valeur et décret, deux dimensions du nom de cette nuit."
+   ],
+   [
+    5,
+    "سَلَـٰمٌ",
+    "س ل م",
+    "Paix, étendue jusqu’à l’aube."
+   ]
+  ],
+  "lecon": 0
+ },
+ 98: {
+  "idee": "La preuve apportée par le Messager appelle une réponse concrète, adorer Allah sincèrement, prier et partager.",
+  "contexte": null,
+  "etapes": [
+   1,
+   6
+  ],
+  "liens": {
+   "1": "La preuve est précisée dès le deuxième verset. Un messager récite des feuillets purifiés. Pourtant, même après cet éclaircissement, des lecteurs se divisent.",
+   "6": "Ce qui départage les réponses est la foi jointe aux actes. La récompense culmine dans un agrément réciproque entre Allah et Ses serviteurs."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْبَيِّنَةُ",
+    "ب ي ن",
+    "Preuve claire, rendue présente par le Messager."
+   ],
+   [
+    5,
+    "مُخْلِصِينَ",
+    "خ ل ص",
+    "Sincères, consacrant le culte à Allah seul."
+   ],
+   [
+    8,
+    "رَّضِىَ",
+    "ر ض و",
+    "Agrément, évoqué dans les deux sens."
+   ]
+  ],
+  "lecon": 0
+ },
+ 99: {
+  "idee": "Aucun geste n’est trop petit pour être retrouvé le jour où la terre racontera ce qu’elle a porté.",
+  "contexte": null,
+  "etapes": [
+   1,
+   6
+  ],
+  "liens": {
+   "1": "Le sol habituellement silencieux devient témoin. Si la terre parle, précise le texte, c’est parce que son Seigneur le lui a ordonné.",
+   "6": "Du bouleversement de la terre entière, on passe au poids d’une particule. Le même critère vaut pour le bien discret et pour le mal que l’on minimise."
+  },
+  "mots": [
+   [
+    2,
+    "أَثْقَالَهَا",
+    "ث ق ل",
+    "Fardeaux, contenus que la terre rejette."
+   ],
+   [
+    4,
+    "تُحَدِّثُ",
+    "ح د ث",
+    "Raconter, donner à connaître ce qui s’est passé."
+   ],
+   [
+    7,
+    "ذَرَّةٍ",
+    "ذ ر ر",
+    "Particule, image d’un poids infime."
+   ]
+  ],
+  "lecon": 0
+ },
+ 100: {
+  "idee": "L’énergie que nous consacrons à nos biens peut nous faire oublier Celui à qui nous les devons.",
+  "contexte": null,
+  "etapes": [
+   1,
+   6
+  ],
+  "liens": {
+   "1": "Le serment fait entendre le souffle des coursiers et voir les étincelles sous leurs sabots. Après cette course intense, le texte demande implicitement ce qui mobilise l’homme avec autant de force.",
+   "6": "L’attachement aux biens donne la réponse. Quand les tombes et les cœurs livreront leur contenu, les motivations cachées compteront autant que les apparences."
+  },
+  "mots": [
+   [
+    1,
+    "ضَبْحًۭا",
+    "ض ب ح",
+    "Halètement, effort rendu audible."
+   ],
+   [
+    6,
+    "لَكَنُودٌۭ",
+    "ك ن د",
+    "Ingrat, oublieux des bienfaits reçus."
+   ],
+   [
+    10,
+    "وَحُصِّلَ",
+    "ح ص ل",
+    "Mettre au jour, révéler le contenu des cœurs."
+   ]
+  ],
+  "lecon": 0
+ },
+ 101: {
+  "idee": "Quand les montagnes elles-mêmes n’auront plus de poids apparent, c’est le poids de nos actes qui comptera.",
+  "contexte": null,
+  "etapes": [
+   1,
+   6
+  ],
+  "liens": {
+   "1": "Les hommes se dispersent comme des papillons sans direction. Les montagnes deviennent comme de la laine démêlée. Ce qui guidait et stabilisait le monde ne joue plus ce rôle.",
+   "6": "À cette légèreté générale s’oppose le poids qui sauve. La balance lourde annonce une vie heureuse, la légère une chute dans l’abîme."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْقَارِعَةُ",
+    "ق ر ع",
+    "Frapper, le choc qui donne son nom au Jour."
+   ],
+   [
+    4,
+    "كَٱلْفَرَاشِ",
+    "ف ر ش",
+    "Papillons, dispersion désordonnée."
+   ],
+   [
+    6,
+    "مَوَٰزِينُهُۥ",
+    "و ز ن",
+    "Balances, valeur des actes révélée."
+   ]
+  ],
+  "lecon": 0
+ },
+ 102: {
+  "idee": "À force de compter ce que nous avons de plus que les autres, nous oublions que nous devrons répondre de ce que nous avons reçu.",
+  "contexte": null,
+  "etapes": [
+   1,
+   5
+  ],
+  "liens": {
+   "1": "La course au nombre n’a pas de ligne d’arrivée. Ce sont les tombes qui interrompent ceux qui ne parviennent pas à s’arrêter.",
+   "5": "Ce que l’on pouvait savoir sera vu. La question finale change alors de sens. À la comparaison des fortunes succède la responsabilité envers les bienfaits reçus."
+  },
+  "mots": [
+   [
+    1,
+    "أَلْهَىٰكُمُ",
+    "ل ه و",
+    "Distraire, occuper au point de faire oublier."
+   ],
+   [
+    1,
+    "ٱلتَّكَاثُرُ",
+    "ك ث ر",
+    "Rivaliser pour avoir davantage."
+   ],
+   [
+    8,
+    "ٱلنَّعِيمِ",
+    "ن ع م",
+    "Bien-être, dons dont il faudra répondre."
+   ]
+  ],
+  "lecon": 0
+ },
+ 103: {
+  "scenes": {
+   "1": "Le verset 2 annonce une perte qui concerne l’humanité entière. Le dernier verset répète deux fois le même verbe, « se recommander mutuellement », à propos de la vérité puis de la patience."
+  },
+  "idee": "Le temps devient une perte si la foi et les actes personnels ne s’accompagnent pas d’une entraide dans la vérité et la patience.",
+  "contexte": null,
+  "etapes": [
+   1
+  ],
+  "liens": {
+   "1": "Le temps pris à témoin passe pour tous. Le mot « sauf » ouvre une issue. Croire et agir dépendent de moi. Pour tenir dans le vrai et la patience, chacun a aussi besoin des autres."
+  },
+  "mots": [
+   [
+    1,
+    "وَٱلْعَصْرِ",
+    "ع ص ر",
+    "Temps, témoin du passage de nos vies."
+   ],
+   [
+    2,
+    "خُسْرٍ",
+    "خ س ر",
+    "Perte, ce qui diminue au fil du temps."
+   ],
+   [
+    3,
+    "وَتَوَاصَوْا۟",
+    "و ص ي",
+    "Se recommander mutuellement, chacun donne et reçoit le conseil."
+   ]
+  ],
+  "lecon": 0
+ },
+ 104: {
+  "idee": "La fortune qu’on recompte ne protège pas des conséquences du mépris qu’on affiche envers autrui.",
+  "contexte": null,
+  "etapes": [
+   1,
+   4
+  ],
+  "liens": {
+   "1": "Celui qui rabaisse les gens se rassure en recomptant ses biens. Il finit par attendre de l’argent ce qu’il ne peut donner, une vie sans fin.",
+   "4": "Ce qu’il croyait solide est broyé. Le feu atteint les cœurs, jusque dans le lieu où s’étaient installés le mépris et la fausse assurance."
+  },
+  "mots": [
+   [
+    1,
+    "هُمَزَةٍۢ",
+    "ه م ز",
+    "Dénigrer, attaquer la dignité d’autrui."
+   ],
+   [
+    2,
+    "وَعَدَّدَهُۥ",
+    "ع د د",
+    "Recompter, revenir sans cesse à ses biens."
+   ],
+   [
+    4,
+    "ٱلْحُطَمَةِ",
+    "ح ط م",
+    "Broyer, image qui donne son nom au Feu."
+   ]
+  ],
+  "lecon": 0
+ },
+ 105: {
+  "idee": "L’histoire des gens de l’éléphant montre qu’une puissance impressionnante ne garantit pas la réussite d’un projet.",
+  "contexte": null,
+  "etapes": [
+   1
+  ],
+  "liens": {
+   "1": "La question initiale invite à regarder le résultat. Au début, un éléphant symbolise la force. À la fin, la paille mâchée figure ce qui reste d’une troupe incapable de mener son plan à terme."
+  },
+  "mots": [
+   [
+    2,
+    "كَيْدَهُمْ",
+    "ك ي د",
+    "Stratagème, plan préparé pour atteindre un but."
+   ],
+   [
+    3,
+    "طَيْرًا",
+    "ط ي ر",
+    "Oiseaux, contraste avec la masse de l’éléphant."
+   ],
+   [
+    5,
+    "كَعَصْفٍۢ",
+    "ع ص ف",
+    "Paille, ce qui reste d’une récolte."
+   ]
+  ],
+  "lecon": 0
+ },
+ 106: {
+  "idee": "La sécurité des voyages et la nourriture quotidienne appellent Qouraych à adorer le Seigneur de la Maison.",
+  "contexte": null,
+  "etapes": [
+   1
+  ],
+  "liens": {
+   "1": "Pouvoir repartir chaque saison suppose de voyager sans craindre constamment pour sa vie. Le texte relie donc le commerce à deux dons que la routine peut faire oublier, manger et vivre en sécurité."
+  },
+  "mots": [
+   [
+    1,
+    "لِإِيلَـٰفِ",
+    "أ ل ف",
+    "Familiarité, régularité des voyages."
+   ],
+   [
+    4,
+    "أَطْعَمَهُم",
+    "ط ع م",
+    "Nourrir, réponse à la faim."
+   ],
+   [
+    4,
+    "وَءَامَنَهُم",
+    "أ م ن",
+    "Sécuriser, délivrer de la peur."
+   ]
+  ],
+  "lecon": 0
+ },
+ 107: {
+  "idee": "Le sort réservé à un orphelin et le refus d’un petit service révèlent ce que vaut une piété affichée.",
+  "contexte": null,
+  "etapes": [
+   1,
+   4
+  ],
+  "liens": {
+   "1": "Pour reconnaître celui qui nie le compte final, le texte dirige le regard vers sa porte. Un orphelin s’y présente et se fait repousser.",
+   "4": "Puis le regard entre dans la prière. Chercher à être vu tout en refusant une aide ordinaire révèle la même indifférence sous une apparence religieuse."
+  },
+  "mots": [
+   [
+    2,
+    "يَدُعُّ",
+    "د ع ع",
+    "Repousser brutalement, faire subir un rejet."
+   ],
+   [
+    6,
+    "يُرَآءُونَ",
+    "ر أ ي",
+    "Se montrer, agir pour le regard des autres."
+   ],
+   [
+    7,
+    "وَيَمْنَعُونَ",
+    "م ن ع",
+    "Refuser, retenir ce qui pourrait servir."
+   ]
+  ],
+  "lecon": 0
+ },
+ 108: {
+  "idee": "Face au dénigrement, Allah rappelle au Prophète l’abondance reçue et l’invite à répondre par la prière et le sacrifice.",
+  "contexte": null,
+  "etapes": [
+   1
+  ],
+  "liens": {
+   "1": "La première et la dernière phrase se répondent. Au Prophète est donnée l’abondance. Celui qui le hait est privé de suite. Entre les deux, la reconnaissance remplace la riposte."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْكَوْثَرَ",
+    "ك ث ر",
+    "Abondance, idée portée par le nom Al-Kawthar."
+   ],
+   [
+    2,
+    "وَٱنْحَرْ",
+    "ن ح ر",
+    "Sacrifier, ici pour le Seigneur seul."
+   ],
+   [
+    3,
+    "ٱلْأَبْتَرُ",
+    "ب ت ر",
+    "Coupé, image qui retourne le dénigrement contre son auteur."
+   ]
+  ],
+  "lecon": 0
+ },
+ 109: {
+  "idee": "Le Prophète affirme clairement que son adoration ne se négocie pas avec ceux qui lui demandent de partager leur culte.",
+  "contexte": null,
+  "etapes": [
+   1
+  ],
+  "liens": {
+   "1": "Les répétitions font entendre tour à tour « je » et « vous ». Elles écartent toute confusion sur l’objet de l’adoration avant de reconnaître la séparation des deux voies."
+  },
+  "mots": [
+   [
+    1,
+    "ٱلْكَـٰفِرُونَ",
+    "ك ف ر",
+    "Ceux qui refusent de croire, interlocuteurs du discours."
+   ],
+   [
+    2,
+    "أَعْبُدُ",
+    "ع ب د",
+    "Adorer, verbe repris de part et d’autre."
+   ],
+   [
+    6,
+    "دِينُكُمْ",
+    "د ي ن",
+    "Religion, ici la voie que chacun suit."
+   ]
+  ],
+  "lecon": 0
+ },
+ 110: {
+  "idee": "Au moment où la réussite devient visible pour tous, le Prophète est invité à louer Allah et à Lui demander pardon.",
+  "contexte": [
+   1,
+   4969,
+   "Ibn Abbas comprend dans la victoire et l’entrée des gens en foule un signe que la mission du Prophète approche de son terme."
+  ],
+  "etapes": [
+   1
+  ],
+  "liens": {
+   "1": "Le mouvement va de la foule vers une prière personnelle. Le succès attire les regards vers le Prophète, mais lui est invité à tourner son regard vers Allah."
+  },
+  "mots": [
+   [
+    1,
+    "نَصْرُ",
+    "ن ص ر",
+    "Secours, origine de la victoire."
+   ],
+   [
+    2,
+    "أَفْوَاجًۭا",
+    "ف و ج",
+    "Groupes, entrée collective dans la religion."
+   ],
+   [
+    3,
+    "وَٱسْتَغْفِرْهُ",
+    "غ ف ر",
+    "Demander pardon, même au moment du succès."
+   ]
+  ],
+  "lecon": 0
+ },
+ 111: {
+  "idee": "La richesse et les efforts conjoints d’Abou Lahab et de son épouse ne les protègent pas des conséquences de leur hostilité.",
+  "contexte": [
+   1,
+   4971,
+   "Sur le mont Safa, le Prophète avertit ses proches. Abou Lahab lui souhaite de périr. Le premier verset retourne ses propres paroles contre lui."
+  ],
+  "etapes": [
+   1
+  ],
+  "liens": {
+   "1": "Les mains figurent ce qu’Abou Lahab entreprend. Son surnom évoque la flamme qui réapparaît dans sa peine. Le bois et la corde associent son épouse à cette même image du feu."
+  },
+  "mots": [
+   [
+    1,
+    "تَبَّتْ",
+    "ت ب ب",
+    "Périr, échec annoncé dès l’ouverture."
+   ],
+   [
+    2,
+    "كَسَبَ",
+    "ك س ب",
+    "Acquérir, fruit de ses efforts."
+   ],
+   [
+    5,
+    "مَّسَدٍۭ",
+    "م س د",
+    "Fibres torsadées, matière de la corde."
+   ]
+  ],
+  "lecon": 0
+ },
+ 112: {
+  "idee": "Allah est unique, tous dépendent de Lui et rien ne peut Lui être comparé.",
+  "contexte": null,
+  "etapes": [
+   1
+  ],
+  "liens": {
+   "1": "La première affirmation est précisée par les suivantes. Celui dont tous dépendent ne reçoit la vie de personne, ne la transmet pas par filiation et n’a aucun équivalent."
+  },
+  "mots": [
+   [
+    1,
+    "أَحَدٌ",
+    "أ ح د",
+    "Unique, sans autre qui Lui soit égal."
+   ],
+   [
+    2,
+    "ٱلصَّمَدُ",
+    "ص م د",
+    "Celui vers qui tous se tournent dans le besoin."
+   ],
+   [
+    3,
+    "يَلِدْ",
+    "و ل د",
+    "Engendrer, relation exclue dans les deux sens."
+   ]
+  ],
+  "lecon": 0
+ },
+ 113: {
+  "idee": "Quand un mal échappe à notre regard ou à notre maîtrise, nous pouvons chercher refuge auprès de Celui qui fait naître l’aube.",
+  "contexte": null,
+  "etapes": [
+   1
+  ],
+  "liens": {
+   "1": "La première image donne sens à la suite. Celui qui ouvre le jour au cœur de l’obscurité peut protéger contre ce que la nuit dérobe aux yeux et contre une malveillance cachée."
+  },
+  "mots": [
+   [
+    1,
+    "أَعُوذُ",
+    "ع و ذ",
+    "Chercher refuge, se placer sous une protection."
+   ],
+   [
+    1,
+    "ٱلْفَلَقِ",
+    "ف ل ق",
+    "Aube, lumière qui fend l’obscurité."
+   ],
+   [
+    5,
+    "حَسَدَ",
+    "ح س د",
+    "Envier, souhaiter la disparition du bien d’autrui."
+   ]
+  ],
+  "lecon": 0
+ },
+ 114: {
+  "idee": "Quand une suggestion mauvaise s’insinue en nous, la sourate nous apprend à demander protection à Celui qui connaît et gouverne les hommes.",
+  "contexte": null,
+  "etapes": [
+   1,
+   4
+  ],
+  "liens": {
+   "1": "Avant de nommer le danger, trois titres désignent un seul refuge. Celui qui prend soin des humains règne sur eux et Lui seul mérite leur adoration.",
+   "4": "Le danger agit par une suggestion discrète. Les poitrines désignent ici le lieu intérieur où naît l’hésitation. Une influence humaine peut aussi y introduire le mal."
+  },
+  "mots": [
+   [
+    1,
+    "بِرَبِّ",
+    "ر ب ب",
+    "Seigneur, Celui qui prend soin des hommes."
+   ],
+   [
+    2,
+    "مَلِكِ",
+    "م ل ك",
+    "Souverain, Celui qui détient l’autorité."
+   ],
+   [
+    4,
+    "ٱلْخَنَّاسِ",
+    "خ ن س",
+    "Se retirer, se dérober après avoir suggéré."
+   ]
+  ],
+  "lecon": 0
+ }
+};
+function lireParcoursFr(n){
+ const {idee,contexte,etapes,liens,mots,lecon}=parcoursFr[n];
+ const arabe=t=>'<bdi dir="rtl" lang="ar">'+esc(t)+'</bdi>';
+ const passages=n===1?[
+  [1,4,"Qui invoquons-nous ?","La louange désigne Allah comme Seigneur des mondes, Tout Miséricordieux et Maître du Jour de la rétribution."],
+  [5,5,"Deux fois « Toi seul »","Au centre de la prière, nous affirmons à la fois ce que nous faisons et de qui nous attendons le secours."],
+  [6,7,"Le chemin que nous demandons","Le chemin droit est celui des personnes qu’Allah a comblées de Ses bienfaits."]
+ ]:fiches[n][1];
+ const v=Number(lecture.verset?.(n))||0;
+ const plage=(a,b)=>a===b?"Verset "+a:"Versets <bdi>"+a+"–"+b+"</bdi>";
+ const lire=a=>'<button type="button" class="fa-review" data-fa-read="'+a+'">'+(a===v?"Retrouver le verset ":"Lire à partir du verset ")+a+'</button>';
+ const carte=(rubrique,titre,blocs,a)=>'<details><summary><small>'+rubrique+'</small>'+esc(titre)+'</summary><ul style="padding-inline-start:1.15em;list-style:disc">'+blocs.map(b=>'<li style="margin-block:.65em">'+b+'</li>').join('')+'</ul>'+lire(a)+'</details>';
+ const debut=[esc(idee)];
+ if(contexte){
+  const [verset,hadith,texte]=contexte;
+  debut.push('<b>Le contexte</b> · '+esc(texte)+'<br><small>'+n+':'+verset+(hadith?' · Al-Bukhârî, hadith '+hadith:'')+'</small>');
+ }
+ const intro=carte("L’idée centrale",self.NOMSS[n][0],debut,contexte?.[0]||1);
+ const fil=passages.map(([a,b,titre,resume])=>{
+  const ici=v>=a&&v<=b;
+  const etape=etapes.length>1?" · Étape "+etapes.filter(x=>x<=a).length+"/"+etapes.length:"";
+  const rubrique="Fil conducteur"+etape+" · "+plage(a,b)+(ici?" · Ta lecture au verset "+v:"");
+  const blocs=[esc(parcoursFr[n].scenes?.[a]||resume),esc(liens[a])];
+  const paire=syntheses[n];
+  if(paire)for(const j of [0,3]){
+   const [ref,ar,fr]=paire.p.slice(j,j+3);
+   if(+ref<a||+ref>b)continue;
+   const sens=n===5?(j?"Nous restons ici.":"Nous avons entendu et obéi."):fr;
+   const cadre=n===6&&!j?'Ibrahim explique à son peuple pourquoi il adore le Créateur des astres.':paire.ctx[j/3];
+   blocs.push(esc(cadre)+'<br>'+arabe(ar)+'<br><b>'+esc(sens)+'</b> (v. '+ref+')');
+  }
+  return carte(rubrique,titre,blocs,ici?v:a);
+ }).join("");
+ const lexique=carte("Mots-clés","Trois mots pour comprendre",mots.map(([a,m,r,s])=>{
+  const i=s.indexOf(",");
+  return arabe(m)+' · Racine '+arabe(r)+'<br>'+(i>0?'<b>'+esc(s.slice(0,i))+'</b>'+esc(s.slice(i)):esc(s))+' (v. '+a+')';
+ }),mots[0][0]);
+ const [a,b,titre,action]=lecons[n][lecon];
+ const fin=carte("L’enseignement concret · "+plage(a,b),n===9?'À Hounayn, le nombre ne garantissait rien':titre,['<b>En pratique</b> · '+esc(action)],a);
+ return '<div lang="fr" dir="ltr">'+intro+fil+lexique+fin+'</div>';
+}
 self.filSourate = function(n){
+ if(document.documentElement.dataset.langue!=="ar" && parcoursFr[n]) return lireParcoursFr(n);
  const ar=document.documentElement.dataset.langue==="ar";
  const tr=(fr,arabic)=>ar?arabic:fr;
  const etapes=filsConducteurs[n];
