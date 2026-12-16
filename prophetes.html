@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prophètes · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+<script src="assets/parcours.js?v=themes2"></script>
+<script src="assets/carte-cadre.js"></script>
+<script src="assets/lecture.js?v=prophetes1"></script><script src="assets/langue.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
+.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--line)}
+.onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
+.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
+h2{font-size:15px;font-weight:600;color:var(--mut);margin:18px 0 8px}
+.part{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
+.part>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary h2{margin:0;font-size:18px;font-weight:600;flex:1;color:var(--ink)}
+.part>summary small{color:var(--mut);font-size:13px}
+.part>summary::after{content:"›";color:var(--mut);transform:rotate(90deg);transition:transform .2s}
+.part:not([open])>summary::after{transform:none}
+.tar{display:block;font:400 1.15em/1.5 Amiri,serif;color:var(--red);margin:2px 0 0;text-align:start}
+
+.cpt{color:var(--mut);font-size:14px;margin:4px 0 10px}
+details.reg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0 0 12px;font-size:14px}
+details.reg summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mut)}
+.mots{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin:6px 0 10px}
+.mots button{background:var(--card);cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;direction:ltr;font-size:12px;color:var(--mut)}
+.mots b{font:400 19px/1.9 "Amiri Quran",Amiri,serif;color:var(--ink);margin-inline-end:4px}
+details.so{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 8px}
+details.so summary{cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:baseline;list-style:none}
+details.so summary::-webkit-details-marker{display:none}
+details.so summary b{flex:1;font-weight:600;font-size:15px}details.so summary small{color:var(--mut);font-size:13px}
+.vs{display:block;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:10px 14px;cursor:pointer;font:15px/1.6 Literata,serif}
+.plus{text-align:center;margin:6px 0 14px}.lplus{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 18px;font:14px Literata,serif}
+.vs.vc{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 10px}.vs .hd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}.vs .tg{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:1px 10px;color:var(--mut)}.vs .tg.r{color:var(--red);border-color:var(--red)}.vs .tg .arx{font-size:1.05em}
+.vs .n{color:var(--red);font-size:13px;font-weight:600}
+.vs .a{display:block;direction:rtl;text-align:right;font:400 calc(23px * var(--tx,1))/2.1 "Amiri Quran",Amiri,serif;margin:2px 0}
+.vs .su{font-style:normal;font-size:.8em;color:var(--mut,#888);border:1px solid currentColor;border-radius:8px;padding:0 6px;margin-left:6px}
+.vs .a mark{background:none;color:var(--red)}
+.vs .f{display:block;color:var(--mut);font-size:14px}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+
+/* Navigation compacte : quatre entrées et menu secondaire. */
+.onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.onglets>a,.onglets .plus-menu>summary{min-width:0;text-align:center;padding:8px 3px;display:block;font-size:14px;line-height:1.3;white-space:nowrap;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;text-decoration:none}
+.onglets>a.on,.onglets .plus-menu>summary.on,.onglets .plus-menu[open]>summary{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.onglets .plus-menu{min-width:0;position:relative}
+.onglets .plus-menu>summary{cursor:pointer;list-style:none}
+.onglets .plus-menu>summary::-webkit-details-marker{display:none}
+.onglets .plus-menu small{display:block;font:14px/1.3 Amiri,serif;text-align:center;direction:rtl}
+.onglets .plus-links{position:absolute;z-index:90;right:0;top:100%;width:min(270px,85vw);padding:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.onglets .plus-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;text-decoration:none;color:var(--ink);border-radius:9px;font-size:15px;white-space:normal}
+.onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
+.onglets .plus-links a small{font-size:17px;color:var(--mut)}
+.onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+ 
+.phon{font-family:Georgia,serif;letter-spacing:-.035em}
+.mots button[aria-pressed=true]{background:var(--hi);border-color:var(--red);color:var(--red)}
+.mots button[aria-pressed=true] b{color:inherit}
+.filtres{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filtres select,.filtres button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px Literata,serif;min-height:44px;padding:4px 10px;max-width:100%}
+.filtres select{flex:1;min-width:145px}
+.filtres button{color:var(--red);font:22px Amiri,serif;cursor:pointer}
+.thc .vs{overflow-wrap:anywhere}
+.thc .vs .a mark.cible{background:var(--hi);border-bottom:2px solid currentColor}
+.thc .reg p{overflow-wrap:anywhere}
+.thc .plus[hidden]{display:none}
+.barre{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.barre i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .4s}
+.outils{display:flex;gap:8px;padding:0 12px 10px}
+.outils button{flex:1;border:1px solid var(--red);background:var(--red);color:var(--card);border-radius:12px;min-height:42px;font:600 14px Literata,serif;cursor:pointer}
+.outils button.s{background:none;color:var(--red)}
+.pn{display:flex;align-items:center;gap:10px;margin:0 16px 10px;font-size:13px;color:var(--mut)}
+.pn .barre{flex:1;margin:0}.pn .barre i{background:linear-gradient(90deg,#e2b13c,#9a6b14)}
+.outils button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;line-height:1.2;padding:4px 8px}
+.outils button svg{color:#f5d77a;flex:none}
+.outils .arx{font:15px Amiri,serif;opacity:.9;display:block;width:100%}.outils button:not(.s) .arx{color:var(--card)!important}.outils button{flex-direction:row}
+.outils button.liste.on{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.sous-themes{padding:0 10px 1px}
+.thc{scroll-margin-top:calc(env(safe-area-inset-top) + 8px);margin-bottom:12px}
+.thc>summary{position:sticky;top:env(safe-area-inset-top);z-index:4;border-radius:16px;align-items:baseline}
+.thc[open]>summary{background:var(--card);border-radius:16px 16px 0 0}
+.thc>summary h3{flex:1;min-width:0;overflow-wrap:anywhere;margin:0;font-size:18px;font-weight:600}
+.thc>summary .arx{display:block;margin:2px 0 0}
+.thc>summary small{white-space:nowrap;text-align:end}
+.thc .cpt{margin:0 14px 10px;font-size:13px}
+.choix-filtres>summary{font-size:13px;color:var(--mut);cursor:pointer;padding:2px 14px 12px}
+.thc .reg,.thc .filtres{margin:0 12px 10px}
+.thc .outils button:disabled{opacity:.5}
+.thc .vl{padding:0 8px}
+.thc .parcours-suite{margin:0 auto 12px}
+.thc .filtres select{min-width:0}
+html:has(#lecture-theme[open]){overflow:hidden}
+#lecture-theme{inset:0;margin:0;box-sizing:border-box;width:100%;height:100%;max-height:none;max-width:none;background:var(--bg);color:var(--ink);border:0;padding:calc(6px + env(safe-area-inset-top)) 12px calc(6px + env(safe-area-inset-bottom))}
+#lecture-theme[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
+#lecture-theme>*{width:100%;max-width:680px;min-width:0;margin:0 auto}
+#lecture-theme header{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:15px}
+#lecture-theme header button{background:none;border:0;color:var(--red);font:15px Literata,serif;min-height:44px;white-space:nowrap;cursor:pointer}
+#lecture-theme .parcours-bar{grid-row:3;justify-content:center;gap:8px}
+#lecture-theme .fleche{border:1px solid var(--line);min-height:44px;min-width:44px;background:var(--card)}
+#lecture-theme .parcours-cartes{grid-row:2;min-height:0;touch-action:pinch-zoom}
+#lecture-theme .vs.vc{height:100%;margin:0;overflow-wrap:anywhere}
+#lecture-theme .a{font-size:calc(clamp(26px,7.8vw,40px)*var(--tx,1))}
+#lecture-theme .f{font-size:clamp(17px,4.4vw,21px)}
+#lecture-theme[open]{display:block;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#lecture-theme>:not(.carte-cadre){display:none}
+#lecture-theme>.carte-cadre{max-width:none;height:100%}
+#lecture-theme mark.cible{background:var(--hi);border-bottom:2px solid currentColor}
+.resume{margin:0 10px 12px;background:color-mix(in srgb,var(--or,#c9a24a) 9%,var(--card));border:1px solid color-mix(in srgb,var(--or,#c9a24a) 55%,var(--line));border-radius:14px}
+.resume>summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:10px}
+.resume>summary::-webkit-details-marker{display:none}
+.resume>summary .rt{flex:1;min-width:0;font-weight:600;font-size:16px}
+.resume>summary .rt .arx{display:block;font:400 1.15em/1.45 Amiri,serif;color:var(--red)}
+.resume>summary small{color:var(--mut);font-size:12.5px;text-align:end}
+.resume>summary::after{content:"›";color:var(--mut);transform:rotate(90deg);transition:transform .2s}
+.resume:not([open])>summary::after{transform:none}
+.resume .ri{margin:0 14px 10px;color:var(--mut);font-size:13.5px;line-height:1.5}
+.rst{border-top:1px solid var(--line)}
+.rst>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;align-items:baseline;gap:8px}
+.rst>summary::-webkit-details-marker{display:none}
+.rst>summary b{flex:1;min-width:0;font-weight:600;font-size:15px}
+.rst>summary b .arx{display:block;font:400 1.1em/1.4 Amiri,serif;color:var(--red)}
+.rst>summary small{color:var(--mut);font-size:12.5px;white-space:nowrap}
+.rst ul{margin:0;padding:0 14px 12px 32px}
+.rst li{margin:0 0 9px;font-size:15px;line-height:1.55}
+.rst li.rn{list-style:none;margin-left:-18px;padding:8px 10px;border-left:3px solid var(--or,#c9a24a);background:color-mix(in srgb,var(--or,#c9a24a) 8%,transparent);border-radius:0 10px 10px 0;font-size:13.5px;color:var(--mut)}
+.rst li.rn a{color:var(--red)}
+.refs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:4px;vertical-align:baseline}
+.refs button{border:1px solid var(--line);background:var(--card);color:var(--red);border-radius:99px;padding:0 8px;min-height:26px;font:600 12.5px Literata,serif;cursor:pointer}
+.refs button.vu{color:var(--mut)}
+@media(max-width:360px){.sous-themes{padding-inline:5px}.thc>summary{gap:6px;padding-inline:10px}.thc .outils button{font-size:13px;padding-inline:3px}#lecture-theme .parcours-bar{gap:4px}}
+
+.cmp-nav{display:flex;margin:0 10px 14px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.cmp-nav button,.cmp-go,.cmp-ligne button{border:0;background:transparent;color:var(--red);cursor:pointer;font:inherit;min-height:44px}
+.cmp-nav button{flex:1;color:var(--mut);border-bottom:3px solid transparent}
+.cmp-nav button[aria-pressed=true]{color:var(--red);border-color:currentColor;font-weight:bold}
+.cmp-go{margin-inline:12px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.cmp-zone{margin:0 12px 16px;color:var(--ink);font-size:15px;line-height:1.55}
+.cmp-zone[hidden],.resume-zone[hidden],.sous-themes[hidden]{display:none!important}
+.cmp-zone select{display:block;background:var(--card);color:var(--ink);font:inherit;font-size:16px;width:100%;min-height:46px;margin-top:5px;border:1px solid var(--line);border-radius:12px;padding:8px}
+.cmp-zone p{margin:6px 0 12px}
+.cmp-note,.cmp-total,.cmp-carte small{color:var(--mut);font-size:13px}
+.cmp-carte{border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:9px;background:var(--card)}
+.cmp-carte summary{list-style:none;cursor:pointer;padding:12px 24px 12px 0;position:relative}
+.cmp-carte summary::-webkit-details-marker{display:none}
+.cmp-carte summary::after{content:"+";position:absolute;right:0;top:16px;color:var(--red);font-size:21px}
+.cmp-carte[open] summary::after{content:"−"}
+.cmp-carte strong{display:block;font-size:16px}
+.cmp-carte .cmp-question{border-inline-start:3px solid var(--red);padding-inline-start:10px;margin-top:0}
+.cmp-ligne{border-top:1px solid var(--line)}
+.cmp-ligne button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:600;text-align:start;padding:4px 0}
+.cmp-ligne button span:last-child{white-space:nowrap;font-size:13px}
+.cmp-ligne p{margin-top:0}
+.cmp-moussa{scroll-margin-top:12px}
+.cmp-moussa .cmp-page[hidden]{display:none!important}
+.cmp-page h3{font-size:1.16em;line-height:1.35;margin:5px 0 9px;color:var(--ink)}
+.cmp-page p b,.cmp-bilan b{color:var(--red)}
+.cmp-controls{display:flex;align-items:center;justify-content:space-between;gap:4px;font:600 13px/1.4 system-ui;border-top:1px solid var(--line)}
+.cmp-controls output{white-space:nowrap;color:var(--mut)}
+.cmp-controls button,.cmp-bilan button{font:inherit;cursor:pointer;background:transparent;border:0;color:var(--red);padding:4px 0;min-height:44px}
+.cmp-controls button:disabled{opacity:.45;cursor:default}
+.cmp-bilan button{display:block;width:100%;text-align:left;border-top:1px solid var(--line);color:var(--ink);padding:10px 0}
+.cmp-bilan{padding-bottom:8px}
+.duo{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:16px;margin:15px 0 20px}
+.duo a{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 7px;line-height:1.3;text-align:center;font-size:14px;color:var(--mut);text-decoration:none;min-height:46px;border-radius:12px}
+.duo a[aria-current]{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red);font-weight:bold}
+.duo [lang=ar]{font:19px/1.3 Amiri,serif}
+.explore{--tint:color-mix(in srgb,var(--red) 8%,var(--card));overflow-wrap:anywhere;padding-bottom:64px;scroll-margin-top:12px}
+.explore [hidden]{display:none!important}
+.explore a{text-decoration:none;color:var(--ink)}
+.explore :is(a,button,input,summary):focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.explore h2,.explore h3,.explore p{margin:0}
+.explore .kicker,.explore .info{font:500 13px/1.5 system-ui;color:var(--mut)}
+.explore .kicker{color:var(--red);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.explore .focus{display:block;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,var(--card),var(--tint));border-radius:20px;border:1px solid var(--line);padding:19px;margin-bottom:18px}
+.focus svg{position:absolute;right:-56px;top:50%;transform:translateY(-50%);width:174px;height:174px;color:var(--red);opacity:.18;z-index:-1}
+.focus h2{max-width:80%;font-size:clamp(19px,5.4vw,25px);line-height:1.32;margin:7px 0!important}
+.focus .info{display:block;max-width:81%;margin-bottom:10px}
+.focus .cta,.explore .back{display:inline-block;font-weight:600;color:var(--red);font-size:14px}
+.explore .back{min-height:40px}
+.explore .bar{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 14px}
+.explore .bar a{flex:1;text-align:center;padding:10px 0;min-height:44px;font-size:14px;color:var(--mut);border-bottom:3px solid transparent}
+.explore .bar a[aria-current]{color:var(--red);border-color:currentColor;font-weight:bold}
+.explore input{width:100%;padding:12px;border:1px solid var(--line);background:var(--card);font:16px Literata,serif;border-radius:12px;color:var(--ink);margin-bottom:14px}
+.grid-noms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:10px}
+.grid-noms a,.explore .ligne{display:block;border-radius:14px;padding:12px;background:var(--card);border:1px solid var(--line)}
+.grid-noms a:hover,.explore .ligne:hover,.explore .focus:hover{border-color:var(--red)}
+.grid-noms [lang=ar]{display:block;text-align:right;color:var(--red);font:25px/1.4 Amiri,serif}
+.grid-noms b{font-size:16px;display:block}
+.explore .ligne{margin-bottom:9px;position:relative;padding:14px 30px 14px 15px}
+.ligne .info{display:block;margin-top:4px}
+.explore .ligne:after{content:"›";color:var(--red);position:absolute;right:12px;top:calc(50% - 18px);font-size:23px}
+.explore .identite{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.identite [lang=ar]{font:35px/1.35 Amiri,serif;color:var(--red)}
+.explore .rst{padding:14px 2px 0}
+.explore .rst li{margin-bottom:16px}
+.explore .refs button{min-height:34px}
+.explore .cmp-zone{margin:0;font-size:16px}
+.explore .cmp-carte{margin:12px 0;padding:0 16px 10px;border-radius:18px}
+.explore .cmp-controls{border-top:none;padding:4px 0}
+.explore .cmp-controls button{font-size:14px}
+.explore .cmp-page p{margin:10px 0 16px}
+.explore .cmp-page h3{font-size:20px;line-height:1.35;margin:8px 0}
+.explore .cmp-question{background:var(--tint);border-radius:0 12px 12px 0;padding:12px}
+.explore .trace{display:flex;gap:5px;padding:4px 0 10px}
+.trace i{flex:1;background:var(--line);height:4px;border-radius:4px}
+.trace i.ok{background:var(--red)}
+.explore .mini{font-size:14px;margin:16px 0;color:var(--mut)}
+.explore .switch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.switch a{border:1px solid var(--line);padding:10px 14px;border-radius:25px;font-size:14px}
+.explore .cmp-bilan button{line-height:1.55;text-align:left}
+.explore .cmp-ligne button span:first-child{min-width:0}
+.explore .cmp-ligne button span:last-child{font-size:14px}
+@media(max-width:360px){.explore .bar a{font-size:12px}.grid-noms{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-noms a{padding:9px}.explore .cmp-carte{padding-inline:11px}}
+</style></head><body><main>
+<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<nav class="duo" aria-label="Explorer"><a href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a aria-current="page" href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a></nav><div id="liste" class="explore" lang="fr" dir="ltr"></div></main>
+<dialog id="lecture-theme" aria-labelledby="nom-theme">
+<header class="entete-retour"><button type="button">Retour</button><strong id="nom-theme"></strong></header>
+<section class="lecteur"></section>
+</dialog>
+<script src="sourates.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const P=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
+const titre=nom=>esc(nom).replace(/[ʿʾ]/g,'<span class="phon">$&</span>');
+let requete,courant;
+const lecteur=document.getElementById("lecture-theme");
+lecture.retour(lecteur.querySelector("header button")).onclick=()=>lecteur.close();
+let origineLecture=0;
+let repriseTheme=lecture.reprisePage;
+lecture.memoriserPage(()=>({
+ theme:courant?.dataset.t,cartes:lecteur.open,origineLecture,
+ sourate:courant?.querySelector("select")?.value,
+ forme:courant?.querySelector("[data-forme][aria-pressed=true]")?.dataset.forme,
+ liste:courant?.querySelector(".liste")?.getAttribute("aria-expanded")==="true",
+ nombre:courant?.querySelectorAll(".vl .vs").length,
+ face:lecteur.querySelector(".contenu-biface")?.dataset.face
+}));
+const nomsComparaison="Adam|Idris|Nouh|Houd|Salih|Ibrahim|Ismaïl|Ishaq|Lout|Ya‘qoub|Youssouf|Chouayb|Ayyoub|Moussa|Haroun|Daoud|Soulayman|Ilyas|Al-Yasa‘|Dhoul-Kifl|Younous|Zakariya|Yahya|Maryam|Issa|Muhammad".split("|");
+const nomParId={"adam":0,"idris":1,"noe":2,"hud":3,"salih":4,"abraham":5,"ismael":6,"isaac":7,"lot":8,"jacob":9,"joseph":10,"chuayb":11,"job":12,"moise":13,"aaron":14,"david":15,"salomon":16,"elie":17,"elisee":18,"kifl":19,"jonas":20,"zacharie":21,"jean":22,"marie":23,"jesus":24,"muhammad":25};
+function nettoyer(){
+ requete?.abort();
+ if(lecteur.open)lecteur.close();
+ if(courant){
+  courant.open=false;
+  courant.querySelector(".resultats").replaceChildren();
+  courant=null;
+ }
+}
+function remonter(th,fluide=true){
+ th.scrollIntoView({block:"start",behavior:fluide&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"instant"});
+}
+// Garder les voyelles et signes propres au mot, écarter les marques de pause isolées.
+function lexeme(mot){
+ return (mot||"").replace(/[۞۩]/gu,"").split(/\s+/u).filter(m=>/\p{L}/u.test(m)).join(" ");
+}
+function ouvrir(id,scroll=true){
+ const th=[...document.querySelectorAll(".thc")].find(x=>x.dataset.t===id);
+ if(!th||courant===th)return;
+ nettoyer();
+ courant=th;
+
+
+ const controle=requete=new AbortController();
+
+ const zone=th.querySelector(".resultats");
+ zone.innerHTML='<p class="cpt" role="status">Chargement…</p>';
+
+ fetch("themes/"+id+".json",{signal:controle.signal}).then(r=>r.json()).then(t=>{
+  if(controle.signal.aborted)return;
+  const formes=new Map(), parVerset=new Map();
+  for(const x of t.v){
+   const mots=x[2].map(i=>lexeme(x[3][i])).filter(Boolean);
+   parVerset.set(x,new Set(mots));
+   for(const m of mots)formes.set(m,(formes.get(m)||0)+1);
+  }
+  const mots=[...formes].sort((a,b)=>b[1]-a[1]);
+  const numeros=[...new Set(t.v.map(x=>x[0]))].sort((a,b)=>a-b);
+  const reg=t.regle.map(r=>r.t==="racine"?`mots de la racine ${r.r.map(x=>[...x].join(" ")).join(" ou ")}${r.sens?" dont le sens contient « "+esc(r.sens.replace(/\|/g," » ou « "))+" »":""}${r.exclu?" (sauf « "+esc(r.exclu.replace(/\|/g," », « "))+" »)":""}`:r.t==="couleur"?"mots de la couleur « "+esc((self.COULEURS&&COULEURS[r.c]?COULEURS[r.c].nom:r.c))+" » du site":r.t==="douaa"?"les appels directs à Allah : رَبَّنَا « ô notre Seigneur » et رَبِّ « ô mon Seigneur » quand ils interpellent Allah (pas « le Seigneur de… »), اللَّهُمَّ, ٱهْدِنَا (1:6), et les récits où quelqu'un « invoque » ou « appelle son Seigneur » (دَعَا / نَادَىٰ رَبَّهُۥ). Ce sont tous les appels à Allah que le Coran rapporte, y compris ceux des gens du Feu ou d'Iblîs":r.t==="lettres"?"les lettres isolées qui ouvrent 29 sourates (الم، المص، الر، المر، كهيعص، طه، طسم، طس، يس، ص، حم، عسق، ق، ن)":r.t==="sens"?"les mots dont le sens contient « "+esc(r.m.replace(/\\\(|\\\)|\?/g,"").replace(/\|/g," » ou « "))+" »":"le nom propre « "+esc(r.m.replace(/\\b/g,"").replace(/\|/g," » ou « "))+" »").join(" ; ");
+  zone.innerHTML=`<div class="pn"><div class="barre"><i></i></div><span class="pt"></span></div>
+  <div class="outils"><button type="button" class="lire"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" transform="rotate(8 13.5 11.5)"/><rect x="4" y="4.5" width="13" height="17" rx="2.5"/></svg> Lire en cartes <span class="arx">قراءة بالبطاقات</span></button><button type="button" class="s liste" aria-expanded="false">Liste des versets <span class="arx">قائمة الآيات</span></button></div>
+  <details class="choix-filtres"><summary><span class="frx">Filtres et critères</span><span class="arn">التصفية والمعايير</span></summary>
+  <details class="reg"><summary>Comment ce thème est fait</summary><p>Sont retenus : ${reg}.</p>${t.suite?`<p>${t.suite} verset${t.suite>1?"s":""} marqué${t.suite>1?"s":""} « suite du passage » ne contien${t.suite>1?"nent":"t"} aucun de ces mots : ${t.suite>1?"ils sont":"il est"} rattaché${t.suite>1?"s":""} au verset précédent de la même sourate (ou au suivant s'il ouvre la sourate), pour que chaque verset du Coran soit dans au moins un thème.</p>`:""}<p>${mots.length} forme${mots.length>1?"s":""} distincte${mots.length>1?"s":""} · occurrences par forme</p><div class="mots">${mots.map(([mot,n],i)=>`<button type="button" data-forme="${i}" aria-pressed="false"><b dir="rtl" lang="ar">${esc(mot)}</b>×${n}</button>`).join("")}</div></details>
+  <div class="filtres"><select aria-label="Filtrer par sourate"><option value="">Toutes les sourates</option>${numeros.map(n=>`<option value="${n}">${n}. ${esc(P[n].fr)} · ${esc(P[n].ar)}</option>`).join("")}</select><button type="button" hidden aria-label="Retirer le filtre de forme"></button></div>
+  </details>
+  <p class="cpt" role="status" hidden></p>
+  <div class="vl" hidden></div>`;
+  const liste=[...t.v].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let vl=th.querySelector(".vl");
+  const select=th.querySelector("select"),actif=th.querySelector(".filtres button"),regles=th.querySelector(".reg");
+  let L,arreter,forme="",finCartes;
+  const lire=zone.querySelector(".lire"),bouton=zone.querySelector(".liste");
+  const carte=x=>`<div class="vs vc" data-s="${x[0]}" data-v="${x[1]}"><span class="hd"><button type="button" class="ouvrir-extrait"><span class="tg">${x[0]}. ${esc(P[x[0]]?P[x[0]].fr:"")}</span><span class="tg r"><span class="frx">Verset ${x[1]}</span><span class="dx"> · </span><b class="arx">آية<span class="arn"> ${x[1]}</span></b></span>${x[5]?'<i class="su">suite du passage</i>':""}</button>${boutonVerset()}<button type="button" class="favori-extrait"></button><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[x[0]]?.ar||"")}</span></span><span class="contenu-biface" data-face="${faceVerset()}"><span class="a">${Parcours.mots(x[3],esc).map((w,i)=>x[2].includes(i)?(forme&&lexeme(x[3][i])===forme?'<mark class="cible">':"<mark>")+w+"</mark>":w).join(" ")}</span><span class="f">${esc(x[4])}</span></span></div>`;
+  function parcours(cible,modeFixe,dessiner=groupe=>cible.insertAdjacentHTML("beforeend",groupe.map(carte).join(""))){
+   return Parcours.parcours(cible,{nom:"themes",modeFixe,position:"theme-"+id+(forme||select.value?"-filtre-"+select.value+"-"+forme:""),
+    versets:true,items:L,identifiant:x=>x[0]+":"+x[1],signal:controle.signal,dessiner});
+  }
+  function afficherListe(visible){
+   arreter?.();
+   const cible=vl.cloneNode(false);vl.replaceWith(cible);vl=cible;
+   vl.hidden=!visible;
+   bouton.classList.toggle("on",visible);
+   bouton.setAttribute("aria-expanded",String(visible));
+   if(visible)arreter=parcours(vl,"liste");
+  }
+  bouton.onclick=()=>afficherListe(vl.hidden);
+  lire.onclick=()=>{
+   origineLecture=scrollY;
+   regles.open=false;
+   lecteur.querySelector("strong").textContent=th.querySelector(document.documentElement.dataset.langue==="ar"?"h3 .arx":"h3 .frx").textContent;
+   const cadre=document.createElement("section");cadre.className="lecteur";
+   lecteur.querySelector(".lecteur").replaceWith(cadre);
+   lecteur.showModal();
+   // Même carte que dans la sourate (assets/carte-cadre.js), avec sa barre Précédent / n / Suivant.
+   const carteCadre=CarteCadre.monter(lecteur,{items:L.map(x=>({s:x[0],v:x[1]})),cle:"theme-"+id+(forme||select.value?"-filtre-"+select.value+"-"+forme:""),fermer:()=>lecteur.close()});
+   lecteur.onclose=()=>{carteCadre.detruire();
+    if(lire.isConnected){lire.focus({preventScroll:true});lecture.replacer(origineLecture)}
+   };
+  };
+  function filtrer(retour=true){
+   L=liste.filter(x=>(!select.value||x[0]===+select.value)&&(!forme||parVerset.get(x).has(forme)));
+   const n=new Set(L.map(x=>x[0])).size;
+   zone.querySelector(".cpt").hidden=!forme&&!select.value;
+   zone.querySelector(".cpt").textContent=L.length?L.length+" verset"+(L.length>1?"s":"")+" dans "+n+" sourate"+(n>1?"s":""):"Aucun verset pour ces filtres.";
+   actif.hidden=!forme;actif.textContent=forme+" ×";
+   zone.querySelectorAll("[data-forme]").forEach(b=>b.setAttribute("aria-pressed",forme===mots[b.dataset.forme][0]));
+   const lus=L.filter(x=>lecture.lu(x[0],x[1])).length;
+   zone.querySelector(".pn i").style.width=(L.length?100*lus/L.length:0)+"%";
+   zone.querySelector(".pt").textContent=lus+" / "+L.length+(L.length>1?" lus":" lu");
+   lire.disabled=bouton.disabled=!L.length;
+   afficherListe(!vl.hidden&&L.length>0);
+   if(retour){regles.open=false;remonter(th)}
+  }
+  select.onchange=()=>filtrer();
+  actif.onclick=()=>{forme="";filtrer()};
+  zone.querySelector(".mots").onclick=e=>{
+   const btn=e.target.closest("[data-forme]");if(!btn)return;
+   const m=mots[btn.dataset.forme][0];forme=forme===m?"":m;filtrer();
+  };
+  if(repriseTheme?.theme===id){
+   const r=repriseTheme;repriseTheme=null;
+   select.value=r.sourate||"";forme=mots[r.forme]?.[0]||"";
+   filtrer(false);
+   if(r.liste&&L.length){
+    afficherListe(true);
+    const suite=zone.querySelector(".parcours-suite");
+    for(let n=40;n<r.nombre&&suite&&!suite.hidden;n+=40)suite.click();
+   }
+   if(r.cartes&&L.length){
+    lire.click();origineLecture=r.origineLecture;
+    if(r.face&&lecteur.querySelector(".contenu-biface")&&lecteur.querySelector(".contenu-biface").dataset.face!==r.face)lecteur.querySelector(".tourner-extrait")?.click();
+   }
+   lecture.replacer(r.cartes?r.origineLecture:r.y);
+   return;
+  }
+  filtrer(false);
+  
+ }).catch(()=>{if(!controle.signal.aborted)zone.innerHTML='<p class="cpt">Impossible de charger le thème.</p>'});
+}
+function changerPassage(carte,i){
+ const pages=[...carte.querySelectorAll(".cmp-page")];
+ if(!pages[i])return;
+ carte.querySelectorAll(".trace i").forEach((p,j)=>p.classList.toggle("ok",j<=i));
+ pages.forEach((p,j)=>p.hidden=j!==i);
+ const [avant,suite]=carte.querySelectorAll("[data-delta]");
+ avant.disabled=i===0;
+ suite.textContent=i===pages.length-1?"Revoir":i===pages.length-2?"Synthèse ›":"Suivant ›";
+ suite.dataset.delta=i===pages.length-1?-i:1;
+ carte.querySelector("output").textContent=(i+1)+" / "+pages.length;
+ if(carte.getBoundingClientRect().top<0)remonter(carte,false);
+}
+
+const personnes={
+ "adam": {
+  "nom": "Adam",
+  "ar": "آدم",
+  "n": 25
+ },
+ "idris": {
+  "nom": "Idrîs",
+  "ar": "إدريس",
+  "n": 4
+ },
+ "noe": {
+  "nom": "Noé",
+  "ar": "نوح",
+  "n": 45
+ },
+ "hud": {
+  "nom": "Hûd",
+  "ar": "هود",
+  "n": 7
+ },
+ "salih": {
+  "nom": "Ṣâliḥ",
+  "ar": "صالح",
+  "n": 9
+ },
+ "abraham": {
+  "nom": "Abraham",
+  "ar": "إبراهيم",
+  "n": 64
+ },
+ "ismael": {
+  "nom": "Ismaël",
+  "ar": "إسماعيل",
+  "n": 13
+ },
+ "isaac": {
+  "nom": "Isaac",
+  "ar": "إسحاق",
+  "n": 16
+ },
+ "lot": {
+  "nom": "Lot",
+  "ar": "لوط",
+  "n": 29
+ },
+ "jacob": {
+  "nom": "Jacob",
+  "ar": "يعقوب",
+  "n": 17
+ },
+ "joseph": {
+  "nom": "Joseph",
+  "ar": "يوسف",
+  "n": 27
+ },
+ "chuayb": {
+  "nom": "Chuʿayb",
+  "ar": "شعيب",
+  "n": 11
+ },
+ "job": {
+  "nom": "Job",
+  "ar": "أيوب",
+  "n": 4
+ },
+ "moise": {
+  "nom": "Moïse",
+  "ar": "موسى",
+  "n": 140
+ },
+ "aaron": {
+  "nom": "Aaron",
+  "ar": "هارون",
+  "n": 22
+ },
+ "david": {
+  "nom": "David",
+  "ar": "داود",
+  "n": 18
+ },
+ "salomon": {
+  "nom": "Salomon",
+  "ar": "سليمان",
+  "n": 19
+ },
+ "elie": {
+  "nom": "Élie",
+  "ar": "إلياس",
+  "n": 3
+ },
+ "elisee": {
+  "nom": "Élisée",
+  "ar": "اليسع",
+  "n": 2
+ },
+ "kifl": {
+  "nom": "Dhû al-Kifl",
+  "ar": "ذو الكفل",
+  "n": 3
+ },
+ "jonas": {
+  "nom": "Jonas",
+  "ar": "يونس",
+  "n": 7
+ },
+ "zacharie": {
+  "nom": "Zacharie",
+  "ar": "زكريا",
+  "n": 6
+ },
+ "jean": {
+  "nom": "Jean (Yaḥyâ)",
+  "ar": "يحيى",
+  "n": 5
+ },
+ "marie": {
+  "nom": "Marie (Maryam)",
+  "ar": "مريم",
+  "n": 32
+ },
+ "jesus": {
+  "nom": "Jésus",
+  "ar": "عيسى",
+  "n": 32
+ },
+ "muhammad": {
+  "nom": "Muḥammad",
+  "ar": "محمد",
+  "n": 5
+ }
+};
+const scenes=[
+{
+ "id": "feu",
+ "ids": [
+  "moise"
+ ],
+ "title": "Le feu aperçu en chemin",
+ "type": "Même épisode",
+ "bilan": "Chercher sa route et recevoir une mission",
+ "fin": "Moussa cherche une direction pour sa famille. Tâ-Hâ nous fait entendre l’appel, An-Naml montre les signes qui l’accompagnent et Al-Qasas explique pourquoi retourner en Égypte lui coûte tant.",
+ "refs": [
+  [
+   20,
+   9,
+   36,
+   "De la braise à la prière",
+   "Moussa espère trouver au feu une braise ou quelqu’un qui lui indiquera la route. Dans la vallée de Touwa, Allah l’appelle par son nom et lui demande de L’adorer.",
+   "En 20:10, il cherche son chemin. En 20:25–28, il demande à Allah de lui ouvrir la poitrine et de délier sa langue.",
+   "La sourate commence par rassurer Muhammad (20:2). Ici aussi, une mission exigeante s’accompagne d’une aide. Allah accorde à Moussa ce qu’il demande (20:36).",
+   "Devant une responsabilité nouvelle, nommer précisément ses besoins peut être le premier acte de confiance."
+  ],
+  [
+   27,
+   7,
+   12,
+   "Le bâton qui fait fuir Moussa",
+   "Moussa promet à sa famille des nouvelles ou une braise. Devant le feu, il reçoit deux signes à présenter à Pharaon, le bâton qui s’anime et la main qui ressort blanche, sans mal.",
+   "Quand son bâton remue, Moussa tourne le dos. Allah le rassure (27:10).",
+   "Pharaon et les siens nient les signes malgré leur certitude intérieure (27:14). Plus loin, la reine de Saba reconnaît son erreur et se soumet à Allah (27:44).",
+   "La première réaction peut être la surprise ou la peur. La suite dépend de notre disposition à revoir notre jugement."
+  ],
+  [
+   28,
+   29,
+   35,
+   "Retourner là où il avait fui",
+   "Moussa a achevé son engagement à Madyan. En route avec sa famille, il aperçoit le feu. Allah lui demande d’aller vers Pharaon et ses notables.",
+   "Moussa se souvient de l’homme qu’il a tué. Il craint à son tour d’être tué (28:33).",
+   "En 28:21, Moussa quitte la ville dans la peur. En 28:35, il reçoit la promesse d’être soutenu par Haroun. Le récit donne ainsi la mesure du chemin parcouru.",
+   "Assumer une mission difficile peut commencer par reconnaître son passé et demander du soutien."
+  ]
+ ]
+},
+{
+ "id": "fleuve",
+ "ids": [
+  "moise"
+ ],
+ "title": "La mère de Moussa et le fleuve",
+ "type": "Même épisode",
+ "bilan": "Un enfant rendu à sa mère",
+ "fin": "Dans Al-Qasas, nous attendons avec la mère que la promesse s’accomplisse. Dans Tâ-Hâ, l’enfant devenu adulte apprend à puiser du courage dans ce même souvenir.",
+ "refs": [
+  [
+   20,
+   37,
+   40,
+   "Ce que Moussa ne pouvait pas se rappeler",
+   "Avant de l’envoyer vers Pharaon, Allah raconte à Moussa comment Il a veillé sur lui dès son enfance, du coffre porté par les eaux à son retour chez sa mère.",
+   "Le récit s’adresse à Moussa adulte. Sa sœur propose de trouver quelqu’un pour s’occuper de lui (20:40).",
+   "Les deux frères craignent la réaction de Pharaon. Allah leur assure qu’Il entend et voit (20:45–46). Le souvenir du fleuve donne un sens concret à cette assurance.",
+   "Se souvenir d’une aide reçue quand on ne pouvait rien faire peut donner du courage pour agir aujourd’hui."
+  ],
+  [
+   28,
+   7,
+   13,
+   "La mère attend, la sœur observe",
+   "Allah promet à la mère de Moussa de lui rendre son fils. La famille de Pharaon recueille le bébé. Bouleversée, sa mère manque de révéler son identité.",
+   "La sœur suit l’enfant de loin. Quand il refuse les nourrices, elle propose une famille qui prendra soin de lui (28:11–12).",
+   "Pharaon faisait tuer les fils des opprimés (28:4). Sa propre maison recueille pourtant Moussa. En retrouvant son enfant, la mère voit se réaliser la promesse d’Allah (28:13).",
+   "La confiance laisse place à l’initiative. La mère confie une tâche à sa fille, qui sait saisir le bon moment."
+  ]
+ ]
+},
+{
+ "id": "magiciens",
+ "ids": [
+  "moise"
+ ],
+ "title": "Les magiciens devant Moussa",
+ "type": "Même épisode",
+ "bilan": "De la récompense au pardon",
+ "fin": "En suivant leurs demandes, on mesure le changement des magiciens. Ils veulent d’abord être récompensés par Pharaon. Après le signe, ils demandent à Allah la patience et espèrent Son pardon. Entre les deux, Moussa lui-même a connu la peur.",
+ "refs": [
+  [
+   7,
+   113,
+   126,
+   "Les magiciens changent de priorité",
+   "Avant l’épreuve, les magiciens demandent à Pharaon ce qu’ils gagneront. Lorsque le bâton de Moussa engloutit leurs illusions, ils se prosternent. Pharaon les menace.",
+   "Compare leurs deux demandes. Au verset 113, ils réclament une récompense à Pharaon. Au verset 126, ils demandent à Allah la patience.",
+   "Au début, Iblis refuse de se prosterner par orgueil (7:12). Ici, les magiciens se prosternent alors même que cela leur coûte la faveur du roi. La sourate se clôt sur une prosternation (7:206).",
+   "On reconnaît leur changement de conviction à ce qu’ils sont désormais prêts à perdre."
+  ],
+  [
+   20,
+   65,
+   73,
+   "Moussa aussi a peur",
+   "Les cordes et les bâtons paraissent se mettre à courir. Moussa ressent de la peur. Allah le rassure et lui dit de jeter ce qu’il tient dans sa main.",
+   "Le verset 67 révèle une peur intérieure que la foule ne voit pas. Dès le verset 68, Allah répond à cette peur.",
+   "La sourate s’ouvre sur une parole qui rassure Muhammad (20:2). À Moussa aussi, Allah apporte un soutien au moment où la mission semble trop lourde (20:46, 68–69).",
+   "Avoir peur reste compatible avec la confiance. Moussa peut accomplir le geste demandé alors même qu’il vient d’éprouver cette peur."
+  ],
+  [
+   26,
+   38,
+   51,
+   "Devant la foule, les rôles s’inversent",
+   "On rassemble les gens dans l’espoir qu’ils suivent les magiciens si ceux-ci gagnent. Or les magiciens eux-mêmes se prosternent et déclarent croire au Seigneur de Moussa et de Haroun.",
+   "Ils invoquent la puissance de Pharaon avant de lancer leurs cordes (26:44). Quelques instants après, ils espèrent le pardon de leur Seigneur (26:51).",
+   "Au début, Muhammad s’afflige de voir les gens refuser la foi (26:3). Ici, la conviction naît chez les adversaires mêmes de Moussa, tandis que Pharaon persiste dans son refus.",
+   "Pharaon peut réunir une foule et menacer les magiciens. Il ne peut pas décider de ce qu’ils croiront."
+  ]
+ ]
+},
+{
+ "id": "mer",
+ "ids": [
+  "moise"
+ ],
+ "title": "La traversée de la mer",
+ "type": "Même épisode",
+ "bilan": "Quatre regards sur la même traversée",
+ "fin": "Les enfants d’Israël sont invités à se souvenir. Moussa reçoit une direction, puis rassure les siens avant de voir le passage. Pharaon, lui, attend que les eaux le submergent pour déclarer sa foi.",
+ "refs": [
+  [
+   2,
+   49,
+   50,
+   "Ce que les rescapés doivent se rappeler",
+   "Allah rappelle aux enfants d’Israël les violences subies sous Pharaon. Il ouvre la mer pour eux et les délivre de leurs poursuivants.",
+   "Ce sont les enfants d’Israël qui regardent leurs poursuivants se noyer (2:50). Ils ont eux-mêmes été témoins de leur délivrance.",
+   "L’appel à tenir l’alliance (2:40) prend ici tout son poids. Dès le verset suivant la traversée, le récit rappelle pourtant l’adoration du veau (2:51).",
+   "Même un secours extraordinaire peut être oublié. La gratitude se voit dans les choix qui suivent."
+  ],
+  [
+   20,
+   77,
+   79,
+   "Qui mène son peuple à bon port ?",
+   "Allah ordonne à Moussa de partir de nuit avec Ses serviteurs et de leur ouvrir un chemin sec à travers la mer. Pharaon les poursuit avec ses troupes.",
+   "Moussa reçoit une direction précise (20:77). Deux versets après, Pharaon est décrit comme celui qui a égaré son peuple.",
+   "En 20:50, Moussa explique à Pharaon que son Seigneur guide chaque créature. À la mer, cette direction prend la forme d’un chemin où marcher.",
+   "Pour apprécier la conduite d’un guide, regarde où il mène ceux qui lui font confiance."
+  ],
+  [
+   26,
+   60,
+   68,
+   "Moussa rassure les siens avant l’ouverture",
+   "Les deux groupes sont en vue l’un de l’autre. Les compagnons de Moussa se croient rattrapés. Il leur répond que son Seigneur est avec lui et le guidera.",
+   "La réponse de Moussa vient au verset 62. C’est seulement au verset 63 qu’il reçoit l’ordre de frapper la mer et que les eaux se dressent comme des montagnes.",
+   "Au début de sa mission, Moussa avait reçu l’assurance qu’Allah serait avec les deux frères (26:15). Au bord de la mer, il transmet cette confiance aux siens.",
+   "Il peut rassurer les autres sans prétendre déjà savoir comment le passage s’ouvrira."
+  ],
+  [
+   10,
+   90,
+   92,
+   "Pharaon parle quand il se noie",
+   "La poursuite s’achève. Au moment où les eaux le submergent, Pharaon déclare croire au Dieu des enfants d’Israël. La réponse lui rappelle sa longue désobéissance.",
+   "Son corps est préservé comme signe pour ceux qui viendront après lui (10:92). Ce verset distingue le sort du corps de la question de la foi.",
+   "Un peu plus loin, le peuple de Younous croit et voit le châtiment écarté (10:98). Le contraste souligne combien le moment de la décision compte.",
+   "On peut encore changer de conduite tant que le choix reste ouvert. Pharaon a attendu de ne plus pouvoir poursuivre sa route."
+  ]
+ ]
+},
+{
+ "id": "veau",
+ "ids": [
+  "moise",
+  "aaron"
+ ],
+ "title": "Le veau et le retour de Moussa",
+ "type": "Même épisode",
+ "bilan": "Écouter Haroun avant de le juger",
+ "fin": "Al-A‘râf montre la pression exercée sur Haroun. Tâ-Hâ rapporte son avertissement et sa crainte de diviser le peuple. Ensemble, ces passages éclairent ce que Moussa ignorait en revenant.",
+ "refs": [
+  [
+   7,
+   148,
+   154,
+   "Ce que Haroun a subi",
+   "En découvrant le veau adoré par son peuple, Moussa saisit son frère par la tête. Haroun explique que les siens l’ont réduit à l’impuissance et ont failli le tuer.",
+   "Juste après avoir entendu Haroun, Moussa demande à Allah de leur pardonner à tous les deux (7:150–151).",
+   "Adam et son épouse avaient eux aussi demandé pardon ensemble (7:23). Après la colère, la prière de Moussa réunit les deux frères dans une même demande de miséricorde.",
+   "Avant de rendre quelqu’un responsable d’un échec, il faut entendre les contraintes qu’il a subies."
+  ],
+  [
+   20,
+   83,
+   98,
+   "Pourquoi Haroun est resté auprès du peuple",
+   "Haroun avertit les siens que le veau les met à l’épreuve et leur demande de le suivre. Ils refusent de renoncer à son culte avant le retour de Moussa.",
+   "Moussa lui reproche de ne pas l’avoir suivi. Haroun explique qu’il craignait d’être accusé d’avoir divisé les enfants d’Israël (20:92–94).",
+   "Moussa avait demandé à partager sa mission avec son frère (20:29–32). Cette scène montre la difficulté de poursuivre ce travail commun quand les deux frères sont séparés.",
+   "Haroun a exprimé son désaccord tout en cherchant à garder le peuple uni. Rester auprès de lui ne signifiait pas approuver son choix."
+  ]
+ ]
+},
+{
+ "id": "haroun",
+ "ids": [
+  "aaron",
+  "moise"
+ ],
+ "title": "Pourquoi Moussa demande-t-il Haroun ?",
+ "type": "Même épisode",
+ "bilan": "Ce que Moussa demande à son frère",
+ "fin": "Dans Tâ-Hâ, Moussa veut partager la mission. Dans Ach-Chou‘arâ, il nomme ce qui l’angoisse. Dans Al-Qasas, il identifie la qualité précise de Haroun qui pourra l’aider à parler.",
+ "refs": [
+  [
+   20,
+   25,
+   36,
+   "Un frère pour partager la mission",
+   "Moussa demande à Allah de lui ouvrir la poitrine, de faciliter sa tâche et de délier sa langue. Il demande ensuite que Haroun, son frère, le seconde.",
+   "Le singulier laisse place au pluriel. Après ses besoins personnels, Moussa évoque ce qu’ils feront ensemble, glorifier Allah et se souvenir de Lui (20:33–34).",
+   "La réponse arrive dès le verset 36. Puis les ordres s’adressent aux deux frères, chargés d’aller ensemble vers Pharaon et de lui parler avec douceur (20:42–44).",
+   "Un soutien peut servir à la fois à accomplir une tâche et à rester fidèle à son but."
+  ],
+  [
+   26,
+   12,
+   17,
+   "Dire ce qui empêche de parler",
+   "Moussa craint qu’on le traite de menteur. Sa poitrine se serre, il peine à s’exprimer et redoute d’être tué. Il demande à Allah d’envoyer aussi Haroun.",
+   "La poitrine serrée rend l’angoisse sensible. Allah répond en envoyant les deux frères et les assure qu’Il écoute (26:13–15).",
+   "La sourate commence par le chagrin de Muhammad devant le refus des siens (26:3). Moussa, lui, redoute ce refus avant même de parler. Les deux messagers sont éprouvés par la réaction des autres.",
+   "Mettre des mots sur ce qui nous bloque permet de demander une aide adaptée."
+  ],
+  [
+   28,
+   33,
+   35,
+   "Reconnaître l’éloquence de Haroun",
+   "Moussa craint les conséquences de la mort d’un homme en Égypte. Il demande que son frère l’accompagne pour confirmer ses paroles si on l’accuse de mentir.",
+   "Moussa reconnaît explicitement que Haroun s’exprime mieux que lui (28:34). Allah lui annonce qu’Il renforcera son bras par son frère, image d’un appui concret (28:35).",
+   "Enfant, Moussa retrouve sa mère grâce à l’intervention de sa sœur (28:11–13). Adulte, il recevra l’appui de son frère. À deux moments décisifs, l’aide passe par un proche.",
+   "Reconnaître chez un autre une compétence supérieure à la sienne permet de mieux servir une mission commune."
+  ]
+ ]
+},
+{
+ "id": "idoles",
+ "ids": [
+  "abraham"
+ ],
+ "title": "Ibrahim face aux idoles",
+ "type": "Même épisode",
+ "bilan": "De la question à la confiance",
+ "fin": "Avec son père, Ibrahim cherche à être entendu. Devant son peuple, il fait constater le silence des statues. Puis il décrit Celui qui répond à ses besoins, de la naissance à la résurrection.",
+ "refs": [
+  [
+   19,
+   41,
+   48,
+   "Parler à son père sans l’humilier",
+   "Il s’adresse à son père avec douceur et l’interroge sur ce qui ne peut ni entendre ni voir.",
+   "Même après la menace de son père, Ibrahim lui souhaite la paix (19:47).",
+   "Dans cette sourate où les liens familiaux comptent tant, Issa évoque sa bonté envers sa mère (19:32). Chez Ibrahim, la douceur subsiste même dans le désaccord.",
+   "On peut refuser ce que fait un proche tout en gardant de la douceur envers lui."
+  ],
+  [
+   21,
+   51,
+   67,
+   "La grande idole reste debout",
+   "Il épargne la plus grande statue et invite son peuple à interroger les idoles. Les gens reconnaissent qu’elles ne parlent pas.",
+   "Ibrahim laisse la plus grande statue intacte. Quand il invite les siens à l’interroger, ce sont eux qui disent que les statues ne parlent pas (21:63–65).",
+   "Moussa et Haroun ont reçu de quoi discerner (21:48). Ibrahim, lui aussi doué de discernement (21:51), amène son peuple à examiner sa propre pratique.",
+   "Entendre une objection et constater soi-même une contradiction sont deux étapes différentes."
+  ],
+  [
+   26,
+   69,
+   82,
+   "Celui qui nourrit et qui guérit",
+   "Après les questions sur les idoles, Ibrahim décrit Celui qui le nourrit, le guérit et lui redonnera la vie.",
+   "À la question sur ce qu’ils adorent, les siens invoquent leurs ancêtres (26:74). Ibrahim répond en parlant de sa propre dépendance envers Allah.",
+   "Nouh puis Houd appelleront aussi leurs peuples à revoir leurs habitudes. Ibrahim commence par ce que chacun éprouve, la faim, la maladie et le besoin de pardon.",
+   "Pour savoir à qui va ma confiance, je peux observer vers qui je me tourne lorsque je suis démuni."
+  ]
+ ]
+},
+{
+ "id": "visiteurs",
+ "ids": [
+  "abraham",
+  "isaac",
+  "jacob"
+ ],
+ "title": "Les visiteurs et l’annonce d’un fils",
+ "type": "Même épisode",
+ "bilan": "La même visite, deux nouvelles",
+ "fin": "Un repas intact suscite la peur. Une naissance annoncée ranime l’espérance. La mission des visiteurs auprès du peuple de Lout explique enfin pourquoi Ibrahim s’inquiète pour d’autres que lui.",
+ "refs": [
+  [
+   11,
+   69,
+   76,
+   "De la peur à l’intercession",
+   "Les mains des visiteurs ne touchent pas au veau. L’épouse d’Ibrahim reçoit l’annonce d’Ishaq puis de Ya‘qoub après lui.",
+   "Une fois rassuré sur les intentions de ses visiteurs, Ibrahim discute avec eux du sort du peuple de Lout (11:74–76).",
+   "Nouh venait d’interroger Allah au sujet de son fils (11:45–47). Ici aussi, la compassion d’un prophète rencontre une décision qu’il ne peut modifier.",
+   "On peut plaider pour autrui tout en reconnaissant les limites de son pouvoir."
+  ],
+  [
+   15,
+   51,
+   60,
+   "S’étonner sans désespérer",
+   "Ibrahim s’étonne de recevoir cette annonce dans sa vieillesse. Ses visiteurs l’invitent à garder espoir.",
+   "Quand les visiteurs lui disent de ne pas désespérer, Ibrahim répond que seuls les égarés désespèrent de la miséricorde de leur Seigneur (15:55–56).",
+   "Juste avant la visite, Allah rappelle Son pardon et la sévérité de Son châtiment (15:49–50). Les deux nouvelles rendent cette proximité concrète.",
+   "S’étonner qu’une issue soit encore possible ne veut pas dire avoir cessé d’espérer."
+  ],
+  [
+   51,
+   24,
+   37,
+   "L’épouse prend la parole",
+   "Ibrahim apporte un veau gras. Son épouse se frappe le visage et rappelle sa vieillesse et sa stérilité.",
+   "Le récit fait entendre sa surprise. Les visiteurs répondent en rappelant la sagesse et la connaissance de son Seigneur (51:29–30).",
+   "Après les signes à observer en nous-mêmes (51:21), un couple âgé apprend qu’il aura un enfant. La promesse prend place dans une maison, autour d’un repas.",
+   "Les limites que je connais de ma situation ne me donnent pas la mesure de tout ce qui peut arriver."
+  ]
+ ]
+},
+{
+ "id": "maison",
+ "ids": [
+  "abraham",
+  "ismael"
+ ],
+ "title": "La Maison et l’invocation",
+ "type": "Même épisode",
+ "bilan": "Bâtir, habiter, accueillir",
+ "fin": "Al-Baqara montre les mains qui bâtissent. Ibrahim fait entendre la prière d’un père pour ceux qui vivront là. Al-Hajj élargit le cercle aux pèlerins venus de loin.",
+ "refs": [
+  [
+   2,
+   125,
+   129,
+   "Deux bâtisseurs demandent l’acceptation",
+   "Ibrahim et Ismaïl reçoivent l’ordre de purifier la Maison. Ensemble, ils en élèvent les fondations et demandent que leur œuvre soit acceptée.",
+   "Pendant qu’ils élèvent les fondations, Ibrahim et Ismaïl demandent à Allah d’accepter leur œuvre (2:127).",
+   "La Maison deviendra la direction de la prière (2:144). Avant de décrire le geste de se tourner vers elle, la sourate montre l’humilité de ceux qui la bâtissent.",
+   "Achever une œuvre ne dispense pas de s’interroger sur l’intention qui l’a portée."
+  ],
+  [
+   14,
+   35,
+   41,
+   "Une vallée sans culture",
+   "Ibrahim prie pour la sécurité de la cité et sa descendance dans une vallée sans culture. Il remercie Allah pour Ismaïl et Ishaq.",
+   "Ibrahim demande que des cœurs se tournent vers les siens et que des fruits leur parviennent afin qu’ils soient reconnaissants (14:37).",
+   "La sourate rapproche la bonne parole d’un arbre qui donne ses fruits (14:24–25). Dans une vallée aride, Ibrahim espère voir grandir une famille qui prie et remercie.",
+   "Dans une prière pour ses enfants, on peut demander à la fois de quoi vivre et une manière de vivre."
+  ],
+  [
+   22,
+   26,
+   29,
+   "La Maison s’ouvre aux pèlerins",
+   "Ibrahim reçoit l’emplacement de la Maison et l’ordre d’appeler les hommes au pèlerinage. Ismaïl n’est pas nommé ici.",
+   "Le texte passe des voyageurs venus de loin au repas partagé avec le pauvre (22:27–28).",
+   "Plus loin, la sourate précise que la piété parvient à Allah (22:37). Le rite conduit déjà le pèlerin à regarder qui pourrait manger avec lui.",
+   "L’hospitalité donne une dimension concrète à un acte d’adoration."
+  ]
+ ]
+},
+{
+ "id": "appel-nouh",
+ "ids": [
+  "noe"
+ ],
+ "title": "L’appel à son peuple",
+ "type": "Même épisode",
+ "bilan": "À qui Nouh reste-t-il fidèle ?",
+ "fin": "Accusé, Nouh explique sa mission. Pressé d’écarter ses compagnons, il les défend. Face au refus persistant, il varie sa manière de parler sans exclure personne.",
+ "refs": [
+  [
+   7,
+   59,
+   64,
+   "Répondre à une accusation",
+   "Les notables l’accusent d’égarement. Nouh explique sa mission de conseil et d’avertissement.",
+   "Les notables disent voir en lui un homme égaré. Nouh répond en précisant ce qu’il fait pour eux, transmettre et conseiller (7:60–62).",
+   "Houd recevra une autre accusation et répondra lui aussi en conseiller digne de confiance (7:66–68). Les deux échanges font ressortir leur maîtrise de la parole.",
+   "Face à une étiquette blessante, revenir au but de son intervention évite de répondre par une autre insulte."
+  ],
+  [
+   11,
+   25,
+   31,
+   "Refuser de chasser les faibles",
+   "Les notables déprécient ses compagnons. Nouh refuse de chasser ceux qui ont cru.",
+   "Nouh demande qui le protégerait devant Allah s’il repoussait ceux qui ont cru (11:30).",
+   "La sourate ordonne de rester droit (11:112). Ici, la droiture consiste à résister aux conditions imposées par les puissants pour être écouté.",
+   "Obtenir l’adhésion d’un groupe ne justifie pas d’humilier ceux qui m’ont déjà fait confiance."
+  ],
+  [
+   71,
+   5,
+   20,
+   "Changer de manière sans renoncer",
+   "Nouh raconte comment il a appelé de nuit et de jour, en public et en secret, et décrit les gestes de refus de son peuple.",
+   "Ses auditeurs se bouchent les oreilles. Nouh alterne alors l’appel public et l’entretien discret (71:7–9).",
+   "Dans le récit adressé à son Seigneur, Nouh détaille ses efforts avant de décrire l’influence des chefs (71:21–24). On comprend peu à peu ce qui entretient le refus.",
+   "Quand une parole ne passe pas, le moment et la manière de la dire méritent aussi d’être revus."
+  ]
+ ]
+},
+{
+ "id": "arche",
+ "ids": [
+  "noe"
+ ],
+ "title": "Le déluge et l’arche",
+ "type": "Même épisode",
+ "bilan": "Ce que l’arche révèle",
+ "fin": "Houd montre la douleur du père, Al-Mou’minoun enseigne les paroles du rescapé et Al-Qamar attire le regard sur les moyens fragiles par lesquels Allah sauve Nouh.",
+ "refs": [
+  [
+   11,
+   36,
+   48,
+   "Le père et la montagne",
+   "La construction suscite les moqueries. Le fils croit trouver refuge sur une montagne et une vague les sépare. L’arche s’arrête sur le Joudi.",
+   "Le fils compte sur une hauteur. Nouh lui rappelle que seule la miséricorde d’Allah peut le protéger. Une vague interrompt leur échange (11:42–43).",
+   "Dans une sourate qui appelle à tenir bon, Nouh apprend qu’il ne peut choisir la réponse de son fils. Il revient vers Allah et demande pardon (11:47).",
+   "Aimer quelqu’un donne une raison de l’appeler, sans donner le pouvoir de décider à sa place."
+  ],
+  [
+   23,
+   26,
+   29,
+   "Que dire une fois à bord ?",
+   "Les instructions pour embarquer sont suivies de paroles de gratitude et d’une invocation pour le débarquement.",
+   "Une louange pour la délivrance précède la demande d’un lieu béni où débarquer (23:28–29).",
+   "Les premiers versets décrivent les croyants à travers leur prière. Le récit de Nouh montre comment la prière accompagne aussi un passage entre deux rives.",
+   "Entre un danger passé et un avenir incertain, on peut remercier pour l’un et demander de l’aide pour l’autre."
+  ],
+  [
+   54,
+   9,
+   15,
+   "Des planches face aux eaux",
+   "L’eau du ciel rejoint les sources de la terre. L’arche est décrite par ses planches et ses clous.",
+   "Aux eaux qui jaillissent du sol et tombent du ciel répond l’image sobre d’un assemblage de planches et de clous sous le regard d’Allah (54:11–14).",
+   "La question du verset 15 invite à tirer leçon du signe. Elle prépare le refrain sur le rappel qui reviendra après les autres peuples.",
+   "Devant un problème immense, la modestie des moyens disponibles ne suffit pas à conclure que tout est perdu."
+  ]
+ ]
+},
+{
+ "id": "prosternation",
+ "ids": [
+  "adam"
+ ],
+ "title": "La prosternation et le refus d’Iblis",
+ "type": "Même épisode",
+ "bilan": "Ce que révèle un refus",
+ "fin": "Al-Baqara présente ce qu’Adam a reçu. Al-A‘râf rapporte la justification d’Iblis. Sâd met son serment en regard de la sincérité des serviteurs qu’il reconnaît ne pouvoir détourner.",
+ "refs": [
+  [
+   2,
+   30,
+   34,
+   "Un savoir reçu",
+   "L’enseignement des noms à Adam précède la prosternation des anges et le refus orgueilleux d’Iblis.",
+   "Les anges reconnaissent ne savoir que ce qu’Allah leur a enseigné (2:32). Iblis, lui, refuse l’ordre et s’enorgueillit (2:34).",
+   "Le Livre est présenté comme un guide dès le début. Le dialogue avec les anges montre une condition pour apprendre, reconnaître les limites de son savoir.",
+   "Une limite reconnue peut devenir le point de départ d’un apprentissage."
+  ],
+  [
+   7,
+   11,
+   18,
+   "Se croire supérieur",
+   "Iblis oppose le feu à l’argile, réclame un délai puis décrit les directions par lesquelles il tentera les hommes.",
+   "Interrogé sur sa désobéissance, Iblis compare sa matière à celle d’Adam au lieu de répondre à l’ordre reçu (7:12).",
+   "La sourate s’adressera directement aux enfants d’Adam pour les avertir de ce piège (7:27). Un jugement de supériorité débouche ici sur le désir d’entraîner autrui.",
+   "Lorsque je me justifie en rabaissant quelqu’un, je perds de vue ce que j’avais à faire."
+  ],
+  [
+   38,
+   71,
+   85,
+   "Un serment qui révèle une obstination",
+   "Après le rappel de la création d’Adam, Iblis jure par la puissance d’Allah d’égarer les hommes, sauf les serviteurs sincères.",
+   "Iblis jure par la puissance d’Allah qu’il égarera les hommes et formule lui-même une exception (38:82–83).",
+   "Daoud avait reconnu l’épreuve et demandé pardon (38:24). Iblis transforme au contraire un refus en projet durable. Leur manière de réagir éclaire la différence entre eux.",
+   "Après une faute, la décision suivante peut ouvrir le retour ou renforcer l’obstination."
+  ]
+ ]
+},
+{
+ "id": "arbre",
+ "ids": [
+  "adam"
+ ],
+ "title": "L’arbre et la tentation",
+ "type": "Même épisode",
+ "bilan": "Distinguer la tentation de l’issue",
+ "fin": "Al-A‘râf dévoile les arguments du tentateur. Tâ-Hâ nomme le désir de durer. Al-Baqara rappelle qu’après la faute, on peut encore recevoir des paroles pour revenir vers Allah.",
+ "refs": [
+  [
+   2,
+   35,
+   39,
+   "Après la faute, des paroles",
+   "La faute est suivie des paroles reçues par Adam, du repentir accepté et de la promesse d’une guidée.",
+   "Adam reçoit de son Seigneur les mots qui lui permettent de revenir vers Lui (2:37).",
+   "Dès le verset 38, Allah promet un guide. La première faute humaine conduit ainsi à retrouver le thème annoncé au début du Livre (2:2).",
+   "On peut commencer à réparer même lorsqu’on ne trouve pas seul les mots du repentir."
+  ],
+  [
+   7,
+   19,
+   25,
+   "Une fausse promesse de bienveillance",
+   "Le tentateur parle de devenir anges ou immortels. Le couple reconnaît ensemble avoir agi à son propre détriment.",
+   "Le tentateur jure qu’il conseille le couple pour son bien (7:21). Après la faute, tous deux reconnaissent ensemble leur tort (7:23).",
+   "Leur aveu contraste avec la justification d’Iblis (7:12). Les uns nomment leur faute, l’autre se compare à quelqu’un qu’il juge inférieur.",
+   "Une voix peut sembler bienveillante. Il reste à examiner ce qu’elle nous invite à faire."
+  ],
+  [
+   20,
+   115,
+   123,
+   "La promesse de ne rien perdre",
+   "L’oubli d’Adam ouvre le récit. Satan lui propose l’arbre de l’immortalité et une royauté impérissable.",
+   "Le tentateur présente la désobéissance comme le moyen de conserver pour toujours la vie et le pouvoir (20:120).",
+   "L’oubli d’Adam rappelle celui du peuple de Moussa devant le veau (20:88–91). La fin conseille de persévérer dans la prière en famille (20:132).",
+   "La peur de perdre ce que l’on aime peut rendre séduisante une promesse impossible."
+  ]
+ ]
+},
+{
+ "id": "annonce-issa",
+ "ids": [
+  "marie",
+  "jesus"
+ ],
+ "title": "L’annonce de la naissance d’Issa",
+ "type": "Même épisode",
+ "bilan": "Une annonce vécue et une mission annoncée",
+ "fin": "Âl ‘Imrân tourne déjà le regard vers ce qu’Issa accomplira. Maryam nous laisse d’abord auprès de sa mère, seule face à une annonce qui bouleverse sa vie.",
+ "refs": [
+  [
+   3,
+   42,
+   51,
+   "Qui sera cet enfant ?",
+   "Les anges annoncent le nom et le rang d’Issa. Sa parole au berceau et les signes de sa mission sont annoncés.",
+   "Avant même la question de Maryam, les anges annoncent le nom de l’enfant, sa parole et son rang (3:45–46).",
+   "La réponse sur la création d’Issa prépare la comparaison avec Adam (3:59). L’absence de père est replacée dans la puissance créatrice d’Allah.",
+   "Pour comprendre ce qui étonne, le texte rapproche deux commencements humains différents."
+  ],
+  [
+   19,
+   16,
+   22,
+   "Ce que vit Maryam",
+   "Maryam se retire et cherche refuge auprès du Tout Miséricordieux quand l’Esprit se présente sous forme humaine. Elle demande comment elle aura un fils.",
+   "Avant de savoir qui se tient devant elle, Maryam cherche refuge auprès du Tout Miséricordieux (19:18).",
+   "Zakariya avait lui aussi demandé comment un enfant pouvait lui être donné (19:8). Dans les deux réponses revient la même assurance, cela est facile pour Allah (19:9 et 21).",
+   "La confiance laisse à Maryam la possibilité de se protéger puis de demander une explication."
+  ]
+ ]
+},
+{
+ "id": "berceau",
+ "ids": [
+  "jesus",
+  "marie"
+ ],
+ "title": "La parole au berceau",
+ "type": "Même épisode",
+ "bilan": "Une parole à trois moments",
+ "fin": "La parole est d’abord annoncée à Maryam, puis entendue par son peuple. Dans Al-Mâ’ida, Allah la rappelle à Issa comme un bienfait reçu.",
+ "refs": [
+  [
+   3,
+   45,
+   46,
+   "Une promesse avant la naissance",
+   "La parole d’Issa au berceau et à l’âge adulte est annoncée à Maryam.",
+   "Le berceau et l’âge adulte sont réunis dans une même annonce (3:46).",
+   "Après la naissance inattendue de Yahya, le récit prépare Maryam à un signe plus surprenant encore. Son enfant parlera quand personne ne s’attend à l’entendre.",
+   "Une promesse peut précéder de loin le jour où l’on comprendra à quoi elle sert."
+  ],
+  [
+   19,
+   27,
+   34,
+   "Quand Maryam désigne son fils",
+   "Maryam désigne l’enfant devant son peuple. Issa déclare être serviteur d’Allah et évoque le Livre, la prière et sa mère.",
+   "Les gens s’étonnent qu’on les invite à parler à un bébé. Les premiers mots d’Issa le présentent comme serviteur d’Allah (19:29–30).",
+   "La parole de l’enfant répond aux accusations et prépare la fin de la sourate, où chacun se présente devant Allah comme serviteur (19:93).",
+   "Dans ce prodige, le premier mot à retenir concerne la relation d’Issa à Allah."
+  ],
+  [
+   5,
+   110,
+   110,
+   "Le signe rappelé à Issa",
+   "Allah rappelle à Issa les bienfaits reçus et sa parole au berceau parmi d’autres signes.",
+   "Dans ce verset, Allah parle directement à Issa et associe sa mère au rappel des bienfaits reçus.",
+   "Le dialogue final demande à Issa ce qu’il a enseigné (5:116–117). Le rappel des dons prépare la question de la fidélité à la mission.",
+   "Se rappeler ce qu’on a reçu aide à comprendre de quoi on est responsable."
+  ]
+ ]
+},
+{
+ "id": "signes-issa",
+ "ids": [
+  "jesus"
+ ],
+ "title": "Les signes accordés à Issa",
+ "type": "Même épisode",
+ "bilan": "Qui agit et qui donne la permission ?",
+ "fin": "Dans Âl ‘Imrân, Issa présente ses signes aux enfants d’Israël. Dans Al-Mâ’ida, Allah les lui rappelle. La perspective change, mais les deux passages attribuent leur possibilité à Allah.",
+ "refs": [
+  [
+   3,
+   49,
+   51,
+   "Issa s’adresse à son peuple",
+   "Issa s’adresse aux enfants d’Israël. Il évoque aussi ce qu’ils mangent et gardent dans leurs maisons.",
+   "En évoquant l’oiseau d’argile et le retour des morts à la vie, Issa précise qu’il agit avec la permission d’Allah (3:49).",
+   "Les signes conduisent à une invitation précise au verset 51. Issa appelle à adorer Celui qui est son Seigneur et celui de ses auditeurs.",
+   "Pour comprendre un signe, il faut aussi écouter l’appel qui l’accompagne."
+  ],
+  [
+   5,
+   110,
+   110,
+   "Allah s’adresse à Issa",
+   "Allah rappelle à Issa le soutien de l’Esprit saint, les guérisons et le retour des morts à la vie, avec Sa permission.",
+   "L’expression « avec Ma permission » revient à plusieurs reprises dans ce seul verset, à propos de gestes différents.",
+   "Les disciples vont encore demander une table servie (5:112–115). Un nouveau signe accroît la responsabilité de ceux qui le reçoivent.",
+   "Quand un don suscite l’admiration, se souvenir de sa source empêche de confondre le donateur et le bénéficiaire."
+  ]
+ ]
+},
+{
+ "id": "yahya",
+ "ids": [
+  "zacharie",
+  "jean"
+ ],
+ "title": "La prière pour un héritier",
+ "type": "Même épisode",
+ "bilan": "Le chemin de la prière à Yahya",
+ "fin": "Auprès de Maryam, Zakariya trouve l’élan pour demander. Dans sa prière secrète, il confie ses craintes. Al-Anbiyâ’ replace la réponse dans une vie familiale tournée vers le bien.",
+ "refs": [
+  [
+   3,
+   37,
+   41,
+   "Le moment où Zakariya ose demander",
+   "La nourriture auprès de Maryam précède la prière de Zakariya. Le signe est formulé en trois jours, avec communication par gestes.",
+   "Le verset 38 situe la prière juste après la réponse de Maryam sur la provenance de sa nourriture.",
+   "La famille d’Imran illustre une confiance qui se transmet. Celui qui veille sur Maryam trouve dans sa réponse une raison de demander lui-même un enfant.",
+   "Le bien accordé à une autre personne peut éveiller mon espérance au lieu de nourrir une comparaison."
+  ],
+  [
+   19,
+   2,
+   15,
+   "Une confidence devenue un nom",
+   "L’invocation secrète évoque les os affaiblis et les cheveux blancs. Le signe est formulé en trois nuits. Le récit présente ensuite les qualités de Yahya.",
+   "Au rappel de ses os affaiblis répond une annonce personnelle. L’enfant portera le nom de Yahya (19:4–7).",
+   "Après cet enfant inespéré vient Issa, né sans père. Les deux naissances éclairent la réponse à celui qui doute de pouvoir renaître (19:66–67).",
+   "Zakariya décrit sa faiblesse avec précision sans en faire une limite à la miséricorde d’Allah."
+  ],
+  [
+   21,
+   89,
+   90,
+   "Une famille qui se hâte vers le bien",
+   "La demande de ne pas rester seul est suivie de la réponse, du don de Yahya et de l’évocation de leur empressement à faire le bien.",
+   "Le récit passe de la demande d’un homme au pluriel qui décrit leur empressement, leur espoir et leur crainte (21:90).",
+   "Après Ayyoub et Younous, une autre détresse reçoit une réponse. Les besoins changent, le Seigneur invoqué reste le même.",
+   "Le récit invite à regarder la vie menée après l’exaucement autant que la demande elle-même."
+  ]
+ ]
+},
+{
+ "id": "nuit-lout",
+ "ids": [
+  "lot"
+ ],
+ "title": "Les visiteurs et le départ nocturne",
+ "type": "Même épisode",
+ "bilan": "Qui veille sur qui ?",
+ "fin": "Ibrahim s’inquiète pour Lout. Lout voudrait protéger ses hôtes. Ce sont finalement eux qui lui indiquent comment mettre les siens à l’abri.",
+ "refs": [
+  [
+   11,
+   77,
+   83,
+   "Les hôtes que Lout veut défendre",
+   "Lout s’inquiète face à la foule. Les messagers le rassurent et précisent que le rendez-vous est fixé au matin.",
+   "Lout regrette de manquer de force face à la foule. Ses hôtes lui révèlent alors leur identité et lui assurent que la foule ne l’atteindra pas (11:80–81).",
+   "Chez Ibrahim déjà, la peur avait cessé quand les visiteurs avaient expliqué leur mission (11:70). Le lecteur sait avant Lout que le secours est entré chez lui.",
+   "Le sentiment d’être sans appui peut tenir à ce que l’on ignore encore de la situation."
+  ],
+  [
+   15,
+   61,
+   77,
+   "Marcher derrière les siens",
+   "Les visiteurs lui demandent de marcher derrière les siens. Le récit évoque ensuite les gens de la ville et les traces visibles du désastre.",
+   "Les messagers disent à Lout de passer derrière les membres de sa famille et de poursuivre la route sans se retourner (15:65).",
+   "Après avoir annoncé la miséricorde et le jugement (15:49–50), la sourate montre une même nuit qui signifie départ pour les uns et fin de la cité pour les autres.",
+   "Dans l’urgence, veiller sur un groupe demande aussi de regarder qui risque de rester derrière."
+  ],
+  [
+   29,
+   31,
+   35,
+   "Ibrahim pense à Lout",
+   "Ibrahim s’inquiète pour Lout avant l’arrivée des messagers chez lui. Ceux-ci annoncent qui sera sauvé et qui restera.",
+   "Quand les visiteurs annoncent le sort de la cité, Ibrahim rappelle que Lout y habite. Ils lui répondent qu’ils savent qui s’y trouve (29:31–32).",
+   "Lout avait cru Ibrahim (29:26). L’attention se déplace ensuite vers l’épreuve qu’il traverse à son tour, avant la promesse de le sauver avec les siens, sauf son épouse.",
+   "Une phrase sur le sort de toute une ville ne suffit pas à connaître le sort de chaque personne."
+  ]
+ ]
+},
+{
+ "id": "reve",
+ "ids": [
+  "joseph",
+  "jacob"
+ ],
+ "title": "Le rêve et son accomplissement",
+ "type": "Écho dans une même sourate",
+ "bilan": "Un rêve gardé puis expliqué",
+ "fin": "Au début, le père conseille le silence pour protéger son fils. À la fin, le fils peut enfin expliquer le rêve à son père. Entre les deux, leur confiance a traversé la séparation.",
+ "refs": [
+  [
+   12,
+   4,
+   6,
+   "Pourquoi garder le rêve secret ?",
+   "Onze étoiles, le soleil et la lune se prosternent. Ya‘qoub conseille à Youssouf de taire sa vision devant ses frères.",
+   "Ya‘qoub ne reproche rien à Youssouf. Il anticipe la réaction de ses frères et le risque d’un complot (12:5).",
+   "La scène suivante fait entendre les frères comparer la place de chacun auprès de leur père (12:8). Leur jalousie donne sens au conseil reçu.",
+   "La prudence peut consister à choisir le moment et la personne à qui confier une joie."
+  ],
+  [
+   12,
+   99,
+   101,
+   "Le fils explique le rêve au père",
+   "Au moment des retrouvailles, Youssouf reconnaît le sens de sa première vision et remercie Allah.",
+   "Devant les siens réunis, Youssouf s’adresse à son père comme au début. Cette fois, il reconnaît l’accomplissement de sa vision (12:100).",
+   "À la place du complot redouté au verset 5, il évoque maintenant la réconciliation après la discorde. Le rêve encadre toute cette transformation familiale.",
+   "Raconter une épreuve une fois traversée peut laisser une place à la gratitude sans taire la blessure."
+  ]
+ ]
+},
+{
+ "id": "chemise",
+ "ids": [
+  "joseph"
+ ],
+ "title": "La chemise à trois moments du récit",
+ "type": "Motif dans une même sourate",
+ "bilan": "La chemise, trois fonctions",
+ "fin": "Au puits, la chemise sert à fabriquer une preuve. À la porte, sa déchirure dévoile un mensonge. Portée à Ya‘qoub, elle annonce que le temps de la séparation s’achève.",
+ "refs": [
+  [
+   12,
+   16,
+   18,
+   "Le sang qui veut faire croire",
+   "La chemise tachée de faux sang sert à appuyer le récit des frères sur le loup.",
+   "Les frères ont déjà raconté l’attaque du loup lorsqu’ils présentent la chemise. Le récit précise que le sang est trompeur (12:18).",
+   "Dès le début, Ya‘qoub craignait un complot (12:5). Il refuse leur version et choisit de patienter sans savoir encore ce qu’est devenu son fils.",
+   "Un objet impressionnant ne garantit pas que l’explication qui l’accompagne soit vraie."
+  ],
+  [
+   12,
+   25,
+   29,
+   "Une déchirure qui départage",
+   "La déchirure dans le dos permet de départager deux versions de la scène.",
+   "Le témoin propose de vérifier où le tissu s’est déchiré. Une déchirure dans le dos indique que Youssouf cherchait à s’échapper (12:26–28).",
+   "Au puits, une chemise avait servi à déguiser les faits. Ici, un détail de la chemise empêche de retenir une fausse accusation.",
+   "Avant de prendre parti, chercher le détail qui permettrait réellement de distinguer les deux versions."
+  ],
+  [
+   12,
+   93,
+   96,
+   "La chemise qui rend la vue",
+   "La chemise apportée à Ya‘qoub accompagne le retour de sa vue.",
+   "Youssouf demande lui-même qu’on apporte sa chemise. Le messager la pose sur le visage de Ya‘qoub, qui recouvre la vue (12:93–96).",
+   "Ses yeux avaient blanchi de chagrin (12:84). Le même objet qui accompagnait l’annonce de la perte apporte maintenant la nouvelle des retrouvailles.",
+   "Pour aider son père, Youssouf confie à ses frères une démarche concrète vers la réparation."
+  ]
+ ]
+},
+{
+ "id": "mission-youssouf",
+ "ids": [
+  "joseph"
+ ],
+ "title": "Deux regards sur la mission de Youssouf",
+ "type": "Deux contextes",
+ "bilan": "Une voix en prison, un souvenir devant Pharaon",
+ "fin": "Dans sa sourate, Youssouf parle à deux détenus. Dans Ghâfir, un croyant rappelle à tout un peuple ce qu’il a fait du message de Youssouf.",
+ "refs": [
+  [
+   12,
+   36,
+   42,
+   "Deux hommes viennent pour leurs rêves",
+   "En prison, Youssouf invite ses deux compagnons à réfléchir à l’unicité d’Allah avant d’interpréter leurs rêves.",
+   "Youssouf appelle ses auditeurs ses compagnons de prison. Avant de répondre, il les invite à comparer des maîtres multiples au Dieu unique (12:39).",
+   "Dans cette sourate, interpréter des rêves l’amènera jusqu’au roi. Mais sa capacité à transmettre commence déjà auprès de deux personnes privées de liberté.",
+   "Il est possible d’être utile à quelqu’un alors même qu’on partage sa difficulté."
+  ],
+  [
+   40,
+   28,
+   35,
+   "Un croyant rappelle un refus ancien",
+   "Un croyant de la famille de Fir‘awn rappelle à son peuple les preuves venues avec Youssouf et les doutes qui ont persisté après sa mort.",
+   "Le verset 34 parle de Youssouf au passé. Le locuteur est le croyant qui défend Moussa devant les siens, et non Youssouf lui-même.",
+   "Pour freiner la violence contre Moussa, cet homme rappelle une occasion déjà manquée. Les doutes ont persisté même après la venue de Youssouf avec des preuves.",
+   "La mémoire d’une erreur collective peut aider à interrompre sa répétition."
+  ]
+ ]
+},
+{
+ "id": "deux-juges",
+ "ids": [
+  "david",
+  "salomon"
+ ],
+ "title": "Le savoir et les dons reçus",
+ "type": "Portraits complémentaires",
+ "bilan": "Que faire d’un savoir reçu ?",
+ "fin": "Al-Anbiyâ’ distingue la compréhension d’un cas particulier. An-Naml montre comment le savoir rend attentif au plus petit. Saba demande comment traduire le don reçu en actes.",
+ "refs": [
+  [
+   21,
+   78,
+   82,
+   "Une affaire, deux juges",
+   "Tous deux jugent une affaire de troupeau. Soulayman reçoit la compréhension du cas. Chacun reçoit jugement et savoir.",
+   "Le texte attribue à Soulayman la compréhension de cette affaire mais reconnaît aux deux hommes le jugement et le savoir (21:79). Il ne détaille pas leurs décisions respectives.",
+   "Au milieu de récits où chaque prophète reçoit une aide particulière, le don de l’un ne retire rien à la valeur reconnue à l’autre.",
+   "On peut souligner la justesse d’une réponse sans disqualifier l’autre personne."
+  ],
+  [
+   27,
+   15,
+   19,
+   "Le roi entend une fourmi",
+   "Ils remercient Allah pour le savoir. Soulayman comprend les oiseaux et entend la fourmi avertir les siens.",
+   "En entendant la fourmi qui redoute que l’armée ne l’écrase sans le savoir, Soulayman sourit et demande à Allah de l’aider à être reconnaissant (27:18–19).",
+   "Plus tard, devant le trône de la reine, il se demande encore s’il saura remercier (27:40). De l’infime à l’immense, il reconnaît une épreuve.",
+   "Quand on dispose de grands moyens, il faut pouvoir entendre même ceux qui craignent d’en subir les effets."
+  ],
+  [
+   34,
+   10,
+   14,
+   "La gratitude se voit dans le travail",
+   "Le fer est assoupli pour Daoud. Le vent et le cuivre sont mis au service de Soulayman. Sa mort révèle les limites du savoir des djinns.",
+   "Au milieu de la description des ouvrages réalisés, la famille de Daoud reçoit l’ordre d’agir avec reconnaissance (34:13).",
+   "Les jardins de Saba viennent juste après. Leurs habitants reçoivent eux aussi l’appel à remercier, puis s’en détournent (34:15–16).",
+   "La valeur d’une ressource se révèle dans le travail auquel on la consacre."
+  ]
+ ]
+},
+{
+ "id": "louange-daoud",
+ "ids": [
+  "david"
+ ],
+ "title": "Les montagnes et les oiseaux",
+ "type": "Même épisode",
+ "bilan": "Une louange, trois prolongements",
+ "fin": "La même louange accompagne un savoir utile, un appel à la reconnaissance et le portrait d’un roi qui revient vers Allah. Chaque passage permet de relire les deux autres.",
+ "refs": [
+  [
+   21,
+   79,
+   80,
+   "Louer et protéger",
+   "Les montagnes et les oiseaux glorifient Allah avec Daoud. Il apprend à fabriquer des protections.",
+   "Juste après les montagnes et les oiseaux, Allah rappelle aux hommes ce que l’art enseigné à Daoud leur apporte à eux (21:80).",
+   "La sourate énumère des secours différents accordés aux prophètes. Ici, un don à un homme sert aussi à préserver d’autres personnes.",
+   "Le savoir reçu peut devenir un bienfait pour quelqu’un qui ne le possède pas."
+  ],
+  [
+   34,
+   10,
+   11,
+   "Les montagnes sont interpellées",
+   "Les montagnes et les oiseaux sont appelés à reprendre la louange avec lui. Le fer devient malléable.",
+   "Le texte s’adresse directement aux montagnes pour qu’elles reprennent la louange avec Daoud (34:10).",
+   "Plus loin, toute la famille est appelée à exprimer sa reconnaissance en agissant (34:13). La voix qui accompagne Daoud ouvre sur le travail de ses proches.",
+   "Partager la reconnaissance passe aussi par ce qu’on accomplit ensemble."
+  ],
+  [
+   38,
+   17,
+   20,
+   "Le rythme de la journée",
+   "Le matin et le soir sont précisés. Le passage évoque aussi sa royauté, sa sagesse et son discernement.",
+   "Le soir et le lever du soleil donnent à cette louange un rythme régulier (38:18).",
+   "Le Prophète est invité à patienter en se souvenant de Daoud (38:17). Le roi puissant est d’abord présenté comme quelqu’un qui revient souvent vers Allah.",
+   "Le retour à Allah peut avoir une place régulière dans la journée, y compris lorsque les responsabilités augmentent."
+  ]
+ ]
+},
+{
+ "id": "vent",
+ "ids": [
+  "salomon"
+ ],
+ "title": "Le vent soumis à Soulayman",
+ "type": "Même épisode",
+ "bilan": "Puissance, distance et douceur",
+ "fin": "Al-Anbiyâ’ décrit la force du vent, Saba mesure le trajet et Sâd précise la facilité avec laquelle il se dirige. Ces descriptions éclairent trois aspects du don reçu.",
+ "refs": [
+  [
+   21,
+   81,
+   81,
+   "Un vent impétueux",
+   "Le vent impétueux se dirige sur son ordre vers une terre bénie.",
+   "Malgré sa force, le vent reçoit une destination. Le verset se termine en rappelant la connaissance qu’Allah a de toute chose.",
+   "Juste avant, les montagnes accompagnent Daoud. Pour le père comme pour le fils, la création participe à une faveur qu’Allah leur accorde (21:79–81).",
+   "La force d’un moyen prend son sens quand on connaît aussi sa direction."
+  ],
+  [
+   34,
+   12,
+   12,
+   "Mesurer le trajet",
+   "Le trajet du matin et celui du soir correspondent chacun à un mois de marche.",
+   "Le verset invite à mesurer le matin puis le soir en mois de voyage. Une durée familière fait saisir la portée du don.",
+   "Après le vent et les travaux accomplis vient la mort de Soulayman (34:14). Même des capacités extraordinaires ne donnent pas accès à tout l’invisible.",
+   "Être capable de parcourir de grandes distances ne signifie pas tout savoir."
+  ],
+  [
+   38,
+   35,
+   36,
+   "Un vent docile après une prière",
+   "Après la demande d’un royaume sans pareil, le vent souffle doucement où Soulayman le dirige.",
+   "La douceur du souffle est précisée juste après que Soulayman a demandé pardon et sollicité un royaume exceptionnel (38:35–36).",
+   "La sourate le présente comme un serviteur qui revient vers Allah (38:30). Au moment de demander du pouvoir, il commence par reconnaître qu’il a besoin de pardon.",
+   "La prière d’un homme puissant peut commencer par l’aveu de sa dépendance."
+  ]
+ ]
+},
+{
+ "id": "ad",
+ "ids": [
+  "hud"
+ ],
+ "title": "Les ‘Ad et leur confiance dans leur force",
+ "type": "Même épisode",
+ "bilan": "Quand la force devient une illusion",
+ "fin": "La stature des ‘Ad pouvait nourrir la gratitude. Leurs monuments traduisent leur ambition de durer. Devant le nuage, leur assurance les empêche de reconnaître le danger annoncé.",
+ "refs": [
+  [
+   7,
+   65,
+   72,
+   "Se souvenir de ceux qui ont précédé",
+   "Houd rappelle la succession du peuple de Nouh et la stature accordée aux ‘Ad.",
+   "Houd rappelle aux ‘Ad qu’ils sont devenus les successeurs du peuple de Nouh (7:69).",
+   "Le récit de Nouh vient de se terminer. Les ‘Ad savent donc ce que signifie prendre la place d’un autre peuple. Salih leur appliquera le même raisonnement (7:74).",
+   "Ma position actuelle a peut-être appartenu à d’autres. Ce souvenir peut tempérer ma fierté."
+  ],
+  [
+   26,
+   123,
+   140,
+   "Construire comme si l’on devait durer",
+   "Il les interroge sur leurs monuments en hauteur et leur ambition de durer, puis rappelle troupeaux, enfants et jardins.",
+   "Houd passe des monuments à la brutalité des hommes qui les construisent (26:128–130). Il interroge à la fois leurs ambitions et leur conduite.",
+   "Comme Nouh avant lui, Houd rappelle qu’il ne demande aucun salaire. Il parle de ce que son peuple a déjà reçu et de la manière dont il s’en sert.",
+   "Pour évaluer une réussite collective, il faut aussi regarder le traitement réservé aux moins puissants."
+  ],
+  [
+   46,
+   21,
+   26,
+   "Le nuage qu’on attendait",
+   "Dans les dunes, le peuple prend le nuage qui arrive pour une promesse de pluie. Le vent apporte le châtiment.",
+   "Les ‘Ad voient le nuage se diriger vers leurs vallées et annoncent la pluie. C’est précisément ce qu’ils avaient demandé de hâter qui arrive (46:22–24).",
+   "Le verset 26 évoque leurs oreilles, leurs yeux et leurs cœurs. Plus loin, des djinns écoutent attentivement le rappel (46:29). Voir et savoir écouter sont deux choses différentes.",
+   "Ce que l’on espère voir peut brouiller la lecture d’un avertissement."
+  ]
+ ]
+},
+{
+ "id": "chamelle",
+ "ids": [
+  "salih"
+ ],
+ "title": "La chamelle des Thamoud",
+ "type": "Même épisode",
+ "bilan": "Un signe qui change les habitudes",
+ "fin": "La chamelle rend le choix visible. Il faut la laisser vivre et lui réserver de l’eau. Les notables contestent, un homme intervient, le peuple assume les conséquences. Houd précise le délai qui suit.",
+ "refs": [
+  [
+   7,
+   73,
+   79,
+   "Une question posée aux plus faibles",
+   "Salih demande de laisser la chamelle paître sans lui faire de mal. Les notables interrogent les croyants les plus faibles.",
+   "Les notables demandent aux croyants jugés faibles si Salih est réellement envoyé. Leur réponse porte sur le message reçu (7:75–76).",
+   "Au début, Iblis se disait supérieur. Ici, des hommes socialement puissants méprisent la conviction de ceux qu’ils dominent. La même attitude réapparaît à l’échelle d’un groupe.",
+   "Le statut de celui qui parle ne détermine pas la valeur de son témoignage."
+  ],
+  [
+   11,
+   64,
+   68,
+   "Trois jours après la faute",
+   "Après la mise à mort de la chamelle, Salih annonce un délai de trois jours.",
+   "Le délai de trois jours est annoncé après la mise à mort de la chamelle (11:65).",
+   "Les récits de cette sourate distinguent à plusieurs reprises un avertissement de son accomplissement. Chez Lout aussi, un moment précis sera annoncé (11:81).",
+   "L’absence de conséquence immédiate ne signifie pas que l’avertissement a perdu sa valeur."
+  ],
+  [
+   26,
+   155,
+   159,
+   "Chacun son tour pour boire",
+   "Le partage de l’eau est précisé. La chamelle et le peuple ont chacun un jour pour boire.",
+   "Le signe impose une règle vérifiable au point d’eau. Un jour est réservé à la chamelle et un autre au peuple (26:155).",
+   "Les Thamoud vivent parmi jardins et sources (26:147–148). La question devient très concrète lorsqu’ils doivent laisser une part de cette eau à une autre créature.",
+   "Une conviction se vérifie parfois dans la part d’une ressource qu’on accepte de laisser à autrui."
+  ],
+  [
+   54,
+   27,
+   31,
+   "Le groupe appelle, un homme agit",
+   "La chamelle est présentée comme une épreuve et le peuple appelle l’un des siens pour s’en prendre à elle.",
+   "Le peuple appelle l’un des siens. C’est lui qui s’en prend à la chamelle (54:29). Le récit passe ensuite aux conséquences collectives.",
+   "Le refrain sur le rappel revient dès le verset 32. L’auditeur peut s’interroger sur son propre rôle avant de reproduire une décision collective.",
+   "Faire agir quelqu’un à sa place n’efface pas la responsabilité de celui qui l’encourage."
+  ]
+ ]
+},
+{
+ "id": "balance",
+ "ids": [
+  "chuayb"
+ ],
+ "title": "Les mesures et la justice dans les échanges",
+ "type": "Appels comparés",
+ "bilan": "Une balance qui révèle les rapports de force",
+ "fin": "À Madyan, Chouayb relie fraude et intimidation, puis explique sa propre conduite. Devant les gens d’Al-Ayka, le rappel revient à la mesure que l’acheteur doit réellement recevoir.",
+ "refs": [
+  [
+   7,
+   85,
+   93,
+   "Du marché au chemin",
+   "À Madyan, Chouayb condamne aussi les menaces sur les chemins. Les notables envisagent de l’expulser avec les croyants.",
+   "Au poids faussé s’ajoutent les menaces contre ceux qui empruntent les chemins (7:85–86).",
+   "Comme dans le récit de Salih, les notables opposent leur position aux croyants. Cette fois, ils menacent d’expulsion ceux qui ne se conforment pas à leur volonté (7:88).",
+   "La liberté d’un échange disparaît quand une partie peut intimider l’autre."
+  ],
+  [
+   11,
+   84,
+   95,
+   "La prière jusque dans le commerce",
+   "Ses interlocuteurs lui demandent si sa prière lui ordonne de contester leur usage des biens. Il expose son intention de réformer.",
+   "Ses interlocuteurs s’étonnent que la prière de Chouayb concerne aussi l’usage de leurs biens. Il répond qu’il ne veut pas pratiquer ce qu’il leur interdit (11:87–88).",
+   "L’ordre de rester droit (11:112) prend ici la forme d’une exigence adressée d’abord à soi-même.",
+   "Avant de demander aux autres de respecter une règle, vérifier si je m’y conforme lorsque j’y perds."
+  ],
+  [
+   26,
+   176,
+   191,
+   "Donner le poids convenu",
+   "Devant les gens d’Al-Ayka, Chouayb demande une balance juste. Ils réclament un fragment du ciel et le jour de l’ombre est évoqué.",
+   "Devant les gens d’Al-Ayka, l’ordre de peser juste est suivi de celui de ne pas diminuer ce qui revient aux gens (26:181–183).",
+   "Après la part d’eau refusée à la chamelle, le même souci d’une part respectée apparaît dans les échanges humains. Les récits restent distincts.",
+   "Un petit écart répété à chaque vente devient une habitude qui lèse beaucoup de monde."
+  ]
+ ]
+},
+{
+ "id": "ayyoub",
+ "ids": [
+  "job"
+ ],
+ "title": "L’invocation dans la souffrance",
+ "type": "Même épisode",
+ "bilan": "Exprimer la peine et accueillir le secours",
+ "fin": "Al-Anbiyâ’ nous fait entendre ce qu’Ayyoub confie à Allah. Sâd montre le geste qu’il accomplit après la réponse. Les deux éclairent une patience qui laisse place à la parole et à l’action.",
+ "refs": [
+  [
+   21,
+   83,
+   84,
+   "Une prière qui décrit la douleur",
+   "Ayyoub mentionne le mal qui le touche et la miséricorde d’Allah. La réponse résume la délivrance et le retour de sa famille.",
+   "Ayyoub dit ce qui le touche puis rappelle la miséricorde de Celui qu’il invoque. Il ne fixe ni le moyen ni le délai de sa délivrance (21:83).",
+   "Entre les prières de Nouh et de Younous, celle d’Ayyoub montre que chacun peut exposer sa situation avec ses propres mots.",
+   "Dire sa douleur à Allah est compatible avec la patience."
+  ],
+  [
+   38,
+   41,
+   44,
+   "Un geste à accomplir",
+   "Le récit précise le geste du pied, l’eau pour se laver et boire et l’éloge de sa patience.",
+   "Ayyoub reçoit l’ordre de frapper du pied. L’eau qui lui est indiquée peut servir à se laver et à boire (38:42).",
+   "Après Daoud et Soulayman éprouvés dans leur pouvoir, Ayyoub est éprouvé dans sa faiblesse. Tous trois sont décrits comme des serviteurs qui reviennent vers Allah.",
+   "Demander de l’aide et employer les moyens disponibles peuvent aller ensemble."
+  ]
+ ]
+},
+{
+ "id": "poisson",
+ "ids": [
+  "jonas"
+ ],
+ "title": "Le poisson et la délivrance",
+ "type": "Même épisode",
+ "bilan": "Du ventre du poisson à la mission retrouvée",
+ "fin": "As-Sâffât raconte la traversée de l’épreuve. Al-Anbiyâ’ nous fait entendre la prière dans l’obscurité. Al-Qalam s’adresse à celui qui pourrait à son tour perdre patience.",
+ "refs": [
+  [
+   37,
+   139,
+   148,
+   "Sur la rive, encore fragile",
+   "Le bateau chargé, le tirage au sort, le poisson puis la plante sur le rivage donnent les étapes du récit.",
+   "Après la délivrance, Younous est déposé malade sur une terre nue. Une plante pousse au-dessus de lui (37:145–146).",
+   "Comme dans les récits précédents, Allah sauve un messager. Ici, le récit continue jusqu’à un peuple nombreux qui croit et bénéficie d’un délai (37:147–148).",
+   "Sortir du danger peut n’être que le début du rétablissement."
+  ],
+  [
+   21,
+   87,
+   88,
+   "Les mots prononcés dans les ténèbres",
+   "L’homme au poisson invoque dans les ténèbres. Il affirme l’unicité d’Allah et reconnaît son tort.",
+   "Sans décrire le bateau, le texte rapporte la prière qui reconnaît à la fois l’unicité d’Allah et la faute de Younous (21:87).",
+   "Le verset 88 étend le rappel aux croyants. Entre Ayyoub et Zakariya, chacun invoque Allah depuis une difficulté qui lui est propre.",
+   "Reconnaître son tort peut faire partie de la demande de secours."
+  ],
+  [
+   68,
+   48,
+   50,
+   "Un souvenir adressé à Muhammad",
+   "Le souvenir de l’homme au poisson devient un appel à la patience adressé au Prophète.",
+   "L’ordre de patienter vient avant l’évocation de l’homme au poisson. Le récit se termine par le choix de Younous parmi les justes (68:48–50).",
+   "Au Prophète visé par les accusations du début (68:2–6), la fin offre un exemple qui appelle à la patience sans effacer la possibilité de revenir.",
+   "L’erreur d’une personne ne résume pas toute sa trajectoire."
+  ]
+ ]
+},
+{
+ "id": "grotte",
+ "ids": [
+  "muhammad"
+ ],
+ "title": "L’expulsion et la grotte",
+ "type": "Deux moments liés",
+ "bilan": "Deux moments autour du départ",
+ "fin": "Al-Anfâl évoque ce que préparent les adversaires. At-Tawba fait entendre les paroles échangées dans la grotte. Le rapprochement permet de passer de la menace extérieure à la confiance partagée.",
+ "refs": [
+  [
+   8,
+   30,
+   30,
+   "Un projet tenu en échec",
+   "Le texte rappelle les projets de ceux qui voulaient retenir le Prophète, le tuer ou l’expulser.",
+   "Trois possibilités sont évoquées, retenir le Messager, le tuer ou l’expulser. Le texte place leurs projets face à la décision d’Allah.",
+   "Dans une sourate où les croyants se disputent le butin (8:1), ce souvenir rappelle combien leur sécurité a déjà dépendu d’un secours qui les dépasse.",
+   "Les projets les plus précis ne donnent pas la maîtrise de l’issue."
+  ],
+  [
+   9,
+   40,
+   40,
+   "Deux dans la grotte",
+   "Dans la grotte, le Prophète rassure son compagnon en rappelant la présence d’Allah. Le secours et la sérénité sont évoqués.",
+   "En disant à son compagnon qu’Allah est avec eux, le Prophète l’inclut dans le « nous » qui le rassure (9:40).",
+   "À Hounayn, le grand nombre avait donné une confiance fragile (9:25–26). Dans la grotte, ils ne sont que deux. Le rappel de la quiétude rapproche ces deux scènes.",
+   "Une parole qui inclut l’autre peut l’aider à traverser une peur commune."
+  ]
+ ]
+},
+{
+ "id": "badr",
+ "ids": [
+  "muhammad"
+ ],
+ "title": "Le secours à Badr",
+ "type": "Passages rapprochés",
+ "bilan": "Se rappeler la fragilité, reconnaître le secours",
+ "fin": "Âl ‘Imrân fait de Badr un souvenir pour une communauté de nouveau inquiète. Al-Anfâl revient au moment où les croyants demandaient de l’aide, avant de savoir comment finirait l’épreuve.",
+ "refs": [
+  [
+   3,
+   123,
+   127,
+   "Badr vu depuis une autre épreuve",
+   "Badr est nommée. Le passage rappelle la faiblesse initiale et évoque la patience, la piété et le renfort des anges.",
+   "Juste après l’évocation de deux groupes qui ont failli perdre courage, le nom de Badr rappelle une victoire obtenue en situation de faiblesse (3:122–123).",
+   "La suite revient sur les blessures et les revers (3:139–140). Le rappel d’une victoire passée aide à traverser un temps plus difficile.",
+   "Se souvenir d’un secours peut ranimer le courage sans garantir que chaque épreuve aura la même issue."
+  ],
+  [
+   8,
+   9,
+   12,
+   "Le secours avant l’issue",
+   "La scène commence par une demande de secours. Le sommeil et la pluie accompagnent la réponse. Le nom de Badr ne figure pas dans ces versets.",
+   "Le sommeil apaise les croyants. La pluie les purifie et affermit leurs pas (8:11). La réponse touche aussi le corps.",
+   "Après la dispute sur le butin (8:1), le récit revient à la vulnérabilité de ceux qui se partagent maintenant le résultat. Ils avaient tous demandé de l’aide.",
+   "Pour garder de la gratitude après une réussite, se rappeler les soutiens reçus avant même de connaître le résultat."
+  ]
+ ]
+},
+{
+ "id": "messager",
+ "ids": [
+  "muhammad"
+ ],
+ "title": "La mission du Messager",
+ "type": "Portraits complémentaires",
+ "bilan": "Ce que la mission rend possible",
+ "fin": "Âl ‘Imrân décrit comment le Messager enseigne. Al-Ahzâb évoque la lumière qu’il apporte. Al-Fath donne à voir une communauté qui se développe à ses côtés.",
+ "refs": [
+  [
+   3,
+   164,
+   164,
+   "Un Messager issu des leurs",
+   "Le Messager récite les versets, purifie et enseigne le Livre et la sagesse.",
+   "Le verset réunit quatre actions. Il récite les versets, purifie, enseigne le Livre et enseigne la sagesse.",
+   "Quelques versets plus tôt, le Prophète reçoit l’ordre de pardonner et de consulter après un revers (3:159). Son comportement donne vie à ce qu’il enseigne.",
+   "Pour transmettre, l’exemple donné dans un moment difficile compte autant que les mots."
+  ],
+  [
+   33,
+   45,
+   48,
+   "Une lampe qui éclaire",
+   "Le Prophète est témoin, annonciateur, avertisseur et lampe éclairante.",
+   "L’image de la lampe rend visible le rôle du guide. Une lumière aide à distinguer le chemin et ce qui risque de nous en écarter.",
+   "La sourate a déjà présenté le Messager comme modèle au cœur du siège (33:21). L’image éclaire ainsi une conduite observée dans l’épreuve.",
+   "Pour chercher une direction, regarder comment le Messager agit lorsque les circonstances se compliquent."
+  ],
+  [
+   48,
+   29,
+   29,
+   "La pousse qui se fortifie",
+   "Muhammad est nommé. Ses compagnons sont décrits dans leur prière et comparés à une pousse qui se fortifie.",
+   "La plante produit ses rejets, s’épaissit puis tient sur sa tige. L’image fait voir une croissance par étapes (48:29).",
+   "La sourate s’ouvre sur une victoire et la sérénité donnée aux croyants. Elle finit sur le portrait de ceux qui se sont fortifiés ensemble.",
+   "La qualité d’un enseignement se voit aussi dans la manière dont ceux qui l’ont reçu grandissent ensemble."
+  ]
+ ]
+},
+{
+ "id": "patients",
+ "ids": [
+  "idris",
+  "kifl",
+  "ismael"
+ ],
+ "title": "La patience et les qualités individuelles",
+ "type": "Mentions comparées",
+ "bilan": "Une qualité partagée, des précisions différentes",
+ "fin": "Al-Anbiyâ’ rapproche trois noms par la patience. Maryam précise certains traits d’Ismaïl et d’Idris. Sâd cite de nouveau Dhoul-Kifl avec Ismaïl et Al-Yasa‘. Ces passages ne racontent pas une aventure commune.",
+ "refs": [
+  [
+   21,
+   85,
+   86,
+   "Trois noms sous le signe de la patience",
+   "Ismaïl, Idris et Dhoul-Kifl sont réunis parmi les patients et les vertueux.",
+   "Ismaïl, Idris et Dhoul-Kifl sont réunis par une qualité. Le verset ne décrit pas l’épreuve particulière de chacun.",
+   "Cette brève mention suit la souffrance d’Ayyoub et précède la prière de Younous. La patience relie ainsi des récits détaillés à trois noms simplement évoqués.",
+   "On peut retenir une qualité attestée sans inventer l’épreuve qui l’aurait révélée."
+  ],
+  [
+   19,
+   54,
+   57,
+   "Deux portraits distincts",
+   "Ismaïl tient sa promesse et recommande la prière et la zakat. Idris est qualifié de véridique et de prophète, puis élevé à un haut rang.",
+   "La promesse tenue concerne Ismaïl. La véracité et le rang élevé sont attribués à Idris. Dhoul-Kifl ne figure pas dans ce passage.",
+   "Le soin qu’Ismaïl porte à la prière des siens prépare le contraste avec les générations qui la délaisseront (19:59).",
+   "La fidélité peut prendre des formes différentes, jusque dans l’attention portée aux siens."
+  ],
+  [
+   38,
+   48,
+   48,
+   "Une autre compagnie pour Dhoul-Kifl",
+   "Ismaïl, Al-Yasa‘ et Dhoul-Kifl sont cités parmi les meilleurs.",
+   "La liste associe cette fois Ismaïl et Dhoul-Kifl à Al-Yasa‘. Idris n’y est pas nommé.",
+   "Ces noms viennent après les portraits de plusieurs serviteurs éprouvés. La formule commune les honore sans détailler chacun de leurs parcours.",
+   "Un portrait très bref peut porter un éloge explicite. La brièveté ne mesure pas la valeur d’une personne."
+  ]
+ ]
+},
+{
+ "id": "ilyas",
+ "ids": [
+  "elie"
+ ],
+ "title": "Un nom dans une liste et un appel à son peuple",
+ "type": "Mentions comparées",
+ "bilan": "Du nom au message",
+ "fin": "Al-An‘âm situe Ilyas dans une lignée de croyants vertueux. As-Sâffât permet d’entendre sa propre question à ceux qui invoquent Baal.",
+ "refs": [
+  [
+   6,
+   85,
+   85,
+   "Une place parmi les vertueux",
+   "Ilyas est cité avec Zakariya, Yahya et Issa parmi les vertueux.",
+   "Le verset réunit quatre noms avant de leur attribuer une qualité commune. Il ne décrit pas encore la mission d’Ilyas.",
+   "Après le raisonnement d’Ibrahim devant les astres, une suite de noms montre que la direction accordée par Allah traverse les générations (6:83–90).",
+   "Une liste peut enseigner ce qui relie des personnes dont les histoires diffèrent."
+  ],
+  [
+   37,
+   123,
+   132,
+   "Ilyas interroge son peuple",
+   "Ilyas interroge son peuple sur le culte de Baal et rappelle le Seigneur de leurs ancêtres.",
+   "Il oppose l’invocation de Baal à l’abandon du Créateur, puis rappelle que le même Seigneur était déjà celui de leurs ancêtres (37:125–126).",
+   "La sourate affirme dès le début l’unicité du Seigneur (37:4). La question d’Ilyas applique cette affirmation au culte pratiqué par son peuple.",
+   "Une habitude héritée mérite d’être examinée à la lumière de ce que l’on reconnaît du Créateur."
+  ]
+ ]
+},
+{
+ "id": "alyasa",
+ "ids": [
+  "elisee"
+ ],
+ "title": "Deux listes où figure Al-Yasa‘",
+ "type": "Mentions comparées",
+ "bilan": "Ce que l’on sait d’Al-Yasa‘",
+ "fin": "Dans Al-An‘âm, Al-Yasa‘ figure parmi les hommes favorisés par Allah. Dans Sâd, il est compté parmi les meilleurs. Ces mentions donnent deux repères précis sans fournir de biographie.",
+ "refs": [
+  [
+   6,
+   86,
+   86,
+   "Une faveur accordée",
+   "Al-Yasa‘ figure avec Ismaïl, Younous et Lout parmi ceux qu’Allah a favorisés.",
+   "Al-Yasa‘ est nommé entre Ismaïl et Younous. La faveur évoquée s’applique à toutes les personnes de cette énumération.",
+   "La suite attribue à Allah la direction reçue et invite à suivre cette voie (6:88–90). Le passage met ainsi l’accent sur la source du don.",
+   "Distinguer ce qu’Allah donne de ce que le texte précise sur les actes individuels."
+  ],
+  [
+   38,
+   48,
+   48,
+   "Un éloge explicite",
+   "Il est nommé entre Ismaïl et Dhoul-Kifl parmi les meilleurs. Ces deux versets ne racontent pas de scène de sa vie.",
+   "Al-Yasa‘ apparaît encore avec Ismaïl, cette fois aux côtés de Dhoul-Kifl. Le mot final porte sur les trois.",
+   "Après le rappel d’Ibrahim, d’Ishaq et de Ya‘qoub (38:45–47), une nouvelle liste prolonge l’éloge sans reprendre toutes les qualités du groupe précédent.",
+   "Respecter la portée d’un éloge, c’est aussi éviter d’attribuer à une personne les détails racontés sur une autre."
+  ]
+ ]
+},
+{
+ "id": "descendance",
+ "ids": [
+  "isaac",
+  "jacob"
+ ],
+ "title": "La descendance accordée à Ibrahim",
+ "type": "Mentions comparées",
+ "bilan": "D’une famille à une responsabilité",
+ "fin": "Maryam raconte ce qu’Ibrahim reçoit après la séparation. Al-Anbiyâ’ montre ce qu’Ishaq et Ya‘qoub ont à transmettre. Sâd décrit l’orientation qui soutient leur action.",
+ "refs": [
+  [
+   19,
+   49,
+   50,
+   "Après le départ, des liens nouveaux",
+   "Après la séparation d’Ibrahim d’avec son peuple, Ishaq et Ya‘qoub lui sont accordés et chacun devient prophète.",
+   "Le verset 49 relie l’éloignement d’Ibrahim à la mention d’Ishaq et de Ya‘qoub, son fils puis son petit-fils.",
+   "Le père d’Ibrahim vient de le menacer. La transmission entre générations, interrompue dans ce dialogue, se poursuit dans sa descendance.",
+   "Un refus douloureux dans une famille ne ferme pas toute possibilité de transmission."
+  ],
+  [
+   21,
+   72,
+   73,
+   "La responsabilité de guider",
+   "Les deux noms reviennent avec la droiture, la responsabilité de guider, la prière et la zakat.",
+   "Après le don d’Ishaq et de Ya‘qoub, le verset suivant associe le rôle de guide aux bonnes œuvres, à la prière et à la zakat (21:73).",
+   "Dans cette sourate qui réunit les missions de nombreux prophètes, la faveur reçue par une famille profite aussi à ceux qu’elle guide.",
+   "Guider les autres suppose de pratiquer soi-même ce que l’on transmet."
+  ],
+  [
+   38,
+   45,
+   47,
+   "De la force pour quelle fin ?",
+   "Ibrahim, Ishaq et Ya‘qoub sont réunis par la force, la clairvoyance et le rappel de la demeure dernière.",
+   "Ibrahim, Ishaq et Ya‘qoub sont décrits ensemble. Le rappel de la demeure dernière oriente leur force et leur discernement (38:45–46).",
+   "Après Daoud, Soulayman et Ayyoub, le Prophète est invité à se souvenir d’autres serviteurs. Leur horizon commun compte autant que leurs circonstances particulières.",
+   "Se rappeler le terme d’un parcours aide à choisir à quoi consacrer ses forces."
+  ]
+ ]
+},
+{
+ "id": "deux-naissances",
+ "ids": [
+  "jean",
+  "jesus"
+ ],
+ "title": "La naissance, la mort et la résurrection",
+ "type": "Écho dans une même sourate",
+ "bilan": "Trois moments, deux voix",
+ "fin": "La paix est évoquée à la naissance, à la mort et à la résurrection. Pour Yahya, le récit parle de lui. Pour Issa, nous entendons l’enfant reprendre ces trois moments en parlant de lui-même.",
+ "refs": [
+  [
+   19,
+   12,
+   15,
+   "La paix sur Yahya",
+   "Le récit décrit la bonté de Yahya envers ses parents et évoque la paix sur lui à trois moments de son existence.",
+   "Le verset 15 parle de Yahya à la troisième personne. Les trois moments viennent après l’évocation de sa bonté envers ses parents.",
+   "Après la peur de Zakariya pour l’avenir des siens, le récit embrasse toute la vie de son fils et va même au-delà de sa mort.",
+   "La réponse à une prière pour un enfant se lit ici dans le portrait de la personne qu’il devient."
+  ],
+  [
+   19,
+   30,
+   33,
+   "La paix sur moi",
+   "Issa parle à la première personne. Après avoir évoqué sa bonté envers sa mère, il reprend les trois mêmes moments.",
+   "Au verset 33, Issa parle lui-même. Sa bonté envers sa mère précède la formule de paix, comme celle de Yahya envers ses parents.",
+   "Les deux naissances extraordinaires conduisent à la même perspective de résurrection. Plus tard, la sourate répondra à celui qui doute de renaître (19:66–67).",
+   "Repérer le changement de pronom permet de reconnaître l’écho sans confondre les deux voix."
+  ]
+ ]
+}
+];
+const questions=[["Comment tenir dans l’épreuve ?","De la peur de Moussa à la prière d’Ayyoub",["magiciens","mer","arche","nuit-lout","ayyoub","poisson","grotte","badr"]],["Comment parler à celui qui refuse ?","Un père, un peuple, des adversaires",["idoles","appel-nouh","mission-youssouf","ad","balance","ilyas"]],["Comment accueillir une naissance inattendue ?","La promesse, l’annonce et les premières paroles",["visiteurs","annonce-issa","berceau","yahya","deux-naissances"]],["Comment réagir après une faute ?","L’orgueil, le repentir et le discernement",["prosternation","arbre","veau","chemise","chamelle"]],["Sur qui peut-on s’appuyer ?","Une mère, un frère, une famille et une communauté",["fleuve","haroun","maison","reve","descendance","messager"]],["Que faire des dons reçus ?","La mission, les signes, la sagesse et le pouvoir",["feu","signes-issa","deux-juges","louange-daoud","vent"]],["Que nous apprennent les noms cités ensemble ?","Lire les mentions brèves sans inventer de récit",["patients","alyasa"]]];
+
+const espace=document.getElementById("liste");
+const nom=id=>nomsComparaison[nomParId[id]];
+const parmi=id=>scenes.filter(e=>e.ids.includes(id));
+const sortir=s=>s.normalize("NFD").replace(/\p{M}|[ʿʾ‘’'\sـ-]/gu,"").toLowerCase();
+const ornement=`<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" aria-hidden="true">${[0,22.5,45,67.5].map(a=>`<g transform="rotate(${a})"><rect x="-65" y="-65" width="130" height="130"/><path d="M0-86 36 0 0 86 -36 0Z M-86 0 0 36 86 0 0-36Z"/></g>`).join("")}<circle r="22"/></svg>`;
+const onglets=(items,actif)=>`<div class="bar">${items.map(([id,label])=>`<a href="#${id}" ${id===actif?'aria-current="page"':''}>${label}</a>`).join("")}</div>`;
+const ligne=(id,label,sub)=>`<a class="ligne" href="#${id}"><b>${esc(label)}</b><span class="info">${esc(sub)}</span></a>`;
+const retour=(page,label)=>`<a class="back" href="#${page}">‹ ${esc(label)}</a>`;
+const voir=(e,p)=>ligne(p+"/"+e.id,e.title,`${e.ids.map(nom).join(" · ")} · ${e.refs.length} passages`);
+const portrait=id=>`<div class="identite"><div><h2>${titre(nom(id))}</h2><span class="info">${sortir(personnes[id].nom)===sortir(nom(id))?"":esc(personnes[id].nom)+" · "}${personnes[id].n} versets</span></div><span lang="ar" dir="rtl">${esc(personnes[id].ar)}</span></div>`;
+function accueil(mode){
+ const vedette=scenes[19];
+ espace.innerHTML=`<a class="focus" href="#joseph/${vedette.id}">${ornement}<span class="kicker">Un détail à suivre · Youssouf</span><h2>Pourquoi la chemise revient-elle trois fois ?</h2><span class="info">Un mensonge, une preuve, puis des retrouvailles.</span><span class="cta">Suivre le récit en 3 passages ›</span></a>`+
+ onglets([["noms","Par nom"],["questions","Par question"]],mode);
+ if(mode==="questions"){
+  espace.insertAdjacentHTML("beforeend",questions.map(([q,s,ids],i)=>ligne("q"+i,q,`${s} · ${ids.length} comparaisons`)).join(""));
+  return;
+ }
+ const ids=Object.keys(personnes);
+ espace.insertAdjacentHTML("beforeend",`<input type="search" aria-label="Rechercher un nom" placeholder="Moussa, Moïse, موسى…" autocomplete="off"><p class="info" style="margin-bottom:12px">Les 25 prophètes et Maryam · ${scenes.length} comparaisons</p><div class="grid-noms">${ids.map(id=>`<a href="#${id}"><span dir="rtl" lang="ar">${esc(personnes[id].ar)}</span><b>${titre(nom(id))}</b><span class="info">${parmi(id).length} ${parmi(id).length===1?"comparaison":"comparaisons"}</span></a>`).join("")}</div><p role="status" hidden>Aucun nom trouvé.</p>`);
+ const champ=espace.querySelector("input"),cases=[...espace.querySelectorAll(".grid-noms a")];
+ champ.oninput=()=>{
+  const q=sortir(champ.value);
+  cases.forEach((a,i)=>{const id=ids[i],p=personnes[id];a.hidden=![nom(id),p.nom,p.ar,id].some(n=>sortir(n).includes(q))});
+  espace.querySelector('[role="status"]').hidden=cases.some(a=>!a.hidden);
+ };
+}
+async function faits(id){
+ const box=espace.querySelector(".resume");
+ box.textContent="Chargement du portrait…";
+ try{
+  const r=await fetch("themes/resumes/prophetes.json");
+  const s=(await r.json()).st.find(x=>x.id===id);
+  box.innerHTML=`<div class="rst"><ul>${s.p.map(p=>`<li${p.note?' class="rn"':""}>${esc(p.t)}${p.src?` <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a>`:""}<span class="refs">${p.r.map(r=>`<button type="button" data-r="${r}" data-l="${p.r.join(",")}">${r}</button>`).join("")}</span></li>`).join("")}</ul></div>`;
+  marquerLus(box);
+ }catch{box.textContent="Le portrait n’a pas pu être chargé. ";const b=document.createElement("button");b.textContent="Réessayer";b.onclick=()=>faits(id);box.append(b)}
+}
+function profil(id,vue){
+ espace.innerHTML=retour("noms","Tous les noms")+portrait(id)+onglets([[id,"Comparer"],[id+"/portrait","Portrait"],[id+"/versets","Versets"]],vue?id+"/"+vue:id);
+ if(vue==="portrait"){
+  espace.insertAdjacentHTML("beforeend",'<h3>Ce que disent les versets</h3><div class="resume" style="margin:12px 0"></div>');
+  faits(id);
+ }else if(vue==="versets"){
+  espace.insertAdjacentHTML("beforeend",`<section class="thc part" data-t="${id}"><h3 hidden><span class="frx">${titre(nom(id))}</span><span class="arx">${esc(personnes[id].ar)}</span></h3><div class="resultats"></div></section>`);
+  ouvrir(id,false);
+ }else espace.insertAdjacentHTML("beforeend",parmi(id).map(e=>voir(e,id)).join(""));
+}
+function episode(e,source,question){
+ const {id,bilan,fin,refs}=e;
+ const pages=refs.map(([s,a,b,angle,scene,detail,lien,lecon],j)=>{
+  const ref=s+":"+a+(a===b?"":"–"+b);
+  return `<section class="cmp-page"${j?" hidden":""}>
+   <div class="cmp-ligne"><button type="button" data-plage="${s},${a},${b}" aria-label="Lire ${esc(P[s].fr)} ${ref}"><span>${titre(P[s].fr)} · <bdi>${ref}</bdi></span><span>Lire ›</span></button></div>
+   <h3>${esc(angle)}</h3><p>${esc(scene)}</p>
+   <p><b>Le détail à remarquer</b> · ${esc(detail)}</p>
+   <p><b>Le fil de la sourate</b> · ${esc(lien)}</p>
+   <p class="cmp-question"><b>À retenir</b><br>${esc(lecon)}</p></section>`;
+ });
+ const recap=refs.map(([s,a,b,angle],j)=>`<button type="button" data-page="${j}"><b>${titre(P[s].fr)} · ${s}:${a}</b><br>${esc(angle)} ›</button>`).join("");
+ espace.innerHTML=retour(source,question?"Les récits de cette question":nom(source))+
+ `<div class="kicker">${esc(e.type)} · ${refs.length} passages</div><h2 style="font-size:22px;line-height:1.35;margin-top:6px">${esc(e.title)}</h2>
+ <div class="cmp-zone"><div class="cmp-carte"><div class="cmp-controls"><button type="button" data-delta="-1" disabled>‹ Précédent</button><output aria-live="polite">1 / ${pages.length+1}</output><button type="button" data-delta="1">Suivant ›</button></div>
+ <div class="trace" aria-hidden="true">${[...pages,fin].map((_,i)=>`<i${i?'':' class="ok"'}></i>`).join("")}</div>
+ ${pages.join("")}<section class="cmp-page cmp-bilan" hidden><small>Synthèse</small><h3>${esc(bilan)}</h3><p>${esc(fin)}</p>${recap}</section></div></div>
+ <p class="mini">Les liens entre les passages et les enseignements sont proposés comme pistes de lecture.</p>
+ <div class="switch">${e.ids.map(p=>`<a href="#${p}/portrait">Portrait · ${titre(nom(p))} ›</a>`).join("")}<a href="#questions">Par question ›</a></div>`;
+}
+function route(){
+ nettoyer();
+ let h=location.hash.slice(1).replace(/^comparer-moise-/,"moise/");
+ let [id,vue]=h.split("/");
+ const q=/^q[0-6]$/.test(id)?questions[+id.slice(1)]:null;
+ const existe=Object.hasOwn(personnes,id);
+ const e=scenes.find(x=>x.id===vue&&(q?q[2].includes(x.id):x.ids.includes(id)));
+ if(e)episode(e,id,q);
+ else if(q)espace.innerHTML=retour("questions","Toutes les questions")+`<h2 style="font-size:21px;margin-bottom:15px">${esc(q[0])}</h2>`+q[2].map(slug=>voir(scenes.find(x=>x.id===slug),id)).join("");
+ else if(existe)profil(id,["portrait","versets"].includes(vue)?vue:"");
+ else accueil(id==="questions"?"questions":"noms");
+ if(!repriseTheme?.theme)window.scrollTo(0,0);
+}
+let depart;
+espace.addEventListener("touchstart",e=>{
+ depart=e.target.closest(".cmp-carte")&&e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+espace.addEventListener("touchend",e=>{
+ if(!depart)return;
+ const x=e.changedTouches[0].clientX-depart.clientX,y=e.changedTouches[0].clientY-depart.clientY;depart=null;
+ if(Math.abs(x)>55&&Math.abs(x)>1.6*Math.abs(y))tourner(x<0?1:-1);
+},{passive:true});
+function tourner(delta,index){
+ const carte=espace.querySelector(".cmp-carte");
+ if(!carte)return;
+ const pos=[...carte.querySelectorAll(".cmp-page")].findIndex(p=>!p.hidden);
+ changerPassage(carte,index??pos+delta);
+}
+espace.addEventListener("click",e=>{
+ const b=e.target.closest("button");
+ if(!b)return;
+ if(b.dataset.plage){
+  const [s,a,fin]=b.dataset.plage.split(",").map(Number);
+  const items=Array.from({length:fin-a+1},(_,j)=>({s,v:a+j}));
+  CarteCadre.plein({items,apres:()=>b.focus({preventScroll:true})});
+ }else if(b.hasAttribute("data-page")||b.hasAttribute("data-delta")){
+  tourner(+b.dataset.delta,b.hasAttribute("data-page")?+b.dataset.page:undefined);
+  if(b.disabled||b.hasAttribute("data-page"))espace.querySelector('[data-delta="1"]').focus({preventScroll:true});
+ }
+});
+addEventListener("hashchange",route);
+route();
+
+function marquerLus(zone){
+ zone.querySelectorAll(".refs button").forEach(b=>{const[s,v]=b.dataset.r.split(":");b.classList.toggle("vu",!!lecture.lu(+s,+v))});
+}
+document.getElementById("liste").addEventListener("click",e=>{
+ const b=e.target.closest(".refs button");if(!b)return;
+ const items=b.dataset.l.split(",").map(r=>{const[s,v]=r.split(":");return{s:+s,v:+v}});
+ try{localStorage.setItem("position-resume",JSON.stringify(b.dataset.r))}catch{}
+ CarteCadre.plein({items,cle:"resume",apres:()=>{b.focus({preventScroll:true});marquerLus(b.closest(".resume"))}});
+});
+document.addEventListener("click",e=>{
+ const v=e.target.closest(".vs");if(v&&!e.target.closest(".ouvrir-extrait")){v.querySelector(".tourner-extrait").click();return}if(v){const s=+v.dataset.s;lecture.ouvrir(s,+v.dataset.v,P[s].page+(s===1?"#lire":""))}
+});
+</script>
+</body></html>
