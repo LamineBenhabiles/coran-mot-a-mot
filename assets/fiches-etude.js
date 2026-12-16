@@ -854,6 +854,602 @@ function comprendreBaqara(ar,range){
  <div class="fa-key"><strong>${tr("Deux réponses à mettre en regard","قارن بين الجوابين")}</strong>${lien(93,'<bdi>2:93</bdi> · <bdi lang="ar">سَمِعْنَا وَعَصَيْنَا</bdi>'+tr("<br>Nous avons écouté et désobéi.",""))}${lien(285,'<bdi>2:285</bdi> · <bdi lang="ar">سَمِعْنَا وَأَطَعْنَا</bdi>'+tr("<br>Nous avons entendu et obéi.",""))}</div>
  <small>${tr("Une lecture possible en huit étapes. Touche un titre pour voir le lien avec la suite.","قراءة مقترحة في ثماني مراحل. اضغط على العنوان لتتبّع الصلة بين المقاطع.")}</small>${etapes}`;
 }
+// Étapes de lecture proposées. Chaque ligne contient le premier verset,
+// le titre et la transition en français puis en arabe. Al-Baqara a sa propre fiche.
+const filsConducteurs = {
+ 1: [
+  [1,"Qui est Celui que nous invoquons ?","La louange rappelle la miséricorde d’Allah et le Jour de la rétribution. Après avoir parlé de Lui, écoute comment nous nous adressons à Lui.","من ندعو؟","نثني على الله ونذكر رحمته وملك يوم الدين، ثم ننتقل من الحديث عنه إلى خطابه."],
+  [5,"Deux fois « Toi seul »","Le mot إِيَّاكَ relie l’adoration à la demande d’aide. Quelle aide allons-nous demander en premier ?","لماذا تكررت «إياك»؟","نخصّه بالعبادة ونستعين به وحده. فما أول ما نطلبه؟"],
+  [6,"La première demande est la guidée","Nous demandons le droit chemin. Le dernier verset précise ce chemin par l’exemple de ceux qu’Allah a comblés et par les voies à éviter.","طلب الهداية","نطلب الصراط المستقيم، ثم نعرفه بسبيل المنعم عليهم ونعرف ما نجتنبه بذكر المغضوب عليهم والضالين."]
+ ],
+ 3: [
+  [1,"Comment garder le cœur ferme ?","Devant les versets du Livre, certains cherchent la discorde. D’autres demandent à Allah de préserver leurs cœurs. Cette confiance prend bientôt le visage d’une famille.","كيف يثبت القلب؟","أمام آيات الكتاب يطلب الراسخون الثبات، ثم نرى أثر الثقة في بيت عمران."],
+  [33,"Deux naissances dans la famille d’Imran","Auprès de Maryam, Zakariya retrouve l’espoir d’avoir un enfant. Après Yahya vient l’annonce d’Issa. La comparaison avec Adam prépare le dialogue sur sa création.","بشارتان في آل عمران","يدعو زكريا عند مريم فيبشّر بيحيى، ثم تبشّر مريم بعيسى ويأتي مثل آدم."],
+  [64,"D’Ibrahim à l’unité des croyants","L’appel à une parole commune rappelle la foi d’Ibrahim. Puis les croyants eux-mêmes sont invités à ne pas se diviser. Que devient cette unité sous pression ?","من إبراهيم إلى الاعتصام","بعد الدعوة إلى كلمة سواء يأتي نهي المؤمنين عن التفرق. فكيف يكون حالهم وقت الشدة؟"],
+  [121,"Badr et Ouhoud mettent la confiance à l’épreuve","Le souvenir du secours à Badr éclaire le revers d’Ouhoud. Repère au verset 152 la dispute et la désobéissance, puis au verset 159 le pardon et la consultation.","بدر وأحد","يُذكّرهم الله بنصر بدر، ثم يكشف أثر التنازع في أحد ويدعو إلى العفو والشورى."],
+  [176,"De la perte à la prière","La mort et les épreuves changent la mesure de la réussite. Comme au début, les croyants invoquent Allah. La dernière exhortation transforme la demande de fermeté en appel à tenir ensemble.","من الابتلاء إلى الدعاء","يعود الدعاء كما في المطلع، ويأتي في الختام أمر المؤمنين بالصبر والمصابرة."]
+ ],
+ 4: [
+  [1,"La justice commence dans la famille","L’origine commune des êtres humains ouvre sur les biens des orphelins, l’héritage et le mariage. Qui protégera les droits de ceux qui dépendent des autres ?","العدل يبدأ في الأسرة","من النفس الواحدة إلى أموال اليتامى والميراث والزواج، كيف يُصان حق الضعيف؟"],
+  [29,"Du foyer aux responsabilités publiques","Les biens, les conflits familiaux et les voisins élargissent le cercle. Au verset 58, rendre les dépôts et juger avec justice deviennent des devoirs pour tous.","من البيت إلى الحكم","تتسع دائرة الحقوق إلى الجار، ثم يأتي الأمر بأداء الأمانات والعدل في الحكم."],
+  [71,"Quand la sécurité disparaît","Le sort des opprimés appelle à agir. Même en voyage ou en danger, la prière demeure. De retour aux conflits entre personnes, restera-t-on juste envers un adversaire ?","عند الخوف والسفر","يُذكر المستضعفون وتُحفظ الصلاة في الخوف. فهل نحفظ العدل عند الخصومة؟"],
+  [105,"Témoigner même contre les siens","La défense du traître et les difficultés entre époux préparent le verset 135. Le témoin doit rester juste même contre lui-même et ses proches. Cette exigence touche aussi la sincérité de la foi.","الشهادة على النفس","من النهي عن نصرة الخائن إلى حقوق النساء ثم القيام بالقسط ولو على النفس والأقربين."],
+  [153,"Des messagers à la dernière part d’héritage","Le rappel des alliances et de la mission d’Issa invite à accueillir la révélation. La dernière question ramène au foyer du début, avec la part des frères et sœurs dans une succession précise.","من الرسل إلى الميراث","بعد الميثاق وذكر عيسى والرسل تعود السورة إلى حقوق الإخوة في ميراث الكلالة."]
+ ],
+ 5: [
+  [1,"Tenir parole jusque dans les gestes ordinaires","Le premier ordre porte sur les engagements. Des aliments aux ablutions, puis à la justice envers un adversaire, la fidélité se vérifie dans les actes. Comment les peuples précédents ont-ils tenu parole ?","الوفاء بالعقود","من الطعام والطهارة إلى العدل مع الخصم، ثم يأتي امتحان الميثاق عند الأمم السابقة."],
+  [12,"Moussa face au refus d’entrer","Après le rappel des alliances, la peur paralyse une partie du peuple de Moussa. Le récit des deux fils d’Adam pose ensuite une autre limite à respecter, celle de la vie humaine.","موسى ورفض الدخول","يكشف الخوف أثره في الوفاء بالميثاق، ثم تبرز حرمة النفس في قصة ابني آدم."],
+  [41,"Sur quoi fonder le jugement ?","Torah, Évangile et Coran sont évoqués à propos du jugement. Les choix d’alliance et les affirmations sur Issa mettent ensuite en jeu la fidélité au message reçu.","بماذا نحكم؟","يأتي ذكر التوراة والإنجيل والقرآن، ثم يُختبر الوفاء للوحي في المواقف والقول في عيسى."],
+  [87,"Ne pas inventer ses propres interdits","La nourriture revient avec les serments, la chasse et le témoignage. Après ces règles, une table demandée au ciel va réunir les deux thèmes du don et de l’engagement.","من الحلال إلى المائدة","تعود أحكام الطعام والأيمان والشهادة، ثم تجمع المائدة بين النعمة ومسؤولية الوفاء."],
+  [109,"La table d’Issa et la parole donnée","Les disciples demandent un signe qui rassure leurs cœurs. La responsabilité qui accompagne ce don prépare la question adressée à Issa sur son enseignement et la conclusion sur la sincérité.","المائدة وسؤال عيسى","يطلب الحواريون الطمأنينة، ثم يُسأل عيسى عما قال للناس ويظهر نفع الصدق."]
+ ],
+ 6: [
+  [1,"À qui appartient ce qui nous entoure ?","Des cieux à la feuille qui tombe, le regard passe de l’immensité au détail. Si Allah connaît et soutient tout cela, vers qui se tourner ? Ibrahim va poser la question devant les astres.","لمن ما في السماوات والأرض؟","من خلق السماوات إلى علمه بالورقة الساقطة، ثم ينظر إبراهيم في الأجرام التي تغيب."],
+  [74,"Ibrahim suit les astres jusqu’à leur disparition","Étoile, lune et soleil se couchent. Ibrahim se tourne vers leur Créateur. Après les prophètes, observe comment le grain qui germe et l’aube qui paraît ramènent à ce même Créateur.","إبراهيم وأفول الكواكب","يتوجه إبراهيم إلى الفاطر، ثم نرى آياته في فلق الحب والإصباح."],
+  [111,"Qui peut déclarer une chose interdite ?","Le refus des signes se retrouve à table. Certains répartissent arbitrairement les récoltes et interdisent des bêtes. Le verset 151 va opposer à ces inventions une liste de devoirs précis.","من يملك التحريم؟","يظهر أثر الإعراض في أنصبة الزرع والأنعام المحرّمة بغير علم. ثم يأتي بيان ما حرّم الله."],
+  [151,"Des commandements à une vie entière","Parents, vie humaine, orphelins et mesures justes dessinent le droit chemin. Au verset 162, la prière, les rites, la vie et la mort sont réunis dans un même engagement envers Allah.","من الوصايا إلى الحياة كلها","تجتمع حقوق الناس في الصراط المستقيم، ثم تُفرد الصلاة والنسك والحياة والموت لله."]
+ ],
+ 7: [
+  [1,"Adam, Iblis et le premier avertissement","Le refus d’Iblis et la faute d’Adam précèdent les appels aux enfants d’Adam. En entendant les dialogues du Paradis, du Feu et des hauteurs, regarde où conduisent les choix de chacun.","آدم وبنوه","من إباء إبليس وزلة آدم إلى نداء بنيه، ثم حوار أهل الجنة والنار والأعراف الذي يكشف العاقبة."],
+  [54,"Un même appel de Nouh à Chouayb","Comme la pluie fait apparaître ce que donne chaque sol, les récits révèlent des réponses différentes. Suis Nouh, Houd, Salih, Lout et Chouayb avant le récit plus long de Moussa.","من نوح إلى شعيب","بعد اختلاف الأرض في نباتها تتوالى مواقف أقوام نوح وهود وصالح ولوط وشعيب من رسلهم."],
+  [103,"Moussa devant Fir‘awn, puis devant son peuple","Les magiciens se prosternent, Fir‘awn persiste. Après la mer, l’épreuve change de camp. En l’absence de Moussa, son peuple se laisse séduire par le veau.","موسى أمام فرعون ثم قومه","يسجد السحرة ويصرّ فرعون. وبعد النجاة يُفتن قوم موسى بالعجل في غيابه."],
+  [157,"Du sabbat à notre propre engagement","Le récit de la cité éprouvée le jour du sabbat conduit au témoignage des descendants d’Adam. Le lecteur rejoint ainsi les premiers destinataires des appels du début.","من السبت إلى ميثاق بني آدم","بعد قرية السبت يأتي إشهاد بني آدم، فيعود الخطاب إلينا جميعًا."],
+  [189,"Comment écouter l’avertissement aujourd’hui ?","Le couple qui demande un enfant et les idoles impuissantes ramènent à la question du recours à Allah. La fin propose une réponse concrète à l’ouverture du Livre, écouter, se souvenir et se prosterner.","كيف نستقبل الذكر؟","بعد الدعاء وبيان عجز المعبودات يأتي الإنصات للقرآن والذكر والسجود."]
+ ],
+ 8: [
+  [1,"Pourquoi se disputer le butin de Badr ?","À la question du partage répond d’abord l’appel à la réconciliation. Le récit de Badr rappelle combien les croyants ont eu besoin du secours d’Allah.","لمن الأنفال؟","قبل القسمة يأتي إصلاح ذات البين، ثم تذكّر بدر بحاجتهم إلى عون الله."],
+  [20,"Du secours reçu à la responsabilité commune","Écouter, répondre et respecter les dépôts préparent le retour au partage au verset 41. La scène de la rencontre montre ensuite comment les disputes sapent le courage.","من النصر إلى المسؤولية","الاستجابة وحفظ الأمانة يسبقان حكم القسمة، ثم يظهر أثر التنازع في ذهاب القوة."],
+  [55,"Que devient la solidarité après la rencontre ?","Pactes, paix et captifs soulèvent la question des obligations envers autrui. La sourate qui demandait de se réconcilier se termine sur les liens entre émigrés et accueillants.","بعد اللقاء","من العهود والسلم والأسرى إلى النصرة بين المهاجرين والأنصار، فيعود معنى إصلاح العلاقات."]
+ ],
+ 9: [
+  [1,"Quels engagements restent à respecter ?","Les premiers versets distinguent les pactes rompus des engagements tenus. Le service de la Mosquée et le souvenir de Hounayn posent déjà la question des preuves de fidélité.","أي العهود تُحفظ؟","تمييز الوفاء من النقض ثم عمارة المسجد وذكر حنين تمهّد للسؤال عن صدق الالتزام."],
+  [38,"Quand vient le moment de partir","L’homme qui hésite est renvoyé à la confiance du Messager dans la grotte. Après les excuses, observe les réactions au partage des aumônes. Elles aussi révèlent les intentions.","عند الدعوة إلى النفير","تقابل الأعذار سكينة الغار، ثم تكشف المواقف من الصدقات ما في القلوب."],
+  [73,"Des excuses aux deux mosquées","Les attitudes au retour et celles des Bédouins diffèrent. Deux lieux de prière rendent visible cette différence, l’un fondé sur la piété, l’autre destiné à diviser.","من الأعذار إلى المسجدين","تتباين المواقف عند الرجوع وبين الأعراب، ثم يتجلى الفرق بين مسجد الضرار ومسجد التقوى."],
+  [111,"Reconnaître sa faute et revenir","Reviens aux trois laissés en arrière au verset 118. Malgré l’étroitesse qu’ils ressentent, le repentir est accueilli. La compassion du Messager clôt ce parcours exigeant.","الاعتراف والتوبة","تضيق الأرض على الثلاثة ثم يتوب الله عليهم، ويأتي في الختام حرص الرسول على المؤمنين."]
+ ],
+ 10: [
+  [1,"Que reste-t-il de la foi après la tempête ?","Les signes du ciel sont visibles chaque jour. Pourtant c’est au cœur du danger que les voyageurs invoquent Allah avec sincérité. Une fois sauvés, comment vivent-ils ?","بعد انقضاء العاصفة","هناك آيات يراها الناس كل يوم، لكنهم يخلصون الدعاء عند الموج. فماذا بعد النجاة؟"],
+  [31,"Reconnaître le Créateur, puis écouter Sa parole","Les réponses désignent Allah comme Celui qui pourvoit. Viennent alors le défi de produire une sourate et le rappel qui guérit les cœurs. Les récits vont éprouver cette écoute.","من الإقرار بالخالق إلى سماع الوحي","يقرّون بالرازق ثم يأتي التحدي بالقرآن وشفاء الصدور، وتظهر الاستجابة في القصص."],
+  [71,"Nouh et Moussa, deux délivrances par l’eau","Nouh est sauvé dans l’arche. Avec Moussa, la mer laisse passer les uns et engloutit Fir‘awn. Comme les voyageurs du début, il invoque au cœur du danger. Est-il encore temps ?","نوح وموسى والماء","ينجو نوح في الفلك ويعبر موسى البحر. وعند الغرق يعلن فرعون الإيمان، فهل بقي وقت؟"],
+  [94,"Pourquoi retenir le peuple de Younous ?","Au verset 98, sa foi lui profite et le châtiment est écarté. Relis cette réponse après l’aveu tardif de Fir‘awn. La question du moment où croire revient désormais à chacun.","متى ينفع الإيمان؟","ينفع قوم يونس إيمانهم فيُكشف عنهم العذاب، فتأمّل الفرق مع إيمان فرعون عند الغرق."]
+ ],
+ 11: [
+  [1,"Deux attitudes devant un même Livre","L’appel à adorer Allah et à demander pardon conduit à l’image de deux groupes, l’un aveugle et sourd, l’autre voyant et entendant. Regarde maintenant qui écoute Nouh.","فريقان أمام الكتاب","بعد الدعوة إلى الاستغفار يأتي مثل الأعمى والأصم والبصير والسميع. فمن يستمع لنوح؟"],
+  [25,"Nouh ne peut sauver son fils","La montagne ne protège pas le fils de Nouh. Quand Houd puis Salih avertissent leurs peuples, cherche ce qui leur inspire à tort un sentiment de sécurité.","نوح وابنه","لا يعصم الجبل ابن نوح. ثم يأتي هود وصالح، فبماذا اغترّ قومهما؟"],
+  [69,"Les mêmes visiteurs chez Ibrahim et Lout","Les messagers rassurent Ibrahim et annoncent une naissance. Chez Lout, ils annoncent le départ avant le châtiment. Leurs deux visites donnent à voir la promesse et l’avertissement.","ضيوف إبراهيم ولوط","يحمل الرسل بشارة الولد لإبراهيم ثم يأمرون لوطًا بالخروج قبل العذاب، فتجتمع البشارة والإنذار."],
+  [84,"Chouayb et Moussa face aux pouvoirs établis","À Madyan, les habitants contestent que la prière touche à leurs affaires. Chez Fir‘awn, les notables suivent un ordre qui les perd. Quelle leçon tirer des cités disparues ?","شعيب وموسى","في مدين يعترضون على صلة الصلاة بالمال، ويتبع الملأ أمر فرعون. فما العبرة من القرى؟"],
+  [100,"Pourquoi raconter toutes ces histoires ?","Après l’appel à la droiture, le verset 120 donne une clé explicite. Ces récits affermissent le cœur du Messager. La fin lui demande de s’en remettre à Allah.","لماذا تتوالى القصص؟","بعد الأمر بالاستقامة تبيّن الآية ١٢٠ أن القصص تثبّت فؤاد الرسول، ثم يأتي التوكل."]
+ ],
+ 12: [
+  [1,"Le rêve de Youssouf et la jalousie des frères","Ya‘qoub conseille le silence. Les frères rapportent une chemise tachée de faux sang. Le puits qui devait éloigner Youssouf devient le point de départ de son arrivée en Égypte.","رؤيا يوسف وغيرة إخوته","يوصي يعقوب بالكتمان، ثم يأتي الإخوة بالقميص والدم الكذب. ومن الجب يبدأ الطريق إلى مصر."],
+  [21,"Une chemise déchirée, une nouvelle accusation","Cette fois, le dos déchiré du vêtement éclaire la scène. Youssouf se retrouve pourtant en prison. C’est là que son aptitude à interpréter les rêves devient décisive.","قميص آخر وتهمة جديدة","يدلّ شقّ القميص من الخلف على الحقيقة، ثم يدخل يوسف السجن فتظهر موهبته في التأويل."],
+  [36,"Des rêves des prisonniers à celui du roi","Le compagnon libéré finit par se souvenir de Youssouf. Le rêve du roi annonce des années difficiles. Le grain mis en réserve va ramener les frères dans sa vie.","من رؤيا السجينين إلى رؤيا الملك","يتذكر الناجي يوسف، وتأتي سنوات الشدة التي تدفع إخوته لطلب الطعام."],
+  [58,"Les frères de nouveau responsables d’un cadet","La coupe est retrouvée dans le sac du plus jeune. Devant la douleur de Ya‘qoub, les frères doivent affronter le souvenir de ce qu’ils avaient fait à Youssouf.","الإخوة وأخوهم الصغير","تُستخرج السقاية من رحل أخيهم، فيعود امتحان الأمانة أمام أبيهم."],
+  [83,"La chemise revient, puis le rêve s’accomplit","Youssouf révèle son identité et pardonne. Une chemise rend la vue à Ya‘qoub. Les retrouvailles éclairent enfin les onze étoiles, le soleil et la lune du début. Les derniers versets invitent à en tirer leçon.","عودة القميص وتأويل الرؤيا","يعفو يوسف ويعود بصر يعقوب بالقميص. وعند اجتماع الأسرة تتضح رؤيا الكواكب والشمس والقمر، ثم تأتي العبرة."]
+ ],
+ 13: [
+  [1,"La pluie tombe sur des sols différents","Des terres voisines reçoivent la même eau et donnent des fruits différents. Observe ce que l’eau va maintenant emporter.","ماء واحد وثمار مختلفة","تختلف الثمار مع وحدة الماء. فماذا يحمل السيل؟"],
+  [5,"Le tonnerre et l’écume","Le tonnerre glorifie Allah. Au verset 17, l’écume disparaît et l’eau utile demeure. Qu’est-ce qui demeure dans la conduite humaine ?","الرعد والزبد","يسبّح الرعد ويذهب الزبد ويبقى النافع. فأين نرى أثر الحق في السلوك؟"],
+  [19,"Du cœur apaisé à la mission du Messager","Tenir parole et entretenir les liens donnent forme à la fidélité. Face aux signes réclamés, la fin distingue la transmission du message et le jugement qui revient à Allah.","سكون القلب ومهمة الرسول","يظهر الوفاء في صلة الأرحام، وأمام طلب الآيات يبقى على الرسول البلاغ وعلى الله الحساب."]
+ ],
+ 14: [
+  [1,"De la délivrance à la gratitude","La lumière annoncée devient concrète quand Moussa rappelle la délivrance de Fir‘awn. Comment les autres peuples accueillent-ils leurs messagers ?","من النجاة إلى الشكر","يذكّر موسى قومه بالنجاة، فكيف استقبلت الأمم رسلها؟"],
+  [9,"À qui avons-nous prêté l’oreille ?","Après les débats avec les messagers, les faibles accusent les puissants. Satan reconnaît la fragilité de sa promesse. Quelle parole peut tenir ?","من اتبعنا؟","بعد جدال الرسل يتبرأ الشيطان من وعده. فأي كلمة تثبت؟"],
+  [24,"L’arbre et la vallée d’Ibrahim","La bonne parole fructifie comme un arbre. Dans une vallée sans culture, Ibrahim demande des fruits et une descendance fidèle à la prière. Son invocation anticipe le jour du compte qui clôt la sourate.","الشجرة ووادي إبراهيم","تثمر الكلمة الطيبة، ويدعو إبراهيم بالثمرات والصلاة والمغفرة يوم الحساب الذي تصفه الخاتمة."]
+ ],
+ 15: [
+  [1,"Le rappel préservé et le ciel gardé","Aux moqueries répond la promesse de préserver le Rappel. Du ciel protégé et de la terre aménagée, le récit passe à la création d’Adam.","حفظ الذكر والسماء","بعد حفظ الذكر والسماء وبسط الأرض يأتي خلق آدم."],
+  [26,"Iblis et les limites de son pouvoir","Le refus d’Iblis sépare deux voies. Les versets 49 et 50 rapprochent pardon et châtiment. Les mêmes visiteurs vont en donner deux illustrations.","إبليس وحدود سلطانه","يأتي ذكر المغفرة والعذاب، ثم يحمل الضيوف خبرين مختلفين."],
+  [51,"Des visiteurs d’Ibrahim aux demeures d’Al-Hijr","Annonce d’un fils chez Ibrahim, départ nocturne chez Lout, puis ruines d’Al-Hijr. Devant les moqueries du début, le Prophète est invité à trouver refuge dans la louange et la prosternation.","من ضيف إبراهيم إلى الحجر","بعد البشارة ونجاة لوط ومصير أصحاب الحجر يعود الخطاب إلى الرسول بالتسبيح والسجود."]
+ ],
+ 16: [
+  [1,"Combien de bienfaits passons-nous sous silence ?","Bétail, pluie, mer et montagnes conduisent au constat du verset 18. Les dons sont innombrables. Deux attitudes vont se dessiner devant leur Auteur.","هل نحصي النعم؟","من الأنعام والماء إلى البحر والجبال تتعدد النعم وتختلف مواقف الناس."],
+  [22,"De l’orgueil à la prosternation des ombres","Les réponses des orgueilleux et des pieux divergent. Même les ombres s’inclinent. Pourquoi alors attribuer à d’autres ce que donne Allah ?","الكبر وسجود الظلال","تختلف إجابة المتكبرين والمتقين، وتسجد الظلال. فلماذا يُشرك بالله؟"],
+  [63,"Le lait et le miel conduisent à la responsabilité","Regarde ce qui sort des troupeaux et des abeilles. Après les dons des sens et de l’abri, chaque communauté fait face à un témoin. Comment répondre par ses actes ?","اللبن والعسل والشهادة","بعد نعم الغذاء والحواس والمساكن يأتي شاهد على كل أمة. فكيف نشكر؟"],
+  [90,"La justice, la parole tenue et la cité ingrate","La gratitude se traduit dans les contrats et les choix alimentaires. À la cité qui perd l’abondance répond Ibrahim, reconnaissant pour les bienfaits et modèle pour l’appel avec sagesse.","العدل والقرية وإبراهيم","من الوفاء بالعهد والحلال إلى قرية كفرت بالنعم، ثم إبراهيم الشاكر والدعوة بالحكمة."]
+ ],
+ 17: [
+  [1,"Du voyage nocturne au livre de chacun","Le voyage fait voir des signes. L’histoire des enfants d’Israël rappelle les conséquences des actes. Au verset 14, le lecteur est invité à lire son propre registre.","من الإسراء إلى كتاب الإنسان","بعد آيات الإسراء وخبر بني إسرائيل يقرأ كل إنسان كتابه."],
+  [22,"Que trouverons-nous dans ce registre ?","Parents, proches, orphelins, parole et mesures justes donnent des exemples précis. Comment accueillir le Livre qui les enseigne ?","ماذا في الكتاب؟","الوالدان واليتيم والكيل والقول أمثلة للمسؤولية. فكيف نتلقى الوحي؟"],
+  [40,"De l’écoute difficile à la dignité des fils d’Adam","Certains refusent d’écouter. Le défi d’Iblis envers Adam éclaire la tentation qui guette même ceux qu’Allah sauve en mer et honore sur terre.","من الإعراض إلى تكريم بني آدم","بعد رفض السماع يأتي وعيد إبليس، ثم نجاة الإنسان في البحر وتكريمه."],
+  [78,"Des miracles exigés à la récitation reçue","Les demandes de prodiges rappellent les neuf signes de Moussa. La fin revient au Coran révélé progressivement et à ceux qui se prosternent en l’entendant.","من طلب الخوارق إلى السجود","تذكّر المطالب بآيات موسى التسع، ثم تختم السورة بمن يسمع القرآن فيسجد."]
+ ],
+ 18: [
+  [1,"Les jeunes de la caverne protègent leur foi","La terre est présentée comme une épreuve. Les jeunes quittent leur peuple, puis le réveil après un long sommeil devient un signe de la résurrection. Qui choisir pour compagnon ?","الفتية وإيمانهم","يعتزل الفتية قومهم ويصبح بعثهم دليلًا على الساعة. فمن نصاحب؟"],
+  [27,"Deux compagnons devant deux jardins","L’appel à rester auprès de ceux qui invoquent Allah prépare le dialogue du riche et de son compagnon. Le jardin détruit révèle les limites de la richesse. Et celles du savoir ?","الصاحبان والجنتان","بعد الأمر بصحبة الذاكرين يكشف زوال الجنتين حدّ المال. فما حدّ العلم؟"],
+  [60,"Moussa apprend à attendre","Le bateau, le garçon et le mur ne prennent sens qu’après les explications. Retiens ce mur réparé pour des orphelins. Un autre ouvrage va protéger tout un peuple.","موسى ينتظر التأويل","يتضح أمر السفينة والغلام والجدار. وبعد جدار اليتيمين يأتي ردم يحمي قومًا."],
+  [83,"Dhoul-Qarnayn et la limite du pouvoir","Il construit la barrière et en attribue le mérite à son Seigneur. Même cet ouvrage disparaîtra. Au retour vers Allah, la fin interroge la valeur réelle de nos œuvres.","ذو القرنين وحدود القوة","ينسب الردم إلى رحمة ربه ويذكر زواله، ثم يأتي ميزان الأعمال ولقاء الله."]
+ ],
+ 19: [
+  [1,"Zakariya demande un enfant, Maryam reçoit une annonce","La vieillesse de Zakariya et la stérilité de son épouse précèdent l’annonce de Yahya. À Maryam, la naissance d’Issa est annoncée sans père. Après le fils qui parle au berceau vient un fils qui parle à son père.","زكريا ومريم","بعد بشارة يحيى تأتي ولادة عيسى بلا أب. ومن كلامه في المهد ننتقل إلى خطاب إبراهيم لأبيه."],
+  [41,"Ibrahim peut-il transmettre sa foi à son père ?","Son père le menace malgré sa douceur. Puis viennent les prophètes qui se prosternent en pleurant. Leurs descendants garderont-ils la même fidélité ?","إبراهيم وأبوه","يرفض الأب دعوة ابنه، ثم نرى خشوع الأنبياء. فهل يحفظ الخلف الصلاة؟"],
+  [59,"Des générations qui délaissent la prière au doute sur la résurrection","La promesse du Paradis à ceux qui reviennent vers Allah précède une objection. Comment revivre après la mort ? Repense aux deux naissances du début et à la première création rappelée au verset 67.","من إضاعة الصلاة إلى إنكار البعث","بعد الوعد بالجنة يأتي سؤال البعث، فتذكّر بدء الخلق وبشارتي المطلع."],
+  [88,"Du don d’un enfant à l’unicité d’Allah","Le Tout Miséricordieux qui accorde des enfants aux hommes est au-dessus de toute filiation. Au verset 95, chacun se présente seul devant Lui. La filiation laisse place à la responsabilité personnelle.","الرحمن منزّه عن الولد","واهب الولد منزّه عن الولد، وكل إنسان يأتيه يوم القيامة فردًا."]
+ ],
+ 20: [
+  [1,"Un rappel, puis un appel près du feu","Le Coran vient rappeler. Moussa entend l’appel, demande le soutien de Haroun et se voit rappeler comment il a déjà été protégé dans son enfance.","تذكرة ونداء","ينادى موسى ويسأل العون بهارون، فيذكّره الله برعايته منذ الطفولة."],
+  [42,"Moussa et Haroun face à Fir‘awn","La parole douce précède le défi public. Les magiciens se prosternent, puis le peuple traverse la mer. Que fera-t-il de sa liberté en l’absence de Moussa ?","موسى وهارون وفرعون","من القول اللين إلى إيمان السحرة وعبور البحر. فماذا يفعل القوم في غياب موسى؟"],
+  [83,"Le veau et l’oubli du rappel","Moussa revient, interroge Haroun puis As-Samiri. La scène du rassemblement élargit la question à quiconque se détourne du rappel. Le récit va remonter au premier oubli.","العجل والإعراض","بعد سؤال هارون والسامري يأتي الحشر وعاقبة الإعراض، ثم نعود إلى نسيان آدم."],
+  [115,"Adam oublie, puis reçoit la guidée","Après la promesse trompeuse de Satan vient la promesse d’une guidée. Le rappel du début prend une forme quotidienne à la fin, persévérer dans la prière avec les siens.","نسيان آدم والهداية","بعد وعد الشيطان يأتي وعد الهدى، ويعود الذكر في صورة الصلاة والصبر عليها."]
+ ],
+ 21: [
+  [1,"Le compte approche, les hommes se distraient","Le sérieux de la création et la mort de chaque âme répondent à la distraction. Comment les messagers éveillent-ils leurs peuples ?","اقترب الحساب","أمام الغفلة يأتي ذكر غاية الخلق والموت. فكيف يوقظ الرسل أقوامهم؟"],
+  [48,"Ibrahim oblige son peuple à interroger les idoles","Après le discernement accordé à Moussa et Haroun, Ibrahim met en évidence le silence des statues. Les récits suivants montrent, eux, des appels qui reçoivent réponse.","إبراهيم وصمت الأصنام","بعد فرقان موسى وهارون يظهر عجز الأصنام، ثم نسمع دعوات مستجابة."],
+  [74,"Les appels entendus de Nouh à Zakariya","À travers des épreuves différentes, écoute revenir la réponse divine, notamment pour Ayyoub, Younous et Zakariya. Cette diversité prépare l’affirmation d’une seule communauté.","دعوات الأنبياء","تتكرر الاستجابة لأيوب ويونس وزكريا مع اختلاف البلاء، ثم يأتي ذكر الأمة الواحدة."],
+  [92,"Une seule communauté devant le Jour annoncé","Après les divisions vient le rassemblement. Le compte annoncé dès le premier verset revient avec la promesse faite aux justes et la mission de miséricorde du Prophète.","أمة واحدة ومرجع واحد","بعد التفرق يعود يوم الحساب المذكور في المطلع وتظهر رحمة الرسالة."]
+ ],
+ 22: [
+  [1,"Du séisme à la terre qui reverdit","Pour répondre au doute sur l’Heure, le texte fait regarder la naissance et la pluie. Les attitudes devant ces signes conduisent à deux sorts et à la question de l’accès au sanctuaire.","الزلزلة والأرض الحية","يجيب خلق الإنسان والمطر عن الشك في البعث، ثم تتباين المواقف ويأتي ذكر المسجد الحرام."],
+  [26,"Ibrahim appelle au pèlerinage","Le voyage des pèlerins et le partage de la viande conduisent au verset 37. Allah regarde la piété. Que devient le culte lorsque ses lieux sont menacés ?","نداء إبراهيم بالحج","من المناسك والإطعام إلى التقوى. فماذا إذا هُدّدت مواضع العبادة؟"],
+  [38,"Protéger les lieux de culte et entendre l’avertissement","Après ceux qui sont expulsés, les cités en ruine rappellent le sort des injustes. Le Prophète avertit. Le délai accordé ne supprime pas le jugement.","حماية العبادة والإنذار","بعد إخراج المؤمنين تذكّر القرى الهالكة بأن الإمهال لا يلغي الحساب."],
+  [58,"Des signes immenses à la petite mouche","La pluie et les navires montrent la puissance d’Allah. Même une mouche échappe aux divinités invoquées. L’appel final à se prosterner répond à la question du culte.","من الآيات إلى الذباب","بعد المطر والفلك يظهر عجز المعبودات أمام الذباب، فيأتي الأمر بالركوع والسجود."]
+ ],
+ 23: [
+  [1,"À quoi reconnaît-on la réussite ?","La prière encadre le portrait des croyants. Puis la création de l’homme et sa nourriture rappellent de qui il dépend. Les peuples écouteront-ils ceux qui le leur rappellent ?","من يفلح؟","تحيط الصلاة بصفات المؤمنين ثم يُذكر الخلق والرزق. فكيف يستقبل الناس الرسل؟"],
+  [23,"Des messagers contestés parce qu’ils sont humains","De Nouh à Moussa et Haroun revient l’objection contre un messager humain. Après Issa et Maryam, l’appel commun aux messagers porte justement sur leur nourriture et leurs actes.","رسل من البشر","يتكرر الاعتراض على بشرية الرسل، ثم يأتي أمرهم بالأكل من الطيبات والعمل الصالح."],
+  [51,"La richesse prouve-t-elle la réussite ?","Biens et enfants peuvent donner cette illusion. Ceux qui se hâtent vers le bien craignent le retour à Allah. Les questions sur le Maître de la terre préparent ce retour.","هل المال دليل الفلاح؟","يقابل الاغترار بالمال خوف المسارعين في الخير من الرجوع إلى ربهم."],
+  [93,"La balance répond au premier verset","À l’approche de la mort, l’homme voudrait revenir agir. La pesée révèle enfin qui réussit. Au verset 117 revient le verbe du début, cette fois pour ceux qui échouent.","الموازين تجيب عن المطلع","بعد طلب الرجوع تكشف الموازين من أفلح، ويعود لفظ الفلاح في الآية ١١٧."]
+ ],
+ 24: [
+  [1,"Une accusation peut parcourir toute une communauté","Les exigences de preuve préparent le récit de la calomnie. Après avoir demandé pourquoi on répète ce qu’on ignore, le texte montre comment respecter la vie privée.","من الاتهام إلى الإفك","بعد طلب الشهود يأتي خطر نقل ما لا نعلم، ثم آداب حماية الخصوصية."],
+  [27,"Au seuil des maisons, apprendre à regarder","Demander permission et baisser le regard protègent l’intimité. Des maisons où l’on entre avec permission, le regard passe à la lampe puis aux maisons où Allah est invoqué.","البيوت وغض البصر","من الاستئذان وغض البصر ننتقل إلى المصباح والبيوت التي يُذكر فيها الله."],
+  [35,"La lumière, le mirage et les ténèbres","Trois images distinguent la guidée de ce qui trompe. Au verset 47, cette différence devient visible dans la manière d’accepter le jugement du Messager.","النور والسراب والظلمات","يظهر الفرق بين الهدى والوهم في موقف الناس من حكم الرسول."],
+  [47,"De la parole d’obéissance à la permission demandée","Le respect du jugement se vérifie ensuite dans les gestes familiers, entrer à certains moments chez ses proches ou quitter une assemblée du Messager.","من الطاعة إلى الاستئذان","يمتد أثر الاستجابة إلى أوقات الخصوصية في البيت والاستئذان في الأمر الجامع."]
+ ],
+ 25: [
+  [1,"Pourquoi le Messager marche-t-il au marché ?","Les opposants exigent un ange et s’étonnent d’un messager humain. Le récit passe au jour où ils verront les anges et regretteront leurs choix.","لماذا يمشي الرسول في الأسواق؟","يطالبون بمَلَك، ثم يأتي يوم يرون الملائكة ويندمون."],
+  [21,"Le compagnon regretté et le Coran délaissé","Le regret de l’homme répond à la plainte du Messager. Les peuples disparus montrent où peut conduire le refus. Que reste-t-il à voir autour de soi ?","الرفيق والقرآن المهجور","يقابل الندم شكوى الرسول، ثم تعرض آثار المكذبين قبل آيات الكون."],
+  [45,"Regarder l’ombre, la pluie et les mers","L’ombre se retire, la terre revit et les eaux se rencontrent. Les signes sont sous les yeux. Comment marchent ceux qui y répondent ?","الظل والمطر والبحران","الآيات ظاهرة في الكون. فكيف يمشي من استجاب لها؟"],
+  [63,"Les serviteurs du Tout Miséricordieux marchent humblement","Au marché du début répond une autre image de marche. La parole de paix, les nuits de prière et la mesure dans les dépenses rendent leur foi reconnaissable.","عباد الرحمن يمشون هونًا","بعد ذكر المشي في الأسواق نرى مشية المتواضعين وسلامهم وصلاتهم واعتدالهم."]
+ ],
+ 26: [
+  [1,"Pourquoi le refus attriste-t-il tant le Prophète ?","Le récit de Moussa répond par une série de renversements. Les magiciens croient et la mer s’ouvre. Écoute le refrain des versets 67 et 68, il ponctuera les autres récits.","حزن الرسول وقصة موسى","يؤمن السحرة وينفلق البحر، وتتكرر بعد ذلك خاتمة الآيتين ٦٧ و٦٨."],
+  [69,"Ibrahim questionne, Nouh défend ses compagnons","Ibrahim interroge le pouvoir des idoles. Nouh refuse d’écarter les croyants méprisés. Chaque messager affronte une résistance particulière, mais le refrain reste le même.","إبراهيم ونوح","يسأل إبراهيم عن الأصنام ويرفض نوح طرد المؤمنين، وتعود الخاتمة نفسها."],
+  [123,"Quatre peuples, quatre points de résistance","Houd évoque les monuments, Salih la chamelle, Lout la conduite de son peuple et Chouayb la balance. Après ces voix successives, d’où vient la parole que le Prophète récite ?","أربع دعوات","بنيان عاد وناقة ثمود وفعل قوم لوط وميزان أصحاب الأيكة. فمن أين جاء هذا القرآن؟"],
+  [192,"De la parole des messagers à celle des poètes","L’Esprit fidèle transmet le Coran au cœur du Prophète. Le passage sur les poètes interroge enfin l’accord entre la parole et les actes, en distinguant ceux qui croient et agissent bien.","الوحي والشعراء","ينزل الروح الأمين بالقرآن، ثم يُذكر الفرق بين القول والعمل واستثناء المؤمنين من الشعراء."]
+ ],
+ 27: [
+  [1,"Moussa croit aller chercher du feu","Il reçoit un appel et des signes que d’autres rejetteront malgré leur certitude intérieure. Comment un autre prophète accueille-t-il le savoir reçu ?","موسى والنار","يتلقى موسى آيات يجحدها قوم فرعون. فكيف يستقبل سليمان العلم؟"],
+  [15,"Soulayman écoute la fourmi et vérifie le récit de la huppe","Un avertissement provoque son sourire, une nouvelle déclenche une enquête. À son tour, la reine de Saba consulte, observe puis se soumet. D’autres peuples vont répondre autrement.","النملة والهدهد وملكة سبأ","يشكر سليمان ويتثبت، وتستشير الملكة ثم تسلم. فكيف يردّ غيرها؟"],
+  [45,"Après Salih et Lout, le lecteur est interrogé","Aux complots et aux menaces d’expulsion succède une série de questions. Qui crée, guide et répond au désespéré ? La dernière difficulté reste la résurrection.","بعد صالح ولوط","بعد المكر والتهديد يأتي سؤال من يخلق ويجيب المضطر، ثم سؤال البعث."],
+  [82,"Les montagnes qu’on croyait immobiles","Au souffle dans la Trompe, elles passent comme des nuages. La fin revient aux signes annoncés et à la récitation du Livre du début.","الجبال تمر كالسحاب","بعد النفخ في الصور يتغير ما بدا ثابتًا، ثم يعود ذكر تلاوة القرآن والآيات."]
+ ],
+ 28: [
+  [1,"L’enfant menacé grandit chez Fir‘awn","La mère de Moussa le confie au fleuve et le retrouve. Devenu adulte, il doit à nouveau s’éloigner après un coup mortel. Qui l’accueillera ?","موسى في بيت فرعون","يعود الرضيع إلى أمه ثم يغادر المدينة خائفًا بعد القتل. فأين يجد الأمان؟"],
+  [22,"De Madyan au feu aperçu sur le chemin du retour","Le service rendu au puits ouvre à Moussa un foyer. Sur le chemin du retour, le feu marque un renversement. Il doit affronter celui qu’il fuyait.","من مدين إلى النداء","يسقي للمرأتين فيجد مأوى، ثم يُرسل في طريق العودة إلى من كان يخشاه."],
+  [43,"Pourquoi raconter au Prophète ce qu’il n’a pas vu ?","Les scènes de Moussa deviennent un argument sur la révélation. À ceux qui craignent de perdre leur sécurité en suivant la guidée, le texte rappelle les bienfaits du sanctuaire. Les biens peuvent-ils garantir la sécurité ?","لم تكن بجانب الطور","يصبح الخبر دليلًا على الوحي، ويُذكّر الخائفون بأمن الحرم. فهل يحمي المال صاحبه؟"],
+  [76,"Qaroun englouti avec ses trésors","Fir‘awn dominait par son autorité, Qaroun éblouit par sa fortune. La demeure dernière est promise à ceux qui ne cherchent pas à s’élever sur terre. Relis le portrait initial de Fir‘awn.","قارون وكنوزه","يقابل علوّ فرعون غنى قارون، وتكون العاقبة لمن لا يريد علوًّا ولا فسادًا."]
+ ],
+ 29: [
+  [1,"Dire que l’on croit suffit-il ?","La pression des proches et la peur des hommes donnent un premier visage à l’épreuve. Les récits montrent ensuite jusqu’où elle peut aller.","هل يكفي القول آمنا؟","ضغط الأهل والخوف من الناس يمهّدان لابتلاءات الرسل."],
+  [14,"De Nouh aux puissants que rien ne protège","Nouh persévère, Ibrahim traverse l’épreuve du feu et Lout reçoit du secours. Ni les biens de Qaroun ni la puissance de Fir‘awn ne les sauvent. Une maison minuscule résume cette fragilité.","من نوح إلى فرعون","تتوالى النجاة والابتلاء ولا ينفع المال والسلطان. ويقرّب المثل الآتي هذا المعنى."],
+  [41,"Que vaut la maison de l’araignée ?","L’abri le plus fragile figure les appuis trompeurs. Le texte ramène alors à la récitation, à la prière et au dialogue. Reste à choisir sur qui compter lorsqu’il faut partir.","بيت العنكبوت","بعد ضعف الملجأ تأتي التلاوة والصلاة والحوار، ثم سؤال التوكل عند الرحيل."],
+  [56,"Quitter un lieu sans perdre confiance","La terre est vaste et les animaux reçoivent leur nourriture. Après l’image du navire en danger, la fin répond à l’épreuve initiale par la promesse de guider ceux qui font effort.","سعة الأرض والتوكل","رزق الدواب والدعاء في البحر يقودان إلى وعد الهداية للمجاهدين في الله."]
+ ],
+ 30: [
+  [1,"Les Romains vaincus peuvent redevenir vainqueurs","Le premier retournement est historique. Le texte élargit ensuite le regard à Celui qui crée une première fois puis recommence.","غلبة بعد هزيمة","من تبدل حال الروم إلى من يبدأ الخلق ثم يعيده."],
+  [20,"Les changements sont aussi sous nos yeux","Couples, langues, sommeil et pluie sont autant de signes. Au milieu de ces variations, l’appel est de se tourner vers Allah. Qu’arrive-t-il quand les hommes s’en détournent ?","آيات في حياتنا","اختلاف الألسنة والنوم والمطر يدعو إلى الفطرة. فماذا يصنع الإعراض؟"],
+  [41,"La terre revit et le corps vieillit","Aux désordres humains répond l’image des vents qui ramènent la pluie. Regarde ensuite ton propre passage de la faiblesse à la force puis à la faiblesse. La fin retrouve la promesse du début.","الأرض تحيا والإنسان يضعف","بعد الفساد والمطر نرى الضعف والقوة في أنفسنا، وتعود الخاتمة إلى صدق الوعد."]
+ ],
+ 31: [
+  [1,"Du Livre plein de sagesse à un homme sage","Ceux qui se laissent distraire contrastent avec ceux que le Livre guide. Louqman va montrer comment la sagesse s’enseigne à la maison.","من الكتاب الحكيم إلى لقمان","بعد الإعراض عن الآيات نرى كيف تُعلّم الحكمة في البيت."],
+  [12,"Un grain de moutarde, des pas et une voix","Louqman part de l’unicité d’Allah et du respect des parents. Rien n’échappe à Allah, même un grain caché. Cette conscience change jusqu’à la manière de marcher et de parler.","حبّة وخطوة وصوت","من التوحيد والوالدين إلى علم الله بالحبة ثم أدب المشي والكلام."],
+  [20,"Ce que le père ne peut pas faire pour son enfant","Même des mers d’encre n’épuisent pas les paroles d’Allah. L’homme ignore son lendemain. À la fin, retrouve le père et le fils, chacun responsable de lui-même.","حدود علم الإنسان","لا تنفد كلمات الله ويجهل الإنسان غده، ولا يجزي والد عن ولده يوم الحساب."]
+ ],
+ 32: [
+  [1,"Comment recréer ce qui se perd dans la terre ?","La première création précède le doute sur la seconde. Ceux qui le contestaient baissent ensuite la tête et voudraient revenir agir.","أإذا ضللنا في الأرض؟","من بدء الخلق إلى إنكار البعث ثم نكس الرؤوس وطلب الرجوع."],
+  [15,"D’autres s’inclinent dès maintenant","Aux têtes baissées trop tard répondent ceux qui se prosternent en écoutant et quittent leur lit pour prier. Leurs choix expliquent les deux issues décrites ensuite.","سجود قبل الحساب","يقابل الندم سجود المؤمنين وقيام الليل، فتختلف العاقبة."],
+  [23,"Patienter avant le jour de la décision","La patience et la certitude des guides issus du peuple de Moussa précèdent l’image de l’eau sur la terre aride. Le sol qui revit répond au doute initial.","الصبر ويوم الفتح","بعد صبر الأئمة تأتي الأرض الجرز التي تحيا بالماء جوابًا عن سؤال البعث."]
+ ],
+ 33: [
+  [1,"Des mots de parenté à l’engagement des prophètes","Le texte distingue les appellations des liens réels. Le rappel de l’engagement prépare une scène où chacun devra montrer ce que vaut sa parole.","من النسب إلى الميثاق","بعد تصحيح الأنساب يأتي الميثاق ثم امتحان الصدق."],
+  [9,"Le siège révèle les cœurs","Devant les coalisés, certains cherchent à partir, d’autres tiennent parole. Après l’épreuve publique, le choix se pose dans la maison du Prophète.","الأحزاب يكشفون القلوب","بين الاستئذان في الرجوع والوفاء بالعهد، ثم ينتقل الاختيار إلى بيت النبي."],
+  [28,"Les épouses et le mariage après Zayd","Le choix offert aux épouses est suivi d’un cas concret de filiation. Reviens au début pour comprendre pourquoi le mariage après Zayd touche directement à la question de l’adoption.","الأزواج وزيد","بعد التخيير يعود موضوع الأدعياء في قصة زيد، فتتصل بأول السورة."],
+  [41,"Comment respecter le Messager et les siens ?","La mission du Prophète éclaire les règles de visite, de parole et de respect de l’intimité. La fin élargit ces obligations au dépôt confié à l’être humain.","حرمة بيت النبي والأمانة","من مهمة الرسول إلى أدب الزيارة والكلام، ثم تتسع المسؤولية إلى الأمانة."]
+ ],
+ 34: [
+  [1,"Rien ne se perd, même le poids d’un atome","L’annonce du compte invite à regarder ce que les hommes font de leurs dons. Deux histoires vont mettre leur gratitude à l’épreuve.","لا يغيب مثقال ذرة","ذكر الحساب يمهّد لموقفين من النعمة."],
+  [10,"Daoud et Soulayman, puis les jardins de Saba","À la famille de Daoud, Allah demande d’agir avec gratitude. À Saba, les jardins changent après l’ingratitude. Qui pourrait préserver ces dons en dehors d’Allah ?","آل داود وسبأ","يقابل الأمر بالشكر إعراض سبأ وتبدّل الجنتين. فمن يملك النعم؟"],
+  [22,"Ni les associés ni les puissants ne répondent pour nous","Les associés ne possèdent même pas l’atome du début. Les faibles et les orgueilleux se rejettent la faute. D’où l’invitation finale à réfléchir à deux ou seul avant qu’il soit trop tard.","من يملك مثقال ذرة؟","يعجز الشركاء ويتلاوم الضعفاء والمستكبرون، فتأتي الدعوة للتفكر مثنى وفرادى."]
+ ],
+ 35: [
+  [1,"Qui retient ce qu’Allah accorde ?","Des ailes des anges aux vents qui portent les nuages, les bienfaits révèlent notre dépendance. La terre qui revit introduit la question du retour.","من يمسك رحمة الله؟","من أجنحة الملائكة إلى الرياح والسحاب ثم إحياء الأرض والنشور."],
+  [18,"Personne ne porte le fardeau d’un autre","Aveugle et voyant, ombre et chaleur rendent la différence sensible. Les couleurs du monde conduisent ensuite à ceux que la connaissance remplit de crainte.","لا تزر وازرة وزر أخرى","بعد الأعمى والبصير والظل والحرور تقود ألوان الخلق إلى خشية العلماء."],
+  [27,"Hériter du Livre, qu’en faire ?","Les héritiers du Livre n’agissent pas tous de même. Face aux regrets et aux fausses protections, la fin revient à Celui qui maintient les cieux et la terre.","ماذا يفعل ورثة الكتاب؟","تختلف أعمال الورثة، ثم يعود السياق إلى من يمسك السماوات والأرض."]
+ ],
+ 36: [
+  [1,"Une cité refuse, un homme accourt","La mission du Prophète trouve un écho dans celle des messagers de la cité. L’homme venu les défendre demande pourquoi il n’adorerait pas Celui qui l’a créé. Regarde maintenant les signes de cette création.","رجل يسعى من أقصى المدينة","يدعو إلى عبادة فاطره، ثم تُعرض آيات الخلق."],
+  [33,"De la terre morte au cri qui réveille","Le grain sort du sol et les astres suivent leur course. Ceux qui réclament la date du retour sont surpris dans leurs disputes, puis sortent à leur tour des tombes.","من الأرض الميتة إلى الصيحة","يخرج الحب من الأرض ثم يخرج الناس من الأجداث بعد النفخ."],
+  [55,"Quand les mains parlent","Au salut de paix adressé aux uns répond le témoignage des membres chez les autres. Le corps qui témoigne devient l’objet de la dernière objection.","حين تتكلم الأيدي","بعد سلام أهل الجنة تشهد الجوارح، ثم يصبح الجسد نفسه موضع السؤال."],
+  [77,"Qui rendra vie aux os ?","L’homme oublie sa propre origine. Celui qui l’a créé une première fois clôt l’argument commencé par la terre morte et le grain vivant.","من يحيي العظام؟","ينسى الإنسان نشأته الأولى، فيأتي الجواب ممن أنشأه أول مرة."]
+ ],
+ 37: [
+  [1,"Un Dieu unique et un jour contesté","Des rangs du début, le regard passe aux hommes rassemblés pour être jugés. L’un d’eux se souvient alors d’un compagnon qui doutait du retour.","إله واحد ويوم ينكرونه","من الصفوف إلى الحشر ثم ذكر قرين أنكر البعث."],
+  [40,"Deux tables, deux destinations","Les fruits des jardins contrastent avec le Zaqqoum. Après le rappel de ceux qui suivent leurs ancêtres, Ibrahim va justement contester le culte de son père.","الثمر والزقوم","بعد المقابلة بين الطعامين واتباع الآباء نرى إبراهيم يخالف عبادة أبيه."],
+  [75,"De Nouh à Younous, la paix sur les messagers","Après Nouh, Ibrahim est éprouvé avec son fils. Puis se succèdent Moussa et Haroun, Ilyas, Lout et Younous. Repère les salutations qui scandent ces récits et préparent le salut final.","سلام على المرسلين","من نوح وإبراهيم وابنه إلى موسى وهارون وإلياس ولوط ويونس تتردد التحية قبل الختام."],
+  [149,"Qui sont ceux qui se tiennent en rangs ?","Le texte rejette les filiations attribuées à Allah. Au verset 165, les rangs du début réapparaissent, suivis de la glorification et du salut aux messagers.","عودة الصفوف","بعد تنزيه الله عن الولد يعود ذكر الصفوف والتسبيح والسلام على المرسلين."]
+ ],
+ 38: [
+  [1,"Les notables s’étonnent d’un Dieu unique","Ils contestent aussi le choix du Messager. Pour l’aider à patienter, le texte lui rappelle des serviteurs puissants ou éprouvés qui revenaient vers Allah.","استغراب الملأ","يعترضون على التوحيد واختيار الرسول، فيؤمر بالصبر وتذكّر عباد الله."],
+  [17,"Daoud, Soulayman et Ayyoub reviennent vers Allah","Une affaire à trancher, la royauté et la souffrance sont des épreuves différentes. Repère le mot أوّاب, qui rapproche ces trois portraits. Qui refusera au contraire de revenir ?","داود وسليمان وأيوب","تختلف محن الحكم والملك والمرض وتجمعهم صفة الأوّاب. فمن يصرّ على الاستكبار؟"],
+  [49,"Du sort des rebelles à l’orgueil d’Iblis","Les rebelles s’accusent dans le Feu. Le refus d’Iblis devant Adam montre ensuite l’orgueil à l’œuvre et rappelle la contestation des notables du début.","من الطغاة إلى إبليس","بعد تخاصم أهل النار نرى استكبار إبليس الذي يذكّر باعتراض الملأ."]
+ ],
+ 39: [
+  [1,"À qui vouer son adoration ?","L’argument des intermédiaires est examiné. L’image d’un homme partagé entre plusieurs maîtres et d’un autre attaché à un seul rend la question concrète au verset 29.","لمن نخلص الدين؟","بعد ذكر الوسطاء يقرّب مثل الرجل الذي يتنازعه شركاء معنى الإخلاص."],
+  [36,"Qui tient les âmes pendant le sommeil ?","La question de la protection conduit à celle de la mort. Si la vie peut être reprise chaque nuit, que faire du temps encore accordé ?","من يتوفى الأنفس في النوم؟","من كفاية الله لعبده إلى قبض الأرواح. فماذا نفعل بالمهلة؟"],
+  [53,"Revenir avant de regretter","L’appel à ne pas désespérer précède les paroles de celui qui voudrait une seconde chance. Au son de la Trompe, le temps du choix laisse place au jugement.","الإنابة قبل الحسرة","يفتح الرجاء قبل طلب الرجعة، ثم ينفخ في الصور ويبدأ الحساب."],
+  [71,"Deux groupes arrivent aux portes","Écoute les paroles des gardiens de chaque demeure. À la question du culte sincère posée au début répond finalement la louange adressée au Seigneur des mondes.","زمر عند الأبواب","يختلف خطاب الخزنة، وتختم السورة بالحمد لرب العالمين."]
+ ],
+ 40: [
+  [1,"Qui demande pardon pour les croyants ?","Les porteurs du Trône prient pour ceux qui reviennent à Allah. Face au Jour de la rencontre, un homme va lui aussi prendre la défense d’un croyant menacé.","من يستغفر للمؤمنين؟","يدعو حملة العرش للتائبين، ثم نرى رجلًا يدافع عن موسى."],
+  [23,"Un croyant intervient chez Fir‘awn","Quand Fir‘awn menace Moussa, un proche qui cachait sa foi prend la parole. Il rappelle les peuples anciens et Youssouf. Compare cet avertissement avec la discussion qui suit dans le Feu.","مؤمن آل فرعون","يكشف إيمانه ويذكّر بيوسف والأمم، فقارن تحذيره بجدال أهل النار."],
+  [47,"Quand les chefs ne peuvent plus aider","Les faibles réclament en vain du secours aux puissants. Le verset 60 invite au contraire à invoquer Allah dès maintenant. La fin montre ce qui arrive quand on attend de voir le châtiment.","حين يعجز المستكبرون","يطلب الضعفاء عونهم عبثًا. وتأتي الدعوة إلى دعاء الله قبل رؤية العذاب."]
+ ],
+ 41: [
+  [1,"Des oreilles qui refusent d’entendre","Certains se disent sourds au Livre. Après les signes de la création, les ‘Ad et les Thamoud illustrent le refus. Que feront ces oreilles au Jugement ?","آذان لا تسمع","بعد الإعراض وآيات الخلق وخبر عاد وثمود، ماذا تفعل الآذان عند الحساب؟"],
+  [19,"Les oreilles deviennent témoins","L’ouïe, la vue et la peau témoignent. En regard, les anges rassurent ceux qui sont restés droits. À la parole hostile peut répondre une parole meilleure.","السمع يشهد","تشهد الجوارح وتطمئن الملائكة أهل الاستقامة، وتأتي الدعوة لدفع السيئة بالحسنة."],
+  [37,"Des signes au-dehors et en nous","Le ciel, la terre et l’accueil du Coran ramènent au refus initial. Le verset 53 rassemble les deux directions du regard, les horizons et nous-mêmes.","في الآفاق وفي الأنفس","من السماء والأرض وتلقي القرآن إلى الوعد بإراءة الآيات في الآفاق والأنفس."]
+ ],
+ 42: [
+  [1,"Un même appel, pourquoi tant de divisions ?","La révélation relie Nouh, Ibrahim, Moussa et Issa. À la division des hommes répond l’image de deux récoltes selon ce que chacun cherche.","وحي واحد واختلاف الناس","تجتمع دعوة الرسل ويفترق الناس، ثم يأتي مثل حرث الدنيا والآخرة."],
+  [20,"Que veut-on récolter ?","La subsistance, les épreuves et les navires dépendants du vent rappellent nos limites. Comment vivre ensemble avec cette conscience ?","أي حرث نريد؟","الرزق والبلاء والسفن تذكّر بالافتقار إلى الله، فكيف نتعامل بيننا؟"],
+  [36,"Se consulter, pardonner et répondre","La consultation et la maîtrise de la colère montrent comment préserver les liens. L’appel à répondre au Seigneur ramène à la révélation initiale et aux façons dont Allah parle aux humains.","الشورى والعفو والاستجابة","من صفات المؤمنين إلى الاستجابة، ثم تعود الخاتمة إلى كيفية الوحي."]
+ ],
+ 43: [
+  [1,"Ce que l’on reçoit des ancêtres","Les hommes reconnaissent le Créateur mais invoquent les usages de leurs pères. Ibrahim offre un contre-exemple en se détachant des idoles familiales.","ما ورثوه عن الآباء","يقرّون بالخالق ويتبعون الآباء، ويأتي موقف إبراهيم من عبادة قومه."],
+  [26,"De l’or des maisons aux bracelets réclamés","Pourquoi la révélation devrait-elle revenir à un notable riche ? Fir‘awn reprend ce raisonnement en reprochant à Moussa de ne pas porter d’or.","من زخرف البيوت إلى أساور الذهب","يربطون الرسالة بالجاه، ثم يسأل فرعون عن ذهب موسى."],
+  [57,"Issa, les amitiés et la valeur qui demeure","Issa appelle à adorer son Seigneur. Au dernier Jour, même les amitiés se retournent, sauf celles des pieux. La conclusion revient au Créateur déjà reconnu au début.","عيسى والأخلاء","يدعو عيسى إلى عبادة الله، ولا تبقى المودة إلا للمتقين. ويعود السؤال عن الخالق."]
+ ],
+ 44: [
+  [1,"La nuit bénie et la fumée","La révélation avertit avec miséricorde. Quand la fumée recouvre les hommes, ils demandent un répit. Un peuple antérieur a déjà reçu un avertissement.","الليلة المباركة والدخان","عند الدخان يطلبون كشف العذاب، وقبلهم جاء الإنذار لقوم فرعون."],
+  [17,"La nuit du départ de Moussa","Les poursuivants laissent leurs jardins derrière eux. La question de ce qui vient après la mort surgit alors explicitement.","ليلة خروج موسى","يترك قوم فرعون الجنات، ثم يأتي إنكار البعث بعد الموت."],
+  [34,"Après la mort, deux séjours","À ceux qui réclament le retour de leurs ancêtres répond le Jour de la séparation. Compare l’arbre de Zaqqoum aux jardins où les pieux sont en sécurité.","بعد الموت","يأتي يوم الفصل جوابًا للمنكرين، ويقابل الزقوم مقام المتقين الآمن."]
+ ],
+ 45: [
+  [1,"Les signes se lisent dans le monde","Créatures, vents et navires invitent à réfléchir. Après ces signes accessibles à tous vient l’exemple d’un peuple ayant reçu le Livre.","آيات الكون","بعد آيات الخلق والرياح والفلك يأتي خبر من أوتي الكتاب."],
+  [16,"Le savoir empêche-t-il les désaccords ?","Les enfants d’Israël se divisent après avoir reçu la connaissance. Le Prophète est appelé à suivre la voie révélée. Que suit celui qui s’en détourne ?","هل يمنع العلم الاختلاف؟","بعد اختلاف بني إسرائيل يأتي الأمر باتباع الشريعة وترك الهوى."],
+  [21,"Le désir pour guide, le registre pour témoin","Certains attribuent leur fin au temps. Chaque communauté se retrouve à genoux devant son livre. Les actes répondent alors aux signes du début.","الهوى والكتاب","ينسبون الهلاك إلى الدهر، ثم تجثو كل أمة وتدعى إلى كتاب أعمالها."]
+ ],
+ 46: [
+  [1,"Qui écoute la révélation ?","Après les objections au Livre, la question entre dans un foyer. Un enfant remercie ses parents, un autre rejette leur appel à croire au retour à la vie.","من يستمع؟","بعد الاعتراض على الكتاب نرى في بيتين شكر الوالدين وإنكار البعث."],
+  [21,"Les ‘Ad voient un nuage","Houd les avertit, mais ils prennent le danger pour une pluie attendue. La scène suivante inverse la situation. Des auditeurs inattendus saisissent le message.","عاد والسحاب","ظنوا العذاب مطرًا بعد إنذار هود، ثم نسمع خبر قوم أحسنوا الاستماع."],
+  [29,"Les djinns écoutent puis transmettent","Ils demandent le silence, reconnaissent la révélation après Moussa et préviennent leur peuple. La fin appelle le Messager à patienter devant ceux qui refusent encore.","الجن ينصتون ويبلّغون","عرفوا الكتاب بعد موسى وأنذروا قومهم، ثم يؤمر الرسول بالصبر."]
+ ],
+ 47: [
+  [1,"Pourquoi certaines œuvres se perdent-elles ?","Croire ou détourner du chemin d’Allah change le sort des œuvres. Après les épreuves et la promesse du Jardin, écoute ceux qui viennent d’entendre le Prophète.","لماذا تحبط الأعمال؟","تختلف عاقبة العمل بالإيمان والصدّ، ثم يظهر أثر ذلك في الاستماع."],
+  [16,"Écouter sans retenir","Certains demandent ce qui vient d’être dit. L’image des cœurs verrouillés explique la distance entre écouter le Coran et répondre quand un engagement coûte.","سماع بلا تدبّر","يسألون ماذا قال، وتكشف أقفال القلوب صعوبة الاستجابة عند التكليف."],
+  [32,"La réponse se voit dans ce que l’on donne","L’avertissement de ne pas annuler ses œuvres reprend le début. L’exemple final est concret, retenir son argent quand on est appelé à donner.","العمل والإنفاق","يعود التحذير من إبطال الأعمال ثم يظهر الاختبار في البخل والإنفاق."]
+ ],
+ 48: [
+  [1,"La victoire commence par la sérénité","L’annonce de la victoire conduit à la tranquillité des cœurs et à l’engagement envers le Messager. Certains manquent pourtant à l’appel.","الفتح والسكينة","من بشرى الفتح إلى السكينة والبيعة، فأين كان المتخلفون؟"],
+  [11,"Entre les excuses et l’engagement sous l’arbre","Les absents invoquent biens et familles. En regard, Allah connaît le cœur de ceux qui prêtent serment. La sécurité près de La Mecque prépare le retour à la vision du Prophète.","الأعذار والبيعة","تقابل أعذار المتخلفين بيعة الشجرة، ويمهّد كفّ الأيدي لرؤيا دخول المسجد."],
+  [27,"La vision et la pousse qui se fortifie","L’entrée en sécurité est confirmée. L’image de la plante qui grandit permet de relire la victoire initiale à travers la croissance de la communauté.","الرؤيا والزرع","يتأكد دخول المسجد بأمان، ويصوّر الزرع نمو أصحاب الرسول."]
+ ],
+ 49: [
+  [1,"D’abord, maîtriser sa voix","Le respect du Prophète passe par le ton et la patience. Mais une parole prononcée doucement peut encore faire du tort si la nouvelle est fausse.","خفض الصوت","يبدأ الأدب بالصوت والصبر، ثم ينتقل إلى التثبت من الخبر."],
+  [6,"Avant de répéter une nouvelle, vérifier","Une information mal vérifiée peut léser un groupe. Si le conflit éclate, la réparation passe par une réconciliation équitable. Comment éviter de nouvelles blessures ?","التثبت والإصلاح","قد يؤذي الخبر قومًا فيلزم الإصلاح بالعدل. فكيف نمنع الأذى؟"],
+  [11,"De la moquerie au jugement sur la foi","Surnoms, soupçons et médisance prétendent juger autrui. Le verset 13 rappelle le critère de la piété. La déclaration des Bédouins invite alors chacun à examiner sa propre foi.","من السخرية إلى حقيقة الإيمان","بعد النهي عن الأذى يأتي ميزان التقوى، ثم يمتحن قول الأعراب عن إيمانهم."]
+ ],
+ 50: [
+  [1,"Comment revenir une fois poussière ?","Le ciel et la pluie qui ranime un sol mort répondent au doute. Plus près encore, que sait Allah de l’homme qu’Il a créé ?","كيف نعود ترابًا؟","يجيب المطر وإحياء الأرض، ثم يقترب النظر إلى ما في نفس الإنسان."],
+  [16,"De la pensée secrète au voile levé","Les paroles sont consignées. À la mort puis au rassemblement, ce qui semblait lointain devient visible. Les destinations se précisent.","من الوسوسة إلى كشف الغطاء","يُكتب القول ثم يأتي الموت والحشر، فيرى الإنسان ما غفل عنه."],
+  [30,"Le Jardin est rapproché et la terre s’ouvre","Après les deux destinations, l’appel entendu de près fait sortir les hommes de terre. La sourate ouverte par le Coran glorieux se ferme sur l’ordre de rappeler par le Coran.","الجنة تقرّب والأرض تنشق","يخرج الناس عند النداء، ويعود القرآن المجيد في الختام وسيلة للتذكير."]
+ ],
+ 51: [
+  [1,"La promesse est vraie. Comment vivent ceux qui y croient ?","Leurs nuits laissent place à la prière, leurs biens au droit du démuni. L’annonce de la subsistance prépare la visite d’hôtes chez Ibrahim.","الوعد وحياة المتقين","يستغفرون ويعطون المحتاج، ثم يأتي ذكر الرزق قبل ضيف إبراهيم."],
+  [24,"Une visite porte deux nouvelles","Chez Ibrahim, les visiteurs annoncent un fils puis leur mission envers le peuple de Lout. D’autres peuples disparus illustrent à leur tour la réalité de l’avertissement.","ضيف يحمل خبرين","بشرى الغلام ومصير قوم لوط يعقبهما ذكر مصارع المكذبين."],
+  [47,"Pourquoi avons-nous été créés ?","Du ciel et de la terre, le regard revient au but de l’existence. Allah appelle les hommes à L’adorer et rappelle que c’est Lui qui pourvoit à leurs besoins.","لماذا خُلقنا؟","بعد السماء والأرض يأتي بيان غاية العبادة، والله هو الرزاق."]
+ ],
+ 52: [
+  [1,"Ce qui semblait lointain arrive","Le mont et le Livre déployé ouvrent sur un jugement inévitable. À ceux qu’on pousse vers le Feu succèdent des familles réunies.","وقوع الوعيد","بعد الطور والكتاب يأتي الوعيد، ثم يقابل مصير المكذبين اجتماع الأسر المؤمنة."],
+  [17,"Les bienheureux se souviennent de leur peur","Dans les jardins, ils racontent leur crainte passée et leurs invocations. Le lecteur revient ensuite au présent, face à ceux qui contestent cette annonce.","حديث أهل الجنة","يتذكرون خوفهم ودعاءهم، ثم يعود الخطاب إلى المعترضين اليوم."],
+  [29,"Les questions se retournent vers les opposants","Après leurs accusations contre le Messager, demande-toi qui les a créés. La série des « ou bien » conduit à une réponse pratique pour le Prophète, patienter et glorifier Allah.","أسئلة للمنكرين","يتكرر الاستفهام بأم حتى سؤال الخلق، ثم يأتي الأمر بالصبر والتسبيح."]
+ ],
+ 53: [
+  [1,"Ce que le regard a vu","Le texte établit la fidélité de la transmission et de la vision. Sur quoi reposent en revanche les affirmations au sujet des divinités ?","ما رأى الفؤاد","بعد إثبات صدق الرؤية، ما مستند القول في المعبودات؟"],
+  [19,"Des noms hérités aux suppositions","Les noms des idoles et les conjectures sur les anges conduisent à une mise en garde contre le fait de se déclarer pur. De quoi chacun répond-il ?","أسماء وظنون","من أسماء الأصنام والظن إلى النهي عن تزكية النفس. فبماذا يؤاخذ الإنسان؟"],
+  [33,"Ce que chacun retrouvera de son effort","Les feuillets de Moussa et d’Ibrahim rappellent la responsabilité personnelle. Après les signes de la puissance d’Allah, le dernier geste demandé est la prosternation.","ما سعى الإنسان","تذكّر الصحف بمسؤولية الفرد، وتتوالى دلائل القدرة حتى الأمر بالسجود."]
+ ],
+ 54: [
+  [1,"La lune se fend, le signe est écarté","Ceux qui qualifient le signe de magie sont invités à écouter les nouvelles anciennes. Le récit de Nouh ouvre la série.","انشقاق القمر","بعد الإعراض عن الآية تبدأ أنباء المكذبين بنوح."],
+  [9,"Écoute le refrain après chaque peuple","L’eau chez Nouh, le vent chez les ‘Ad, la chamelle chez les Thamoud et la délivrance de Lout distinguent les récits. Les versets 17, 22, 32 et 40 invitent chaque fois à en tirer leçon.","لازمة التذكّر","تختلف مشاهد نوح وعاد وثمود ولوط ويتكرر سؤال من يتذكّر في الآيات ١٧ و٢٢ و٣٢ و٤٠."],
+  [41,"Après Fir‘awn, qui se croit à l’abri ?","La question se tourne vers les auditeurs. Tout acte est écrit et toute chose créée avec mesure. L’Heure évoquée au début donne son sens au contraste final.","بعد آل فرعون","يتوجه السؤال إلى السامعين، وكل شيء بقدر وكل عمل مكتوب، ثم يظهر المصير."]
+ ],
+ 55: [
+  [1,"Le Tout Miséricordieux enseigne et donne la parole","Le don de la parole prépare une question répétée aux hommes et aux djinns. Du ciel à la balance des échanges, observe comment l’équilibre appelle la justice.","تعليم البيان والميزان","يمهّد البيان لسؤال الإنس والجن، وينتقل الميزان من السماء إلى عدل الإنسان."],
+  [14,"Deux créations et deux mers","Les origines de l’homme et du djinn puis les mers, les perles et les navires font revenir le refrain. Que restera-t-il de tout ce qui est donné ?","خلقان وبحران","بين خلق الإنس والجن والبحرين واللؤلؤ يتكرر السؤال. فماذا يبقى؟"],
+  [26,"Tout passe, Allah demeure","Le même refrain accompagne désormais le compte et ses conséquences. Au verset 46, la crainte de comparaître ouvre sur une promesse.","الفناء والحساب","يستمر السؤال مع مشاهد الحساب، ثم يأتي وعد من خاف مقام ربه."],
+  [46,"Deux jardins puis deux autres","Compare les sources qui coulent aux sources qui jaillissent après le verset 62. La répétition ramène chaque bienfait au nom béni du Seigneur.","جنتان ثم جنتان","قارن العينين الجاريتين بالنضاختين بعد الآية ٦٢، وتعود النعم إلى صاحب الاسم المبارك."]
+ ],
+ 56: [
+  [1,"Quand tout est bouleversé, trois groupes apparaissent","Retiens leur ordre dans la description. Les rapprochés, puis les gens de droite, puis ceux de gauche. Les derniers doutaient de renaître. Comment leur répondre ?","ثلاثة أصناف","المقربون ثم أصحاب اليمين ثم أصحاب الشمال الذين استبعدوا البعث، فما الجواب؟"],
+  [57,"Qui fait pousser ce que vous semez ?","Création humaine, cultures, eau et feu ramènent le lecteur à des gestes familiers. Jusqu’où s’étend notre pouvoir ? Le dernier souffle va poser la même question.","أأنتم تزرعونه؟","الخلق والزرع والماء والنار تكشف حدود قدرتنا، ويتكرر السؤال عند الموت."],
+  [75,"Quand le souffle atteint la gorge","Après le serment sur le Coran, personne ne peut retenir l’âme. À partir du verset 88, les trois groupes du début réapparaissent. Imagine cette fois la destinée de chacun au moment de mourir.","عند الحلقوم","بعد القسم بالقرآن يظهر العجز عن ردّ الروح، وتعود الأصناف الثلاثة عند الموت."]
+ ],
+ 57: [
+  [1,"Si tout appartient à Allah, que possédons-nous ?","Le Premier et le Dernier confie des biens aux hommes. La question du don conduit à une scène où chacun cherche de la lumière.","لمن الملك؟","من الأول والآخر إلى الإنفاق مما استخلفنا فيه، ثم يأتي مشهد النور."],
+  [12,"Une lumière qui ne s’emprunte pas","Un mur sépare deux groupes. La question du verset 16 nous ramène au présent. Nos cœurs peuvent-ils encore s’attendrir avant que les biens se fanent comme la végétation ?","نور لا يُقتبس","يفصل السور الفريقين ثم يأتي سؤال خشوع القلب قبل ذبول متاع الدنيا."],
+  [25,"Le Livre, la balance et le fer","L’histoire des messagers replace le don dans une responsabilité collective, faire régner la justice. La lumière demandée au milieu de la sourate réapparaît comme promesse au verset 28.","الكتاب والميزان والحديد","تظهر غاية القسط مع الرسل ويعود في الآية ٢٨ وعد النور."]
+ ],
+ 58: [
+  [1,"Une femme parle et Allah l’entend","Sa plainte contre une formule de répudiation ouvre sur une réparation concrète. De cette voix entendue, la sourate passe aux paroles que l’on croit secrètes.","امرأة يسمع الله شكواها","من شكوى الظهار وكفارته إلى الكلام الذي يظن أصحابه أنه خفيّ."],
+  [5,"Que se dit-on à voix basse ?","Les apartés peuvent attrister ou servir le bien. Faire de la place dans une assemblée et parler en privé au Prophète engagent aussi la responsabilité de chacun.","آداب النجوى والمجالس","قد تحزن النجوى أو تعين على البر، ثم يأتي أدب المجلس ومناجاة الرسول."],
+  [14,"Quand le serment sert de protection","Les paroles qui dissimulent les alliances ramènent au début. Celui qui entendait une femme seule connaît aussi ce que les groupes cachent.","الأيمان سِتارًا","من سمع شكوى المرأة يعلم ما تخفيه الجماعات وراء الأيمان."]
+ ],
+ 59: [
+  [1,"Les forteresses abandonnées","Les habitants se croyaient protégés. Ce qu’ils laissent pose une nouvelle question. Comment répartir les biens sans les réserver aux riches ?","الحصون المتروكة","تسقط الثقة بالحصون ويأتي سؤال توزيع الفيء حتى لا ينحصر بين الأغنياء."],
+  [6,"Deux manières de soutenir les autres","Les Ansar préfèrent les émigrés à eux-mêmes. Au verset 11, les hypocrites promettent une solidarité qu’ils n’assureront pas. Et nous, que préparons-nous ?","نصرة صادقة ووعد كاذب","يؤثر الأنصار المهاجرين ويخذل المنافقون من وعدوهم. فماذا نقدّم لغد؟"],
+  [18,"De l’examen de soi aux noms d’Allah","Le texte invite chacun à regarder ses actes. À la solidité illusoire des forteresses répond l’image d’une montagne qui se fendrait à l’écoute du Coran, avant les noms divins.","محاسبة النفس والأسماء الحسنى","بعد الحصون يأتي جبل يتصدع خشية لو نزل عليه القرآن، ثم الأسماء الحسنى."]
+ ],
+ 60: [
+  [1,"Quand les liens familiaux traversent un conflit","La mise en garde contre les confidences faites aux adversaires conduit à Ibrahim et à ses proches. Au verset 7 apparaît pourtant l’espoir d’une affection future.","القرابة والخصومة","بعد النهي عن إلقاء الأسرار ومثال إبراهيم يأتي رجاء المودة."],
+  [8,"Avec qui rester bienveillant ?","Deux versets distinguent les personnes pacifiques de celles qui ont combattu ou expulsé. Les situations familiales qui suivent donnent à cette distinction un cadre concret.","البر والقسط","يختلف حكم المسالم عمن قاتل وأخرج، ثم تعرض أحوال الأسر."],
+  [10,"Les femmes qui émigrent et s’engagent","La foi des arrivantes, les liens conjugaux et les engagements de l’allégeance rendent la question initiale très concrète. À quoi chacun choisit-il d’être fidèle ?","المهاجرات والبيعة","يظهر معنى الولاء في امتحان المهاجرات والروابط الزوجية وشروط البيعة."]
+ ],
+ 61: [
+  [1,"Quand les actes contredisent les paroles","La question du début est suivie de l’image d’un édifice solide. Regarde ensuite comment les peuples ont répondu à leurs messagers.","القول والعمل","بعد السؤال عن مخالفة الفعل للقول يأتي البنيان المرصوص ثم مواقف الأقوام."],
+  [5,"Moussa et Issa face au refus","Moussa rappelle les torts subis. Issa annonce Ahmad. Malgré les tentatives d’éteindre la lumière, le message demeure. Qui le soutiendra ?","موسى وعيسى","من أذى موسى وبشارة عيسى بأحمد إلى إتمام النور. فمن ينصر؟"],
+  [10,"La réponse des disciples","Le commerce qui sauve appelle à un engagement réel. Les disciples d’Issa répondent à son appel et donnent au lecteur une réponse à la question initiale.","جواب الحواريين","بعد التجارة المنجية يأتي جواب الحواريين مثالًا على موافقة العمل للقول."]
+ ],
+ 62: [
+  [1,"Que signifie recevoir un Livre ?","Le Messager récite, purifie et enseigne. L’âne chargé de livres illustre ensuite ce qui arrive quand on porte un enseignement sans le mettre en pratique.","حمل الكتاب","بعد التلاوة والتعليم يأتي مثل حمل الكتب دون العمل بها."],
+  [9,"Le vendredi donne un exemple immédiat","Au moment de l’appel, laisser le commerce pour la prière met l’enseignement à l’épreuve. Une fois la prière achevée, chacun peut rechercher la grâce d’Allah.","امتحان الجمعة","يُترك البيع عند النداء ثم يُبتغى فضل الله بعد الصلاة، فيظهر أثر العلم."]
+ ],
+ 63: [
+  [1,"Des mots convaincants, des intentions cachées","Les serments paraissent solides. Pourtant certains veulent priver les compagnons du Messager de ressources. La dernière adresse va interroger notre propre rapport aux biens.","الأيمان ومنع الإنفاق","وراء الكلام المعجب دعوة لمنع المال، ثم يتوجه السؤال إلى المؤمنين."],
+  [9,"Donner pendant qu’il est encore temps","Après ceux qui disent de ne pas donner, écoute l’homme qui demande un délai pour donner. Entre les deux, le rappel de ne pas se laisser distraire par ses biens.","الإنفاق قبل الموت","قارن من ينهى عن الإنفاق بمن يتمنى مهلة ليتصدق."]
+ ],
+ 64: [
+  [1,"Créés par Allah, divisés devant la foi","Le Créateur connaît ce que l’on cache. Les peuples qui ont refusé des messagers humains doutent du retour où tout deviendra visible.","الخلق والإيمان","يعلم الخالق السرائر ويكذّب بعض الناس بالبعث الذي يكشف الأعمال."],
+  [9,"Le Jour qui révèle pertes et gains","Le rassemblement révèle la valeur des choix. Comment regarder dès aujourd’hui un malheur, une relation familiale ou une richesse ?","يوم التغابن","تظهر قيمة الاختيارات، فكيف نفهم المصيبة والمال والأهل؟"],
+  [11,"Les proches et les biens peuvent éprouver","Le pardon, l’écoute et le don donnent une réponse pratique. Être préservé de sa propre avarice devient un critère de réussite.","فتنة المال والأهل","الجواب بالعفو والطاعة والإنفاق، والفلاح في الوقاية من الشح."]
+ ],
+ 65: [
+  [1,"Se séparer en laissant du temps","Compter le délai et ne pas chasser l’épouse du foyer laissent ouverte la possibilité d’un changement. Puis viennent les situations où le délai varie.","الطلاق والمهلة","إحصاء العدة وعدم الإخراج يتركان مجالًا لأمر جديد، ثم تتنوع أحوال العدة."],
+  [4,"Qui pourvoit aux besoins après la séparation ?","Grossesse, logement et allaitement précisent les responsabilités. Les ressources varient, mais l’appel à craindre Allah revient au milieu des règles.","النفقة والسكن","تختلف أحوال الحمل والرضاع والسعة، ويتكرر التذكير بالتقوى."],
+  [8,"Pourquoi évoquer ensuite des cités disparues ?","Le refus des commandements prend ici une dimension collective. Du foyer aux sept cieux, la fin rappelle que la connaissance d’Allah embrasse tout.","لماذا ذُكرت القرى؟","من مخالفة أمر الله في القرى إلى السماوات السبع وإحاطة علمه بكل شيء."]
+ ],
+ 66: [
+  [1,"Un secret dans le foyer du Prophète","Un interdit que le Prophète s’impose et une confidence divulguée amènent l’appel au repentir. Cet appel va s’adresser à tous les foyers.","سرّ في بيت النبي","من التحريم وإفشاء السر إلى التوبة ثم خطاب كل أسرة."],
+  [6,"Protéger les siens, revenir soi-même","L’appel à veiller sur sa famille accompagne celui au repentir sincère. Mais la proximité avec un croyant garantit-elle le salut ?","حماية الأهل والتوبة","مع مسؤولية الأسرة تأتي التوبة. فهل تكفي القرابة للنجاة؟"],
+  [10,"Quatre femmes donnent la réponse","Les épouses de Nouh et de Lout, celle de Fir‘awn puis Maryam montrent que la place dans une famille ne décide pas à elle seule de la foi.","أربعة أمثلة","امرأتا نوح ولوط وامرأة فرعون ومريم يُظهرن مسؤولية كل نفس."]
+ ],
+ 67: [
+  [1,"Lève les yeux vers les sept cieux","La vie et la mort éprouvent les actes. Le regard qui cherche une fissure revient épuisé. Les hommes ont-ils aussi pris le temps d’écouter ?","ارجع البصر","بعد ابتلاء العمل وتكرار النظر في السماء، هل أحسن الناس السماع؟"],
+  [6,"Si nous avions écouté et raisonné","Le regret devant le Feu contraste avec la crainte d’Allah dans le secret. Le regard revient ensuite à la terre où nous marchons.","لو كنا نسمع أو نعقل","يقابل الندم خشية الغيب، ثم نعود إلى الأرض التي نمشي عليها."],
+  [15,"Du vol des oiseaux à l’eau sous nos pieds","Qui soutient les oiseaux et assure notre subsistance ? La royauté annoncée au début se mesure à la dernière question. Qui ramènerait l’eau disparue ?","من الطير إلى الماء","من يمسك الطير ويرزقنا؟ يظهر معنى الملك في سؤال الماء الغائر."]
+ ],
+ 68: [
+  [1,"Deux portraits moraux","Au caractère du Prophète répond le portrait du médisant fier de ses biens. Une histoire de récolte va rendre cette attitude visible.","خُلُقان","يقابل خلق النبي صاحب المال النمّام، ثم تتجسد الأنانية في قصة البستان."],
+  [17,"Le jardin que l’on voulait récolter en secret","Les propriétaires veulent écarter le pauvre. En découvrant la récolte détruite, ils s’accusent puis reconnaissent leur faute. Que vaut alors leur jugement sur la réussite ?","أصحاب الجنة","أرادوا منع المسكين ثم تلاوموا واعترفوا. فكيف يُقاس النجاح؟"],
+  [34,"Qui peut garantir sa propre récompense ?","Une série de questions conteste les certitudes des opposants. À la fin, l’exemple de Younous ramène le Prophète à la patience face à leurs accusations.","كيف تحكمون؟","تسقط دعاوى المكذبين ويأتي ذكر صاحب الحوت دعوة للصبر."]
+ ],
+ 69: [
+  [1,"Qu’est-ce que l’Inévitable ?","La question se répète avant le rappel des peuples frappés. Puis la Trompe fait passer du passé de ces peuples à la comparution de tous.","ما الحاقة؟","من مصارع الأمم إلى النفخ في الصور وعرض الجميع."],
+  [19,"Deux mains, deux réactions","L’un invite à lire son livre, l’autre voudrait ne pas l’avoir reçu. Parmi les fautes rappelées figure l’indifférence à la faim du pauvre. Qui transmet cet avertissement ?","كتابان وردّان","يفرح أحدهما ويندم الآخر الذي لم يحضّ على طعام المسكين. فمن أين جاء الإنذار؟"],
+  [38,"La certitude de la révélation","Le rejet des accusations de poésie et de divination explique pourquoi prendre au sérieux l’événement annoncé au début.","حق اليقين","نفي الشعر والكهانة يبيّن مصدر الخبر عن الحاقة."]
+ ],
+ 70: [
+  [1,"L’homme pressé devant un Jour immense","Quelqu’un réclame le châtiment. Quand le ciel fond, le coupable voudrait céder ses proches pour y échapper. Cette impatience va recevoir un nom.","الاستعجال واليوم الطويل","يستعجل العذاب ثم يودّ الافتداء بأهله. فما أصل هذا الاضطراب؟"],
+  [19,"La prière encadre un portrait complet","Au portrait de l’homme inquiet dans le malheur et avare dans l’aisance, le verset 22 apporte une exception. Entre les versets 23 et 34, la prière encadre le partage, la foi au Jugement, la chasteté, la loyauté et le témoignage.","الصلاة تحيط بالصفات","بين دوام الصلاة والمحافظة عليها تأتي حقوق المال والتصديق والعفة والأمانة والشهادة."],
+  [36,"Qui peut se croire assuré du Jardin ?","Après le portrait de ceux qui prient, la prétention des groupes autour du Prophète devient une question. La sortie précipitée des tombes rappelle l’empressement du début.","من يطمع في الجنة؟","بعد صفات المصلين يأتي سؤال الطامعين، ثم يخرجون من القبور مسرعين."]
+ ],
+ 71: [
+  [1,"Nouh parle à son peuple","Son message tient en un appel à adorer Allah, Le craindre et obéir à Son messager. Dès le verset 5, son interlocuteur change.","نوح يخاطب قومه","يدعوهم إلى العبادة والتقوى والطاعة ثم يوجّه كلامه إلى ربه."],
+  [5,"Nouh raconte à Allah comment il a appelé","Nuit et jour, à voix haute et en secret, il varie ses approches. Ils se bouchent les oreilles. Il les invite à observer la pluie, le ciel et la terre. Qui ont-ils finalement suivi ?","نوح يناجي ربه","ينوّع الدعوة ليلًا ونهارًا ويذكّر بالنعم والخلق. فمن اتبعوا؟"],
+  [21,"Des idoles nommées à la dernière invocation","Nouh rapporte les mots des meneurs attachés à leurs idoles. La fin distingue sa prière contre les négateurs et sa demande de pardon pour les croyants.","الأصنام والدعاء","ينقل قول الداعين إلى الأصنام ثم يدعو على الكافرين ويستغفر للمؤمنين."]
+ ],
+ 72: [
+  [1,"Les djinns racontent leur écoute","Leur émerveillement devient foi. Ils évoquent le ciel gardé et leurs divergences. Repère leurs limites, ils ignorent ce qui est voulu pour les habitants de la terre.","الجن يستمعون","يعجبون بالقرآن ويؤمنون ويذكرون حراسة السماء واختلافهم وحدود علمهم."],
+  [16,"Du témoignage des djinns à la parole du Messager","La voie droite et les lieux de prière introduisent l’appel à invoquer Allah seul. Même le Messager ne fixe pas la date de la promesse. La fin précise à qui appartient l’invisible.","من قول الجن إلى قول الرسول","بعد الاستقامة والمساجد يأتي إخلاص الدعاء، ثم بيان اختصاص الله بعلم الغيب."]
+ ],
+ 73: [
+  [1,"La nuit prépare à porter la parole","La récitation mesurée et le calme de la nuit préparent à la lourdeur du message et aux occupations du jour. Parmi elles, supporter ce que disent les opposants.","الليل والقول الثقيل","الترتيل وهدوء الليل يعينان على ثقل الوحي وشواغل النهار وأذى الكلام."],
+  [10,"Patienter devant le refus","Le précédent de Fir‘awn rappelle la gravité du refus. Au milieu de cet avertissement, chacun peut prendre un chemin vers son Seigneur. Quelle place donner à la veille ?","الصبر أمام التكذيب","يأتي مثل فرعون ثم يُفتح طريق إلى الله. فكم نقوم من الليل؟"],
+  [20,"La fin ajuste la demande du début","Allah connaît les durées de veille et les contraintes de la maladie ou du voyage. L’invitation à réciter ce qui est accessible revient deux fois dans ce verset.","التخفيف","يعلم الله تفاوت القيام والمرض والسفر، فيتكرر الأمر بقراءة ما تيسّر."]
+ ],
+ 74: [
+  [1,"Se lever pour avertir","Les premiers ordres préparent le Prophète. Le son de la Trompe annonce ensuite ce dont il doit avertir.","قم فأنذر","تهيئة الرسول تسبق ذكر الناقور وما ينذر به."],
+  [11,"Un homme calcule sa réponse","Malgré les biens reçus, il réfléchit puis traite la révélation de magie. La description de Saqar conduit à demander ce qui y mène.","فكّر وقدّر","بعد كثرة النعم يصف الوحي بالسحر، ثم تُذكر سقر. فما الذي أدخلهم فيها؟"],
+  [32,"Les intéressés répondent eux-mêmes","Prière délaissée, pauvre négligé et Jugement nié expliquent leur sort. L’image des animaux qui fuient ramène au refus d’écouter l’avertissement initial.","جواب أهل سقر","يكشفون ترك الصلاة والإطعام والتكذيب، ثم يصوّر فرارهم من التذكرة."]
+ ],
+ 75: [
+  [1,"Qui rassemblera les os ?","Même le bout des doigts peut être reconstitué. L’homme cherche pourtant une issue et voudrait avancer des excuses. Observe maintenant le passage à la récitation.","من يجمع العظام؟","الله قادر على تسوية البنان والإنسان يلتمس المفر، ثم ينتقل الخطاب إلى التلاوة."],
+  [16,"De la langue pressée aux visages du Jour dernier","Allah garantit de rassembler le Coran et d’en assurer la récitation. Le mot « rassembler » rappelle les os du début. Puis l’amour de l’immédiat précède les deux sortes de visages.","من اللسان إلى الوجوه","يتكرر معنى الجمع في العظام والقرآن، ثم يأتي حب العاجلة واختلاف الوجوه."],
+  [26,"Le dernier souffle ramène à la première création","Au moment de la séparation, aucun retour en arrière. La fin repart de la goutte initiale pour répondre à la question du début sur la résurrection.","من الموت إلى بدء الخلق","من بلوغ التراقي نعود إلى النطفة، فيأتي جواب سؤال البعث."]
+ ],
+ 76: [
+  [1,"Quand l’homme n’était rien de mentionné","Créé avec l’ouïe et la vue, il découvre la voie et peut choisir la gratitude. À quoi ressemble un tel choix ?","هل أتى على الإنسان","بعد الخلق والسمع والبصر والهداية يأتي اختيار الشكر. فكيف يظهر؟"],
+  [5,"Donner un repas sans attendre de merci","Les justes nourrissent trois personnes vulnérables. La scène s’inverse dans les jardins, où ils reçoivent à boire et leur effort est reconnu au verset 22.","يطعمون ولا يطلبون شكورًا","يطعمون المحتاج ثم يُسقون في الجنة ويكون سعيهم مشكورًا."],
+  [23,"Choisir sa voie aujourd’hui","La patience, le rappel et la prière répondent à l’attrait de la vie immédiate. La fin revient à la voie montrée à l’homme au début et à la volonté d’Allah.","اتخاذ السبيل","بعد الصبر والذكر يعود ذكر السبيل ومشيئة الله."]
+ ],
+ 77: [
+  [1,"Quel est le rendez-vous des messagers ?","Les serments débouchent sur le Jour de la décision. Repère le premier avertissement au verset 15. Il reviendra après chaque tableau.","متى موعد الرسل؟","تنتهي الأقسام إلى يوم الفصل، وتبدأ في الآية ١٥ لازمة الوعيد."],
+  [16,"Du passé des peuples à notre propre corps","Les questions rapprochent le lecteur du sujet, des peuples disparus à la goutte dont il provient, puis à la terre qui accueille les morts.","من الأمم إلى أنفسنا","تنتقل الأسئلة من هلاك الأولين إلى أصل الإنسان والأرض التي تضم الأموات."],
+  [29,"Deux ombres très différentes","L’ombre de fumée ne protège pas, celle des pieux accompagne les sources. Après le dernier refrain, le texte demande quelle parole pourra encore susciter la foi.","ظلّان مختلفان","ظل لا يقي وظلال مع عيون، ثم يأتي السؤال عن الإيمان بعد هذا الحديث."]
+ ],
+ 78: [
+  [1,"De quelle nouvelle discutent-ils ?","La réponse commence par ce qu’ils connaissent, le sol, le sommeil, le jour et la pluie qui réveille les cultures. Ce rythme familier va être bouleversé.","عمّ يتساءلون؟","من الأرض والنوم والمعاش والمطر إلى يوم يبدّل هذا المشهد."],
+  [17,"Quand le ciel s’ouvre et les montagnes s’effacent","Les montagnes comparées à des piquets deviennent un mirage. Le Jour de la décision sépare ensuite le sort des transgresseurs de celui des pieux.","يوم الفصل","تصير الجبال التي كانت أوتادًا سرابًا، ثم يفترق مصير الطاغين والمتقين."],
+  [37,"Des questions du début au silence final","L’Esprit et les anges sont en rangs. La parole dépend d’une permission et chacun voit ce qu’il a préparé. La nouvelle débattue est devenue réalité.","من التساؤل إلى الصمت","لا يتكلم إلا المأذون له ويرى كل امرئ ما قدّم، فيتحقق النبأ."]
+ ],
+ 79: [
+  [1,"Après les secousses, un seul cri","Ceux qui s’étonnent de revenir après la mort se retrouvent soudain à découvert. Un exemple de refus va leur être rappelé.","الرجفة والزجرة","يستبعدون البعث ثم هم بالساهرة، ويأتي مثال من كذّب."],
+  [15,"Fir‘awn refuse de reconnaître ses limites","Moussa lui propose de se purifier. Fir‘awn revendique la suprématie. La question suivante replace l’homme devant l’immensité du ciel.","موسى وفرعون","يرفض فرعون التزكي ويدّعي الربوبية، ثم يواجه الإنسان بسؤال خلق السماء."],
+  [27,"Du ciel immense à la brièveté d’une vie","Celui qui a aménagé la terre peut ressusciter. Au grand bouleversement, les choix seront visibles. L’Heure dont on demande la date fera paraître la vie brève.","من سعة السماء إلى قصر العمر","يذكّر الخلق بالبعث، وعند الطامة يظهر السعي ويقصر العمر في أعينهم."]
+ ],
+ 80: [
+  [1,"Qui cherche vraiment à apprendre ?","L’aveugle vient avec empressement tandis qu’un autre se croit autosuffisant. La suite remet cette assurance en question en rappelant nos origines.","من جاء يسعى؟","يقابل الساعي من استغنى، ثم يأتي التذكير بأصل الإنسان."],
+  [17,"De quoi dépend notre existence ?","Après la création et la mort, regarde un simple repas. La pluie, le sol et les cultures rappellent ce que l’homme ne produit pas seul.","ممّ خُلق وماذا يأكل؟","من النطفة والموت إلى الماء والأرض والطعام، فتظهر حاجة الإنسان."],
+  [33,"Chacun préoccupé de son propre sort","Même les liens familiaux s’effacent devant le fracas. Après le visage renfrogné du début, les dernières images sont des visages rayonnants ou couverts de poussière.","وجوه يوم الصاخة","بعد العبوس في المطلع ينشغل كل إنسان بنفسه وتظهر وجوه مسفرة وأخرى مغبرّة."]
+ ],
+ 81: [
+  [1,"Quand le monde change, que découvre l’âme ?","La série des « quand » accumule les bouleversements. Attends le verset 14 pour entendre la réponse. Chacun découvre ce qu’il a apporté. Qui annonce cette scène ?","إذا الشمس كورت","تتوالى مشاهد «إذا» حتى جوابها في الآية ١٤ حين تعلم النفس ما أحضرت. فمن نقل الخبر؟"],
+  [15,"De l’aube qui respire au message transmis","Les serments introduisent le messager digne de confiance. Après avoir vu où mène le monde, le lecteur est interrogé sur la direction qu’il prend.","من تنفّس الصبح إلى الرسالة","تأتي أمانة الرسول ثم يتوجه السؤال إلينا عن الوجهة والاستقامة."]
+ ],
+ 82: [
+  [1,"Le ciel se fend, les actes apparaissent","Après quatre bouleversements, l’âme sait ce qu’elle a fait. D’où vient cette connaissance des actes ?","انفطار السماء","بعد أربعة مشاهد تعلم النفس ما قدّمت وأخّرت. فكيف حُفظت الأعمال؟"],
+  [6,"Le Créateur et les gardiens","L’homme est interrogé sur son insouciance envers Celui qui l’a façonné. Les gardiens consignent ses actes, ce qui prépare les deux issues.","الخلق والكتابة","يذكَّر الإنسان بخلقه وبالكرام الكاتبين تمهيدًا للجزاء."],
+  [13,"Le Jour où personne ne décide pour autrui","Le contraste des deux séjours débouche sur une question répétée. Au Jour de la rétribution, la décision revient à Allah seul.","يوم الدين","بعد اختلاف المصير يتكرر السؤال وينتهي الجواب بانفراد الله بالأمر."]
+ ],
+ 83: [
+  [1,"Deux poids, deux mesures","Les fraudeurs veulent tout recevoir mais donnent moins. Le rappel de la comparution annonce une autre manière de tenir les comptes.","الكيل الناقص","يستوفون وينقصون ثم يذكّرون بالقيام للحساب."],
+  [7,"Deux registres et deux sorts","Sijjin puis ‘Illiyyoun opposent les registres des coupables et des justes. Leurs actes les séparent, jusque dans la manière dont ils se regardent.","سجّين وعلّيّون","يختلف كتاب الفجار وكتاب الأبرار ومصيرهم، ثم يعود النظر إلى معاملتهم بعضهم لبعض."],
+  [29,"Qui rit de qui ?","Les moqueries changent de sens au dernier Jour. Comme pour la balance du début, celui qui décidait de la valeur des autres doit maintenant rendre compte.","من يضحك؟","ينقلب مشهد السخرية ويحاسَب من كان يستهزئ بالمؤمنين."]
+ ],
+ 84: [
+  [1,"Quand le ciel et la terre obéissent","Le ciel se déchire et la terre se vide. Tous deux répondent à leur Seigneur. L’homme avance lui aussi vers Lui.","استجابة السماء والأرض","تنشق السماء وتتخلى الأرض عما فيها، والإنسان سائر إلى ربه."],
+  [6,"Le chemin de chacun aboutit à un livre","L’un rentre heureux auprès des siens, l’autre croyait ne jamais revenir. Les changements du ciel vont rappeler les étapes de ce chemin.","الكدح والكتاب","يفرح صاحب اليمين ويندم من ظن ألا يرجع، ثم نرى تقلّب الأحوال."],
+  [16,"Du crépuscule à la pleine lune","Ces étapes visibles accompagnent l’annonce de nos propres passages d’un état à l’autre. Si le ciel obéit, pourquoi l’homme ne se prosterne-t-il pas à l’écoute du Coran ?","الشفق والقمر","تتبدل الأحوال، وبعد طاعة السماء يأتي السؤال عن ترك السجود عند التلاوة."]
+ ],
+ 85: [
+  [1,"Qui regarde les fosses de feu ?","Les persécuteurs assistent au supplice. Mais le vocabulaire du témoignage, dès le verset 3, conduit à Celui qui voit leurs actes et connaît la foi des victimes.","من يشهد الأخدود؟","يشهد المضطهِدون ما يفعلون والله على كل شيء شهيد."],
+  [12,"Au-dessus des puissants, le Maître du Trône","La puissance et le pardon d’Allah éclairent le sort des armées de Fir‘awn et des Thamoud. À la fin, le Coran demeure préservé malgré le démenti.","رب العرش","من البطش والمغفرة إلى مصير الجنود، ثم القرآن المحفوظ رغم التكذيب."]
+ ],
+ 86: [
+  [1,"L’astre perce la nuit, les secrets seront dévoilés","Chaque âme a un gardien. Sa première création indique qu’elle peut revenir. Au jour où les secrets seront exposés, sur quoi pourra-t-elle compter ?","النجم الثاقب والسرائر","من حفظ النفس وأصل خلقها إلى إمكان رجعها وكشف سرائرها."],
+  [11,"Une parole qui tranche","Comme au début, le regard se lève au ciel. Le nouveau serment porte sur le sérieux de la parole annoncée et donne son sens au délai final.","قول فصل","يعود القسم بالسماء لتأكيد جدية القول قبل إمهال المكذبين."]
+ ],
+ 87: [
+  [1,"Celui qui crée est aussi Celui qui guide","Du pâturage vert aux herbes desséchées, la création suit son cours. La guidée va maintenant prendre la forme d’une récitation.","الذي قدّر فهدى","من دورة المرعى إلى هداية الإنسان بالقراءة."],
+  [6,"Recevoir le rappel puis le transmettre","Le Prophète reçoit l’assurance de pouvoir réciter. Ses auditeurs se distinguent ensuite par leur disposition à recevoir le rappel. À quoi reconnaît-on celui qui en profite ?","من القراءة إلى التذكير","يُيسّر للرسول التبليغ ويتفاوت السامعون، فمن ينتفع؟"],
+  [14,"La réussite de celui qui se purifie","Le rappel conduit à la prière. La préférence pour l’immédiat rappelle l’herbe éphémère du début. Les feuillets d’Ibrahim et de Moussa confirment ce qui dure.","الفلاح والباقي","يقود الذكر إلى الصلاة، وتذكّر حياة المرعى بقصر الدنيا قبل ذكر الصحف الأولى."]
+ ],
+ 88: [
+  [1,"Deux visages disent deux destins","Compare la fatigue des uns à la satisfaction des autres, puis la source brûlante à la source du Jardin. Le regard revient alors au monde présent.","وجوه يوم الغاشية","قارن التعب بالرضا والعين الحارة بالجارية، ثم انظر إلى الدنيا حولك."],
+  [17,"Du chameau à l’horizon","Le regard va du chameau au ciel, aux montagnes et au sol. Celui qui a créé ce paysage est aussi Celui vers qui nous retournerons.","من الإبل إلى الأرض","آيات الخلق تقود إلى الإياب إلى الخالق."],
+  [21,"Qui rappelle et qui juge ?","Le Prophète rappelle ce que les scènes précédentes ont montré. Le retour et le compte appartiennent à Allah.","التذكير والحساب","على الرسول التذكير وإلى الله الإياب وعليه الحساب."]
+ ],
+ 89: [
+  [1,"Que reste-t-il des puissances d’autrefois ?","Après les serments de l’aube viennent les constructions des ‘Ad, des Thamoud et la puissance de Fir‘awn. Leur sort remet en cause notre manière de juger la prospérité.","مصير الأقوياء","بعد قسم الفجر يأتي مصير عاد وثمود وفرعون، فهل القوة دليل كرامة؟"],
+  [15,"Pourquoi confondre fortune et honneur ?","Richesse et restriction sont deux épreuves. Le texte déplace la question vers l’orphelin, le pauvre et l’héritage. Qu’aurait-il fallu préparer ?","أين الكرامة؟","السعة والضيق ابتلاء، ويظهر الموقف في حق اليتيم والمسكين والميراث."],
+  [21,"Deux voix au dernier Jour","L’homme regrette de n’avoir rien préparé pour sa vie à venir. Puis une autre parole invite l’âme apaisée à revenir auprès de son Seigneur. Compare leurs deux rapports au retour.","الندم والطمأنينة","يتحسر الإنسان على ما لم يقدّم، ثم تُدعى النفس المطمئنة إلى الرجوع."]
+ ],
+ 90: [
+  [1,"Une fortune dépensée, mais pour quoi ?","L’homme se vante de sa dépense et oublie qu’il est vu. Ses yeux, sa langue et les deux voies rappellent qu’il peut choisir. Reste la montée difficile.","فيما أنفق؟","يفتخر بالمال ويُذكّر بعينيه ولسانه والنجدين، ثم تأتي العقبة."],
+  [11,"Gravir la montée en aidant autrui","Libérer une personne ou nourrir en temps de famine donne un sens concret à l’effort du début. La foi s’accompagne ensuite d’un encouragement mutuel à la patience et à la compassion.","اقتحام العقبة","فك الرقبة والإطعام يوضحان معنى الجهد، ثم يأتي الإيمان والتواصي بالصبر والمرحمة."]
+ ],
+ 91: [
+  [1,"Du soleil à la conscience","Les contrastes du ciel et de la terre conduisent à deux directions dans l’âme. La réussite dépend de sa purification. Comment un peuple peut-il faire le choix inverse ?","من الشمس إلى النفس","تنتهي الأقسام إلى تزكية النفس أو تدسيتها. فكيف يظهر الاختيار في أمة؟"],
+  [11,"Les Thamoud devant la chamelle","La mise en garde sur l’eau et la chamelle rend le choix concret. Le geste du plus malheureux est suivi du démenti et de la responsabilité du groupe.","ثمود والناقة","بعد تحذير الرسول يظهر أثر طغيان الجماعة في التكذيب والعقر."]
+ ],
+ 92: [
+  [1,"La nuit et le jour annoncent deux voies","Les efforts divergent comme la nuit et le jour. Donner avec piété ou retenir par suffisance mène à deux chemins opposés. Que restera-t-il des biens accumulés ?","الليل والنهار والسعي","يختلف سعي المعطي والبخيل ويختلف التيسير. فماذا يغني المال؟"],
+  [12,"Pourquoi donne-t-il ?","La fin revient à celui qui donne et précise son intention. Il cherche l’agrément de son Seigneur sans attendre qu’un service lui soit rendu.","لماذا يعطي؟","تعود الخاتمة إلى المنفق وتكشف أنه يبتغي وجه ربه لا مكافأة الناس."]
+ ],
+ 93: [
+  [1,"Le silence ne signifie pas l’abandon","Le matin et la nuit paisible précèdent une assurance pour le Prophète. Pour regarder l’avenir avec confiance, le texte le ramène à son passé.","ما ودعك ربك","بعد الضحى وسكون الليل يأتي الوعد بالمستقبل ثم التذكير بالماضي."],
+  [6,"Trois secours déjà reçus","Un abri, une guidée et des ressources répondent à trois besoins. Que va faire celui qui en a bénéficié ?","ثلاث نعم","الإيواء والهداية والإغناء تمهّد للسؤال عن شكرها."],
+  [9,"Trois gestes envers les autres","L’orphelin accueilli devient celui qui doit protéger l’orphelin. Accueillir la demande et évoquer le bienfait prolongent la consolation reçue.","من النعمة إلى العمل","من إيواء اليتيم إلى النهي عن قهره ونهر السائل والتذكير بالنعمة."]
+ ],
+ 94: [
+  [1,"Le poids déjà retiré","La poitrine ouverte, le fardeau allégé et le nom élevé rappellent un secours passé. De ce souvenir naît une promesse à retenir.","رفع الثقل","من شرح الصدر ووضع الوزر ورفع الذكر إلى وعد يتكرر."],
+  [5,"La facilité accompagne la difficulté","Deux versets rapprochent les mêmes mots. Retiens « avec » pour relier l’épreuve et le soulagement. Que faire de la disponibilité retrouvée ?","مع العسر يسرًا","يتكرر معنى المعيّة مرتين، فماذا بعد الفراغ؟"],
+  [7,"Vers qui diriger le nouvel effort ?","Le réconfort aboutit à deux gestes, reprendre l’effort et tourner son aspiration vers son Seigneur.","إلى ربك فارغب","يعقب التثبيت أمر بالاجتهاد وتوجيه الرغبة إلى الله."]
+ ],
+ 95: [
+  [1,"Qu’annoncent ces serments ?","La figue et l’olive sont suivies du mont Sinaï et de la cité sûre. Attends le verset 4 pour découvrir le sujet de la série, l’être humain.","علام القسم؟","بعد التين والزيتون والطور والبلد يأتي جواب القسم في خلق الإنسان."],
+  [4,"De la plus belle forme au Jugement","La dignité de la création rend l’abaissement frappant. L’exception de ceux qui croient et font le bien conduit à la question finale sur la justice du Juge.","من أحسن تقويم إلى الحكم","بعد الردّ والاستثناء يظهر معنى الجزاء وحكمة الحاكمين."]
+ ],
+ 96: [
+  [1,"Lis au nom de Celui qui enseigne","De la création de l’homme à l’enseignement par la plume, l’homme doit son existence et son savoir à Allah. Comment peut-il alors se croire indépendant ?","اقرأ باسم ربك","من العلق إلى القلم، فكيف يظن الإنسان أنه مستغنٍ؟"],
+  [6,"Celui qui se croit suffisant dépasse les limites","L’orgueil prend le visage d’un homme qui interdit à un serviteur de prier. Le texte retourne son regard vers Celui qui le voit.","الاستغناء والطغيان","يظهر الطغيان في منع عبد من الصلاة، ثم يأتي التذكير بأن الله يرى."],
+  [15,"Se prosterner malgré l’interdit","Devant la menace et les soutiens invoqués, le dernier ordre ramène au premier. Lire au nom du Seigneur, puis se rapprocher de Lui.","اسجد واقترب","من القراءة باسم الرب في البدء إلى السجود والقرب في الختام."]
+ ],
+ 97: [
+  [1,"Qu’est-ce qui donne sa valeur à cette nuit ?","L’annonce de la descente du Coran devient une question, puis une comparaison avec mille mois. Que se passe-t-il pendant cette nuit ?","ما ليلة القدر؟","بعد الإنزال والسؤال تأتي المفاضلة بألف شهر. فماذا يقع فيها؟"],
+  [4,"De la descente des anges au lever de l’aube","La descente des anges et de l’Esprit fait écho à celle du début. Le dernier verset donne à la nuit sa tonalité, la paix, et sa limite, l’aube.","حتى مطلع الفجر","يقابل الإنزال تنزّل الملائكة والروح، ويستمر السلام إلى الفجر."]
+ ],
+ 98: [
+  [1,"La preuve arrive, mais les hommes se divisent","Le Messager récite des feuillets purifiés. Malgré les divisions, le commandement tient en quelques actes, adorer sincèrement, prier et donner la zakat. Quelles réponses suivent ?","البيّنة والاختلاف","بعد الصحف المطهرة والتفرق يأتي الأمر بالإخلاص والصلاة والزكاة. فما العاقبة؟"],
+  [6,"Deux réponses à une même preuve","Les deux groupes de la fin se distinguent par leur réponse. L’agrément réciproque conclut le portrait de ceux qui croient et font le bien.","عاقبتان","تختلف الاستجابة للبيّنة ويختم وصف المؤمنين بالرضا المتبادل."]
+ ],
+ 99: [
+  [1,"Pourquoi la terre tremble-t-elle ?","Elle expulse ses fardeaux et l’homme s’interroge. La terre devient témoin et raconte ce qui s’est passé sur elle. Que verra chacun ?","ما لها؟","تخرج الأرض أثقالها ثم تحدّث أخبارها. فماذا يرى الإنسان؟"],
+  [6,"Du séisme immense au poids d’un atome","La scène qui concernait toute la terre se resserre sur chaque personne, puis sur le plus petit bien et le plus petit mal.","من الزلزلة إلى الذرة","من حركة الأرض كلها إلى كل فرد وأدقّ عمل من خير أو شر."]
+ ],
+ 100: [
+  [1,"Une course dans la poussière","Le souffle, les étincelles et la poussière s’enchaînent avant que la scène ne s’arrête. Au verset 6, le regard se tourne brusquement vers l’homme.","مشهد العاديات","من الضبح والشرر والغبار إلى جواب القسم في وصف الإنسان."],
+  [6,"Ce que l’homme garde au fond de lui","L’ingratitude et l’attachement aux richesses sont nommés. À la fin, les tombes s’ouvrent et ce qui était caché dans les poitrines apparaît.","ما في الصدور","بعد ذكر الكنود وحب المال تُبعثر القبور ويظهر ما في الصدور."]
+ ],
+ 101: [
+  [1,"Que restera-t-il debout après le Fracas ?","Les hommes se dispersent et les montagnes deviennent légères comme de la laine. Retrouve ensuite l’idée de poids dans la balance.","القارعة والجبال","تصير الجبال كالعهن، ثم ينتقل معنى الثقل والخفة إلى الموازين."],
+  [6,"Quand le poids décisif est celui des œuvres","Balances lourdes et légères distinguent deux sorts. La question sur l’abîme reprend la forme des questions posées au début sur le Fracas.","ثقل الموازين وخفّتها","يتباين المصير ويعود أسلوب السؤال من القارعة إلى الهاوية."]
+ ],
+ 102: [
+  [1,"Toujours davantage, jusqu’à quand ?","La rivalité occupe les hommes jusqu’aux tombes. L’avertissement répété ouvre une question sur ce qu’ils sauront avec certitude.","إلى متى التكاثر؟","يمتد الانشغال إلى المقابر ثم يتكرر الوعيد بالعلم."],
+  [5,"De ce qu’on accumule à ce dont on répond","La Fournaise devient visible. La dernière question ramène aux bienfaits qui occupaient les hommes au début et dont ils devront répondre.","من التكاثر إلى السؤال","بعد رؤية الجحيم يعود السؤال إلى النعيم الذي شغل الإنسان."]
+ ],
+ 103: [
+  [1,"Le temps passe et l’homme perd","Le serment par le temps est suivi d’un jugement général. Suspends ta lecture avant le mot إِلَّا, « sauf ». Qui échappe à la perte ?","العصر والخسر","بعد القسم والحكم العام تأتي «إلا». فمن ينجو؟"],
+  [3,"Deux actes personnels, deux engagements mutuels","Croire et faire le bien ouvrent l’exception. Le verbe تَوَاصَوْا revient ensuite deux fois. Chacun aide l’autre à tenir à la vérité et à patienter.","أربع خصال","الإيمان والعمل الصالح ثم تكرار التواصي بالحق وبالصبر."]
+ ],
+ 104: [
+  [1,"Celui qui rabaisse les autres recompte ses biens","La moquerie et l’accumulation débouchent sur une illusion précise, croire que l’argent rend immortel. Le verset 4 interrompt cette certitude.","الهمز وجمع المال","يقود عدّ المال إلى وهم الخلود، فتأتي «كلا» لردّه."],
+  [4,"Ce que la fortune ne peut empêcher","La question sur Al-Houtama conduit au feu qui atteint les cœurs. L’image finale d’un enfermement répond à l’illusion de sécurité.","الحطمة","يصل وصف النار إلى الأفئدة ويقابل الإغلاق وهم الأمان بالمال."]
+ ],
+ 105: [
+  [1,"Le projet des gens de l’éléphant échoue","La première question invite à se rappeler le résultat. La seconde le précise, leur projet a été déjoué. Les versets suivants montrent comment.","كيد أصحاب الفيل","يبدأ السؤال بالنتيجة وهي إبطال الكيد، ثم يأتي بيان الكيفية."],
+  [3,"Des oiseaux face à l’éléphant","Les volées, les pierres puis la paille mâchée composent la réponse. Retiens le contraste entre l’éléphant du début et la fragilité de l’image finale.","الطير والعصف","من الفيل إلى الطير والحجارة ثم العصف المأكول يتضح كيف بطل الكيد."]
+ ],
+ 106: [
+  [1,"Deux voyages familiers à Qouraych","L’hiver et l’été rythment leurs déplacements. Le mot qui ouvre le troisième verset relie cette habitude à une invitation à remercier.","رحلتا قريش","تتكرر الرحلة شتاء وصيفًا، ثم تصل الفاء النعمة بما يترتب عليها."],
+  [3,"Deux bienfaits et une réponse","La nourriture répond à la faim et la sécurité à la peur. C’est en évoquant ces deux dons que la sourate appelle à adorer le Seigneur de la Maison.","نعمتان وعبادة","الإطعام من جوع والأمن من خوف يبيّنان سبب الأمر بعبادة رب البيت."]
+ ],
+ 107: [
+  [1,"Comment reconnaître celui qui nie la Rétribution ?","La réponse montre un orphelin repoussé et un pauvre qu’on n’encourage pas à nourrir. La suite déplace le regard vers la prière.","من يكذّب بالدين؟","يظهر في دفع اليتيم وترك الحض على الطعام، ثم ينتقل النظر إلى الصلاة."],
+  [4,"De la prière visible à l’aide refusée","L’ostentation contraste avec le refus des petits services. Le dernier geste ramène à l’indifférence envers les plus vulnérables du début.","بين الرياء ومنع الماعون","يقابل إظهار العبادة منع المعروف، فيعود المعنى إلى إهمال المحتاج."]
+ ],
+ 108: [
+  [1,"Le don avant toute demande","La sourate commence par ce qu’Allah a déjà accordé au Prophète. Le « donc » du verset suivant rattache sa réponse à cette abondance.","العطاء أولًا","يُذكر الكوثر قبل التكليف، وتربط الفاء بين العطاء والاستجابة."],
+  [2,"À qui consacrer la prière et le sacrifice ?","Le Prophète est invité à les consacrer à son Seigneur. La dernière parole déplace le regard vers son détracteur, en contraste avec l’abondance reçue au début.","فصلّ لربك وانحر","يتجه الشكر إلى الرب، ويقابل الكوثرَ في المطلع وصفُ الشانئ بالأبتر."]
+ ],
+ 109: [
+  [1,"« Je » et « vous » alternent","Le Prophète doit s’adresser directement à ses interlocuteurs. Une première paire de phrases distingue ce que chacun adore. Écoute le retour de ces pronoms.","أنا وأنتم","يُخاطَب الكافرون مباشرة ثم يتعاقب نفي العبادة من الجانبين."],
+  [4,"La répétition conduit à la formule finale","Les deux positions sont réaffirmées. Au dernier verset, le contraste passe du verbe adorer au mot religion, avec la même distinction entre vous et moi.","من العبادة إلى الدين","يتكرر النفي ثم تجتمع المقابلة في «لكم دينكم ولي دين»."]
+ ],
+ 110: [
+  [1,"Quand arrivent le secours et la victoire","L’entrée des gens en foule est la scène visible. La phrase reste en attente. Que doit faire le Prophète devant ce succès ?","إذا جاء النصر","يأتي الفتح ودخول الناس أفواجًا، فما جواب «إذا»؟"],
+  [3,"La réponse à la victoire","Le verbe فَسَبِّحْ apporte la réponse attendue. Au mouvement collectif des foules succèdent la louange et la demande personnelle de pardon.","فسبّح","جواب الشرط تسبيح الرب بحمده واستغفاره بعد مشهد الأفواج."]
+ ],
+ 111: [
+  [1,"Que peuvent les mains et les biens d’Abou Lahab ?","Les mains évoquées au premier verset sont suivies de ce qu’il possède et a acquis. Rien de cela ne lui sera utile. La suite en montre l’issue.","يدا أبي لهب وماله","بعد ذكر اليدين يأتي المال والكسب اللذان لم يغنيا عنه."],
+  [3,"La flamme, le bois et la corde","Le mot لَهَب fait écho au nom du début. Le bois porté par son épouse et la corde à son cou complètent la scène.","اللهب والحطب والحبل","يتردد لفظ اللهب ثم تكتمل الصورة بحمل الحطب وحبل المسد."]
+ ],
+ 112: [
+  [1,"Qui est Allah ?","Les deux premières réponses affirment Son unicité et Le nomment As-Samad, Celui dont tous dépendent. Les deux versets suivants écartent des comparaisons humaines.","من هو الله؟","يبدأ الجواب بالأحدية والصمدية، ثم يأتي نفي ما لا يليق به."],
+  [3,"Que signifie n’avoir aucun égal ?","La filiation est écartée dans les deux sens. La dernière phrase élargit cette négation à tout équivalent et rejoint le mot « Unique » du début.","لا كفء له","ينفي الله عن نفسه أن يلد أو يولد ثم كل مكافئ، فيعود المعنى إلى «أحد»."]
+ ],
+ 113: [
+  [1,"Auprès de qui chercher refuge ?","Le Seigneur de l’aube est invoqué contre le mal de ce qu’Il a créé. Après cette demande générale, trois circonstances sont précisées.","بمن نستعيذ؟","بعد الاستعاذة برب الفلق من شر ما خلق تأتي ثلاثة أحوال مخصوصة."],
+  [3,"Quand l’obscurité tombe et quand l’envie agit","L’obscurité, le souffle sur les nœuds et l’envieux donnent trois visages au danger. Retiens le contraste entre la nuit qui tombe et l’aube du premier verset.","من الغاسق إلى الحاسد","بين ظلمة الليل والنفاثات والحسد نتذكر الفلق الذي افتتحت به السورة."]
+ ],
+ 114: [
+  [1,"Trois noms pour une seule demande","Seigneur, Souverain et Dieu des hommes. Le mot النَّاس revient à chaque verset. Après avoir nommé Celui qui protège, le texte nomme le danger.","ثلاث صفات واستعاذة واحدة","يتكرر الناس مع الرب والملك والإله، ثم يأتي ذكر المستعاذ منه."],
+  [4,"Du murmure à son origine","La suggestion atteint les poitrines. Le dernier verset en indique deux origines, les djinns et les humains. Le mot « hommes » entendu au début revient au dernier mot du Coran.","من الوسواس إلى مصدره","تقع الوسوسة في الصدور من الجنة والناس، وتعود كلمة الناس في آخر السورة."]
+ ]
+};
+self.filSourate = function(n){
+ const ar=document.documentElement.dataset.langue==="ar";
+ const tr=(fr,arabic)=>ar?arabic:fr;
+ const etapes=filsConducteurs[n];
+ const fin=n===1?7:fiches[n][1].at(-1)[1];
+ const pos=Number(lecture.verset?.(n));
+ const v=Number.isInteger(pos)&&pos>=1&&pos<=fin?pos:0;
+ const intro=n===1?tr("De la louange à la demande de guidée, repère le moment où nous cessons de parler d’Allah pour nous adresser directement à Lui.","من الثناء إلى طلب الهداية، لاحظ كيف ننتقل من الحديث عن الله إلى خطابه."):ar?"":fiches[n][0];
+ const courte=fin<=12;
+ const blocs=etapes.map(([a,titre,texte,titreAr,texteAr],i)=>{
+  const b=(etapes[i+1]?.[0]??(fin+1))-1;
+  const ici=v>=a&&v<=b;
+  const actif=ici||(!v&&i===0);
+  const plage=a===b?tr("Verset ","الآية ")+a:tr("Versets ","الآيات ")+"<bdi>"+a+"–"+b+"</bdi>";
+  const repere=ici?tr(" · Ta lecture au verset "," · موضع قراءتك في الآية ")+v:"";
+  const cible=ici?v:a;
+  const action=ici?tr("Retrouver le verset ","العودة إلى الآية "):tr("Lire à partir du verset ","اقرأ من الآية ");
+  return `<details${actif||courte?" open":""}><summary><small>${plage}${repere}</small>${esc(tr(titre,titreAr))}</summary><p>${esc(tr(texte,texteAr))}</p><button type="button" class="fa-review" data-fa-read="${cible}">${action}${cible}</button></details>`;
+ }).join("");
+ return `<div dir="${tr("ltr","rtl")}" lang="${tr("fr","ar")}"><strong>${tr("Le fil conducteur","الخيط الناظم للسورة")}</strong>${intro?"<p>"+esc(intro)+"</p>":""}<small>${tr("Une lecture possible en "+etapes.length+" étapes.","قراءة مقترحة تربط بين مقاطع السورة.")} ${courte?"":tr("Touche un titre pour suivre le lien avec la suite.","اضغط على العنوان لتتبّع الصلة بين المقاطع.")}</small>${blocs}</div>`;
+};
 self.ficheEtude = function(n){
  const source=fiches[n];
  if(!source)return "";
@@ -875,11 +1471,7 @@ self.ficheEtude = function(n){
  const order=rows.length>1?`<details><summary>${tr("Peux-tu retrouver les "+rows.length+" parties dans l’ordre ?","هل تتذكّر ترتيب المقاطع؟")}</summary><ol class="plan-etude">${plan}</ol></details>`:"";
  return `<div class="fa-study" lang="${ar?"ar":"fr"}" dir="${ar?"rtl":"ltr"}">
  <div class="fa-tabs" role="group" aria-label="${tr("Étudier la sourate","دراسة السورة")}">${tabs.map((t,i)=>`<button type="button" data-fa-tab="${i}" aria-pressed="${i===1}">${t}</button>`).join("")}</div>
- <section hidden data-fa-panel="0">${n===2?comprendreBaqara(ar,range):`
- <strong>${tr("Le fil de la sourate","مسار السورة")}</strong>
- <p>${ar?parts.map((r,i)=>title(i)).join(" ← "):esc(intro)}</p>
- ${ar?"":`<div class="fa-key"><strong>Repères de lecture</strong><ol class="plan-etude">${plan}</ol></div>`}
- <small>${tr("Aide à la mémorisation · Toucher une partie dans « Parcourir » ouvre le texte.","اضغط على المقطع في «تصفّح» لقراءته. تحت كل عنوان آية من المقطع.")}</small>`}
+ <section hidden data-fa-panel="0">${n===2?comprendreBaqara(ar,range):self.filSourate(n)}
  </section>
  <section data-fa-panel="1">${rows.map((r,i)=>{
  const [a,b]=r;let read=0;
