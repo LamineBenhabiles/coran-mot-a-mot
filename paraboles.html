@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paraboles · Le Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/couleurs.css">
+<script src="assets/juz.js"></script>
+<script src="assets/couleurs.js"></script>
+
+<script src="assets/carte-cadre.js"></script>
+<script src="assets/lecture.js?v=prophetes1"></script><script src="assets/langue.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
+.duo{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:16px;margin:15px 0 20px}
+.duo a{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 7px;line-height:1.3;text-align:center;font-size:14px;color:var(--mut);text-decoration:none;min-height:46px;border-radius:12px}
+.duo a[aria-current]{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red);font-weight:bold}
+.duo [lang=ar]{font:19px/1.3 Amiri,serif}</style><style>
+main{padding:18px 15px calc(112px + env(safe-area-inset-bottom))}
+.duo a{min-width:0;font-size:clamp(12px,3.65vw,14px)}
+.duo a:last-child{font-weight:bold;color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+#galerie{direction:ltr;font:16px/1.58 Literata,Georgia,serif;touch-action:pan-y pinch-zoom}
+#galerie button,#retourLecture{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;font:600 14px/1.45 Literata,serif;min-height:46px;padding:10px 13px;cursor:pointer}
+#galerie button:hover,#galerie button:focus-visible{border-color:var(--red)}
+#galerie button.prime{background:var(--red);color:var(--card);border-color:var(--red)}
+#galerie h2{font:600 clamp(22px,5.6vw,28px)/1.3 Literata,serif;margin:12px 0}
+#galerie p{margin:10px 0 16px}
+#galerie small,#galerie .ref{color:var(--red);font:600 13px/1.5 Literata,serif}
+#galerie .fleche{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}
+#galerie .fil{display:flex;gap:5px;margin:4px 0 20px}
+.fil i{height:3px;flex:1;background:var(--line);border-radius:3px}.fil i.on{background:var(--red)}
+#galerie .cadre{border-radius:22px;border:1px solid color-mix(in srgb,#d29635 48%,var(--line));background:linear-gradient(145deg,#dfaa471c,transparent 47%),var(--card);padding:clamp(15px,4vw,24px)}
+#galerie .mot{display:flex;width:100%;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;color:var(--red);background:color-mix(in srgb,#d49c33 9%,var(--card));border-color:color-mix(in srgb,#d49c33 55%,var(--line))}
+#galerie bdi{font:400 34px/1.55 "Amiri Quran",Amiri,serif;color:var(--red)}
+#galerie .boutons{display:flex;gap:7px;margin:12px 0}
+#galerie .boutons .prime{flex:1}
+#galerie .paire{width:100%;margin:5px 0;text-align:left;display:flex;align-items:center;gap:12px;font-size:16px}
+.paire span{flex:1}.paire small{display:block;margin-top:4px}
+#galerie .paire bdi{font-size:23px}
+#galerie .paire:after{content:"›";color:var(--red)}
+#galerie .comparer{width:100%;color:var(--red);margin-top:6px}
+#galerie .sommaire{display:grid;gap:5px}
+#galerie input{font:inherit;width:100%;padding:12px;border-radius:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+#galerie .orn{display:flex;gap:12px;align-items:center;justify-content:center;color:var(--red);margin:12px auto}
+.orn:before,.orn:after{content:"";width:20%;height:1px;background:currentColor;opacity:.45}
+#galerie .orn bdi{font-size:27px}
+#galerie .lire{width:100%;margin:7px 0;color:var(--red)}
+#galerie .piste{border-inline-start:3px solid var(--red);padding-inline-start:13px}
+#galerie .gris{font-size:14px;color:var(--mut)}
+#retourLecture{color:var(--red);margin-bottom:8px}
+</style></head><body><main>
+<button type="button" id="retourLecture" hidden>‹ Retrouver mon verset</button>
+<nav class="duo" aria-label="Explorer"><a href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a><a aria-current="page" href="paraboles.html">Paraboles <span lang="ar">الأمثال</span></a></nav>
+<section id="galerie" lang="fr" dir="ltr" tabindex="-1"></section>
+</main><script src="sourates.js"></script>
+<script>
+(()=>{
+const fiches=[
+ [
+  2,
+  17,
+  18,
+  17,
+  "Le feu qui éclaire un instant",
+  "Quelqu’un allume un feu. Au moment où les alentours deviennent visibles, Allah retire leur lumière. Les voilà dans les ténèbres.",
+  "بِنُورِهِمْ",
+  "leur lumière",
+  "Le récit commence avec une personne qui allume un feu. Au mot « leur », le regard revient au groupe que la scène décrit.",
+  "Depuis le verset 8, la sourate décrit ceux qui disent croire et cachent leur refus. La lumière perdue fait sentir ce que signifie se retrouver sans direction.",
+  "Quelle vérité ai-je reconnue avant de la laisser de côté ?",
+  "Reviens à une décision que cette vérité devait changer."
+ ],
+ [
+  2,
+  19,
+  20,
+  20,
+  "L’orage et les pas interrompus",
+  "Une pluie violente tombe dans la nuit. Les gens se bouchent les oreilles. À chaque éclair, ils marchent. Dès que le noir revient, ils s’immobilisent.",
+  "كُلَّمَآ",
+  "chaque fois que",
+  "« Chaque fois » donne le rythme de leurs pas. Il suffit d’un éclair pour repartir, puis l’obscurité les arrête de nouveau.",
+  "Cette seconde image de l’hypocrisie montre une adhésion hésitante. Dans une lecture rapportée par Ibn Kathîr, ils avancent quand la foi leur apporte un avantage et s’arrêtent dans l’épreuve.",
+  "Quel engagement est-ce que je tiens seulement lorsque tout va bien ?",
+  "Choisis un petit geste que tu pourras maintenir même un jour difficile."
+ ],
+ [
+  2,
+  26,
+  26,
+  26,
+  "Un moustique suffit",
+  "Allah prend pour exemple un moustique. Certains reconnaissent une vérité qui vient de leur Seigneur. D’autres s’arrêtent au choix de cette créature.",
+  "بَعُوضَةًۭ",
+  "un moustique",
+  "Le détail qui paraît dérisoire devient précisément ce qui révèle la réaction de chacun.",
+  "La taille de l’exemple ne décide pas de la valeur de sa leçon. Le verset attire l’attention sur la manière dont chacun reçoit la parole d’Allah.",
+  "Quand ai-je écarté une remarque parce que son exemple me semblait trop simple ?",
+  "Reformule la leçon avant de juger l’exemple."
+ ],
+ [
+  2,
+  171,
+  171,
+  171,
+  "Une voix entendue de loin",
+  "Imagine un troupeau qui entend le cri de celui qui l’appelle. Le son lui parvient. Le sens des paroles lui échappe.",
+  "يَنْعِقُ",
+  "il crie pour appeler",
+  "Le cri traverse la distance. Pourtant, entendre une voix et saisir son message restent deux choses différentes.",
+  "Après le refus de quitter les habitudes héritées des ancêtres au verset 170, cette image montre comment un appel peut être entendu sans être compris.",
+  "Quel verset familier pourrais-je réciter sans pouvoir en expliquer le sens ?",
+  "Choisis une phrase et redis son sens avec tes propres mots."
+ ],
+ [
+  2,
+  261,
+  261,
+  261,
+  "Un grain, sept épis",
+  "Pose un grain dans ta main. Imagine maintenant sept épis issus de ce grain, avec cent grains dans chaque épi.",
+  "حَبَّةٍ",
+  "un grain",
+  "Le calcul donne sept cents grains. Le verset laisse encore l’horizon ouvert en rappelant qu’Allah multiplie pour qui Il veut.",
+  "L’image parle de la récompense d’un bien dépensé dans le chemin d’Allah. Le donateur voit la somme qui quitte sa main. La suite de l’image lui échappe encore.",
+  "Quel petit don me paraît trop modeste pour compter ?",
+  "Choisis une aide à ta portée sans attendre de pouvoir donner davantage."
+ ],
+ [
+  2,
+  264,
+  264,
+  264,
+  "La pluie découvre le rocher",
+  "Une couche de terre recouvre une pierre lisse. Une forte pluie tombe. Toute la terre disparaît et la roche reste nue.",
+  "وَابِلٌۭ",
+  "une forte averse",
+  "Avant la pluie, on pouvait prendre cette fine couche de terre pour un sol fertile. L’averse révèle ce qu’elle cachait.",
+  "Le verset met en garde contre le don fait pour être vu. Il avertit aussi ceux qui rappellent leur générosité ou blessent la personne aidée, au risque de perdre le fruit de leur aumône.",
+  "Est-ce que je rappelle parfois un service pour obtenir quelque chose en retour ?",
+  "Laisse à la personne que tu as aidée la liberté de te dire non."
+ ],
+ [
+  2,
+  265,
+  265,
+  265,
+  "Le jardin sur la hauteur",
+  "La pluie tombe sur un jardin en hauteur. Il donne deux fois ses fruits. Et si la grande pluie ne vient pas, une pluie fine lui suffit.",
+  "وَابِلٌۭ",
+  "une forte averse",
+  "Le mot est exactement celui du verset précédent. L’eau qui emportait la terre du rocher fait fructifier ce jardin.",
+  "Le jardin représente ceux qui donnent pour plaire à Allah, avec une conviction profonde. Ce qui distingue les deux dons tient à ce qui les anime.",
+  "Quel bien aimerais-je faire même si personne ne l’apprenait ?",
+  "Fais une chose utile sans chercher à la faire connaître."
+ ],
+ [
+  2,
+  266,
+  266,
+  266,
+  "Le jardin perdu au pire moment",
+  "Un jardin nourrit un homme et ses enfants. Il est devenu âgé, ses enfants sont encore fragiles. Un tourbillon de feu brûle le jardin.",
+  "ٱلْكِبَرُ",
+  "la vieillesse",
+  "Le moment du désastre compte autant que le feu. Le jardin disparaît au moment où son propriétaire en a le plus besoin.",
+  "Après les exemples de l’aumône, cette perte invite à mesurer la gravité de gâcher une bonne œuvre dont on espérait encore recueillir le fruit.",
+  "Un geste généreux a-t-il été suivi d’une parole blessante ?",
+  "Si tu as blessé quelqu’un, présente tes excuses sans rappeler le service rendu."
+ ],
+ [
+  3,
+  117,
+  117,
+  117,
+  "Le vent glacial sur le champ",
+  "Un champ a demandé des mois d’efforts. Un vent chargé de froid le frappe et détruit la récolte.",
+  "صِرٌّ",
+  "un froid intense",
+  "On attendait du champ de quoi vivre. Il suffit du passage du vent pour faire disparaître cette attente.",
+  "Le verset compare à cette récolte les dépenses de ceux qui ont rejeté la foi. Il précise que les gens du champ se sont fait du tort à eux-mêmes.",
+  "Dans quel projet est-ce que je mesure seulement l’effort fourni ?",
+  "Réexamine le but que tu poursuis et la manière de l’atteindre."
+ ],
+ [
+  7,
+  175,
+  177,
+  176,
+  "Le souffle qui ne s’apaise pas",
+  "Un homme reçoit les signes d’Allah puis s’en détache pour suivre son désir. Le récit donne une image frappante. Un chien halète, qu’on le poursuive ou qu’on le laisse tranquille.",
+  "يَلْهَثْ",
+  "il halète",
+  "Le même verbe apparaît deux fois. La pression extérieure change, le halètement persiste.",
+  "La comparaison vise l’attachement au désir chez celui qui se détourne des signes reçus. La connaissance aurait pu l’élever, mais il a choisi de suivre son penchant.",
+  "Quelle envie revient même lorsque j’obtiens ce que je voulais ?",
+  "Avant de la satisfaire à nouveau, demande-toi ce que tu espères vraiment obtenir."
+ ],
+ [
+  10,
+  24,
+  24,
+  24,
+  "La veille de la récolte",
+  "La pluie nourrit la végétation. La terre se couvre de beauté. Les habitants se croient maîtres de leur récolte. En une nuit ou un jour, tout disparaît.",
+  "قَـٰدِرُونَ",
+  "capables d’en disposer",
+  "La scène bascule au moment exact où les habitants pensent avoir la situation en main.",
+  "La vie présente peut donner une impression de maîtrise au moment même où ses biens sont les plus fragiles.",
+  "Quelle réussite ai-je fini par considérer comme définitivement acquise ?",
+  "Nomme une condition de ta réussite qui échappe à ton contrôle."
+ ],
+ [
+  13,
+  17,
+  17,
+  17,
+  "L’écume et l’eau qui reste",
+  "Un torrent remplit les vallées. L’écume monte à la surface. Plus loin, le métal chauffé produit lui aussi une écume qui finit par disparaître.",
+  "زَبَدًۭا",
+  "de l’écume",
+  "L’écume se remarque d’abord. Mais une fois partie, elle laisse l’eau et le métal dont les gens peuvent se servir.",
+  "Le verset rapproche le vrai et le faux de ces deux scènes. Le faux peut occuper la surface un temps. Ce qui profite aux gens demeure.",
+  "Quelle information m’a impressionné par sa popularité ?",
+  "Vérifie ce qui la soutient avant de la transmettre."
+ ],
+ [
+  14,
+  18,
+  18,
+  18,
+  "Les cendres dans la tempête",
+  "Essaie de rassembler une poignée de cendres au milieu d’une tempête. Le vent les emporte et rien ne tient dans ta main.",
+  "كَرَمَادٍ",
+  "comme de la cendre",
+  "Le vent ne disperse pas des pierres. La cendre est déjà si légère que celui qui veut la retenir ne le peut plus.",
+  "L’image décrit les œuvres de ceux qui ont rejeté leur Seigneur. Lorsqu’ils veulent tirer profit de leurs acquis, ceux-ci leur échappent.",
+  "Quelle part de mon effort garderait du sens si les applaudissements cessaient ?",
+  "Reviens à l’intention qui soutient une action importante."
+ ],
+ [
+  14,
+  24,
+  25,
+  24,
+  "La bonne parole prend racine",
+  "Un arbre est solidement enraciné. Ses branches montent vers le ciel. Avec la permission de son Seigneur, il donne régulièrement ses fruits.",
+  "ثَابِتٌۭ",
+  "solidement établi",
+  "Le regard part d’une racine invisible, suit les branches et arrive aux fruits que d’autres peuvent recueillir.",
+  "La bonne parole est comparée à cet arbre. Sa solidité se reconnaît dans le bien qu’elle continue de produire.",
+  "Quelle parole reçue il y a longtemps porte encore du fruit dans ma vie ?",
+  "Transmets-la à une personne qui pourrait en avoir besoin."
+ ],
+ [
+  14,
+  26,
+  26,
+  26,
+  "L’arbre sans attache",
+  "Un arbre a été arraché de la terre. Il n’a plus de point d’appui pour tenir debout.",
+  "ٱجْتُثَّتْ",
+  "arraché à la racine",
+  "L’image inverse celle de la racine ferme. Tout l’arbre perd sa stabilité quand son ancrage disparaît.",
+  "La mauvaise parole est comparée à cet arbre déraciné. Le contraste invite à regarder ce qui donne à une parole sa solidité.",
+  "Sur quoi repose l’affirmation que je m’apprête à répéter ?",
+  "Si elle repose sur une rumeur, arrête sa circulation ici."
+ ],
+ [
+  16,
+  75,
+  75,
+  75,
+  "Deux hommes face au don",
+  "Un homme réduit en esclavage ne dispose de rien. Un autre a reçu d’Allah de quoi donner, en secret comme en public.",
+  "يُنفِقُ",
+  "il dépense",
+  "Le contraste porte sur la capacité de disposer d’un bien. Même celui qui donne a d’abord reçu.",
+  "Les versets précédents évoquent ce que les hommes adorent en dehors d’Allah et qui ne peut les nourrir. L’exemple souligne l’écart entre cette impuissance et la générosité d’Allah qui pourvoit aux besoins.",
+  "Quelle ressource ai-je reçue et pourrais-je partager ?",
+  "Emploie une part de cette ressource au bénéfice de quelqu’un."
+ ],
+ [
+  16,
+  76,
+  76,
+  76,
+  "Celui qui appelle à la justice",
+  "Deux hommes sont mis en regard. Le premier ne rapporte aucun bien dans les missions qu’on lui confie. Le second appelle à la justice et suit lui-même un chemin droit.",
+  "بِٱلْعَدْلِ",
+  "avec justice",
+  "La seconde figure réunit la parole et la conduite. L’homme recommande la justice et marche lui-même droit.",
+  "Cette comparaison prolonge celle du verset précédent. La question porte sur la capacité d’agir et de guider. Elle ne mesure pas la dignité d’une personne à sa faculté de parler.",
+  "La règle que je défends me paraît-elle juste quand elle s’applique à moi ?",
+  "Applique-la d’abord à une décision qui te concerne."
+ ],
+ [
+  16,
+  112,
+  113,
+  112,
+  "La ville vêtue de peur",
+  "Une ville vit en paix. Sa nourriture arrive de partout. Après son ingratitude, la faim et la peur l’enveloppent comme un vêtement.",
+  "لِبَاسَ",
+  "un vêtement",
+  "Le vêtement touche le corps et l’entoure. L’image rend sensible une insécurité qui finit par pénétrer toute la vie quotidienne.",
+  "Le passage relie le sort de cette ville à son ingratitude et au rejet de son messager. Il ne permet pas de juger les victimes de chaque famine.",
+  "Quel bien collectif me semble si normal que je ne le remarque plus ?",
+  "Contribue à préserver ce bien pour une autre personne."
+ ],
+ [
+  18,
+  32,
+  44,
+  32,
+  "Les deux jardins et leur propriétaire",
+  "Un homme montre ses deux jardins à son compagnon. La récolte est abondante. Il se croit supérieur et imagine que ses jardins ne périront jamais. Ses fruits sont ensuite détruits.",
+  "جَنَّتَيْنِ",
+  "deux jardins",
+  "L’abondance devient un argument dans une conversation. Le propriétaire passe de ce qu’il possède à ce qu’il croit valoir.",
+  "Son compagnon lui rappelle son Créateur et la puissance d’Allah. Quand les fruits disparaissent, le propriétaire découvre que ni ses biens ni ses soutiens ne peuvent le sauver.",
+  "Quelle possession me sert parfois à me comparer aux autres ?",
+  "En parlant de ta réussite, reconnais ce que tu as reçu."
+ ],
+ [
+  18,
+  45,
+  46,
+  45,
+  "L’herbe que le vent disperse",
+  "Après la pluie, les plantes se mêlent et couvrent le sol. Bientôt, il ne reste que des débris secs dispersés par le vent.",
+  "هَشِيمًۭا",
+  "des débris végétaux secs",
+  "Une saison entière tient en quelques mots. Le regard passe de la végétation abondante aux fragments emportés par le vent.",
+  "Après l’histoire des jardins, la même fragilité s’étend à la vie présente. Le verset 46 oppose ce qui l’embellit aux bonnes œuvres qui demeurent.",
+  "Quelle part de ma journée vais-je consacrer à un bien durable ?",
+  "Réserve du temps pour une aide dont quelqu’un profitera encore demain."
+ ],
+ [
+  22,
+  73,
+  74,
+  73,
+  "La mouche et les faux soutiens",
+  "Tous ceux qu’on invoque en dehors d’Allah se réuniraient sans parvenir à créer une mouche. Et si elle leur prenait quelque chose, ils ne pourraient le lui reprendre.",
+  "ذُبَابًۭا",
+  "une mouche",
+  "Le défi se resserre. Après la création d’un être minuscule, il s’agit simplement de récupérer ce qu’il a pris.",
+  "L’image expose l’impuissance de ceux qu’on invoque à la place d’Allah. La petitesse de la mouche rend le contraste saisissant.",
+  "À qui est-ce que j’attribue parfois un pouvoir sans limites ?",
+  "Distingue l’aide qu’un être humain peut t’apporter de ce que tu attends d’Allah."
+ ],
+ [
+  24,
+  35,
+  35,
+  35,
+  "La lampe dans la niche",
+  "Dans une niche, une lampe. Autour de la lampe, un verre brillant comme un astre. L’huile d’un olivier béni semble presque éclairer avant même que le feu la touche.",
+  "مِصْبَاحٌ",
+  "une lampe",
+  "Le regard entre dans la niche puis s’approche de la lampe. Le verre, l’huile et la flamme font converger l’attention vers une lumière intense.",
+  "L’image culmine dans la lumière sur lumière. Le verset relie cette parabole à la guidée qu’Allah accorde à qui Il veut.",
+  "Quel enseignement a rendu plus claire une décision difficile ?",
+  "Demande à Allah de te guider et relis le passage qui t’a éclairé."
+ ],
+ [
+  24,
+  39,
+  39,
+  39,
+  "Le mirage de l’assoiffé",
+  "Dans une vaste plaine, un homme croit apercevoir de l’eau. Il a soif. Quand il arrive enfin à l’endroit où il pensait boire, il n’y trouve rien.",
+  "كَسَرَابٍۭ",
+  "comme un mirage",
+  "La soif explique la force de l’illusion. Ce que l’homme désire le plus lui paraît tout proche.",
+  "Le verset compare au mirage les œuvres de ceux qui ont rejeté la foi. Au moment où ils en attendent le bénéfice, ils trouvent Allah qui leur demande des comptes.",
+  "Quelle promesse me paraît vraie parce que j’ai très envie qu’elle le soit ?",
+  "Cherche un fait qui pourrait contredire ta première impression."
+ ],
+ [
+  24,
+  40,
+  40,
+  40,
+  "La main invisible en pleine mer",
+  "Une mer profonde est recouverte de vagues, puis d’autres vagues, puis de nuages. Quelqu’un tend la main et la distingue à peine.",
+  "مَوْجٌۭ",
+  "une vague",
+  "La même image se répète. Les couches s’accumulent jusqu’à dérober au regard ce qui est le plus proche.",
+  "Après le mirage qui faisait voir de l’eau là où elle manquait, les ténèbres empêchent presque de voir sa propre main. Le verset rappelle combien nous dépendons d’Allah pour la lumière.",
+  "Quelles habitudes accumulées rendent une évidence difficile à voir ?",
+  "Écarte une distraction et prends quelques minutes pour relire ce passage."
+ ],
+ [
+  29,
+  41,
+  43,
+  41,
+  "La maison de l’araignée",
+  "Une araignée se construit une maison. Celui qui cherche un refuge aurait-il confiance dans cet abri ?",
+  "بَيْتًۭا",
+  "une maison",
+  "Le mot attire l’attention sur la fonction d’un refuge. La comparaison concerne la protection offerte par la maison, indépendamment de la résistance d’un fil.",
+  "Ceux qui prennent des protecteurs en dehors d’Allah sont comparés à l’araignée. Ce qu’ils prennent pour un refuge est fragile.",
+  "Quelle sécurité humaine ai-je tendance à croire absolue ?",
+  "Prends les précautions utiles et confie à Allah ce qui t’échappe."
+ ],
+ [
+  39,
+  29,
+  29,
+  29,
+  "Des maîtres qui se disputent",
+  "Un homme appartient à plusieurs maîtres qui se querellent à son sujet. Un autre dépend d’un seul maître. Imagine ce que chacun doit faire pour savoir à qui obéir.",
+  "مُتَشَـٰكِسُونَ",
+  "qui se querellent",
+  "Les maîtres du premier homme sont en désaccord. Obéir à l’un risque de lui attirer les reproches de l’autre.",
+  "La parabole éclaire la différence entre le culte partagé entre plusieurs divinités et l’adoration d’Allah seul.",
+  "Quand deux attentes se contredisent, qu’est-ce qui décide de mon choix ?",
+  "Avant de chercher à plaire à tous, identifie ce qui est juste devant Allah."
+ ],
+ [
+  48,
+  29,
+  29,
+  29,
+  "La pousse qui se redresse",
+  "Une plante fait sortir ses jeunes pousses. Elle se fortifie, s’épaissit et finit par tenir droite sur ses tiges. Les cultivateurs s’en réjouissent.",
+  "كَزَرْعٍ",
+  "comme une plante cultivée",
+  "Observe la succession des gestes. Sortir, se renforcer, épaissir, puis tenir debout. La plante se construit progressivement.",
+  "Le verset décrit Muhammad et ceux qui l’accompagnent. L’image agricole, donnée comme leur exemple dans l’Évangile, fait voir la croissance et la force de leur communauté.",
+  "Qui m’a aidé à tenir debout quand je débutais ?",
+  "Offre à une personne qui apprend un soutien qui la rendra plus autonome."
+ ],
+ [
+  57,
+  20,
+  20,
+  20,
+  "Ce qui émerveille puis jaunit",
+  "La pluie fait pousser une végétation qui émerveille les cultivateurs. Elle se dessèche, jaunit et finit en débris.",
+  "مُصْفَرًّۭا",
+  "jaunissant",
+  "La couleur change sous les yeux. Ce qui faisait la fierté des cultivateurs montre déjà les signes de son déclin.",
+  "Le verset décrit la rivalité pour les richesses et les enfants. Le cycle de la plante rappelle la brièveté de cette compétition face à la vie dernière.",
+  "Quelle comparaison me pousse à vouloir toujours davantage ?",
+  "Définis ce qui te suffirait sans regarder ce que possède ton voisin."
+ ],
+ [
+  59,
+  16,
+  17,
+  16,
+  "L’incitateur qui se retire",
+  "Le diable pousse un homme à rejeter la foi. Dès que l’homme le fait, le diable le désavoue et déclare craindre Allah.",
+  "بَرِىٓءٌۭ",
+  "je te désavoue",
+  "L’incitateur change de discours aussitôt qu’il obtient ce qu’il voulait. Sa promesse de soutien s’efface devant les conséquences.",
+  "Les versets précédents évoquent des hypocrites qui promettent leur aide puis abandonnent ceux qu’ils encourageaient. Le désaveu du diable illustre cette déloyauté. Tous deux doivent répondre de leurs actes.",
+  "Qui assumera les conséquences du choix qu’on me pousse à faire ?",
+  "Avant de céder à la pression, reformule ta décision comme si tu devais l’expliquer seul."
+ ],
+ [
+  62,
+  5,
+  5,
+  5,
+  "Des livres sur le dos",
+  "Un âne porte de lourds volumes. Il en supporte tout le poids sans accéder à ce qu’ils enseignent.",
+  "يَحْمِلُ",
+  "il porte",
+  "La racine du verbe revient dans le verset. On peut être chargé d’une responsabilité, puis ne porter que le poids matériel des livres.",
+  "Le verset vise ceux qui avaient reçu la charge de la Torah et ne l’ont pas assumée. Il invite le lecteur à examiner ce qu’il fait lui-même du savoir reçu.",
+  "Quelle connaissance ai-je accumulée sans jamais la mettre en pratique ?",
+  "Choisis une seule chose apprise récemment et applique-la aujourd’hui."
+ ],
+ [
+  66,
+  10,
+  10,
+  10,
+  "Deux épouses de prophètes",
+  "Les épouses de Nouh et de Lout vivaient auprès de deux serviteurs vertueux. Pourtant, la proximité de ces prophètes ne les a pas protégées du jugement.",
+  "فَلَمْ يُغْنِيَا",
+  "ils ne purent leur être utiles",
+  "Le verset met côte à côte la qualité des deux époux et leur incapacité à soustraire leurs femmes au jugement d’Allah.",
+  "La foi d’un proche ne remplace pas la réponse personnelle à Allah. Le verset suivant renverse la situation avec l’épouse de Pharaon.",
+  "Est-ce que je me repose sur les qualités spirituelles de mon entourage ?",
+  "Choisis une pratique que tu veux assumer personnellement."
+ ],
+ [
+  66,
+  11,
+  12,
+  11,
+  "La maison demandée par l’épouse de Pharaon",
+  "L’épouse de Pharaon demande à Allah une maison auprès de Lui au Paradis et la délivrance de Pharaon et de ses actes. Puis le texte présente Maryam et sa foi.",
+  "عِندَكَ",
+  "auprès de Toi",
+  "Dans sa prière, « auprès de Toi » précède la maison demandée. La proximité qu’elle recherche donne tout son sens à cette demeure.",
+  "Après les épouses de deux prophètes, voici une croyante dans la maison de Pharaon. Maryam est ensuite donnée en exemple pour sa fidélité aux paroles de son Seigneur.",
+  "Quelle conviction puis-je préserver même lorsque mon entourage pense autrement ?",
+  "Choisis un acte discret et fidèle à cette conviction."
+ ]
+];
+const duos=[
+ [
+  0,
+  1,
+  "Le feu et l’éclair",
+  "Le feu éclaire une fois, puis la lumière disparaît. L’éclair revient, mais les pas restent hésitants. Deux images de l’hypocrisie, l’une centrée sur la perte de la lumière, l’autre sur une marche interrompue."
+ ],
+ [
+  5,
+  6,
+  "Une pluie, deux sols",
+  "Une même averse, وَابِلٌ, frappe le rocher et le jardin. Elle enlève la terre du premier et double les fruits du second. Deux dons peuvent se ressembler alors que leur intention diffère."
+ ],
+ [
+  13,
+  14,
+  "Deux paroles, deux arbres",
+  "Pour comprendre une parole, regarde ce qu’elle devient. L’une s’enracine et nourrit encore. L’autre est déjà arrachée."
+ ],
+ [
+  22,
+  23,
+  "Voir ce qui n’est pas là",
+  "Dans le désert, l’homme voit une eau qui n’existe pas. En mer, il ne voit presque plus sa propre main. L’illusion et l’obscurité égarent de deux manières."
+ ],
+ [
+  30,
+  31,
+  "La foi sous le même toit",
+  "Être l’épouse d’un prophète ne suffit pas à croire. Être l’épouse de Pharaon n’empêche pas de choisir la foi."
+ ],
+ [
+  2,
+  20,
+  "Le moustique et la mouche",
+  "Le moustique révèle comment on reçoit une leçon. La mouche révèle l’impuissance de ceux qu’on invoque en dehors d’Allah."
+ ],
+ [
+  4,
+  26,
+  "Du grain à la communauté",
+  "Dans Al-Baqara, une graine multiplie ses fruits. Dans Al-Fath, de jeunes pousses renforcent une plante. L’une fait voir la récompense du don, l’autre la croissance d’une communauté."
+ ],
+ [
+  7,
+  18,
+  "Quand le jardin disparaît",
+  "Le premier jardin est perdu au moment du plus grand besoin. Le second disparaît quand son propriétaire le croit indestructible. L’un fait ressentir la perte, l’autre interroge la fierté."
+ ],
+ [
+  8,
+  12,
+  "Deux vents, deux pertes",
+  "Un vent détruit la récolte attendue. Un autre disperse les cendres. Deux façons de faire sentir ce que signifie ne plus pouvoir tirer profit de ses actes."
+ ],
+ [
+  3,
+  29,
+  "Entendre, porter, comprendre",
+  "Le troupeau perçoit le son. L’âne porte les livres. La première image interroge notre écoute, la seconde ce que nous faisons du savoir reçu."
+ ],
+ [
+  10,
+  27,
+  "La saison de la réussite",
+  "Une récolte disparaît soudain. Une autre jaunit lentement. La fragilité de la vie se révèle parfois en une nuit, parfois au fil d’une saison."
+ ],
+ [
+  11,
+  19,
+  "Ce que l’eau laisse derrière elle",
+  "Le torrent emporte l’écume et laisse ce qui est utile. La pluie fait verdir une végétation que le vent dispersera. Les deux passages invitent à discerner ce qui demeure."
+ ],
+ [
+  15,
+  16,
+  "Avoir les moyens d’agir",
+  "Le premier exemple fait voir la capacité de donner. Le suivant y ajoute la parole qui appelle à la justice et la conduite qui lui correspond."
+ ],
+ [
+  24,
+  28,
+  "Le refuge qui fait défaut",
+  "La maison de l’araignée offre un abri fragile. Le diable abandonne celui qu’il a poussé à agir. Dans les deux cas, on découvre trop tard la faiblesse du soutien choisi."
+ ],
+ [
+  9,
+  25,
+  "Ce qui commande mes choix",
+  "L’un suit son désir sans trouver de repos. L’autre dépend de maîtres qui se disputent. Ces images invitent à examiner les forces auxquelles on obéit."
+ ],
+ [
+  17,
+  21,
+  "Deux images qui enveloppent",
+  "La peur enveloppe une ville comme un vêtement. Le verre entoure la lampe et en révèle l’éclat. D’un passage à l’autre, une réalité intérieure devient presque visible."
+ ]
+];
+const g=document.getElementById("galerie");
+const id=i=>fiches[i][0]+"-"+fiches[i][1];
+const ref=i=>{const [s,a,b]=fiches[i];return s+":"+a+(b===a?"":"–"+b)};
+const nom=i=>SOURATES[fiches[i][0]-1].fr;
+const mot=i=>'<bdi lang="ar" dir="rtl">'+fiches[i][6]+'</bdi>';
+const paire=i=>duos.find(([a,b])=>a===i||b===i);
+const retour=document.getElementById("retourLecture");
+if(location.search==="?lecture" && document.referrer.startsWith(new URL("sourates/",location.href).href)){
+ retour.hidden=false;retour.onclick=()=>history.back();
+}
+let index=-1,step=0,comparaison=false,touch;
+function aller(i,n=0,compare=false){
+ index=i;step=n;comparaison=compare;touch=null;
+ history.replaceState(null,"",location.pathname+location.search+(i<0?"":"#"+id(i)));
+ afficher();
+ g.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function tuile(i){
+ const r=fiches[i];
+ return '<button class="paire" data-i="'+i+'"><span>'+r[4]+'<small>'+nom(i)+' · '+ref(i)+'</small></span>'+mot(i)+'</button>';
+}
+function lire(i){return '<button class="lire" data-lire="'+i+'">Lire '+nom(i)+' · '+ref(i)+' ›</button>'}
+function catalogue(){
+ g.innerHTML='<div class="cadre"><small>32 passages · 16 rapprochements</small><h2>Les paraboles du Coran</h2><div class="orn"><bdi lang="ar">أمثال القرآن</bdi></div><p>Que devient la lumière quand le feu s’éteint ? Et quand elle revient par éclairs ?</p><div class="boutons"><button class="prime" data-i="0">Découvrir le feu et l’orage ›</button></div></div><h2>Choisis une image</h2><input type="search" aria-label="Chercher une parabole" placeholder="Une image, une sourate, un verset…"><div class="sommaire"></div>';
+ const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u06d6-\u06edـ]/g,'');
+ const liste=g.querySelector('.sommaire'),champ=g.querySelector('input');
+ champ.oninput=()=>{
+ const q=norm(champ.value.trim());
+ liste.innerHTML=fiches.map((r,i)=>norm([nom(i),ref(i),...r.slice(4,10),paire(i)[2]].join(' ')).includes(q)?tuile(i):'').join('')||'<p>Aucun passage trouvé.</p>';
+ };champ.oninput();
+}
+function afficher(){
+ if(index<0)return catalogue();
+ const [s,a,b,v,titre,scene,ar,sens,detail,lecon,question,acte]=fiches[index];
+ const [u,w,theme,echo]=paire(index),autre=u===index?w:u;
+ const haut='<div class="fleche"><button data-liste>‹ Paraboles</button><small>'+nom(index)+' · '+ref(index)+'</small></div>';
+ if(comparaison){
+ g.innerHTML=haut+'<article class="cadre"><small>En regard</small><h2>'+theme+'</h2>'+tuile(u)+tuile(w)+'<p>'+echo+'</p>'+lire(u)+lire(w)+'</article><div class="boutons"><button data-revenir>‹ Retour</button><button class="prime" data-i="'+autre+'">Explorer l’autre image ›</button></div>';return;
+ }
+ const cartes=[
+ '<h2>'+titre+'</h2><p>'+scene+'</p><button class="mot" data-move="1">'+mot(index)+'<span>Découvrir ce mot ›</span></button>',
+ '<div class="orn">'+mot(index)+'</div><h2>'+sens+'</h2><small>Verset '+s+':'+v+'</small><p>'+detail+'</p>',
+ '<h2>'+titre+'</h2><p>'+lecon+'</p>'+(index===1?'<p><a class="ref" href="https://quran.com/2%3A20/tafsirs/ar-tafsir-ibn-kathir" target="_blank" rel="noopener">Tafsîr d’Ibn Kathîr · 2:19–20 (arabe)</a></p>':'')+'<button class="comparer" data-duo>En regard · '+theme+' ›</button>',
+ '<h2>'+question+'</h2><p class="piste">'+acte+'</p><button class="comparer" data-duo>En regard · '+theme+' ›</button>'
+ ];
+ g.innerHTML=haut+'<article class="cadre" aria-live="polite"><div class="fil">'+cartes.map((_,k)=>'<i class="'+(k<=step?'on':'')+'"></i>').join('')+'</div><small>'+['Imagine la scène','Le détail à observer','Le sens de l’image','Dans ma vie'][step]+' · '+(step+1)+'/4</small>'+cartes[step]+'</article>'+
+ (step?'<div class="boutons"><button data-move="-1">‹ Retour</button>'+(step===3?'<button class="prime" data-i="'+autre+'">L’autre parabole ›</button>':'<button class="prime" data-move="1">'+(step===1?'Comprendre l’image':'Et moi ?')+' ›</button>')+'</div>':'')+
+ lire(index)+'<p class="gris">Les cartes proposent une explication et une réflexion personnelle. Le bouton de lecture ouvre les versets en entier.</p>';
+}
+function avancer(n){if(index>=0 && !comparaison && step+n>=0 && step+n<4)aller(index,step+n)}
+g.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('lire' in d){
+ const [s,a,z]=fiches[+d.lire];
+ CarteCadre.plein({items:Array.from({length:z-a+1},(_,j)=>({s,v:a+j})),apres:()=>b.focus({preventScroll:true})});
+ }else if('move' in d)avancer(+d.move);
+ else if('liste' in d)aller(-1);
+ else if('i' in d)aller(+d.i);
+ else aller(index,step,'duo' in d);
+};
+g.addEventListener('touchstart',e=>{touch=index>=0&&!comparaison&&e.touches.length===1?e.touches[0]:null},{passive:true});
+g.ontouchcancel=()=>touch=null;
+g.addEventListener('touchend',e=>{
+ if(!touch)return;
+ const p=e.changedTouches[0],dx=p.clientX-touch.clientX,dy=p.clientY-touch.clientY;touch=null;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){if(e.cancelable)e.preventDefault();avancer(dx>0?1:-1)}
+},{passive:false});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.matches('input,textarea'))return;
+ if(e.key==='ArrowLeft')avancer(1);
+ if(e.key==='ArrowRight')avancer(-1);
+ if(e.key==='Escape'&&index>=0)aller(comparaison?index:-1,step);
+});
+function ouvrir(){index=fiches.findIndex((_,i)=>location.hash==='#'+id(i));step=0;comparaison=false;afficher()}
+addEventListener("hashchange",ouvrir);ouvrir();
+})();
+</script></body></html>
