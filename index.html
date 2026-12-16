@@ -8,7 +8,7 @@
 <script src="assets/carte-sourate.js"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
-<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script><script src="assets/fiches-etude.js"></script>
+<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script><script src="assets/fiches-etude.js?v=fil-114"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
@@ -513,12 +513,12 @@ function ficheFatiha(){
  const range=(a,b)=>a===b?duo("Verset "+a,"الآية "+a):duo("Versets "+a+"–"+b,"الآيات "+a+"–"+b);
  return `<div class="fa-study">
  <div class="fa-tabs" role="group">${tabs.map((t,i)=>`<button type="button" data-fa-tab="${i}" aria-pressed="${i===1}">${t}</button>`).join("")}</div>
- <section hidden data-fa-panel="0">
+ <section hidden data-fa-panel="0">${self.filSourate?.(1) || `
  <strong>${duo("Al-Fatiha, l’ouverture du Coran","الفاتحة، فاتحة القرآن")}</strong>
  <p>${duo("Comment passe-t-on de la louange à une demande de guidée ?","كيف ننتقل من الثناء إلى طلب الهداية؟")}</p>
  <p>${duo("Aux versets 1 à 4, nous parlons d’Allah. Au verset 5, nous nous adressons directement à Lui. Écoute le mot <bdi lang='ar'>إِيَّاكَ</bdi> (« Toi seul »), répété deux fois.","في الآيات ١ إلى ٤ نثني على الله، وفي الآية ٥ نخاطبه مباشرة. لاحظ تكرار «إيّاك» مرتين.")}</p>
  <p>${duo("Quelle aide demandons-nous ensuite ? Les versets 6 et 7 donnent la réponse. Nous demandons à Allah de nous guider sur le chemin de ceux qu’Il a comblés de bienfaits.","فما العون الذي نطلبه؟ في الآيتين ٦ و٧ نسأل الله الهداية إلى صراط الذين أنعم عليهم.")}</p>
- <div class="fa-key">${duo("Pour retenir l’ordre<br>Nous Te louons → Nous T’adorons et sollicitons Ton aide → Guide-nous","لتذكّر الترتيب<br>نحمدك ← نعبدك ونستعين بك ← اهدنا")}</div></section>
+ <div class="fa-key">${duo("Pour retenir l’ordre<br>Nous Te louons → Nous T’adorons et sollicitons Ton aide → Guide-nous","لتذكّر الترتيب<br>نحمدك ← نعبدك ونستعين بك ← اهدنا")}</div>`}</section>
  <section data-fa-panel="1">${parts.map(([a,b],i)=>{
  let read=0;for(let v=a;v<=b;v++)if(lecture.lu(1,v))read++;
  return `<button class="fa-part" data-fa-read="${a}"><small>${range(a,b)} · ${read===b-a+1?"♥":"♡"} <bdi>${read}/${b-a+1}</bdi></small><strong>${items[i][0]}</strong>${items[i][1]}</button>`
