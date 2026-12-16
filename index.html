@@ -231,27 +231,39 @@ html[data-langue=ar] #tableau #khatm .arx{display:inline}
 #khatm .anneau{width:22px;height:22px}
 #khatm .compteur-juz{white-space:nowrap}
 
-.fs .fa-study .plan-etude{display:block;list-style:decimal;padding-inline-start:24px}
-.fs .fa-study .plan-etude li{margin:8px 0}
-.fs .fa-study .fa-review{display:block;color:var(--red);min-height:44px;text-decoration:underline}
-.fa-study .repere-ar{font:20px/1.9 Amiri,serif}
-.fa-study .fa-tabs button{min-width:0;overflow-wrap:anywhere}
-.fa-study{margin-top:14px;cursor:auto;line-height:1.55;text-align:start;color:var(--ink)}
-.fa-study [hidden],.fa-ar,html[data-langue=ar] .fa-fr{display:none!important}
+.fa-ar,html[data-langue=ar] .fa-fr{display:none!important}
 html[data-langue=ar] .fa-ar{display:inline!important}
-.fa-study .fa-tabs button:nth-child(2){flex:1.48}
-.fa-study .fa-lesson p{margin:8px 0 0;line-height:1.55}
-.fa-study .fa-lesson .fa-review{min-height:44px;color:var(--red);text-decoration:underline}
-.fa-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.fa-study button{background:none;color:inherit;font:inherit;border:0;padding:0}
-.fa-tabs button{flex:1;min-height:44px;font:600 clamp(11px,3.4vw,14px) system-ui;border-bottom:3px solid transparent}
-.fa-tabs button[aria-pressed=true]{color:var(--red);border-color:currentColor}
-.fa-study strong,.fa-study small{display:block;margin-bottom:4px}
-.fa-study small{color:var(--red)}
-.fa-study .fa-part,.fa-study details,.fa-key{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;text-align:start;font-size:14px}
-.fa-study summary{cursor:pointer;font-weight:600}
-.fa-study details[open] summary{margin-bottom:10px}
-.fa-key,.fa-study button.fa-part:hover{border-color:var(--red)}
+.fs .study-menu{display:grid;gap:7px;margin-top:12px}
+.fs .study-menu button{display:flex;align-items:center;text-align:start;gap:12px;width:100%;padding:10px 14px;min-height:46px;background:var(--card);border:1px solid var(--line);border-radius:13px;color:var(--ink);font:600 15px/1.4 system-ui}
+.study-menu svg{width:20px;height:20px;flex:none;color:var(--red)}
+.study-menu button::after{content:"›";margin-inline-start:auto;color:var(--red);font:22px/1 system-ui}
+.study-menu[dir=rtl] button::after{content:"‹"}
+.fs .study-menu button:hover{border-color:var(--red)}
+html:has(#study-reader[open]){overflow:hidden}
+#study-reader{box-sizing:border-box;margin:auto;width:min(100%,610px);height:min(94vh,820px);height:min(94dvh,820px);max-width:none;max-height:none;padding:16px;border:1px solid var(--line);border-radius:24px;color:var(--ink);background:var(--bg);overflow:hidden;text-align:start}
+#study-reader[open]{display:grid;grid-template-rows:auto 3px minmax(0,1fr) auto;gap:14px}
+#study-reader::backdrop{background:#0009}
+#study-reader button{font:600 15px system-ui;color:inherit;background:transparent;border:1px solid var(--line);border-radius:14px;padding:9px 14px;min-height:46px;cursor:pointer}
+#study-reader .study-top,#study-reader .study-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 15px system-ui}
+#study-reader .study-top small{display:block;font-weight:500;margin-bottom:3px;color:var(--mut)}
+#study-reader .study-close{width:46px;padding:0;font-size:24px;line-height:1;border-radius:50%}
+#study-reader .study-track{background:var(--line);border-radius:4px}
+#study-reader .study-track i{display:block;background:var(--red);height:3px;border-radius:4px}
+#study-reader .study-card{overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:clamp(16px,5vw,34px);font-size:clamp(17px,2.2vw,20px);line-height:1.65;overflow-wrap:anywhere;display:flex;flex-direction:column}
+#study-reader .study-content{margin-block:auto;flex:none}
+#study-reader .study-content p{margin:.8em 0}
+#study-reader .study-content strong,#study-reader .study-content h2{display:block;margin:0 0 .65em;font-size:1.18em;line-height:1.42;color:var(--ink)}
+#study-reader .study-content small{display:block;color:var(--red);font:600 14px/1.6 system-ui;margin-bottom:12px}
+#study-reader .study-content button{display:block;width:100%;margin-top:18px;color:var(--red);border-color:currentColor;line-height:1.55}
+#study-reader .study-content [lang=ar],#study-reader .repere-ar{font:22px/1.7 Amiri,serif}
+#study-reader .study-content summary{cursor:pointer;font-weight:600}
+#study-reader .study-content details:not([open]) summary::after{content:attr(data-hint);display:block;margin-top:24px;color:var(--red);font:600 15px system-ui}
+#study-reader .study-nav button{flex:1;min-width:0;padding-inline:4px}
+#study-reader .study-nav button:last-child{background:var(--red);color:var(--card);border-color:var(--red)}
+#study-reader button:disabled{opacity:.4;cursor:default}
+#study-reader output{min-width:58px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:620px),(max-height:540px){#study-reader{height:100vh;height:100dvh;width:100%;border:0;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}#study-reader[open]{gap:10px}}
+@media(prefers-reduced-motion:no-preference){#study-reader .study-content{animation:study-in .18s ease-out}@keyframes study-in{from{opacity:.3;transform:translateY(6px)}}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <header class="entete-accueil">
@@ -530,27 +542,132 @@ function ficheFatiha(){
  ${items.map(([title,desc,q],i)=>`<details><summary>${q}</summary><small>${range(...parts[i])}</small><strong>${title}</strong>${desc}</details>`).join("")}
  <details><summary>${duo("Dans quel ordre viennent les trois parties ?","ما ترتيب المقاطع الثلاثة؟")}</summary>${items.map(([t],i)=>`<p>${i+1}. ${t}</p>`).join("")}</details></section></div>`;
 }
+function etudeLibelles(){
+ return document.documentElement.dataset.langue==="ar"?["افهم","الدروس المستفادة","تذكّر"]:["Comprendre","Enseignements","Mémoriser"];
+}
+function menuEtude(){
+ const icons=["M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4","M6 4h12a1 1 0 0 1 1 1v16l-7-5-7 5V5a1 1 0 0 1 1-1Z"];
+ return '<div class="study-menu" dir="'+(document.documentElement.dataset.langue==="ar"?"rtl":"ltr")+'">'+etudeLibelles().map((t,i)=>`<button type="button" data-study="${i}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[i]}"/></svg>${t}</button>`).join("")+'</div>';
+}
+// Réutiliser les fiches bilingues sans déployer leurs panneaux dans la liste.
+function cartesEtude(n,mode,ar){
+ const source=document.createElement("template");
+ source.innerHTML=n===1?ficheFatiha():self.ficheEtude(n);
+ const panel=source.content.querySelector('[data-fa-panel="'+mode+'"]');
+ const cartes=[];
+ const boite=()=>document.createElement("div");
+ const ajouter=(...noeuds)=>{const bloc=boite();bloc.append(...noeuds);cartes.push(bloc)};
+ if(mode===1){
+   for(const lecon of panel.querySelectorAll(".fa-lesson")){
+     const groupe=lecon.closest("details");
+     if(groupe){
+       const titre=groupe.querySelector("summary").cloneNode(true);
+       titre.querySelector("small")?.remove();
+       const rubrique=document.createElement("small");
+       rubrique.textContent=titre.textContent;
+       ajouter(rubrique,lecon);
+     }else ajouter(lecon);
+   }
+ }else if(mode===0){
+   const racine=panel.children.length===1?panel.firstElementChild:panel;
+   let intro=boite();
+   const vider=()=>{if(intro.textContent.trim())cartes.push(intro);intro=boite()};
+   for(const el of [...racine.children]){
+     if(el.matches("small"))continue;
+     if(el.matches(".fa-key")){vider();ajouter(el)}
+     else if(el.matches("details")){
+       vider();
+       const resume=el.querySelector("summary"),titre=document.createElement("h2");
+       titre.append(...resume.childNodes);resume.remove();
+       ajouter(titre,...el.childNodes);
+     }else{
+       if(intro.textContent.length>330&&el.matches("p"))vider();
+       intro.append(el);
+     }
+   }
+   vider();
+ }else{
+   for(const el of [...panel.children]){
+     if(el.matches("button.fa-part")){
+       const lire=document.createElement("button");
+       lire.type="button";lire.dataset.faRead=el.dataset.faRead;
+       lire.textContent=ar?"اقرأ المقطع":"Lire le passage";
+       ajouter(...el.childNodes,lire);
+     }else if(el.matches("details")){
+       el.querySelector("summary").dataset.hint=ar?"اضغط لإظهار الإجابة":"Toucher pour voir la réponse";
+       ajouter(el);
+     }else if(el.matches(".fa-key"))ajouter(el);
+   }
+ }
+ return cartes;
+}
+function ouvrirEtude(n,mode){
+ const ar=document.documentElement.dataset.langue==="ar";
+ const tr=(f,a)=>ar?a:f;
+ const cartes=cartesEtude(n,mode,ar);
+ if(!cartes.length)return;
+ const d=document.createElement("dialog");
+ d.id="study-reader";d.lang=tr("fr","ar");d.dir=tr("ltr","rtl");
+ d.setAttribute("aria-labelledby","study-label");
+ d.innerHTML=`<div class="study-top"><div id="study-label"><small></small><b></b></div><button class="study-close" type="button" aria-label="${tr("Fermer","إغلاق")}">×</button></div>
+ <div class="study-track"><i></i></div>
+ <div class="study-card" tabindex="0"></div>
+ <div class="study-nav"><button type="button">${tr("Précédent","السابق")}</button><output dir="ltr" aria-live="polite"></output><button type="button"></button></div>`;
+ const q=s=>d.querySelector(s),zone=q(".study-card"),[avant,suite]=d.querySelectorAll(".study-nav button");
+ q("#study-label small").textContent=n+" · "+(ar?DISPO[n].ar:DISPO[n].fr);
+ q("#study-label b").textContent=etudeLibelles()[mode];
+ const fermer=()=>d.close();
+ q(".study-close").onclick=fermer;
+ d.addEventListener("close",()=>d.remove(),{once:true});
+ let position=0;
+ function afficher(i){
+   if(i<0||i>=cartes.length)return;
+   position=i;
+   const bloc=cartes[i];bloc.className="study-content";
+   zone.replaceChildren(bloc);zone.scrollTop=0;
+   avant.disabled=i===0;
+   suite.textContent=i===cartes.length-1?tr("Terminer","إنهاء"):tr("Suivant","التالي");
+   q("output").textContent=(i+1)+" / "+cartes.length;
+   q(".study-track i").style.width=((i+1)*100/cartes.length)+"%";
+ }
+ avant.onclick=()=>afficher(position-1);
+ suite.onclick=()=>position===cartes.length-1?fermer():afficher(position+1);
+ zone.onclick=e=>{
+   const lire=e.target.closest("[data-fa-read]");
+   if(lire){fermer();entrer(n,Number(lire.dataset.faRead))}
+ };
+ d.onkeydown=e=>{
+   e.stopPropagation();
+   if(["ArrowLeft","ArrowRight"].includes(e.key)){
+     e.preventDefault();afficher(position+(e.key==="ArrowLeft"?1:-1));
+   }
+ };
+ let debut=null;
+ zone.addEventListener("touchstart",e=>{debut=e.touches.length===1?e.touches[0]:null},{passive:true});
+ zone.addEventListener("touchcancel",()=>debut=null);
+ zone.addEventListener("touchend",e=>{
+   if(!debut)return;
+   const fin=e.changedTouches[0],dx=fin.clientX-debut.clientX,dy=fin.clientY-debut.clientY;
+   debut=null;
+   if(Math.abs(dx)<55||Math.abs(dy)>.55*Math.abs(dx))return;
+   if(e.cancelable)e.preventDefault();
+   afficher(position+(dx>0?1:-1));
+ },{passive:false});
+ afficher(0);document.body.append(d);d.showModal();
+}
 const ficheS=n=>{const d=DISPO[n];
  let pos="";try{const q=lecture.position(n,1);pos=`Commence dans le Juz’ ${q.j} · Ḥizb ${q.h}`}catch(e){}
  let h=pos?`<div class="fiche"><span>${pos}</span></div>`:"";
  const etat=etatLecture(n),dernierVerset=lecture.verset(n);
  const r=etat.premier && dernierVerset<etat.nb?dernierVerset:etat.premier;
- h+=`<div class="acts"><button class="lire" data-v="1">${etat.premier?"Lire depuis le verset 1":"Relire la sourate"} ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div>${n===1?ficheFatiha():(self.ficheEtude?.(n)||"")}<p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
+ h+=`<div class="acts"><button class="lire" data-v="1">${etat.premier?"Lire depuis le verset 1":"Relire la sourate"} ›</button>${r>1?`<button class="lire alt" data-v="${r}">Reprendre au verset ${r} ›</button>`:""}</div>${menuEtude()}<p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
  return h};
 const entrer=(n,v)=>{const d=DISPO[n];lecture.ouvrir(n,v,d.page+(n===1?"#lire":""))};
 let tTap=null,nTap=0;
 document.getElementById("parts").addEventListener("click",e=>{
  const st=e.target.closest("[data-fs]");if(st){e.preventDefault();e.stopPropagation();const n=+st.dataset.fs;let L=favS();const on=!L.includes(n);L=on?[...L,n]:L.filter(x=>x!==n);try{localStorage.setItem("sourates-fav",JSON.stringify(L))}catch(_){}st.classList.toggle("on",on);st.setAttribute("aria-pressed",on);return}
- const study=e.target.closest(".fa-study");
- if(study){
-   const tab=e.target.closest("[data-fa-tab]"),read=e.target.closest("[data-fa-read]");
-   if(tab){
-     study.querySelectorAll("[data-fa-tab]").forEach(b=>b.setAttribute("aria-pressed",b===tab));
-     study.querySelectorAll("[data-fa-panel]").forEach(p=>p.hidden=p.dataset.faPanel!==tab.dataset.faTab);
-   }
-   if(read)entrer(+study.closest("li[data-n]").dataset.n,+read.dataset.faRead);
-   return;
- }
+ const choix=e.target.closest("[data-study]");
+ if(choix){e.preventDefault();ouvrirEtude(+choix.closest("li[data-n]").dataset.n,+choix.dataset.study);return}
  const lb=e.target.closest(".fs .lire");if(lb){e.preventDefault();entrer(+lb.closest("li[data-n]").dataset.n,+lb.dataset.v);return}
  const fs=e.target.closest(".fs");if(fs&&!e.target.closest("button,a,summary")){const li=fs.closest("li[data-n]");fs.hidden=true;li.classList.remove("ouv");li.querySelector("a.s").setAttribute("aria-expanded","false");return}
  const a=e.target.closest("a.s");if(!a)return;e.preventDefault();
