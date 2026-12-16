@@ -882,6 +882,7 @@
       ["Activité", "activite.html", "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 17v-2m4 2v-4m4 4v-1"],
       ["Favoris", "favoris.html", null, "المفضلة"],
       ["Noms d’Allah", "noms-allah.html", null, "أسماء الله الحسنى"],
+      ["Prophètes", "prophetes.html", "M12 2l3 4 5 1-1 5 1 5-5 1-3 4-3-4-5-1 1-5-1-5 5-1zM12 8l3 4-3 4-3-4z","الأنبياء"],
       ["Thèmes", "themes.html", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","المواضيع"],
       ["Annonces", "annonces.html", "M3 9h5l12-5v15L8 14H3zM8 9v5m-3 0 2 6h4l-2-5","بشارة ونذارة"],
       ["Sîra", "sira.html", "M5 6h14v12H5zM5 6a2 2 0 0 1 0-4h14a2 2 0 0 1 0 4M5 18a2 2 0 0 0 0 4h14a2 2 0 0 0 0-4M9 10h6m-6 4h4","السيرة"],
@@ -901,7 +902,7 @@
       if (dessin) el.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + dessin + '"/></svg>';
       else if (chemin === "favoris.html") el.innerHTML = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>';
       else el.innerHTML = '<span class="ic-allah" lang="ar" dir="rtl" aria-hidden="true">الله</span>';
-      const court = {"./":"Sourates","vocabulaire.html":"Mots","activite.html":"Activité","favoris.html":"Favoris","noms-allah.html":"Allah","themes.html":"Thèmes","annonces.html":"Annonces","sira.html":"Sîra","tesbih.html":"Tesbih","vie.html":"Ma vie","khatm.html":"Khatm"}[chemin];
+      const court = {"./":"Sourates","vocabulaire.html":"Mots","activite.html":"Activité","favoris.html":"Favoris","noms-allah.html":"Allah","prophetes.html":"Prophètes","themes.html":"Thèmes","annonces.html":"Annonces","sira.html":"Sîra","tesbih.html":"Tesbih","vie.html":"Ma vie","khatm.html":"Khatm"}[chemin];
       const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = court; el.append(lib);
       el.href = new URL(chemin, racine).href;
       if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
