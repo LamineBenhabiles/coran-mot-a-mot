@@ -943,49 +943,49 @@ const filsConducteurs = {
   [6,"La première demande est la guidée","Nous demandons le droit chemin. Le dernier verset précise ce chemin par l’exemple de ceux qu’Allah a comblés et par les voies à éviter.","طلب الهداية","نطلب الصراط المستقيم، ثم نعرفه بسبيل المنعم عليهم ونعرف ما نجتنبه بذكر المغضوب عليهم والضالين."]
  ],
  3: [
-  [1,"Comment garder le cœur ferme ?","Devant les versets du Livre, certains cherchent la discorde. D’autres demandent à Allah de préserver leurs cœurs. Cette confiance prend bientôt le visage d’une famille.","كيف يثبت القلب؟","أمام آيات الكتاب يطلب الراسخون الثبات، ثم نرى أثر الثقة في بيت عمران."],
-  [33,"Deux naissances dans la famille d’Imran","Auprès de Maryam, Zakariya retrouve l’espoir d’avoir un enfant. Après Yahya vient l’annonce d’Issa. La comparaison avec Adam prépare le dialogue sur sa création.","بشارتان في آل عمران","يدعو زكريا عند مريم فيبشّر بيحيى، ثم تبشّر مريم بعيسى ويأتي مثل آدم."],
-  [64,"D’Ibrahim à l’unité des croyants","L’appel à une parole commune rappelle la foi d’Ibrahim. Puis les croyants eux-mêmes sont invités à ne pas se diviser. Que devient cette unité sous pression ?","من إبراهيم إلى الاعتصام","بعد الدعوة إلى كلمة سواء يأتي نهي المؤمنين عن التفرق. فكيف يكون حالهم وقت الشدة؟"],
-  [121,"Badr et Ouhoud mettent la confiance à l’épreuve","Le souvenir du secours à Badr éclaire le revers d’Ouhoud. Repère au verset 152 la dispute et la désobéissance, puis au verset 159 le pardon et la consultation.","بدر وأحد","يُذكّرهم الله بنصر بدر، ثم يكشف أثر التنازع في أحد ويدعو إلى العفو والشورى."],
-  [176,"De la perte à la prière","La mort et les épreuves changent la mesure de la réussite. Comme au début, les croyants invoquent Allah. La dernière exhortation transforme la demande de fermeté en appel à tenir ensemble.","من الابتلاء إلى الدعاء","يعود الدعاء كما في المطلع، ويأتي في الختام أمر المؤمنين بالصبر والمصابرة."]
+  [1,"Devant le Livre, certains cherchent la discorde et d’autres prient","Certains s’attachent aux passages dont le sens prête à discussion pour semer la discorde. Ceux qui sont enracinés dans la connaissance reconnaissent que tout vient de leur Seigneur et Lui demandent de préserver leurs cœurs. Que devient cette confiance lorsqu’on attend un enfant depuis des années ?","بين ابتغاء الفتنة ودعاء الثبات","يتتبّع بعض الناس المتشابه من الكتاب ابتغاء الفتنة. أمّا الراسخون في العلم فيؤمنون بأن الكلّ من عند ربّهم ويسألونه الثبات. فكيف يظهر هذا اليقين عند من طال انتظاره للولد؟","Le cœur et le Livre","Que demander à Allah quand on craint de s’égarer ?","القلب والكتاب","بم ندعو الله إذا خشينا الزيغ؟"],
+  [33,"Zakariya reçoit l’annonce de Yahya, puis Maryam celle d’Issa","Chaque fois que Zakariya entre auprès de Maryam, il trouve chez elle de quoi se nourrir. Là, il demande un enfant à Allah et reçoit l’annonce de Yahya malgré son grand âge. À Maryam, qui n’a connu aucun homme, les anges annoncent Issa, dont la création est ensuite rapprochée de celle d’Adam.","بشارة زكريا بيحيى ومريم بعيسى","كلما دخل زكريا على مريم وجد عندها رزقًا. هنالك دعا ربّه أن يهب له ذرية فبشّرته الملائكة بيحيى على كبره. وبُشّرت مريم بعيسى ولم يمسسها بشر، ثم ضرب الله لخلقه مثل آدم.","Yahya et Issa","Quelle découverte pousse Zakariya à prier ?","يحيى وعيسى","ماذا وجد زكريا عند مريم قبل دعائه؟"],
+  [64,"Ibrahim et l’appel à ne pas se diviser","Alors que les gens du Livre discutent de l’appartenance d’Ibrahim, la sourate rappelle qu’il a vécu avant la Torah et l’Évangile. Les croyants sont à leur tour invités à se souvenir qu’Allah a fait d’anciens ennemis des frères. Cette fraternité va être éprouvée à Ouhoud.","إبراهيم والدعوة إلى عدم التفرّق","يجادل أهل الكتاب في إبراهيم، فتذكّرهم السورة أن التوراة والإنجيل أُنزلا من بعده. ثم تذكّر المؤمنين كيف ألّف الله بين قلوبهم فأصبحوا إخوانًا بعد عداوة. وسيُختبر هذا التآخي يوم أُحد.","La fraternité","Qui a réuni ceux qui étaient ennemis ?","الأخوّة","من ألّف بين قلوب الأعداء؟"],
+  [121,"De Badr à Ouhoud, quand la victoire échappe aux croyants","Allah rappelle le secours accordé à Badr alors que les croyants étaient peu nombreux. À Ouhoud, après un premier succès, certains se disputent et désobéissent en voyant ce qu’ils convoitaient. Après le revers, Allah demande au Prophète de leur pardonner et de continuer à les consulter.","من بدر إلى أُحد، حين تبدّل النصر","يذكّر الله المؤمنين بنصره في بدر وهم أذلّة. وفي أُحد تنازعوا وعصوا بعدما أراهم ما يحبّون. وبعد العثرة أمر الله نبيّه أن يعفو عنهم ويشاورهم في الأمر.","Badr et Ouhoud","Comment le Prophète doit-il traiter ceux qui ont failli ?","بدر وأُحد","كيف أُمر النبي أن يعامل من أخطأ؟"],
+  [176,"Après le revers, les croyants lèvent les yeux vers le ciel","Le succès apparent de ceux qui rejettent la foi pourrait décourager les croyants. En contemplant les cieux et la terre, ils se souviennent que rien de cela n’a été créé en vain et demandent pardon. Leur Seigneur leur répond qu’Il ne laissera perdre l’œuvre d’aucun d’entre eux, homme ou femme.","بعد الشدّة، تفكّر ودعاء","قد يحزن المؤمن لرؤية الذين يسارعون في الكفر وما ينالونه في الدنيا. ويتفكّر أولو الألباب في خلق السماوات والأرض فيدركون أن الله لم يخلق هذا باطلًا ويستغفرونه. فيجيبهم أنه لا يضيع عمل عامل منهم من ذكر أو أنثى.","La prière finale","Que promet Allah à ceux qui ont persévéré ?","دعاء الختام","بم أجاب الله دعاءهم؟"]
  ],
  4: [
-  [1,"La justice commence dans la famille","L’origine commune des êtres humains ouvre sur les biens des orphelins, l’héritage et le mariage. Qui protégera les droits de ceux qui dépendent des autres ?","العدل يبدأ في الأسرة","من النفس الواحدة إلى أموال اليتامى والميراث والزواج، كيف يُصان حق الضعيف؟"],
-  [29,"Du foyer aux responsabilités publiques","Les biens, les conflits familiaux et les voisins élargissent le cercle. Au verset 58, rendre les dépôts et juger avec justice deviennent des devoirs pour tous.","من البيت إلى الحكم","تتسع دائرة الحقوق إلى الجار، ثم يأتي الأمر بأداء الأمانات والعدل في الحكم."],
-  [71,"Quand la sécurité disparaît","Le sort des opprimés appelle à agir. Même en voyage ou en danger, la prière demeure. De retour aux conflits entre personnes, restera-t-on juste envers un adversaire ?","عند الخوف والسفر","يُذكر المستضعفون وتُحفظ الصلاة في الخوف. فهل نحفظ العدل عند الخصومة؟"],
-  [105,"Témoigner même contre les siens","La défense du traître et les difficultés entre époux préparent le verset 135. Le témoin doit rester juste même contre lui-même et ses proches. Cette exigence touche aussi la sincérité de la foi.","الشهادة على النفس","من النهي عن نصرة الخائن إلى حقوق النساء ثم القيام بالقسط ولو على النفس والأقربين."],
-  [153,"Des messagers à la dernière part d’héritage","Le rappel des alliances et de la mission d’Issa invite à accueillir la révélation. La dernière question ramène au foyer du début, avec la part des frères et sœurs dans une succession précise.","من الرسل إلى الميراث","بعد الميثاق وذكر عيسى والرسل تعود السورة إلى حقوق الإخوة في ميراث الكلالة."]
+  [1,"L’orphelin, la femme et les biens de la famille","La sourate rappelle que les êtres humains ont une origine commune. Elle interdit de s’approprier les biens des orphelins et reconnaît aux femmes comme aux hommes une part d’héritage. Qui veille aux intérêts de celui qui ne peut pas encore gérer ses biens ?","اليتيم والمرأة ومال الأسرة","تذكّر السورة الناس بأنهم خُلقوا من نفس واحدة. وتنهى عن أكل أموال اليتامى وتجعل للنساء وللرجال نصيبًا من الميراث. فمن يرعى حقّ من لا يستطيع بعد أن يدير ماله؟","L’orphelin","À quel moment lui rendre ses biens ?","اليتيم","متى نردّ إليه ماله؟"],
+  [29,"Du désaccord entre époux au jugement entre les gens","Lorsque les époux risquent de se séparer, un arbitre de chaque famille peut intervenir pour les réconcilier. La sourate élargit ensuite le regard aux voisins, aux voyageurs et aux personnes dans le besoin. Le verset 58 confie à tous une même responsabilité, celle de rendre les dépôts et de juger avec justice.","من الشقاق بين الزوجين إلى الحكم بين الناس","عند الخوف من الشقاق يُبعث حكم من أهل الزوج وحكم من أهل الزوجة للإصلاح. ويتّسع الحديث ليشمل الجار وابن السبيل والمسكين. ثم تأمر الآية ٥٨ بأداء الأمانات إلى أهلها والحكم بين الناس بالعدل.","Les deux arbitres","Qui peut aider les époux à se réconcilier ?","الحكمان","من يعين الزوجين على الإصلاح؟"],
+  [71,"Quand les opprimés demandent à sortir de leur cité","Des hommes, des femmes et des enfants appellent Allah au secours dans une cité dont les habitants les oppriment. La sourate interpelle ceux qui peuvent les défendre et met en garde contre les jugements précipités en temps de danger. Même dans la peur, les croyants gardent un lien avec Allah par la prière.","دعاء المستضعفين للخروج من قريتهم","يدعو رجال ونساء وولدان ربّهم أن يخرجهم من القرية الظالم أهلها. وتخاطب السورة من يستطيع نصرتهم وتحذّر من التسرّع في الحكم على الناس وقت الخطر. وحتى في الخوف تبقى الصلاة صلة بالله.","L’appel des opprimés","Qui risque d’être oublié quand chacun craint pour soi ?","المستضعفون","من قد ننسى حين نخاف على أنفسنا؟"],
+  [105,"Défendre un proche ou témoigner contre lui ?","Des personnes veulent faire défendre celui qui a trahi la confiance d’autrui. Allah avertit le Prophète de ne pas plaider en faveur des traîtres. Au verset 135, chaque croyant est appelé à témoigner avec justice, même contre lui-même, ses parents ou ses proches.","الدفاع عن القريب أم الشهادة عليه؟","يحاول فريق أن يدافع عن الخائن، فينهى الله نبيّه عن الخصومة للخائنين. وفي الآية ١٣٥ يُؤمر المؤمنون بالشهادة بالحق ولو على أنفسهم أو الوالدين والأقربين.","Le témoignage","Dirais-je la vérité si elle accusait un proche ?","الشهادة","هل أشهد بالحقّ على قريب؟"],
+  [153,"Les messagers, Issa et la dernière question d’héritage","Après les demandes de preuves adressées à Moussa, la sourate rappelle la mission des messagers et précise ce qu’il faut dire d’Issa, fils de Maryam. Puis une question très concrète ramène le lecteur au début de la sourate. Quand le défunt ne laisse ni parents ni enfants, quelle part revient à ses frères et sœurs ?","الرسل وعيسى والعودة إلى الميراث","بعد ذكر ما طُلب من موسى من الآيات، تبيّن السورة مهمّة الرسل ومكانة عيسى ابن مريم. ثم يعيدنا سؤال عملي إلى مطلع السورة. ما نصيب الإخوة والأخوات إن مات المرء كلالة؟","Le retour à l’héritage","Quel sujet relie le premier passage au dernier verset ?","العودة إلى الميراث","ما الذي يربط مطلع السورة بآخر آية؟"]
  ],
  5: [
-  [1,"Tenir parole jusque dans les gestes ordinaires","Le premier ordre porte sur les engagements. Des aliments aux ablutions, puis à la justice envers un adversaire, la fidélité se vérifie dans les actes. Comment les peuples précédents ont-ils tenu parole ?","الوفاء بالعقود","من الطعام والطهارة إلى العدل مع الخصم، ثم يأتي امتحان الميثاق عند الأمم السابقة."],
-  [12,"Moussa face au refus d’entrer","Après le rappel des alliances, la peur paralyse une partie du peuple de Moussa. Le récit des deux fils d’Adam pose ensuite une autre limite à respecter, celle de la vie humaine.","موسى ورفض الدخول","يكشف الخوف أثره في الوفاء بالميثاق، ثم تبرز حرمة النفس في قصة ابني آدم."],
-  [41,"Sur quoi fonder le jugement ?","Torah, Évangile et Coran sont évoqués à propos du jugement. Les choix d’alliance et les affirmations sur Issa mettent ensuite en jeu la fidélité au message reçu.","بماذا نحكم؟","يأتي ذكر التوراة والإنجيل والقرآن، ثم يُختبر الوفاء للوحي في المواقف والقول في عيسى."],
-  [87,"Ne pas inventer ses propres interdits","La nourriture revient avec les serments, la chasse et le témoignage. Après ces règles, une table demandée au ciel va réunir les deux thèmes du don et de l’engagement.","من الحلال إلى المائدة","تعود أحكام الطعام والأيمان والشهادة، ثم تجمع المائدة بين النعمة ومسؤولية الوفاء."],
-  [109,"La table d’Issa et la parole donnée","Les disciples demandent un signe qui rassure leurs cœurs. La responsabilité qui accompagne ce don prépare la question adressée à Issa sur son enseignement et la conclusion sur la sincérité.","المائدة وسؤال عيسى","يطلب الحواريون الطمأنينة، ثم يُسأل عيسى عما قال للناس ويظهر نفع الصدق."]
+  [1,"Tenir parole à table, dans la prière et devant un adversaire","Après l’ordre de respecter les engagements viennent les aliments permis et les ablutions avant la prière. L’épreuve devient plus difficile quand on éprouve de la haine pour un peuple. Même alors, Allah demande de rester juste.","الوفاء في الطعام والصلاة ومع الخصم","بعد الأمر بالوفاء بالعقود تأتي أحكام الطعام والوضوء للصلاة. ويشتدّ الاختبار حين نبغض قومًا. فحتى عندئذ يأمرنا الله بالعدل.","La parole donnée","Envers qui la justice risque-t-elle de nous coûter ?","الوفاء","مع من يصعب علينا العدل؟"],
+  [12,"Moussa appelle son peuple à entrer en Terre sainte","Moussa rappelle à son peuple les bienfaits d’Allah et lui demande d’entrer en Terre sainte. Malgré l’encouragement de deux hommes, les autres refusent par peur des habitants et disent à Moussa d’y aller avec son Seigneur. Après les quarante années d’errance annoncées, le récit des deux fils d’Adam montre où peut mener la jalousie.","موسى يدعو قومه إلى دخول الأرض المقدّسة","ذكّر موسى قومه بنعم الله ودعاهم إلى دخول الأرض المقدّسة. وشجّعهم رجلان لكنهم خافوا من الجبّارين وقالوا لموسى أن يذهب هو وربّه. وبعد الحكم بالتيه أربعين سنة نقرأ كيف حمل الحسد أحد ابني آدم على قتل أخيه.","Le refus devant Moussa","Pourquoi le peuple refuse-t-il d’entrer ?","رفض قوم موسى","لماذا رفضوا الدخول؟"],
+  [41,"La Torah, l’Évangile et le Coran devant la question du jugement","Certains acceptent un jugement seulement s’il leur convient. La sourate rappelle la guidance contenue dans la Torah et l’Évangile, puis demande au Prophète de juger selon ce qu’Allah lui a révélé. Que reste-t-il de l’engagement si chacun choisit la règle qui l’arrange ?","التوراة والإنجيل والقرآن والحكم بين الناس","لا يقبل بعض الناس من الحكم إلا ما يوافق أهواءهم. وتذكّر السورة بالهدى في التوراة والإنجيل ثم تأمر النبي بالحكم بما أنزل الله. فأين الوفاء إن اختار كلّ إنسان ما يوافق هواه؟","Le jugement","Qu’est-ce qui doit guider une décision ?","الحكم","بم نسترشد عند الحكم؟"],
+  [87,"Des serments à la chasse, respecter les limites fixées","Allah interdit aux croyants de s’interdire les bonnes choses qu’Il leur a permises. La sourate explique comment réparer un serment rompu puis aborde le vin, les jeux de hasard et la chasse en état de sacralisation. Quand le gibier est à portée de main, qui respecte encore la limite ?","من الأيمان إلى الصيد، حدود الله","ينهى الله المؤمنين عن تحريم طيّبات أحلّها لهم. ثم يبيّن كفّارة اليمين ويتناول الخمر والميسر والصيد في الإحرام. فمن يلتزم حين يكون الصيد في متناول يده؟","Le gibier à portée de main","Quelle limite faut-il respecter pendant la sacralisation ?","الصيد القريب","ما الذي يتجنّبه المحرم؟"],
+  [109,"Issa demande une table pour ses disciples","Les disciples souhaitent manger d’une table descendue du ciel pour que leurs cœurs soient rassurés. Issa invoque Allah, qui promet de la faire descendre et avertit ceux qui renieraient ensuite ce signe. Interrogé sur ce qu’il a enseigné, Issa rappelle qu’il a appelé à adorer Allah, son Seigneur et le leur.","عيسى يسأل ربّه المائدة للحواريين","أراد الحواريون أن يأكلوا من مائدة من السماء وتطمئنّ قلوبهم. فدعا عيسى ربّه ووعد الله بإنزالها وحذّر من الكفر بعدها. وحين يُسأل عيسى عمّا قال للناس يذكر أنه دعاهم إلى عبادة الله ربّه وربّهم.","La table d’Issa","Que change le fait d’avoir reçu le signe demandé ?","المائدة","ما مسؤولية من رأى الآية التي طلبها؟"]
  ],
  6: [
-  [1,"À qui appartient ce qui nous entoure ?","Des cieux à la feuille qui tombe, le regard passe de l’immensité au détail. Si Allah connaît et soutient tout cela, vers qui se tourner ? Ibrahim va poser la question devant les astres.","لمن ما في السماوات والأرض؟","من خلق السماوات إلى علمه بالورقة الساقطة، ثم ينظر إبراهيم في الأجرام التي تغيب."],
-  [74,"Ibrahim suit les astres jusqu’à leur disparition","Étoile, lune et soleil se couchent. Ibrahim se tourne vers leur Créateur. Après les prophètes, observe comment le grain qui germe et l’aube qui paraît ramènent à ce même Créateur.","إبراهيم وأفول الكواكب","يتوجه إبراهيم إلى الفاطر، ثم نرى آياته في فلق الحب والإصباح."],
-  [111,"Qui peut déclarer une chose interdite ?","Le refus des signes se retrouve à table. Certains répartissent arbitrairement les récoltes et interdisent des bêtes. Le verset 151 va opposer à ces inventions une liste de devoirs précis.","من يملك التحريم؟","يظهر أثر الإعراض في أنصبة الزرع والأنعام المحرّمة بغير علم. ثم يأتي بيان ما حرّم الله."],
-  [151,"Des commandements à une vie entière","Parents, vie humaine, orphelins et mesures justes dessinent le droit chemin. Au verset 162, la prière, les rites, la vie et la mort sont réunis dans un même engagement envers Allah.","من الوصايا إلى الحياة كلها","تجتمع حقوق الناس في الصراط المستقيم، ثم تُفرد الصلاة والنسك والحياة والموت لله."]
+  [1,"Des cieux à la feuille qui tombe","Allah a créé les cieux et la terre et connaît jusqu’à la feuille qui tombe. Quand le danger survient sur terre ou sur mer, les hommes L’appellent au secours. Pourquoi Lui donner des associés une fois le danger passé ?","من السماوات إلى الورقة الساقطة","خلق الله السماوات والأرض ويعلم كلّ ورقة تسقط. ويدعوه الناس في ظلمات البرّ والبحر. فلماذا يشركون به بعد أن ينجّيهم؟","La feuille et la mer","Qui invoque-t-on dans le danger ?","الورقة والبحر","من ندعو عند الخطر؟"],
+  [74,"Ibrahim voit disparaître l’astre, la lune et le soleil","Face à son peuple, Ibrahim observe successivement un astre, la lune et le soleil. Chacun disparaît et Ibrahim déclare qu’il se tourne vers Celui qui les a créés. Après avoir nommé d’autres prophètes, la sourate invite à reconnaître le même Créateur dans le grain qui germe.","إبراهيم وأفول الكوكب والقمر والشمس","يرى إبراهيم الكوكب ثم القمر ثم الشمس في حواره مع قومه. وكلّها تأفل فيعلن توجّهه إلى من فطر السماوات والأرض. وبعد ذكر الأنبياء تلفت السورة النظر إلى الله فالق الحبّ والنوى.","Les astres d’Ibrahim","Que remarque Ibrahim à trois reprises ?","أفول الأجرام","ماذا رأى إبراهيم ثلاث مرّات؟"],
+  [111,"Des récoltes partagées et des bêtes déclarées interdites","Certains réservent une part des récoltes et du bétail à leurs idoles. Ils interdisent aussi certaines bêtes à certaines personnes et attribuent ces règles à Allah. La sourate leur demande quelle preuve ils en ont, puis invite à écouter les véritables interdits.","قسمة الزروع وتحريم الأنعام","يجعل بعض الناس لشركائهم نصيبًا من الحرث والأنعام. ويمنعون بعض الأنعام عن فئات من الناس وينسبون ذلك إلى الله. فتطالبهم السورة بالدليل ثم تدعوهم إلى سماع ما حرّم الله حقًّا.","Les troupeaux","Sur quelle preuve reposent ces interdits ?","الأنعام","ما دليلهم على التحريم؟"],
+  [151,"Des droits des parents à une vie consacrée à Allah","Les versets 151 à 153 rassemblent des devoirs envers Allah, les parents, les enfants et les orphelins. Mesurer avec équité et parler avec justice, même à propos d’un proche, font partie du même chemin. La fin réunit la prière, la vie et la mort dans une seule déclaration de fidélité à Allah.","من حقّ الوالدين إلى حياة لله","تجمع الآيات ١٥١ إلى ١٥٣ حقّ الله وحقوق الوالدين والأولاد واليتامى. ومن هذا الصراط إيفاء الكيل والميزان والعدل في القول ولو كان القريب معنيًّا. وفي الختام تجتمع الصلاة والحياة والموت لله ربّ العالمين.","Les commandements","Comment la foi se traduit-elle dans une pesée ou une parole ?","الوصايا","كيف يظهر الإيمان في الميزان والكلام؟"]
  ],
  7: [
-  [1,"Adam, Iblis et le premier avertissement","Le refus d’Iblis et la faute d’Adam précèdent les appels aux enfants d’Adam. En entendant les dialogues du Paradis, du Feu et des hauteurs, regarde où conduisent les choix de chacun.","آدم وبنوه","من إباء إبليس وزلة آدم إلى نداء بنيه، ثم حوار أهل الجنة والنار والأعراف الذي يكشف العاقبة."],
-  [54,"Un même appel de Nouh à Chouayb","Comme la pluie fait apparaître ce que donne chaque sol, les récits révèlent des réponses différentes. Suis Nouh, Houd, Salih, Lout et Chouayb avant le récit plus long de Moussa.","من نوح إلى شعيب","بعد اختلاف الأرض في نباتها تتوالى مواقف أقوام نوح وهود وصالح ولوط وشعيب من رسلهم."],
-  [103,"Moussa devant Fir‘awn, puis devant son peuple","Les magiciens se prosternent, Fir‘awn persiste. Après la mer, l’épreuve change de camp. En l’absence de Moussa, son peuple se laisse séduire par le veau.","موسى أمام فرعون ثم قومه","يسجد السحرة ويصرّ فرعون. وبعد النجاة يُفتن قوم موسى بالعجل في غيابه."],
-  [157,"Du sabbat à notre propre engagement","Le récit de la cité éprouvée le jour du sabbat conduit au témoignage des descendants d’Adam. Le lecteur rejoint ainsi les premiers destinataires des appels du début.","من السبت إلى ميثاق بني آدم","بعد قرية السبت يأتي إشهاد بني آدم، فيعود الخطاب إلينا جميعًا."],
-  [189,"Comment écouter l’avertissement aujourd’hui ?","Le couple qui demande un enfant et les idoles impuissantes ramènent à la question du recours à Allah. La fin propose une réponse concrète à l’ouverture du Livre, écouter, se souvenir et se prosterner.","كيف نستقبل الذكر؟","بعد الدعاء وبيان عجز المعبودات يأتي الإنصات للقرآن والذكر والسجود."]
+  [1,"Iblis se justifie, Adam et son épouse reconnaissent leur faute","Iblis se croit supérieur à Adam et refuse de se prosterner. Trompés par lui, Adam et son épouse mangent de l’arbre puis demandent pardon. Après un avertissement à leurs descendants, les voix du Paradis, du Feu et des hauteurs d’Al-A‘râf font entendre les conséquences des choix humains.","إبليس يبرّر وآدم وزوجه يعترفان","رأى إبليس نفسه خيرًا من آدم فأبى السجود. وخدع آدم وزوجه فأكلا من الشجرة ثم طلبا المغفرة. وبعد تحذير بني آدم نسمع حوار أهل الجنة والنار وأصحاب الأعراف ونعرف عاقبة الاختيار.","Adam et Iblis","Qui se justifie et qui demande pardon ?","آدم وإبليس","من برّر ومن استغفر؟"],
+  [54,"De Nouh à Chouayb, le même appel dans des sociétés différentes","La pluie tombe et les terres ne donnent pas toutes les mêmes fruits. Les peuples de Nouh, Houd, Salih, Lout et Chouayb réagissent eux aussi aux avertissements reçus. Chez Chouayb, la fidélité à Allah se mesure jusque dans le poids des marchandises.","من نوح إلى شعيب، دعوة واحدة في أقوام مختلفين","ينزل المطر ويختلف ما تُخرجه الأرض. ثم نرى كيف استقبلت أقوام نوح وهود وصالح ولوط وشعيب إنذار رسلها. وفي قوم شعيب يظهر أثر الإيمان حتى في الكيل والميزان.","La pluie et les peuples","Que demande Chouayb aux commerçants ?","المطر والأقوام","ماذا طلب شعيب من أهل السوق؟"],
+  [103,"Les magiciens de Fir‘awn se prosternent, le peuple de Moussa adopte le veau","Devant le signe apporté par Moussa, les magiciens se prosternent malgré les menaces de Fir‘awn. Après la traversée de la mer, des membres du peuple de Moussa adorent un veau en son absence. Comment rester fidèle quand celui qui rappelle la parole d’Allah s’éloigne ?","سجود السحرة واتخاذ قوم موسى العجل","سجد السحرة لما رأوا آية موسى وثبتوا رغم تهديد فرعون. وبعد عبور البحر اتخذ قوم موسى العجل في غيابه. فكيف نثبت إذا غاب من يذكّرنا؟","Les magiciens et le veau","Qui croit malgré les menaces et qui s’égare après avoir été sauvé ?","السحرة والعجل","من آمن رغم التهديد ومن ضلّ بعد النجاة؟"],
+  [157,"Du village du sabbat à l’engagement des enfants d’Adam","Après l’appel à suivre le Messager, la sourate évoque un village où les poissons affluent le jour du sabbat. Certains enfreignent l’interdit et d’autres continuent de les avertir. Le récit s’élargit à tous les enfants d’Adam, appelés à témoigner qu’Allah est leur Seigneur.","من قرية السبت إلى ميثاق بني آدم","بعد الدعوة إلى اتباع الرسول نقرأ عن قرية تأتيها حيتانها يوم السبت. اعتدى بعض أهلها واستمرّ آخرون في نهيهم. ثم يتّسع الخطاب إلى بني آدم جميعًا حين أشهدهم الله على ربوبيّته.","Le village du sabbat","Pourquoi avertir encore ceux qui désobéissent ?","قرية السبت","لماذا استمرّ الواعظون في النصح؟"],
+  [189,"Quand le Coran est récité, écouter en silence","Des parents demandent à Allah un enfant sain, puis le texte dénonce les associés qu’on Lui attribue. Le lecteur est invité à chercher refuge auprès d’Allah et à écouter le Coran en silence. La sourate s’achève sur ceux qui se prosternent sans orgueil, rappel du premier refus d’Iblis.","حين يُقرأ القرآن فاستمعوا وأنصتوا","يدعو الزوجان الله أن يرزقهما ولدًا صالحًا ثم تنكر الآيات الشرك. وتدعونا إلى الاستعاذة بالله والإنصات للقرآن. وفي النهاية يسجد المقرّبون بلا استكبار فنتذكّر امتناع إبليس في البداية.","La prosternation finale","Quelle scène du début revient à la fin ?","سجود الختام","أيّ مشهد من المطلع يذكّرنا به الختام؟"]
  ],
  8: [
-  [1,"Pourquoi se disputer le butin de Badr ?","À la question du partage répond d’abord l’appel à la réconciliation. Le récit de Badr rappelle combien les croyants ont eu besoin du secours d’Allah.","لمن الأنفال؟","قبل القسمة يأتي إصلاح ذات البين، ثم تذكّر بدر بحاجتهم إلى عون الله."],
-  [20,"Du secours reçu à la responsabilité commune","Écouter, répondre et respecter les dépôts préparent le retour au partage au verset 41. La scène de la rencontre montre ensuite comment les disputes sapent le courage.","من النصر إلى المسؤولية","الاستجابة وحفظ الأمانة يسبقان حكم القسمة، ثم يظهر أثر التنازع في ذهاب القوة."],
-  [55,"Que devient la solidarité après la rencontre ?","Pactes, paix et captifs soulèvent la question des obligations envers autrui. La sourate qui demandait de se réconcilier se termine sur les liens entre émigrés et accueillants.","بعد اللقاء","من العهود والسلم والأسرى إلى النصرة بين المهاجرين والأنصار، فيعود معنى إصلاح العلاقات."]
+  [1,"Le butin de Badr et le souvenir de la détresse","Les croyants interrogent le Prophète sur le butin. Allah leur demande d’abord de se réconcilier et leur rappelle le moment où ils imploraient Son secours. Que devient leur dispute quand ils se rappellent à quel point ils étaient vulnérables ?","أنفال بدر وذكرى الاستغاثة","يسأل المؤمنون النبي عن الأنفال. فيأمرهم الله أوّلًا بإصلاح ذات بينهم ويذكّرهم حين استغاثوا به. كيف يبدو خلافهم حين يتذكّرون شدّة حاجتهم إليه؟","Le butin de Badr","Que demande Allah avant de préciser le partage ?","أنفال بدر","بم أمرهم الله قبل بيان القسمة؟"],
+  [20,"Écouter ensemble et ne pas se disputer","Certains disent avoir entendu sans prêter attention à l’appel du Messager. Les croyants sont invités à répondre à cet appel et à respecter les dépôts confiés, puis vient la règle du partage. Le récit revient à Badr pour montrer ce qu’une dispute peut faire perdre à tout un groupe.","الاستجابة وترك النزاع","يقول بعض الناس سمعنا وهم لا يسمعون. ويُدعى المؤمنون إلى الاستجابة وحفظ الأمانات ثم يأتي بيان قسمة الغنيمة. ويعود الحديث إلى بدر لبيان ما تفقده الجماعة حين تتنازع.","La dispute","Que risque de perdre une communauté divisée ?","التنازع","ماذا تخسر الجماعة إذا اختلفت؟"],
+  [55,"Les pactes, les captifs et l’accueil des émigrés","Comment répondre à ceux qui rompent leurs pactes ou qui proposent la paix ? Après avoir traité ces situations et le sort des captifs, la sourate rapproche ceux qui ont émigré et ceux qui les ont accueillis. Leur devoir d’entraide tient aussi compte des engagements pris envers d’autres peuples.","العهود والأسرى والمهاجرون والأنصار","كيف يُعامَل من ينقض العهد أو يميل إلى السلم؟ بعد ذلك وبيان شأن الأسرى تجمع السورة بين من هاجروا ومن آووا ونصروا. وتراعي في واجب النصرة المواثيق مع الأقوام الآخرين.","Les émigrés et leurs hôtes","Comment concilier entraide et respect des pactes ?","المهاجرون والأنصار","كيف نجمع بين النصرة والوفاء بالعهد؟"]
  ],
  9: [
-  [1,"Quels engagements restent à respecter ?","Les premiers versets distinguent les pactes rompus des engagements tenus. Le service de la Mosquée et le souvenir de Hounayn posent déjà la question des preuves de fidélité.","أي العهود تُحفظ؟","تمييز الوفاء من النقض ثم عمارة المسجد وذكر حنين تمهّد للسؤال عن صدق الالتزام."],
-  [38,"Quand vient le moment de partir","L’homme qui hésite est renvoyé à la confiance du Messager dans la grotte. Après les excuses, observe les réactions au partage des aumônes. Elles aussi révèlent les intentions.","عند الدعوة إلى النفير","تقابل الأعذار سكينة الغار، ثم تكشف المواقف من الصدقات ما في القلوب."],
-  [73,"Des excuses aux deux mosquées","Les attitudes au retour et celles des Bédouins diffèrent. Deux lieux de prière rendent visible cette différence, l’un fondé sur la piété, l’autre destiné à diviser.","من الأعذار إلى المسجدين","تتباين المواقف عند الرجوع وبين الأعراب، ثم يتجلى الفرق بين مسجد الضرار ومسجد التقوى."],
-  [111,"Reconnaître sa faute et revenir","Reviens aux trois laissés en arrière au verset 118. Malgré l’étroitesse qu’ils ressentent, le repentir est accueilli. La compassion du Messager clôt ce parcours exigeant.","الاعتراف والتوبة","تضيق الأرض على الثلاثة ثم يتوب الله عليهم، ويأتي في الختام حرص الرسول على المؤمنين."]
+  [1,"Les pactes à honorer et la leçon de Hounayn","Les accords avec ceux qui ont tenu parole restent valables jusqu’au terme prévu. À Hounayn, les croyants sont impressionnés par leur propre nombre, qui ne leur sert pourtant à rien. Sur quoi s’appuyer quand la force du groupe ne suffit plus ?","الوفاء بالعهود ودرس حُنين","تستثني البراءة في أول السورة من وفوا بعهدهم، فيُتمّ إليهم عهدهم إلى مدّتهم. وفي حُنين أعجبت المؤمنين كثرتهم فلم تُغنِ عنهم شيئًا. فعلى من يعتمدون حين لا تنفع الكثرة؟","Les pactes et Hounayn","Envers qui faut-il tenir parole jusqu’au terme prévu ?","العهود وحُنين","لمن يُتمّ العهد إلى مدّته؟"],
+  [38,"L’appel au départ et le souvenir de la grotte","Certains hésitent à quitter leur confort quand le départ est demandé. La sourate rappelle alors le Prophète dans la grotte, rassurant son compagnon parce qu’Allah est avec eux. Les demandes de dispense et les réactions au partage des aumônes dévoilent ensuite ce que chacun recherche.","النداء إلى النفير ومشهد الغار","يتثاقل بعض الناس حين يُدعون إلى النفير. فتذكّرهم السورة بالنبي في الغار وهو يطمئن صاحبه بأن الله معهما. ثم تكشف طلبات الإذن ومواقف الناس من قسمة الصدقات ما يريد كلّ منهم.","La grotte","Que rappelle le Prophète à son compagnon inquiet ?","الغار","بم طمأن النبي صاحبه؟"],
+  [73,"Deux mosquées, deux intentions","Parmi ceux qui sont restés, certains invoquent des excuses et d’autres reconnaissent leurs fautes. La différence entre les intentions se voit aussi dans deux mosquées. L’une a été bâtie pour diviser les croyants, l’autre est fondée sur la piété dès le premier jour.","مسجدان ونيّتان","من المتخلّفين من يعتذر ومنهم من يعترف بذنبه. ويظهر اختلاف النيّة أيضًا في مسجدين. أحدهما أُقيم للتفريق بين المؤمنين والآخر أُسّس على التقوى من أوّل يوم.","Les deux mosquées","Comment deux édifices semblables peuvent-ils servir des buts opposés ?","المسجدان","كيف يختلف القصد من بناء مسجدين؟"],
+  [111,"Les trois hommes pour qui la terre devient étroite","Trois hommes restés en arrière ressentent une détresse telle que la terre entière leur paraît étroite. Ils comprennent qu’ils ne peuvent trouver refuge auprès d’aucun autre qu’Allah, qui accueille leur repentir. Après l’appel à rejoindre ceux qui disent vrai, la sourate se termine sur la sollicitude du Messager et sa confiance en Allah.","الثلاثة الذين ضاقت عليهم الأرض","ضاقت على الثلاثة الذين خُلّفوا الأرض بما رحبت. وأيقنوا أن لا ملجأ من الله إلا إليه فتاب عليهم. وبعد الأمر بمصاحبة الصادقين تُختَم السورة بحرص الرسول على المؤمنين وتوكّله على الله.","Le repentir des trois","Vers qui revenir lorsqu’on a manqué à son engagement ?","توبة الثلاثة","إلى من نرجع إذا قصّرنا؟"]
  ],
  10: [
   [1,"Que reste-t-il de la foi après la tempête ?","Les signes du ciel sont visibles chaque jour. Pourtant c’est au cœur du danger que les voyageurs invoquent Allah avec sincérité. Une fois sauvés, comment vivent-ils ?","بعد انقضاء العاصفة","هناك آيات يراها الناس كل يوم، لكنهم يخلصون الدعاء عند الموج. فماذا بعد النجاة؟"],
@@ -1509,6 +1509,149 @@ const filsConducteurs = {
   [4,"Du murmure à son origine","La suggestion atteint les poitrines. Le dernier verset en indique deux origines, les djinns et les humains. Le mot « hommes » entendu au début revient au dernier mot du Coran.","من الوسواس إلى مصدره","تقع الوسوسة في الصدور من الجنة والناس، وتعود كلمة الناس في آخر السورة."]
  ]
 };
+// Question, fil et phrase à retenir dans chaque langue, puis deux extraits à rapprocher.
+const syntheses={
+  "3": {
+    "head": [
+      "Comment garder la foi quand les événements nous ébranlent ?",
+      "La sourate s’ouvre sur une prière pour que nos cœurs restent fermes. Chez Zakariya et Maryam, la confiance se révèle devant une naissance qui paraît impossible. Après l’appel à rester unis, la bataille d’Ouhoud met cette confiance à l’épreuve. Les dernières invocations donnent des mots à ceux qui doutent après un revers.",
+      "La prière pour un cœur ferme relie la confiance de la famille d’Imran à la patience demandée aux croyants après Ouhoud.",
+      "كيف نثبت على الإيمان حين تهزّنا الأحداث؟",
+      "في مطلع السورة دعاء بالثبات. وفي بيت آل عمران يتجلّى التوكّل عند زكريا ومريم أمام بشارة تبدو مستحيلة. وبعد الدعوة إلى الوحدة يأتي يوم أُحد ليمتحن هذا الثبات، ثم تعلّمنا أدعية الختام كيف نعود إلى الله بعد العثرة.",
+      "نطلب ثبات القلب، ونراه في بيت آل عمران، ونُختبر فيه يوم أُحد."
+    ],
+    "p": [
+      "8",
+      "رَبَّنَا لَا تُزِغْ قُلُوبَنَا",
+      "Seigneur, ne laisse pas dévier nos cœurs.",
+      "193",
+      "رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا",
+      "Seigneur, pardonne-nous nos péchés."
+    ]
+  },
+  "4": {
+    "head": [
+      "À qui rendre justice quand nos intérêts sont en jeu ?",
+      "La sourate commence dans la famille, là où l’on peut disposer des biens d’un orphelin. Au verset 58, l’obligation de rendre les dépôts et de juger avec justice élargit la question à toute la société. La justice est ensuite éprouvée par le danger et la loyauté envers les proches, avant un retour à l’héritage au dernier verset.",
+      "Du bien de l’orphelin à la part de la sœur, la justice consiste à rendre à chacun son droit, même contre son propre intérêt.",
+      "كيف نعدل حين تتعارض الحقوق مع مصالحنا؟",
+      "تبدأ السورة بمال اليتيم في يد وليّه. وفي الآية ٥٨ يتّسع الخطاب ليشمل أداء الأمانات والحكم بالعدل بين الناس. ثم يُختبر العدل في الخوف ومع الأقارب قبل أن تعود السورة في آخر آية إلى الميراث.",
+      "من مال اليتيم إلى نصيب الأخت، نؤدّي لكلّ صاحب حقّ حقّه ولو على أنفسنا."
+    ],
+    "p": [
+      "58",
+      "أَنْ تَحْكُمُوا بِالْعَدْلِ",
+      "Jugez avec justice.",
+      "135",
+      "كُونُوا قَوَّامِينَ بِالْقِسْطِ",
+      "Tenez fermement à la justice."
+    ]
+  },
+  "5": {
+    "head": [
+      "Que vaut une parole donnée quand vient l’épreuve ?",
+      "La sourate demande aux croyants de tenir leurs engagements. Le refus du peuple de Moussa montre ce que devient une promesse face à la peur. Après les règles qui engagent chacun dans ses choix, les disciples d’Issa demandent une table venue du ciel. Quelle responsabilité accompagne un tel signe ?",
+      "De l’engagement des croyants à la table demandée par les disciples d’Issa, chaque don reçu appelle une réponse fidèle.",
+      "ما قيمة العهد عند الاختبار؟",
+      "تبدأ السورة بالأمر بالوفاء بالعقود، ثم يكشف موقف قوم موسى أثر الخوف في الوفاء. وبعد أحكام تمسّ اختيارات كل إنسان يطلب الحواريون مائدة من السماء. فما مسؤولية من يرى هذه الآية؟",
+      "من ميثاق المؤمنين إلى مائدة الحواريين، لكلّ نعمة عهد ينبغي الوفاء به."
+    ],
+    "p": [
+      "7",
+      "سَمِعْنَا وَأَطَعْنَا",
+      "Nous avons entendu et obéi.",
+      "24",
+      "إِنَّا هَاهُنَا قَاعِدُونَ",
+      "Nous restons ici."
+    ]
+  },
+  "6": {
+    "head": [
+      "Si Allah fait vivre les troupeaux, qui peut décider de ce qui est interdit ?",
+      "La sourate invite à observer le monde créé. Ibrahim regarde les astres disparaître et se tourne vers leur Créateur. La même question revient dans les champs et les troupeaux quand certains prétendent imposer des interdits au nom d’Allah. La fin expose ce qu’Il a réellement prescrit.",
+      "Ibrahim se tourne vers le Créateur des astres, puis la sourate nous invite à Lui consacrer nos choix et notre vie entière.",
+      "إذا كان الله يرزقنا الأنعام فمن يملك التحريم؟",
+      "تدعونا السورة إلى النظر في الخلق. يرى إبراهيم أفول الكواكب فيتوجّه إلى خالقها. ويعود السؤال في الزرع والأنعام حين ينسب بعض الناس إلى الله ما حرّموه، فتبيّن الخاتمة وصاياه.",
+      "يتوجّه إبراهيم إلى خالق السماوات والأرض ثم تدعونا السورة إلى أن نجعل حياتنا كلّها لله."
+    ],
+    "p": [
+      "79",
+      "إِنِّي وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ",
+      "Je tourne mon visage vers Celui qui a créé les cieux et la terre.",
+      "162",
+      "وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "Ma vie et ma mort appartiennent à Allah, Seigneur de l’Univers."
+    ]
+  },
+  "7": {
+    "head": [
+      "Que fait-on lorsqu’un avertissement nous dérange ?",
+      "Iblis refuse de se prosterner et Adam reconnaît sa faute. Cette différence traverse les récits des prophètes jusqu’à Moussa, dont le peuple est éprouvé après sa délivrance. À la fin, c’est au lecteur d’écouter le Coran. La dernière prosternation rappelle celle qu’Iblis avait refusée.",
+      "Du refus d’Iblis à la prosternation des anges, les récits nous invitent à écouter avec humilité.",
+      "ماذا نفعل حين يخالف التذكير أهواءنا؟",
+      "يأبى إبليس السجود ويعترف آدم بخطئه. ويتكرّر اختلاف المواقف في قصص الرسل وصولًا إلى موسى وامتحان قومه بعد النجاة. وفي الختام نُدعى إلى الإنصات للقرآن ويذكّرنا سجود الملائكة بالسجود الذي أباه إبليس.",
+      "من امتناع إبليس إلى سجود الملائكة، تدعونا القصص إلى الاستماع بتواضع."
+    ],
+    "p": [
+      "12",
+      "مَا مَنَعَكَ أَلَّا تَسْجُدَ",
+      "Qu’est-ce qui t’a empêché de te prosterner ?",
+      "206",
+      "وَلَهُ يَسْجُدُونَ",
+      "Devant Lui, ils se prosternent."
+    ]
+  },
+  "8": {
+    "head": [
+      "Après Badr, comment préserver l’unité des croyants ?",
+      "Une question sur le butin ouvre la sourate. Avant d’en préciser le partage au verset 41, Allah rappelle le secours reçu à Badr et le danger des disputes. La fin montre ce que cette solidarité exige entre ceux qui ont quitté leur foyer et ceux qui les ont accueillis.",
+      "Du partage du butin à l’accueil des émigrés, la communauté préserve son unité en se réconciliant et en tenant ses engagements.",
+      "كيف يحفظ المؤمنون وحدتهم بعد بدر؟",
+      "تبدأ السورة بسؤال عن الأنفال. وقبل بيان قسمتها في الآية ٤١ يذكّر الله المؤمنين بنصره في بدر وخطر النزاع. وتبيّن الخاتمة معنى التضامن بين المهاجرين ومن آووهم ونصروهم.",
+      "من قسمة الأنفال إلى إيواء المهاجرين، يحفظ المؤمنون وحدتهم بالإصلاح والوفاء."
+    ],
+    "p": [
+      "1",
+      "وَأَطِيعُوا اللَّهَ وَرَسُولَهُ",
+      "Obéissez à Allah et à Son Messager.",
+      "46",
+      "وَأَطِيعُوا اللَّهَ وَرَسُولَهُ وَلَا تَنَازَعُوا",
+      "Obéissez à Allah et à Son Messager et ne vous disputez pas."
+    ]
+  },
+  "9": {
+    "head": [
+      "Comment reconnaître la sincérité quand un engagement devient difficile ?",
+      "La sourate distingue d’abord ceux qui ont tenu leurs pactes de ceux qui les ont rompus. Quand vient l’appel au départ, la question se pose aux croyants eux-mêmes. Les excuses, les dons et même la construction d’une mosquée révèlent les intentions. Le repentir de trois hommes donne tout son sens à l’appel à la sincérité.",
+      "Du respect des pactes au repentir des trois hommes, la sincérité se reconnaît quand tenir parole devient difficile.",
+      "كيف يظهر الصدق حين يشقّ الوفاء؟",
+      "تميّز السورة بين من وفوا بالعهد ومن نقضوه. وحين يأتي النداء إلى النفير يُختبر المؤمنون أنفسهم. وتكشف الأعذار والنفقات وبناء مسجد عن النيّات، ثم تضيء توبة الثلاثة معنى الأمر بمصاحبة الصادقين.",
+      "من الوفاء بالعهد إلى توبة الثلاثة، يظهر الصدق حين يشقّ الوفاء."
+    ],
+    "p": [
+      "43",
+      "الَّذِينَ صَدَقُوا",
+      "Ceux qui ont dit vrai.",
+      "119",
+      "وَكُونُوا مَعَ الصَّادِقِينَ",
+      "Soyez avec ceux qui disent vrai."
+    ]
+  }
+};
+function memoriserFil(n,ar,range){
+ const etapes=filsConducteurs[n], fin=fiches[n][1].at(-1)[1];
+ const cartes=etapes.map(([v,,,,,m,q,ma,qa],i)=>{
+   const b=(etapes[i+1]?.[0]??fin+1)-1;
+   return `<button type="button" class="fa-part" data-fa-read="${v}"><small>${range([v,b])}</small><strong>${i+1}. ${esc(ar?ma:m)}</strong>${esc(ar?qa:q)}</button>`;
+ }).join("");
+ return `<strong>${ar?"خلاصة السورة":"Ce que le lecteur devrait retenir"}</strong><small>${ar?"اضغط على عنوان لمراجعة المقطع.":"Touche un repère pour relire le passage."}</small>${cartes}
+ <div class="fa-key"><strong>${ar?"جملة للتذكّر":"La phrase à retenir"}</strong>${esc(syntheses[n].head[ar?5:2])}</div>`;
+}
+function introductionFil(n,ar){
+ const {head,p}=syntheses[n];
+ const extrait=k=>`<button type="button" class="fa-review" data-fa-read="${p[k]}"><bdi dir="ltr">${n}:${p[k]}</bdi> · <bdi lang="ar">${esc(p[k+1])}</bdi>${ar?"":"<br>"+esc(p[k+2])}</button>`;
+ return `<strong>${esc(head[ar?3:0])}</strong><p>${esc(head[ar?4:1])}</p><div class="fa-key"><strong>${ar?"آيتان للتأمّل":"Deux passages à mettre en regard"}</strong>${extrait(0)}${extrait(3)}</div>`;
+}
 self.filSourate = function(n){
  const ar=document.documentElement.dataset.langue==="ar";
  const tr=(fr,arabic)=>ar?arabic:fr;
@@ -1528,7 +1671,7 @@ self.filSourate = function(n){
   const action=ici?tr("Retrouver le verset ","العودة إلى الآية "):tr("Lire à partir du verset ","اقرأ من الآية ");
   return `<details${actif||courte?" open":""}><summary><small>${plage}${repere}</small>${esc(tr(titre,titreAr))}</summary><p>${esc(tr(texte,texteAr))}</p><button type="button" class="fa-review" data-fa-read="${cible}">${action}${cible}</button></details>`;
  }).join("");
- return `<div dir="${tr("ltr","rtl")}" lang="${tr("fr","ar")}"><strong>${tr("Le fil conducteur","الخيط الناظم للسورة")}</strong>${intro?"<p>"+esc(intro)+"</p>":""}<small>${tr("Une lecture possible en "+etapes.length+" étapes.","قراءة مقترحة تربط بين مقاطع السورة.")} ${courte?"":tr("Touche un titre pour suivre le lien avec la suite.","اضغط على العنوان لتتبّع الصلة بين المقاطع.")}</small>${blocs}</div>`;
+ return `<div dir="${tr("ltr","rtl")}" lang="${tr("fr","ar")}"><strong>${tr("Le fil conducteur","الخيط الناظم للسورة")}</strong>${syntheses[n]?introductionFil(n,ar):intro?"<p>"+esc(intro)+"</p>":""}<small>${tr("Une lecture possible en "+etapes.length+" étapes.","قراءة مقترحة تربط بين مقاطع السورة.")} ${courte?"":tr("Touche un titre pour suivre le lien avec la suite.","اضغط على العنوان لتتبّع الصلة بين المقاطع.")}</small>${blocs}</div>`;
 };
 self.ficheEtude = function(n){
  const source=fiches[n];
@@ -1558,7 +1701,7 @@ self.ficheEtude = function(n){
  for(let v=a;v<=b;v++)if(lecture.lu(n,v))read++;
  return `<button type="button" class="fa-part" data-fa-read="${a}"><small>${range(r)} · ${read===b-a+1?"♥":"♡"} <bdi>${read}/${b-a+1}</bdi></small><strong>${title(i)}</strong>${note(i)}</button>`;
  }).join("")}</section>
- <section hidden data-fa-panel="2">${n===2?memoriserBaqara(ar,range):`
+ <section hidden data-fa-panel="2">${n===2?memoriserBaqara(ar,range):syntheses[n]?memoriserFil(n,ar,range):`
  <p>${tr("Raconte chaque passage de mémoire, puis touche la question pour vérifier.","تذكّر المقطع ثم اضغط على السؤال ليظهر عنوانه وآية منه.")}</p>
  ${rows.map((r,i)=>`<details><summary><small>${range(r)}</small>${prompt(i)}</summary><strong>${title(i)}</strong>${note(i)}<button type="button" class="fa-review" data-fa-read="${r[0]}">${tr("Relire le passage","اقرأ المقطع")}</button></details>`).join("")}
  ${order}`}</section></div>`;
