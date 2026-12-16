@@ -354,9 +354,27 @@
     sb.innerHTML = h; sh.classList.add("open"); if (sc) sc.classList.add("open"); sh.scrollTop = 0;
     var x = document.getElementById("sx"); if (x) x.focus({ preventScroll: true });
   }
+  // Même hauteur que l’aide de retournement. Les cartes intégrées restent dans leur parcours.
+  const passagesParaboles=[[2,17,18],[2,19,20],[2,26,26],[2,171,171],[2,261,261],[2,264,264],[2,265,265],[2,266,266],[3,117,117],[7,175,177],[10,24,24],[13,17,17],[14,18,18],[14,24,25],[14,26,26],[16,75,75],[16,76,76],[16,112,113],[18,32,44],[18,45,46],[22,73,74],[24,35,35],[24,39,39],[24,40,40],[29,41,43],[39,29,29],[48,29,29],[57,20,20],[59,16,17],[62,5,5],[66,10,10],[66,11,12]];
+  function annoncerParabole(){
+    if(self.CADRE || self!==top || self.tesbihLecture || self.dialogueRepere)return;
+    const passage=passagesParaboles.find(([s,a,b])=>s===Number(S)&&V>=a&&V<=b);
+    for(const h of document.querySelectorAll("#flip .hint")){
+      if(!passage){
+        if(h.dataset.aideInitiale!==undefined){h.textContent=h.dataset.aideInitiale;delete h.dataset.aideInitiale}
+        continue;
+      }
+      if(h.dataset.aideInitiale===undefined)h.dataset.aideInitiale=h.textContent;
+      const lien=document.createElement("a");
+      lien.href="../paraboles.html?lecture#"+S+"-"+passage[1];
+      lien.style.cssText="color:var(--red);font-weight:600;text-underline-offset:3px;padding:6px 3px";
+      lien.textContent=liensAr?"اكتشف المثل":"Explorer la parabole";
+      h.replaceChildren(lien,document.createTextNode(h.closest("#fAr")?" · ↻ Français":" · ↻ Arabe"));
+    }
+  }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { if(passerelle)retirerLien(); sajda(); rahman(); if(!ouvertureVue) programmerEntree(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { annoncerParabole(); if(passerelle)retirerLien(); sajda(); rahman(); if(!ouvertureVue) programmerEntree(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
   // grille « Aller au verset » : cases argentées pour ces versets
