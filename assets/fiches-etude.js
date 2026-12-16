@@ -29,7 +29,7 @@ const fiches = {
     [284,286,"La foi du Messager et la prière des croyants","Après avoir affirmé leur foi, les croyants demandent pardon, miséricorde et protection contre les charges trop lourdes.",284,"لِّلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ وَإِن تُبْدُوا۟ مَا فِىٓ أَنفُسِكُمْ أَوْ تُخْفُوهُ يُحَاسِبْكُم بِهِ ٱللَّهُ ۖ فَيَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ ۗ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ"]
   ]],
   3: ["De la famille d’Imran à l’épreuve d’Ouhoud, observe comment la confiance en Allah s’exprime dans les invocations et dans l’adversité.", [
-    [1,9,"Les versets clairs et ceux dont le sens prête à discussion","Ceux dont le savoir est solide reconnaissent l’origine du Livre et demandent que leurs cœurs restent droits.",2,"ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ"],
+    [1,9,"Les versets clairs et ceux dont le sens prête à discussion","Les versets clairs donnent les repères du Livre. Face aux passages plus difficiles, certains cherchent la discorde. Ceux qui ont du savoir demandent à Allah de garder leur cœur sur le droit chemin.",2,"ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ"],
     [10,32,"Allah donne et retire la royauté","La royauté passe d’une main à l’autre par la volonté d’Allah. L’amour d’Allah se traduit par le fait de suivre le Messager.",10,"إِنَّ ٱلَّذِينَ كَفَرُوا۟ لَن تُغْنِىَ عَنْهُمْ أَمْوَٰلُهُمْ وَلَآ أَوْلَـٰدُهُم مِّنَ ٱللَّهِ شَيْـًۭٔا ۖ وَأُو۟لَـٰٓئِكَ هُمْ وَقُودُ ٱلنَّارِ"],
     [33,41,"Maryam au sanctuaire et l’invocation de Zakariya","En découvrant auprès de Maryam une nourriture inattendue, Zakariya demande une descendance et reçoit l’annonce de Yahya.",33,"۞ إِنَّ ٱللَّهَ ٱصْطَفَىٰٓ ءَادَمَ وَنُوحًۭا وَءَالَ إِبْرَٰهِيمَ وَءَالَ عِمْرَٰنَ عَلَى ٱلْعَـٰلَمِينَ"],
     [42,63,"Maryam reçoit l’annonce d’Issa","L’annonce d’un fils sans père conduit au récit des signes d’Issa et à la comparaison avec la création d’Adam.",42,"وَإِذْ قَالَتِ ٱلْمَلَـٰٓئِكَةُ يَـٰمَرْيَمُ إِنَّ ٱللَّهَ ٱصْطَفَىٰكِ وَطَهَّرَكِ وَٱصْطَفَىٰكِ عَلَىٰ نِسَآءِ ٱلْعَـٰلَمِينَ"],
@@ -55,8 +55,8 @@ const fiches = {
     [163,176,"Les messagers et le statut d’Issa","La révélation s’inscrit dans une succession de messagers. Issa est présenté comme messager d’Allah avant une dernière règle successorale.",163,"۞ إِنَّآ أَوْحَيْنَآ إِلَيْكَ كَمَآ أَوْحَيْنَآ إِلَىٰ نُوحٍۢ وَٱلنَّبِيِّـۧنَ مِنۢ بَعْدِهِۦ ۚ وَأَوْحَيْنَآ إِلَىٰٓ إِبْرَٰهِيمَ وَإِسْمَـٰعِيلَ وَإِسْحَـٰقَ وَيَعْقُوبَ وَٱلْأَسْبَاطِ وَعِيسَىٰ وَأَيُّوبَ وَيُونُسَ وَهَـٰرُونَ وَسُلَيْمَـٰنَ ۚ وَءَاتَيْنَا دَاوُۥدَ زَبُورًۭا"]
   ]],
   5: ["Du respect des engagements à la table demandée par les disciples d’Issa, que signifie rester fidèle aux dons reçus ?", [
-    [1,5,"Les engagements, les aliments et les rites","Les engagements concernent notamment l’alimentation et les rites. L’entraide doit servir le bien et la piété.",1,"يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَوْفُوا۟ بِٱلْعُقُودِ ۚ أُحِلَّتْ لَكُم بَهِيمَةُ ٱلْأَنْعَـٰمِ إِلَّا مَا يُتْلَىٰ عَلَيْكُمْ غَيْرَ مُحِلِّى ٱلصَّيْدِ وَأَنتُمْ حُرُمٌ ۗ إِنَّ ٱللَّهَ يَحْكُمُ مَا يُرِيدُ"],
-    [6,11,"Les ablutions et la justice envers ses adversaires","Après les gestes de purification, un principe est rappelé. L’hostilité envers un peuple ne doit jamais conduire à l’injustice.",7,"وَٱذْكُرُوا۟ نِعْمَةَ ٱللَّهِ عَلَيْكُمْ وَمِيثَـٰقَهُ ٱلَّذِى وَاثَقَكُم بِهِۦٓ إِذْ قُلْتُمْ سَمِعْنَا وَأَطَعْنَا ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ"],
+    [1,5,"Les engagements, les aliments et les rites","La sourate s’ouvre sur la parole donnée. Elle montre d’emblée ce qu’elle exige, jusque dans le choix des aliments et le respect des rites.",1,"يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَوْفُوا۟ بِٱلْعُقُودِ ۚ أُحِلَّتْ لَكُم بَهِيمَةُ ٱلْأَنْعَـٰمِ إِلَّا مَا يُتْلَىٰ عَلَيْكُمْ غَيْرَ مُحِلِّى ٱلصَّيْدِ وَأَنتُمْ حُرُمٌ ۗ إِنَّ ٱللَّهَ يَحْكُمُ مَا يُرِيدُ"],
+    [6,11,"Les ablutions et la justice envers ses adversaires","Après les règles du repas viennent celles de la prière. L’eau prépare le corps à prier. La fidélité à l’engagement se vérifie aussi quand il faut être juste envers un adversaire.",7,"وَٱذْكُرُوا۟ نِعْمَةَ ٱللَّهِ عَلَيْكُمْ وَمِيثَـٰقَهُ ٱلَّذِى وَاثَقَكُم بِهِۦٓ إِذْ قُلْتُمْ سَمِعْنَا وَأَطَعْنَا ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ"],
     [12,26,"Moussa et le refus d’entrer en Terre sainte","Après le rappel des alliances, le peuple de Moussa refuse d’entrer par crainte des habitants.",14,"وَمِنَ ٱلَّذِينَ قَالُوٓا۟ إِنَّا نَصَـٰرَىٰٓ أَخَذْنَا مِيثَـٰقَهُمْ فَنَسُوا۟ حَظًّۭا مِّمَّا ذُكِّرُوا۟ بِهِۦ فَأَغْرَيْنَا بَيْنَهُمُ ٱلْعَدَاوَةَ وَٱلْبَغْضَآءَ إِلَىٰ يَوْمِ ٱلْقِيَـٰمَةِ ۚ وَسَوْفَ يُنَبِّئُهُمُ ٱللَّهُ بِمَا كَانُوا۟ يَصْنَعُونَ"],
     [27,40,"Les deux fils d’Adam et le corbeau","Une offrande est acceptée et l’autre refusée. Après le meurtre de son frère, un fils d’Adam voit un corbeau creuser le sol.",27,"۞ وَٱتْلُ عَلَيْهِمْ نَبَأَ ٱبْنَىْ ءَادَمَ بِٱلْحَقِّ إِذْ قَرَّبَا قُرْبَانًۭا فَتُقُبِّلَ مِنْ أَحَدِهِمَا وَلَمْ يُتَقَبَّلْ مِنَ ٱلْـَٔاخَرِ قَالَ لَأَقْتُلَنَّكَ ۖ قَالَ إِنَّمَا يَتَقَبَّلُ ٱللَّهُ مِنَ ٱلْمُتَّقِينَ"],
     [41,50,"La Torah, l’Évangile et le Coran","Le passage retrace la succession des Livres et appelle à rivaliser dans les bonnes œuvres.",42,"سَمَّـٰعُونَ لِلْكَذِبِ أَكَّـٰلُونَ لِلسُّحْتِ ۚ فَإِن جَآءُوكَ فَٱحْكُم بَيْنَهُمْ أَوْ أَعْرِضْ عَنْهُمْ ۖ وَإِن تُعْرِضْ عَنْهُمْ فَلَن يَضُرُّوكَ شَيْـًۭٔا ۖ وَإِنْ حَكَمْتَ فَٱحْكُم بَيْنَهُم بِٱلْقِسْطِ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُقْسِطِينَ"],
@@ -105,7 +105,7 @@ const fiches = {
     [67,75,"Les captifs, les émigrés et ceux qui les accueillent","Après la question des captifs, la sourate précise les devoirs de solidarité et les liens de parenté.",67,"مَا كَانَ لِنَبِىٍّ أَن يَكُونَ لَهُۥٓ أَسْرَىٰ حَتَّىٰ يُثْخِنَ فِى ٱلْأَرْضِ ۚ تُرِيدُونَ عَرَضَ ٱلدُّنْيَا وَٱللَّهُ يُرِيدُ ٱلْـَٔاخِرَةَ ۗ وَٱللَّهُ عَزِيزٌ حَكِيمٌۭ"]
   ]],
   9: ["Qui reste fidèle à ses engagements ? Observe les pactes respectés, les excuses invoquées et le repentir de ceux qui reconnaissent leur faute.", [
-    [1,16,"Les traités et leurs échéances","Les pactes respectés doivent être honorés jusqu’à leur terme. Celui qui demande protection doit pouvoir rejoindre un lieu sûr.",1,"بَرَآءَةٌۭ مِّنَ ٱللَّهِ وَرَسُولِهِۦٓ إِلَى ٱلَّذِينَ عَـٰهَدتُّم مِّنَ ٱلْمُشْرِكِينَ"],
+    [1,16,"Les traités et leurs échéances","La sourate annonce la rupture de certains pactes. Dès le début, elle précise qui reste protégé par la parole donnée et comment accueillir celui qui demande asile.",1,"بَرَآءَةٌۭ مِّنَ ٱللَّهِ وَرَسُولِهِۦٓ إِلَى ٱلَّذِينَ عَـٰهَدتُّم مِّنَ ٱلْمُشْرِكِينَ"],
     [17,24,"L’entretien des mosquées et la foi","Donner à boire aux pèlerins est mis en regard de la foi et de l’engagement personnel.",17,"مَا كَانَ لِلْمُشْرِكِينَ أَن يَعْمُرُوا۟ مَسَـٰجِدَ ٱللَّهِ شَـٰهِدِينَ عَلَىٰٓ أَنفُسِهِم بِٱلْكُفْرِ ۚ أُو۟لَـٰٓئِكَ حَبِطَتْ أَعْمَـٰلُهُمْ وَفِى ٱلنَّارِ هُمْ خَـٰلِدُونَ"],
     [25,37,"À Hounayn, le nombre ne suffit pas","La multitude inspire confiance puis vient la déroute. Le passage rappelle aussi les douze mois, dont quatre sacrés.",25,"لَقَدْ نَصَرَكُمُ ٱللَّهُ فِى مَوَاطِنَ كَثِيرَةٍۢ ۙ وَيَوْمَ حُنَيْنٍ ۙ إِذْ أَعْجَبَتْكُمْ كَثْرَتُكُمْ فَلَمْ تُغْنِ عَنكُمْ شَيْـًۭٔا وَضَاقَتْ عَلَيْكُمُ ٱلْأَرْضُ بِمَا رَحُبَتْ ثُمَّ وَلَّيْتُم مُّدْبِرِينَ"],
     [38,59,"Le compagnon dans la grotte et ceux qui restent","La confiance du Messager contraste avec les excuses de ceux qui demandent à rester en arrière.",38,"يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ مَا لَكُمْ إِذَا قِيلَ لَكُمُ ٱنفِرُوا۟ فِى سَبِيلِ ٱللَّهِ ٱثَّاقَلْتُمْ إِلَى ٱلْأَرْضِ ۚ أَرَضِيتُم بِٱلْحَيَوٰةِ ٱلدُّنْيَا مِنَ ٱلْـَٔاخِرَةِ ۚ فَمَا مَتَـٰعُ ٱلْحَيَوٰةِ ٱلدُّنْيَا فِى ٱلْـَٔاخِرَةِ إِلَّا قَلِيلٌ"],
@@ -135,7 +135,7 @@ const fiches = {
     [100,123,"Les cités disparues et l’appel à la droiture","Les récits affermissent le cœur du Messager. La prière, la patience et la confiance en Allah accompagnent cet appel.",100,"ذَٰلِكَ مِنْ أَنۢبَآءِ ٱلْقُرَىٰ نَقُصُّهُۥ عَلَيْكَ ۖ مِنْهَا قَآئِمٌۭ وَحَصِيدٌۭ"]
   ]],
   12: ["Le rêve de Youssouf ouvre le récit. Du puits au palais, suis les séparations et les retrouvailles jusqu’à son accomplissement.", [
-    [1,6,"Youssouf et les onze étoiles","Il voit aussi le soleil et la lune se prosterner. Ya‘qoub lui conseille de garder son rêve secret.",1,"الٓر ۚ تِلْكَ ءَايَـٰتُ ٱلْكِتَـٰبِ ٱلْمُبِينِ"],
+    [1,6,"Youssouf et les onze étoiles","Youssouf raconte à son père Ya‘qoub un rêve étonnant. Onze étoiles, le soleil et la lune se prosternent devant lui. Son père lui conseille de garder ce rêve secret.",1,"الٓر ۚ تِلْكَ ءَايَـٰتُ ٱلْكِتَـٰبِ ٱلْمُبِينِ"],
     [7,20,"Le puits et la chemise tachée de faux sang","Les frères accusent le loup. Une caravane découvre Youssouf et l’emmène en Égypte.",7,"۞ لَّقَدْ كَانَ فِى يُوسُفَ وَإِخْوَتِهِۦٓ ءَايَـٰتٌۭ لِّلسَّآئِلِينَ"],
     [21,35,"La chemise déchirée dans le dos","Le sens de la déchirure éclaire l’accusation. Plus tard, les femmes de la ville se coupent les mains en voyant Youssouf.",21,"وَقَالَ ٱلَّذِى ٱشْتَرَىٰهُ مِن مِّصْرَ لِٱمْرَأَتِهِۦٓ أَكْرِمِى مَثْوَىٰهُ عَسَىٰٓ أَن يَنفَعَنَآ أَوْ نَتَّخِذَهُۥ وَلَدًۭا ۚ وَكَذَٰلِكَ مَكَّنَّا لِيُوسُفَ فِى ٱلْأَرْضِ وَلِنُعَلِّمَهُۥ مِن تَأْوِيلِ ٱلْأَحَادِيثِ ۚ وَٱللَّهُ غَالِبٌ عَلَىٰٓ أَمْرِهِۦ وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ"],
     [36,42,"Youssouf interprète deux rêves en prison","Avant de répondre à ses compagnons, il les invite à réfléchir à l’adoration d’un Dieu unique.",36,"وَدَخَلَ مَعَهُ ٱلسِّجْنَ فَتَيَانِ ۖ قَالَ أَحَدُهُمَآ إِنِّىٓ أَرَىٰنِىٓ أَعْصِرُ خَمْرًۭا ۖ وَقَالَ ٱلْـَٔاخَرُ إِنِّىٓ أَرَىٰنِىٓ أَحْمِلُ فَوْقَ رَأْسِى خُبْزًۭا تَأْكُلُ ٱلطَّيْرُ مِنْهُ ۖ نَبِّئْنَا بِتَأْوِيلِهِۦٓ ۖ إِنَّا نَرَىٰكَ مِنَ ٱلْمُحْسِنِينَ"],
@@ -574,7 +574,7 @@ const fiches = {
     [10,12,"Les épouses de Nouh, de Lout et de Fir‘awn, puis Maryam","Le mariage avec un prophète ne suffit pas pour être sauvée. L’épouse de Fir‘awn demande une maison auprès d’Allah et Maryam confirme Ses paroles.",10,"ضَرَبَ ٱللَّهُ مَثَلًۭا لِّلَّذِينَ كَفَرُوا۟ ٱمْرَأَتَ نُوحٍۢ وَٱمْرَأَتَ لُوطٍۢ ۖ كَانَتَا تَحْتَ عَبْدَيْنِ مِنْ عِبَادِنَا صَـٰلِحَيْنِ فَخَانَتَاهُمَا فَلَمْ يُغْنِيَا عَنْهُمَا مِنَ ٱللَّهِ شَيْـًۭٔا وَقِيلَ ٱدْخُلَا ٱلنَّارَ مَعَ ٱلدَّٰخِلِينَ"]
   ]],
   67: ["Du ciel sans fissure à l’eau qui pourrait disparaître, le regard est invité à reconnaître Celui qui détient la royauté.", [
-    [1,5,"La vie et la mort comme épreuve","Le regard revient épuisé après avoir cherché une faille dans les sept cieux.",1,"تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ"],
+    [1,5,"La vie et la mort comme épreuve","La sourate s’ouvre sur le pouvoir d’Allah. Il a créé la mort et la vie pour éprouver qui agit le mieux. Puis le regard est invité à examiner les sept cieux.",1,"تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ"],
     [6,11,"Le regret de ne pas avoir écouté","Les gardiens interrogent les arrivants. Ils reconnaissent avoir rejeté l’avertissement et négligé la réflexion.",6,"وَلِلَّذِينَ كَفَرُوا۟ بِرَبِّهِمْ عَذَابُ جَهَنَّمَ ۖ وَبِئْسَ ٱلْمَصِيرُ"],
     [12,14,"La crainte d’Allah dans le secret","Parler à voix basse ou haute ne change rien pour Celui qui connaît ce qu’Il a créé.",12,"إِنَّ ٱلَّذِينَ يَخْشَوْنَ رَبَّهُم بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌۭ كَبِيرٌۭ"],
     [15,22,"La terre praticable et les oiseaux en vol","L’homme marche en sécurité et l’oiseau replie ses ailes. Qui les soutient et assure leur subsistance ?",15,"هُوَ ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ ذَلُولًۭا فَٱمْشُوا۟ فِى مَنَاكِبِهَا وَكُلُوا۟ مِن رِّزْقِهِۦ ۖ وَإِلَيْهِ ٱلنُّشُورُ"],
@@ -896,12 +896,11 @@ const filBaqara=[
   ]
 ];
 // Parcours francophone d’Al-Baqara, aligné sur les 24 passages de Découverte.
-function parcoursBaqara(range){
- const passages=[
+const passagesBaqara=[
   [1,"Un même Livre, trois façons de l’accueillir","Le Livre se présente comme un <b>guide</b>. Certains lui font confiance et partagent leurs biens. D’autres le rejettent. D’autres encore se disent croyants tout en cherchant à tromper.","Le feu qui s’éteint et les éclairs de l’orage illustrent leur hésitation. À chaque éclair, ils avancent. Dès que l’obscurité revient, ils s’arrêtent. Leur engagement dépend de ce qu’ils voient sur le moment."],
   [21,"Pourquoi adorer Allah seul ?","Après ces trois réactions, l’appel s’adresse à <b>tous les humains</b>. Celui qui vous a créés fait aussi tomber la pluie qui vous nourrit. Lui seul mérite donc votre adoration.","Même un moustique peut servir d’exemple. Les uns cherchent à comprendre le signe. Les autres méprisent l’exemple et passent à côté de ce qu’il révèle."],
   [30,"Adam apprend à revenir après sa faute","L’appel à tous les humains prend un visage, celui d’<b>Adam</b>. Allah lui enseigne les noms. Quand Allah ordonne aux anges de se prosterner devant Adam, Iblis refuse par orgueil.","Adam et son épouse s’approchent de l’arbre interdit. Adam reçoit alors des paroles de son Seigneur, qui accueille son repentir. Sur terre, les humains auront encore un guide à suivre."],
-  [40,"Les enfants d’Israël, de la délivrance à la nostalgie","Après Adam, la sourate montre comment tout un peuple reçoit cette aide. Allah rappelle aux <b>enfants d’Israël</b> qu’Il les a délivrés de Pharaon et a ouvert la mer devant eux.","Pourtant, en l’absence de Moussa, ils adorent le veau. Plus tard, lassés de la manne et des cailles, ils réclament leurs aliments familiers. Le désir de retrouver leurs habitudes leur fait oublier les bienfaits reçus."],
+  [40,"Les enfants d’Israël, de la délivrance à la nostalgie","Après avoir promis à Adam une guidée pour les humains, Allah s’adresse à un peuple qui l’a reçue. Allah rappelle aux <b>enfants d’Israël</b> qu’Il les a délivrés de Pharaon et a ouvert la mer devant eux.","Pourtant, en l’absence de Moussa, ils adorent le veau. Plus tard, lassés de la manne et des cailles, ils réclament leurs aliments familiers. Le désir de retrouver leurs habitudes leur fait oublier les bienfaits reçus."],
   [62,"La vache de Moussa et les cœurs endurcis","Après le rappel des bienfaits, la sourate relie la foi aux actes. Quand <b>Moussa</b> demande à son peuple de sacrifier une vache, les questions sur son âge, sa couleur et son travail retardent l’obéissance.","Un meurtre divisait le peuple. Allah ordonne de frapper le mort avec une partie de la vache sacrifiée et montre ainsi qu’Il rend la vie.","Pourtant, des cœurs deviennent plus durs que la pierre. Même la roche se fend et laisse jaillir l’eau. Eux restent insensibles au signe."],
   [75,"Entendre un engagement et le refuser","Comment un cœur se ferme-t-il ? Certains comprennent la parole reçue, puis la déforment. D’autres respectent une partie de leur engagement tout en expulsant des gens qu’ils devaient protéger.","Au rappel de l’alliance, le verset 93 rapporte la réponse de ceux qui refusent d’obéir.","<bdi lang=\"ar\" dir=\"rtl\">سَمِعْنَا وَعَصَيْنَا</bdi><br><b>Nous avons entendu et désobéi.</b>","L’image du veau dont leurs cœurs se sont imprégnés montre combien ils restaient attachés à ce qu’ils avaient adoré."],
   [104,"Qui peut prétendre au Paradis ?","Après le refus d’une partie de l’alliance, la sourate examine une autre certitude. Des gens affirment que seuls les membres de leur communauté entreront au Paradis.","Le verset 112 donne le critère. Celui qui <b>se tourne sincèrement vers Allah et fait le bien</b> aura sa récompense. Ibrahim va montrer ce que cette attitude signifie."],
@@ -921,8 +920,10 @@ function parcoursBaqara(range){
   [261,"Un grain peut donner sept cents grains","Après les signes de la résurrection, la sourate montre ce qu’un don peut devenir auprès d’Allah. <b>Un grain donne sept épis de cent grains chacun.</b> La récompense peut dépasser de loin ce qu’on a donné.","Un reproche peut tout gâcher. La pluie emporte la fine terre sur une roche lisse, alors qu’elle fait fructifier un jardin. Ces images opposent le don fait pour être vu au don sincère."],
   [275,"Quand celui qui doit de l’argent est en difficulté","Le don soulage celui qui manque de ressources. Le passage sur le <b>ribâ</b> envisage le mouvement inverse. Le créancier exige davantage que le capital prêté. Allah distingue cette pratique interdite du commerce permis.","Si le débiteur traverse une difficulté, il faut lui accorder du temps. Renoncer à tout ou partie de la dette par générosité est encore meilleur."],
   [282,"Écrire une dette protège les deux personnes","Accorder un délai suppose de savoir ce qui était convenu. Pour une dette à échéance, la sourate demande de <b>mettre l’accord par écrit</b>. Celui qui doit l’argent dicte fidèlement ce qu’il doit.","Le scribe écrit avec justice et les témoins préservent les droits de chacun. Si personne ne voit une tromperie, Allah, Lui, sait ce que chacun garde en son cœur."],
-  [284,"Cette fois, entendre conduit à obéir","Du témoignage que l’on pourrait cacher, la sourate passe à tout ce qu’Allah connaît de nous. Le Messager et les croyants affirment leur foi en tous les messagers et répondent au verset 285.","<bdi lang=\"ar\" dir=\"rtl\">سَمِعْنَا وَأَطَعْنَا</bdi><br><b>Nous avons entendu et obéi.</b>","Au verset 93, ceux qui refusaient l’alliance disaient avoir entendu et désobéi. Le même verbe ouvre les deux réponses. <b>Ce qui change, c’est la suite donnée à la parole entendue.</b>","Comme Adam après sa faute, les croyants demandent pardon. Allah ne charge aucune âme au-delà de sa capacité. La sourate s’achève sur une demande de miséricorde et de secours."]
+  [284,"Cette fois, entendre conduit à obéir","Du témoignage que l’on pourrait cacher, la sourate passe à tout ce qu’Allah connaît de nous. Au verset 285, le Messager et les croyants affirment leur foi en tous les messagers.","<bdi lang=\"ar\" dir=\"rtl\">سَمِعْنَا وَأَطَعْنَا</bdi><br><b>Nous avons entendu et obéi.</b>","Au verset 93, ceux qui refusaient l’alliance disaient avoir entendu et désobéi. Le même verbe ouvre les deux réponses. <b>Ce qui change, c’est la suite donnée à la parole entendue.</b>","Comme Adam après sa faute, les croyants demandent pardon. Allah ne charge aucune âme au-delà de sa capacité. La sourate s’achève sur une demande de miséricorde et de secours."]
  ];
+function parcoursBaqara(range){
+ const passages=passagesBaqara;
  const v=Number(lecture.verset?.(2))||0;
  const lire=n=>'<button type="button" class="fa-review" data-fa-read="'+n+'">Lire à partir du verset '+n+'</button>';
  const carte=(rubrique,titre,blocs,n)=>'<details><summary><small>'+rubrique+'</small>'+titre+'</summary><ul style="padding-inline-start:1.15em;list-style:disc">'+blocs.map(b=>'<li style="margin-block:.65em">'+b+'</li>').join('')+'</ul>'+(n?lire(n):'')+(n===284?lire(285):'')+'</details>';
@@ -1866,8 +1867,8 @@ const parcoursFr={
  },
  5: {
   "scenes": {
-   "12": "Après avoir rappelé les engagements des communautés qui ont reçu le Livre, le récit montre Moussa appelant les siens à entrer en Terre sainte.",
-   "109": "Les disciples voudraient manger de la table venue du ciel, apaiser leurs cœurs et témoigner de ce miracle. Issa demande qu’elle soit une fête et un signe."
+   "12": "Au début, les croyants ont affirmé avoir entendu et obéi. Le récit de Moussa montre ce que devient un engagement quand la peur prend le dessus.",
+   "109": "Après les règles sur les serments et le témoignage, voici les disciples d’Issa. Ils demandent une table venue du ciel pour apaiser leurs cœurs et pouvoir témoigner du miracle."
   },
   "idee": "Tenir parole envers Allah se vérifie quand la peur, la haine ou l’intérêt rendent l’obéissance difficile.",
   "contexte": [
@@ -1884,14 +1885,14 @@ const parcoursFr={
   ],
   "liens": {
    "1": "Un premier exemple touche les adversaires. Avoir été empêché d’accéder au sanctuaire ne donne pas le droit de se venger.",
-   "6": "L’eau prépare à la prière. Mais une fois devant un adversaire, c’est le refus de l’injustice qui manifeste la fidélité à Allah.",
-   "12": "La peur révèle la fragilité de l’engagement. « Nous restons ici », répond le peuple à Moussa en refusant d’entrer en Terre sainte. L’errance durera quarante ans.",
+   "6": "L’engagement pris envers Allah se résume ici en quelques mots. Les croyants se souviennent d’avoir dit « Nous avons entendu et obéi ».",
+   "12": "Moussa appelle son peuple à entrer en Terre sainte. Effrayés par ses habitants, les siens lui disent d’y aller avec son Seigneur et ajoutent « Nous restons ici ». Quarante années d’errance suivent.",
    "27": "Après la peur, la jalousie. Le meurtrier doit apprendre d’un corbeau comment ensevelir son frère. La sourate rappelle alors le prix d’une vie sauvée.",
    "41": "Après la violence entre frères vient la question du jugement. Les révélations reçues obligent à juger avec justice, même quand la décision déplaît.",
    "51": "Comment rester fidèle à ce qui a été reçu quand des alliés le tournent en dérision ? Le texte invite à choisir ses appuis avec discernement.",
    "67": "Face aux moqueries, le Messager doit transmettre. La nourriture dont Issa et Maryam avaient besoin rappelle leur condition humaine.",
    "87": "La fidélité se traduit aussi à table. On ne s’interdit pas arbitrairement le licite. Un serment délibéré rompu demande réparation.",
-   "109": "Le peuple de Moussa avait reculé par peur. Les disciples d’Issa, eux, réclament un signe. Allah les avertit que renier la foi après avoir reçu la table les exposerait à un châtiment exceptionnel."
+   "109": "Être témoin d’un tel signe engage. Allah avertit les disciples qu’après l’avoir reçu, celui qui renierait la foi s’exposerait à un châtiment exceptionnel. Puis Issa témoigne de ce qu’il a enseigné."
   },
   "mots": [
    [
@@ -2184,7 +2185,7 @@ const parcoursFr={
  },
  12: {
   "scenes": {
-   "7": "Les frères de Youssouf le jettent dans un puits et présentent à leur père une chemise tachée de faux sang. Une caravane recueille l’enfant et l’emmène en Égypte.",
+   "7": "La crainte de Ya‘qoub se précise. Les frères de Youssouf veulent l’attention de leur père pour eux seuls. Ils jettent Youssouf dans un puits. Une caravane le recueille et l’emmène en Égypte.",
    "21": "La femme qui cherche à séduire Youssouf le poursuit vers la porte. Devant son mari, elle accuse Youssouf d’avoir voulu lui faire du mal.",
    "43": "Le roi voit sept vaches maigres dévorer sept vaches grasses. Youssouf annonce sept années de récoltes suivies de sept années de disette."
   },
@@ -2203,7 +2204,7 @@ const parcoursFr={
   ],
   "liens": {
    "1": "Ya‘qoub comprend que le rêve annonce un avenir particulier. Il craint surtout la réaction des frères.",
-   "7": "Leur jalousie les conduit à éloigner Youssouf. La chemise censée prouver sa mort cache en réalité leur mensonge.",
+   "7": "Les frères présentent à leur père une chemise tachée de faux sang. Ils veulent lui faire croire qu’un loup a dévoré Youssouf. Ya‘qoub ne se laisse pas convaincre.",
    "21": "En Égypte, une autre chemise révèle cette fois la vérité. Déchirée par derrière, elle indique que Youssouf cherchait à fuir.",
    "36": "Malgré cet indice, il est emprisonné. Ses compagnons lui font confiance, ce qui lui permet de parler d’Allah avant d’expliquer leurs rêves.",
    "43": "L’un des anciens détenus se souvient de lui. Youssouf traduit le rêve du roi en un plan pour traverser la famine.",
@@ -4363,7 +4364,7 @@ const parcoursFr={
    15
   ],
   "liens": {
-   "1": "La vie est une épreuve de qualité. Le regard invité à chercher une faille dans le ciel revient épuisé, sans en découvrir.",
+   "1": "Le regard cherche une faille et revient épuisé, sans en trouver. Celui qui nous invite à examiner la création nous demande aussi de veiller à la qualité de nos actes.",
    "6": "À ce regard attentif s’oppose le regret de ceux qui n’ont voulu ni écouter ni réfléchir.",
    "12": "L’écoute sincère change les choix faits loin des regards. Le Créateur connaît même les intentions cachées.",
    "15": "Ce même Seigneur soutient les oiseaux quand ils replient leurs ailes et rend la terre praticable. Cette stabilité est un don.",
@@ -6020,14 +6021,29 @@ const parcoursFr={
   "lecon": 0
  }
 };
-function lireParcoursFr(n){
- const {idee,contexte,etapes,liens,mots,lecon}=parcoursFr[n];
- const arabe=t=>'<bdi dir="rtl" lang="ar">'+esc(t)+'</bdi>';
- const passages=n===1?[
+function passagesEtude(n){
+ return n===1?[
   [1,4,"Qui invoquons-nous ?","La louange désigne Allah comme Seigneur des mondes, Tout Miséricordieux et Maître du Jour de la rétribution."],
   [5,5,"Deux fois « Toi seul »","Au centre de la prière, nous affirmons à la fois ce que nous faisons et de qui nous attendons le secours."],
   [6,7,"Le chemin que nous demandons","Le chemin droit est celui des personnes qu’Allah a comblées de Ses bienfaits."]
  ]:fiches[n][1];
+}
+function explications(n,a,resume){
+ return [parcoursFr[n].scenes?.[a]||resume,parcoursFr[n].liens[a]];
+}
+// Même source que les cartes Comprendre. Le lecteur garde deux blocs au maximum.
+self.transitionsEtude=function(n){
+ const lignes=n===2?passagesBaqara.map(([a,t,...paragraphes],i)=>[
+  a,fiches[2][1][i][1],t,paragraphes.slice(0,2).map(p=>p.replace(/<br>/g," ").replace(/<[^>]+>/g,""))
+ ]):passagesEtude(n).map(([a,b,t,r])=>[a,b,t,explications(n,a,r)]);
+ return Object.fromEntries(lignes.map(([a,b,t,blocs],i)=>[a,{
+  titre:t,blocs,fin:b,numero:i+1,total:lignes.length,avant:lignes[i-1]?.[2]
+ }]));
+};
+function lireParcoursFr(n){
+ const {idee,contexte,etapes,liens,mots,lecon}=parcoursFr[n];
+ const arabe=t=>'<bdi dir="rtl" lang="ar">'+esc(t)+'</bdi>';
+ const passages=passagesEtude(n);
  const v=Number(lecture.verset?.(n))||0;
  const plage=(a,b)=>a===b?"Verset "+a:"Versets <bdi>"+a+"–"+b+"</bdi>";
  const lire=a=>'<button type="button" class="fa-review" data-fa-read="'+a+'">'+(a===v?"Retrouver le verset ":"Lire à partir du verset ")+a+'</button>';
@@ -6042,7 +6058,7 @@ function lireParcoursFr(n){
   const ici=v>=a&&v<=b;
   const etape=etapes.length>1?" · Étape "+etapes.filter(x=>x<=a).length+"/"+etapes.length:"";
   const rubrique="Fil conducteur"+etape+" · "+plage(a,b)+(ici?" · Ta lecture au verset "+v:"");
-  const blocs=[esc(parcoursFr[n].scenes?.[a]||resume),esc(liens[a])];
+  const blocs=explications(n,a,resume).map(esc);
   const paire=syntheses[n];
   if(paire)for(const j of [0,3]){
    const [ref,ar,fr]=paire.p.slice(j,j+3);
