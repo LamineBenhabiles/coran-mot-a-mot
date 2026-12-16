@@ -802,17 +802,6 @@ const fiches = {
     [4,6,"Le tentateur qui se dérobe après avoir soufflé le mal","La suggestion atteint les poitrines des hommes. Le dernier verset en indique les deux origines possibles, parmi les djinns et les humains.",4,"مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ"]
   ]]
 };
-const questions = {
- 103:"Quels sont les quatre moyens d’échapper à la perte ?",
- 105:"Qu’est-ce qui déjoue le projet des gens de l’éléphant et à quoi sont-ils comparés ?",
- 106:"Quelles saisons et quels besoins humains sont évoqués ?",
- 108:"Que reçoit le Prophète et quels gestes lui sont demandés ?",
- 109:"Quelles paroles distinguent les deux cultes ?",
- 110:"Comment le Prophète doit-il répondre à la victoire ?",
- 111:"Que valent les biens d’Abou Lahab et que porte son épouse ?",
- 112:"Quelles affirmations écartent l’idée d’une filiation ou d’un égal ?",
- 113:"Après le mal des créatures, quels trois dangers sont nommés ?"
-};
 const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 // Lecture thématique d’Al-Baqara. Les étapes regroupent les parties existantes.
 // Début, titres FR/AR, textes FR/AR, repère et question en français puis en arabe.
@@ -906,16 +895,6 @@ const filBaqara=[
     "بماذا نجيب الله؟"
   ]
 ];
-function memoriserBaqara(ar,range){
- const tr=(fr,arabic)=>ar?arabic:fr;
- const cartes=filBaqara.map(([v,,,,,nom,q,nomAr,qAr],i)=>{
-  const fin=(filBaqara[i+1]?.[0]||287)-1;
-  return `<button type="button" class="fa-part" data-fa-read="${v}"><small>${range([v,fin])}</small><strong>${i+1}. ${esc(tr(nom,nomAr))}</strong>${esc(tr(q,qAr))}</button>`;
- }).join("");
- return `<strong>${tr("Ce que le lecteur devrait retenir","خلاصة السورة")}</strong>
- <small>${tr("Touche un repère pour relire le passage.","اضغط على عنوان لمراجعة المقطع.")}</small>${cartes}
- <div class="fa-key"><strong>${tr("La phrase à retenir","جملة للتذكّر")}</strong>${tr("Al-Baqara commence par un Livre qui montre le chemin, raconte comment les hommes ont répondu à cette guidance, puis nous apprend à la vivre avant de nous inviter à répondre à notre tour.","تبدأ سورة البقرة بكتاب يهدينا، وتقصّ علينا كيف استجاب الناس لهذا الهدى، ثم تعلّمنا كيف نعيش به وتدعونا إلى أن نجيب بدورنا.")}</div>`;
-}
 function comprendreBaqara(ar,range){
  const v=Number(lecture.verset?.(2))||0;
  const tr=(fr,arabic)=>ar?arabic:fr;
@@ -1680,15 +1659,6 @@ const syntheses={
     ]
   }
 };
-function memoriserFil(n,ar,range){
- const etapes=filsConducteurs[n], fin=fiches[n][1].at(-1)[1];
- const cartes=etapes.map(([v,,,,,m,q,ma,qa],i)=>{
-   const b=(etapes[i+1]?.[0]??fin+1)-1;
-   return `<button type="button" class="fa-part" data-fa-read="${v}"><small>${range([v,b])}</small><strong>${i+1}. ${esc(ar?ma:m)}</strong>${esc(ar?qa:q)}</button>`;
- }).join("");
- return `<strong>${ar?"خلاصة السورة":"Ce que le lecteur devrait retenir"}</strong><small>${ar?"اضغط على عنوان لمراجعة المقطع.":"Touche un repère pour relire le passage."}</small>${cartes}
- <div class="fa-key"><strong>${ar?"جملة للتذكّر":"La phrase à retenir"}</strong>${esc(syntheses[n].head[ar?5:2])}</div>`;
-}
 function introductionFil(n,ar){
  const {head,p,ctx}=syntheses[n];
  const extrait=k=>`<p>${esc(ctx[(ar?2:0)+(k===0?0:1)])}</p><button type="button" class="fa-review" data-fa-read="${p[k]}"><bdi dir="ltr">${n}:${p[k]}</bdi> · <bdi lang="ar">${esc(p[k+1])}</bdi>${ar?"":"<br>"+esc(p[k+2])}</button>`;
@@ -1888,26 +1858,8 @@ self.ficheEtude = function(n){
  if(parts.length!==rows.length||rows.some(([a,b],i)=>a!==parts[i][0]||b!==parts[i][1]))return "";
  const ar=document.documentElement.dataset.langue==="ar";
  const tr=(fr,arabic)=>ar?arabic:fr;
- const tabs=tr(["Comprendre","Enseignements","Mémoriser"],["افهم","الدروس المستفادة","تذكّر"]);
- const title=i=>esc(ar?parts[i][3]:rows[i][2]);
  const range=([a,b])=>a===b?tr("Verset ","الآية ")+a:tr("Versets ","الآيات ")+"<bdi>"+a+"–"+b+"</bdi>";
- const note=i=>ar?'<span class="repere-ar">'+esc(rows[i][5])+' <bdi>('+n+':'+rows[i][4]+')</bdi></span>':esc(rows[i][3]);
- const plan=rows.map((r,i)=>`<li><small>${range(r)}</small>${title(i)}</li>`).join("");
- function prompt(i){
-   if(!ar && questions[n])return esc(questions[n]);
-   if(!i)return tr("Comment la sourate commence-t-elle ?","بماذا تبدأ السورة؟");
-   const ask=i===rows.length-1?tr("Comment se termine la sourate après ce passage ?","بماذا تنتهي السورة بعد هذا المقطع؟"):tr("Quel passage vient après ce repère ?","ما المقطع الذي يلي هذا العنوان؟");
-   return ask+"<strong>"+title(i-1)+"</strong>";
- }
- const order=rows.length>1?`<details><summary>${tr("Peux-tu retrouver les "+rows.length+" parties dans l’ordre ?","هل تتذكّر ترتيب المقاطع؟")}</summary><ol class="plan-etude">${plan}</ol></details>`:"";
- return `<div class="fa-study" lang="${ar?"ar":"fr"}" dir="${ar?"rtl":"ltr"}">
- <div class="fa-tabs" role="group" aria-label="${tr("Étudier la sourate","دراسة السورة")}">${tabs.map((t,i)=>`<button type="button" data-fa-tab="${i}" aria-pressed="${i===1}">${t}</button>`).join("")}</div>
- <section hidden data-fa-panel="0">${n===2?comprendreBaqara(ar,range):self.filSourate(n)}
- </section>
- <section data-fa-panel="1">${self.enseignementsSourate(n)}</section>
- <section hidden data-fa-panel="2">${n===2?memoriserBaqara(ar,range):syntheses[n]?memoriserFil(n,ar,range):`
- <p>${tr("Raconte chaque passage de mémoire, puis touche la question pour vérifier.","تذكّر المقطع ثم اضغط على السؤال ليظهر عنوانه وآية منه.")}</p>
- ${rows.map((r,i)=>`<details><summary><small>${range(r)}</small>${prompt(i)}</summary><strong>${title(i)}</strong>${note(i)}<button type="button" class="fa-review" data-fa-read="${r[0]}">${tr("Relire le passage","اقرأ المقطع")}</button></details>`).join("")}
- ${order}`}</section></div>`;
+ return `<section data-fa-panel="0">${n===2?comprendreBaqara(ar,range):self.filSourate(n)}</section>
+ <section data-fa-panel="1">${self.enseignementsSourate(n)}</section>`;
 };
 })();
