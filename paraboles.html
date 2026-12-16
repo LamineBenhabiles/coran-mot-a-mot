@@ -8,7 +8,7 @@
 <script src="assets/couleurs.js"></script>
 
 <script src="assets/carte-cadre.js"></script>
-<script src="assets/lecture.js?v=prophetes1"></script><script src="assets/langue.js"></script>
+<script src="assets/lecture.js?v=personnages1"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -54,9 +54,10 @@ main{padding:18px 15px calc(112px + env(safe-area-inset-bottom))}
 #galerie .piste{border-inline-start:3px solid var(--red);padding-inline-start:13px}
 #galerie .gris{font-size:14px;color:var(--mut)}
 #retourLecture{color:var(--red);margin-bottom:8px}
+@media(max-width:480px){.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><main>
 <button type="button" id="retourLecture" hidden>‹ Retrouver mon verset</button>
-<nav class="duo" aria-label="Explorer"><a href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a><a aria-current="page" href="paraboles.html">Paraboles <span lang="ar">الأمثال</span></a></nav>
+<nav class="duo" aria-label="Explorer"><a href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a><a href="personnages.html">Personnages <span lang="ar">الشخصيات</span></a><a aria-current="page" href="paraboles.html">Paraboles <span lang="ar">الأمثال</span></a></nav>
 <section id="galerie" lang="fr" dir="ltr" tabindex="-1"></section>
 </main><script src="sourates.js"></script>
 <script>

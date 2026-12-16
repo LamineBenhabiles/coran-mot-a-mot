@@ -8,7 +8,7 @@
 <script src="assets/couleurs.js"></script>
 <script src="assets/parcours.js?v=themes2"></script>
 <script src="assets/carte-cadre.js"></script>
-<script src="assets/lecture.js?v=prophetes1"></script><script src="assets/langue.js"></script>
+<script src="assets/lecture.js?v=personnages1"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -224,9 +224,10 @@ html:has(#lecture-theme[open]){overflow:hidden}
 .explore .cmp-ligne button span:first-child{min-width:0}
 .explore .cmp-ligne button span:last-child{font-size:14px}
 @media(max-width:360px){.explore .bar a{font-size:12px}.grid-noms{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-noms a{padding:9px}.explore .cmp-carte{padding-inline:11px}}
+@media(max-width:480px){.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="duo" aria-label="Explorer"><a href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a aria-current="page" href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a><a href="paraboles.html">Paraboles <span lang="ar">الأمثال</span></a></nav><div id="liste" class="explore" lang="fr" dir="ltr"></div></main>
+<nav class="duo" aria-label="Explorer"><a href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a aria-current="page" href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a><a href="personnages.html">Personnages <span lang="ar">الشخصيات</span></a><a href="paraboles.html">Paraboles <span lang="ar">الأمثال</span></a></nav><div id="liste" class="explore" lang="fr" dir="ltr"></div></main>
 <dialog id="lecture-theme" aria-labelledby="nom-theme">
 <header class="entete-retour"><button type="button">Retour</button><strong id="nom-theme"></strong></header>
 <section class="lecteur"></section>
