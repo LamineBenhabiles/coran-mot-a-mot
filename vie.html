@@ -444,14 +444,7 @@ box.onclick=e=>{
  }else if(d.answer!==undefined){answer=Number(d.answer);move(1)}
  else if(d.move)move(Number(d.move));
 };
-box.onkeydown=e=>{if(!box.querySelector('article')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)};
-box.addEventListener('touchstart',e=>{start=e.touches.length===1&&box.querySelector('article')?e.touches[0]:null},{passive:true});
-box.addEventListener('touchcancel',()=>start=null);
-box.addEventListener('touchend',e=>{
- if(!start)return;
- const t=e.changedTouches[0],dx=t.clientX-start.clientX,dy=t.clientY-start.clientY;start=null;
- if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){if(e.cancelable)e.preventDefault();move(dx<0?1:-1)}
-},{passive:false});
+navigationCarte(box,n=>{if(step+n<0||step+n>4)return false;move(n);return true},()=>!box.hidden&&!!box.querySelector("article")&&!document.querySelector("dialog[open]"),{cible:"article",animationElement:()=>box.querySelector("article")});
 addEventListener('hashchange',()=>{route();if(!box.hidden)focusCard();else if(!location.hash)scrollTo(0,0)});
 route();
 })();

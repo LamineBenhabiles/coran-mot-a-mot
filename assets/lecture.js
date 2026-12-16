@@ -1,3 +1,16 @@
+// Préférence commune des cartes, y compris les lecteurs intégrés en iframe.
+// Lecture du mode avant l’affichage : aucune modification des données de progression.
+(() => {
+  const cle="navigation-cartes-v1", root=document.documentElement;let memoire="horizontal";
+  function mode(){try{memoire=localStorage.getItem(cle)==="vertical"?"vertical":"horizontal"}catch{}return memoire}
+  function appliquer(){root.dataset.navigationCartesMode=mode();}
+  window.modeNavigationCarte=mode;
+  window.choisirNavigationCarte=valeur=>{if(!["horizontal","vertical"].includes(valeur))return;memoire=valeur;try{localStorage.setItem(cle,valeur)}catch{}appliquer();window.dispatchEvent(new Event("navigation-cartes-change"));};
+  appliquer();window.addEventListener("storage",e=>{if(e.key===cle||e.key===null)appliquer()});window.addEventListener("pageshow",appliquer);
+  const css=document.createElement("style");
+  css.textContent=`[data-navigation-cartes]{touch-action:pan-y pinch-zoom!important}html[data-navigation-cartes-mode=vertical] [data-navigation-cartes]{touch-action:manipulation!important}html[data-navigation-cartes-mode=vertical] [data-navigation-cartes] :is(.parcours-cartes,.cf,.rev-carte,.cmp-carte){touch-action:manipulation!important}`;
+  document.head.append(css);
+})();
 // Lecture : mode sombre, repères juz’ / ḥizb, et suivi de ce qui a été lu.
 // La progression reste sur cet appareil.
 // Un verset compte comme lu dès qu'il est affiché à l'écran.
@@ -1150,27 +1163,84 @@
     @media(prefers-reduced-motion:reduce){.rev-carte .plateau,.cf .plateau{transition:none}}
   `;
   document.head.appendChild(revisionStyle);
-  window.navigationCarte = (carte, avancer, active=()=>true) => {
-    let origine = null;
-    carte.addEventListener("touchstart",e=>{
-      origine = active() && e.touches.length===1 ? e.touches[0] : null;
-    },{passive:true});
-    carte.addEventListener("touchcancel",()=>{origine=null});
-    carte.addEventListener("touchend",e=>{
-      const debut=origine, fin=e.changedTouches[0];
-      origine=null;
-      if(!debut || !fin || e.touches.length) return;
-      const dx=fin.clientX-debut.clientX, dy=fin.clientY-debut.clientY;
-      if(Math.abs(dx)<45 || Math.abs(dx)<Math.abs(dy)*1.3) return;
-      e.preventDefault();
-      avancer(dx>0?1:-1);
-    },{passive:false});
-    carte.addEventListener("keydown",e=>{
-      if(active() && (e.key==="ArrowRight" || e.key==="ArrowLeft")){
-        e.preventDefault();
-        avancer(e.key==="ArrowRight"?1:-1);
+  window.navigationCarte = (carte, avancer, active=()=>true, options={}) => {
+    // Charte : une seule convention de geste pour toutes les séries de cartes.
+    // Droite = suivante en mode muṣḥaf ; haut = suivante en mode immersif.
+    if(!carte)return;
+    const root=document.documentElement;
+    carte.dataset.navigationCartes="oui";
+    const mode=()=>window.modeNavigationCarte();
+    const exclus="input,textarea,select,[contenteditable=true],[data-sans-swipe],#coeur,#partage,#son,#auto-lecture,#repeter-sourate,#compteur-tesbih,#ligne,#aide-lecture";
+    let origine=null, verrou=null, bloqueClick=0;
+    const signal=options.signal, ec=(el,evt,fn,opts={})=>el.addEventListener(evt,fn,{...opts,...(signal?{signal}:{})});
+    function peutDefiler(target,dy){
+      // Une zone de texte réellement déroulante doit pouvoir atteindre son bord avant de changer de carte.
+      for(let el=target instanceof Element?target:null;el;el=el.parentElement){
+        const css=getComputedStyle(el);
+        if(/auto|scroll/.test(css.overflowY)&&el.scrollHeight>el.clientHeight+4){
+          if(dy<0&&el.scrollTop<el.scrollHeight-el.clientHeight-3||dy>0&&el.scrollTop>3)return true;
+        }
+        if(el===carte)break;
       }
-    });
+      const r=carte.getBoundingClientRect(), hauteur=window.visualViewport?.height||innerHeight;
+      if(r.height>hauteur-30&&((dy<0&&r.bottom>hauteur+8)||(dy>0&&r.top< -8)))return true;
+      return false;
+    }
+    function sens(dx,dy,m,seuil){
+      const principal=m==="vertical"?dy:dx, secondaire=m==="vertical"?dx:dy;
+      if(Math.abs(principal)<seuil||Math.abs(principal)<Math.abs(secondaire)*1.5)return 0;
+      return m==="vertical"?(principal<0?1:-1):(principal>0?1:-1);
+    }
+    function transition(delta){
+      if(options.animer===false||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+      const el=typeof options.animationElement==="function"?options.animationElement():carte;
+      if(!el||typeof el.animate!=="function")return;
+      const offset=mode()==="vertical"?"translateY("+(delta>0?22:-22)+"px)":"translateX("+(delta>0?-22:22)+"px)";
+      el.animate([{transform:offset,opacity:.65},{transform:"none",opacity:1}],{duration:180,easing:"ease-out"});
+    }
+    function naviguer(delta){
+      if(!active())return false;
+      const changement=avancer(delta);
+      if(changement===false)return false;
+      transition(delta);return true;
+    }
+    ec(carte,"touchstart",e=>{
+      const target=e.target instanceof Element?e.target:null;
+      if(!active()||e.touches.length!==1||target?.closest(exclus)||options.cible&&!target?.closest(options.cible)){origine=null;return;}
+      const t=e.touches[0];origine={x:t.clientX,y:t.clientY,id:t.identifier,target,mode:mode(),temps:Date.now()};verrou=null;bloqueClick=0;
+    },{passive:true});
+    ec(carte,"touchmove",e=>{
+      if(!origine)return;
+      if(e.touches.length!==1||!active()){origine=null;return;}
+      const t=e.touches[0],dx=t.clientX-origine.x,dy=t.clientY-origine.y;
+      if(t.identifier!==origine.id){origine=null;return;}
+      if(verrou===null&&Math.max(Math.abs(dx),Math.abs(dy))>=10){
+        if(!sens(dx,dy,origine.mode,8)||origine.mode==="vertical"&&peutDefiler(origine.target,dy)){origine=null;return;}
+        verrou=true;
+      }
+      if(verrou&&e.cancelable)e.preventDefault();
+    },{passive:false});
+    ec(carte,"touchcancel",()=>{origine=null;verrou=null},{passive:true});
+    ec(carte,"touchend",e=>{
+      const d=origine;origine=null;verrou=null;
+      const t=[...e.changedTouches].find(x=>x.identifier===d?.id);
+      if(!d||!t||e.touches.length||!active()||Date.now()-d.temps>1200||mode()!==d.mode)return;
+      const dx=t.clientX-d.x,dy=t.clientY-d.y,delta=sens(dx,dy,d.mode,50);
+      if(!delta||d.mode==="vertical"&&peutDefiler(d.target,dy))return;
+      if(e.cancelable)e.preventDefault();
+      bloqueClick=Date.now()+400;
+      naviguer(delta);
+    },{passive:false});
+    ec(carte,"click",e=>{if(e.isTrusted&&Date.now()<bloqueClick){e.preventDefault();e.stopImmediatePropagation()}}, {capture:true});
+    const clavier=options.clavier===false?null:options.clavier==="document"?document:carte;
+    if(clavier)ec(clavier,"keydown",e=>{
+      if(!active()||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target?.closest?.("input,textarea,select,[contenteditable=true]"))return;
+      const delta=({ArrowDown:1,ArrowUp:-1,ArrowLeft:1,ArrowRight:-1})[e.key];
+      if(!delta)return;
+      if(["ArrowDown","ArrowUp"].includes(e.key)&&peutDefiler(e.target,delta>0?-1:1))return;
+      e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)naviguer(delta);
+    },{capture:clavier===document});
+    return naviguer;
   };
   window.carteRevision = (carte, avancer) => {
     if(avancer) navigationCarte(carte,avancer);

@@ -1,5 +1,7 @@
 # Le Coran mot à mot
 
+**Contribuer au site :** consulter la [charte de conception](CHARTE.md) et les [instructions de contribution](AGENTS.md). Elles définissent l’organisation, le style, les gestes et les vérifications à respecter.
+
 Site pour lire le Coran verset par verset et toucher chaque mot pour voir sa traduction, sa racine et une explication simple.
 Il s'installe sur l'écran d'accueil du téléphone comme une appli et marche sans internet après la première ouverture.
 

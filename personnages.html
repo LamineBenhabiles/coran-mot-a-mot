@@ -47,11 +47,16 @@ detail.innerHTML='<a class="back" id="retour" href="'+esc(from??("#"+g.id))+'">�
 (others.length?'<section class="comparaisons"><h3>À mettre en perspective</h3>'+others.map(l=>'<a href="#'+l.p.id+'"><b>'+esc(l.p.nom)+' ›</b><small>'+esc(l.why)+'</small></a>').join("")+'</section>':"")+
 '<nav class="paging" aria-label="Fiches de la famille">'+(i>0?'<a href="#'+g.items[i-1].id+'">‹ '+esc(g.items[i-1].nom)+'</a>':'<span></span>')+(i+1<g.items.length?'<a href="#'+g.items[i+1].id+'">'+esc(g.items[i+1].nom)+' ›</a>':"")+'</nav>';
 }
-function route(){const id=location.hash.slice(1),x=byId.get(id);if(x){catalogue.hidden=true;detail.hidden=false;renderDetail(x);window.scrollTo(0,0);detail.querySelector("h2").focus({preventScroll:true})}else{const wasDetail=!detail.hidden;detail.hidden=true;catalogue.hidden=false;renderCatalogue(byGroup.get(id));if(wasDetail)requestAnimationFrame(()=>window.scrollTo(0,catalogueScroll));else if(id)window.scrollTo(0,0)}}
+function route(){const id=location.hash.slice(1),x=byId.get(id);document.querySelector(".retour-univers").hidden=!!x;if(x){catalogue.hidden=true;detail.hidden=false;renderDetail(x);window.scrollTo(0,0);detail.querySelector("h2").focus({preventScroll:true})}else{const wasDetail=!detail.hidden;detail.hidden=true;catalogue.hidden=false;renderCatalogue(byGroup.get(id));if(wasDetail)requestAnimationFrame(()=>window.scrollTo(0,catalogueScroll));else if(id)window.scrollTo(0,0)}}
 catalogue.addEventListener("click",e=>{const a=e.target.closest("a.person");if(a){from=location.hash||"#";catalogueScroll=window.scrollY}});
 q.addEventListener("input",()=>renderCatalogue(byGroup.get(location.hash.slice(1))));
 clear.addEventListener("click",()=>{q.value="";renderCatalogue(byGroup.get(location.hash.slice(1)));q.focus()});
 detail.addEventListener("click",e=>{const b=e.target.closest("button[data-ref]");if(!b)return;const items=refs(b.dataset.ref);CarteCadre.plein({items,apres:()=>b.focus({preventScroll:true})})});
+navigationCarte(detail,delta=>{
+ const x=byId.get(location.hash.slice(1));if(!x)return false;
+ const items=byGroup.get(x.group).items,i=items.findIndex(p=>p.id===x.id),suivant=items[i+delta];
+ if(!suivant)return false;location.hash=suivant.id;return true;
+},()=>!detail.hidden&&!document.querySelector("dialog[open]"),{cible:".fiche",clavier:"document",animationElement:()=>detail});
 window.addEventListener("hashchange",route);route();
 })();
 </script></body></html>

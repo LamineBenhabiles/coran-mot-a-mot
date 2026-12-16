@@ -34,7 +34,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .vf{color:var(--ink);font-size:15px;line-height:1.6;border-top:1px solid var(--line);padding-top:10px}
 .nav{display:flex;gap:8px;margin-top:12px}
 .nav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:44px;font:14px Literata,serif;cursor:pointer}
-.nav button.p{background:var(--red);border-color:var(--red);color:var(--card);font-weight:600}
+.nav button.p{background:var(--red);border-color:var(--red);color:var(--card);font-weight:600}.nav button:disabled{opacity:.45;cursor:default}.annonce-options{margin-top:6px!important}
 .ouv{display:block;width:100%;margin-top:8px;border:0;background:none;color:var(--red);font:14px Literata,serif;cursor:pointer;min-height:40px}
 details.reg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:14px 0 0;font-size:14px}
 details.reg summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--mut)}
@@ -87,8 +87,8 @@ function montrer(){const x=L[K][I];set("annonce-"+K,I);const s=x[0];
  <div class="ref" style="margin-top:6px"><span>${s}. ${esc(P[s]?P[s].fr:"")} · verset ${x[1]}</span>${boutonVerset()}<span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[s]?.ar||"")}</span></div>
  <div class="contenu-biface" data-face="${faceVerset()}"><div class="va">${x[4].map((w,i)=>x[2].includes(i)?`<span class="b">${esc(w)}</span>`:x[3].includes(i)?`<span class="a">${esc(w)}</span>`:esc(w)).join(" ")}</div>
  <div class="vf">${esc(x[5])}</div></div>
- <div class="nav"><button id="prec">‹ Précédent</button><button id="hasard">🎲 Au hasard</button><button id="suiv" class="p">Suivant ›</button></div>
- <button class="ouv" id="ouv">Lire dans la sourate ›</button></div>`;
+ <div class="nav"><button id="prec" ${I===0?"disabled":""}>‹ Précédent</button><button id="suiv" class="p" ${I===L[K].length-1?"disabled":""}>Suivant ›</button></div>
+ <button class="ouv" id="ouv">Lire dans la sourate ›</button><details class="reg annonce-options"><summary>Autres actions</summary><button class="ouv" id="hasard">Verset au hasard</button></details></div>`;
  lecture.retour(document.getElementById("retour-annonce")).onclick=()=>{
   const b=document.querySelector('.choix button[aria-pressed="true"]');
   b?.setAttribute("aria-pressed","false");K=null;lecteurAnnonce.replaceChildren();
@@ -96,15 +96,13 @@ function montrer(){const x=L[K][I];set("annonce-"+K,I);const s=x[0];
  };
 }
 const lecteurAnnonce=document.getElementById("lect");
-lecteurAnnonce.style.touchAction="pan-y";
 navigationCarte(lecteurAnnonce,delta=>{
- if(!K)return;
- document.getElementById(delta>0?"suiv":"prec")?.click();
-});
+ const b=document.getElementById(delta>0?"suiv":"prec");if(!K||!b||b.disabled)return false;b.click();return true;
+},()=>!!K&&!document.querySelector("dialog[open]"));
 document.addEventListener("click",e=>{const b=e.target.closest(".choix button");if(b){choisir(b.dataset.k);return}
  if(!K)return;const n=L[K].length;
- if(e.target.closest("#prec")){I=(I-1+n)%n;montrer()}
- else if(e.target.closest("#suiv")){I=(I+1)%n;montrer()}
+ if(e.target.closest("#prec")){if(I>0){I--;montrer()}}
+ else if(e.target.closest("#suiv")){if(I<n-1){I++;montrer()}}
  else if(e.target.closest("#hasard")){I=Math.floor(Math.random()*n);montrer()}
  else if(e.target.closest("#ouv")){const x=L[K][I];lecture.ouvrir(x[0],x[1],P[x[0]].page+(x[0]===1?"#lire":""))}});
 </script>

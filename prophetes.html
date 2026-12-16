@@ -2067,15 +2067,12 @@ function route(){
  else accueil(id==="questions"?"questions":"noms");
  if(!repriseTheme?.theme)window.scrollTo(0,0);
 }
-let depart;
-espace.addEventListener("touchstart",e=>{
- depart=e.target.closest(".cmp-carte")&&e.touches.length===1?e.touches[0]:null;
-},{passive:true});
-espace.addEventListener("touchend",e=>{
- if(!depart)return;
- const x=e.changedTouches[0].clientX-depart.clientX,y=e.changedTouches[0].clientY-depart.clientY;depart=null;
- if(Math.abs(x)>55&&Math.abs(x)>1.6*Math.abs(y))tourner(x<0?1:-1);
-},{passive:true});
+navigationCarte(espace,delta=>{
+ const carte=espace.querySelector(".cmp-carte");if(!carte)return false;
+ const pages=[...carte.querySelectorAll(".cmp-page")],pos=pages.findIndex(p=>!p.hidden);
+ if(pos+delta<0||pos+delta>=pages.length)return false;
+ tourner(delta);return true;
+},()=>!!espace.querySelector(".cmp-carte")&&!document.querySelector("dialog[open]"),{cible:".cmp-carte",clavier:"document",animationElement:()=>espace.querySelector(".cmp-carte")});
 function tourner(delta,index){
  const carte=espace.querySelector(".cmp-carte");
  if(!carte)return;

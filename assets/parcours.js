@@ -281,7 +281,7 @@
   const pagination=new IntersectionObserver(([e])=>{if(!vie.aborted&&e.isIntersecting&&!suite.hidden)ajouter()},{rootMargin:"600px"});
   pagination.observe(suite);
   // Les gestes sont installés sur la zone stable, même lors des changements de carte.
-  navigationCarte(zone,avancer,()=>unique);
+  navigationCarte(zone,avancer,()=>unique&&!vie.aborted&&!zone.closest("details:not([open])")&&![...document.querySelectorAll("dialog[open]")].some(d=>!d.contains(zone)),{signal:vie});
   if(versets){
    const faces=new MutationObserver(()=>decouper());
    faces.observe(zone,{attributes:true,attributeFilter:["data-face"],subtree:true});

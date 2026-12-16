@@ -311,8 +311,6 @@
     "#partage{position:absolute;bottom:12px;right:62px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
     "#coeur[aria-pressed=true]{color:#d6264b;border-color:#d6264b}" +
     "#coeur.pop{animation:cpop .35s}@keyframes cpop{50%{transform:scale(1.35)}}" +
-    ".carte.gl-g{animation:glg .25s}.carte.gl-d{animation:gld .25s}" +
-    "@keyframes glg{from{transform:translateX(40px);opacity:.3}}@keyframes gld{from{transform:translateX(-40px);opacity:.3}}" +
     "#fete{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}" +
     "#fete .bl{position:absolute;bottom:-90px;font-size:46px;animation:monte var(--d) cubic-bezier(.3,.1,.5,1) forwards}" +
     "@keyframes monte{to{transform:translate(var(--x),calc(-1 * var(--h)))}}" +
@@ -487,14 +485,13 @@
   const libelle = (fr,ar) => document.documentElement.dataset.langue==="ar" ? ar : fr;
   const styleGuide=document.createElement("style");
   styleGuide.textContent=`
-    #aide-lecture{position:absolute;bottom:12px;left:62px;z-index:3;display:grid;place-items:center;width:42px;height:42px;padding:0;margin:0;color:var(--red);border:1px solid var(--line);border-radius:50%;background:var(--card);font:600 19px Literata,serif;cursor:pointer}
+    #ligne #aide-lecture{flex:1 0 100%;min-height:44px;background:var(--bg);font:600 13px Literata,serif;color:var(--red)}
     @media(max-width:350px){
       #page{--pas-action:calc((100% - 12px) / 6)}
-      #page :is(#retourner-verset,#repeter-sourate,#aide-lecture,#auto-lecture,#son,#partage,#coeur){
+      #page :is(#retourner-verset,#repeter-sourate,#auto-lecture,#son,#partage,#coeur){
         width:min(42px,calc(var(--pas-action) - 4px));aspect-ratio:1;height:auto;bottom:12px
       }
       #page :is(#retourner-verset,#repeter-sourate){left:8px}
-      #page #aide-lecture{left:calc(8px + var(--pas-action))}
       #page #coeur{right:8px}
       #page #partage{right:calc(8px + var(--pas-action))}
       #page #son{right:calc(8px + 2 * var(--pas-action))}
@@ -505,7 +502,7 @@
     #ligne .tg.vs{cursor:pointer;min-width:54px;font-family:inherit}
     #ligne .vs i::after{content:"";display:inline-block;margin-inline-start:5px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
     #ligne .vs[aria-expanded=true] i::after{transform:rotate(225deg)}
-    #infos-verset:not([hidden]){position:absolute;top:calc(100% + 8px);right:0;display:flex;gap:8px;background:var(--card);padding:10px;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #0006;cursor:default}
+    #infos-verset:not([hidden]){position:absolute;top:calc(100% + 8px);right:0;display:flex;flex-wrap:wrap;max-width:min(280px,calc(100vw - 28px));gap:8px;background:var(--card);padding:10px;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #0006;cursor:default}
     #ligne #infos-verset .rp{display:inline-flex;min-width:54px}
     #ligne .maison svg{width:23px;height:23px}
     #ligne .tg.so i{white-space:nowrap}
@@ -599,6 +596,7 @@
     const cz=lecture.coeurs(S);
     const nomCompteur=libelle("Voir les parties de la sourate. Parties lues en entier","عرض مقاطع السورة. المقاطع المكتملة");
     h+=`<button type="button" class="tg cz" aria-haspopup="dialog" aria-label="${nomCompteur} · ${cz.k} / ${cz.t}"><span>${lecture.anneau(cz.k,cz.t)}<b>${cz.k}/${cz.t}</b></span><small>${libelle("Parties","المقاطع")}</small></button>`;
+    h+=`<button type="button" id="aide-lecture" class="tg" aria-haspopup="dialog">${libelle("Légende","دليل العلامات")}</button>`;
     L.innerHTML = h+"</div>";
   }
 
@@ -904,12 +902,6 @@
     lp.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
     lp.addEventListener("click", function (e) { e.stopPropagation(); ouvrirPerspective(); });
     c.appendChild(lp); majLampe();
-    const aide=document.createElement("button");
-    aide.type="button";aide.id="aide-lecture";aide.textContent=libelle("?","؟");
-    aide.setAttribute("aria-label",libelle("Légende du tajwîd et des couleurs","دليل التجويد والألوان"));
-    aide.setAttribute("aria-haspopup","dialog");
-    aide.onclick=e=>{e.stopPropagation();guide(false)};
-    c.appendChild(aide);
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
     function afficherInfos(ouvert){
       const panneau=lg.querySelector("#infos-verset");
@@ -939,6 +931,7 @@
         guide(true);
         return;
       }
+      if(e.target.closest("#aide-lecture")){afficherInfos(false);lg.querySelector(".vs").focus({preventScroll:true});guide(false);return;}
       if(e.target.closest("#infos-verset"))return;
       afficherInfos(false);
       var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
@@ -964,17 +957,12 @@
       c.style.setProperty("--hc", Math.max(260, h) + "px");
     };
     taille(); addEventListener("resize", taille); setTimeout(taille, 400);
-    var x0 = null, y0 = 0, t0 = 0;
-    c.addEventListener("touchstart", function (e) { if (e.touches.length !== 1) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
-    c.addEventListener("touchend", function (e) {
-      if (x0 == null) return;
-      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-      if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.6 || Date.now() - t0 > 800) return;
-      var sh = document.getElementById("sheet"); if (sh && sh.classList.contains("open")) return;
-      var btn = document.getElementById(dx > 0 ? "next" : "prev"); // sens du moṣḥaf : vers la droite = suivant
-      if (!btn || btn.disabled) return;
-      btn.click();
-      if (!btn.classList.contains("fin")) { c.classList.remove("gl-g", "gl-d"); void c.offsetWidth; c.classList.add(dx > 0 ? "gl-d" : "gl-g"); }
-    });
+    navigationCarte(c,delta=>{
+      const btn=document.getElementById(delta>0?"next":"prev");
+      // Le geste ne valide jamais la fin d’une sourate ni d’un parcours.
+      if(!btn||btn.disabled||btn.classList.contains("fin"))return false;
+      btn.click();return true;
+    },()=>!document.body.classList.contains("dec")&&!document.querySelector("#sheet.open,#classer[open],#guide-lecture[open],#sajda,#bravo,#felic,dialog[open],#infos-verset:not([hidden])"),{clavier:"document"});
+
   });
 })();

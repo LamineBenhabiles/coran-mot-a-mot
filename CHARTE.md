@@ -1,0 +1,92 @@
+# Charte de conception — Coran mot à mot
+
+Version 1.0 · décembre 2026
+
+Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
+
+## 1. Intention
+
+- Faciliter la lecture, la compréhension et la méditation du Coran, sans distraire le lecteur.
+- Privilégier une interface mobile, calme, moderne et épurée.
+- Mettre en premier le texte coranique et le sens, puis les outils utiles au moment opportun.
+- Une interaction doit avoir une raison d’être ; aucune décoration ne doit se faire passer pour un bouton.
+
+## 2. Architecture
+
+| Univers | Destination | Contenus |
+|---|---|---|
+| Lire | index.html | Reprise, progression, sourates → catégories → Ḥizb |
+| Explorer | explorer.html | Personnages et prophètes, thèmes, questions, paraboles, annonces, Sîra |
+| Apprendre | vocabulaire.html | Mots, racines, révision, progression |
+| Pratiquer | pratiquer.html | Tesbih, noms d’Allah, invocations, situations quotidiennes |
+| Mon espace | espace.html | Activité, favoris, Khatm, attestations, réglages, transfert |
+
+- Le menu principal est commun à toutes les pages via assets/lecture.js. Ne pas réintroduire de second menu complet.
+- Un contenu a une destination principale ; les autres rubriques peuvent y renvoyer, sans le dupliquer.
+- Accueil = lecture : pas d’empilement de raccourcis éditoriaux.
+- Deux niveaux de navigation autant que possible. Un lien contextuel de retour suffit ; éviter un retour « Accueil » à côté d’un retour de niveau identique.
+- Le menu personnalisé reste optionnel. Ne jamais écraser les choix ni les historiques existants.
+
+## 3. Carte et gestes : convention obligatoire
+
+Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur de versets dans assets/extras.js, parcours dans assets/parcours.js, lecteur intégré dans assets/carte-cadre.js.
+
+- Toute série de cartes utilise navigationCarte(surface, avancer, active, options), avec +1 = suivante et -1 = précédente. Ne pas créer de gestionnaire tactile séparé.
+- Le réglage unique « Sens des cartes » (Réglages → Lecture), mémorisé sur l’appareil par la clé navigation-cartes-v1, s’applique aux cartes de lecture, aux parcours de versets, aux révisions, aux noms d’Allah, aux annonces, aux personnages, aux paraboles, aux récits comparés et aux miroirs.
+- Horizontal (par défaut, sens existant de lecture du muṣḥaf) : glisser à droite = suivante, glisser à gauche = précédente.
+- Vertical : glisser vers le haut = suivante, glisser vers le bas = précédente. Un déplacement = une seule carte, transition courte et discrète (180 ms, réduite à zéro si le système demande moins d’animations).
+- Clavier : flèche gauche/bas = suivante, droite/haut = précédente ; ne pas intercepter les champs ni le défilement d’un contenu long.
+- Un seul verset, ou un fragment d’un long verset, à la fois ; les fragments se suivent dans leur ordre. Ne jamais sauter de verset ou de fragment.
+- Toucher hors d’un mot retourne la carte arabe/français lorsque la carte possède deux faces ; toucher un mot ouvre sa fiche. Un swipe ne doit ni retourner la carte ni ouvrir un mot.
+- Les listes ordinaires, recherches, fiches longues et contenus déroulants conservent leur scroll naturel. Sur une carte débordante, laisser défiler le contenu jusqu’au bord avant de naviguer.
+- Les pincements, gestes diagonaux et gestes dans les contrôles spécialisés ne changent pas de carte.
+- Ne jamais terminer une lecture, valider une attestation, supprimer des données ou effectuer un acte irréversible par un swipe. « Terminer » est une action distincte et explicite.
+- Exception : le déplacement des perles du chapelet représente une interaction de comptage, pas une navigation entre cartes ; il conserve son geste propre et le choix de direction. Les gestes de fermeture des panneaux restent également propres à ces panneaux.
+
+## 4. Contrôles et accessibilité
+
+- Une seule commande visible par action et par écran. Si l’action est fréquente, elle reste directement accessible. Réunir les fonctions secondaires dans un menu ou un panneau contextuel.
+- Conserver les boutons Précédent / Suivant comme alternative accessible aux gestes et rendre leurs états indisponibles explicites. Un indicateur de position suffit.
+- Les boutons « Terminer », « Commencer » ou « Reprendre » correspondent à une action réelle et sont clairement distingués du changement de carte.
+- Une cible tactile d’au moins 44 × 44 px ; libellé accessible pour toute icône ; focus visible ; pas d’interaction dépendant du survol.
+- Utiliser des boutons pour une action, des liens pour une destination ; éviter les zones de clic imbriquées. Un texte informatif n’est pas un bouton.
+- Pas de boutons inactifs sans explication, de liens en double, ni de texte qui répète inutilement ce qui est visible.
+- Vérifier les écrans de 320 à 430 px, la rotation, les zones de sécurité iOS, les textes agrandis et l’utilisation clavier.
+
+## 5. Identité visuelle
+
+- Réutiliser les variables de thème --bg, --card, --ink, --mut, --red, --line, --ok et les couleurs sémantiques existantes. Ne pas imposer de couleur claire ou sombre indépendante du thème.
+- Literata pour le français ; Amiri / Amiri Quran pour l’arabe. Respecter les diacritiques, la direction RTL, les mots et les espacements du texte coranique.
+- Surfaces simples, bordures fines, contraste lisible, hiérarchie typographique claire ; grille de 4/8 px pour les espacements. Préférer des rayons de 12–18 px pour les cartes et panneaux.
+- Les six thèmes existants (Clair, Sombre, Soir, Kenzy, Djohra, Kaaba) restent compatibles. Tester particulièrement Clair et Kaaba.
+- Éviter les images décoratives de personnages coraniques. Pour les icônes, reprendre le style de traits commun existant et une légende accessible.
+- Un titre de page clair, une seule action principale, aucune surenchère visuelle. Les animations servent la compréhension et respectent prefers-reduced-motion.
+
+## 6. Intégrité du contenu
+
+- Ne jamais réécrire, retrancher ou décaler un verset, ni changer ses numéros, en-têtes, symboles de lecture ou traduction dans une modification d’interface.
+- Reprendre les données coraniques existantes et le lecteur commun. Les paraphrases, interprétations, exercices et questions de méditation doivent être distingués du texte et de sa traduction.
+- Une explication doit citer ses passages ; identifier les noms issus de la tradition et les points d’interprétation incertains. Ne pas fabriquer de références.
+- Vérifier les bornes des références contre sourates.js et les sources avant publication.
+- Respecter les préférences linguistiques français/arabe, le mode de lecture et la taille du texte.
+
+## 7. Développement
+
+- Les 114 sourates partagent lecture.js et extras.js : modifier le composant commun plutôt que copier du code dans chaque fichier.
+- Réutiliser carte-cadre.js, parcours.js, carteRevision et les composants existants. La navigation et les interactions sont séparées des données.
+- Aucun nouveau framework ni dépendance externe sans nécessité explicite.
+- Toute nouvelle fonctionnalité doit être accessible depuis un des cinq univers et, si pertinente, ajoutée à l’index transversal de recherche.
+- Ne jamais réinitialiser le localStorage, les favoris, le suivi, les réglages, les comptes tesbih ou les préférences. Maintenir les clés existantes et prévoir des migrations ciblées.
+- Les ajouts doivent fonctionner hors ligne quand leur contenu est préchargé ; mettre à jour sw.js et sa version de cache sans effacer les données personnelles.
+- Documenter dans cette charte toute évolution de convention et signaler les limitations réelles.
+
+## 8. Contrôle avant publication
+
+- [ ] Les parcours restent accessibles et les liens vers les versets mènent au bon chapitre et au bon passage.
+- [ ] Le même geste change une seule carte dans les deux modes, y compris sur les longues sourates et chaque fragment.
+- [ ] Toucher un mot, retourner la carte, écouter, partager, ajouter aux favoris et terminer fonctionnent toujours.
+- [ ] Les listes et panneaux longs défilent normalement, les gestes de comptage du chapelet restent indépendants.
+- [ ] Les commandes accessibles au clavier, l’état désactivé, les thèmes, le français et l’arabe sont cohérents.
+- [ ] La barre principale n’a pas été dupliquée et les boutons secondaires ne surchargent pas l’écran.
+- [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.
+- [ ] Vérifier le rendu final publié ; ne pas confondre un commit GitHub avec un test en production.

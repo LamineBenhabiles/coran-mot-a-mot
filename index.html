@@ -50,7 +50,7 @@ main{position:relative}
 #rg .sw{width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .2s;flex:none}
 #rg .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:99px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
 #rg .lg[aria-checked=true] .sw{background:var(--red)}#rg .lg[aria-checked=true] .sw::after{transform:translateX(20px)}
-#rg .rpsw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:7px;vertical-align:-1px}#rg .lgs{display:flex;gap:8px}#rg .lgs button{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Literata,Amiri,serif;cursor:pointer}#rg .lgs button[data-lg=ar]{font:600 18px Amiri,serif}#rg .lgs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--card)}
+#rg .rpsw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:7px;vertical-align:-1px}#rg .lgs{display:flex;gap:8px}#rg .lgs button{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Literata,Amiri,serif;cursor:pointer}#rg .lgs button[data-lg=ar]{font:600 18px Amiri,serif}#rg .lgs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--card)}#rg .rg-swipe{padding:10px 0 12px;border-bottom:1px solid var(--line)}#rg .rg-swipe h3{margin:0 0 8px}#rg .rg-swipe button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px}#rg .rg-arrow{font-size:23px;line-height:1}#rg .rg-swipe .rg-note{margin:9px 0 0}
 #rg .tx{display:flex;align-items:center;gap:10px}#rg .tx button{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Literata,serif;cursor:pointer}#rg .tx b{min-width:52px;text-align:center}
 .part{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
 .part summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
@@ -357,7 +357,7 @@ html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
 <button class="rg-item" data-ouvrir="langue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3M12 5Q10 13 3 16M5 8q2 5 6 7M12 21l5-12 5 12M14 17h6"/></svg><span><span class="frx">Langue</span> <span class="arx">اللغة</span><small id="etat-langue"></small></span></button>
 <button class="rg-item" data-ouvrir="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 14h18M9 14v6M15 14v6"/></svg><span><span class="frx">Menu du bas</span> <span class="arx">القائمة السفلية</span><small id="etat-menu"></small></span></button>
 <a class="rg-item" href="transfert.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg><span><span class="frx">Transférer mon historique</span> <span class="arx">نقل سجلّي</span><small id="etat-transfert"></small></span></a></section>
-<section data-rub="lecture" hidden><div class="rg-card">
+<section data-rub="lecture" hidden><div class="rg-card"><div class="rg-swipe"><h3><span class="frx">Sens des cartes</span> <span class="arx" lang="ar">اتجاه البطاقات</span></h3><div class="lgs" role="group" aria-label="Sens des cartes"><button type="button" data-swipe="horizontal" aria-pressed="true"><span class="rg-arrow" aria-hidden="true">↔</span><span class="frx">Horizontal</span><span class="arn" lang="ar">أفقي</span></button><button type="button" data-swipe="vertical" aria-pressed="false"><span class="rg-arrow" aria-hidden="true">↕</span><span class="frx">Vertical</span><span class="arn" lang="ar">عمودي</span></button></div><p id="rg-swipe-info" class="rg-note" aria-live="polite"></p></div>
 <div class="lg" data-b="frd" role="switch"><span>Français d'abord <b class="arx">الفرنسية أولًا</b><small>Ouvre chaque verset du côté de la traduction.</small></span><i class="sw"></i></div>
 <style>html:not([data-langue=ar]) #rg [data-b="transitions-lecture"] .arn{display:none}</style>
 <button type="button" id="transitions-lecture" hidden aria-pressed="false"></button>
@@ -798,6 +798,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
  }
  function maj(){
   P.querySelectorAll("[data-lg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lg===langueActuelle()));
+  const sens=modeNavigationCarte();P.querySelectorAll("[data-swipe]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.swipe===sens));$("rg-swipe-info").textContent=sens==="vertical"?tr("Haut : carte suivante · Bas : carte précédente","أعلى: البطاقة التالية · أسفل: السابقة"):tr("Droite : carte suivante · Gauche : carte précédente","يمين: البطاقة التالية · يسار: السابقة");
   const th=themeActuel();
   P.querySelectorAll(".rond").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===th));
   P.querySelectorAll(".lg").forEach(l=>l.setAttribute("aria-checked",actif(l.dataset.b)));
@@ -809,7 +810,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
   const nb=P.querySelectorAll('#rg-familles [aria-checked="true"]').length;
   const sep=" · ";
   $("etat-marques").textContent=(actif("rp-tous")?nb+tr("/5 surlignages"," من ٥") : tr("Surlignage désactivé","التظليل معطّل"))+sep+(actif("rep")?tr("Juz’ et Ḥizb visibles","الأجزاء والأحزاب ظاهرة"):tr("Juz’ et Ḥizb masqués","الأجزاء والأحزاب مخفية"));
-  $("etat-lecture").textContent=[actif("frd")?tr("Français d’abord","الفرنسية أولًا"):tr("Arabe d’abord","العربية أولًا"),actif("defilement")?(rythme.value==="rapide"?tr("Rapide","سريع"):tr("Adaptatif","ذكي")):tr("Manuel","يدوي"),actif("transitions-lecture")?tr("Avec transitions","مع الربط"):tr("Sans transitions","دون ربط")].join(sep);
+  $("etat-lecture").textContent=[actif("frd")?tr("Français d’abord","الفرنسية أولًا"):tr("Arabe d’abord","العربية أولًا"),actif("defilement")?(rythme.value==="rapide"?tr("Rapide","سريع"):tr("Adaptatif","ذكي")):tr("Manuel","يدوي"),actif("transitions-lecture")?tr("Avec transitions","مع الربط"):tr("Sans transitions","دون ربط"),sens==="vertical"?tr("Vertical","عمودي"):tr("Horizontal","أفقي")].join(sep);
   $("etat-aspect").textContent=themeNom[th]+sep+(actif("ccOn")?tr("Mots en couleur","كلمات ملوّنة"):tr("Sans couleurs","دون ألوان"));
   $("etat-langue").textContent={fr:"Français",ar:"العربية",deux:"Français et arabe"}[langueActuelle()];
   $("etat-menu").textContent=document.documentElement.dataset.menuPersonnalise==="oui"?P.querySelectorAll('#choix-menu-bas input:not(#menu-mode-personnalise):checked').length+tr("/5 raccourcis"," من ٥ اختصارات"):tr("Cinq univers","خمسة أقسام");
@@ -861,6 +862,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
    try{sessionStorage.setItem("rg-langue-retour","1")}catch{}
    choisirLangue(b.dataset.lg);return;
   }
+  if(b.dataset.swipe){choisirNavigationCarte(b.dataset.swipe);maj();return}
   if(b.dataset.t){choisirTheme(b.dataset.t);maj();return}
   if(b.dataset.b){$(b.dataset.b).click();if(b.dataset.b==="frd")fr=frDabord();maj();return}
   if(b.dataset.x){$(b.dataset.x).click();fr=false;maj()}
