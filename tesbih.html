@@ -66,11 +66,17 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
  #objectif-dialog::backdrop{background:#0008}
  #objectif-dialog form{display:grid;gap:12px}
  #objectif-dialog input{width:100%;font:inherit;padding:8px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+ 
+.tb-modes{display:flex;gap:8px;margin:12px 0}.tb-modes button,.tb-panel button,.tb-moments button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}.tb-modes button{flex:1}.tb-modes button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:600}.tb-panel{position:fixed;inset:0;z-index:200;background:var(--bg);overflow:auto;padding: max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));text-align:center}.tb-panel[hidden]{display:none}.tb-inner{max-width:620px;margin:auto}.tb-head{display:flex;justify-content:space-between;align-items:center}.tb-ar{font:32px/1.7 Amiri,serif;margin:24px 0 0}.tb-count{font-size:64px;color:var(--red);line-height:1.2;font-variant-numeric:tabular-nums}.tb-strand{width:100%;touch-action:none;user-select:none;cursor:grab;display:block}.tb-options{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}.tb-moments{display:grid;gap:6px;margin:12px 0}.tb-moments button{text-align:left;display:flex;justify-content:space-between;align-items:center}.tb-moments span{font:22px Amiri,serif}.tb-progress{height:5px;background:var(--line);border-radius:10px;overflow:hidden}.tb-progress i{display:block;height:100%;background:var(--ok)}.tb-summary{color:var(--mut);font-size:14px;margin:10px 0}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html" aria-current="page">Tesbih<small>التسبيح</small></a></div></details></nav>
 <h2 class="hs">Tesbih <span class="arx">التسبيح</span></h2>
 <p class="intro">Règle tes objectifs (0 = ignoré), puis lance la séance. Les comptes repartent à zéro chaque jour.</p>
+<div class="tb-modes" aria-label="Mode de rappel"><button id="tb-cards" aria-pressed="true">Cartes</button><button id="tb-beads" aria-pressed="false">Chapelet</button></div>
+<div class="tb-summary" id="tb-summary"></div><div class="tb-progress"><i id="tb-progress"></i></div>
+<details><summary class="hs">Choisir son moment de rappel</summary><div class="tb-moments"><button data-moment="priere">Après la prière <span lang="ar">بعد الصلاة</span></button><button data-moment="pardon">Demander pardon <span lang="ar">الاستغفار</span></button><button data-moment="libre">Rappel libre · objectifs personnels <span lang="ar">ذكر حر</span></button></div></details>
+<section id="tb-panel" class="tb-panel" hidden aria-label="Chapelet interactif"><div class="tb-inner"><div class="tb-head"><button id="tb-close">Retour</button><span>التسبيح</span><button id="tb-undo">Corriger</button></div><div id="tb-ar" class="tb-ar" lang="ar" dir="rtl"></div><div id="tb-fr"></div><div id="tb-count" class="tb-count" aria-live="polite"></div><div id="tb-goal"></div><svg id="tb-strand" class="tb-strand" viewBox="0 0 340 180" role="button" tabindex="0" aria-label="Faire passer une perle"><defs><radialGradient id="tb-grad" cx="30%" cy="23%" r="80%"><stop offset="0" stop-color="#f5eee0"/><stop id="tb-mid" offset=".35" stop-color="#8eb39e"/><stop id="tb-dark" offset="1" stop-color="#294b3d"/></radialGradient></defs><path d="M -20 155 Q 155 15 360 55" fill="none" stroke="currentColor" opacity=".35" stroke-width="2"/><g id="tb-g"></g></svg><p class="intro" id="tb-hint">Fais glisser une perle ou touche le fil.</p><div class="tb-options"><button id="tb-prev">Précédent</button><button id="tb-next">Suivant</button><button id="tb-switch">Mode cartes</button></div><div class="tb-options"><label>Perles <select id="tb-material"><option value="jade">Jade</option><option value="bois">Bois</option><option value="ambre">Ambre</option><option value="onyx">Onyx</option><option value="nacre">Nacre</option></select></label><label><input type="checkbox" id="tb-reverse"> Sens inverse</label></div><p class="note" id="tb-status" role="status"></p></div></section>
 <div class="prereglages" aria-label="Préréglages">
  <button type="button" id="apres-priere">Après la prière · 33–33–34</button>
  <button type="button" id="tout-zero">Tout à 0</button>
@@ -127,7 +133,7 @@ const TESBIH={liste:[
  ])];
  const actives=()=>ordre.filter(k=>TESBIH.objectif(k)>0);
  const prochain=()=>{const A=actives(),i=A.find(k=>TESBIH.compte(k)<TESBIH.objectif(k));return i==null?A[0]:i};
- function ouvrir(i){
+ function ouvrirCarte(i){
   // la carte s'ouvre sur la formule i (position mémorisée par la carte commune)
   const A=actives();if(!A.length)return;if(!A.includes(i))i=A[0];
   TESBIH.ordre=A;
@@ -137,6 +143,7 @@ const TESBIH={liste:[
  }
  function afficher(){
   const fait=L.reduce((a,f,k)=>a+Math.min(TESBIH.compte(k),TESBIH.objectif(k)),0),total=L.reduce((a,f,k)=>a+TESBIH.objectif(k),0);
+  tb("summary").textContent="Mon rappel du jour · "+fait+" / "+total;tb("progress").style.width=(total?100*fait/total:0)+"%";
   const btn=document.getElementById("commencer");
   btn.disabled=!total;
   document.getElementById("reset-tesbih").disabled=!Object.values(lire().c).some(n=>n>0);
@@ -153,6 +160,34 @@ const TESBIH={liste:[
    <span class="ordre"><button type="button" data-deplacer="-1" aria-label="Monter la formule" title="Monter"${position===0?" disabled":""}>↑</button><button type="button" data-deplacer="1" aria-label="Descendre la formule" title="Descendre"${position===ordre.length-1?" disabled":""}>↓</button></span></small></span></div>`;
   }).join("");
  }
+
+ const tb=id=>document.getElementById("tb-"+id);
+ const pref=(k,v)=>{try{if(v!==undefined)localStorage.setItem("tesbih-ui-"+k,v);return localStorage.getItem("tesbih-ui-"+k)}catch{return null}};
+ let mode=pref("mode")==="billes"?"billes":"cartes", courant=0, busy=false, start=null, offset=0, epoch=0;
+ const panel=tb("panel"), strand=tb("strand"), g=tb("g");
+ function choisirMode(m){mode=m;pref("mode",m);tb("cards").setAttribute("aria-pressed",m==="cartes");tb("beads").setAttribute("aria-pressed",m==="billes")}
+ choisirMode(mode);tb("cards").onclick=()=>choisirMode("cartes");tb("beads").onclick=()=>choisirMode("billes");
+ const mats={jade:["#8eb39e","#294b3d"],bois:["#bc8a57","#654023"],ambre:["#e8b64d","#94600c"],onyx:["#777","#161616"],nacre:["#e4ded5","#92929e"]};
+ tb("material").value=pref("material")||"jade";tb("reverse").checked=pref("reverse")==="true";
+ function stylePerles(){const m=mats[tb("material").value]||mats.jade;tb("mid").setAttribute("stop-color",m[0]);tb("dark").setAttribute("stop-color",m[1]);strand.style.transform=tb("reverse").checked?"scaleX(-1)":""}
+ tb("material").onchange=()=>{pref("material",tb("material").value);stylePerles()};tb("reverse").onchange=()=>{pref("reverse",String(tb("reverse").checked));stylePerles()};stylePerles();
+ function dessiner(shift=0){const n=Math.min(TESBIH.compte(courant),TESBIH.objectif(courant)),o=TESBIH.objectif(courant);g.replaceChildren();for(let j=Math.max(0,n-5);j<Math.min(o,n+6);j++){let x=j<n?110-(n-1-j)*39:225+(j-n)*39;if(j===n)x+=shift;if(x<-25||x>365)continue;const t=(x+20)/380,y=(1-t)*(1-t)*155+2*t*(1-t)*15+t*t*55,c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",18);c.setAttribute("fill","url(#tb-grad)");g.append(c)}}
+ function rendu(){const f=L[courant],o=TESBIH.objectif(courant),n=Math.min(o,TESBIH.compte(courant));tb("ar").textContent=f.ar;tb("fr").textContent=f.sens||f.fr;tb("count").textContent=n;tb("goal").textContent="/ "+o;tb("status").textContent=n>=o?"Série terminée":"";dessiner();afficher()}
+ function ouvrir(i){if(mode==="cartes")return ouvrirCarte(i);const A=actives();if(!A.length)return;courant=A.includes(i)?i:A[0];epoch++;busy=false;start=null;offset=0;panel.hidden=false;rendu();tb("close").focus()}
+ function fermer(){epoch++;busy=false;start=null;offset=0;panel.hidden=true;afficher();document.getElementById("commencer").focus()}
+ tb("close").onclick=fermer;tb("switch").onclick=()=>{const i=courant;fermer();choisirMode("cartes");ouvrirCarte(i)};
+ function naviguer(d){if(busy)return;const A=actives(),i=A.indexOf(courant)+d;if(i>=0&&i<A.length){courant=A[i];rendu()}}
+ tb("prev").onclick=()=>naviguer(-1);tb("next").onclick=()=>naviguer(1);
+ tb("undo").onclick=()=>{if(busy)return;const e=lire();e.c[courant]=Math.max(0,(e.c[courant]||0)-1);ecrire(e);rendu()};
+ function avancer(){if(busy||TESBIH.compte(courant)>=TESBIH.objectif(courant))return;busy=true;const token=epoch,i=courant,initial=offset,begin=performance.now(),duration=matchMedia("(prefers-reduced-motion: reduce)").matches?1:240;function frame(t){if(token!==epoch)return;const p=Math.min(1,(t-begin)/duration);dessiner(initial+(-115-initial)*(1-Math.pow(1-p,3)));if(p<1){requestAnimationFrame(frame);return}TESBIH.plus(i);offset=0;busy=false;rendu();const fini=TESBIH.compte(i)>=TESBIH.objectif(i);try{navigator.vibrate?.(fini?60:10)}catch{}if(fini){busy=true;setTimeout(()=>{if(token!==epoch)return;busy=false;const A=actives(),next=A.slice(A.indexOf(i)+1).find(k=>TESBIH.compte(k)<TESBIH.objectif(k));if(next!==undefined){courant=next;rendu()}else tb("status").textContent=A.every(k=>TESBIH.compte(k)>=TESBIH.objectif(k))?"Séance terminée":"Série terminée · autres formules disponibles"},650)}}requestAnimationFrame(frame)}
+ strand.addEventListener("pointerdown",e=>{if(busy||start!==null||!e.isPrimary)return;start=e.clientX;strand.setPointerCapture(e.pointerId)});
+ strand.addEventListener("pointermove",e=>{if(start===null||busy||!e.isPrimary)return;offset=Math.max(-115,Math.min(0,(e.clientX-start)*(tb("reverse").checked?-1:1)*340/strand.getBoundingClientRect().width));dessiner(offset)});
+ strand.addEventListener("pointerup",e=>{if(start===null||!e.isPrimary)return;const d=(e.clientX-start)*(tb("reverse").checked?-1:1);start=null;if(d<-15||Math.abs(d)<8)avancer();else{offset=0;dessiner()}});
+ strand.addEventListener("pointercancel",()=>{start=null;offset=0;dessiner()});
+ strand.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();avancer()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)fermer()});
+ document.querySelectorAll("[data-moment]").forEach(b=>b.onclick=()=>{if(b.dataset.moment==="priere")appliquerObjectifs([33,33,34]);else if(b.dataset.moment==="pardon"){const a=[];a[4]=33;appliquerObjectifs(a)}else{document.getElementById("formules").scrollIntoView({behavior:"smooth"});return}ouvrir(prochain())});
+
  const F=document.getElementById("formules");
  const dialogue=document.getElementById("objectif-dialog");
  const nombre=document.getElementById("objectif-nombre");
