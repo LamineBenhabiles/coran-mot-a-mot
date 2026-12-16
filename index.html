@@ -38,11 +38,6 @@ html:not(.sans-couleurs) .part[data-pt]{border-inline-start:5px solid var(--ptc)
 .top{display:none!important}
 main{position:relative}
 .entete-accueil .raccourcis-accueil{display:none}
-#rgScrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
-#rgScrim.on{opacity:1;pointer-events:auto}
-#rg{max-height:90dvh;overflow-y:auto;position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px -10px rgba(0,0,0,.35);max-width:620px;margin:0 auto}
-#rg.on{transform:none}
-#rg .poig{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
 #rg h3{margin:14px 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
 #rg .ronds{display:flex;gap:4px;justify-content:space-between}
 #rg .rond{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font:13px Literata,serif;cursor:pointer;padding:0}
@@ -260,6 +255,51 @@ html:has(#study-reader[open]){overflow:hidden}
 #study-reader output{min-width:58px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
 @media(max-width:620px),(max-height:540px){#study-reader{height:100vh;height:100dvh;width:100%;border:0;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}#study-reader[open]{gap:10px}}
 @media(prefers-reduced-motion:no-preference){#study-reader .study-content{animation:study-in .18s ease-out}@keyframes study-in{from{opacity:.3;transform:translateY(6px)}}}
+html:has(#rg[open]){overflow:hidden}
+#rg{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;font:16px/1.5 Literata,Amiri,serif}
+#rg:not([open]),#rg [hidden],#rg .poig,#rg #choix-menu-bas summary{display:none!important}
+#rg::backdrop{background:var(--bg)}
+#rg .rg-wrap{max-width:610px;margin:auto;padding:0 16px calc(38px + env(safe-area-inset-bottom))}
+#rg .rg-head{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:5;padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+#rg .rg-head strong{font-size:clamp(19px,5vw,25px);line-height:1.2}
+#rg button{cursor:pointer}
+#rg :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#rg .rg-head button,#rg .tx button{border:1px solid var(--line);border-radius:14px;min-width:44px;min-height:44px;padding:5px 10px;background:var(--card);color:var(--red);font:600 15px Literata,Amiri,serif}
+#rg .rg-head #rg-done{background:var(--red);color:var(--card);padding-inline:15px}
+#rg .rg-card,#rg .rg-item,#rg #choix-menu-bas{box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 16px;margin:0 0 10px;color:inherit;width:100%}
+#rg .rg-item{display:flex;align-items:center;gap:12px;text-align:start;text-decoration:none;font:inherit}
+#rg .rg-item:hover{border-color:var(--red)}
+#rg .rg-item svg{width:25px;flex:none;stroke:var(--red);stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#rg .rg-item>span{flex:1;min-width:0;font-weight:600}
+#rg .rg-item small,#rg .rg-note,#rg .lg small{display:block;font:400 13px/1.5 Literata,Amiri,serif;color:var(--mut);margin-top:3px}
+#rg .rg-item:after{content:"›";font-size:25px;color:var(--red)}
+#rg[dir=rtl] .rg-item:after{transform:rotate(180deg)}
+#rg .rg-card .lg{font-weight:600;padding:14px 0}
+#rg .lg span{min-width:0}
+#rg .sw{direction:ltr}
+#rg .sw:after{left:3px;right:auto}
+#rg .rg-card h3{margin:6px 0 10px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)}
+#rg .rg-card .ronds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 5px}
+#rg .rg-card .rond{font-size:14px;padding:6px 0}
+#rg .rg-card .rond i{width:42px;height:42px}
+#rg .rg-card .rond[aria-pressed=true]{color:var(--red)}
+#rg .lgs button{min-width:0;padding:3px}
+#rg .rg-sample{background:linear-gradient(140deg,color-mix(in srgb,var(--red) 10%,transparent),transparent 70%),var(--card);border-color:color-mix(in srgb,var(--red) 38%,var(--line));text-align:center}
+#rg #rg-flip{display:block;font:inherit;color:inherit;background:none;border:0;padding:0;width:100%}
+#rg .rg-cap{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px;color:var(--red)}
+#rg #rg-ar{font:calc(27px * var(--tx,1))/1.85 "Amiri Quran",Amiri,serif;display:block;margin:10px auto}
+#rg #rg-fr{display:block;font-size:19px;margin:20px auto}
+#rg .rg-size{border-top:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;padding-top:10px;font-size:14px}
+#rg .rg-size .tx{direction:ltr;gap:4px}
+#rg .rg-size button:disabled{opacity:.4}
+#rg .rg-note{text-align:center;margin:12px 0}
+#rg #rythmes{border-top:1px solid var(--line);padding-top:12px}
+#rg #choix-menu-bas [role=status]{position:sticky;top:calc(68px + env(safe-area-inset-top));padding:8px 0;background:var(--card);color:var(--red)}
+#rg #choix-menu-bas button:last-child{display:none}
+#rg .rg-example{margin:6px 0 12px;padding:12px 14px;border-inline-start:3px solid var(--red);background:var(--bg);border-radius:8px;font-size:14px}
+#rg .rg-example small{color:var(--red);display:block;margin-bottom:4px}
+#rg .rg-example p{margin:6px 0}
+
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <header class="entete-accueil">
@@ -272,25 +312,28 @@ html:has(#study-reader[open]){overflow:hidden}
 </header>
 
 <div class="top"><button id="ccOn" type="button">🎨 Couleurs</button><button id="theme" type="button"></button><button id="rep" type="button"></button><button id="frd" type="button">🇫🇷 Français d'abord</button><span class="tx"><button id="txm" type="button" aria-label="Texte arabe plus petit">A−</button><b id="txv"></b><button id="txp" type="button" aria-label="Texte arabe plus grand">A+</button></span></div>
-<div id="rgScrim"></div>
-<div id="rg" role="dialog" aria-label="Réglages"><div class="poig"></div>
-<h3>Langue <span class="arx">اللغة</span></h3><div class="lgs"><button data-lg="fr">Français</button><button data-lg="ar">العربية</button><button data-lg="deux">Les deux</button></div>
-<h3>Thème <span class="arx">المظهر</span></h3><div class="ronds">
-<button class="rond" data-t="light"><i style="background:linear-gradient(140deg,#fffef9 35%,#006859 36%,#063c36)"></i>Clair<small>فاتح</small></button>
-<button class="rond" data-t="dark"><i style="background:linear-gradient(140deg,#85dafa 35%,#185684 36%,#080f20)"></i>Sombre<small>داكن</small></button>
-<button class="rond" data-t="soir"><i style="background:linear-gradient(140deg,#ffaf70 35%,#793b22 36%,#170f0d)"></i>Soir<small>ليلي</small></button>
-<button class="rond" data-t="kenzy"><i style="background:linear-gradient(140deg,#ff8798 35%,#b41d45 36%,#310f1e)"></i>Kenzy<small>كنزي</small></button>
-<button class="rond" data-t="djohra"><i style="background:linear-gradient(140deg,#f4edfc 35%,#953b91 36%,#441362)"></i>Djohra<small>جوهرة</small></button>
-<button class="rond" data-t="kaaba"><i style="background:linear-gradient(180deg,#000 0 30%,#d9b44a 30% 40%,#000 40%)"></i>Kaaba<small>الكعبة</small></button>
-</div>
-<h3>Affichage <span class="arx">العرض</span></h3>
-<div class="lg" data-b="ccOn" role="switch"><span>🎨 Couleurs des mots <b class="arx">ألوان الكلمات</b><small>Allah, prophètes, Paradis, Enfer… et signes de lecture</small></span><i class="sw"></i></div>
-<div class="lg" data-b="rep" role="switch"><span><span id="repere-hizb"></span> Juz’ et Ḥizb <b class="arx">الأجزاء والأحزاب</b><small>Étiquettes sur les versets et les sourates</small></span><i class="sw"></i></div>
+<div id="rgScrim" hidden></div>
+<dialog id="rg" aria-labelledby="rg-title">
+<div class="rg-wrap">
+<div class="rg-head"><button id="rg-back" hidden aria-label="Retour">‹</button><strong id="rg-title">Réglages</strong><button id="rg-done">Terminé</button></div>
+<div class="rg-card rg-sample" id="rg-preview">
+<button id="rg-flip"><span class="rg-cap"><span id="rg-label"></span><span id="rg-turn"></span></span>
+<span lang="ar" dir="rtl" id="rg-ar">ٱلْحَمْدُ <span class="w c-allah">لِلَّهِ رَبِّ</span> ٱلْعَـٰلَمِينَ</span><span id="rg-fr" hidden lang="fr" dir="ltr">Louange à Allah, Seigneur de l’Univers.</span></button>
+<div class="rg-size"><span id="rg-size-label"></span><div class="tx"><button aria-label="Réduire la taille du texte arabe" data-x="txm">A−</button><b id="rgtx"></b><button aria-label="Agrandir le texte arabe" data-x="txp">A+</button></div></div></div>
+<section data-rub="accueil"><button class="rg-item" data-ouvrir="lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14"/></svg><span><span class="frx">Lecture</span> <span class="arx">القراءة</span><small id="etat-lecture"></small></span></button>
+<button class="rg-item" data-ouvrir="aspect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20c4 0-1-6 4-6 8 0 6-14-4-14M6 11h1M9 7h1M14 7h1M17 10h1"/></svg><span><span class="frx">Apparence</span> <span class="arx">المظهر</span><small id="etat-aspect"></small></span></button>
+<button class="rg-item" data-ouvrir="marques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5zM9 8h6M9 11h3"/></svg><span><span class="frx">Repères du texte</span> <span class="arx">علامات النص</span><small id="etat-marques"></small></span></button>
+<button class="rg-item" data-ouvrir="langue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3M12 5Q10 13 3 16M5 8q2 5 6 7M12 21l5-12 5 12M14 17h6"/></svg><span><span class="frx">Langue</span> <span class="arx">اللغة</span><small id="etat-langue"></small></span></button>
+<button class="rg-item" data-ouvrir="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 14h18M9 14v6M15 14v6"/></svg><span><span class="frx">Menu du bas</span> <span class="arx">القائمة السفلية</span><small id="etat-menu"></small></span></button>
+<a class="rg-item" href="transfert.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg><span><span class="frx">Transférer mon historique</span> <span class="arx">نقل سجلّي</span><small id="etat-transfert"></small></span></a></section>
+<section data-rub="lecture" hidden><div class="rg-card">
+<div class="lg" data-b="frd" role="switch"><span>Français d'abord <b class="arx">الفرنسية أولًا</b><small>Ouvre chaque verset du côté de la traduction.</small></span><i class="sw"></i></div>
 <style>html:not([data-langue=ar]) #rg [data-b="transitions-lecture"] .arn{display:none}</style>
 <button type="button" id="transitions-lecture" hidden aria-pressed="false"></button>
-<div class="lg" data-b="transitions-lecture" role="switch" tabindex="0"><span><span class="frx">Transitions entre les parties</span> <b class="arx">الربط بين المقاطع</b><small class="frx">Dès le verset 1, retrouve les parties de « Comprendre ». Fais défiler les cartes de transition comme les versets. En lecture automatique, leur durée dépend de la longueur du texte.</small><small class="arn" dir="rtl">تمهيد من الآية الأولى وشرح يربط كل مقطع بما يليه. تُعرض بطاقات الربط مثل الآيات، وتتناسب مدة العرض التلقائي مع طول النص.</small></span><i class="sw"></i></div>
+<div class="lg" data-b="transitions-lecture" role="switch" tabindex="0"><span><span class="frx">Transitions entre les parties</span> <b class="arx">الربط بين المقاطع</b><small class="frx">Retrouve le fil de « Comprendre » avant le verset 1, puis entre les parties.</small><small class="arn" dir="rtl">تمهيد من الآية الأولى وشرح يربط كل مقطع بما يليه. تُعرض بطاقات الربط مثل الآيات، وتتناسب مدة العرض التلقائي مع طول النص.</small></span><i class="sw"></i></div>
+<div id="rg-exemple" class="rg-example" hidden><small>Al-Baqara · 1–20</small><b>Un même Livre, trois façons de l’accueillir</b><p>Certains croient au Livre, d’autres le rejettent, d’autres encore disent croire tout en cachant leur refus.</p></div>
 <button type="button" id="defilement" hidden aria-pressed="false"></button>
-<div class="lg" data-b="defilement" role="switch" tabindex="0"><span>Défilement adaptatif <b class="arx">التمرير التلقائي</b><small>Utilise le bouton de pause pour suspendre ou reprendre le défilement.</small></span><i class="sw"></i></div>
+<div class="lg" data-b="defilement" role="switch" tabindex="0"><span>Défilement automatique <b class="arx">التمرير التلقائي</b><small>Les cartes avancent seules. Tu peux faire une pause à tout moment.</small></span><i class="sw"></i></div>
 <div id="rythmes" hidden>
 <label for="rythme">Rythme de lecture <b class="arx">سرعة القراءة</b></label>
 <select id="rythme" style="display:block;width:100%;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--red);font:inherit">
@@ -299,12 +342,17 @@ html:has(#study-reader[open]){overflow:hidden}
 </select>
 <small id="aide-rythme" style="display:block;color:var(--mut);margin-bottom:12px" aria-live="polite"></small>
 </div>
-<div class="lg" data-b="frd" role="switch"><span>🇫🇷 Français d'abord <b class="arx">الفرنسية أولًا</b><small>La carte commence par la traduction</small></span><i class="sw"></i></div>
-<h3>Taille de l'arabe <span class="arx">حجم الخط العربي</span></h3><div class="tx"><button data-x="txm">A−</button><b id="rgtx"></b><button data-x="txp">A+</button></div>
-<h3>Repères <span class="arx">العلامات</span></h3>
-<button type="button" id="rp-tous" hidden aria-pressed="true"></button>
-<div class="lg" data-b="rp-tous" role="switch"><span>Tous les repères <b class="arx">كل العلامات</b><small>Coupe ou rallume toutes les couleurs ci-dessous</small></span><i class="sw"></i></div>
-<button type="button" id="rp-dialogue" hidden aria-pressed="true"></button>
+</div></section>
+<section data-rub="aspect" hidden><div class="rg-card"><h3>Thème <span class="arx">المظهر</span></h3><div class="ronds">
+<button class="rond" data-t="light"><i style="background:linear-gradient(140deg,#fffef9 35%,#006859 36%,#063c36)"></i>Clair<small>فاتح</small></button>
+<button class="rond" data-t="dark"><i style="background:linear-gradient(140deg,#85dafa 35%,#185684 36%,#080f20)"></i>Sombre<small>داكن</small></button>
+<button class="rond" data-t="soir"><i style="background:linear-gradient(140deg,#ffaf70 35%,#793b22 36%,#170f0d)"></i>Soir<small>ليلي</small></button>
+<button class="rond" data-t="kenzy"><i style="background:linear-gradient(140deg,#ff8798 35%,#b41d45 36%,#310f1e)"></i>Kenzy<small>كنزي</small></button>
+<button class="rond" data-t="djohra"><i style="background:linear-gradient(140deg,#f4edfc 35%,#953b91 36%,#441362)"></i>Djohra<small>جوهرة</small></button>
+<button class="rond" data-t="kaaba"><i style="background:linear-gradient(180deg,#000 0 30%,#d9b44a 30% 40%,#000 40%)"></i>Kaaba<small>الكعبة</small></button>
+</div><div class="lg" data-b="ccOn" role="switch"><span>Couleurs des mots <b class="arx">ألوان الكلمات</b><small>Allah, prophètes, Paradis, Enfer… et signes de lecture</small></span><i class="sw"></i></div></div></section>
+<section data-rub="marques" hidden><div class="rg-card"><div class="lg" data-b="rep" role="switch"><span><span id="repere-hizb"></span> Juz’ et Ḥizb <b class="arx">الأجزاء والأحزاب</b><small>Étiquettes sur les versets et les sourates</small></span><i class="sw"></i></div></div><div class="rg-card"><button type="button" id="rp-tous" hidden aria-pressed="true"></button>
+<div class="lg" data-b="rp-tous" role="switch"><span>Surlignage des mots <b class="arx">كل العلامات</b><small>Désactive les cinq familles sans perdre ta sélection.</small></span><i class="sw"></i></div><div id="rg-familles"><button type="button" id="rp-dialogue" hidden aria-pressed="true"></button>
 <div class="lg" data-b="rp-dialogue" role="switch"><span><i class="rpsw" style="background:linear-gradient(90deg,rgba(224,165,38,.6) 50%,rgba(46,160,90,.55) 50%)"></i>Dialogue <b class="arx">الحوار</b><small>« il dit », « ils t’interrogent » · « dis »</small></span><i class="sw"></i></div>
 <button type="button" id="rp-appel" hidden aria-pressed="true"></button>
 <div class="lg" data-b="rp-appel" role="switch"><span><i class="rpsw" style="background:rgba(52,120,220,.55)"></i>Appels <b class="arx">النداء</b><small>يا أيها الذين آمنوا، يا قوم…</small></span><i class="sw"></i></div>
@@ -313,10 +361,10 @@ html:has(#study-reader[open]){overflow:hidden}
 <button type="button" id="rp-parabole" hidden aria-pressed="true"></button>
 <div class="lg" data-b="rp-parabole" role="switch"><span><i class="rpsw" style="background:rgba(235,120,30,.6)"></i>Paraboles <b class="arx">الأمثال</b><small>مثل، كمثل</small></span><i class="sw"></i></div>
 <button type="button" id="rp-invocation" hidden aria-pressed="true"></button>
-<div class="lg" data-b="rp-invocation" role="switch"><span><i class="rpsw" style="background:rgba(230,80,150,.55)"></i>Invocations <b class="arx">الدعاء</b><small>ربنا، رب…</small></span><i class="sw"></i></div>
-<h3>Mon historique <span class="arx">سجلّي</span></h3>
-<a class="rgt" href="transfert.html"><span>Transférer mon historique <b class="arx">نقل سجلّي</b><small>Retrouver les mêmes lectures sur iPhone et iPad (QR code ou fichier)</small></span><i class="chev" aria-hidden="true">›</i></a>
-</div>
+<div class="lg" data-b="rp-invocation" role="switch"><span><i class="rpsw" style="background:rgba(230,80,150,.55)"></i>Invocations <b class="arx">الدعاء</b><small>ربنا، رب…</small></span><i class="sw"></i></div></div></div></section>
+<section data-rub="langue" hidden><div class="rg-card"><h3>Langue <span class="arx">اللغة</span></h3><div class="lgs"><button data-lg="fr">Français</button><button data-lg="ar">العربية</button><button data-lg="deux">Les deux</button></div><p id="rg-lang-note" class="rg-note"></p></div></section>
+<section data-rub="menu" hidden><div class="poig"></div></section>
+<p class="rg-note" id="rg-save"></p></div></dialog>
 <div id="tableau"><a id="khatm" href="khatm.html"></a><div id="bilan"></div></div>
 <div class="bloc-reprise"><button type="button" id="reprise"></button><a id="questions-accueil" href="questions.html"><span>Questions du Coran</span><span aria-hidden="true">›</span></a><a id="vie-accueil" href="vie.html"><span>Dans ma vie <span class="arx">في حياتي</span></span><span aria-hidden="true">›</span></a></div>
 <div class="hliste"><h2><span class="frx">Toutes les sourates</span> <span class="arx">كل السور</span></h2><span class="act"><button type="button" id="loupe" aria-label="Rechercher une sourate" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></span></div>
@@ -650,7 +698,7 @@ let ev;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;inst.s
 inst.onclick=()=>{if(ev){ev.prompt();ev=null;inst.style.display="none"}};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update());let rl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl){rl=false;location.reload()}})}
 
-// Réglages : une icône, un panneau en bas
+// Réglages de lecture
 (()=>{const P=document.getElementById("rg"),S=document.getElementById("rgScrim"),$=id=>document.getElementById(id);
  const liens = $("transitions-lecture");
  function lireLiens() {
@@ -676,10 +724,11 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
  });
  const rythme = $("rythme");
  function afficherRythme() {
-   $("rythmes").hidden = defilement.getAttribute("aria-pressed") !== "true";
+   $("rythmes").hidden=false;
+   if(langueActuelle()==="ar"){$("aide-rythme").textContent=rythme.value==="rapide"?"ثانية لكل بطاقة و٠٫٤ ثانية لكل كلمة، بحد أدنى ثانيتين.":"تتكيف السرعة مع آخر عشر بطاقات مررتها بنفسك.";return}
    $("aide-rythme").textContent = rythme.value === "rapide"
-     ? "1 seconde par carte et 0,4 seconde par mot, avec un minimum de 2 secondes."
-     : "Le rythme s’ajuste aux 10 dernières cartes que tu as fait avancer toi-même. Reviens en arrière après un passage automatique pour ralentir.";
+     ? "Sur les versets, compte 1 seconde par carte et 0,4 seconde par mot, avec un minimum de 2 secondes."
+     : "Le rythme s’adapte aux 10 dernières cartes que tu as fait défiler toi-même. Revenir en arrière après un passage automatique le ralentit.";
  }
  try { if (localStorage.getItem("defilement-mode") === "rapide") rythme.value = "rapide"; } catch {}
  rythme.onchange = () => {
@@ -695,29 +744,103 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
      afficherRythme();
    } catch {}
  };
- P.querySelector('[data-b="transitions-lecture"]').onkeydown = P.querySelector('[data-b="defilement"]').onkeydown = event => {
-   if (event.key === "Enter" || event.key === " ") {
-     event.preventDefault();
-     event.currentTarget.click();
-   }
- };
- const maj=()=>{P.querySelectorAll("[data-lg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lg===langueActuelle()));const th=themeActuel();P.querySelectorAll(".rond").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===th));
-  P.querySelectorAll(".lg").forEach(l=>{const b=$(l.dataset.b);l.setAttribute("aria-checked",b?b.getAttribute("aria-pressed")==="true":false)});$("rgtx").textContent=$("txv").textContent};
- const ouvrir=()=>{maj();P.classList.add("on");S.classList.add("on")},fermer=()=>{P.classList.remove("on");S.classList.remove("on");
-   if(location.hash==="#reglages-rapides"){
-     if(document.referrer.startsWith(new URL("./",location.href).href) && history.length>1) history.back();
-     else history.replaceState(null,"",location.pathname+location.search);
-   }
- };
- const retour=lecture.retour(document.createElement("button"));
- retour.type="button";P.querySelector(".poig").after(retour);
+ const ar=langueActuelle()==="ar",tr=(f,a)=>ar?a:f;
+ const actif=id=>$(id).getAttribute("aria-pressed")==="true";
+ const titre={accueil:tr("Réglages","الإعدادات"),lecture:tr("Lecture","القراءة"),aspect:tr("Apparence","المظهر"),langue:tr("Langue","اللغة"),marques:tr("Repères du texte","علامات النص"),menu:tr("Menu du bas","القائمة السفلية")};
+ const themeNom={light:tr("Clair","فاتح"),dark:tr("Sombre","داكن"),soir:tr("Soir","ليلي"),djohra:tr("Djohra","جوهرة"),kenzy:tr("Kenzy","كنزي"),kaaba:tr("Kaaba","الكعبة")};
+ let page="accueil",fr=false;
+ P.dir=ar?"rtl":"ltr";
+ $("rg-label").textContent=tr("Aperçu · Al-Fatiha 1:2","معاينة · الفاتحة ١:٢");
+ $("rg-size-label").textContent=tr("Taille de l’arabe","حجم الخط العربي");
+ $("rg-done").textContent=tr("Terminé","تم");
+ $("rg-save").textContent=tr("Tes choix sont enregistrés sur cet appareil.","تُحفظ اختياراتك على هذا الجهاز.");
+ $("rg-lang-note").textContent=tr("La langue change les menus. Les versets restent en arabe et leur traduction en français.","تتغير لغة القوائم فقط. تبقى الآيات بالعربية والترجمة بالفرنسية.");
+ $("etat-transfert").textContent=tr("Vers un autre appareil par code QR ou fichier","إلى جهاز آخر عبر رمز أو ملف");
+ if(ar){
+  $("rg-back").textContent="›";
+  $("rg-exemple").innerHTML="<small>البقرة · ١–٢٠</small><b>كتاب واحد وثلاثة مواقف</b><p>يبيّن الله مواقف المؤمنين والكافرين والمنافقين من هدى الكتاب.</p>";
+ }
+ function apercu(){
+  $("rg-ar").hidden=fr;
+  $("rg-fr").hidden=!fr;
+  $("rg-turn").textContent=fr?"↻ العربية":"↻ Français";
+ }
+ function maj(){
+  P.querySelectorAll("[data-lg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lg===langueActuelle()));
+  const th=themeActuel();
+  P.querySelectorAll(".rond").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===th));
+  P.querySelectorAll(".lg").forEach(l=>l.setAttribute("aria-checked",actif(l.dataset.b)));
+  $("rgtx").textContent=$("txv").textContent;
+  P.querySelector('[data-x="txm"]').disabled=tailleTexte()<=.8;
+  P.querySelector('[data-x="txp"]').disabled=tailleTexte()>=1.5;
+  $("rg-familles").hidden=!actif("rp-tous");
+  $("rg-exemple").hidden=!actif("transitions-lecture");
+  const nb=P.querySelectorAll('#rg-familles [aria-checked="true"]').length;
+  const sep=" · ";
+  $("etat-marques").textContent=(actif("rp-tous")?nb+tr("/5 surlignages"," من ٥") : tr("Surlignage désactivé","التظليل معطّل"))+sep+(actif("rep")?tr("Juz’ et Ḥizb visibles","الأجزاء والأحزاب ظاهرة"):tr("Juz’ et Ḥizb masqués","الأجزاء والأحزاب مخفية"));
+  $("etat-lecture").textContent=[actif("frd")?tr("Français d’abord","الفرنسية أولًا"):tr("Arabe d’abord","العربية أولًا"),actif("defilement")?(rythme.value==="rapide"?tr("Rapide","سريع"):tr("Adaptatif","ذكي")):tr("Manuel","يدوي"),actif("transitions-lecture")?tr("Avec transitions","مع الربط"):tr("Sans transitions","دون ربط")].join(sep);
+  $("etat-aspect").textContent=themeNom[th]+sep+(actif("ccOn")?tr("Mots en couleur","كلمات ملوّنة"):tr("Sans couleurs","دون ألوان"));
+  $("etat-langue").textContent={fr:"Français",ar:"العربية",deux:"Français et arabe"}[langueActuelle()];
+  $("etat-menu").textContent=P.querySelectorAll('#choix-menu-bas input:checked').length+tr("/5 raccourcis"," من ٥ اختصارات");
+  apercu();
+ }
+ function afficher(id,focus=true){
+  page=id;
+  for(const bloc of P.querySelectorAll("[data-rub]"))bloc.hidden=bloc.dataset.rub!==id;
+  $("rg-title").textContent=titre[id];
+  $("rg-back").hidden=id==="accueil";
+  $("rg-preview").hidden=!["accueil","lecture","aspect"].includes(id);
+  fr=id==="aspect"?false:frDabord();
+  const menu=$("choix-menu-bas");
+  if(menu)menu.open=id==="menu";
+  maj();P.scrollTop=0;
+  if(focus)(id==="accueil"?$("rg-done"):$("rg-back")).focus({preventScroll:true});
+ }
+ function ouvrir(){
+  lireLiens();
+  if(!P.open)P.showModal();
+  afficher("accueil");
+ }
+ function fermer(){
+  P.close();
+  if(location.hash==="#reglages-rapides"){
+   if(document.referrer.startsWith(new URL("./",location.href).href)&&history.length>1)history.back();
+   else history.replaceState(null,"",location.pathname+location.search);
+  }
+ }
+ function revenir(){
+  const cible=P.querySelector('[data-ouvrir="'+page+'"]');
+  afficher("accueil",false);cible?.focus({preventScroll:true});
+  cible?.scrollIntoView({block:"nearest"});
+ }
  $("reglages").onclick=ouvrir;S.onclick=fermer;
- if(location.hash==="#reglages-rapides") window.addEventListener("DOMContentLoaded",ouvrir,{once:true});
- P.addEventListener("click",e=>{const lg=e.target.closest("[data-lg]");if(lg){choisirLangue(lg.dataset.lg);return}const r=e.target.closest(".rond");if(r){choisirTheme(r.dataset.t);maj();return}
-  const l=e.target.closest(".lg");if(l){const b=$(l.dataset.b);if(b)b.click();setTimeout(maj,30);return}
-  const x=e.target.closest("[data-x]");if(x){$(x.dataset.x).click();setTimeout(maj,30);return}
-  fermer()});
- let y0=null;P.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});P.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>60)fermer();y0=null});
+ $("rg-done").onclick=fermer;$("rg-back").onclick=revenir;
+ $("rg-flip").onclick=()=>{fr=!fr;apercu()};
+ P.addEventListener("cancel",e=>{e.preventDefault();if(page==="accueil")fermer();else revenir()});
+ P.querySelectorAll(".lg").forEach(l=>{
+   l.tabIndex=0;
+   l.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();l.click()}};
+ });
+ P.addEventListener("click",e=>{
+  const b=e.target.closest("button,.lg");
+  if(!b)return;
+  if(b.dataset.ouvrir){afficher(b.dataset.ouvrir);return}
+  if(b.dataset.lg){
+   if(b.dataset.lg===langueActuelle())return;
+   try{sessionStorage.setItem("rg-langue-retour","1")}catch{}
+   choisirLangue(b.dataset.lg);return;
+  }
+  if(b.dataset.t){choisirTheme(b.dataset.t);maj();return}
+  if(b.dataset.b){$(b.dataset.b).click();if(b.dataset.b==="frd")fr=frDabord();maj();return}
+  if(b.dataset.x){$(b.dataset.x).click();fr=false;maj()}
+ });
+ P.addEventListener("change",maj);
+ window.addEventListener("DOMContentLoaded",()=>{
+  let retourLangue=false;
+  try{retourLangue=sessionStorage.getItem("rg-langue-retour")==="1";sessionStorage.removeItem("rg-langue-retour")}catch{}
+  if(location.hash==="#reglages-rapides"||retourLangue)ouvrir();
+ },{once:true});
+ window.addEventListener("pageshow",()=>{if(P.open)maj()});
 })();
 
 // Recherche repliée derrière la loupe ; catégories en accordéon (une seule ouverte).
