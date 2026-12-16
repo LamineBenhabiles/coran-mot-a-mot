@@ -275,6 +275,9 @@ html[data-langue=ar] .fa-ar{display:inline!important}
 <h3>Affichage <span class="arx">العرض</span></h3>
 <div class="lg" data-b="ccOn" role="switch"><span>🎨 Couleurs des mots <b class="arx">ألوان الكلمات</b><small>Allah, prophètes, Paradis, Enfer… et signes de lecture</small></span><i class="sw"></i></div>
 <div class="lg" data-b="rep" role="switch"><span><span id="repere-hizb"></span> Juz’ et Ḥizb <b class="arx">الأجزاء والأحزاب</b><small>Étiquettes sur les versets et les sourates</small></span><i class="sw"></i></div>
+<style>html:not([data-langue=ar]) #rg [data-b="transitions-lecture"] .arn{display:none}</style>
+<button type="button" id="transitions-lecture" hidden aria-pressed="false"></button>
+<div class="lg" data-b="transitions-lecture" role="switch" tabindex="0"><span><span class="frx">Transitions entre les parties</span> <b class="arx">الربط بين المقاطع</b><small class="frx">Une courte explication relie chaque partie à la suivante. Le défilement attend ton choix.</small><small class="arn" dir="rtl">شرح قصير يربط كل مقطع بما يليه. يتوقف التمرير حتى تختار المتابعة.</small></span><i class="sw"></i></div>
 <button type="button" id="defilement" hidden aria-pressed="false"></button>
 <div class="lg" data-b="defilement" role="switch" tabindex="0"><span>Défilement adaptatif <b class="arx">التمرير التلقائي</b><small>Utilise le bouton de pause pour suspendre ou reprendre le défilement.</small></span><i class="sw"></i></div>
 <div id="rythmes" hidden>
@@ -571,6 +574,16 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
 
 // Réglages : une icône, un panneau en bas
 (()=>{const P=document.getElementById("rg"),S=document.getElementById("rgScrim"),$=id=>document.getElementById(id);
+ const liens = $("transitions-lecture");
+ function lireLiens() {
+   try { liens.setAttribute("aria-pressed", String(localStorage.getItem(liens.id) === "oui")); } catch {}
+ }
+ lireLiens();
+ liens.onclick = event => {
+   event.stopPropagation();
+   try { localStorage.setItem(liens.id, liens.getAttribute("aria-pressed") === "true" ? "non" : "oui"); } catch {}
+   lireLiens();
+ };
  const defilement = $("defilement");
  try { defilement.setAttribute("aria-pressed", localStorage.getItem("defilement-adaptatif") === "oui"); } catch {}
  // Repères : un interrupteur par famille (clé « reperes-<famille> ») et un pour tout couper (« reperes-tous »)
@@ -604,7 +617,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
      afficherRythme();
    } catch {}
  };
- P.querySelector('[data-b="defilement"]').onkeydown = event => {
+ P.querySelector('[data-b="transitions-lecture"]').onkeydown = P.querySelector('[data-b="defilement"]').onkeydown = event => {
    if (event.key === "Enter" || event.key === " ") {
      event.preventDefault();
      event.currentTarget.click();
