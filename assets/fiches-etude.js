@@ -814,6 +814,46 @@ const questions = {
  113:"Après le mal des créatures, quels trois dangers sont nommés ?"
 };
 const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+// Lecture thématique d’Al-Baqara. Les étapes regroupent les parties existantes.
+const filBaqara=[
+ [1,"Le Livre est un guide. Qui le suit ?","الكتاب هدى، فكيف يستقبله الناس؟",
+ "Les pieux accueillent la guidée, d’autres la rejettent, d’autres encore disent croire sans y croire. Puis l’appel s’adresse à tous. Le récit d’Adam va montrer ce qui se passe quand l’être humain se trompe.",
+ "يؤمن المتقون، ويكفر آخرون، ويقول فريق إنهم آمنوا وما هم بمؤمنين. ثم يأتي النداء للناس جميعًا. فماذا يفعل الإنسان إذا أخطأ؟"],
+ [30,"Adam se trompe et revient vers Allah","آدم يخطئ ويتوب إلى الله",
+ "Iblis refuse de se prosterner par orgueil. Adam, après sa faute, reçoit des paroles de son Seigneur, qui accueille son repentir. Au verset 38 revient la promesse d’une guidée. Comment un peuple entier y répondra-t-il ?",
+ "يأبى إبليس السجود ويستكبر، أما آدم فيتلقى من ربه كلمات فيتوب عليه. وفي الآية ٣٨ يأتي الوعد بالهدى. فكيف تستجيب له أمة بأكملها؟"],
+ [40,"Bani Israël voient les signes. Que devient l’engagement ?","بنو إسرائيل يرون الآيات، فماذا عن العهد؟",
+ "Après la délivrance de Fir‘awn et la mer ouverte, le récit évoque le veau, la lassitude devant la nourriture reçue et les questions sur la vache. Au verset 93, retiens « Nous avons écouté et désobéi ». Puis le texte interroge les prétentions au salut. Qui donne l’exemple d’un engagement tenu ?",
+ "بعد النجاة من فرعون وفرق البحر يأتي ذكر العجل والضيق بطعام واحد وكثرة الأسئلة عن البقرة. تذكّر في الآية ٩٣ قولهم «سمعنا وعصينا». وبعد الحديث عن دعاوى النجاة، من يقدم مثالًا على الوفاء؟"],
+ [124,"Ibrahim répond par ses actes et élève la Kaaba","إبراهيم يتمّ الكلمات ويرفع قواعد البيت",
+ "Ibrahim accomplit ce que son Seigneur lui demande. Avec Ismaïl, il élève les fondations de la Maison et prie pour sa descendance. Garde cette Maison en tête. C’est vers elle que la communauté va se tourner.",
+ "يتمّ إبراهيم ما ابتلاه به ربه، ويرفع مع إسماعيل قواعد البيت ويدعو لذريته. تذكّر هذا البيت، فإليه ستتجه الأمة في صلاتها."],
+ [142,"La qibla change. Qui suit le Messager ?","تتحول القبلة، فمن يتبع الرسول؟",
+ "Le changement de direction dans la prière révèle qui suit le Messager (143). Une question ouvre la suite. Si tous se tournent dans la même direction, à quoi reconnaît-on la piété dans leurs actes ?",
+ "يظهر عند تحوّل القبلة من يتبع الرسول (١٤٣). وإذا اتحدت وجهة الصلاة، فكيف يظهر البرّ في أعمال الناس؟"],
+ [153,"De la direction de la prière à la vie quotidienne","من قبلة الصلاة إلى البرّ في الحياة اليومية",
+ "Le verset 177 relie les sujets de cette longue partie. La piété va au-delà de l’orientation du visage. Elle se voit dans le don, la fidélité aux engagements et la patience. Du jeûne au divorce, observe comment chacun respecte les limites d’Allah, même quand cela lui coûte.",
+ "تصل الآية ١٧٧ بين الموضوعات. فالبرّ يتجاوز جهة الوجه إلى الإيمان والإنفاق والوفاء والصبر. ومن الصيام إلى الطلاق، تأمّل كيف يلتزم الإنسان حدود الله حتى حين يشقّ عليه ذلك."],
+ [243,"De la peur de mourir à la peur de manquer","من الخوف من الموت إلى الخوف من الفقر",
+ "Talout voit son groupe diminuer face à Jalout. Puis le verset du Trône et les récits de résurrection rappellent qui détient la vie. Quand le texte passe à l’argent, retrouve la question de la confiance. La peur de la pauvreté (268) empêche-t-elle de donner ? Comment rester juste quand on prête ?",
+ "يقلّ عدد أصحاب طالوت في مواجهة جالوت. ثم تذكّر آية الكرسي ومشاهد الإحياء بمن يملك الحياة. وعند الانتقال إلى المال يعود سؤال الثقة. هل يمنع الخوف من الفقر (٢٦٨) الإنفاق؟ وكيف نعدل في الدَّين؟"],
+ [284,"Les croyants répondent enfin à l’appel du début","جواب المؤمنين في ختام السورة",
+ "Au début, le Livre est présenté comme un guide. Au verset 285, les croyants répondent « Nous avons entendu et obéi ». Compare avec le verset 93. Ils demandent ensuite pardon et miséricorde, conscients qu’ils peuvent oublier ou se tromper.",
+ "في البداية وُصف الكتاب بأنه هدى. وفي الآية ٢٨٥ يقول المؤمنون «سمعنا وأطعنا». قارن ذلك بقول «سمعنا وعصينا» في الآية ٩٣. ثم يدعون بالمغفرة والرحمة ويسألون الله ألا يؤاخذهم بالنسيان أو الخطأ."]
+];
+function comprendreBaqara(ar,range){
+ const v=Number(lecture.verset?.(2))||0;
+ const tr=(fr,arabic)=>ar?arabic:fr;
+ const lien=(num,txt)=>`<button type="button" class="fa-review" data-fa-read="${num}">${txt}</button>`;
+ const etapes=filBaqara.map(([a,fr,t,texte,arabe],i)=>{
+  const b=(filBaqara[i+1]?.[0]||287)-1, ici=v>=a&&v<=b;
+  return `<details${ici||(!v&&!i)?" open":""}><summary><small>${range([a,b])}${ici?tr(" · Ta lecture au verset "," · موضع قراءتك في الآية ")+v:""}</small>${ar?t:fr}</summary><p>${ar?arabe:texte}</p>${lien(a,tr("Lire à partir du verset ","اقرأ من الآية ")+a)}${i===5?lien(177,tr("Retrouver le lien au verset 177","اقرأ آية البرّ ١٧٧")):""}</details>`;
+ }).join("");
+ return `<strong>${tr("Le fil conducteur d’Al-Baqara","الخيط الناظم لسورة البقرة")}</strong>
+ <p>${tr("Quand Allah nous guide, comment passons-nous de l’écoute à l’obéissance ? Garde cette question en tête quand la sourate passe des récits aux règles de la vie quotidienne.","حين يهدينا الله، كيف ننتقل من السماع إلى الطاعة؟ تذكّر هذا السؤال عند الانتقال من القصص إلى أحكام الحياة اليومية.")}</p>
+ <div class="fa-key"><strong>${tr("Deux réponses à mettre en regard","قارن بين الجوابين")}</strong>${lien(93,'<bdi>2:93</bdi> · <bdi lang="ar">سَمِعْنَا وَعَصَيْنَا</bdi>'+tr("<br>Nous avons écouté et désobéi.",""))}${lien(285,'<bdi>2:285</bdi> · <bdi lang="ar">سَمِعْنَا وَأَطَعْنَا</bdi>'+tr("<br>Nous avons entendu et obéi.",""))}</div>
+ <small>${tr("Une lecture possible en huit étapes. Touche un titre pour voir le lien avec la suite.","قراءة مقترحة في ثماني مراحل. اضغط على العنوان لتتبّع الصلة بين المقاطع.")}</small>${etapes}`;
+}
 self.ficheEtude = function(n){
  const source=fiches[n];
  if(!source)return "";
@@ -835,11 +875,11 @@ self.ficheEtude = function(n){
  const order=rows.length>1?`<details><summary>${tr("Peux-tu retrouver les "+rows.length+" parties dans l’ordre ?","هل تتذكّر ترتيب المقاطع؟")}</summary><ol class="plan-etude">${plan}</ol></details>`:"";
  return `<div class="fa-study" lang="${ar?"ar":"fr"}" dir="${ar?"rtl":"ltr"}">
  <div class="fa-tabs" role="group" aria-label="${tr("Étudier la sourate","دراسة السورة")}">${tabs.map((t,i)=>`<button type="button" data-fa-tab="${i}" aria-pressed="${i===1}">${t}</button>`).join("")}</div>
- <section hidden data-fa-panel="0">
+ <section hidden data-fa-panel="0">${n===2?comprendreBaqara(ar,range):`
  <strong>${tr("Le fil de la sourate","مسار السورة")}</strong>
  <p>${ar?parts.map((r,i)=>title(i)).join(" ← "):esc(intro)}</p>
  ${ar?"":`<div class="fa-key"><strong>Repères de lecture</strong><ol class="plan-etude">${plan}</ol></div>`}
- <small>${tr("Aide à la mémorisation · Toucher une partie dans « Parcourir » ouvre le texte.","اضغط على المقطع في «تصفّح» لقراءته. تحت كل عنوان آية من المقطع.")}</small>
+ <small>${tr("Aide à la mémorisation · Toucher une partie dans « Parcourir » ouvre le texte.","اضغط على المقطع في «تصفّح» لقراءته. تحت كل عنوان آية من المقطع.")}</small>`}
  </section>
  <section data-fa-panel="1">${rows.map((r,i)=>{
  const [a,b]=r;let read=0;
