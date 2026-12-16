@@ -877,14 +877,19 @@
       barre.querySelector("#reglages").onclick = () => location.assign(new URL("index.html#reglages-rapides", racine).href);
     }
     const rubriques = [
-      ["Sourates", "./", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"],
-      ["Mots", "vocabulaire.html", "M8 3h11a2 2 0 0 1 2 2v10H8zM4 8H3v13h13v-2M11 7h7m-7 4h4"],
-      ["Activité", "activite.html", "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 17v-2m4 2v-4m4 4v-1"],
+      ["Lire", "./", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","اقرأ"],
+      ["Explorer", "explorer.html", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16 8l-2.5 5.5L8 16l2.5-5.5z","استكشف"],
+      ["Apprendre", "vocabulaire.html", "M3 5h12M8 3v2M5 8q3 5 7 7M12 5q-1 7-9 11M13 20l4-10 4 10M15 16h4","تعلّم"],
+      ["Pratiquer", "pratiquer.html", "M12 20S3 14 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14 12 20 12 20z","تدبّر"],
+      ["Mon espace", "espace.html", "M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21v-2a8 8 0 0 1 16 0v2","مساحتي"],
+      ["Activité", "activite.html", "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 17v-2m4 2v-4m4 4v-1","النشاط"],
       ["Favoris", "favoris.html", null, "المفضلة"],
       ["Noms d’Allah", "noms-allah.html", null, "أسماء الله الحسنى"],
       ["Prophètes", "prophetes.html", "M12 2l3 4 5 1-1 5 1 5-5 1-3 4-3-4-5-1 1-5-1-5 5-1zM12 8l3 4-3 4-3-4z","الأنبياء"],
       ["Personnages", "personnages.html", "M12 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM5 20v-2a7 7 0 0 1 14 0v2M3 9a2.5 2.5 0 0 1 3-3M21 9a2.5 2.5 0 0 0-3-3","الشخصيات"],
       ["Thèmes", "themes.html", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","المواضيع"],
+      ["Questions", "questions.html", "M4 4h16v13H9l-5 4zM9 8a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 2h.01","الأسئلة"],
+      ["Paraboles", "paraboles.html", "M9 18h6M10 22h4M8 15a6 6 0 1 1 8 0l-1 3H9z","الأمثال"],
       ["Annonces", "annonces.html", "M3 9h5l12-5v15L8 14H3zM8 9v5m-3 0 2 6h4l-2-5","بشارة ونذارة"],
       ["Sîra", "sira.html", "M5 6h14v12H5zM5 6a2 2 0 0 1 0-4h14a2 2 0 0 1 0 4M5 18a2 2 0 0 0 0 4h14a2 2 0 0 0 0-4M9 10h6m-6 4h4","السيرة"],
       ["Tesbih", "tesbih.html", "M12 3a2 2 0 1 0 .01 0M7.5 5.5a1.6 1.6 0 1 0 .01 0M16.5 5.5a1.6 1.6 0 1 0 .01 0M5 10a1.6 1.6 0 1 0 .01 0M19 10a1.6 1.6 0 1 0 .01 0M6 14.6a1.6 1.6 0 1 0 .01 0M18 14.6a1.6 1.6 0 1 0 .01 0M12 17v4m-2 0h4","التسبيح"],
@@ -903,8 +908,8 @@
       if (dessin) el.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + dessin + '"/></svg>';
       else if (chemin === "favoris.html") el.innerHTML = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>';
       else el.innerHTML = '<span class="ic-allah" lang="ar" dir="rtl" aria-hidden="true">الله</span>';
-      const court = {"./":"Sourates","vocabulaire.html":"Mots","activite.html":"Activité","favoris.html":"Favoris","noms-allah.html":"Allah","prophetes.html":"Prophètes","personnages.html":"Personnages","themes.html":"Thèmes","annonces.html":"Annonces","sira.html":"Sîra","tesbih.html":"Tesbih","vie.html":"Ma vie","khatm.html":"Khatm"}[chemin];
-      const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = court; el.append(lib);
+      const court = chemin==="noms-allah.html"?"Allah":chemin==="khatm.html"?"Khatm":chemin==="vie.html"?"Ma vie":nom;
+      const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = document.documentElement.dataset.langue==="ar" ? (rubriques.find(x=>x[1]===chemin)?.[3]||court) : court; el.append(lib);
       el.href = new URL(chemin, racine).href;
       if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
       liens.set(chemin, el);
@@ -938,31 +943,39 @@
       document.body.append(t);
     }
     const cle = "coran-menu-bas-v1";
-    const defaut = [...liens.keys()].slice(0,5);
-    let choix = defaut;
+    const cleMode = "coran-menu-mode-v2";
+    const defaut = ["./","explorer.html","vocabulaire.html","pratiquer.html","espace.html"];
+    let choix = defaut.slice(), personnalise=false, boutonMode;
+    const sectionActive = () => { const url = new URL(location.href), page=url.pathname.split("/").pop(); if (url.pathname.includes("/sourates/") || page==="index.html" || !page) return "./"; if (["themes.html","prophetes.html","personnages.html","paraboles.html","questions.html","annonces.html","sira.html","explorer.html","recherche.html"].includes(page)) return page==="themes.html" && ["#douaa","#invocation"].includes(url.hash) ? "pratiquer.html" : "explorer.html"; if (["vocabulaire.html","racine.html"].includes(page)) return "vocabulaire.html"; if (["pratiquer.html","vie.html","tesbih.html","noms-allah.html"].includes(page)) return "pratiquer.html"; if (["espace.html","activite.html","favoris.html","khatm.html","transfert.html"].includes(page)) return "espace.html"; return "./"; };
     const cases = new Map();
     let info;
     function afficher() {
       if (!reglages.querySelector(".lib")) { const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = "Réglages"; reglages.append(lib); }
       const enHaut = !(document.querySelector("nav.bar") && document.getElementById("page"));
       if (enHaut) { reglages.classList.add("reglages-haut"); document.body.append(reglages); }
-      barre.replaceChildren(...choix.map(id => liens.get(id)), ...(enHaut ? [] : [reglages]));
-      barre.style.gridTemplateColumns = "repeat(" + (choix.length + (enHaut ? 0 : 1)) + ",minmax(0,1fr))";
+      const visibles=personnalise ? choix : defaut;
+      for(const [id,lien] of liens) { const meme = location.pathname.replace(/index\\.html$/, "") === new URL(lien.href).pathname; if (personnalise?meme:id===sectionActive()) lien.setAttribute("aria-current","page"); else lien.removeAttribute("aria-current"); }
+      barre.replaceChildren(...visibles.map(id => liens.get(id)), ...(enHaut ? [] : [reglages]));
+      barre.style.gridTemplateColumns = "repeat(" + (visibles.length + (enHaut ? 0 : 1) || 1) + ",minmax(0,1fr))";
+      if(boutonMode){boutonMode.checked=personnalise; document.documentElement.dataset.menuPersonnalise=personnalise?"oui":"non";}
       for (const [id, caseMenu] of cases) {
         caseMenu.checked = choix.includes(id);
-        caseMenu.disabled = !caseMenu.checked && choix.length >= 5;
+        caseMenu.disabled = !personnalise || (!caseMenu.checked && choix.length >= 5);
         caseMenu.parentElement.querySelector("small").textContent = caseMenu.checked ? choix.indexOf(id)+1 : "";
       }
-      if (info) info.textContent = choix.length + "/5 · " + (choix.length === 5 ? "Décoche un raccourci pour en ajouter un autre." : "Les raccourcis apparaissent dans l’ordre de sélection.");
+      if (info) info.textContent = personnalise ? choix.length + "/5 · " + (choix.length === 5 ? "Décoche un raccourci pour en ajouter un autre." : "Les raccourcis apparaissent dans l’ordre de sélection.") : "Les cinq univers sont affichés. Active le menu personnalisé pour retrouver tes anciens raccourcis ou les modifier.";
     }
     function chargerMenu() {
       try {
         const liste = JSON.parse(localStorage.getItem(cle));
-        choix = Array.isArray(liste) ? [...new Set(liste.filter(id => liens.has(id)))].slice(0,5) : defaut;
-      } catch { choix = defaut; }
+        personnalise=localStorage.getItem(cleMode)==="oui";
+        choix = Array.isArray(liste) ? [...new Set(liste.filter(id => liens.has(id)))].slice(0,5) : defaut.slice();
+        if(!choix.length)choix=defaut.slice();
+      } catch { choix = defaut.slice(); personnalise=false; }
       afficher();
     }
     function sauverMenu(liste) {
+      if(!liste.length){afficher();return;}
       choix = liste;
       afficher();
       try { localStorage.setItem(cle, JSON.stringify(choix)); }
@@ -972,10 +985,11 @@
     if (panneau) {
       const menu = document.createElement("details");
       menu.id = "choix-menu-bas";
-      menu.innerHTML = '<summary>Menu du bas <span lang="ar" dir="rtl">القائمة السفلية</span></summary><p>Touche un nom pour ouvrir la rubrique. Coche la case pour l’ajouter au menu.</p><p role="status"></p>';
+      menu.innerHTML = '<summary>Menu du bas <span lang="ar" dir="rtl">القائمة السفلية</span></summary><p>Touche un nom pour ouvrir une rubrique, ou active les raccourcis personnalisés.</p><p role="status"></p>';
       info = menu.querySelector('[role="status"]');
       menu.addEventListener("click", e => e.stopPropagation());
       menu.addEventListener("touchend", e => e.stopPropagation());
+      const modeLigne=document.createElement("div"); const modeLabel=document.createElement("label"); modeLabel.textContent="Utiliser mes raccourcis personnalisés"; modeLabel.htmlFor="menu-mode-personnalise"; modeLabel.style.flex="1"; boutonMode=document.createElement("input"); boutonMode.type="checkbox"; boutonMode.id="menu-mode-personnalise"; boutonMode.onchange=()=>{personnalise=boutonMode.checked;try{localStorage.setItem(cleMode,personnalise?"oui":"non")}catch{}afficher()}; modeLigne.append(modeLabel,boutonMode); menu.append(modeLigne);
       rubriques.forEach(([nom,id,,ar],i) => {
         const ligne = document.createElement("div");
         const lien = document.createElement("a");
@@ -997,7 +1011,7 @@
       const reset = document.createElement("button");
       reset.type = "button";
       reset.textContent = "Rétablir le menu par défaut";
-      reset.onclick = () => sauverMenu(defaut);
+      reset.onclick = () => {personnalise=false;try{localStorage.setItem(cleMode,"non")}catch{}sauverMenu(defaut.slice())};
       const terminer = document.createElement("button");
       terminer.type = "button";
       terminer.textContent = "Terminé";
@@ -1011,11 +1025,12 @@
     }
     chargerMenu();
     window.addEventListener("pageshow", e => { if (e.persisted) chargerMenu(); });
-    window.addEventListener("storage", e => { if (e.key === cle || e.key === null) chargerMenu(); });
+    window.addEventListener("storage", e => { if (e.key === cle || e.key === cleMode || e.key === null) chargerMenu(); });
     barre.className = "raccourcis-accueil";
     if (document.querySelector("nav.bar") && document.getElementById("page")) barre.classList.add("dans-lecteur");
     barre.setAttribute("role", "navigation");
-    barre.setAttribute("aria-label", "Raccourcis");
+    barre.setAttribute("aria-label", "Navigation principale");
+    window.addEventListener("hashchange",()=>afficher());
     const style = document.createElement("style");
     style.textContent = `
       body > .raccourcis-accueil{
@@ -1059,6 +1074,8 @@
       body > .raccourcis-accueil > [aria-current=page] .lib{font-weight:700}
       .raccourcis-accueil > :focus-visible{outline:2px solid currentColor;outline-offset:-3px}
       .entete-accueil{display:block}
+      .retour-univers{display:inline-flex;align-items:center;min-height:44px;color:var(--red);text-decoration:none;font-size:13px;margin:0 0 8px}
+      #choix-menu-bas label{font-size:14px;color:var(--ink)}
       #choix-menu-bas{margin:12px 0;border:1px solid var(--line);padding:0 12px;border-radius:14px}
       #choix-menu-bas summary{padding:12px 0;cursor:pointer;color:var(--red);font-weight:bold}
       #choix-menu-bas span{margin-inline-start:8px;font:18px Amiri,serif;color:var(--mut)}
@@ -1078,6 +1095,8 @@
     espace.setAttribute("aria-hidden", "true");
     document.body.append(barre, espace);
     document.querySelectorAll("nav.onglets").forEach(nav => nav.remove());
+    // Les anciennes sous-navigations sont remplacées par un retour vers le bon univers.
+    for(const nav of document.querySelectorAll("nav.duo")) if(nav.getAttribute("aria-label")==="Explorer"){const a=document.createElement("a");a.className="retour-univers";a.href=new URL(location.pathname.endsWith("/prophetes.html")?"personnages.html#prophetes":"explorer.html",racine).href;a.textContent=location.pathname.endsWith("/prophetes.html")?"‹ Personnages":"‹ Explorer";nav.replaceWith(a)}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installerRaccourcis, {once:true});
   else installerRaccourcis();
