@@ -174,9 +174,9 @@ html:has(#lecture-theme[open]){overflow:hidden}
 .cmp-bilan button{display:block;width:100%;text-align:left;border-top:1px solid var(--line);color:var(--ink);padding:10px 0}
 .cmp-bilan{padding-bottom:8px}
 .duo{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:16px;margin:15px 0 20px}
-.duo a{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 7px;line-height:1.3;text-align:center;font-size:14px;color:var(--mut);text-decoration:none;min-height:46px;border-radius:12px}
+.duo a{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 7px;line-height:1.3;text-align:center;font-size:14px;color:var(--mut);text-decoration:none;min-height:46px;border-radius:12px}
 .duo a[aria-current]{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red);font-weight:bold}
-.duo [lang=ar]{font:19px/1.3 Amiri,serif}
+@media(max-width:390px){.duo a{font-size:12px}}.duo [lang=ar]{font:19px/1.3 Amiri,serif}
 .explore{--tint:color-mix(in srgb,var(--red) 8%,var(--card));overflow-wrap:anywhere;padding-bottom:64px;scroll-margin-top:12px}
 .explore [hidden]{display:none!important}
 .explore a{text-decoration:none;color:var(--ink)}
@@ -226,7 +226,7 @@ html:has(#lecture-theme[open]){overflow:hidden}
 @media(max-width:360px){.explore .bar a{font-size:12px}.grid-noms{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-noms a{padding:9px}.explore .cmp-carte{padding-inline:11px}}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="duo" aria-label="Explorer"><a href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a aria-current="page" href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a></nav><div id="liste" class="explore" lang="fr" dir="ltr"></div></main>
+<nav class="duo" aria-label="Explorer"><a href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a aria-current="page" href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a><a href="paraboles.html">Paraboles <span lang="ar">الأمثال</span></a></nav><div id="liste" class="explore" lang="fr" dir="ltr"></div></main>
 <dialog id="lecture-theme" aria-labelledby="nom-theme">
 <header class="entete-retour"><button type="button">Retour</button><strong id="nom-theme"></strong></header>
 <section class="lecteur"></section>
