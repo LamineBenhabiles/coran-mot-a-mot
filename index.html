@@ -300,6 +300,36 @@ html:has(#rg[open]){overflow:hidden}
 #rg .rg-example small{color:var(--red);display:block;margin-bottom:4px}
 #rg .rg-example p{margin:6px 0}
 
+/* Accueil — hiérarchie de lecture, surfaces légères */
+main{padding-top:24px}
+.entete-accueil h1{font-size:clamp(22px,5.8vw,30px);letter-spacing:-.035em;margin:0 0 22px}
+.entete-accueil h1 span{font-size:25px;letter-spacing:0;margin-top:4px}
+#tableau{justify-content:space-between;gap:8px;padding:8px 0 12px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+#tableau #bilan{gap:8px}#tableau #khatm{min-height:44px}
+#reprise{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:none}
+#reprise .action{font:600 12px/1.5 system-ui,sans-serif;letter-spacing:.02em}
+#reprise .nom{font-size:23px;margin:8px 0 4px}#reprise [lang=ar]{font-size:29px}
+#reprise .piste{height:3px;margin-top:16px}
+.bloc-reprise{margin-bottom:26px}
+.accueil-decouvrir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#questions-accueil,#vie-accueil{margin:0;padding:13px 12px;min-height:66px;border-radius:15px;font-size:13px;gap:7px;box-shadow:none}
+.accueil-decouvrir .acc-icon{width:20px;height:20px;flex:none;color:var(--red)}
+.accueil-decouvrir a>span:first-of-type{flex:1;min-width:0}
+#vie-accueil .arx{display:block;font:17px/1.4 Amiri,serif}
+.hliste{margin:0 0 10px}.hliste h2{font-size:19px}.hliste .act button{width:44px;height:44px}
+#vues{border:0;background:color-mix(in srgb,var(--line) 40%,transparent);padding:4px;border-radius:13px;margin-bottom:14px}
+#vues button{font:600 13px system-ui,sans-serif;min-height:42px}
+#vues button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0001}
+#surahSearch{border-radius:14px;box-shadow:none}
+#parts .part{box-shadow:none;border-radius:16px;margin-bottom:9px}
+html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
+#parts .part summary{padding:16px 14px;align-items:center;min-height:64px}
+#parts .part summary h2{font-size:16px}
+#parts .part p.desc{font-size:12px;line-height:1.6}
+#parts>ul{gap:6px}
+#parts .s{box-shadow:none}
+#reprise:focus-visible,.accueil-decouvrir a:focus-visible,#vues button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:360px){#tableau{justify-content:center}.accueil-decouvrir{grid-template-columns:1fr}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <header class="entete-accueil">
@@ -366,7 +396,7 @@ html:has(#rg[open]){overflow:hidden}
 <section data-rub="menu" hidden><div class="poig"></div></section>
 <p class="rg-note" id="rg-save"></p></div></dialog>
 <div id="tableau"><a id="khatm" href="khatm.html"></a><div id="bilan"></div></div>
-<div class="bloc-reprise"><button type="button" id="reprise"></button><a id="questions-accueil" href="questions.html"><span>Questions du Coran</span><span aria-hidden="true">›</span></a><a id="vie-accueil" href="vie.html"><span>Dans ma vie <span class="arx">في حياتي</span></span><span aria-hidden="true">›</span></a></div>
+<div class="bloc-reprise"><button type="button" id="reprise"></button><div class="accueil-decouvrir"><a id="questions-accueil" href="questions.html"><svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h16v13H9l-5 4z"/><path d="M9 8a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 2h.01"/></svg><span>Questions du Coran</span><span aria-hidden="true">›</span></a><a id="vie-accueil" href="vie.html"><svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21S3 15 3 8a5 5 0 0 1 9-2 5 5 0 0 1 9 2c0 7-9 13-9 13z"/></svg><span>Dans ma vie <span class="arx">في حياتي</span></span><span aria-hidden="true">›</span></a></div></div>
 <div class="hliste"><h2><span class="frx">Toutes les sourates</span> <span class="arx">كل السور</span></h2><span class="act"><button type="button" id="loupe" aria-label="Rechercher une sourate" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></span></div>
 <div id="vues" role="group" aria-label="Afficher les sourates">
 <button type="button" data-vue="categories" aria-pressed="true">Catégories</button>
