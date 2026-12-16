@@ -143,13 +143,13 @@ html:has(#lecture-theme[open]){overflow:hidden}
 @media(max-width:360px){.sous-themes{padding-inline:5px}.thc>summary{gap:6px;padding-inline:10px}.thc .outils button{font-size:13px;padding-inline:3px}#lecture-theme .parcours-bar{gap:4px}}
 
 .duo{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:16px;margin:15px 0 20px}
-.duo a{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 7px;line-height:1.3;text-align:center;font-size:14px;color:var(--mut);text-decoration:none;min-height:46px;border-radius:12px}
+.duo a{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 7px;line-height:1.3;text-align:center;font-size:14px;color:var(--mut);text-decoration:none;min-height:46px;border-radius:12px}
 .duo a[aria-current]{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red);font-weight:bold}
-.duo [lang=ar]{font:19px/1.3 Amiri,serif}
+@media(max-width:390px){.duo a{font-size:12px}}.duo [lang=ar]{font:19px/1.3 Amiri,serif}
 </style></head><body><main>
 <h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html" aria-current="page">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html">Tesbih<small>التسبيح</small></a><a href="vie.html">Dans ma vie<small>في حياتي</small></a></div></details></nav>
-<nav class="duo" aria-label="Explorer"><a aria-current="page" href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a></nav><div id="liste"></div>
+<nav class="duo" aria-label="Explorer"><a aria-current="page" href="themes.html">Thèmes <span lang="ar">المواضيع</span></a><a href="prophetes.html">Prophètes <span lang="ar">الأنبياء</span></a><a href="paraboles.html">Paraboles <span lang="ar">الأمثال</span></a></nav><div id="liste"></div>
 
 <p class="note">Un verset apparaît dans un thème s'il contient un des mots retenus pour ce thème (touche « Comment ce thème est fait » pour voir lesquels). Les versets qui n'ont aucun de ces mots sont rattachés au passage où ils se trouvent (« suite du passage »), pour que chaque verset soit dans au moins un thème. Aucun verset n'est ajouté par interprétation.</p>
 </main>
