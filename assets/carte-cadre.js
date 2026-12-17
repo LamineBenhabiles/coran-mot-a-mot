@@ -4,7 +4,8 @@
 (() => {
  const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
  const sauver=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
- const page=s=>{const x=SOURATES.find(a=>a.n===s);return x?x.page:null};
+ const racine=new URL("../",document.currentScript.src);
+ const page=s=>{const x=SOURATES.find(a=>a.n===s);return x?new URL(x.page,racine).href:null};
  let actif=null;
  window.cadreEtat=()=>actif&&actif.etat();
  window.cadreAller=n=>actif&&actif.aller(n);
@@ -44,7 +45,7 @@
  }
  // Plein écran, comme la page de la sourate ; la maison de la carte le referme.
  function plein(options){
-  const d=document.createElement("dialog");d.className="carte-plein";
+  const d=document.createElement("dialog");d.className="carte-plein";if(options.libelle)d.setAttribute("aria-label",options.libelle);
   document.body.append(d);
   const c=monter(d,{...options,fermer:()=>d.close()});
   d.addEventListener("close",()=>{c.detruire();d.remove();options.apres&&options.apres()});
