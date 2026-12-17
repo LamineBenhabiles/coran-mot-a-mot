@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 1.2 · décembre 2026
+Version 1.3 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -65,7 +65,14 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Éviter les images décoratives de personnages coraniques. Pour les icônes, reprendre le style de traits commun existant et une légende accessible.
 - Un titre de page clair, une seule action principale, aucune surenchère visuelle. Les animations servent la compréhension et respectent prefers-reduced-motion.
 
-## 6. Intégrité du contenu
+## 6. Repères contextuels de lecture
+
+- Les paraboles, miracles et signes sont identifiés par une annotation éditoriale explicite (sourate, début et fin du passage), jamais par simple détection d’un mot. Les huit paraboles du pilote Al-Baqara reprennent les bornes de la galerie ; les signes et miracles forment une sélection raisonnée, non exhaustive, distincte des paraboles.
+- Un repère discret, dans l’en-tête de la carte, indique la catégorie (doré pour parabole, vert émeraude pour miracle ou signe) et la progression en versets du passage. Il reste identique sur les fragments d’un même verset ; il disparaît hors du passage. L’étiquette textuelle distingue les catégories, même sans couleur.
+- Le repère ouvre une explication facultative intégrée à la carte, sans fenêtre superposée. Pendant sa lecture, suspendre le défilement automatique et les gestes de changement de carte ; fermer au changement de verset ou de face. Ne pas réduire la taille arabe ni réserver un espace supplémentaire au texte lorsque l’explication est fermée.
+- Respecter les références du Coran, distinguer récit, contexte et interprétation ; ne pas ajouter de détails incertains. Les signes généraux de la création et les métaphores ne sont pas automatiquement étiquetés « miracle » ou « parabole ». Les explications sont des reformulations, pas des traductions.
+
+## 7. Intégrité du contenu
 
 - Ne jamais réécrire, retrancher ou décaler un verset, ni changer ses numéros, en-têtes, symboles de lecture ou traduction dans une modification d’interface.
 - Reprendre les données coraniques existantes et le lecteur commun. Les paraphrases, interprétations, exercices et questions de méditation doivent être distingués du texte et de sa traduction.
@@ -73,7 +80,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Vérifier les bornes des références contre sourates.js et les sources avant publication.
 - Respecter les préférences linguistiques français/arabe, le mode de lecture et la taille du texte.
 
-## 7. Développement
+## 8. Développement
 
 - Les 114 sourates partagent lecture.js et extras.js : modifier le composant commun plutôt que copier du code dans chaque fichier.
 - Réutiliser carte-cadre.js, parcours.js, carteRevision et les composants existants. La navigation et les interactions sont séparées des données.
@@ -83,7 +90,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Les ajouts doivent fonctionner hors ligne quand leur contenu est préchargé ; mettre à jour sw.js et sa version de cache sans effacer les données personnelles.
 - Documenter dans cette charte toute évolution de convention et signaler les limitations réelles.
 
-## 8. Contrôle avant publication
+## 9. Contrôle avant publication
 
 - [ ] À froid, au retour sur un verset et après restauration de la page, la police arabe garde la même taille ; le découpage respecte les signes d’arrêt et n’omet aucun mot.
 - [ ] Les parcours restent accessibles et les liens vers les versets mènent au bon chapitre et au bon passage.
@@ -93,5 +100,6 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - [ ] Les commandes accessibles au clavier, l’état désactivé, les thèmes, le français et l’arabe sont cohérents.
 - [ ] La barre principale n’a pas été dupliquée et les boutons secondaires ne surchargent pas l’écran.
 - [ ] Tester le retour depuis une fiche, un parcours, un verset et un lien direct : une seule commande, destination annoncée, origine exacte si connue et parent logique sinon.
+- [ ] Vérifier les repères contextuels aux bornes inclusives, sur les fragments, dans les deux langues et en cartes intégrées ; l’explication se ferme sans perte de progression et ne déclenche ni retournement ni swipe.
 - [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.
 - [ ] Vérifier le rendu final publié ; ne pas confondre un commit GitHub avec un test en production.
