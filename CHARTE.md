@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 1.7 · décembre 2026
+Version 1.8 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -97,6 +97,13 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Ne jamais réinitialiser le localStorage, les favoris, le suivi, les réglages, les comptes tesbih ou les préférences. Maintenir les clés existantes et prévoir des migrations ciblées.
 - Les ajouts doivent fonctionner hors ligne quand leur contenu est préchargé ; mettre à jour sw.js et sa version de cache sans effacer les données personnelles.
 - Documenter dans cette charte toute évolution de convention et signaler les limitations réelles.
+
+### Échos coraniques
+
+- Les rapprochements sont des aides éditoriales, non un tafsir ni une équivalence entre versets : une relation précise, une référence inclusive et un angle distinct par passage, dans les deux langues.
+- Les échos sont intégrés au tiroir des repères et à la lampe existante ; par défaut repliés si une explication est présente. Une famille à la fois, trois destinations visibles puis extension volontaire. Aucun bouton permanent de plus.
+- Le passage associé est consulté dans la carte commune en plein écran, sans changer la position de lecture ni les versets vus. Le retour ferme ce parcours, retrouve le tiroir et remet le focus sur le lien. Éviter les parcours imbriqués.
+- Vérifier les références et les relations, ne pas forcer un rapprochement sur chaque verset. Ne jamais modifier le texte, la traduction ou le découpage pour les échos.
 
 ## 9. Contrôle avant publication
 
