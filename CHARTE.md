@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.0 · décembre 2026
+Version 2.1 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -17,7 +17,7 @@ Cette charte fixe les règles communes du site. Elle s’applique à toute nouve
 |---|---|---|
 | Lire | index.html | Reprise, progression, sourates → catégories → Ḥizb |
 | Explorer | explorer.html | Personnages et prophètes, thèmes, questions, paraboles, annonces, Sîra |
-| Apprendre | vocabulaire.html | Mots, racines, révision, progression |
+| Apprendre | vocabulaire.html | Mots, racines, familles de sens, révision, progression |
 | Pratiquer | pratiquer.html | Tesbih, noms d’Allah, invocations, situations quotidiennes |
 | Mon espace | espace.html | Activité, favoris, Khatm, attestations, réglages, transfert |
 
@@ -117,6 +117,13 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Les extraits arabes sont des séquences exactes du corpus existant, avec la référence propre à chaque côté ; les gloses françaises sont signalées comme des aides de lecture. Vérifier les références et la correspondance littérale avant toute publication. Ne modifier ni les mots ni le découpage.
 - Une seule rubrique facultative dans le tiroir des repères et la lampe existante, sans bouton supplémentaire sur la carte. Présentation en deux colonnes de même importance, lisibles dans les six thèmes et les deux langues ; aucune assimilation des côtés à des jugements de valeur par la couleur. Pas de nouveau geste, ni d’ouverture forcée quand une perspective ou un repère est déjà présent.
 - Activer un contraste seulement sur les versets effectivement cités. Une sélection couvrant plusieurs sourates ne doit jamais être présentée comme exhaustive.
+
+### Familles de sens
+
+- Regrouper les formes attestées du vocabulaire coranique par champs lexicaux pédagogiques, généralement quatre à cinq formes par famille. Donner un sens indicatif en français et une référence vérifiée pour chaque forme ; distinguer les rapprochements de la synonymie et ne pas attribuer de nuance systématique sans preuve.
+- Les formes affichées sont reprises du texte et les références de l’index existant : conserver l’orthographe et les diacritiques. Les autres versets associés à une forme correspondent à la même forme écrite, et non à tous les dérivés d’une racine. La fiche de racine reste la destination pour l'ensemble des dérivés.
+- Insérer les familles dans l’univers Apprendre, sans nouveau menu principal. Catalogue léger, recherche, liste courte, exemples déroulants, une action de révision. Réutiliser carteRevision et la carte de verset commune pour les exemples, sans modifier la lecture personnelle.
+- Les acquis de reconnaissance des formes de famille sont indépendants de la maîtrise des racines et ne gonflent pas la couverture estimée du Coran ; conserver les clés de progression existantes.
 
 ## 9. Contrôle avant publication
 
