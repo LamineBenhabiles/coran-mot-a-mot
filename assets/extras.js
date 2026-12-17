@@ -1137,9 +1137,10 @@
     h="";
     const echoCadre=!!self.CADRE&&new URLSearchParams(location.search).get("echo")==="1";
     const paraboleCadre=!!self.CADRE&&new URLSearchParams(location.search).get("parabole")==="1";
-    const accueil=echoCadre?libelle("Retour aux échos","العودة إلى الأصداء"):paraboleCadre?libelle("Retour à la parabole","العودة إلى المثل"):libelle("Accueil","الرئيسية");
+    const familleCadre=!!self.CADRE&&new URLSearchParams(location.search).get("famille")==="1";
+    const accueil=echoCadre?libelle("Retour aux échos","العودة إلى الأصداء"):paraboleCadre?libelle("Retour à la parabole","العودة إلى المثل"):familleCadre?libelle("Retour à la famille de mots","العودة إلى الحقل الدلالي"):libelle("Accueil","الرئيسية");
     h += `<span class="tg so" lang="ar" dir="rtl"><i>سورة ${S}</i><b>${NOM}</b></span>
-      <a class="tg maison" href="../" title="${accueil}" aria-label="${accueil}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${(echoCadre||paraboleCadre)?'<path d="M19 12H5m7-7-7 7 7 7"/>':'<path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/>'}</svg></a>`;
+      <a class="tg maison" href="../" title="${accueil}" aria-label="${accueil}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${(echoCadre||paraboleCadre||familleCadre)?'<path d="M19 12H5m7-7-7 7 7 7"/>':'<path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/>'}</svg></a>`;
     const info=libelle("Verset "+V+" · Juz’, Ḥizb et parties","الآية "+V+" · الجزء والحزب والمقاطع");
     h += `<button type="button" class="tg vs" aria-label="${info}" aria-controls="infos-verset" aria-expanded="false"><i>آية${part?" · "+part:""}</i><b>${V}</b></button>
       <div id="infos-verset" hidden>${reperes}`;
