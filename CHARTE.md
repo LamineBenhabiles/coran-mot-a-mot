@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 1.8 · décembre 2026
+Version 1.9 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -71,6 +71,12 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Un repère discret, dans l’en-tête de la carte, indique la catégorie (doré pour parabole, vert émeraude pour miracle ou signe) et la progression en versets du passage. Il reste identique sur les fragments d’un même verset ; il disparaît hors du passage. L’étiquette textuelle distingue les catégories, même sans couleur.
 - Le repère ouvre une explication facultative dans le même tiroir que la fiche d’un mot (#sheet / #sb / #scrim), avec les mêmes modalités de fermeture. Ne jamais ajouter de panneau sous la carte ni modifier sa hauteur pour cette explication. Pendant sa lecture, suspendre le défilement automatique et les gestes de changement de carte ; fermer au changement de verset ou de face. Conserver la taille arabe et le fragment en cours.
 - Respecter les références du Coran, distinguer récit, contexte et interprétation ; ne pas ajouter de détails incertains. Les signes généraux de la création et les métaphores ne sont pas automatiquement étiquetés « miracle » ou « parabole ». Les explications sont des reformulations bilingues, pas des traductions ; les références de chaque fiche sont issues du texte coranique du dépôt et les points difficiles sont à vérifier avec une source de référence.
+
+### Galerie des paraboles
+
+- Une fiche lisible d'un seul regard : référence, image et enseignement, puis une seule action principale pour lire le passage complet. Le mot à observer, la comparaison et la méditation sont accessibles au choix dans des rubriques repliées.
+- Le catalogue est organisé en familles d'images et filtrable par thème ou référence. Conserver les 32 fiches et les 16 comparaisons existantes sans modifier le texte coranique. Le retour depuis la fiche ouverte en lecture mène au verset d'origine ; depuis le catalogue, retour logique vers Explorer.
+- Le contenu éditorial long défile naturellement, sans transformer les rubriques en cartes obligatoires ni ajouter de gestes spécifiques.
 
 ### Transitions thématiques
 
