@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="assets/couleurs.css">
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
+<script src="assets/carte-cadre.js"></script>
 <script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -143,12 +144,72 @@ html:has(#rev-dialog[open]){overflow:hidden}
 #vues .arn{font:19px Amiri,serif}
 #revision{scroll-margin-top:160px}
 #revision[hidden],#niv[hidden],#niv>.part[hidden]{display:none!important}
+
+/* Familles de sens : le même univers d'apprentissage, avec un catalogue et des cartes facultatives. */
+#vues{grid-template-columns:repeat(4,minmax(0,1fr))}
+#vues button{min-height:44px;font-size:clamp(11px,3.15vw,14px)}
+#familles-sens[hidden]{display:none!important}
+#fs-vue{outline:none}
+#fs-vue button,#fs-dialog button{font:inherit;cursor:pointer;color:var(--ink);border:0;background:none;min-height:44px}
+#fs-vue button:focus-visible,#fs-vue summary:focus-visible,#fs-vue input:focus-visible,#fs-dialog button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#fs-vue .fs-heading{margin:16px 0}
+#fs-vue .fs-h{font:600 clamp(23px,6vw,30px)/1.25 Literata,serif;margin:0 0 5px}
+#fs-vue .fs-muted{font-size:14px;line-height:1.5;color:var(--mut);margin:0}
+#fs-vue .fs-search{width:100%;min-height:48px;padding:11px 14px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:13px;margin:0 0 16px}
+#fs-vue .fs-liste,#fs-vue .fs-mots{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#fs-vue .fs-ligne,#fs-vue .fs-mot-summary{width:100%;display:flex;align-items:center;gap:10px;min-height:76px;padding:12px 13px;text-align:start}
+#fs-vue .fs-ligne:not(:last-child),#fs-vue .fs-mot:not(:last-child){border-bottom:1px solid var(--line)}
+#fs-vue .fs-info,#fs-vue .fs-mot-sens{display:grid;gap:4px;flex:1;min-width:0;line-height:1.4}
+#fs-vue .fs-info strong,#fs-vue .fs-mot-sens strong{font-size:15px;font-weight:600}
+#fs-vue .fs-info small,#fs-vue .fs-statut{color:var(--mut);font-size:12px}
+#fs-vue .fs-apercu{font:400 22px/1.65 "Amiri Quran",Amiri,serif;color:var(--red);max-width:40%;overflow-wrap:anywhere;text-align:center}
+#fs-vue .fs-chevron{font:22px/1 system-ui,sans-serif;color:var(--red);flex:none}
+#fs-vue .fs-retour{font-size:14px;color:var(--red);text-align:start;padding:0}
+#fs-vue .fs-detail-head{margin:8px 0 14px}
+#fs-vue .fs-ar-title{font:400 25px/1.5 Amiri,serif;color:var(--red);margin:0}
+#fs-vue .fs-jauge{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+#fs-vue .fs-jauge progress{height:7px;flex:1;min-width:0;accent-color:var(--red)}
+#fs-vue .fs-jauge span{font-size:12px;color:var(--mut)}
+#fs-vue .fs-prime{display:block;width:100%;font-weight:600;color:var(--bg);background:var(--red);border-radius:14px;margin:0 0 18px;min-height:49px;padding:10px}
+#fs-vue .fs-mot-summary{cursor:pointer;list-style:none}
+#fs-vue .fs-mot-summary::-webkit-details-marker{display:none}
+#fs-vue .fs-mot-ar{font:400 29px/1.6 "Amiri Quran",Amiri,serif;color:var(--red);min-width:85px;max-width:42%;text-align:center;overflow-wrap:anywhere}
+#fs-vue .fs-mot[open] .fs-chevron{transform:rotate(45deg)}
+#fs-vue .fs-exemples{padding:0 13px 14px}
+#fs-vue .fs-refs{margin:8px 0;display:grid}
+#fs-vue .fs-ref{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:start;align-items:center;position:relative;border-top:1px solid var(--line);padding:10px 18px 10px 0;width:100%}
+#fs-vue .fs-ref-num{font-size:13px;color:var(--red);font-weight:600;grid-column:1}
+#fs-vue .fs-ref-ar{font:400 23px/1.5 "Amiri Quran",Amiri,serif;grid-column:2;grid-row:1/3}
+#fs-vue .fs-ref small{font-size:13px;color:var(--mut);grid-column:1}
+#fs-vue .fs-ref .fs-chevron{position:absolute;right:0;top:calc(50% - 11px)}
+#fs-vue .fs-plus{color:var(--red);font-size:13px;padding:0;text-align:start}
+#fs-vue .fs-racine{display:flex;align-items:center;min-height:44px;font-size:13px;color:var(--red);text-decoration:underline}
+#fs-vue .fs-note{font-size:12px;color:var(--mut);line-height:1.55;margin:14px 0 0}
+#fs-dialog{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:var(--bg);color:var(--ink);padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 16px)}
+#fs-dialog:not([open]){display:none}
+html:has(#fs-dialog[open]){overflow:hidden}
+#fs-dialog .fs-session{height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;gap:14px}
+#fs-dialog .fs-session-head{display:flex;align-items:center;gap:10px}
+#fs-dialog .fs-session-head h2{font-size:17px;flex:1;margin:0;text-align:end}
+#fs-dialog #fs-pos{color:var(--mut);font-size:14px;text-align:center}
+#fs-dialog #fs-carte{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;overflow:auto}
+#fs-dialog .fs-carte-ar{font:400 clamp(44px,13vw,66px)/1.6 "Amiri Quran",Amiri,serif;color:var(--ink)}
+#fs-dialog .fs-carte-fr{font:600 25px/1.45 Literata,serif}
+#fs-etat{min-height:20px;text-align:center;color:var(--mut);font-size:13px}
+#fs-dialog .fs-actions{display:flex;gap:6px}
+#fs-dialog .fs-actions button{border:1px solid var(--line);border-radius:12px;min-height:50px;padding:8px 10px;font-size:14px}
+#fs-dialog .fs-eval{flex:1}
+#fs-dialog .fs-actions button[aria-pressed=true]{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+#fs-dialog .fs-nav{min-width:44px}
+#fs-dialog .fs-nav:disabled{opacity:.35;cursor:default}
+@media(max-width:360px){#fs-vue .fs-ligne,#fs-vue .fs-mot-summary{padding-inline:9px}#fs-vue .fs-mot-ar{min-width:70px;font-size:25px}#fs-dialog .fs-actions button{font-size:12px;padding-inline:6px}}
 </style></head><body><main>
 <h1 class="compact">Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
 <nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a class="on" href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html">Tesbih<small>التسبيح</small></a><a href="vie.html">Dans ma vie<small>في حياتي</small></a></div></details></nav>
 <div id="vues" role="group" aria-label="Vocabulaire">
 <button type="button" data-vue="revision" aria-controls="revision" aria-pressed="true"><span class="frx">Réviser</span><span class="arn" lang="ar">مراجعة</span></button>
 <button type="button" data-vue="apprendre" aria-controls="niv" aria-pressed="false"><span class="frx">Apprendre</span><span class="arn" lang="ar">تعلّم</span></button>
+<button type="button" data-vue="familles" aria-controls="familles-sens" aria-pressed="false"><span class="frx">Familles</span><span class="arn" lang="ar">حقول</span></button>
 <button type="button" data-vue="progression" aria-controls="progression" aria-pressed="false"><span class="frx">Progression</span><span class="arn" lang="ar">التقدّم</span></button>
 </div>
 <section id="revision">
@@ -159,6 +220,7 @@ html:has(#rev-dialog[open]){overflow:hidden}
  </dialog>
 </section>
 <div id="niv" hidden></div>
+<section id="familles-sens" hidden><div id="fs-vue" tabindex="-1"></div></section>
 <section id="progression" hidden>
 <div class="jauge fine"><p>Avec les mots que tu connais, tu reconnais</p><b id="pc">0 %</b> <span style="color:var(--mut)">des mots du Coran reconnus</span><div class="barre" style="margin-top:8px"><i id="bar" style="width:0"></i></div><p id="nbc" style="margin:8px 0 0"></p></div>
 <div class="jauge"><h2>Par niveau <span class="arx">حسب المستوى</span></h2><div id="bilan-niveaux"></div></div>
@@ -166,6 +228,7 @@ html:has(#rev-dialog[open]){overflow:hidden}
 <details class="note calc"><summary><span class="frx">Comment est calculée ma progression ?</span> <span class="arx">كيف يُحسب تقدّمي؟</span></summary><p>Le pourcentage estime la part des 77 429 mots du texte que tu peux reconnaître à partir des petits mots et des racines connus. Une racine regroupe plusieurs formes. Les mots consultés hors des quatre niveaux figurent dans le total des mots connus, sans modifier le pourcentage.</p><p>Le suivi conserve le dernier total de chaque journée où tu ouvres cette page sur cet appareil. Les sept derniers relevés sont affichés.</p></details>
 </section>
 </main>
+<dialog id="fs-dialog" aria-labelledby="fs-titre"><div class="fs-session"><header class="fs-session-head"><button type="button" id="fs-fermer">Retour</button><h2 id="fs-titre"></h2></header><div id="fs-pos"></div><button type="button" id="fs-carte" aria-label="Retourner la carte"></button><div id="fs-etat" aria-live="polite"></div><div class="fs-actions"><button type="button" class="fs-nav" id="fs-prev" aria-label="Précédent">‹</button><button type="button" class="fs-eval" id="fs-non" aria-pressed="false"><span class="frx">À revoir</span><span class="arx">للمراجعة</span></button><button type="button" class="fs-eval" id="fs-oui" aria-pressed="false"><span class="frx">Je connais</span><span class="arx">أعرفها</span></button><button type="button" class="fs-nav" id="fs-next" aria-label="Suivant">›</button></div></div></dialog>
 <div id="cartes" hidden><div class="ch entete-retour"><button id="cfin">Retour</button><b id="cn"></b><span id="cpos"></span></div><button type="button" class="cf" id="cf"></button><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
 <script src="sourates.js"></script>
 <script>
@@ -313,7 +376,7 @@ const vuesMots=document.getElementById("vues");
 const anciens=new Map([["base","p"],["intermediaire","2"],["avance","3"]]);
 function afficherVueMots(){
  const choix=location.hash.slice(1);
- const vue=anciens.has(choix)?"apprendre":["apprendre","progression"].includes(choix)?choix:"revision";
+ const vue=anciens.has(choix)?"apprendre":choix==="familles"||choix.startsWith("familles/")?"familles":["apprendre","progression"].includes(choix)?choix:"revision";
  for(const bouton of vuesMots.querySelectorAll("button")){
   const actif=bouton.dataset.vue===vue;
   bouton.setAttribute("aria-pressed",String(actif));
@@ -404,4 +467,5 @@ document.addEventListener("click",e=>{
  const ex=e.target.closest(".ex");if(ex){const s=+ex.dataset.s;lecture.ouvrir(s,+ex.dataset.v,P[s].page+(s===1?"#lire":""))}
 });
 </script>
+<script src="assets/familles-sens.js"></script>
 </body></html>
