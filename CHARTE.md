@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 1.9 · décembre 2026
+Version 2.0 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -111,6 +111,13 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Le passage associé est consulté dans la carte commune en plein écran, sans changer la position de lecture ni les versets vus. Le retour ferme ce parcours, retrouve le tiroir et remet le focus sur le lien. Éviter les parcours imbriqués.
 - Vérifier les références et les relations, ne pas forcer un rapprochement sur chaque verset. Ne jamais modifier le texte, la traduction ou le découpage pour les échos.
 
+### Contrastes coraniques
+
+- Ne relever que des oppositions ou des paires textuellement mises en regard, dans le même verset ou dans des passages précisément référencés. Ne pas déduire de locuteur, d'interprétation, d'intention ou de classification morale. La nuit et le jour, par exemple, sont des contrastes neutres.
+- Les extraits arabes sont des séquences exactes du corpus existant, avec la référence propre à chaque côté ; les gloses françaises sont signalées comme des aides de lecture. Vérifier les références et la correspondance littérale avant toute publication. Ne modifier ni les mots ni le découpage.
+- Une seule rubrique facultative dans le tiroir des repères et la lampe existante, sans bouton supplémentaire sur la carte. Présentation en deux colonnes de même importance, lisibles dans les six thèmes et les deux langues ; aucune assimilation des côtés à des jugements de valeur par la couleur. Pas de nouveau geste, ni d’ouverture forcée quand une perspective ou un repère est déjà présent.
+- Activer un contraste seulement sur les versets effectivement cités. Une sélection couvrant plusieurs sourates ne doit jamais être présentée comme exhaustive.
+
 ## 9. Contrôle avant publication
 
 - [ ] À froid, au retour sur un verset et après restauration de la page, la police arabe garde la même taille ; le découpage respecte les signes d’arrêt et n’omet aucun mot.
@@ -123,5 +130,6 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - [ ] Tester le retour depuis une fiche, un parcours, un verset et un lien direct : une seule commande, destination annoncée, origine exacte si connue et parent logique sinon.
 - [ ] Vérifier les repères contextuels aux bornes inclusives, sur les fragments, dans les deux langues et en cartes intégrées ; l’explication utilise le tiroir des mots, se ferme sans perte de progression et ne déclenche ni retournement ni swipe ; vérifier que la fiche d’un mot fonctionne encore.
 - [ ] Vérifier les 576 transitions dans les deux langues : mêmes bornes, lien entre parties, ouverture sans rappel fictif, une rubrique visible, sélection et gestes internes, navigation avant/arrière sans saut et option désactivée sans carte supplémentaire.
+- [ ] Vérifier les contrastes : extraits exacts, références individuelles, présentation neutre bilingue, absence de surcharge et de modification de la lecture.
 - [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.
 - [ ] Vérifier le rendu final publié ; ne pas confondre un commit GitHub avec un test en production.
