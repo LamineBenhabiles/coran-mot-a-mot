@@ -178,72 +178,85 @@
     el.dir=ar?"rtl":"ltr";
     el.lang=ar?"ar":"fr";
     el.setAttribute("aria-live","polite");
-    el.setAttribute("aria-labelledby","titre-transition");
+    el.setAttribute("aria-label",tr("Transition thématique","صلة المقاطع"));
     el.innerHTML=`<style>
      #page.avec-lien>#flip{position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none;overflow:hidden;height:1px}
      #page.avec-lien>:not(#flip,#transition-lecture,#ligne,#auto-lecture),#page.avec-lien #ligne>:not(.maison,.so){display:none!important}
      #page.avec-lien #ligne{justify-content:space-between;pointer-events:none}
      #page.avec-lien #ligne .maison{pointer-events:auto}
      #page.avec-lien #auto-lecture{left:50%;right:auto;transform:translateX(-50%)}
-     #transition-lecture{--or:color-mix(in srgb,#c49b42 60%,var(--ink));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;min-height:var(--hc,calc(100dvh - 110px));border:1px solid color-mix(in srgb,#cdab59 50%,var(--line));border-radius:18px;background:linear-gradient(145deg,#d3aa481c,transparent 50%,#d3aa4810),var(--card);color:var(--ink);padding:74px clamp(16px,5vw,34px) 68px;line-height:1.58;overflow-wrap:anywhere}
+     #transition-lecture{--or:color-mix(in srgb,#c49b42 60%,var(--ink));box-sizing:border-box;display:flex;flex-direction:column;min-height:var(--hc,calc(100dvh - 110px));border:1px solid color-mix(in srgb,#cdab59 50%,var(--line));border-radius:18px;background:linear-gradient(145deg,#d3aa481c,transparent 50%,#d3aa4810),var(--card);color:var(--ink);padding:74px clamp(18px,5vw,36px) 58px;line-height:1.65;overflow-wrap:anywhere}
      #transition-lecture .fil{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.86rem;font-weight:600;color:var(--red)}
-     #transition-lecture .piste{margin:10px 0 18px;height:3px;border-radius:4px;background:var(--line)}
+     #transition-lecture .piste{margin:10px 0 0;height:3px;border-radius:4px;background:var(--line)}
      #transition-lecture .piste i{display:block;height:100%;background:var(--or);border-radius:inherit}
-     #transition-lecture small{display:block;color:var(--red);font-weight:600;font-size:.82em}
-     #transition-lecture .etape{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--card) 90%,var(--or));border:1px solid var(--line)}
-     #transition-lecture .etape-lien{border-color:color-mix(in srgb,var(--or) 55%,var(--line));border-inline-start:3px solid var(--or);background:color-mix(in srgb,var(--card) 94%,var(--or))}
-     #transition-lecture .etape-ref{font-size:.78rem;color:var(--mut);font-weight:400;white-space:nowrap}
-     #transition-lecture .etape-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
-     #transition-lecture .titre-liaison{display:block;font-size:1.12em;line-height:1.35;margin:5px 0 8px}
-     #transition-lecture .fleche-lien{display:grid;place-items:center;height:22px;color:var(--or)}
-     #transition-lecture .fleche-lien svg{width:15px;height:15px}
-     #transition-lecture .etape-observer{background:transparent;border-color:color-mix(in srgb,var(--line) 85%,var(--or))}
-     #transition-lecture .etape-observer h2{text-align:start;margin:6px 0 0;font-size:clamp(19px,4.8vw,25px)}
-     #transition-lecture[lang=ar] .etape{font-family:Amiri,serif;font-size:20px;line-height:1.6}
-     #transition-lecture[lang=ar] .etape p{font-size:clamp(19px,2.3vh,23px)}
-     #transition-lecture[lang=ar] .etape-observer h2{font-size:clamp(23px,5.5vw,29px)}
-     @media(max-height:700px){#transition-lecture .etape{padding:8px 11px}#transition-lecture .fleche-lien{height:16px}}
-     #transition-lecture .etape p{margin:4px 0 0}
-     #transition-lecture p{margin:6px 0 0;font-size:clamp(16px,2.1vh,19px)}
-     #transition-lecture .rappel{font-size:.95em;margin:4px 0 0}
-     #transition-lecture h2{font-size:clamp(21px,5.5vw,28px);line-height:1.32;text-align:center;margin:9px 0 12px;color:inherit}
+     #transition-lecture .vues-transition{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding-block:32px}
+     #transition-lecture .vue-transition{text-align:center;max-width:38rem;width:100%;margin-inline:auto}
+     #transition-lecture .vue-transition[hidden]{display:none!important}
+     #transition-lecture .vue-transition small{display:block;color:var(--red);font-weight:600;font-size:.85rem;letter-spacing:.01em;margin-bottom:14px}
+     #transition-lecture .vue-transition .ref-avant{display:block;color:var(--mut);font-size:.8rem;margin:0 0 16px}
+     #transition-lecture .vue-transition h2{font-size:clamp(23px,5.8vw,32px);line-height:1.35;margin:0 0 18px;font-weight:650;color:var(--ink)}
+     #transition-lecture .vue-transition p{font-size:clamp(18px,2.5vh,22px);line-height:1.65;margin:0;white-space:normal}
+     #transition-lecture .vue-transition h2:last-child{margin-bottom:0}
+     #transition-lecture .onglets-transition{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 91%,var(--or));margin-inline:auto;width:min(100%,420px)}
+     #transition-lecture .onglets-transition button{flex:1;min-width:0;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:600 13px/1.25 Literata,serif;cursor:pointer;padding:6px 3px}
+     #transition-lecture .onglets-transition button[aria-pressed=true]{background:var(--card);color:var(--red);box-shadow:0 1px 4px #0002}
+     #transition-lecture .onglets-transition button:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+     #transition-lecture .onglets-transition[hidden]{display:none}
+     #transition-lecture[lang=ar] .vue-transition{font-family:Amiri,serif}
+     #transition-lecture[lang=ar] .vue-transition p{font-size:clamp(22px,3vh,28px)}
+     #transition-lecture[lang=ar] .vue-transition h2{font-size:clamp(28px,6vw,36px)}
+     #transition-lecture[lang=ar] .onglets-transition button{font:700 17px/1.25 Amiri,serif}
+     @media(max-height:700px){#transition-lecture{padding-bottom:42px}#transition-lecture .vues-transition{padding-block:20px}}
      body.lecture-lien nav.bar #go,body.lecture-lien nav.bar #next{font-size:0!important}
      body.lecture-lien nav.bar #next:after{content:attr(data-suite);font:600 15px Literata,serif}
      body.lecture-lien nav.bar #go:after{content:attr(data-partie);font:600 15px Literata,serif}
      @media(max-height:700px){#transition-lecture{line-height:1.42}}
-    </style><div class="fil"><span></span><bdi dir="ltr"></bdi></div><div class="piste"><i></i></div>`;
+    </style><div class="fil"><span></span><bdi dir="ltr"></bdi></div><div class="piste"><i></i></div><div class="vues-transition"></div><div class="onglets-transition" role="group" data-sans-swipe></div>`;
     el.querySelector(".fil span").textContent=tr("Partie ","المقطع ")+lien.numero+" / "+lien.total;
     el.querySelector("bdi").textContent=S+":"+debut+(lien.fin>debut?"–"+lien.fin:"");
     el.querySelector(".piste i").style.width=100*lien.numero/lien.total+"%";
     const texte=(parent,tag,value,cls)=>{
       const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=value;parent.append(n);return n;
     };
-    const etape=(classe,label,ref)=>{
-      const bloc=document.createElement("div");bloc.className="etape "+classe;
-      const l=document.createElement("div");l.className="etape-label";bloc.append(l);
-      texte(l,"small",label);
-      if(ref){const b=texte(l,"bdi",ref,"etape-ref");b.dir="ltr"}
-      el.append(bloc);return bloc;
-    };
-    const fleche=()=>{
-      const f=document.createElement("div");f.className="fleche-lien";f.setAttribute("aria-hidden","true");
-      f.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-5-5 5 5 5-5"/></svg>';
-      el.append(f);
-    };
-    if(lien.avant && lien.liaison) {
-      const avant=etape("etape-avant",tr("Partie précédente","المقطع السابق"),S+":"+lien.debutAvant+(Number(lien.debutAvant)===debut-1?"":"–"+(debut-1)));
-      texte(avant,"p",lien.avant,"rappel");
-      fleche();
-      const lienBloc=etape("etape-lien",tr("Le lien entre les deux parties","الصلة بين المقطعين"));
-      if(lien.titreLiaison)texte(lienBloc,"strong",lien.titreLiaison,"titre-liaison");
-      texte(lienBloc,"p",lien.liaison);
-      fleche();
+    const vues=el.querySelector(".vues-transition"), onglets=el.querySelector(".onglets-transition");
+    onglets.setAttribute("aria-label",tr("Rubriques de la transition","أقسام المقطع"));
+    const rubriques=[];
+    function rubrique(court,label,titre,contenu,ref){
+      const bloc=document.createElement("div");bloc.className="vue-transition";
+      bloc.id="vue-transition-"+rubriques.length;
+      texte(bloc,"small",label);
+      if(ref){const b=texte(bloc,"bdi",ref,"ref-avant");b.dir="ltr"}
+      if(titre)texte(bloc,"h2",titre);
+      if(contenu)texte(bloc,"p",contenu);
+      const btn=texte(onglets,"button",court);btn.type="button";btn.setAttribute("aria-label",label);
+      btn.setAttribute("aria-controls",bloc.id);
+      const i=rubriques.length;
+      btn.addEventListener("click",()=>afficher(i));
+      rubriques.push({bloc,btn,mots:[titre,contenu].filter(Boolean).join(" ").trim().split(/\s+/).length});
+      vues.append(bloc);
     }
-    const observer=etape("etape-observer",debut===1?tr("Point de départ","نقطة البداية"):tr("À observer pendant la lecture","ما تتأمله أثناء القراءة"));
-    const titre=texte(observer,"h2",lien.titre);titre.id="titre-transition";
-    if(lien.observation && lien.observation!==lien.titre)texte(observer,"p",lien.observation);
-    const mots=[lien.avant,lien.titreLiaison,lien.liaison,lien.titre,lien.observation].filter(Boolean).join(" ").trim().split(/\s+/).length;
-    passerelle={element:el,debut,sens,mots};
+    if(lien.avant && lien.liaison){
+      const ref=S+":"+lien.debutAvant+(Number(lien.debutAvant)===debut-1?"":"–"+(debut-1));
+      rubrique(tr("Avant","السابق"),sens===1?tr("Ce que tu viens de lire","ما قرأته للتو"):tr("Partie précédente","المقطع السابق"),"",lien.avant,ref);
+      rubrique(tr("À venir","التالي"),tr("Ce que tu vas lire","ما ستقرؤه"),lien.titreLiaison||lien.titre,lien.liaison);
+    }else{
+      rubrique(tr("À venir","التالي"),tr("Ce que tu vas lire","ما ستقرؤه"),lien.titre,lien.observation);
+    }
+    if(lien.avant && lien.liaison){
+      rubrique(tr("Observer","تأمّل"),tr("À observer pendant la lecture","ما تتأمله أثناء القراءة"),lien.titreLiaison||!lien.observation?lien.titre:"",lien.observation);
+    }
+    onglets.hidden=rubriques.length===1;
+    let index=0;
+    function afficher(i,notifier=true){
+      if(i<0||i>=rubriques.length)return false;
+      if(i===index&&notifier)return true;
+      index=i;
+      rubriques.forEach(({bloc,btn},j)=>{bloc.hidden=j!==i;btn.setAttribute("aria-pressed",String(j===i))});
+      if(passerelle?.element===el){passerelle.index=i;passerelle.mots=rubriques[i].mots;if(notifier)signalLien()}
+      return true;
+    }
+    passerelle={element:el,debut,sens,index:0,mots:rubriques[0].mots,defiler:d=>afficher(index+d)};
+    afficher(sens===-1?rubriques.length-1:0,false);
     ouvertureVue=true;
     self.lecture?.stop?.();
     document.getElementById("next").dataset.suite=tr("Suivant ›","التالي");
@@ -287,7 +300,7 @@
     const b=document.getElementById(e.key==="ArrowLeft"?"next":"prev");
     if(!b || (!passerelle && b.classList.contains("fin")))return;
     e.preventDefault();e.stopImmediatePropagation();
-    if(!e.repeat)b.click();
+    if(!e.repeat && !(passerelle && !e.target?.closest?.("nav.bar") && passerelle.defiler(e.key==="ArrowLeft"?1:-1)))b.click();
   },true);
   document.addEventListener("DOMContentLoaded",()=>{
     const vn=document.getElementById("vn");
@@ -1130,7 +1143,7 @@
     function programmer() {
       clearTimeout(minuterie);
       mesurer();
-      const id = passerelle ? "partie-"+passerelle.debut : document.getElementById("vn")?.textContent + "|" + ar.textContent;
+      const id = passerelle ? "partie-"+passerelle.debut+"-"+passerelle.index : document.getElementById("vn")?.textContent + "|" + ar.textContent;
       if (id !== carte) {
         carte = id;
         lu = 0;
@@ -1153,7 +1166,7 @@
       minuterie = setTimeout(() => {
         if (pause || bloque() || !actif() || auBout()) return;
         automatique = true;
-        suivant.click();
+        if(!passerelle?.defiler(1))suivant.click();
         queueMicrotask(() => { automatique = false; });
       }, secondes * 1000);
     }
@@ -1360,6 +1373,7 @@
       setTimeout(afficherLecture, 2000);
     } else afficherLecture();
     navigationCarte(c,delta=>{
+      if(passerelle?.defiler(delta))return true;
       const btn=document.getElementById(delta>0?"next":"prev");
       // Le geste ne valide jamais la fin d’une sourate ni d’un parcours.
       if(!btn||btn.disabled||btn.classList.contains("fin"))return false;
