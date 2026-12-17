@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 1.0 · décembre 2026
+Version 1.1 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -57,6 +57,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 
 - Réutiliser les variables de thème --bg, --card, --ink, --mut, --red, --line, --ok et les couleurs sémantiques existantes. Ne pas imposer de couleur claire ou sombre indépendante du thème.
 - Literata pour le français ; Amiri / Amiri Quran pour l’arabe. Respecter les diacritiques, la direction RTL, les mots et les espacements du texte coranique.
+- Le texte arabe des versets est grand dès le premier affichage et respecte la taille choisie. Ne jamais le réduire pour faire tenir un verset. Mesurer avec les polices et signes réellement affichés ; conserver le découpage existant aux signes d’arrêt du muṣḥaf. Si une portion indivisible déborde, autoriser le défilement. Les bornes des fragments déjà calculés restent stables durant la session.
 - Surfaces simples, bordures fines, contraste lisible, hiérarchie typographique claire ; grille de 4/8 px pour les espacements. Préférer des rayons de 12–18 px pour les cartes et panneaux.
 - Les six thèmes existants (Clair, Sombre, Soir, Kenzy, Djohra, Kaaba) restent compatibles. Tester particulièrement Clair et Kaaba.
 - Éviter les images décoratives de personnages coraniques. Pour les icônes, reprendre le style de traits commun existant et une légende accessible.
@@ -82,6 +83,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 
 ## 8. Contrôle avant publication
 
+- [ ] À froid, au retour sur un verset et après restauration de la page, la police arabe garde la même taille ; le découpage respecte les signes d’arrêt et n’omet aucun mot.
 - [ ] Les parcours restent accessibles et les liens vers les versets mènent au bon chapitre et au bon passage.
 - [ ] Le même geste change une seule carte dans les deux modes, y compris sur les longues sourates et chaque fragment.
 - [ ] Toucher un mot, retourner la carte, écouter, partager, ajouter aux favoris et terminer fonctionnent toujours.

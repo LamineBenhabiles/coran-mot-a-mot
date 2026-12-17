@@ -74,8 +74,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     ["next", "prev", "go"].forEach(function (id) { var b = document.getElementById(id); if (b) new MutationObserver(bornes).observe(b, { attributes: true, childList: true, attributeFilter: ["class", "disabled"] }); });
     bornes();
-    // arrivée par « Précédent » sur un long verset : montrer sa dernière partie, comme dans la sourate
-    if (/[?&]fin=1/.test(location.search) && document.fonts) document.fonts.ready.then(function () { setTimeout(function () { try { go(CADRE.v - 1, undefined, 99); } catch (e) {} }, 120); });
+    // L'arrivée sur le dernier fragment est effectuée après la mesure des polices, par le lecteur commun.
   });
 })();
 /*NOM*/self.NOMS={"2":[67,68,69,71],"3":[33,35],"4":[1,3,4,7,11,19,22,24,32,34,43,75,98,127,129,176],"5":[112,114],"6":[136,138,139,142],"7":[46,48],"8":[1],"9":[104],"10":[98],"11":[50,53,58,60,89],"12":[4,7,8,9,10,11,17,21,29,46,51,56,58,69,76,77,80,84,85,87,89,90,94,99],"13":[13],"14":[35],"15":[80],"16":[68],"18":[9,10,11,16,17,25],"19":[16,27,34],"20":[1],"22":[27],"23":[1,38],"24":[35,40],"25":[1],"26":[224],"27":[18],"28":[25],"29":[41],"30":[2],"31":[12,13],"33":[20,22],"34":[15],"35":[1],"36":[1],"37":[1],"38":[1],"39":[71,73],"40":[3],"41":[3,44],"42":[38],"43":[35],"44":[10],"45":[28],"46":[21],"47":[2],"48":[1,18,27],"49":[4],"50":[1],"51":[1],"52":[1],"53":[1],"54":[1],"55":[1],"56":[1],"57":[25],"59":[2],"61":[4],"62":[9],"63":[1,7,8],"64":[9],"67":[1],"68":[1],"69":[1,2,3],"70":[3],"71":[1,21,26],"72":[1,5,6],"73":[1],"74":[1],"75":[1,6],"76":[1,2],"77":[1],"78":[2],"79":[1],"80":[1],"83":[1],"85":[1],"86":[1,2],"87":[1],"88":[1],"89":[1],"90":[1,2],"91":[1],"93":[1],"95":[1],"96":[2],"97":[1,2,3],"98":[1,4],"100":[1],"101":[1,2,3],"102":[1],"103":[1],"104":[1],"105":[1],"106":[1],"107":[7],"108":[1],"109":[1],"110":[1],"111":[5],"113":[1],"114":[1,2,3,5,6]};/*FIN NOM*/
@@ -261,27 +260,61 @@
     navigationLien();
   });
   self.LU = function (v) { try { return !!S && lecture.lu(S, v); } catch (e) { return false; } };
-  // mesure réelle : le morceau d'arabe tient-il sur la carte sans descendre ?
-  var clone = null;
-  function dispo() {
-    var pg = document.getElementById("page"), nav = document.querySelector("nav.bar"), cs = getComputedStyle(document.getElementById("fAr") || pg);
-    var top = pg.getBoundingClientRect().top + scrollY, bas = (nav ? nav.offsetTop || (innerHeight - nav.offsetHeight) : innerHeight) - 14;
-    if (nav && getComputedStyle(nav).position === "fixed") bas = innerHeight - nav.offsetHeight - 14;
-    return { h: bas - top, pad: parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) };
+  // Mesure avec la même typographie et les mêmes éléments que le verset réel.
+  var clone = null, hauteurStable = null;
+  self.mesureLecturePrete = false;
+  function dispo(stable) {
+    var pg = document.getElementById("page"), nav = document.querySelector("nav.bar"), face = document.getElementById("fAr") || pg;
+    var top = pg.getBoundingClientRect().top + scrollY, cs = getComputedStyle(face);
+    var hauteur = innerHeight;
+    if (stable && self.CSS && CSS.supports("height", "100svh")) {
+      if (!hauteurStable) {
+        hauteurStable = document.createElement("div");
+        hauteurStable.setAttribute("aria-hidden", "true");
+        hauteurStable.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;height:100svh;width:0;top:0;left:0";
+        document.body.appendChild(hauteurStable);
+      }
+      hauteur = hauteurStable.offsetHeight || hauteur;
+    }
+    var bas = nav ? hauteur - nav.offsetHeight : hauteur;
+    return { h: bas - top - 14, pad: parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth) };
   }
   self.MESURE = function (ws) {
-    var ar = document.getElementById("ar"), pg = document.getElementById("page"); if (!ar || !pg || !ar.clientWidth) return null;
-    if (!clone) { clone = document.createElement("div"); clone.className = ar.className; clone.setAttribute("aria-hidden", "true"); clone.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;z-index:-1;left:0;top:0;height:auto"; clone.id = "mesure-ar"; document.body.appendChild(clone); }
+    var ar = document.getElementById("ar"), pg = document.getElementById("page");
+    if (!ar || !pg || !ar.clientWidth) return null;
+    if (!self.mesureLecturePrete) document.documentElement.classList.add("lecture-mesure-initiale");
+    if (!clone) {
+      clone = document.createElement("div");
+      clone.className = ar.className;
+      clone.setAttribute("aria-hidden", "true"); clone.inert = true;
+      clone.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;z-index:-1;left:0;top:0;height:auto";
+      clone.id = "mesure-ar"; document.body.appendChild(clone);
+    }
     var cs = getComputedStyle(ar);
-    clone.style.width = ar.clientWidth + "px"; clone.style.font = cs.font; clone.style.lineHeight = cs.lineHeight; clone.style.direction = "rtl"; clone.style.textAlign = cs.textAlign; clone.style.wordSpacing = cs.wordSpacing; clone.style.margin = "0"; clone.style.padding = "0";
-    var hint = document.querySelector("#fAr .hint"), d = dispo();
-    var H = d.h - d.pad - (hint ? hint.offsetHeight + 10 : 40) - 4;
-    if (typeof D !== "undefined" && D[0] && ws === D[0].w && self.basmalaPour) { var o = self.basmalaPour(numS(), 1); if (o) H -= o.offsetHeight + 8; }
-    return { tient: function (a, b) { clone.textContent = ws.slice(a, b).map(function (x) { return x.a; }).join(" ") + " ﴿١٢٣﴾"; return clone.offsetHeight <= H - parseFloat(cs.marginTop) - parseFloat(cs.marginBottom); } };
+    clone.style.width = ar.clientWidth + "px";
+    clone.style.fontFamily = cs.fontFamily; clone.style.fontWeight = cs.fontWeight; clone.style.fontSize = cs.fontSize;
+    clone.style.lineHeight = cs.lineHeight; clone.style.direction = "rtl"; clone.style.textAlign = cs.textAlign; clone.style.wordSpacing = cs.wordSpacing;
+    clone.style.margin = "0"; clone.style.padding = "0";
+    var hint = document.querySelector("#fAr .hint"), d = dispo(true);
+    var hs = hint && getComputedStyle(hint);
+    var H = d.h - d.pad - (hint && hint.offsetHeight ? hint.offsetHeight + parseFloat(hs.marginTop) + parseFloat(hs.marginBottom) : 32)
+      - parseFloat(cs.marginTop) - parseFloat(cs.marginBottom);
+    // Le repère de fin et les signes de pause occupent la même place qu'en lecture.
+    var numero = typeof D !== "undefined" && D.find(v => v.w === ws);
+    var fin = numero ? String(numero.n).replace(/\d/g, n => "٠١٢٣٤٥٦٧٨٩"[n]) : "١٢٣";
+    function echap(txt) { return String(txt).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]); }
+    return { tient: function (a, b) {
+      clone.innerHTML = ws.slice(a, b).map(function (x) {
+        var t = echap(x.a);
+        return '<button class="w" tabindex="-1">' + (self.signesTexte ? signesTexte(t) : t) + '</button>';
+      }).join(" ") + (b === ws.length ? ' <span class="end">﴿' + fin + '﴾</span>' : ' <span class="suite">…</span>');
+      return clone.offsetHeight <= H;
+    } };
   };
   var st = document.createElement("style");
   st.textContent =
     ".carte{position:relative;touch-action:manipulation}" +
+    "html.lecture-mesure-initiale :is(#page,nav.bar){visibility:hidden!important}html #ar,html #mesure-ar{-webkit-text-size-adjust:100%;text-size-adjust:100%}" +
     "button.att{display:block;width:100%;margin:0 0 8px;border:2px solid #f0cf6e!important;background:linear-gradient(160deg,#e9c46a,#b8860f 60%,#7d5508)!important;color:#fffaf0!important;border-radius:14px;min-height:52px;padding:8px 16px;font:700 16.5px Literata,serif;cursor:pointer;box-shadow:0 6px 18px -8px rgba(125,85,8,.8)}button.att .arx{color:#fff3c4!important}button.att small{display:block;font:400 12.5px Literata,serif;opacity:.95;margin-top:2px}button.att.off{filter:grayscale(.85);opacity:.7}" +
     "#attx{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:340px;width:calc(100% - 32px);background:#231c15;color:#fbf0d2;border:1px solid #c9a227;border-radius:14px;padding:12px 16px;font:15px/1.45 Literata,serif;text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}" +
     ".carte.nom .page{background:linear-gradient(155deg,#fbfcfd 0%,#e4e7eb 30%,#c9ced5 55%,#eef0f3 78%,#d5d9de 100%)!important;border-color:#a3a9b1!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #b8bec6,0 12px 30px -14px rgba(70,80,95,.55)!important}" +
@@ -935,28 +968,38 @@
       if(e.target.closest("#infos-verset"))return;
       afficherInfos(false);
       var f = document.querySelector('#flip .face[aria-hidden="false"]') || document.getElementById("fAr") || document.getElementById("flip"); if (f) f.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); });
-    // si un morceau sans signe d'arrêt ne tient pas, on réduit un peu l'arabe (jamais sous 22 px) plutôt que de faire descendre
-    var arE = document.getElementById("ar"), navE = document.querySelector("nav.bar"), ajuste = false;
-    var ajuster = function () {
-      if (ajuste || !arE || passerelle) return; ajuste = true;
-      arE.style.fontSize = "";
-      var fs = parseFloat(getComputedStyle(arE).fontSize), lim = (navE ? navE.getBoundingClientRect().top : innerHeight) - 10;
-      while (c.getBoundingClientRect().bottom > lim && fs > 22) { fs -= 2; arE.style.setProperty("font-size", fs + "px", "important"); }
-      ajuste = false;
-    };
-    // une fois les polices arabes chargées, on refait le découpage avec les vraies mesures
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(function () { try { if (typeof go === "function") go(cur, undefined, 0); } catch (e) {} }, 50); });
-    if (arE && self.MutationObserver) new MutationObserver(function () { requestAnimationFrame(ajuster); }).observe(arE, { childList: true });
-    // et aussi au premier affichage (le premier verset n'était pas ajusté au chargement de la page)
-    document.addEventListener("transition-lecture-change",()=>{if(!passerelle)requestAnimationFrame(ajuster)});
-    requestAnimationFrame(ajuster); setTimeout(ajuster, 400); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(ajuster, 250); });
+    // Pas de réduction automatique : conserver la taille de lecture choisie.
+    // Si aucun arrêt admissible ne permet de tenir sur une carte, le texte défile.
+    var arE = document.getElementById("ar");
     var vn = document.getElementById("vn"); if (vn && self.MutationObserver) new MutationObserver(ligne).observe(vn, { childList: true, characterData: true, subtree: true });
-    // la carte remplit au moins l'écran (entre le haut de la carte et la barre du bas)
     var taille = function () {
-      var d = dispo(), h = d.h;
-      c.style.setProperty("--hc", Math.max(260, h) + "px");
+      c.style.setProperty("--hc", Math.max(260, dispo(false).h) + "px");
     };
-    taille(); addEventListener("resize", taille); setTimeout(taille, 400);
+    taille(); addEventListener("resize", taille); window.addEventListener("pageshow", taille);
+    // Le premier render inline peut intervenir avant le chargement des polices.
+    // Refaire ce rendu (et non go(cur), cur étant local à la page de sourate)
+    // avant d'afficher ou de rendre interactive la carte.
+    var finiMesure = false;
+    function afficherLecture() {
+      if (finiMesure) return;
+      finiMesure = true; self.mesureLecturePrete = true;
+      try {
+        taille();
+        if (self.CADRE && /[?&]fin=1(?:&|$)/.test(location.search) && typeof go === "function") go(CADRE.v - 1, undefined, 99);
+        else if (typeof render === "function" && !self.tesbihLecture && !passerelle) render();
+      } finally { document.documentElement.classList.remove("lecture-mesure-initiale"); }
+    }
+    if (document.fonts && arE) {
+      // Charger explicitement les fontes utilisées, même si la face française est visible.
+      var arabe = (arE.textContent || "") + " القرآن بسم الله ﴿١٢٣٤٥٦٧٨٩٠﴾ ۖ ۗ ۚ ۛ ۘ ۙ";
+      Promise.allSettled([
+        document.fonts.load('400 36px "Amiri Quran"', arabe),
+        document.fonts.load('400 36px Amiri', arabe),
+        document.fonts.load('400 16px Literata', "Touche un mot pour l’expliquer")
+      ]).then(function () { return document.fonts.ready; }).then(afficherLecture, afficherLecture);
+      // Hors ligne ou en cas de police indisponible, ne jamais bloquer la lecture.
+      setTimeout(afficherLecture, 2000);
+    } else afficherLecture();
     navigationCarte(c,delta=>{
       const btn=document.getElementById(delta>0?"next":"prev");
       // Le geste ne valide jamais la fin d’une sourate ni d’un parcours.
