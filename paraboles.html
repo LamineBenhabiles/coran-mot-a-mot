@@ -14,49 +14,64 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
-.duo{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:16px;margin:15px 0 20px}
-.duo a{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 7px;line-height:1.3;text-align:center;font-size:14px;color:var(--mut);text-decoration:none;min-height:46px;border-radius:12px}
-.duo a[aria-current]{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red);font-weight:bold}
-.duo [lang=ar]{font:19px/1.3 Amiri,serif}</style><style>
-main{padding:18px 15px calc(112px + env(safe-area-inset-bottom))}
-.duo a{min-width:0;font-size:clamp(12px,3.65vw,14px)}
-.duo a:last-child{font-weight:bold;color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
-#galerie{direction:ltr;font:16px/1.58 Literata,Georgia,serif;touch-action:pan-y pinch-zoom}
-#galerie button,#retourLecture{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;font:600 14px/1.45 Literata,serif;min-height:46px;padding:10px 13px;cursor:pointer}
-#galerie button:hover,#galerie button:focus-visible{border-color:var(--red)}
-#galerie button.prime{background:var(--red);color:var(--card);border-color:var(--red)}
-#galerie h2{font:600 clamp(22px,5.6vw,28px)/1.3 Literata,serif;margin:12px 0}
-#galerie p{margin:10px 0 16px}
-#galerie small,#galerie .ref{color:var(--red);font:600 13px/1.5 Literata,serif}
-#galerie .fleche{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}
-#galerie .fil{display:flex;gap:5px;margin:4px 0 20px}
-.fil i{height:3px;flex:1;background:var(--line);border-radius:3px}.fil i.on{background:var(--red)}
-#galerie .cadre{border-radius:22px;border:1px solid color-mix(in srgb,#d29635 48%,var(--line));background:linear-gradient(145deg,#dfaa471c,transparent 47%),var(--card);padding:clamp(15px,4vw,24px)}
-#galerie .mot{display:flex;width:100%;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;color:var(--red);background:color-mix(in srgb,#d49c33 9%,var(--card));border-color:color-mix(in srgb,#d49c33 55%,var(--line))}
-#galerie bdi{font:400 34px/1.55 "Amiri Quran",Amiri,serif;color:var(--red)}
-#galerie .boutons{display:flex;gap:7px;margin:12px 0}
-#galerie .boutons .prime{flex:1}
-#galerie .paire{width:100%;margin:5px 0;text-align:left;display:flex;align-items:center;gap:12px;font-size:16px}
-.paire span{flex:1}.paire small{display:block;margin-top:4px}
-#galerie .paire bdi{font-size:23px}
-#galerie .paire:after{content:"›";color:var(--red)}
-#galerie .comparer{width:100%;color:var(--red);margin-top:6px}
-#galerie .sommaire{display:grid;gap:5px}
-#galerie input{font:inherit;width:100%;padding:12px;border-radius:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);margin-bottom:10px}
-#galerie .orn{display:flex;gap:12px;align-items:center;justify-content:center;color:var(--red);margin:12px auto}
-.orn:before,.orn:after{content:"";width:20%;height:1px;background:currentColor;opacity:.45}
-#galerie .orn bdi{font-size:27px}
-#galerie .lire{width:100%;margin:7px 0;color:var(--red)}
-#galerie .piste{border-inline-start:3px solid var(--red);padding-inline-start:13px}
-#galerie .gris{font-size:14px;color:var(--mut)}
-#retourLecture{color:var(--red);margin-bottom:8px}
-@media(max-width:480px){.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:670px;margin:auto;padding:16px 16px calc(115px + env(safe-area-inset-bottom))}
+#galerie{direction:ltr;touch-action:pan-y pinch-zoom;outline:none}
+#galerie button,#retourLecture{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+#galerie button:focus-visible,#galerie summary:focus-visible,#galerie input:focus-visible,#retourLecture:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#galerie h1{font:600 clamp(27px,7vw,36px)/1.18 Literata,serif;margin:12px 0 5px;letter-spacing:-.035em}
+#galerie h2{font:600 18px/1.35 Literata,serif;margin:0 0 8px}
+#galerie p{margin:0;line-height:1.62}
+#galerie .mut{color:var(--mut);font-size:14px}
+#galerie .ar{font:400 25px/1.5 Amiri,serif;color:var(--red)}
+#galerie .entete{margin:14px 0 22px}
+#galerie .entete .ar{font-size:27px}
+#galerie .recherche{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:inherit}
+#galerie .filtres{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:13px 0 20px;padding:2px 2px 5px;touch-action:pan-x}
+#galerie .filtre{min-height:44px;white-space:nowrap;padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--mut);font-size:14px}
+#galerie .filtre[aria-pressed=true]{color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card));border-color:var(--red);font-weight:600}
+#galerie .liste{display:grid;gap:22px}
+#galerie .famille h2{font-size:14px;color:var(--mut);font-weight:600;margin:0 0 8px}
+#galerie .groupe{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#galerie .ligne{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:14px 12px;border-bottom:1px solid var(--line);min-height:76px}
+#galerie .ligne:last-child{border-bottom:0}
+#galerie .ligne:active,#galerie .ligne:hover{background:color-mix(in srgb,var(--red) 5%,var(--card))}
+#galerie .ligne .libelle{flex:1;min-width:0;display:grid;gap:3px;font-size:15px;line-height:1.38;font-weight:600}
+#galerie .ligne .ar{flex:none;font-size:clamp(21px,5.8vw,29px);max-width:32%;overflow-wrap:anywhere;text-align:center}
+#galerie .ligne small{font:400 12px/1.45 Literata,serif;color:var(--mut)}
+#galerie .chevron{font:24px/1 system-ui,sans-serif;color:var(--red);flex:none}
+#galerie .source{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--red);font-size:13px;font-weight:600}
+#galerie .fiche{margin-top:14px}
+#galerie .fiche h1{margin:10px 0 18px;max-width:20ch}
+#galerie .sens{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:16px}
+#galerie .section-fiche{display:grid;gap:6px}
+#galerie .section-fiche+.section-fiche{padding-top:15px;border-top:1px solid var(--line)}
+#galerie .section-fiche h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin:0}
+#galerie .section-fiche p{font-size:16px;line-height:1.65}
+#galerie .lire{width:100%;display:flex;gap:10px;align-items:center;justify-content:center;background:var(--red);color:var(--bg);border-radius:13px;font-weight:650;padding:13px 14px;margin-top:15px;min-height:49px}
+#galerie .lire:active{opacity:.86}
+#galerie .optionnel{margin-top:20px;border-top:1px solid var(--line)}
+#galerie details{border-bottom:1px solid var(--line)}
+#galerie summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-size:15px;font-weight:600;line-height:1.35}
+#galerie summary::-webkit-details-marker{display:none}
+#galerie summary:after{content:"+";color:var(--red);font:400 24px/1 system-ui,sans-serif;flex:none}
+#galerie details[open]>summary:after{content:"−"}
+#galerie .depli{padding:0 0 17px;display:grid;gap:12px}
+#galerie .mot-ar{display:grid;text-align:center;gap:0;padding:8px 0;color:var(--red)}
+#galerie .mot-ar bdi{font:400 43px/1.55 "Amiri Quran",Amiri,serif}
+#galerie .mot-ar span{font-size:15px;color:var(--ink);font-weight:600}
+#galerie .question{font-size:17px;font-weight:600}
+#galerie .piste{border-inline-start:2px solid var(--red);padding-inline-start:12px;color:var(--mut);font-size:15px}
+#galerie .rapprochement{background:var(--card);border:1px solid var(--line);border-radius:12px}
+#galerie .toutes{display:block;margin:16px auto 0;color:var(--red);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#galerie a{color:var(--red)}
+#retourLecture[hidden],a[hidden]{display:none!important}
+@media(max-width:360px){main{padding-inline:12px}#galerie .sens{padding:15px}#galerie .ligne{gap:8px;padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body><main>
-<button type="button" id="retourLecture" hidden>‹ Retrouver mon verset</button>
+<button type="button" id="retourLecture" class="retour-acc" hidden>‹ Retour au verset</button>
 <a class="retour-univers" href="explorer.html">‹ Explorer</a>
 <section id="galerie" lang="fr" dir="ltr" tabindex="-1"></section>
 </main><script src="sourates.js"></script>
@@ -610,69 +625,93 @@ const duos=[
   "La peur enveloppe une ville comme un vêtement. Le verre entoure la lampe et en révèle l’éclat. D’un passage à l’autre, une réalité intérieure devient presque visible."
  ]
 ];
-const g=document.getElementById("galerie");
+const g=document.getElementById("galerie"),retour=document.getElementById("retourLecture"),acc=document.querySelector("main>a.retour-univers");
 const id=i=>fiches[i][0]+"-"+fiches[i][1];
 const ref=i=>{const [s,a,b]=fiches[i];return s+":"+a+(b===a?"":"–"+b)};
-const nom=i=>SOURATES[fiches[i][0]-1].fr;
-const mot=i=>'<bdi lang="ar" dir="rtl">'+fiches[i][6]+'</bdi>';
+const nom=i=>SOURATES.find(s=>s.n===fiches[i][0]).fr;
+const mot=i=>'<bdi class="ar" lang="ar" dir="rtl">'+fiches[i][6]+'</bdi>';
 const paire=i=>duos.find(([a,b])=>a===i||b===i);
-const retour=document.getElementById("retourLecture");
-if(location.search==="?lecture" && document.referrer.startsWith(new URL("sourates/",location.href).href)){
- retour.hidden=false;retour.onclick=()=>history.back();
+const familles=[
+ ["Lumière et perception",[0,1,3,11,21,22,23,29]],
+ ["La foi et le choix",[2,9,20,24,25,28,30,31]],
+ ["Le don et les intentions",[4,5,6,7,8,15,16]],
+ ["Les biens et le temps",[10,12,17,18,19,27]],
+ ["Parole et croissance",[13,14,26]]
+];
+const params=new URLSearchParams(location.search);
+const depuisLecture=params.has("lecture"),refSourates=new URL("sourates/",location.href).href;
+const arrivee=fiches.findIndex((_,i)=>location.hash==="#"+id(i));
+const origine=arrivee;
+const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u06d6-\u06edـ]/g,'');
+let index=arrivee,filtre=-1,recherche="",scrollListe=0;
+function retourPage(){
+ if(depuisLecture){
+  if(document.referrer.startsWith(refSourates)){history.back();return}
+  if(origine>=0){const [s,a,b]=fiches[origine],v=Number(params.get("v"));lecture.ouvrir(s,v>=a&&v<=b?v:a,SOURATES.find(x=>x.n===s).page);return}
+  location.href="index.html";return;
+ }
+ aller(-1,true);
 }
-let index=-1,step=0,comparaison=false,touch;
-function aller(i,n=0,compare=false){
- index=i;step=n;comparaison=compare;touch=null;
- history.replaceState(null,"",location.pathname+location.search+(i<0?"":"#"+id(i)));
- afficher();
- g.focus({preventScroll:true});window.scrollTo(0,0);
+retour.onclick=retourPage;
+function haut(){
+ const context=depuisLecture||index>=0;
+ retour.hidden=!context;acc.hidden=context;
+ if(context){const fr=depuisLecture?"Retour au verset":"Toutes les paraboles";lecture.retour(retour,fr,depuisLecture?"العودة إلى الآية":"كل الأمثال")}
+}
+function aller(i,restaurer=false){
+ if(index<0&&i>=0)scrollListe=window.scrollY;
+ index=i;
+ const url=location.pathname+location.search+(i<0?"":"#"+id(i));
+ history.replaceState(history.state,"",url);
+ afficher();g.focus({preventScroll:true});
+ requestAnimationFrame(()=>window.scrollTo(0,restaurer?scrollListe:0));
 }
 function tuile(i){
  const r=fiches[i];
- return '<button class="paire" data-i="'+i+'"><span>'+r[4]+'<small>'+nom(i)+' · '+ref(i)+'</small></span>'+mot(i)+'</button>';
+ return '<button type="button" class="ligne" data-i="'+i+'"><span class="libelle">'+r[4]+'<small>'+nom(i)+' · '+ref(i)+'</small></span>'+mot(i)+'<span class="chevron" aria-hidden="true">›</span></button>';
 }
-function lire(i){return '<button class="lire" data-lire="'+i+'">Lire '+nom(i)+' · '+ref(i)+' ›</button>'}
 function catalogue(){
- g.innerHTML='<div class="cadre"><small>32 passages · 16 rapprochements</small><h2>Les paraboles du Coran</h2><div class="orn"><bdi lang="ar">أمثال القرآن</bdi></div><p>Que devient la lumière quand le feu s’éteint ? Et quand elle revient par éclairs ?</p><div class="boutons"><button class="prime" data-i="0">Découvrir le feu et l’orage ›</button></div></div><h2>Choisis une image</h2><input type="search" aria-label="Chercher une parabole" placeholder="Une image, une sourate, un verset…"><div class="sommaire"></div>';
- const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u06d6-\u06edـ]/g,'');
- const liste=g.querySelector('.sommaire'),champ=g.querySelector('input');
- champ.oninput=()=>{
- const q=norm(champ.value.trim());
- liste.innerHTML=fiches.map((r,i)=>norm([nom(i),ref(i),...r.slice(4,10),paire(i)[2]].join(' ')).includes(q)?tuile(i):'').join('')||'<p>Aucun passage trouvé.</p>';
- };champ.oninput();
+ g.innerHTML='<header class="entete"><h1>Paraboles</h1><div class="ar" lang="ar" dir="rtl">أمثال القرآن</div></header><input class="recherche" type="search" aria-label="Chercher une parabole" placeholder="Chercher une image ou un verset…"><div class="filtres" aria-label="Thèmes"></div><div class="liste"></div>';
+ const liste=g.querySelector('.liste'),champ=g.querySelector('input'),filtres=g.querySelector('.filtres');
+ champ.value=recherche;
+ filtres.innerHTML=[["Toutes",-1],...familles.map(([nom],i)=>[nom,i])].map(([n,i])=>'<button class="filtre" type="button" data-filtre="'+i+'" aria-pressed="'+(filtre===i)+'">'+n+'</button>').join("");
+ function resultats(){
+   const q=norm(recherche.trim());let total=0;
+   liste.innerHTML=familles.map(([titre,ids],k)=>{
+    if(filtre!==-1&&filtre!==k)return "";
+    const choix=ids.filter(i=>norm([nom(i),ref(i),...fiches[i].slice(4,10),paire(i)[2]].join(" ")).includes(q));
+    total+=choix.length;
+    return choix.length?'<section class="famille"><h2>'+titre+'</h2><div class="groupe">'+choix.map(tuile).join("")+'</div></section>':"";
+   }).join("")||'<p class="mut" role="status">Aucune parabole trouvée.</p>';
+   filtres.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.filtre)===filtre)));
+ }
+ champ.oninput=()=>{recherche=champ.value;resultats()};
+ filtres.onclick=e=>{const b=e.target.closest("button[data-filtre]");if(!b)return;filtre=Number(b.dataset.filtre);resultats()};
+ resultats();
+ if(filtre!==-1)filtres.querySelector('[aria-pressed=true]')?.scrollIntoView({block:"nearest",inline:"nearest"});
 }
-function afficher(){
- if(index<0)return catalogue();
+function fiche(){
  const [s,a,b,v,titre,scene,ar,sens,detail,lecon,question,acte]=fiches[index];
  const [u,w,theme,echo]=paire(index),autre=u===index?w:u;
- const haut='<div class="fleche"><button data-liste>‹ Paraboles</button><small>'+nom(index)+' · '+ref(index)+'</small></div>';
- if(comparaison){
- g.innerHTML=haut+'<article class="cadre"><small>En regard</small><h2>'+theme+'</h2>'+tuile(u)+tuile(w)+'<p>'+echo+'</p>'+lire(u)+lire(w)+'</article><div class="boutons"><button data-revenir>‹ Retour</button><button class="prime" data-i="'+autre+'">Explorer l’autre image ›</button></div>';return;
- }
- const cartes=[
- '<h2>'+titre+'</h2><p>'+scene+'</p><button class="mot" data-move="1">'+mot(index)+'<span>Découvrir ce mot ›</span></button>',
- '<div class="orn">'+mot(index)+'</div><h2>'+sens+'</h2><small>Verset '+s+':'+v+'</small><p>'+detail+'</p>',
- '<h2>'+titre+'</h2><p>'+lecon+'</p>'+(index===1?'<p><a class="ref" href="https://quran.com/2%3A20/tafsirs/ar-tafsir-ibn-kathir" target="_blank" rel="noopener">Tafsîr d’Ibn Kathîr · 2:19–20 (arabe)</a></p>':'')+'<button class="comparer" data-duo>En regard · '+theme+' ›</button>',
- '<h2>'+question+'</h2><p class="piste">'+acte+'</p><button class="comparer" data-duo>En regard · '+theme+' ›</button>'
- ];
- g.innerHTML=haut+'<article class="cadre" aria-live="polite"><div class="fil">'+cartes.map((_,k)=>'<i class="'+(k<=step?'on':'')+'"></i>').join('')+'</div><small>'+['Imagine la scène','Le détail à observer','Le sens de l’image','Dans ma vie'][step]+' · '+(step+1)+'/4</small>'+cartes[step]+'</article>'+
- (step?'<div class="boutons"><button data-move="-1">‹ Retour</button>'+(step===3?'<button class="prime" data-i="'+autre+'">L’autre parabole ›</button>':'<button class="prime" data-move="1">'+(step===1?'Comprendre l’image':'Et moi ?')+' ›</button>')+'</div>':'')+
- lire(index)+'<p class="gris">Les cartes proposent une explication et une réflexion personnelle. Le bouton de lecture ouvre les versets en entier.</p>';
+ g.innerHTML='<article class="fiche"><div class="source"><span>'+nom(index)+'</span><span aria-hidden="true">·</span><span>'+ref(index)+'</span></div><h1>'+titre+'</h1>'+
+ '<div class="sens"><section class="section-fiche"><h2>L’image</h2><p>'+scene+'</p></section><section class="section-fiche"><h2>Ce qu’elle enseigne</h2><p>'+lecon+'</p></section></div>'+
+ '<button type="button" class="lire" data-lire="'+index+'">Lire '+(a===b?"le verset":"le passage")+' <span aria-hidden="true">›</span></button>'+
+ '<div class="optionnel"><details><summary>Observer un mot</summary><div class="depli"><div class="mot-ar"><bdi lang="ar" dir="rtl">'+ar+'</bdi><span>'+sens+'</span><small class="mut">Verset '+s+':'+v+'</small></div><p>'+detail+'</p></div></details>'+
+ '<details><summary>Comparer avec une autre parabole</summary><div class="depli"><h2>'+theme+'</h2><p>'+echo+'</p><div class="rapprochement">'+tuile(autre)+'</div></div></details>'+
+ '<details><summary>Méditer et appliquer</summary><div class="depli"><p class="question">'+question+'</p><p class="piste">'+acte+'</p></div></details>'+
+ (index===1?'<details><summary>Source de l’explication</summary><div class="depli"><a href="https://quran.com/2%3A20/tafsirs/ar-tafsir-ibn-kathir" target="_blank" rel="noopener">Tafsîr d’Ibn Kathîr · 2:19–20 (arabe)</a></div></details>':'')+
+ '</div>'+(depuisLecture?'<button type="button" class="toutes" data-liste>Toutes les paraboles</button>':'')+'</article>';
 }
-function avancer(n){if(index>=0 && !comparaison && step+n>=0 && step+n<4)aller(index,step+n)}
+function afficher(){haut();if(index<0)catalogue();else fiche()}
 g.onclick=e=>{
- const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if('lire' in d){
- const [s,a,z]=fiches[+d.lire];
- CarteCadre.plein({items:Array.from({length:z-a+1},(_,j)=>({s,v:a+j})),apres:()=>b.focus({preventScroll:true})});
- }else if('move' in d)avancer(+d.move);
- else if('liste' in d)aller(-1);
- else if('i' in d)aller(+d.i);
- else aller(index,step,'duo' in d);
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if("lire" in d){
+  const [s,a,z]=fiches[+d.lire];
+  CarteCadre.plein({items:Array.from({length:z-a+1},(_,j)=>({s,v:a+j})),libelle:"Parabole · "+ref(+d.lire),query:"&parabole=1",apres:()=>b.focus({preventScroll:true})});
+ }else if("liste" in d)aller(-1,true);
+ else if("i" in d)aller(+d.i);
 };
-navigationCarte(g,n=>{if(step+n<0||step+n>3)return false;avancer(n);return true},()=>index>=0&&!comparaison&&!document.querySelector("dialog[open]"),{clavier:"document",cible:"article",animationElement:()=>g.querySelector("article")});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&index>=0&&!document.querySelector('dialog[open]'))aller(comparaison?index:-1,step)});
-function ouvrir(){index=fiches.findIndex((_,i)=>location.hash==='#'+id(i));step=0;comparaison=false;afficher()}
-addEventListener("hashchange",ouvrir);ouvrir();
+addEventListener("hashchange",()=>{index=fiches.findIndex((_,i)=>location.hash==="#"+id(i));afficher()});
+afficher();
 })();
 </script></body></html>
