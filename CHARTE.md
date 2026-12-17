@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 1.4 · décembre 2026
+Version 1.5 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -67,10 +67,10 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 
 ## 6. Repères contextuels de lecture
 
-- Les paraboles, miracles et signes sont identifiés par une annotation éditoriale explicite (sourate, début et fin du passage), jamais par simple détection d’un mot. Les huit paraboles du pilote Al-Baqara reprennent les bornes de la galerie ; les signes et miracles forment une sélection raisonnée, non exhaustive, distincte des paraboles.
+- Les paraboles, miracles et signes sont identifiés par une annotation éditoriale explicite (sourate, début et fin du passage), jamais par simple détection d’un mot. Le lecteur commun des 114 sourates reprend toutes les paraboles de la galerie et des exemples supplémentaires explicitement introduits dans le Coran ; les signes et miracles forment une sélection raisonnée et non exhaustive, distincte des paraboles. Une sourate peut ne comporter aucun repère : ne pas forcer la classification. Les délivrances, signes annoncés et avertissements sont distingués des miracles narrés ; ne pas présenter une annonce comme un fait déjà survenu. Le lien vers la galerie n’apparaît que si une fiche correspondante existe.
 - Un repère discret, dans l’en-tête de la carte, indique la catégorie (doré pour parabole, vert émeraude pour miracle ou signe) et la progression en versets du passage. Il reste identique sur les fragments d’un même verset ; il disparaît hors du passage. L’étiquette textuelle distingue les catégories, même sans couleur.
 - Le repère ouvre une explication facultative dans le même tiroir que la fiche d’un mot (#sheet / #sb / #scrim), avec les mêmes modalités de fermeture. Ne jamais ajouter de panneau sous la carte ni modifier sa hauteur pour cette explication. Pendant sa lecture, suspendre le défilement automatique et les gestes de changement de carte ; fermer au changement de verset ou de face. Conserver la taille arabe et le fragment en cours.
-- Respecter les références du Coran, distinguer récit, contexte et interprétation ; ne pas ajouter de détails incertains. Les signes généraux de la création et les métaphores ne sont pas automatiquement étiquetés « miracle » ou « parabole ». Les explications sont des reformulations, pas des traductions.
+- Respecter les références du Coran, distinguer récit, contexte et interprétation ; ne pas ajouter de détails incertains. Les signes généraux de la création et les métaphores ne sont pas automatiquement étiquetés « miracle » ou « parabole ». Les explications sont des reformulations bilingues, pas des traductions ; les références de chaque fiche sont issues du texte coranique du dépôt et les points difficiles sont à vérifier avec une source de référence.
 
 ## 7. Intégrité du contenu
 
