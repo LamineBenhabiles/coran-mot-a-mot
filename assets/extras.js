@@ -385,10 +385,268 @@
     sb.innerHTML = h; sh.classList.add("open"); if (sc) sc.classList.add("open"); sh.scrollTop = 0;
     var x = document.getElementById("sx"); if (x) x.focus({ preventScroll: true });
   }
+  // Repères éditoriaux par références, indépendants du découpage et des mots.
+  // Pilote Al-Baqara : les paraboles reprennent les bornes de la galerie ; les signes et miracles
+  // sont des catégories de lecture, pas une classification théologique exhaustive.
+  const passagesEtiquetes = {2: [
+    [
+      17,
+      18,
+      "parabole",
+      "Le feu qui s’éteint",
+      "النار التي انطفأت",
+      "La lumière perdue illustre la situation de ceux dont la foi déclarée ne correspond pas à leur attitude intérieure.",
+      "يُصوّر ذهاب النور حال من لا يوافق إيمانُهم المعلن ما في قلوبهم."
+    ],
+    [
+      19,
+      20,
+      "parabole",
+      "L’orage et les éclairs",
+      "المطر والبرق",
+      "Cette seconde image décrit une marche interrompue par l’obscurité : on avance quand la lumière apparaît, puis on s’arrête.",
+      "يُصوّر المثل السير المتقطّع: يمشون حين يضيء البرق ويقفون حين يظلم."
+    ],
+    [
+      26,
+      26,
+      "parabole",
+      "L’exemple du moustique",
+      "مثل البعوضة",
+      "La petitesse de l’exemple n’empêche pas sa portée. Le verset distingue les réactions des lecteurs face au même exemple.",
+      "صِغر المثل لا ينقص من دلالته، والآية تبيّن اختلاف مواقف الناس منه."
+    ],
+    [
+      50,
+      50,
+      "miracle",
+      "La mer s’ouvre",
+      "انفلاق البحر",
+      "Allah ouvre un passage dans la mer, délivre le peuple de Moussa et engloutit les gens de Pharaon.",
+      "فلق الله البحر فنجّى قوم موسى وأغرق آل فرعون."
+    ],
+    [
+      55,
+      56,
+      "miracle",
+      "Le retour à la vie",
+      "البعث بعد الموت",
+      "Après leur demande de voir Allah, la foudre saisit ces personnes. Allah les ramène à la vie ; le passage appelle à la reconnaissance.",
+      "أخذتهم الصاعقة بعد طلب رؤية الله، ثم بعثهم الله بعد موتهم لعلهم يشكرون."
+    ],
+    [
+      57,
+      57,
+      "signe",
+      "La manne et les cailles",
+      "المنّ والسلوى",
+      "Le verset rappelle la protection du nuage et la nourriture accordée au peuple : un rappel des bienfaits d’Allah.",
+      "تُذكّر الآية بظلّ الغمام ونزول المنّ والسلوى، من نعم الله على القوم."
+    ],
+    [
+      60,
+      60,
+      "miracle",
+      "Les douze sources",
+      "العيون الاثنتا عشرة",
+      "Moussa frappe le rocher sur ordre d’Allah ; douze sources jaillissent, donnant à chaque groupe son point d’eau.",
+      "ضرب موسى الحجر بأمر الله فانفجرت منه اثنتا عشرة عينًا، وعرف كل أناس مشربهم."
+    ],
+    [
+      63,
+      63,
+      "signe",
+      "Le Mont élevé",
+      "رفع الطور",
+      "Le Mont est élevé au moment de l’engagement : le passage insiste sur la fidélité à ce qui a été reçu.",
+      "رُفع الطور عند أخذ الميثاق، وتدعو الآية إلى التمسك بما أُعطي القوم."
+    ],
+    [
+      65,
+      66,
+      "signe",
+      "L’avertissement du Sabbat",
+      "عبرة السبت",
+      "Le texte rapporte le châtiment des transgresseurs du Sabbat et présente cet événement comme un avertissement.",
+      "تذكر الآيتان عقوبة المعتدين في السبت، وتجعلانها عبرة وموعظة."
+    ],
+    [
+      67,
+      73,
+      "miracle",
+      "Le récit de la vache",
+      "قصة البقرة",
+      "Les demandes successives autour de la vache précèdent le signe annoncé au verset 73 : Allah montre Son pouvoir de rendre la vie aux morts.",
+      "تسبق الأسئلة المتتالية عن البقرة الآية 73، التي تبيّن قدرة الله على إحياء الموتى."
+    ],
+    [
+      93,
+      93,
+      "signe",
+      "Le rappel du Mont",
+      "التذكير برفع الطور",
+      "Ce verset rappelle le même événement du Mont élevé (2:63), en insistant sur l’écart entre l’écoute et l’obéissance.",
+      "تُذكّر الآية بواقعة رفع الطور نفسها (2:63)، وتبرز الفرق بين السماع والطاعة."
+    ],
+    [
+      171,
+      171,
+      "parabole",
+      "L’appel entendu sans être compris",
+      "مثل النداء",
+      "La comparaison avec un appel dont seul le son est perçu distingue le fait d’entendre de celui de comprendre.",
+      "يضرب المثل بنداء يُسمع صوته دون إدراك معناه، فيُبرز الفرق بين السماع والفهم."
+    ],
+    [
+      243,
+      243,
+      "miracle",
+      "Ceux qui fuyaient la mort",
+      "الذين خرجوا حذر الموت",
+      "Des personnes quittent leurs demeures par crainte de mourir. Allah les fait mourir puis les rend à la vie.",
+      "خرج أناس من ديارهم حذر الموت، فأماتهم الله ثم أحياهم."
+    ],
+    [
+      248,
+      248,
+      "signe",
+      "Le retour du Coffre",
+      "عودة التابوت",
+      "Le prophète annonce le retour du Coffre porté par les anges comme signe de la royauté de Tâlût.",
+      "يُخبر النبي قومه بعودة التابوت تحمله الملائكة آيةً لملك طالوت."
+    ],
+    [
+      259,
+      259,
+      "miracle",
+      "Cent ans puis la vie",
+      "الموت مئة عام ثم البعث",
+      "Un homme s’interroge devant une cité ruinée. Allah le fait mourir cent ans puis le ressuscite et lui montre des signes de Sa puissance. Le Coran ne donne pas son nom.",
+      "تساءل رجل أمام قرية خربة، فأماته الله مئة عام ثم بعثه وأراه آيات قدرته. لم يذكر القرآن اسمه."
+    ],
+    [
+      260,
+      260,
+      "miracle",
+      "Ibrahim et les quatre oiseaux",
+      "إبراهيم والطيور الأربعة",
+      "Ibrahim demande comment Allah rend la vie aux morts, pour apaiser son cœur. La réponse passe par l’exemple concret des quatre oiseaux.",
+      "سأل إبراهيم ربه كيف يحيي الموتى ليطمئن قلبه، فجاءه الجواب بأمر يتعلق بأربعة من الطير."
+    ],
+    [
+      261,
+      261,
+      "parabole",
+      "Le grain et les sept épis",
+      "الحبة والسنابل السبع",
+      "L’image d’une récolte abondante illustre la multiplication de la récompense des dépenses dans la voie d’Allah.",
+      "يُصوّر المثل كثرة ثواب الإنفاق في سبيل الله بحبة تنبت سبع سنابل."
+    ],
+    [
+      264,
+      264,
+      "parabole",
+      "Le rocher dénudé par la pluie",
+      "الصفوان والمطر",
+      "La pluie emporte la terre qui recouvre le rocher : une image de la perte du fruit d’une aumône gâchée par l’ostentation ou le tort.",
+      "يزيل المطر التراب عن الصخر الأملس، فيُصوّر ضياع أثر الصدقة بالرياء أو الأذى."
+    ],
+    [
+      265,
+      265,
+      "parabole",
+      "Le jardin sur la hauteur",
+      "جنة بربوة",
+      "Un jardin productif même avec peu de pluie représente les dépenses faites pour chercher l’agrément d’Allah avec conviction.",
+      "يُمثّل البستان المثمر ولو بقليل من المطر إنفاق من يبتغي مرضاة الله بثبات."
+    ],
+    [
+      266,
+      266,
+      "parabole",
+      "Le jardin ravagé",
+      "الجنة التي احترقت",
+      "L’image d’un jardin détruit au moment où son propriétaire en a le plus besoin invite à réfléchir à la fragilité du fruit de ses actes.",
+      "تدعو صورة احتراق البستان حين اشتدت حاجة صاحبه إليه إلى التفكر في حفظ ثمرات الأعمال."
+    ]
+  ]};
+  const typePassage = {
+    parabole:["Parabole","مثل","<path d='M12 8v13M3 5h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5v14h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3Z'/>"],
+    miracle:["Miracle","معجزة","<path d='M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3'/><path d='M12 8l1.3 2.7L16 12l-2.7 1.3L12 16l-1.3-2.7L8 12l2.7-1.3z'/>"],
+    signe:["Signe","آية","<circle cx='12' cy='12' r='8'/><path d='m9 12 2 2 4-5'/>"]
+  };
+  function passageEtiquette(){
+    if(self.tesbihLecture || self.dialogueRepere)return null;
+    return (passagesEtiquetes[Number(S)]||[]).find(p=>Number(V)>=p[0]&&Number(V)<=p[1])||null;
+  }
+  function langueRepere(){return document.documentElement.dataset.langue==="ar"}
+  function texteRepere(fr,ar){return langueRepere()?ar:fr}
+  function boutonPassage(){
+    const p=passageEtiquette(); if(!p)return "";
+    const t=typePassage[p[2]], n=p[1]-p[0]+1, pos=Number(V)-p[0]+1;
+    const nom=texteRepere(t[0],t[1]), titre=texteRepere(p[3],p[4]);
+    const ouvert=!!document.querySelector("#repere-detail:not([hidden])");
+    return '<button type="button" id="repere-passage" class="repere-'+p[2]+'" aria-expanded="'+ouvert+'" aria-controls="repere-detail" aria-label="'+nom+' · '+titre+(n>1?' · '+pos+'/'+n:'')+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg><span>'+nom+(!langueRepere()?'<small dir="ltr">'+t[1]+(n>1?' · '+pos+'/'+n:'')+'</small>':n>1?'<small dir="ltr">'+pos+'/'+n+'</small>':'')+'</span></button>';
+  }
+  function fermerRepere(retour){
+    const detail=document.getElementById("repere-detail");
+    if(!detail||detail.hidden)return;
+    detail.hidden=true;
+    const b=document.getElementById("repere-passage");
+    if(b)b.setAttribute("aria-expanded","false");
+    document.dispatchEvent(new Event("repere-passage-change"));
+    if(retour&&b){b.focus({preventScroll:true});b.scrollIntoView({block:"nearest"});}
+  }
+  function ouvrirRepere(){
+    const p=passageEtiquette(), c=document.getElementById("page"), b=document.getElementById("repere-passage");
+    if(!p||!c||!b)return;
+    let d=document.getElementById("repere-detail");
+    if(d&&!d.hidden){fermerRepere(true);return}
+    if(!d){d=document.createElement("section");d.id="repere-detail";d.dataset.sansSwipe="";d.setAttribute("aria-labelledby","repere-titre");c.append(d)}
+    d.className="repere-"+p[2];d.lang=langueRepere()?"ar":"fr";d.dir=langueRepere()?"rtl":"ltr";
+    d.replaceChildren();
+    const ajouter=(tag,txt,cls)=>{const el=document.createElement(tag);el.textContent=txt;if(cls)el.className=cls;d.append(el);return el};
+    const titre=ajouter("h2",texteRepere(p[3],p[4]));titre.id="repere-titre";titre.tabIndex=-1;
+    const ref=S+":"+p[0]+(p[0]===p[1]?"":"–"+p[1]);
+    const nb=p[1]-p[0]+1, pos=Number(V)-p[0]+1;
+    ajouter("p",texteRepere("Repère de lecture · ","إضاءة للقراءة · ")+ref,"repere-ref");
+    if(nb>1){const progress=ajouter("progress","","repere-progression");progress.max=nb;progress.value=pos;progress.setAttribute("aria-label",texteRepere("Verset "+pos+" sur "+nb+" du passage","الآية "+pos+" من "+nb+" في المقطع"))}
+    ajouter("p",texteRepere(p[5],p[6]),"repere-sens");
+    // Les paraboles détaillées conservent une seule destination éditoriale, dans la galerie.
+    if(p[2]==="parabole"&&!self.CADRE&&self===top){
+      const a=ajouter("a",texteRepere("Explorer la parabole ›","استكشف المثل"),"repere-suite");
+      a.href="../paraboles.html?lecture#"+S+"-"+p[0];
+    }
+    const close=ajouter("button",texteRepere("Revenir au verset","العودة إلى الآية"),"repere-fermer");close.type="button";close.onclick=()=>fermerRepere(true);
+    d.hidden=false;b.setAttribute("aria-expanded","true");
+    document.dispatchEvent(new Event("repere-passage-change"));
+    titre.focus({preventScroll:true});d.scrollIntoView({block:"start"});
+  }
+  const repereCss=document.createElement("style");
+  repereCss.textContent=`
+    #page .repere-parabole{--repere-accent:var(--or,light-dark(#805800,#e1bc65))}
+    #page :is(.repere-miracle,.repere-signe){--repere-accent:light-dark(#17674e,#81d4b3)}
+    #ligne:has(#repere-passage){flex-wrap:nowrap}
+    #ligne #repere-passage{order:0;margin-right:auto;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:4px;direction:ltr;min-width:44px;min-height:44px;max-width:108px;padding:3px 6px;border:1px solid color-mix(in srgb,var(--repere-accent) 65%,var(--line));border-radius:12px;color:var(--repere-accent);background:color-mix(in srgb,var(--repere-accent) 9%,var(--card));font:600 12px/1.2 Literata,serif;cursor:pointer}
+    #ligne #repere-passage svg{width:15px;height:15px;flex:none}
+    #ligne #repere-passage span{text-align:center}#ligne #repere-passage small{display:block;font-size:10px;font-weight:400;margin-top:3px}
+    html[data-langue=ar] #ligne #repere-passage{font:700 17px/1.1 Amiri,serif;direction:rtl}
+    #ligne #repere-passage[aria-expanded=true]{outline:2px solid var(--repere-accent);outline-offset:1px}
+    #repere-detail[hidden]{display:none!important}
+    #repere-detail:not([hidden]){position:relative;margin:0 8px;padding:18px 16px 78px;border:1px solid var(--line);border-inline-start:3px solid var(--repere-accent);border-radius:16px;background:var(--card);color:var(--ink);scroll-margin-top:12px;touch-action:pan-y}
+    #repere-detail h2{margin:0;color:var(--repere-accent);font-size:19px;line-height:1.4}
+    #repere-detail .repere-ref{margin:6px 0;color:var(--mut);font-size:12px}
+    #repere-detail .repere-sens{margin:12px 0;font-size:16px;line-height:1.6}
+    #repere-detail[lang=ar] .repere-sens{font:22px/1.8 Amiri,serif}
+    #repere-detail .repere-progression{width:100%;height:5px;display:block;accent-color:var(--repere-accent)}
+    #repere-detail :is(.repere-fermer,.repere-suite){display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:4px 8px 0 0;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--repere-accent);font:600 13px Literata,serif;text-decoration:none;cursor:pointer}
+    @media(max-width:350px){#ligne #repere-passage{gap:3px;padding-inline:4px;font-size:11px;max-width:90px}#ligne #repere-passage svg{width:13px;height:13px}}
+  `;
+  document.head.append(repereCss);
   // Même hauteur que l’aide de retournement. Les cartes intégrées restent dans leur parcours.
   const passagesParaboles=[[2,17,18],[2,19,20],[2,26,26],[2,171,171],[2,261,261],[2,264,264],[2,265,265],[2,266,266],[3,117,117],[7,175,177],[10,24,24],[13,17,17],[14,18,18],[14,24,25],[14,26,26],[16,75,75],[16,76,76],[16,112,113],[18,32,44],[18,45,46],[22,73,74],[24,35,35],[24,39,39],[24,40,40],[29,41,43],[39,29,29],[48,29,29],[57,20,20],[59,16,17],[62,5,5],[66,10,10],[66,11,12]];
   function annoncerParabole(){
-    if(self.CADRE || self!==top || self.tesbihLecture || self.dialogueRepere)return;
+    if(Number(S)===2 || self.CADRE || self!==top || self.tesbihLecture || self.dialogueRepere)return;
     const passage=passagesParaboles.find(([s,a,b])=>s===Number(S)&&V>=a&&V<=b);
     for(const h of document.querySelectorAll("#flip .hint")){
       if(!passage){
@@ -405,7 +663,7 @@
   }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { annoncerParabole(); if(passerelle)retirerLien(); sajda(); rahman(); if(!ouvertureVue) programmerEntree(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; if(nouv)fermerRepere(false); vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { annoncerParabole(); if(passerelle)retirerLien(); sajda(); rahman(); if(!ouvertureVue) programmerEntree(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
   // grille « Aller au verset » : cases argentées pour ces versets
@@ -630,7 +888,9 @@
     const nomCompteur=libelle("Voir les parties de la sourate. Parties lues en entier","عرض مقاطع السورة. المقاطع المكتملة");
     h+=`<button type="button" class="tg cz" aria-haspopup="dialog" aria-label="${nomCompteur} · ${cz.k} / ${cz.t}"><span>${lecture.anneau(cz.k,cz.t)}<b>${cz.k}/${cz.t}</b></span><small>${libelle("Parties","المقاطع")}</small></button>`;
     h+=`<button type="button" id="aide-lecture" class="tg" aria-haspopup="dialog">${libelle("Légende","دليل العلامات")}</button>`;
-    L.innerHTML = h+"</div>";
+    const focusRepere=document.activeElement?.id==="repere-passage";
+    L.innerHTML = h+"</div>"+boutonPassage();
+    if(focusRepere)L.querySelector("#repere-passage")?.focus({preventScroll:true});
   }
 
   // ---- partager le verset (image : arabe, français, référence)
@@ -785,7 +1045,7 @@
     const flip = document.getElementById("flip");
     const traduction = () => !passerelle && flip?.classList.contains("inv") === true;
     const bloque = () => traduction() || (!passerelle && document.querySelector("#infos-verset:not([hidden])")) || document.hidden || document.body.classList.contains("dec") ||
-      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#guide-lecture[open],#classer,#son[aria-pressed=true]");
+      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#guide-lecture[open],#classer,#son[aria-pressed=true],#repere-detail:not([hidden])");
     function programmer() {
       clearTimeout(minuterie);
       mesurer();
@@ -844,6 +1104,7 @@
       }
     }).observe(document.body, { childList: true });
     document.addEventListener("infos-verset-change", programmer);
+    document.addEventListener("repere-passage-change", programmer);
     document.addEventListener("transition-lecture-change", () => { debut = null; lu = 0; programmer(); });
     document.addEventListener("repetition-change", programmer);
     if (tesbih) document.addEventListener("tesbih-compte", () => { debut = null; lu = 0; programmer(); });
@@ -935,6 +1196,7 @@
     lp.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
     lp.addEventListener("click", function (e) { e.stopPropagation(); ouvrirPerspective(); });
     c.appendChild(lp); majLampe();
+    if(Number(S)===2&&!document.getElementById('repere-detail')){const d=document.createElement('section');d.id='repere-detail';d.hidden=true;d.dataset.sansSwipe='';d.setAttribute('aria-labelledby','repere-titre');c.append(d);}
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
     function afficherInfos(ouvert){
       const panneau=lg.querySelector("#infos-verset");
@@ -947,6 +1209,7 @@
       if(!lg.contains(e.target))afficherInfos(false);
     },true);
     document.addEventListener("keydown",e=>{
+      if(e.key==="Escape" && document.querySelector("#repere-detail:not([hidden])")){fermerRepere(true);e.stopPropagation();return;}
       if(e.key==="Escape" && lg.querySelector("#infos-verset:not([hidden])")){
         afficherInfos(false);
         lg.querySelector(".vs").focus();
@@ -957,6 +1220,7 @@
       e.stopPropagation();
       if(e.target.closest(".maison"))return;
       e.preventDefault();
+      if(e.target.closest("#repere-passage")){afficherInfos(false);ouvrirRepere();return;}
       if(e.target.closest(".vs")){afficherInfos(lg.querySelector("#infos-verset").hidden);return}
       if(e.target.closest(".cz")){
         afficherInfos(false);
@@ -972,6 +1236,8 @@
     // Si aucun arrêt admissible ne permet de tenir sur une carte, le texte défile.
     var arE = document.getElementById("ar");
     var vn = document.getElementById("vn"); if (vn && self.MutationObserver) new MutationObserver(ligne).observe(vn, { childList: true, characterData: true, subtree: true });
+    for(const id of ["prev","next","go"])document.getElementById(id)?.addEventListener("click",()=>fermerRepere(false),true);
+    const faceRepere=document.getElementById('flip');if(faceRepere&&Number(S)===2)new MutationObserver(()=>fermerRepere(false)).observe(faceRepere,{attributes:true,attributeFilter:['class']});
     var taille = function () {
       c.style.setProperty("--hc", Math.max(260, dispo(false).h) + "px");
     };
@@ -1005,7 +1271,7 @@
       // Le geste ne valide jamais la fin d’une sourate ni d’un parcours.
       if(!btn||btn.disabled||btn.classList.contains("fin"))return false;
       btn.click();return true;
-    },()=>!document.body.classList.contains("dec")&&!document.querySelector("#sheet.open,#classer[open],#guide-lecture[open],#sajda,#bravo,#felic,dialog[open],#infos-verset:not([hidden])"),{clavier:"document"});
+    },()=>!document.body.classList.contains("dec")&&!document.querySelector("#sheet.open,#classer[open],#guide-lecture[open],#sajda,#bravo,#felic,dialog[open],#infos-verset:not([hidden]),#repere-detail:not([hidden])"),{clavier:"document"});
 
   });
 })();
