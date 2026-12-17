@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 1.5 · décembre 2026
+Version 1.6 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -72,6 +72,13 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Le repère ouvre une explication facultative dans le même tiroir que la fiche d’un mot (#sheet / #sb / #scrim), avec les mêmes modalités de fermeture. Ne jamais ajouter de panneau sous la carte ni modifier sa hauteur pour cette explication. Pendant sa lecture, suspendre le défilement automatique et les gestes de changement de carte ; fermer au changement de verset ou de face. Conserver la taille arabe et le fragment en cours.
 - Respecter les références du Coran, distinguer récit, contexte et interprétation ; ne pas ajouter de détails incertains. Les signes généraux de la création et les métaphores ne sont pas automatiquement étiquetés « miracle » ou « parabole ». Les explications sont des reformulations bilingues, pas des traductions ; les références de chaque fiche sont issues du texte coranique du dépôt et les points difficiles sont à vérifier avec une source de référence.
 
+### Transitions thématiques
+
+- Faire évoluer les cartes de transition existantes, sans en ajouter, sans modifier les bornes des parties, les fragments ni l’ordre des versets. Respecter le réglage facultatif actuel.
+- Pour une transition entre deux parties : rappel de la partie précédente avec sa référence, lien thématique explicite, titre et repère d’observation du nouveau passage. À l’ouverture d’une sourate, annoncer uniquement le point de départ. Ne pas inventer un rapport causal entre les parties.
+- Réutiliser les données des fiches « Comprendre » et les liens bilingues de transitions.js. Une observation doit rester dans les limites du passage ; lorsqu’aucune question ou synthèse en arabe n’est disponible, son titre thématique suffit.
+- Le contenu éditorial est distinct du texte coranique ; le passage précédent n’est pas présenté comme nécessairement déjà lu. Respecter les deux langues, la progression, le défilement et la lisibilité mobile. Ne pas surcharger la carte par des répétitions.
+
 ## 7. Intégrité du contenu
 
 - Ne jamais réécrire, retrancher ou décaler un verset, ni changer ses numéros, en-têtes, symboles de lecture ou traduction dans une modification d’interface.
@@ -101,5 +108,6 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - [ ] La barre principale n’a pas été dupliquée et les boutons secondaires ne surchargent pas l’écran.
 - [ ] Tester le retour depuis une fiche, un parcours, un verset et un lien direct : une seule commande, destination annoncée, origine exacte si connue et parent logique sinon.
 - [ ] Vérifier les repères contextuels aux bornes inclusives, sur les fragments, dans les deux langues et en cartes intégrées ; l’explication utilise le tiroir des mots, se ferme sans perte de progression et ne déclenche ni retournement ni swipe ; vérifier que la fiche d’un mot fonctionne encore.
+- [ ] Vérifier les 576 transitions dans les deux langues : mêmes bornes, lien entre parties, ouverture sans rappel fictif, navigation avant/arrière sans saut et option désactivée sans carte supplémentaire.
 - [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.
 - [ ] Vérifier le rendu final publié ; ne pas confondre un commit GitHub avec un test en production.
