@@ -6036,8 +6036,10 @@ self.transitionsEtude=function(n){
  const lignes=n===2?passagesBaqara.map(([a,t,...paragraphes],i)=>[
   a,fiches[2][1][i][1],t,paragraphes.slice(0,2).map(p=>p.replace(/<br>/g," ").replace(/<[^>]+>/g,""))
  ]):passagesEtude(n).map(([a,b,t,r])=>[a,b,t,explications(n,a,r)]);
+ const passages=passagesEtude(n);
  return Object.fromEntries(lignes.map(([a,b,t,blocs],i)=>[a,{
-  titre:t,blocs,fin:b,numero:i+1,total:lignes.length,avant:lignes[i-1]?.[2]
+  titre:t,blocs,fin:b,numero:i+1,total:lignes.length,avant:lignes[i-1]?.[2],
+  rappel:passages[i-1]?.[3], observation:passages[i]?.[3]
  }]));
 };
 function lireParcoursFr(n){
