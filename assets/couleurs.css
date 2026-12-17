@@ -54,3 +54,9 @@ html[data-partie="2"]{--pt-b:light-dark(#a8743f,#d9a66e);--pt-f:light-dark(#f9f0
 html[data-partie="3"]{--pt-b:light-dark(#6f8f7a,#9cc0a7);--pt-f:light-dark(#f0f5f1,#1b251f)}
 html[data-partie="4"]{--pt-b:light-dark(#5b7a99,#93b3d3);--pt-f:light-dark(#eef3f8,#19212b)}
 html[data-partie]:not(.sans-couleurs) .carte .page{background:var(--pt-f);border-color:var(--pt-b);border-width:2px}
+
+/* Un seul repère grammatical, distinct des signes d’arrêt et des couleurs de sens. */
+:root{--c-connecteur:light-dark(#28578c,#9ec5f7)}
+html:not(.sans-couleurs) :is(#ar .w.c-connecteur,#sb .big.c-connecteur,.fs-connecteur){color:var(--c-connecteur)}
+#sb .connecteur-role{margin:12px 0;color:var(--ink);font-size:14px;line-height:1.65}
+#sb .connecteur-role strong{display:block;color:var(--mut);font-size:12px;font-weight:600}
