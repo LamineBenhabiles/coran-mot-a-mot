@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 1.3 · décembre 2026
+Version 1.4 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -69,7 +69,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 
 - Les paraboles, miracles et signes sont identifiés par une annotation éditoriale explicite (sourate, début et fin du passage), jamais par simple détection d’un mot. Les huit paraboles du pilote Al-Baqara reprennent les bornes de la galerie ; les signes et miracles forment une sélection raisonnée, non exhaustive, distincte des paraboles.
 - Un repère discret, dans l’en-tête de la carte, indique la catégorie (doré pour parabole, vert émeraude pour miracle ou signe) et la progression en versets du passage. Il reste identique sur les fragments d’un même verset ; il disparaît hors du passage. L’étiquette textuelle distingue les catégories, même sans couleur.
-- Le repère ouvre une explication facultative intégrée à la carte, sans fenêtre superposée. Pendant sa lecture, suspendre le défilement automatique et les gestes de changement de carte ; fermer au changement de verset ou de face. Ne pas réduire la taille arabe ni réserver un espace supplémentaire au texte lorsque l’explication est fermée.
+- Le repère ouvre une explication facultative dans le même tiroir que la fiche d’un mot (#sheet / #sb / #scrim), avec les mêmes modalités de fermeture. Ne jamais ajouter de panneau sous la carte ni modifier sa hauteur pour cette explication. Pendant sa lecture, suspendre le défilement automatique et les gestes de changement de carte ; fermer au changement de verset ou de face. Conserver la taille arabe et le fragment en cours.
 - Respecter les références du Coran, distinguer récit, contexte et interprétation ; ne pas ajouter de détails incertains. Les signes généraux de la création et les métaphores ne sont pas automatiquement étiquetés « miracle » ou « parabole ». Les explications sont des reformulations, pas des traductions.
 
 ## 7. Intégrité du contenu
@@ -100,6 +100,6 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - [ ] Les commandes accessibles au clavier, l’état désactivé, les thèmes, le français et l’arabe sont cohérents.
 - [ ] La barre principale n’a pas été dupliquée et les boutons secondaires ne surchargent pas l’écran.
 - [ ] Tester le retour depuis une fiche, un parcours, un verset et un lien direct : une seule commande, destination annoncée, origine exacte si connue et parent logique sinon.
-- [ ] Vérifier les repères contextuels aux bornes inclusives, sur les fragments, dans les deux langues et en cartes intégrées ; l’explication se ferme sans perte de progression et ne déclenche ni retournement ni swipe.
+- [ ] Vérifier les repères contextuels aux bornes inclusives, sur les fragments, dans les deux langues et en cartes intégrées ; l’explication utilise le tiroir des mots, se ferme sans perte de progression et ne déclenche ni retournement ni swipe ; vérifier que la fiche d’un mot fonctionne encore.
 - [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.
 - [ ] Vérifier le rendu final publié ; ne pas confondre un commit GitHub avec un test en production.
