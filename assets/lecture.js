@@ -1536,22 +1536,93 @@
  lecture.replacer=(y=lecture.reprisePage?.y)=>{
   if(Number.isFinite(y))requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:y,behavior:"instant"})));
  };
- document.addEventListener("DOMContentLoaded",()=>{
-  const accueil=document.querySelector("a.retour-acc");
-  const lien=document.querySelector("body>a.home:not(.dlink)")||accueil||document.querySelector("a[data-retour-page]");
-  if(!lien)return;
-  const interne=document.referrer.startsWith(racine.href)&&history.length>1;
-  const precedent=interne?new URL(document.referrer):null;
-  const depuisAccueil=precedent&&[racine.pathname,racine.pathname+"index.html"].includes(precedent.pathname);
-  if(!interne||depuisAccueil)lecture.retour(lien,"Accueil","الرئيسية");
-  else lecture.retour(lien);
-  if(interne){
-   lien.href=precedent.href;
-   lien.addEventListener("click",e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
-    e.preventDefault();history.back();
-   });
+ // Retour de page : une destination explicite, distincte du déplacement entre cartes.
+ if(window.top!==window.self)return;
+ const cleRetour="navigation-retour-v2", derniers="navigation-retour-dernier-v2";
+ const noms={"index.html":"Lire","explorer.html":"Explorer","vocabulaire.html":"Apprendre","pratiquer.html":"Pratiquer","espace.html":"Mon espace","personnages.html":"Personnages","prophetes.html":"Prophètes","themes.html":"Thèmes","questions.html":"Questions","paraboles.html":"Paraboles","annonces.html":"Annonces","sira.html":"Sîra","vie.html":"Dans ma vie","tesbih.html":"Tesbih","noms-allah.html":"Noms d’Allah","favoris.html":"Favoris","khatm.html":"Khatm","activite.html":"Activité","racine.html":"Racines","recherche.html":"Recherche","salons.html":"Salons","transfert.html":"Transfert"};
+ const parents={"personnages.html":"explorer.html","prophetes.html":"personnages.html#prophetes","themes.html":"explorer.html","questions.html":"explorer.html","paraboles.html":"explorer.html","annonces.html":"explorer.html","sira.html":"explorer.html","vie.html":"pratiquer.html","tesbih.html":"pratiquer.html","noms-allah.html":"pratiquer.html","favoris.html":"espace.html","khatm.html":"espace.html","activite.html":"espace.html","racine.html":"vocabulaire.html","recherche.html":"explorer.html","salons.html":"espace.html","transfert.html":"espace.html"};
+ function interne(v){try{const u=new URL(v,racine);return u.origin===racine.origin&&u.pathname.startsWith(racine.pathname)?u:null}catch{return null}}
+ function fichier(u){return u.pathname.split("/").pop()||"index.html"}
+ function memePage(a,b){return a&&b&&a.pathname===b.pathname&&a.search===b.search}
+ function lireRetour(cle){try{return JSON.parse(sessionStorage.getItem(cle)||"null")}catch{return null}}
+ function garderRetour(cle,v){try{v?sessionStorage.setItem(cle,JSON.stringify(v)):sessionStorage.removeItem(cle)}catch{}}
+ function nomRetour(u){return u.pathname.includes("/sourates/")?"Lecture":noms[fichier(u)]||"Accueil"}
+ function visible(el){if(!el||el.closest("[hidden],dialog:not([open])"))return false;for(let p=el;p&&p!==document.body;p=p.parentElement){if(!p.hasAttribute("data-retour-masque")&&getComputedStyle(p).display==="none")return false}return true}
+ function nomEcran(){const u=new URL(location.href);if(u.hash&&["personnages.html","prophetes.html"].includes(fichier(u))){const h=[...document.querySelectorAll("main h2")].find(visible);if(h&&h.textContent.trim())return h.textContent.trim().slice(0,38)}return nomRetour(u)}
+ function origine(){const v=history.state?.retourContextuel;return v?.cible===location.href&&interne(v.source)&&v.source!==location.href?v:null}
+ function prendreOrigine(avecReferrer=false){
+  const p=lireRetour(cleRetour);
+  if(p?.ignore&&p.cible===location.href){garderRetour(cleRetour,null);return}
+  if(p&&p.cible===location.href&&p.source!==p.cible&&interne(p.source)&&Date.now()-p.date<60000){
+   try{history.replaceState({...history.state,retourContextuel:{...p,historique:true}},"")}catch{}
+   garderRetour(cleRetour,null);
+  }else if(avecReferrer&&!origine()&&document.referrer){
+   const ref=interne(document.referrer), ici=new URL(location.href), dernier=lireRetour(derniers);
+   if(ref&&!memePage(ref,ici)){
+    const src=dernier&&Date.now()-dernier.date<60000&&memePage(interne(dernier.source),ref)?dernier.source:ref.href;
+    try{history.replaceState({...history.state,retourContextuel:{source:src,cible:ici.href,nom:src===dernier?.source?dernier.nom:nomRetour(ref),historique:false}},"")}catch{}
+   }
   }
+ }
+ const cssRetour=document.createElement("style");cssRetour.textContent=`
+  [data-retour-masque]{display:none!important}
+  html body a[data-retour-contextuel]:not(.maison){font-size:14px;min-height:44px;max-width:100%;white-space:normal;justify-content:flex-start;text-align:start}
+  #ligne .maison[data-retour-contextuel]{width:auto;min-width:44px;max-width:86px;gap:2px;padding:4px 6px;flex-direction:column}
+  #ligne .maison[data-retour-contextuel] svg{width:20px;height:20px}
+  #ligne .maison[data-retour-contextuel] small{font:600 10px/1.1 Literata,serif;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
+ `;document.head.append(cssRetour);
+ const racines=new Set(["index.html","explorer.html","vocabulaire.html","pratiquer.html","espace.html"]);
+ const selectLocal="main #retour-vie,main #retour-annonce,main #retourLecture,main #tb-back,main #tb-close,main #ferme,main .entete-retour button";
+ const selectLiens="main a.back,main a.retour-univers,main>a.retour-acc,main a[data-retour-page],body>a.home:not(.dlink),#ligne a.maison";
+ const initial=new WeakMap();let programme=false;
+ function marquer(a,masque){if(masque){if(!a.hasAttribute("data-retour-masque"))a.setAttribute("data-retour-masque","")}else if(a.hasAttribute("data-retour-masque"))a.removeAttribute("data-retour-masque")}
+ function afficherRetour(){
+  programme=false;const ici=new URL(location.href), page=fichier(ici), main=document.querySelector("main");if(!main)return;
+  const lecteur=ici.pathname.includes("/sourates/")&&document.querySelector("#ligne .maison");
+  let liens=[...document.querySelectorAll(selectLiens)].filter(visible);if(lecteur)liens=liens.filter(a=>a===lecteur);
+  for(const a of liens)if(!initial.has(a))initial.set(a,{url:a.getAttribute("href"),nom:a.textContent.replace(/^\s*[‹←]\s*/,"").trim()});
+  const origin=origine(), source=origin&&interne(origin.source);
+  const local=liens.find(a=>{const v=initial.get(a).url;return v&&v.startsWith("#")});
+  const bouton=[...document.querySelectorAll(selectLocal)].find(visible);
+  // Le niveau le plus proche gagne. Une arrivée depuis une fiche de personnage
+  // prend le pas sur le catalogue des prophètes, au niveau d'arrivée seulement.
+  const arriveeExterne=source&&!memePage(source,ici)&&(origin.historique||page==="prophetes.html"&&fichier(source)==="personnages.html");
+  let a=lecteur||(!bouton&&(local&&!arriveeExterne?local:liens.find(x=>x!==local)||local));
+  const nePasAjouter=racines.has(page)&&!ici.hash;
+  if(!a&&!bouton&&!nePasAjouter&&(parents[page]||lecteur||ici.pathname.includes("/sourates/"))){a=document.createElement("a");a.className="retour-univers";a.href=parents[page]||racine.href;main.prepend(a);initial.set(a,{url:a.getAttribute("href"),nom:""});liens.push(a)}
+  for(const autre of liens)marquer(autre,autre!==a);
+  if(!a)return;
+  const def=initial.get(a), prev=interne(new URL(def?.url||parents[page]||racine.href,location.href)), interRetour=!!source&&(arriveeExterne||memePage(source,ici)||!local);
+  const cible=(interRetour?source:local===a?prev:interne(parents[page]||def?.url||racine.href))||racine;
+  let nom=interRetour?(origin.nom||nomRetour(cible)):local===a?(def.nom||nomRetour(cible)):nomRetour(cible);
+  if(lecteur&&!interRetour)nom="Lire";
+  nom=nom.replace(/^Retour\s*(?:[àa]|vers|·)?\s*/i,"").trim()||"Accueil";
+  const id=cible.href+"|"+nom;
+  if(a.dataset.retourContextuel!==id){
+   a.href=cible.href;a.dataset.retourContextuel=id;
+   if(lecteur){a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg><small></small>';a.querySelector("small").textContent=nom;a.title="Retour · "+nom;a.setAttribute("aria-label",a.title)}
+   else {lecture.retour(a,nom,"رجوع");a.title="Retour · "+nom;a.setAttribute("aria-label",a.title)}
+  }
+ }
+ function programmerRetour(){if(!programme){programme=true;requestAnimationFrame(afficherRetour)}}
+ document.addEventListener("click",e=>{
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  const a=e.target.closest?.("a[href]");if(!a||a.hasAttribute("download")||a.target&&a.target!=="_self")return;
+  const cible=interne(a.href);if(!cible||cible.href===location.href)return;
+  if(a.hasAttribute("data-retour-contextuel")){
+   const o=origine();garderRetour(cleRetour,null);
+   if(o?.historique&&o.source===cible.href&&history.length>1){e.preventDefault();e.stopImmediatePropagation();history.back()}
+   else garderRetour(cleRetour,{cible:cible.href,ignore:true,date:Date.now()});
+   return;
+  }
+  garderRetour(cleRetour,{source:location.href,cible:cible.href,nom:nomEcran(),date:Date.now()});
+ },true);
+ window.addEventListener("pagehide",()=>garderRetour(derniers,{source:location.href,nom:nomEcran(),date:Date.now()}));
+ window.addEventListener("hashchange",()=>{prendreOrigine();programmerRetour()});
+ window.addEventListener("pageshow",()=>{prendreOrigine();programmerRetour()});
+ document.addEventListener("DOMContentLoaded",()=>{
+  prendreOrigine(true);programmerRetour();
+  new MutationObserver(programmerRetour).observe(document.querySelector("main")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
  });
 })();
 
