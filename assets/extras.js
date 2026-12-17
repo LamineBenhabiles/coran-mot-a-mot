@@ -388,188 +388,244 @@
   // Repères éditoriaux par références, indépendants du découpage et des mots.
   // Pilote Al-Baqara : les paraboles reprennent les bornes de la galerie ; les signes et miracles
   // sont des catégories de lecture, pas une classification théologique exhaustive.
-  const passagesEtiquetes = {2: [
-    [
-      17,
-      18,
-      "parabole",
-      "Le feu qui s’éteint",
-      "النار التي انطفأت",
-      "La lumière perdue illustre la situation de ceux dont la foi déclarée ne correspond pas à leur attitude intérieure.",
-      "يُصوّر ذهاب النور حال من لا يوافق إيمانُهم المعلن ما في قلوبهم."
+  const passagesEtiquetes = {
+    2: [
+      [17,18,"parabole","Le feu qui s’éteint","النار التي انطفأت","La lumière perdue illustre la situation de ceux dont la foi déclarée ne correspond pas à leur attitude intérieure.","يُصوّر ذهاب النور حال من لا يوافق إيمانُهم المعلن ما في قلوبهم."],
+      [19,20,"parabole","L’orage et les éclairs","المطر والبرق","Cette seconde image décrit une marche interrompue par l’obscurité : on avance quand la lumière apparaît, puis on s’arrête.","يُصوّر المثل السير المتقطّع: يمشون حين يضيء البرق ويقفون حين يظلم."],
+      [26,26,"parabole","L’exemple du moustique","مثل البعوضة","La petitesse de l’exemple n’empêche pas sa portée. Le verset distingue les réactions des lecteurs face au même exemple.","صِغر المثل لا ينقص من دلالته، والآية تبيّن اختلاف مواقف الناس منه."],
+      [50,50,"miracle","La mer s’ouvre","انفلاق البحر","Allah ouvre un passage dans la mer, délivre le peuple de Moussa et engloutit les gens de Pharaon.","فلق الله البحر فنجّى قوم موسى وأغرق آل فرعون."],
+      [55,56,"miracle","Le retour à la vie","البعث بعد الموت","Après leur demande de voir Allah, la foudre saisit ces personnes. Allah les ramène à la vie ; le passage appelle à la reconnaissance.","أخذتهم الصاعقة بعد طلب رؤية الله، ثم بعثهم الله بعد موتهم لعلهم يشكرون."],
+      [57,57,"signe","La manne et les cailles","المنّ والسلوى","Le verset rappelle la protection du nuage et la nourriture accordée au peuple : un rappel des bienfaits d’Allah.","تُذكّر الآية بظلّ الغمام ونزول المنّ والسلوى، من نعم الله على القوم."],
+      [60,60,"miracle","Les douze sources","العيون الاثنتا عشرة","Moussa frappe le rocher sur ordre d’Allah ; douze sources jaillissent, donnant à chaque groupe son point d’eau.","ضرب موسى الحجر بأمر الله فانفجرت منه اثنتا عشرة عينًا، وعرف كل أناس مشربهم."],
+      [63,63,"signe","Le Mont élevé","رفع الطور","Le Mont est élevé au moment de l’engagement : le passage insiste sur la fidélité à ce qui a été reçu.","رُفع الطور عند أخذ الميثاق، وتدعو الآية إلى التمسك بما أُعطي القوم."],
+      [65,66,"signe","L’avertissement du Sabbat","عبرة السبت","Le texte rapporte le châtiment des transgresseurs du Sabbat et présente cet événement comme un avertissement.","تذكر الآيتان عقوبة المعتدين في السبت، وتجعلانها عبرة وموعظة."],
+      [67,73,"miracle","Le récit de la vache","قصة البقرة","Les demandes successives autour de la vache précèdent le signe annoncé au verset 73 : Allah montre Son pouvoir de rendre la vie aux morts.","تسبق الأسئلة المتتالية عن البقرة الآية 73، التي تبيّن قدرة الله على إحياء الموتى."],
+      [93,93,"signe","Le rappel du Mont","التذكير برفع الطور","Ce verset rappelle le même événement du Mont élevé (2:63), en insistant sur l’écart entre l’écoute et l’obéissance.","تُذكّر الآية بواقعة رفع الطور نفسها (2:63)، وتبرز الفرق بين السماع والطاعة."],
+      [171,171,"parabole","L’appel entendu sans être compris","مثل النداء","La comparaison avec un appel dont seul le son est perçu distingue le fait d’entendre de celui de comprendre.","يضرب المثل بنداء يُسمع صوته دون إدراك معناه، فيُبرز الفرق بين السماع والفهم."],
+      [243,243,"miracle","Ceux qui fuyaient la mort","الذين خرجوا حذر الموت","Des personnes quittent leurs demeures par crainte de mourir. Allah les fait mourir puis les rend à la vie.","خرج أناس من ديارهم حذر الموت، فأماتهم الله ثم أحياهم."],
+      [248,248,"signe","Le retour du Coffre","عودة التابوت","Le prophète annonce le retour du Coffre porté par les anges comme signe de la royauté de Tâlût.","يُخبر النبي قومه بعودة التابوت تحمله الملائكة آيةً لملك طالوت."],
+      [259,259,"miracle","Cent ans puis la vie","الموت مئة عام ثم البعث","Un homme s’interroge devant une cité ruinée. Allah le fait mourir cent ans puis le ressuscite et lui montre des signes de Sa puissance. Le Coran ne donne pas son nom.","تساءل رجل أمام قرية خربة، فأماته الله مئة عام ثم بعثه وأراه آيات قدرته. لم يذكر القرآن اسمه."],
+      [260,260,"miracle","Ibrahim et les quatre oiseaux","إبراهيم والطيور الأربعة","Ibrahim demande comment Allah rend la vie aux morts, pour apaiser son cœur. La réponse passe par l’exemple concret des quatre oiseaux.","سأل إبراهيم ربه كيف يحيي الموتى ليطمئن قلبه، فجاءه الجواب بأمر يتعلق بأربعة من الطير."],
+      [261,261,"parabole","Le grain et les sept épis","الحبة والسنابل السبع","L’image d’une récolte abondante illustre la multiplication de la récompense des dépenses dans la voie d’Allah.","يُصوّر المثل كثرة ثواب الإنفاق في سبيل الله بحبة تنبت سبع سنابل."],
+      [264,264,"parabole","Le rocher dénudé par la pluie","الصفوان والمطر","La pluie emporte la terre qui recouvre le rocher : une image de la perte du fruit d’une aumône gâchée par l’ostentation ou le tort.","يزيل المطر التراب عن الصخر الأملس، فيُصوّر ضياع أثر الصدقة بالرياء أو الأذى."],
+      [265,265,"parabole","Le jardin sur la hauteur","جنة بربوة","Un jardin productif même avec peu de pluie représente les dépenses faites pour chercher l’agrément d’Allah avec conviction.","يُمثّل البستان المثمر ولو بقليل من المطر إنفاق من يبتغي مرضاة الله بثبات."],
+      [266,266,"parabole","Le jardin ravagé","الجنة التي احترقت","L’image d’un jardin détruit au moment où son propriétaire en a le plus besoin invite à réfléchir à la fragilité du fruit de ses actes.","تدعو صورة احتراق البستان حين اشتدت حاجة صاحبه إليه إلى التفكر في حفظ ثمرات الأعمال."]
     ],
-    [
-      19,
-      20,
-      "parabole",
-      "L’orage et les éclairs",
-      "المطر والبرق",
-      "Cette seconde image décrit une marche interrompue par l’obscurité : on avance quand la lumière apparaît, puis on s’arrête.",
-      "يُصوّر المثل السير المتقطّع: يمشون حين يضيء البرق ويقفون حين يظلم."
+    3: [
+      [37,37,"signe","La subsistance de Maryam","رزق مريم","Zakariya découvre auprès de Maryam une subsistance qu’elle attribue à Allah.","وجد زكريا عند مريم رزقًا، فأخبرته أنه من عند الله."],
+      [39,41,"signe","L’annonce de Yahya","البشارة بيحيى","Malgré son âge et la stérilité de son épouse, Zakariya reçoit l’annonce d’un fils. Son signe est de ne parler que par gestes durant trois jours.","بُشّر زكريا بيحيى رغم كبره وعقم امرأته، وجُعلت آيته ألا يكلم الناس ثلاثة أيام إلا رمزًا."],
+      [45,47,"miracle","L’annonce de la naissance de Issa","البشارة بعيسى","Maryam reçoit l’annonce d’un enfant sans qu’un homme l’ait touchée : Allah crée ce qu’Il veut.","بُشّرت مريم بولد دون أن يمسّها بشر، فالله يخلق ما يشاء."],
+      [49,49,"miracle","Les signes de Issa","آيات عيسى","Issa évoque les signes qu’il accomplit : l’oiseau formé d’argile qui prend vie, les guérisons et le retour des morts à la vie, par la permission d’Allah.","يذكر عيسى خلق هيئة الطير من الطين وشفاء المرضى وإحياء الموتى بإذن الله."],
+      [117,117,"parabole","Le vent glacial sur le champ","الريح الباردة","Le verset compare à cette récolte les dépenses de ceux qui ont rejeté la foi. Il précise que les gens du champ se sont fait du tort à eux-mêmes.","يبيّن المثل ضياع نفقات الذين كفروا بصورة زرع أهلكته ريح فيها برد شديد."],
+      [123,126,"signe","Le secours à Badr","النصر في بدر","Le texte rappelle le secours d’Allah à Badr et l’annonce du soutien des anges pour rassurer les croyants.","يذكّر النص بنصر بدر وبالبشارة بمدد الملائكة طمأنينة للمؤمنين."]
     ],
-    [
-      26,
-      26,
-      "parabole",
-      "L’exemple du moustique",
-      "مثل البعوضة",
-      "La petitesse de l’exemple n’empêche pas sa portée. Le verset distingue les réactions des lecteurs face au même exemple.",
-      "صِغر المثل لا ينقص من دلالته، والآية تبيّن اختلاف مواقف الناس منه."
+    4: [
+      [157,158,"signe","Issa élevé auprès d’Allah","رفع عيسى","Le Coran nie que ses adversaires aient tué ou crucifié Issa et affirme qu’Allah l’a élevé auprès de Lui.","ينفي القرآن أن يكونوا قتلوا عيسى أو صلبوه، ويذكر أن الله رفعه إليه."]
     ],
-    [
-      50,
-      50,
-      "miracle",
-      "La mer s’ouvre",
-      "انفلاق البحر",
-      "Allah ouvre un passage dans la mer, délivre le peuple de Moussa et engloutit les gens de Pharaon.",
-      "فلق الله البحر فنجّى قوم موسى وأغرق آل فرعون."
+    5: [
+      [110,110,"miracle","Les bienfaits accordés à Issa","نعم الله على عيسى","Allah rappelle à Issa ses signes, dont la parole au berceau, la guérison et le retour des morts à la vie, avec Sa permission.","يذكّر الله عيسى بآياته، ومنها الكلام في المهد والشفاء وإخراج الموتى بإذنه."],
+      [112,115,"signe","La table venue du ciel","المائدة من السماء","Les disciples demandent une table céleste. Allah annonce sa descente et avertit de la responsabilité qui suit ce signe.","طلب الحواريون مائدة من السماء، فوعد الله بإنزالها وحذّر من الكفر بعد ذلك."]
     ],
-    [
-      55,
-      56,
-      "miracle",
-      "Le retour à la vie",
-      "البعث بعد الموت",
-      "Après leur demande de voir Allah, la foudre saisit ces personnes. Allah les ramène à la vie ; le passage appelle à la reconnaissance.",
-      "أخذتهم الصاعقة بعد طلب رؤية الله، ثم بعثهم الله بعد موتهم لعلهم يشكرون."
+    7: [
+      [73,79,"signe","La chamelle de Salih","ناقة صالح","La chamelle est présentée comme un signe adressé aux Thamoud. Le récit expose leur transgression et ses conséquences.","جُعلت الناقة آية لثمود، ويذكر المقطع اعتداءهم وعاقبته."],
+      [103,108,"miracle","Le bâton et la main","العصا واليد","Face à Pharaon, le bâton de Moussa devient un serpent manifeste et sa main apparaît blanche aux regards.","ألقى موسى عصاه فإذا هي ثعبان مبين ونزع يده فإذا هي بيضاء للناظرين."],
+      [113,126,"miracle","Le signe face aux magiciens","الآية أمام السحرة","Le bâton de Moussa engloutit les artifices des magiciens ; ceux-ci reconnaissent le Seigneur malgré les menaces.","تلقفت عصا موسى ما صنعه السحرة فآمنوا برب العالمين رغم التهديد."],
+      [130,136,"signe","Les signes adressés à Pharaon","الآيات على آل فرعون","Plusieurs épreuves et signes distincts sont envoyés ; les refus répétés précèdent le châtiment.","أُرسل على آل فرعون عدد من الآيات المفصلات، واستمر تكذيبهم حتى العقوبة."],
+      [143,143,"signe","Le Mont et la manifestation divine","التجلي للجبل","Lorsque son Seigneur se manifeste au Mont, celui-ci s’effondre et Moussa perd connaissance.","لما تجلى ربه للجبل جعله دكًا وخر موسى صعقًا."],
+      [160,160,"miracle","Les sources et les provisions","العيون والرزق","Douze sources jaillissent du rocher ; le nuage, la manne et les cailles rappellent les bienfaits reçus.","انبجست من الحجر اثنتا عشرة عينًا، وذُكرت نعمة الغمام والمن والسلوى."],
+      [163,166,"signe","La transgression du Sabbat","الاعتداء في السبت","Le récit décrit une épreuve du Sabbat puis le châtiment de ceux qui persistent dans la transgression.","يذكر المقطع ابتلاء السبت وعقوبة من أصروا على الاعتداء."],
+      [171,171,"signe","Le Mont suspendu","نتق الجبل","Le Mont est soulevé au-dessus du peuple à l’occasion de son engagement.","نُتق الجبل فوق القوم عند أخذ الميثاق."],
+      [175,177,"parabole","Le souffle qui ne s’apaise pas","مثل الكلب اللاهث","La comparaison vise l’attachement au désir chez celui qui se détourne des signes reçus. La connaissance aurait pu l’élever, mais il a choisi de suivre son penchant.","يُصوّر المثل حال من آثر هواه بعد أن أوتي الآيات."]
     ],
-    [
-      57,
-      57,
-      "signe",
-      "La manne et les cailles",
-      "المنّ والسلوى",
-      "Le verset rappelle la protection du nuage et la nourriture accordée au peuple : un rappel des bienfaits d’Allah.",
-      "تُذكّر الآية بظلّ الغمام ونزول المنّ والسلوى، من نعم الله على القوم."
+    8: [
+      [9,12,"signe","Le secours des anges","مدد الملائكة","Allah répond à l’appel au secours par une annonce de renfort angélique et d’apaisement.","استجاب الله للاستغاثة وبشّر بمدد الملائكة والطمأنينة."],
+      [42,44,"signe","Les perceptions à Badr","الرؤيا يوم بدر","Le récit attribue à Allah le déroulement de la rencontre et les perceptions des deux camps.","ينسب النص إلى الله تدبير اللقاء وما رآه الفريقان."]
     ],
-    [
-      60,
-      60,
-      "miracle",
-      "Les douze sources",
-      "العيون الاثنتا عشرة",
-      "Moussa frappe le rocher sur ordre d’Allah ; douze sources jaillissent, donnant à chaque groupe son point d’eau.",
-      "ضرب موسى الحجر بأمر الله فانفجرت منه اثنتا عشرة عينًا، وعرف كل أناس مشربهم."
+    9: [
+      [25,26,"signe","Le secours à Hunayn","النصر في حنين","Après le recul initial malgré leur nombre, les croyants reçoivent la sérénité et un secours invisible.","بعد الانهزام أول الأمر رغم الكثرة أنزل الله السكينة وجنودًا لم يروها."],
+      [40,40,"signe","Le secours dans la grotte","النصرة في الغار","Quand les deux hommes se trouvent dans la grotte, le verset rappelle la présence du secours d’Allah et des forces invisibles.","يذكر النص نصرة الله حين كان الاثنان في الغار وتأييده بجنود لم يروها."],
+      [109,109,"parabole","Construire au bord du précipice","البناء على جرف هار","Le contraste entre deux fondations met en regard la piété et une œuvre vouée à l’effondrement.","يقابل المثل بين بناء على التقوى وبناء على شفا جرف هار."]
     ],
-    [
-      63,
-      63,
-      "signe",
-      "Le Mont élevé",
-      "رفع الطور",
-      "Le Mont est élevé au moment de l’engagement : le passage insiste sur la fidélité à ce qui a été reçu.",
-      "رُفع الطور عند أخذ الميثاق، وتدعو الآية إلى التمسك بما أُعطي القوم."
+    10: [
+      [24,24,"parabole","La veille de la récolte","زينة الأرض الزائلة","La vie présente peut donner une impression de maîtrise au moment même où ses biens sont les plus fragiles.","يُشبّه المثل الحياة الدنيا بنبات ازدهر ثم زال حين ظنّ أهله أنهم قادرون عليه."],
+      [75,82,"miracle","La vérité face à la magie","الحق في مواجهة السحر","Le récit met en opposition les artifices des magiciens et la vérité qu’Allah confirme par Ses paroles.","يقابل المقطع بين سحر السحرة والحق الذي يحقه الله بكلماته."],
+      [90,92,"signe","Le corps de Pharaon","بدن فرعون","Après la noyade, le texte annonce la préservation du corps de Pharaon comme signe pour les générations suivantes.","بعد الغرق يذكر النص نجاة بدن فرعون ليكون آية لمن خلفه."]
     ],
-    [
-      65,
-      66,
-      "signe",
-      "L’avertissement du Sabbat",
-      "عبرة السبت",
-      "Le texte rapporte le châtiment des transgresseurs du Sabbat et présente cet événement comme un avertissement.",
-      "تذكر الآيتان عقوبة المعتدين في السبت، وتجعلانها عبرة وموعظة."
+    11: [
+      [24,24,"parabole","Voir et entendre","مثل الأعمى والأصم","La comparaison des deux groupes oppose l’aveugle et le sourd à celui qui voit et entend.","يضرب المثل للفريقين بالأعمى والأصم والبصير والسميع."],
+      [36,44,"signe","L’arche et le déluge","الفلك والطوفان","Nouh construit l’arche sur ordre divin ; les eaux montent puis se retirent selon le commandement d’Allah.","صنع نوح الفلك بأمر الله، ثم جاء الطوفان وانحسر الماء بأمره."],
+      [64,68,"signe","La chamelle et l’avertissement","الناقة والإنذار","La chamelle est donnée comme signe ; sa mise à mort précède le châtiment annoncé.","جُعلت الناقة آية، وأعقب عقرها العذاب الذي أُنذروا به."],
+      [69,73,"miracle","L’annonce à Ibrahim et son épouse","البشارة بإسحاق","Les envoyés annoncent Ishaq et, après lui, Yaqub malgré l’âge avancé du couple.","بشرت الرسل بإسحاق ومن وراء إسحاق يعقوب رغم كبر الزوجين."],
+      [77,83,"signe","La délivrance de Lout","نجاة لوط","Les envoyés annoncent à Lout sa délivrance et le châtiment de sa cité.","أخبرت الرسل لوطًا بنجاته وعذاب قريته."]
     ],
-    [
-      67,
-      73,
-      "miracle",
-      "Le récit de la vache",
-      "قصة البقرة",
-      "Les demandes successives autour de la vache précèdent le signe annoncé au verset 73 : Allah montre Son pouvoir de rendre la vie aux morts.",
-      "تسبق الأسئلة المتتالية عن البقرة الآية 73، التي تبيّن قدرة الله على إحياء الموتى."
+    12: [
+      [93,96,"miracle","La vue de Yaqub revient","عودة بصر يعقوب","Lorsque la chemise de Youssouf est posée sur son visage, Yaqub recouvre la vue.","لما أُلقي قميص يوسف على وجه يعقوب ارتد بصيرًا."],
+      [100,100,"signe","Le songe accompli","تحقق رؤيا يوسف","Youssouf reconnaît dans la scène de retrouvailles l’accomplissement de son ancien songe.","عرف يوسف في لقاء أهله تأويل رؤياه من قبل."]
     ],
-    [
-      93,
-      93,
-      "signe",
-      "Le rappel du Mont",
-      "التذكير برفع الطور",
-      "Ce verset rappelle le même événement du Mont élevé (2:63), en insistant sur l’écart entre l’écoute et l’obéissance.",
-      "تُذكّر الآية بواقعة رفع الطور نفسها (2:63)، وتبرز الفرق بين السماع والطاعة."
+    13: [
+      [17,17,"parabole","L’écume et l’eau qui reste","الزبد والماء","Le verset rapproche le vrai et le faux de ces deux scènes. Le faux peut occuper la surface un temps. Ce qui profite aux gens demeure.","يضرب الله مثل الحق والباطل بالماء النافع والزبد الذي يذهب جفاء."]
     ],
-    [
-      171,
-      171,
-      "parabole",
-      "L’appel entendu sans être compris",
-      "مثل النداء",
-      "La comparaison avec un appel dont seul le son est perçu distingue le fait d’entendre de celui de comprendre.",
-      "يضرب المثل بنداء يُسمع صوته دون إدراك معناه، فيُبرز الفرق بين السماع والفهم."
+    14: [
+      [18,18,"parabole","Les cendres dans la tempête","الرماد في الريح","L’image décrit les œuvres de ceux qui ont rejeté leur Seigneur. Lorsqu’ils veulent tirer profit de leurs acquis, ceux-ci leur échappent.","يُشبّه أعمال الذين كفروا برماد اشتدّت به الريح، فلا يملكون منه شيئًا."],
+      [24,25,"parabole","La bonne parole prend racine","الشجرة الطيبة","La bonne parole est comparée à cet arbre. Sa solidité se reconnaît dans le bien qu’elle continue de produire.","تُشبّه الكلمة الطيبة بشجرة ثابتة الأصل عالية الفرع تؤتي ثمرها بإذن ربها."],
+      [26,26,"parabole","L’arbre sans attache","الشجرة الخبيثة","La mauvaise parole est comparée à cet arbre déraciné. Le contraste invite à regarder ce qui donne à une parole sa solidité.","تُشبّه الكلمة الخبيثة بشجرة اجتُثّت من الأرض وليس لها قرار."]
     ],
-    [
-      243,
-      243,
-      "miracle",
-      "Ceux qui fuyaient la mort",
-      "الذين خرجوا حذر الموت",
-      "Des personnes quittent leurs demeures par crainte de mourir. Allah les fait mourir puis les rend à la vie.",
-      "خرج أناس من ديارهم حذر الموت، فأماتهم الله ثم أحياهم."
+    15: [
+      [51,56,"signe","Les hôtes d’Ibrahim","ضيف إبراهيم","Les hôtes annoncent à Ibrahim un fils savant alors qu’il évoque sa vieillesse.","بشّر الضيف إبراهيم بغلام عليم رغم كبره."],
+      [57,77,"signe","La cité de Lout","قرية لوط","Les envoyés annoncent la délivrance de la famille de Lout, sauf son épouse, et le récit présente le sort de la cité comme des signes à méditer.","أعلنت الرسل نجاة آل لوط إلا امرأته، وذكرت الآيات مصير القرية عبرة للناظرين."]
     ],
-    [
-      248,
-      248,
-      "signe",
-      "Le retour du Coffre",
-      "عودة التابوت",
-      "Le prophète annonce le retour du Coffre porté par les anges comme signe de la royauté de Tâlût.",
-      "يُخبر النبي قومه بعودة التابوت تحمله الملائكة آيةً لملك طالوت."
+    16: [
+      [75,75,"parabole","Deux hommes face au don","مثل العبد والمُنفق","Les versets précédents évoquent ce que les hommes adorent en dehors d’Allah et qui ne peut les nourrir. L’exemple souligne l’écart entre cette impuissance et la générosité d’Allah qui pourvoit aux besoins.","يقابل المثل بين عبد لا يقدر على شيء ومن رزقه الله رزقًا حسنًا ينفق منه."],
+      [76,76,"parabole","Celui qui appelle à la justice","الداعي إلى العدل","Cette comparaison prolonge celle du verset précédent. La question porte sur la capacité d’agir et de guider. Elle ne mesure pas la dignité d’une personne à sa faculté de parler.","يقارن المثل بين من لا يأتي بخير ومن يأمر بالعدل وهو على صراط مستقيم."],
+      [112,113,"parabole","La ville vêtue de peur","القرية الآمنة","Le passage relie le sort de cette ville à son ingratitude et au rejet de son messager. Il ne permet pas de juger les victimes de chaque famine.","تُضرب قرية آمنة كفرت بالنعم مثلًا لعاقبة الجحود والجوع والخوف."]
     ],
-    [
-      259,
-      259,
-      "miracle",
-      "Cent ans puis la vie",
-      "الموت مئة عام ثم البعث",
-      "Un homme s’interroge devant une cité ruinée. Allah le fait mourir cent ans puis le ressuscite et lui montre des signes de Sa puissance. Le Coran ne donne pas son nom.",
-      "تساءل رجل أمام قرية خربة، فأماته الله مئة عام ثم بعثه وأراه آيات قدرته. لم يذكر القرآن اسمه."
+    17: [
+      [1,1,"miracle","Le voyage nocturne","الإسراء","Allah fait voyager Son serviteur de la Mosquée sacrée à la Mosquée lointaine pour lui montrer certains de Ses signes.","أسرى الله بعبده من المسجد الحرام إلى المسجد الأقصى ليريه من آياته."],
+      [59,59,"signe","Le rappel de la chamelle","آية الناقة","Le verset rappelle la chamelle donnée aux Thamoud comme signe visible, et leur injustice envers elle.","يذكّر النص بالناقة التي أُعطيت ثمود مبصرة فظلموا بها."],
+      [101,104,"signe","Les neuf signes de Moussa","آيات موسى التسع","Le texte rappelle neuf signes clairs accordés à Moussa et l’issue du refus de Pharaon, sans les énumérer ici.","يذكر النص تسع آيات بينات أوتيها موسى وعاقبة فرعون دون تعدادها هنا."]
     ],
-    [
-      260,
-      260,
-      "miracle",
-      "Ibrahim et les quatre oiseaux",
-      "إبراهيم والطيور الأربعة",
-      "Ibrahim demande comment Allah rend la vie aux morts, pour apaiser son cœur. La réponse passe par l’exemple concret des quatre oiseaux.",
-      "سأل إبراهيم ربه كيف يحيي الموتى ليطمئن قلبه، فجاءه الجواب بأمر يتعلق بأربعة من الطير."
+    18: [
+      [9,26,"miracle","Les gens de la caverne","أصحاب الكهف","Le récit présente le long sommeil des jeunes gens et leur réveil comme un signe de la puissance d’Allah et de la résurrection.","يذكر المقطع رقاد الفتية الطويل ثم بعثهم آية على قدرة الله وصدق البعث."],
+      [32,44,"parabole","Les deux jardins et leur propriétaire","صاحب الجنتين","Son compagnon lui rappelle son Créateur et la puissance d’Allah. Quand les fruits disparaissent, le propriétaire découvre que ni ses biens ni ses soutiens ne peuvent le sauver.","يُظهر الحوار بين الرجلين خطر الاغترار بالمال ونسيان فضل الله وزوال النعمة."],
+      [45,46,"parabole","L’herbe que le vent disperse","النبات الذي تذروه الرياح","Après l’histoire des jardins, la même fragilité s’étend à la vie présente. Le verset 46 oppose ce qui l’embellit aux bonnes œuvres qui demeurent.","يُشبّه المثل الدنيا بنبات يصير هشيمًا، ويُذكّر بأن الباقيات الصالحات خير."],
+      [60,65,"signe","Le poisson qui reprend son chemin","سبيل الحوت","Le poisson prend son chemin dans la mer ; Moussa reconnaît le lieu recherché et revient sur ses pas.","اتخذ الحوت سبيله في البحر، فعرف موسى الموضع الذي كان يطلبه ورجع على أثره."]
     ],
-    [
-      261,
-      261,
-      "parabole",
-      "Le grain et les sept épis",
-      "الحبة والسنابل السبع",
-      "L’image d’une récolte abondante illustre la multiplication de la récompense des dépenses dans la voie d’Allah.",
-      "يُصوّر المثل كثرة ثواب الإنفاق في سبيل الله بحبة تنبت سبع سنابل."
+    19: [
+      [2,11,"miracle","Yahya annoncé à Zakariya","البشارة بيحيى","Allah annonce à Zakariya un fils malgré sa vieillesse et la stérilité de sa femme ; trois nuits sans parole constituent son signe.","بشر الله زكريا بيحيى رغم كبره وعقم امرأته، وجعل آيته ألا يكلم الناس ثلاث ليال سويًا."],
+      [16,34,"miracle","Maryam et la parole au berceau","مريم وكلام عيسى في المهد","La naissance de Issa sans père et sa parole au berceau sont rapportées dans le même récit.","يجمع المقطع بين ولادة عيسى من غير أب وكلامه في المهد."]
     ],
-    [
-      264,
-      264,
-      "parabole",
-      "Le rocher dénudé par la pluie",
-      "الصفوان والمطر",
-      "La pluie emporte la terre qui recouvre le rocher : une image de la perte du fruit d’une aumône gâchée par l’ostentation ou le tort.",
-      "يزيل المطر التراب عن الصخر الأملس، فيُصوّر ضياع أثر الصدقة بالرياء أو الأذى."
+    20: [
+      [17,23,"miracle","Le serpent et la main blanche","العصا واليد البيضاء","Allah montre à Moussa deux signes : son bâton devient un serpent et sa main ressort blanche sans mal.","أرى الله موسى آيتين: عصاه حية ويده تخرج بيضاء من غير سوء."],
+      [56,70,"miracle","Le signe qui déjoue les illusions","الآية التي تبطل السحر","Le bâton de Moussa engloutit ce que les magiciens ont fabriqué ; ceux-ci se prosternent en croyants.","تلقفت العصا ما صنع السحرة فألقوا سجدًا مؤمنين."],
+      [77,79,"miracle","Un chemin sec dans la mer","الطريق اليابس في البحر","Moussa reçoit l’ordre de tracer un chemin sec dans la mer ; Pharaon et ses troupes sont submergés.","أُمر موسى أن يضرب طريقًا يبسًا في البحر، فغشي آل فرعون ما غشيهم."],
+      [80,81,"signe","Les provisions du peuple sauvé","المن والسلوى","Allah rappelle la délivrance du peuple de Moussa et les provisions qui lui furent accordées.","يذكّر الله بني إسرائيل بالنجاة وإنزال المن والسلوى عليهم."]
     ],
-    [
-      265,
-      265,
-      "parabole",
-      "Le jardin sur la hauteur",
-      "جنة بربوة",
-      "Un jardin productif même avec peu de pluie représente les dépenses faites pour chercher l’agrément d’Allah avec conviction.",
-      "يُمثّل البستان المثمر ولو بقليل من المطر إنفاق من يبتغي مرضاة الله بثبات."
+    21: [
+      [57,70,"miracle","Le feu rendu inoffensif","النار بردًا وسلامًا","Ibrahim est menacé par le feu ; Allah ordonne à celui-ci de devenir fraîcheur et paix pour lui.","أمر الله النار أن تكون بردًا وسلامًا على إبراهيم بعد أن أرادوا إحراقه."],
+      [76,77,"signe","La délivrance de Nouh","نجاة نوح","Allah répond à l’appel de Nouh et délivre sa famille de la grande détresse.","استجاب الله لنداء نوح ونجّاه وأهله من الكرب العظيم."],
+      [78,82,"miracle","Les dons à Dawoud et Soulayman","ما سُخّر لداود وسليمان","Les montagnes et les oiseaux glorifient Allah avec Dawoud ; le vent et des plongeurs sont soumis à Soulayman.","سُخرت الجبال والطير للتسبيح مع داود، والريح وبعض الغواصين لسليمان."],
+      [83,84,"miracle","La guérison d’Ayyoub","شفاء أيوب","Allah répond à Ayyoub, ôte son mal et lui rend sa famille avec autant en plus.","استجاب الله لأيوب فكشف ما به من ضر وآتاه أهله ومثلهم معهم."],
+      [87,88,"signe","La délivrance de Younous","نجاة ذي النون","Allah répond à l’invocation dans les ténèbres et délivre Younous de son affliction.","استجاب الله لدعاء ذي النون في الظلمات ونجاه من الغم."],
+      [89,90,"miracle","La réponse à Zakariya","استجابة دعاء زكريا","Allah répond à Zakariya, lui accorde Yahya et rétablit son épouse.","استجاب الله لزكريا ووهب له يحيى وأصلح له زوجه."],
+      [91,91,"signe","Maryam et son fils","مريم وابنها آية","Maryam et son fils sont présentés comme un signe pour les mondes.","جعل الله مريم وابنها آية للعالمين."]
     ],
-    [
-      266,
-      266,
-      "parabole",
-      "Le jardin ravagé",
-      "الجنة التي احترقت",
-      "L’image d’un jardin détruit au moment où son propriétaire en a le plus besoin invite à réfléchir à la fragilité du fruit de ses actes.",
-      "تدعو صورة احتراق البستان حين اشتدت حاجة صاحبه إليه إلى التفكر في حفظ ثمرات الأعمال."
+    22: [
+      [73,74,"parabole","La mouche et les faux soutiens","مثل الذباب","L’image expose l’impuissance de ceux qu’on invoque à la place d’Allah. La petitesse de la mouche rend le contraste saisissant.","يبيّن المثل عجز المعبودات من دون الله عن خلق ذباب أو استرداد ما يسلبها."]
+    ],
+    23: [
+      [23,30,"signe","Nouh et le bateau du salut","فلك نوح","Le récit de l’arche et du déluge se conclut par un rappel des signes et de l’épreuve.","يُختتم خبر فلك نوح والطوفان بالتذكير بالآيات والابتلاء."],
+      [50,50,"signe","La mère et le fils","ابن مريم وأمه","Allah présente le fils de Maryam et sa mère comme un signe et rappelle le refuge qui leur fut donné.","جعل الله ابن مريم وأمه آية وآواهما إلى ربوة ذات قرار ومعين."]
+    ],
+    24: [
+      [35,35,"parabole","La lampe dans la niche","المشكاة والمصباح","L’image culmine dans la lumière sur lumière. Le verset relie cette parabole à la guidée qu’Allah accorde à qui Il veut.","يضرب الله مثل نوره بالمشكاة والمصباح، ويذكر هدايته لنوره من يشاء."],
+      [39,39,"parabole","Le mirage de l’assoiffé","السراب","Le verset compare au mirage les œuvres de ceux qui ont rejeté la foi. Au moment où ils en attendent le bénéfice, ils trouvent Allah qui leur demande des comptes.","تُشبّه أعمال الذين كفروا بسراب يحسبه الظمآن ماءً ثم لا يجد شيئًا."],
+      [40,40,"parabole","La main invisible en pleine mer","ظلمات البحر","Après le mirage qui faisait voir de l’eau là où elle manquait, les ténèbres empêchent presque de voir sa propre main. Le verset rappelle combien nous dépendons d’Allah pour la lumière.","تُصوّر الآية ظلمات متراكمة في بحر عميق، وتُذكّر بأن النور من الله."]
+    ],
+    26: [
+      [29,33,"miracle","Les deux signes de Moussa","آيتا موسى","Le bâton devient un serpent manifeste et la main de Moussa apparaît blanche.","صارت عصا موسى ثعبانًا مبينًا وظهرت يده بيضاء للناظرين."],
+      [41,51,"miracle","Les magiciens reconnaissent la vérité","إيمان السحرة","Le bâton de Moussa engloutit leurs illusions ; les magiciens se prosternent et affirment leur foi.","تلقفت عصا موسى ما يأفكون فألقي السحرة ساجدين وأعلنوا إيمانهم."],
+      [60,68,"miracle","La mer se sépare","انفلاق البحر","Sur ordre d’Allah, Moussa frappe la mer de son bâton ; elle se sépare, les croyants sont sauvés et leurs poursuivants engloutis.","ضرب موسى البحر بعصاه بأمر الله فانفلق، ونجا المؤمنون وغرق مطاردوهم."],
+      [119,122,"signe","Le bateau chargé","الفلك المشحون","Allah délivre Nouh et ceux qui l’accompagnent dans l’arche ; le passage nomme cet événement un signe.","أنجى الله نوحًا ومن معه في الفلك المشحون، وجعل ذلك آية."],
+      [154,159,"signe","La chamelle de Salih","ناقة صالح","La chamelle est donnée au peuple avec un partage de l’eau ; le récit rapporte sa mise à mort puis le châtiment.","ذُكرت الناقة وقسمة الماء بينها وبين القوم، ثم عقرها القوم وأخذهم العذاب."],
+      [170,175,"signe","La famille de Lout sauvée","نجاة آل لوط","Le récit rapporte la délivrance de Lout et de sa famille, sauf une personne restée en arrière, et présente leur sort comme un signe.","يذكر النص نجاة لوط وأهله إلا عجوزًا في الغابرين، ويجعل في ذلك آية."],
+      [189,191,"signe","Le jour de l’ombre","عذاب يوم الظلة","Le châtiment du jour de l’ombre suit le rejet de Chouayb et le texte y voit un signe.","أعقب تكذيب شعيب عذاب يوم الظلة، وذكر النص أن في ذلك آية."]
+    ],
+    27: [
+      [7,12,"miracle","Les signes près du feu","الآيات عند النار","Moussa reçoit l’appel divin et voit son bâton se mouvoir ; sa main devient blanche sans mal.","نودي موسى عند النار، ورأى عصاه تهتز وخرجت يده بيضاء من غير سوء."],
+      [15,19,"signe","Soulayman comprend les créatures","فهم سليمان لمنطق الطير والنمل","Soulayman évoque le langage des oiseaux, puis comprend les paroles d’une fourmi et remercie Allah.","ذكر سليمان تعليمه منطق الطير، وفهم قول النملة فدعا ربه شكرًا."],
+      [20,28,"signe","Le rapport de la huppe","خبر الهدهد","La huppe rapporte à Soulayman des nouvelles de Saba ; il lui confie une lettre pour vérifier ses propos.","أخبر الهدهد سليمان بنبأ سبأ، فأرسله بالكتاب ليتبين صدقه."],
+      [38,40,"miracle","Le trône apporté","إحضار العرش","Le trône est apporté avant que le regard de Soulayman ne revienne ; il y reconnaît une grâce et une épreuve.","أُحضر العرش قبل ارتداد طرف سليمان، فعدّ ذلك فضلًا من ربه وابتلاء."],
+      [82,82,"signe","La bête annoncée","الدابة الموعودة","Le texte annonce une créature qui sortira de terre et parlera aux êtres humains ; le passage ne précise pas son espèce.","يخبر النص عن دابة تخرج من الأرض وتكلم الناس، دون بيان نوعها."]
+    ],
+    28: [
+      [7,13,"signe","Moussa rendu à sa mère","عودة موسى إلى أمه","Allah inspire la mère de Moussa, protège son enfant et le lui rend conformément à Sa promesse.","أوحى الله إلى أم موسى وحفظ ولدها وردّه إليها تحقيقًا لوعده."],
+      [29,32,"miracle","Les signes de Moussa","برهانا موسى","Sur le chemin du retour, Moussa est appelé près du feu ; le bâton et la main lui sont donnés comme preuves.","نودي موسى عند النار وأُعطي العصا واليد برهانين من ربه."],
+      [76,82,"signe","La terre engloutit Qaroun","الخسف بقارون","La richesse de Qaroun ne le protège pas : Allah fait que la terre l’engloutisse avec sa demeure.","لم يغن مال قارون عنه، فخسف الله به وبداره الأرض."]
+    ],
+    29: [
+      [14,15,"signe","L’arche comme signe","السفينة آية","Allah sauve Nouh et les gens de l’arche, dont le récit fait un signe pour les mondes.","نجّى الله نوحًا وأصحاب السفينة وجعلها آية للعالمين."],
+      [24,24,"miracle","Ibrahim sauvé du feu","نجاة إبراهيم من النار","Malgré la décision de le tuer ou de le brûler, Allah sauve Ibrahim du feu.","أراد القوم قتل إبراهيم أو تحريقه فأنجاه الله من النار."],
+      [31,35,"signe","L’avertissement de la cité de Lout","عبرة قرية لوط","Les envoyés annoncent le salut de Lout et la punition de la cité, dont demeure un signe clair.","أخبرت الرسل بنجاة لوط وعقوبة القرية التي بقيت منها آية بينة."],
+      [41,43,"parabole","La maison de l’araignée","بيت العنكبوت","Ceux qui prennent des protecteurs en dehors d’Allah sont comparés à l’araignée. Ce qu’ils prennent pour un refuge est fragile.","يُشبّه اتخاذ أولياء من دون الله باتخاذ العنكبوت بيتًا واهيًا."]
+    ],
+    30: [
+      [2,5,"signe","La victoire romaine annoncée","البشارة بغلبة الروم","Après avoir mentionné la défaite des Romains, le texte annonce leur victoire dans quelques années.","بعد ذكر هزيمة الروم يخبر النص بأنهم سيغلبون في بضع سنين."],
+      [28,28,"parabole","Le partage impossible","مثل الشركاء في الرزق","La question des associés dans les biens sert à faire réfléchir sur le fait de donner des associés à Allah.","يضرب النص مثلًا من الرزق والشركاء للتنبيه على بطلان الشرك بالله."]
+    ],
+    33: [
+      [9,11,"signe","Le vent et les forces invisibles","الريح والجنود غير المرئية","Lors de l’épreuve des coalisés, Allah rappelle le vent et les forces invisibles envoyés en secours.","يذكّر الله المؤمنين بالريح والجنود التي لم يروها يوم الأحزاب."]
+    ],
+    34: [
+      [10,11,"miracle","Le fer rendu souple","إلانة الحديد","Allah évoque les montagnes et les oiseaux qui accompagnent Dawoud ainsi que le fer rendu souple pour lui.","يذكر الله تسبيح الجبال والطير مع داود وإلانة الحديد له."],
+      [12,14,"miracle","Le vent et les djinns soumis","تسخير الريح والجن","Le vent et les djinns sont soumis à Soulayman ; le récit de sa mort rappelle que les djinns ne connaissent pas l’invisible.","سُخرت الريح والجن لسليمان، ويبيّن خبر موته أن الجن لا يعلمون الغيب."],
+      [15,19,"signe","Les jardins de Saba","جنتا سبأ","Le texte présente les jardins de Saba comme un signe et raconte le changement de leur situation après leur détournement.","جُعلت جنتا سبأ آية، وذكر النص تبدل النعمة بعد إعراضهم."]
+    ],
+    36: [
+      [13,29,"parabole","Les habitants de la cité","مثل أصحاب القرية","Une cité et ses envoyés sont donnés en exemple : le récit oppose le rejet du message à l’engagement de celui qui le défend.","يضرب النص مثل أصحاب القرية والمرسلين، ويقابل بين التكذيب وموقف الذي دعا إلى اتباعهم."]
+    ],
+    37: [
+      [75,82,"signe","Nouh délivré","نجاة نوح","Allah répond à Nouh, le sauve avec les siens de la grande détresse et laisse un souvenir aux générations suivantes.","استجاب الله لنوح ونجّاه وأهله من الكرب العظيم وأبقى ذكره في الآخرين."],
+      [97,98,"signe","Le projet contre Ibrahim","كيد قوم إبراهيم","Les adversaires projettent de jeter Ibrahim dans le brasier, mais Allah déjoue leur stratagème.","أراد القوم إلقاء إبراهيم في الجحيم فجعلهم الله الأسفلين."],
+      [100,111,"signe","L’épreuve du sacrifice","الابتلاء بالذبح","Ibrahim rapporte sa vision à son fils ; après leur soumission, Allah le rachète par un sacrifice. Le fils n’est pas nommé dans ce passage.","أخبر إبراهيم ابنه بالرؤيا، فلما أسلما فداه الله بذبح عظيم، ولم يسم الابن في هذا المقطع."],
+      [133,138,"signe","Les traces de la cité de Lout","عبرة قوم لوط","Allah délivre Lout et les siens sauf une personne restée en arrière ; les traces du peuple sont évoquées comme rappel.","نجّى الله لوطًا وأهله إلا عجوزًا في الغابرين، وذكّر بمرور الناس على آثار القوم."],
+      [139,148,"miracle","Younous et le poisson","يونس والحوت","Younous est avalé par le poisson, puis rejeté sur le rivage ; Allah fait pousser une plante au-dessus de lui.","التقم الحوت يونس ثم نُبذ بالعراء، وأنبت الله عليه شجرة من يقطين."]
+    ],
+    38: [
+      [17,20,"signe","Les montagnes avec Dawoud","تسبيح الجبال مع داود","Les montagnes et les oiseaux sont soumis à Dawoud pour la glorification.","سُخرت الجبال والطير مع داود للتسبيح."],
+      [36,40,"miracle","Les forces soumises à Soulayman","تسخير الريح والشياطين","Allah accorde à Soulayman la maîtrise du vent et soumet des êtres chargés de travaux divers.","سخّر الله لسليمان الريح والشياطين من بناء وغواص وآخرين مقرنين."],
+      [41,44,"miracle","La délivrance d’Ayyoub","فرج أيوب","Ayyoub reçoit l’ordre de frapper du pied et trouve une eau pour se laver et boire ; sa famille lui est rendue.","أُمر أيوب أن يركض برجله فوجد مغتسلًا وشرابًا، ووهب الله له أهله."]
+    ],
+    39: [
+      [29,29,"parabole","Des maîtres qui se disputent","الشركاء المتشاكسون","La parabole éclaire la différence entre le culte partagé entre plusieurs divinités et l’adoration d’Allah seul.","يوضح المثل الفرق بين رجل له شركاء متنازعون ورجل خالص لرجل واحد."]
+    ],
+    43: [
+      [46,50,"signe","Les signes successifs de Moussa","آيات موسى المتتابعة","Moussa vient avec des signes ; malgré leur caractère croissant et la levée des épreuves, les adversaires rompent leur engagement.","جاء موسى بالآيات المتتابعة، وبعد كشف العذاب نكث القوم عهدهم."]
+    ],
+    44: [
+      [23,33,"miracle","La délivrance à travers la mer","النجاة عبر البحر","Moussa reçoit l’ordre de partir de nuit et de laisser la mer telle qu’elle est ; Allah délivre les enfants d’Israël et rappelle les signes reçus.","أُمر موسى بالإسراء وترك البحر رهوًا، ونجّى الله بني إسرائيل وذكّر بالآيات."]
+    ],
+    48: [
+      [27,27,"signe","La vision de l’entrée au sanctuaire","صدق رؤيا دخول المسجد الحرام","Le verset confirme la vision du Messager concernant l’entrée en sécurité dans la Mosquée sacrée.","يؤكد النص صدق رؤيا الرسول بدخول المسجد الحرام آمنين."],
+      [29,29,"parabole","La pousse qui se redresse","الزرع الذي يقوى","Le verset décrit Muhammad et ceux qui l’accompagnent. L’image agricole, donnée comme leur exemple dans l’Évangile, fait voir la croissance et la force de leur communauté.","يُصوّر المثل نمو المؤمنين وتقوّيهم بصورة زرع يستوي على سوقه ويعجب الزراع."]
+    ],
+    51: [
+      [24,30,"miracle","Les hôtes annoncent un fils à Ibrahim","البشارة بالغلام العليم","Les hôtes annoncent un fils savant à Ibrahim ; son épouse s’étonne en évoquant son âge et sa stérilité.","بشّر الضيف إبراهيم بغلام عليم، وتعجبت امرأته من كبرها وعقمها."],
+      [31,37,"signe","Le signe laissé par le peuple de Lout","الآية الباقية من قوم لوط","Les envoyés évoquent le châtiment et le texte indique qu’un signe est laissé pour ceux qui craignent le jugement.","ذكرت الرسل العذاب، وترك الله فيها آية للذين يخافون العذاب الأليم."]
+    ],
+    53: [
+      [13,18,"signe","Les grands signes contemplés","رؤية آيات الرب الكبرى","Le passage évoque la vision près du lotus de la limite et certains des plus grands signes du Seigneur, sans en détailler davantage la nature.","يذكر المقطع الرؤية عند سدرة المنتهى ورؤية بعض آيات الرب الكبرى دون تفصيل زائد."]
+    ],
+    54: [
+      [1,2,"miracle","La lune fendue","انشقاق القمر","Le passage mentionne la lune fendue et le rejet des signes par ceux qui parlent de magie. Il ne fournit pas de détails astronomiques.","يذكر النص انشقاق القمر وإعراض من يرد الآيات إلى السحر، دون تفصيل فلكي."],
+      [9,17,"signe","Les eaux du déluge","ماء الطوفان","Les eaux se rencontrent selon un décret ; Nouh est porté sur une arche et le récit en laisse un signe.","التقى الماء على أمر قد قدر، وحُمل نوح على ذات ألواح ودسر، وترك الله ذلك آية."],
+      [27,31,"signe","La chamelle comme épreuve","فتنة الناقة","Allah annonce l’envoi de la chamelle comme épreuve ; le peuple la tue et subit le châtiment.","أرسل الله الناقة فتنة لهم، فعقروها وأخذتهم العقوبة."],
+      [33,39,"signe","Le salut de la famille de Lout","نجاة آل لوط","Le peuple rejette les avertissements, tandis que la famille de Lout est délivrée à l’aube par une grâce d’Allah.","كذب القوم بالنذر ونجّى الله آل لوط بسحر نعمة من عنده."]
+    ],
+    57: [
+      [20,20,"parabole","Ce qui émerveille puis jaunit","النبات الذي ييبس","Le verset décrit la rivalité pour les richesses et les enfants. Le cycle de la plante rappelle la brièveté de cette compétition face à la vie dernière.","يُصوّر المثل زوال زينة الدنيا بنبات يعجب ثم يصفر ويصير حطامًا."]
+    ],
+    59: [
+      [16,17,"parabole","L’incitateur qui se retire","الشيطان الذي يتبرأ","Les versets précédents évoquent des hypocrites qui promettent leur aide puis abandonnent ceux qu’ils encourageaient. Le désaveu du diable illustre cette déloyauté. Tous deux doivent répondre de leurs actes.","يُصوّر المثل إغواء الشيطان للإنسان ثم تبرّؤه منه وعاقبتهما."],
+      [21,21,"parabole","La montagne qui se fendrait","الجبل المتصدع","L’hypothèse du Coran descendu sur une montagne invite à mesurer la force de son message et à réfléchir.","يضرب النص مثل نزول القرآن على جبل فيتصدع من خشية الله، دعوة للتفكر."]
+    ],
+    62: [
+      [5,5,"parabole","Des livres sur le dos","الحمار يحمل أسفارًا","Le verset vise ceux qui avaient reçu la charge de la Torah et ne l’ont pas assumée. Il invite le lecteur à examiner ce qu’il fait lui-même du savoir reçu.","يُشبّه من حُمّل التوراة ولم يحملها بحمار يحمل كتبًا دون الانتفاع بعلمها."]
+    ],
+    66: [
+      [10,10,"parabole","Deux épouses de prophètes","امرأتا نوح ولوط","La foi d’un proche ne remplace pas la réponse personnelle à Allah. Le verset suivant renverse la situation avec l’épouse de Pharaon.","يضرب الله مثلًا للذين كفروا بامرأتي نوح ولوط، فالقرب من الصالحين لا يغني عن الإيمان."],
+      [11,12,"parabole","La maison demandée par l’épouse de Pharaon","امرأة فرعون ومريم","Après les épouses de deux prophètes, voici une croyante dans la maison de Pharaon. Maryam est ensuite donnée en exemple pour sa fidélité aux paroles de son Seigneur.","يضرب الله للمؤمنين مثلًا بامرأة فرعون ومريم، فيبرز ثبات الإيمان والطاعة."]
+    ],
+    68: [
+      [17,33,"parabole","Les propriétaires du jardin","أصحاب الجنة","L’épreuve de ceux qui voulaient exclure les pauvres de leur récolte est donnée en comparaison ; ils reconnaissent leur faute après sa perte.","يُضرب مثل ابتلاء أصحاب الجنة الذين أرادوا منع المساكين، ثم اعترفوا بخطئهم بعد زوال الثمر."]
+    ],
+    69: [
+      [11,12,"signe","L’arche comme rappel","الجارية تذكرة","Allah rappelle que l’arche porta les ancêtres lorsque l’eau déborda et en fit un rappel à retenir.","يذكّر الله بحمل الناس في الجارية حين طغى الماء وجعلها تذكرة."]
+    ],
+    105: [
+      [1,5,"signe","Les gens de l’éléphant","أصحاب الفيل","Le récit évoque l’échec du plan des gens de l’éléphant et les oiseaux envoyés contre eux, sans nommer leurs chefs.","يذكر النص إبطال كيد أصحاب الفيل وإرسال الطير عليهم دون تسمية قادتهم."]
     ]
-  ]};
+  };
+  const parabolesGalerie = new Set(["2-17","2-19","2-26","2-171","2-261","2-264","2-265","2-266","3-117","7-175","10-24","13-17","14-18","14-24","14-26","16-75","16-76","16-112","18-32","18-45","22-73","24-35","24-39","24-40","29-41","39-29","48-29","57-20","59-16","62-5","66-10","66-11"]);
   const typePassage = {
     parabole:["Parabole","مثل","<path d='M12 8v13M3 5h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5v14h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3Z'/>"],
     miracle:["Miracle","معجزة","<path d='M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3'/><path d='M12 8l1.3 2.7L16 12l-2.7 1.3L12 16l-1.3-2.7L8 12l2.7-1.3z'/>"],
@@ -616,7 +672,7 @@
     if(nb>1){const progress=ajouter("progress","","repere-progression");progress.max=nb;progress.value=pos;progress.setAttribute("aria-label",texteRepere("Verset "+pos+" sur "+nb+" du passage","الآية "+pos+" من "+nb+" في المقطع"))}
     ajouter("p",texteRepere(p[5],p[6]),"repere-sens");
     // Les paraboles détaillées conservent une seule destination éditoriale, dans la galerie.
-    if(p[2]==="parabole"&&!self.CADRE&&self===top){
+    if(p[2]==="parabole"&&parabolesGalerie.has(S+"-"+p[0])&&!self.CADRE&&self===top){
       const a=ajouter("a",texteRepere("Explorer la parabole ›","استكشف المثل"),"repere-suite");
       a.href="../paraboles.html?lecture#"+S+"-"+p[0];
     }
@@ -647,27 +703,9 @@
     @media(max-width:350px){#ligne #repere-passage{gap:3px;padding-inline:4px;font-size:11px;max-width:90px}#ligne #repere-passage svg{width:13px;height:13px}}
   `;
   document.head.append(repereCss);
-  // Même hauteur que l’aide de retournement. Les cartes intégrées restent dans leur parcours.
-  const passagesParaboles=[[2,17,18],[2,19,20],[2,26,26],[2,171,171],[2,261,261],[2,264,264],[2,265,265],[2,266,266],[3,117,117],[7,175,177],[10,24,24],[13,17,17],[14,18,18],[14,24,25],[14,26,26],[16,75,75],[16,76,76],[16,112,113],[18,32,44],[18,45,46],[22,73,74],[24,35,35],[24,39,39],[24,40,40],[29,41,43],[39,29,29],[48,29,29],[57,20,20],[59,16,17],[62,5,5],[66,10,10],[66,11,12]];
-  function annoncerParabole(){
-    if(Number(S)===2 || self.CADRE || self!==top || self.tesbihLecture || self.dialogueRepere)return;
-    const passage=passagesParaboles.find(([s,a,b])=>s===Number(S)&&V>=a&&V<=b);
-    for(const h of document.querySelectorAll("#flip .hint")){
-      if(!passage){
-        if(h.dataset.aideInitiale!==undefined){h.textContent=h.dataset.aideInitiale;delete h.dataset.aideInitiale}
-        continue;
-      }
-      if(h.dataset.aideInitiale===undefined)h.dataset.aideInitiale=h.textContent;
-      const lien=document.createElement("a");
-      lien.href="../paraboles.html?lecture#"+S+"-"+passage[1];
-      lien.style.cssText="color:var(--red);font-weight:600;text-underline-offset:3px;padding:6px 3px";
-      lien.textContent=liensAr?"اكتشف المثل":"Explorer la parabole";
-      h.replaceChildren(lien,document.createTextNode(h.closest("#fAr")?" · ↻ Français":" · ↻ Arabe"));
-    }
-  }
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; if(nouv)fermerRepere(false); vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { annoncerParabole(); if(passerelle)retirerLien(); sajda(); rahman(); if(!ouvertureVue) programmerEntree(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; if(nouv)fermerRepere(false); vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { if(passerelle)retirerLien(); sajda(); rahman(); if(!ouvertureVue) programmerEntree(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
   // grille « Aller au verset » : cases argentées pour ces versets
@@ -1240,13 +1278,13 @@
     var vn = document.getElementById("vn"); if (vn && self.MutationObserver) new MutationObserver(ligne).observe(vn, { childList: true, characterData: true, subtree: true });
     for(const id of ["prev","next","go"])document.getElementById(id)?.addEventListener("click",()=>fermerRepere(false),true);
     const faceRepere=document.getElementById('flip');
-    if(faceRepere&&Number(S)===2){
+    if(faceRepere){
       let langueFace=faceRepere.classList.contains("inv");
       new MutationObserver(()=>{const inv=faceRepere.classList.contains("inv");if(inv!==langueFace){langueFace=inv;fermerRepere(false)}}).observe(faceRepere,{attributes:true,attributeFilter:['class']});
     }
     // Les fermetures natives (croix, fond, Échap, geste du tiroir) synchronisent le repère.
     const tiroirRepere=document.getElementById("sheet");
-    if(tiroirRepere&&Number(S)===2)new MutationObserver(()=>{
+    if(tiroirRepere)new MutationObserver(()=>{
       if(tiroirRepere.classList.contains("open"))return;
       const detail=tiroirRepere.querySelector("#repere-detail");
       if(!detail)return;
