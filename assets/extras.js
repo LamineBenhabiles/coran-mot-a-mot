@@ -93,7 +93,8 @@
   var S = 0, V = 0;
   // Le lien porte sur deux parties consécutives, jamais sur deux fragments du même verset.
   const liensAr = document.documentElement.dataset.langue === "ar";
-  const sourceLiens = new URL(liensAr ? "transitions.js?v=ouverture2" : "fiches-etude.js?v=ouverture2", document.currentScript.src).href;
+  const sourceLiens = new URL("transitions.js?v=thematique1", document.currentScript.src).href;
+  const sourceEtude = new URL("fiches-etude.js?v=thematique1", document.currentScript.src).href;
   let reperesFr, ouvertureVue = false;
   function entreeLecture() {
     if (!S || !V || !document.body || document.body.classList.contains("dec") || ouvertureVue) return;
@@ -111,14 +112,18 @@
     catch { return false; }
   };
   function chargerLiens() {
-    if (self.CADRE || self !== top || !liensActifs() || self.transitionsLecture ||
-        document.querySelector("script[data-liens-lecture]")) return;
-    const script = document.createElement("script");
-    script.dataset.liensLecture = "1";
-    script.src = sourceLiens;
-    script.onload = () => {programmerEntree();navigationLien()};
-    script.onerror = () => script.remove();
-    document.head.append(script);
+    if (self.CADRE || self !== top || !liensActifs()) return;
+    const pret = () => {if(self.transitionsLecture && (liensAr || self.transitionsEtude)){reperesFr=undefined;programmerEntree();navigationLien()}};
+    const charger=(nom,src,disponible)=>{
+      if(disponible || document.querySelector('script[data-liens-lecture="'+nom+'"]'))return;
+      const script=document.createElement("script");
+      script.dataset.liensLecture=nom;
+      script.src=src;script.onload=pret;script.onerror=()=>script.remove();
+      document.head.append(script);
+    };
+    charger("themes",sourceLiens,self.transitionsLecture);
+    if(!liensAr)charger("etude",sourceEtude,self.transitionsEtude);
+    pret();
   }
   chargerLiens();
   window.addEventListener("pageshow", chargerLiens);
@@ -129,14 +134,24 @@
   const signalLien = () => document.dispatchEvent(new Event("transition-lecture-change"));
   const premierFragment = () => !/partie (?!1\/)\d+\//.test(document.getElementById("vn")?.textContent || "");
   function lienPour(v) {
-    if (!liensAr) {
-      if (!reperesFr && self.transitionsEtude) reperesFr=self.transitionsEtude(Number(S));
-      return reperesFr?.[v];
-    }
     const lignes=self.transitionsLecture?.[S], a=lignes?.[v];
     if(!a)return;
-    return {titre:a[3],blocs:[a[1]],fin:a[4],numero:a[5],total:a[6],
-      avant:Object.values(lignes).find(r=>r[4]===v-1)?.[3]};
+    const precedent=Object.entries(lignes).find(([,r])=>r[4]===Number(v)-1);
+    const personnalise=self.titresTransitions?.[S+":"+v];
+    const parties=self.PARTIESV?.[S] || [];
+    if (!liensAr) {
+      if (!reperesFr && self.transitionsEtude) reperesFr=self.transitionsEtude(Number(S));
+      const fr=reperesFr?.[v];
+      if(!fr||fr.fin!==a[4])return;
+      return {...fr, avant:fr.rappel||fr.avant, debutAvant:precedent?.[0],
+        liaison:precedent?a[0]:"", titreLiaison:personnalise?.[0],
+        observation:fr.observation||fr.blocs[0]};
+    }
+    const theme=parties.find(r=>r[0]===Number(v))?.[3]||a[3];
+    const avant=precedent&&(parties.find(r=>r[0]===Number(precedent[0]))?.[3]||precedent[1][3]);
+    return {titre:Number(v)===1?theme:a[3],fin:a[4],numero:a[5],total:a[6],avant,
+      debutAvant:precedent?.[0],liaison:precedent?a[1]:"",titreLiaison:personnalise?.[1],
+      observation:self.observationsLecture?.[S]?.[v]||"",blocs:[]};
   }
   function navigationLien(){
     const prev=document.getElementById("prev");
@@ -174,36 +189,60 @@
      #transition-lecture .fil{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.86rem;font-weight:600;color:var(--red)}
      #transition-lecture .piste{margin:10px 0 18px;height:3px;border-radius:4px;background:var(--line)}
      #transition-lecture .piste i{display:block;height:100%;background:var(--or);border-radius:inherit}
-     #transition-lecture small{display:block;color:var(--red);font-weight:600;font-size:.85em}
+     #transition-lecture small{display:block;color:var(--red);font-weight:600;font-size:.82em}
+     #transition-lecture .etape{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--card) 90%,var(--or));border:1px solid var(--line)}
+     #transition-lecture .etape-lien{border-color:color-mix(in srgb,var(--or) 55%,var(--line));border-inline-start:3px solid var(--or);background:color-mix(in srgb,var(--card) 94%,var(--or))}
+     #transition-lecture .etape-ref{font-size:.78rem;color:var(--mut);font-weight:400;white-space:nowrap}
+     #transition-lecture .etape-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+     #transition-lecture .titre-liaison{display:block;font-size:1.12em;line-height:1.35;margin:5px 0 8px}
+     #transition-lecture .fleche-lien{display:grid;place-items:center;height:22px;color:var(--or)}
+     #transition-lecture .fleche-lien svg{width:15px;height:15px}
+     #transition-lecture .etape-observer{background:transparent;border-color:color-mix(in srgb,var(--line) 85%,var(--or))}
+     #transition-lecture .etape-observer h2{text-align:start;margin:6px 0 0;font-size:clamp(19px,4.8vw,25px)}
+     #transition-lecture[lang=ar] .etape{font-family:Amiri,serif;font-size:20px;line-height:1.6}
+     #transition-lecture[lang=ar] .etape p{font-size:clamp(19px,2.3vh,23px)}
+     #transition-lecture[lang=ar] .etape-observer h2{font-size:clamp(23px,5.5vw,29px)}
+     @media(max-height:700px){#transition-lecture .etape{padding:8px 11px}#transition-lecture .fleche-lien{height:16px}}
+     #transition-lecture .etape p{margin:4px 0 0}
      #transition-lecture p{margin:6px 0 0;font-size:clamp(16px,2.1vh,19px)}
      #transition-lecture .rappel{font-size:.95em;margin:4px 0 0}
      #transition-lecture h2{font-size:clamp(21px,5.5vw,28px);line-height:1.32;text-align:center;margin:9px 0 12px;color:inherit}
-     #transition-lecture .rosace{display:flex;align-items:center;gap:12px;color:var(--or);margin:16px auto;width:68%}
-     #transition-lecture .rosace:before,#transition-lecture .rosace:after{content:"";height:1px;flex:1;background:currentColor}
-     #transition-lecture .rosace b,#transition-lecture .rosace b:before{width:13px;height:13px;box-sizing:border-box;border:1px solid currentColor;position:relative}
-     #transition-lecture .rosace b:before{content:"";position:absolute;inset:-1px;transform:rotate(45deg)}
-     #transition-lecture .annonce{text-align:center}
      body.lecture-lien nav.bar #go,body.lecture-lien nav.bar #next{font-size:0!important}
      body.lecture-lien nav.bar #next:after{content:attr(data-suite);font:600 15px Literata,serif}
      body.lecture-lien nav.bar #go:after{content:attr(data-partie);font:600 15px Literata,serif}
-     @media(max-height:700px){#transition-lecture{line-height:1.42}#transition-lecture .rosace{margin:10px auto}}
-    </style><div class="fil"><span></span><bdi dir="ltr"></bdi></div><div class="piste"><i></i></div>
-    <div class="avant"><small></small><div class="rappel"></div></div>
-    <div class="rosace" aria-hidden="true"><b></b></div>
-    <small class="annonce"></small><h2 id="titre-transition"></h2>`;
+     @media(max-height:700px){#transition-lecture{line-height:1.42}}
+    </style><div class="fil"><span></span><bdi dir="ltr"></bdi></div><div class="piste"><i></i></div>`;
     el.querySelector(".fil span").textContent=tr("Partie ","المقطع ")+lien.numero+" / "+lien.total;
     el.querySelector("bdi").textContent=S+":"+debut+(lien.fin>debut?"–"+lien.fin:"");
     el.querySelector(".piste i").style.width=100*lien.numero/lien.total+"%";
-    if(lien.avant){
-      el.querySelector(".avant small").textContent=tr("Tu viens de lire","قرأتَ");
-      el.querySelector(".rappel").textContent=lien.avant;
-    }else el.querySelector(".avant").remove();
-    el.querySelector(".annonce").textContent=debut===1?tr("Ce que tu vas découvrir","ما ستقرؤه"):tr("Le fil conducteur","خيط السورة");
-    el.querySelector("h2").textContent=lien.titre;
-    for(const texte of lien.blocs){
-      const p=document.createElement("p");p.textContent=texte;el.append(p);
+    const texte=(parent,tag,value,cls)=>{
+      const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=value;parent.append(n);return n;
+    };
+    const etape=(classe,label,ref)=>{
+      const bloc=document.createElement("div");bloc.className="etape "+classe;
+      const l=document.createElement("div");l.className="etape-label";bloc.append(l);
+      texte(l,"small",label);
+      if(ref){const b=texte(l,"bdi",ref,"etape-ref");b.dir="ltr"}
+      el.append(bloc);return bloc;
+    };
+    const fleche=()=>{
+      const f=document.createElement("div");f.className="fleche-lien";f.setAttribute("aria-hidden","true");
+      f.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-5-5 5 5 5-5"/></svg>';
+      el.append(f);
+    };
+    if(lien.avant && lien.liaison) {
+      const avant=etape("etape-avant",tr("Partie précédente","المقطع السابق"),S+":"+lien.debutAvant+(Number(lien.debutAvant)===debut-1?"":"–"+(debut-1)));
+      texte(avant,"p",lien.avant,"rappel");
+      fleche();
+      const lienBloc=etape("etape-lien",tr("Le lien entre les deux parties","الصلة بين المقطعين"));
+      if(lien.titreLiaison)texte(lienBloc,"strong",lien.titreLiaison,"titre-liaison");
+      texte(lienBloc,"p",lien.liaison);
+      fleche();
     }
-    const mots=[lien.avant||"",lien.titre,...lien.blocs].join(" ").trim().split(/\s+/).length;
+    const observer=etape("etape-observer",debut===1?tr("Point de départ","نقطة البداية"):tr("À observer pendant la lecture","ما تتأمله أثناء القراءة"));
+    const titre=texte(observer,"h2",lien.titre);titre.id="titre-transition";
+    if(lien.observation && lien.observation!==lien.titre)texte(observer,"p",lien.observation);
+    const mots=[lien.avant,lien.titreLiaison,lien.liaison,lien.titre,lien.observation].filter(Boolean).join(" ").trim().split(/\s+/).length;
     passerelle={element:el,debut,sens,mots};
     ouvertureVue=true;
     self.lecture?.stop?.();
