@@ -607,6 +607,39 @@
     };
     new MutationObserver(relier).observe(sb,{childList:true,subtree:true});
   });
+  // Repère grammatical : uniquement les mots visibles du fragment, sans modifier le texte ni le calcul de taille.
+  document.addEventListener("DOMContentLoaded",()=>{
+    const ar=document.getElementById("ar"),sb=document.getElementById("sb");
+    if(!ar||!sb||!self.CONNECTEURS)return;
+    function info(b){
+      if(!b || !Number.isInteger(+b.dataset.i))return null;
+      const x=verset();return x?CONNECTEURS.identifier(x.w[+b.dataset.i],S,V,+b.dataset.i):null;
+    }
+    function marquer(){
+      for(const b of ar.querySelectorAll("button.w[data-i]")){
+        b.classList.toggle("c-connecteur",!!info(b));
+      }
+    }
+    function fiche(){
+      if(sb.querySelector(".connecteur-role"))return;
+      const mot=sb.querySelector(".big"),b=ar.querySelector("button.w.on[data-i]"),d=info(b);
+      if(!mot||!d||mot.textContent.trim()!==b.textContent.trim())return;
+      mot.classList.add("c-connecteur");
+      const bloc=document.createElement("div");bloc.className="connecteur-role";
+      const titre=document.createElement("strong");titre.textContent=texteRepere("Fonction grammaticale","الوظيفة النحوية");
+      const p=document.createElement("div");p.textContent=texteRepere(d.role,d.arFunc);bloc.append(titre,p);
+      if(!self.CADRE&&self===top){
+        const lien=document.createElement("div");lien.className="famille-mot-lien";
+        const a=document.createElement("a");a.href="../vocabulaire.html?lecture=1#familles/"+d.famille;
+        a.textContent=texteRepere(d.nom+" ›",d.nomAr+" ‹");lien.append(a);bloc.append(lien);
+      }
+      const mov=sb.querySelector(".mov");if(mov)mov.before(bloc);else sb.append(bloc);
+    }
+    new MutationObserver(marquer).observe(ar,{childList:true});
+    new MutationObserver(fiche).observe(sb,{childList:true,subtree:true});
+    marquer();fiche();
+    addEventListener("pageshow",marquer);
+  });
   const cssFamilleMot=document.createElement("style");
   cssFamilleMot.textContent="#sheet .famille-mot-lien{display:grid;margin:12px 0;border-top:1px solid var(--line)}#sheet .famille-mot-lien a{display:flex;align-items:center;min-height:44px;color:var(--or,var(--red));font-size:14px;text-decoration:none;padding:8px 0}";
   document.head.append(cssFamilleMot);
@@ -1135,10 +1168,10 @@
       repere("۞","Début d’un quart de ḥizb.","بداية ربع حزب.");
       repere("","Verset de prosternation.","آية سجدة.").innerHTML='<i class="mihrab"></i>';
       ajouter(d,"h3",libelle("Couleurs du lecteur","ألوان القراءة"));
-      ajouter(d,"p",libelle("Les couleurs des mots indiquent leur thème. Les signes de récitation ont leur propre couleur.","تدل ألوان الكلمات على معانيها، ولعلامات التلاوة لون خاص."));
+      ajouter(d,"p",libelle("Les couleurs indiquent le thème ou la fonction de certains mots. Les signes de récitation ont leur propre couleur.","تدل الألوان على معنى بعض الكلمات أو وظيفتها، ولعلامات التلاوة لون خاص."));
       if(document.documentElement.classList.contains("sans-couleurs"))ajouter(d,"p",libelle("Les couleurs sont désactivées dans tes paramètres.","الألوان معطلة في إعداداتك."));
       repere("","Signes de lecture","علامات التلاوة","verset-pause");
-      const noms={allah:"أسماء الله",personne:"نبي أو شخص مذكور",paradis:"الجنة والثواب",enfer:"النار والعقاب",jour:"اليوم الآخر",ordre:"أمر الله"};
+      const noms={allah:"أسماء الله",personne:"نبي أو شخص مذكور",paradis:"الجنة والثواب",enfer:"النار والعقاب",jour:"اليوم الآخر",ordre:"أمر الله",connecteur:"أدوات الربط"};
       for(const [cle,item] of Object.entries(COULEURS)){
         repere("",item.nom,noms[cle],cle==="allah"?"verset-nom":item.var.slice(2));
       }
