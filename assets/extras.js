@@ -585,31 +585,34 @@
     const p=passageEtiquette(); if(!p)return "";
     const t=typePassage[p[2]], n=p[1]-p[0]+1, pos=Number(V)-p[0]+1;
     const nom=texteRepere(t[0],t[1]), titre=texteRepere(p[3],p[4]);
-    const ouvert=!!document.querySelector("#repere-detail:not([hidden])");
-    return '<button type="button" id="repere-passage" class="repere-'+p[2]+'" aria-expanded="'+ouvert+'" aria-controls="repere-detail" aria-label="'+nom+' · '+titre+(n>1?' · '+pos+'/'+n:'')+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg><span>'+nom+(!langueRepere()?'<small dir="ltr">'+t[1]+(n>1?' · '+pos+'/'+n:'')+'</small>':n>1?'<small dir="ltr">'+pos+'/'+n+'</small>':'')+'</span></button>';
+    const ouvert=!!document.querySelector("#sheet.open #repere-detail");
+    return '<button type="button" id="repere-passage" class="repere-'+p[2]+'" aria-expanded="'+ouvert+'" aria-haspopup="dialog" aria-controls="sheet" aria-label="'+nom+' · '+titre+(n>1?' · '+pos+'/'+n:'')+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg><span>'+nom+(!langueRepere()?'<small dir="ltr">'+t[1]+(n>1?' · '+pos+'/'+n:'')+'</small>':n>1?'<small dir="ltr">'+pos+'/'+n+'</small>':'')+'</span></button>';
   }
+  // Le même tiroir, le même fond et le même bouton Fermer que pour une fiche de mot.
   function fermerRepere(retour){
-    const detail=document.getElementById("repere-detail");
-    if(!detail||detail.hidden)return;
-    detail.hidden=true;
+    const detail=document.querySelector("#sheet.open #repere-detail");
+    if(!detail)return;
+    document.getElementById("sheet").classList.remove("open");
+    document.getElementById("scrim")?.classList.remove("open");
+    // Ne pas toucher au contenu d'une fiche de mot ou de perspective.
+    detail.remove();
     const b=document.getElementById("repere-passage");
-    if(b)b.setAttribute("aria-expanded","false");
-    document.dispatchEvent(new Event("repere-passage-change"));
-    if(retour&&b){b.focus({preventScroll:true});b.scrollIntoView({block:"nearest"});}
+    if(b){b.setAttribute("aria-expanded","false");if(retour)b.focus({preventScroll:true});}
   }
   function ouvrirRepere(){
-    const p=passageEtiquette(), c=document.getElementById("page"), b=document.getElementById("repere-passage");
-    if(!p||!c||!b)return;
-    let d=document.getElementById("repere-detail");
-    if(d&&!d.hidden){fermerRepere(true);return}
-    if(!d){d=document.createElement("section");d.id="repere-detail";d.dataset.sansSwipe="";d.setAttribute("aria-labelledby","repere-titre");c.append(d)}
+    const p=passageEtiquette(), b=document.getElementById("repere-passage"), sh=document.getElementById("sheet"), sb=document.getElementById("sb"), sc=document.getElementById("scrim");
+    if(!p||!b||!sh||!sb||!sc)return;
+    if(sh.classList.contains("open")&&sb.querySelector("#repere-detail")){fermerRepere(true);return}
+    const d=document.createElement("section");
+    d.id="repere-detail";d.dataset.sansSwipe="";d.setAttribute("aria-labelledby","repere-titre");
     d.className="repere-"+p[2];d.lang=langueRepere()?"ar":"fr";d.dir=langueRepere()?"rtl":"ltr";
-    d.replaceChildren();
     const ajouter=(tag,txt,cls)=>{const el=document.createElement(tag);el.textContent=txt;if(cls)el.className=cls;d.append(el);return el};
-    const titre=ajouter("h2",texteRepere(p[3],p[4]));titre.id="repere-titre";titre.tabIndex=-1;
+    const type=typePassage[p[2]];
+    ajouter("p",texteRepere(type[0]+" · "+type[1],type[1]),"repere-type");
+    const titre=ajouter("h2",texteRepere(p[3],p[4]));titre.id="repere-titre";
     const ref=S+":"+p[0]+(p[0]===p[1]?"":"–"+p[1]);
     const nb=p[1]-p[0]+1, pos=Number(V)-p[0]+1;
-    ajouter("p",texteRepere("Repère de lecture · ","إضاءة للقراءة · ")+ref,"repere-ref");
+    ajouter("p",texteRepere("Passage · ","المقطع · ")+ref,"repere-ref");
     if(nb>1){const progress=ajouter("progress","","repere-progression");progress.max=nb;progress.value=pos;progress.setAttribute("aria-label",texteRepere("Verset "+pos+" sur "+nb+" du passage","الآية "+pos+" من "+nb+" في المقطع"))}
     ajouter("p",texteRepere(p[5],p[6]),"repere-sens");
     // Les paraboles détaillées conservent une seule destination éditoriale, dans la galerie.
@@ -617,29 +620,30 @@
       const a=ajouter("a",texteRepere("Explorer la parabole ›","استكشف المثل"),"repere-suite");
       a.href="../paraboles.html?lecture#"+S+"-"+p[0];
     }
-    const close=ajouter("button",texteRepere("Revenir au verset","العودة إلى الآية"),"repere-fermer");close.type="button";close.onclick=()=>fermerRepere(true);
-    d.hidden=false;b.setAttribute("aria-expanded","true");
-    document.dispatchEvent(new Event("repere-passage-change"));
-    titre.focus({preventScroll:true});d.scrollIntoView({block:"start"});
+    sb.replaceChildren(d);
+    sh.classList.add("open");sc.classList.add("open");sh.scrollTop=0;
+    b.setAttribute("aria-expanded","true");
+    document.getElementById("sx")?.focus({preventScroll:true});
   }
   const repereCss=document.createElement("style");
   repereCss.textContent=`
-    #page .repere-parabole{--repere-accent:var(--or,light-dark(#805800,#e1bc65))}
-    #page :is(.repere-miracle,.repere-signe){--repere-accent:light-dark(#17674e,#81d4b3)}
+    :is(#page,#sheet) .repere-parabole{--repere-accent:var(--or,light-dark(#805800,#e1bc65))}
+    :is(#page,#sheet) :is(.repere-miracle,.repere-signe){--repere-accent:light-dark(#17674e,#81d4b3)}
     #ligne:has(#repere-passage){flex-wrap:nowrap}
     #ligne #repere-passage{order:0;margin-right:auto;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:4px;direction:ltr;min-width:44px;min-height:44px;max-width:108px;padding:3px 6px;border:1px solid color-mix(in srgb,var(--repere-accent) 65%,var(--line));border-radius:12px;color:var(--repere-accent);background:color-mix(in srgb,var(--repere-accent) 9%,var(--card));font:600 12px/1.2 Literata,serif;cursor:pointer}
     #ligne #repere-passage svg{width:15px;height:15px;flex:none}
     #ligne #repere-passage span{text-align:center}#ligne #repere-passage small{display:block;font-size:10px;font-weight:400;margin-top:3px}
     html[data-langue=ar] #ligne #repere-passage{font:700 17px/1.1 Amiri,serif;direction:rtl}
     #ligne #repere-passage[aria-expanded=true]{outline:2px solid var(--repere-accent);outline-offset:1px}
-    #repere-detail[hidden]{display:none!important}
-    #repere-detail:not([hidden]){position:relative;margin:0 8px;padding:18px 16px 78px;border:1px solid var(--line);border-inline-start:3px solid var(--repere-accent);border-radius:16px;background:var(--card);color:var(--ink);scroll-margin-top:12px;touch-action:pan-y}
-    #repere-detail h2{margin:0;color:var(--repere-accent);font-size:19px;line-height:1.4}
-    #repere-detail .repere-ref{margin:6px 0;color:var(--mut);font-size:12px}
-    #repere-detail .repere-sens{margin:12px 0;font-size:16px;line-height:1.6}
+    #sheet #repere-detail{padding:12px 0 6px;color:var(--ink);touch-action:pan-y}
+    #sheet #repere-detail .repere-type{text-align:center;margin:0 36px 8px;color:var(--repere-accent);font:600 14px Literata,serif}
+    #sheet #repere-detail h2{text-align:center;margin:0 0 6px;color:var(--ink);font-size:22px;line-height:1.4}
+    #sheet #repere-detail[lang=ar] h2{font:700 28px/1.6 Amiri,serif}
+    #repere-detail .repere-ref{text-align:center;margin:6px 0 18px;color:var(--mut);font-size:12px}
+    #repere-detail .repere-sens{border-top:1px solid var(--line);padding-top:14px;margin:14px 0;font-size:16px;line-height:1.6}
     #repere-detail[lang=ar] .repere-sens{font:22px/1.8 Amiri,serif}
     #repere-detail .repere-progression{width:100%;height:5px;display:block;accent-color:var(--repere-accent)}
-    #repere-detail :is(.repere-fermer,.repere-suite){display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:4px 8px 0 0;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--repere-accent);font:600 13px Literata,serif;text-decoration:none;cursor:pointer}
+    #repere-detail .repere-suite{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:4px 8px 0 0;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--repere-accent);font:600 13px Literata,serif;text-decoration:none;cursor:pointer}
     @media(max-width:350px){#ligne #repere-passage{gap:3px;padding-inline:4px;font-size:11px;max-width:90px}#ligne #repere-passage svg{width:13px;height:13px}}
   `;
   document.head.append(repereCss);
@@ -1045,7 +1049,7 @@
     const flip = document.getElementById("flip");
     const traduction = () => !passerelle && flip?.classList.contains("inv") === true;
     const bloque = () => traduction() || (!passerelle && document.querySelector("#infos-verset:not([hidden])")) || document.hidden || document.body.classList.contains("dec") ||
-      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#guide-lecture[open],#classer,#son[aria-pressed=true],#repere-detail:not([hidden])");
+      document.querySelector("#sheet.open,#felic,#sajda,#bravo,#guide-lecture[open],#classer,#son[aria-pressed=true]");
     function programmer() {
       clearTimeout(minuterie);
       mesurer();
@@ -1104,7 +1108,6 @@
       }
     }).observe(document.body, { childList: true });
     document.addEventListener("infos-verset-change", programmer);
-    document.addEventListener("repere-passage-change", programmer);
     document.addEventListener("transition-lecture-change", () => { debut = null; lu = 0; programmer(); });
     document.addEventListener("repetition-change", programmer);
     if (tesbih) document.addEventListener("tesbih-compte", () => { debut = null; lu = 0; programmer(); });
@@ -1196,7 +1199,6 @@
     lp.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
     lp.addEventListener("click", function (e) { e.stopPropagation(); ouvrirPerspective(); });
     c.appendChild(lp); majLampe();
-    if(Number(S)===2&&!document.getElementById('repere-detail')){const d=document.createElement('section');d.id='repere-detail';d.hidden=true;d.dataset.sansSwipe='';d.setAttribute('aria-labelledby','repere-titre');c.append(d);}
     var lg = document.createElement("div"); lg.id = "ligne"; c.appendChild(lg); ligne();
     function afficherInfos(ouvert){
       const panneau=lg.querySelector("#infos-verset");
@@ -1209,7 +1211,7 @@
       if(!lg.contains(e.target))afficherInfos(false);
     },true);
     document.addEventListener("keydown",e=>{
-      if(e.key==="Escape" && document.querySelector("#repere-detail:not([hidden])")){fermerRepere(true);e.stopPropagation();return;}
+      if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&document.querySelector("#sheet.open #repere-detail")){e.preventDefault();e.stopImmediatePropagation();return;}
       if(e.key==="Escape" && lg.querySelector("#infos-verset:not([hidden])")){
         afficherInfos(false);
         lg.querySelector(".vs").focus();
@@ -1237,7 +1239,21 @@
     var arE = document.getElementById("ar");
     var vn = document.getElementById("vn"); if (vn && self.MutationObserver) new MutationObserver(ligne).observe(vn, { childList: true, characterData: true, subtree: true });
     for(const id of ["prev","next","go"])document.getElementById(id)?.addEventListener("click",()=>fermerRepere(false),true);
-    const faceRepere=document.getElementById('flip');if(faceRepere&&Number(S)===2)new MutationObserver(()=>fermerRepere(false)).observe(faceRepere,{attributes:true,attributeFilter:['class']});
+    const faceRepere=document.getElementById('flip');
+    if(faceRepere&&Number(S)===2){
+      let langueFace=faceRepere.classList.contains("inv");
+      new MutationObserver(()=>{const inv=faceRepere.classList.contains("inv");if(inv!==langueFace){langueFace=inv;fermerRepere(false)}}).observe(faceRepere,{attributes:true,attributeFilter:['class']});
+    }
+    // Les fermetures natives (croix, fond, Échap, geste du tiroir) synchronisent le repère.
+    const tiroirRepere=document.getElementById("sheet");
+    if(tiroirRepere&&Number(S)===2)new MutationObserver(()=>{
+      if(tiroirRepere.classList.contains("open"))return;
+      const detail=tiroirRepere.querySelector("#repere-detail");
+      if(!detail)return;
+      detail.remove();
+      const b=document.getElementById("repere-passage");
+      if(b){b.setAttribute("aria-expanded","false");b.focus({preventScroll:true});}
+    }).observe(tiroirRepere,{attributes:true,attributeFilter:["class"]});
     var taille = function () {
       c.style.setProperty("--hc", Math.max(260, dispo(false).h) + "px");
     };
@@ -1271,7 +1287,7 @@
       // Le geste ne valide jamais la fin d’une sourate ni d’un parcours.
       if(!btn||btn.disabled||btn.classList.contains("fin"))return false;
       btn.click();return true;
-    },()=>!document.body.classList.contains("dec")&&!document.querySelector("#sheet.open,#classer[open],#guide-lecture[open],#sajda,#bravo,#felic,dialog[open],#infos-verset:not([hidden]),#repere-detail:not([hidden])"),{clavier:"document"});
+    },()=>!document.body.classList.contains("dec")&&!document.querySelector("#sheet.open,#classer[open],#guide-lecture[open],#sajda,#bravo,#felic,dialog[open],#infos-verset:not([hidden])"),{clavier:"document"});
 
   });
 })();
