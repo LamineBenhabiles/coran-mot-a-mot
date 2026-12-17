@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 1.1 · décembre 2026
+Version 1.2 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -24,7 +24,9 @@ Cette charte fixe les règles communes du site. Elle s’applique à toute nouve
 - Le menu principal est commun à toutes les pages via assets/lecture.js. Ne pas réintroduire de second menu complet.
 - Un contenu a une destination principale ; les autres rubriques peuvent y renvoyer, sans le dupliquer.
 - Accueil = lecture : pas d’empilement de raccourcis éditoriaux.
-- Deux niveaux de navigation autant que possible. Un lien contextuel de retour suffit ; éviter un retour « Accueil » à côté d’un retour de niveau identique.
+- Deux niveaux de navigation autant que possible. Un seul retour contextuel visible, avec une flèche et le nom de sa destination ; pas de retour redondant sur les pages racines des cinq univers.
+- Revenir à la page ou à la fiche d’origine, avec son ancre et ses paramètres, lorsque le parcours interne est identifié ; préserver son état et sa position autant que possible. En accès direct, revenir au parent explicite de la rubrique, sans dépendre d’un historique externe.
+- Centraliser cette convention dans assets/lecture.js. Précédent / Suivant dans le lecteur désignent uniquement les cartes ou versets ; fermer un panneau reste une action distincte.
 - Le menu personnalisé reste optionnel. Ne jamais écraser les choix ni les historiques existants.
 
 ## 3. Carte et gestes : convention obligatoire
@@ -90,5 +92,6 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - [ ] Les listes et panneaux longs défilent normalement, les gestes de comptage du chapelet restent indépendants.
 - [ ] Les commandes accessibles au clavier, l’état désactivé, les thèmes, le français et l’arabe sont cohérents.
 - [ ] La barre principale n’a pas été dupliquée et les boutons secondaires ne surchargent pas l’écran.
+- [ ] Tester le retour depuis une fiche, un parcours, un verset et un lien direct : une seule commande, destination annoncée, origine exacte si connue et parent logique sinon.
 - [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.
 - [ ] Vérifier le rendu final publié ; ne pas confondre un commit GitHub avec un test en production.
