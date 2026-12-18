@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.13 · décembre 2026
+Version 2.14 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -9,6 +9,7 @@ Cette charte fixe les règles communes du site. Elle s’applique à toute nouve
 - Faciliter la lecture, la compréhension et la méditation du Coran, sans distraire le lecteur.
 - Privilégier une interface mobile, calme, moderne et épurée.
 - Mettre en premier le texte coranique et le sens, puis les outils utiles au moment opportun.
+- Ne jamais perdre le fil conducteur propre à la sourate : chaque aide pédagogique doit éclairer sa progression d’ensemble, sans imposer des liens que le texte ne justifie pas.
 - Une interaction doit avoir une raison d’être ; aucune décoration ne doit se faire passer pour un bouton.
 
 ## 2. Architecture
@@ -80,6 +81,14 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Une fiche lisible d'un seul regard : référence, image et enseignement, puis une seule action principale pour lire le passage complet. Le mot à observer, la comparaison et la méditation sont accessibles au choix dans des rubriques repliées.
 - Le catalogue est organisé en familles d'images et filtrable par thème ou référence. Conserver les 32 fiches et les 16 comparaisons existantes sans modifier le texte coranique. Le retour depuis la fiche ouverte en lecture mène au verset d'origine ; depuis le catalogue, retour logique vers Explorer.
 - Le contenu éditorial long défile naturellement, sans transformer les rubriques en cartes obligatoires ni ajouter de gestes spécifiques.
+
+### Le fil d’or : principe pédagogique fondamental de chaque sourate
+
+- Avant de rédiger le parcours d’une sourate, lire la sourate entière dans son ordre et dégager un fil conducteur propre à celle-ci, appuyé sur ses versets. Ne pas juxtaposer des résumés de thèmes. Identifier la question directrice ou le mouvement d’ensemble, les changements de destinataires et de discours, ainsi que les reprises et les échos internes réellement attestés. Si plusieurs axes sont nécessaires, les articuler sans réduire la sourate à une idée unique.
+- Dans « Comprendre », présenter la progression globale ; dans les cartes de transition, faire percevoir à chaque étape la place du passage dans cette progression. Les deux parcours ont un même fil d’or, à deux échelles, même si leurs découpages diffèrent. La première carte annonce le point de départ et le fil à suivre ; chaque carte suivante relie ce qui précède à ce qui commence et explique l’apport du nouveau passage à l’ensemble. La dernière étape rend perceptible l’aboutissement ou la reprise du mouvement, lorsque le texte le permet.
+- Pour chaque transition, répondre implicitement dans un bref paragraphe continu : d’où venons-nous, quel déplacement le texte opère-t-il, et que nous apporte ce passage pour comprendre la sourate ? Employer les liens attestés (récit, illustration, contraste, rappel, réponse, changement d’adresse ou de registre), avec des références précises. Ne pas inventer une intention divine, une chronologie ou un lien causal ; en cas de rupture ou de lien incertain, la signaler honnêtement. Les explications restent des propositions pédagogiques distinctes du texte et du tafsir.
+- Préférer des titres qui expriment la progression plutôt que de simples catégories thématiques. Éviter les répétitions et la surcharge : préserver une carte lisible en un regard et le rythme de lecture. Les versions française et arabe doivent transmettre le même fil et les mêmes nuances.
+- Relire toutes les transitions d’une sourate à la suite, puis les confronter à « Comprendre » et aux passages réels : le lecteur doit pouvoir raconter le chemin parcouru et situer chaque partie sans perdre le fil d’or. Une correction isolée ne doit jamais contredire les cartes voisines. Le pilote Al-Baqara sert de référence de méthode, pas de modèle thématique à imposer aux autres sourates.
 
 ### Transitions thématiques
 
@@ -167,6 +176,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - [ ] La barre principale n’a pas été dupliquée et les boutons secondaires ne surchargent pas l’écran.
 - [ ] Tester le retour depuis une fiche, un parcours, un verset et un lien direct : une seule commande, destination annoncée, origine exacte si connue et parent logique sinon.
 - [ ] Vérifier les repères contextuels aux bornes inclusives, sur les fragments, dans les deux langues et en cartes intégrées ; l’explication utilise le tiroir des mots, se ferme sans perte de progression et ne déclenche ni retournement ni swipe ; vérifier que la fiche d’un mot fonctionne encore.
+- [ ] Pour toute sourate révisée, vérifier son fil d’or en relisant les cartes dans l’ordre et en les confrontant aux versets et à « Comprendre » : ouverture, articulation des passages, références, cohérence des deux langues et aboutissement ou reprise si attestés. Aucun résumé isolé ni enchaînement forcé.
 - [ ] Vérifier les 576 transitions dans les deux langues : mêmes bornes, lien entre parties, ouverture sans rappel fictif, une rubrique visible, sélection et gestes internes (sauf pilote Al-Baqara : une seule carte de liaison, sans gestes internes), navigation avant/arrière sans saut et option désactivée sans carte supplémentaire.
 - [ ] Vérifier les contrastes : extraits exacts, références individuelles, présentation neutre bilingue, absence de surcharge et de modification de la lecture.
 - [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.
