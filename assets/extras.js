@@ -270,6 +270,7 @@
     document.getElementById("go").dataset.partie=lien.numero+" / "+lien.total;
     document.getElementById("next").setAttribute("aria-label",tr("Lire le verset ","اقرأ الآية ")+debut);
     document.getElementById("go").setAttribute("aria-label",tr("Voir toutes les transitions","عرض جميع المقاطع"));
+    document.getElementById("cplus")?.remove(); // le cœur salue la partie finie ; la transition ouvre la suivante
     page.append(el);
     page.classList.add("avec-lien");
     document.body.classList.add("lecture-lien");
