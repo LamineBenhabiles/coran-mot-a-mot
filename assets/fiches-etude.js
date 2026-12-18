@@ -6029,13 +6029,14 @@ function passagesEtude(n){
  ]:fiches[n][1];
 }
 function explications(n,a,resume){
- return [parcoursFr[n].scenes?.[a]||resume,parcoursFr[n].liens[a]];
+ const lien=self.transitionsLecture?.[n]?.[a]?.[0];
+ return lien?[lien,...(parcoursFr[n].scenes?.[a]?[parcoursFr[n].scenes[a]]:resume&&resume!==lien?[resume]:[])]:[parcoursFr[n].scenes?.[a]||resume,parcoursFr[n].liens[a]];
 }
 // Même source que les cartes Comprendre. Le lecteur garde deux blocs au maximum.
 self.transitionsEtude=function(n){
  const lignes=n===2?passagesBaqara.map(([a,t,...paragraphes],i)=>[
   a,fiches[2][1][i][1],t,paragraphes.slice(0,2).map(p=>p.replace(/<br>/g," ").replace(/<[^>]+>/g,""))
- ]):passagesEtude(n).map(([a,b,t,r])=>[a,b,t,explications(n,a,r)]);
+ ]):passagesEtude(n).map(([a,b,t,r])=>[a,b,self.transitionsLecture?.[n]?.[a]?.[2]||t,explications(n,a,r)]);
  const passages=passagesEtude(n);
  return Object.fromEntries(lignes.map(([a,b,t,blocs],i)=>[a,{
   titre:t,blocs,fin:b,numero:i+1,total:lignes.length,avant:lignes[i-1]?.[2],
@@ -6050,7 +6051,7 @@ function lireParcoursFr(n){
  const plage=(a,b)=>a===b?"Verset "+a:"Versets <bdi>"+a+"–"+b+"</bdi>";
  const lire=a=>'<button type="button" class="fa-review" data-fa-read="'+a+'">'+(a===v?"Retrouver le verset ":"Lire à partir du verset ")+a+'</button>';
  const carte=(rubrique,titre,blocs,a)=>'<details><summary><small>'+rubrique+'</small>'+esc(titre)+'</summary><ul style="padding-inline-start:1.15em;list-style:disc">'+blocs.map(b=>'<li style="margin-block:.65em">'+b+'</li>').join('')+'</ul>'+lire(a)+'</details>';
- const debut=[esc(idee)];
+ const debut=[esc(self.axeTransitions?.[n]?.[0]||idee)];
  if(contexte){
   const [verset,hadith,texte]=contexte;
   debut.push('<b>Le contexte</b> · '+esc(texte)+'<br><small>'+n+':'+verset+(hadith?' · Al-Bukhârî, hadith '+hadith:'')+'</small>');
@@ -6058,7 +6059,8 @@ function lireParcoursFr(n){
  const intro=carte("L’idée centrale",self.NOMSS[n][0],debut,contexte?.[0]||1);
  const fil=passages.map(([a,b,titre,resume])=>{
   const ici=v>=a&&v<=b;
-  const etape=etapes.length>1?" · Étape "+etapes.filter(x=>x<=a).length+"/"+etapes.length:"";
+  const groupe=self.etapesTransitions?.[n]?.find(r=>a>=r[0]&&a<=r[1]);
+  const etape=groupe? " · "+esc(groupe[2]):etapes.length>1?" · Étape "+etapes.filter(x=>x<=a).length+"/"+etapes.length:"";
   const rubrique="Fil conducteur"+etape+" · "+plage(a,b)+(ici?" · Ta lecture au verset "+v:"");
   const blocs=explications(n,a,resume).map(esc);
   const paire=syntheses[n];
@@ -6069,7 +6071,7 @@ function lireParcoursFr(n){
    const cadre=n===6&&!j?'Ibrahim explique à son peuple pourquoi il adore le Créateur des astres.':paire.ctx[j/3];
    blocs.push(esc(cadre)+'<br>'+arabe(ar)+'<br><b>'+esc(sens)+'</b> (v. '+ref+')');
   }
-  return carte(rubrique,titre,blocs,ici?v:a);
+  return carte(rubrique,self.transitionsLecture?.[n]?.[a]?.[2]||titre,blocs,ici?v:a);
  }).join("");
  const lexique=carte("Mots-clés","Trois mots pour comprendre",mots.map(([a,m,r,s])=>{
   const i=s.indexOf(",");
@@ -6083,6 +6085,19 @@ self.filSourate = function(n){
  if(document.documentElement.dataset.langue!=="ar" && parcoursFr[n]) return lireParcoursFr(n);
  const ar=document.documentElement.dataset.langue==="ar";
  const tr=(fr,arabic)=>ar?arabic:fr;
+ // Les mêmes cartes et les mêmes bornes qu'en français et dans le lecteur.
+ if(ar&&self.transitionsLecture?.[n]&&self.etapesTransitions?.[n]){
+  const pos=Number(lecture.verset?.(n))||0, lignes=Object.entries(self.transitionsLecture[n]);
+  const etapes=self.etapesTransitions[n];
+  const blocs=lignes.map(([debut,r],i)=>{
+   const a=Number(debut),b=r[4],ici=pos>=a&&pos<=b,cible=ici?pos:a;
+   const etape=etapes.find(e=>a>=e[0]&&a<=e[1]);
+   const plage=a===b?"الآية "+a:"الآيات <bdi>"+a+"–"+b+"</bdi>";
+   const repere=ici?" · موضع قراءتك في الآية "+pos:"";
+   return '<details'+(ici||(!pos&&i===0)||lignes.length===1?' open':'')+'><summary><small>'+esc(etape?.[3]||'')+' · '+plage+repere+'</small>'+esc(r[3])+'</summary><p>'+esc(r[1])+'</p><button type="button" class="fa-review" data-fa-read="'+cible+'">'+(ici?'العودة إلى الآية ':'اقرأ من الآية ')+cible+'</button></details>';
+  }).join("");
+  return '<div dir="rtl" lang="ar"><strong>الخيط الناظم للسورة</strong><p>'+esc(self.axeTransitions[n][1])+'</p>'+blocs+(syntheses[n]?introductionFil(n,true):'')+'</div>';
+ }
  const etapes=filsConducteurs[n];
  const fin=n===1?7:fiches[n][1].at(-1)[1];
  const pos=Number(lecture.verset?.(n));

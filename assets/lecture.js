@@ -1704,7 +1704,7 @@
   `;
   document.head.append(styleGuide);
   // Catalogue partagé : consultable même si les transitions intercalées sont désactivées.
-  const sourceTransitions=new URL("transitions.js?v=baqara-fil1",document.currentScript.src).href;
+  const sourceTransitions=new URL("transitions.js?v=fil-or2",document.currentScript.src).href;
   let chargementTransitions=null;
   lecture.chargerTransitions=()=>{
     if(self.transitionsLecture)return Promise.resolve(self.transitionsLecture);
@@ -1795,7 +1795,7 @@
       numero.textContent=libelle("Partie ","المقطع ")+(i+1)+" / "+source.length;
       reference.textContent=ref(a,b);barre.style.width=(100*(i+1)/source.length)+"%";
       contenu.replaceChildren();zone.scrollTop=0;
-      const fil=S===2?self.etapesTransitionsBaqara?.find(r=>a>=r[0]&&a<=r[1])?.[2+lang]:null;
+      const fil=(self.etapesTransitions?.[S]||self.etapesTransitionsBaqara?.filter(()=>Number(S)===2))?.find(r=>a>=r[0]&&a<=r[1])?.[2+lang];
       if(fil)ajouter(contenu,"small",fil,"gt-etape");
       else if(i>0&&donnees){
         const [pa,pb]=source[i-1],rappel=ajouter(contenu,"aside",null,"gt-rappel");

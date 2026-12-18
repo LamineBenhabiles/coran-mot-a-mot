@@ -127,7 +127,7 @@
     const precedent=Object.entries(lignes).find(([,r])=>r[4]===Number(v)-1);
     const lang=liensAr?1:0;
     const p=precedent?.[1];
-    const fil=Number(S)===2?self.etapesTransitionsBaqara?.find(r=>Number(v)>=r[0]&&Number(v)<=r[1])?.[2+lang]:null;
+    const fil=(self.etapesTransitions?.[S]||self.etapesTransitionsBaqara?.filter(()=>Number(S)===2))?.find(r=>Number(v)>=r[0]&&Number(v)<=r[1])?.[2+lang];
     const d=typeof D!=="undefined" && D.find(r=>r.n===a[7]);
     const repere=d&&a[7]>=Number(v)&&a[7]<=a[4]&&Array.isArray(d.w)?
       {v:d.n,texte:liensAr?d.w.map(w=>w.a).join(" "):d.fr}:null;
@@ -157,7 +157,7 @@
     const ar=liensAr, tr=(fr,ara)=>ar?ara:fr;
     const el=document.createElement("section");
     el.id="transition-lecture";
-    if(lien.fil)el.classList.add("fil-baqara");
+    if(lien.fil)el.classList.add("fil-or");
     el.dir=ar?"rtl":"ltr";
     el.lang=ar?"ar":"fr";
     el.setAttribute("aria-live","polite");
@@ -178,9 +178,9 @@
      #transition-lecture .vues-transition:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
      #transition-lecture .vue-transition{flex:none;text-align:center;max-width:38rem;width:100%;margin:auto}
      #transition-lecture .vue-transition[hidden]{display:none!important}
-     #transition-lecture.fil-baqara .vue-transition{text-align:start;max-width:35rem}
-     #transition-lecture.fil-baqara .vue-transition p{font-size:calc(clamp(1.0625rem,2.4vh,1.3125rem) * var(--echelle-transition,1));line-height:1.55}
-     #transition-lecture.fil-baqara[lang=ar] .vue-transition p{font-size:calc(clamp(1.375rem,3vh,1.75rem) * var(--echelle-transition,1));line-height:1.7}
+     #transition-lecture.fil-or .vue-transition{text-align:start;max-width:35rem}
+     #transition-lecture.fil-or .vue-transition p{font-size:calc(clamp(1.0625rem,2.4vh,1.3125rem) * var(--echelle-transition,1));line-height:1.55}
+     #transition-lecture.fil-or[lang=ar] .vue-transition p{font-size:calc(clamp(1.375rem,3vh,1.75rem) * var(--echelle-transition,1));line-height:1.7}
      #transition-lecture .vue-transition small{display:block;color:var(--red);font-weight:600;font-size:.85rem;letter-spacing:.01em;margin-bottom:8px}
      #transition-lecture .vue-transition .ref-avant{display:block;color:var(--mut);font-size:.8rem;margin:0 0 16px}
      #transition-lecture .vue-transition h2{font-size:calc(clamp(1.4375rem,5.8vw,2rem) * var(--echelle-transition,1));line-height:1.3;margin:0 0 12px;font-weight:650;color:var(--ink)}
@@ -235,7 +235,7 @@
     }
     const refAvant=lien.avantTitre?S+":"+lien.debutAvant+(Number(lien.debutAvant)===lien.finAvant?"":"–"+lien.finAvant):"";
     if(lien.fil){
-      // Pilote Al-Baqara : un seul mouvement de lecture, une liaison narrative.
+      // Fil d’or : un seul mouvement de lecture, une liaison narrative.
       rubrique("",lien.fil,lien.titre,lien.resume,null,{sansOnglet:true});
       onglets.remove();
     }else{
