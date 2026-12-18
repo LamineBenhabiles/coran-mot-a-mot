@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.2 · décembre 2026
+Version 2.3 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -127,10 +127,10 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 
 ### Connecteurs et particules de liaison
 
-- Le bleu doux `--c-connecteur` indique un repère grammatical (enchaînement, temporalité, opposition, exception, alternative, condition, affirmation, attente). La couleur est désactivée par le réglage commun « Couleurs » ; conserver les couleurs sémantiques préexistantes et les signes de lecture. Ne modifier ni la taille ni le texte, ni la disposition des mots. Ne jamais couper le mot graphique arabe pour isoler un préfixe ou un pronom suffixé.
+- Le bleu doux `--c-connecteur` indique un repère grammatical (enchaînement, temporalité, opposition, exception, alternative, condition, affirmation, attente). La couleur est désactivée par le réglage commun « Couleurs » ; conserver les couleurs sémantiques préexistantes et les signes de lecture. Ne modifier ni la taille ni le texte, ni la disposition des mots. Ne jamais couper une liaison calligraphique arabe. Pour وَ, lettre non liante avec la suivante, colorer uniquement le premier graphème vocalisé. Pour فَ, lettre liante, conserver le mot entier et utiliser un soulignement bleu pointillé discret. Ne pas marquer une coordination ordinaire ; sa fonction reste consultable dans la fiche.
 - Sélection prudente, non exhaustive : analyse lexicale du dépôt (translittération vocalisée, absence de racine, gloses et annotations grammaticales). Ne pas colorer tous les mots commençant par و ou ف ; pour إنْ exiger l'annotation شرطية et la glose conditionnelle ; pour إذا prendre les annotations temporelles et les contextes confirmés, sans assimiler la فجائية à une condition. Pour لو exclure les emplois non conditionnels signalés ; distinguer إلا de وإلا. Les fonctions restent des aides grammaticales et non des interprétations. Références grammaticales : [Quranic Arabic Corpus — inna](https://corpus.quran.com/documentation/particleinna.jsp), [conditions](https://corpus.quran.com/documentation/condition.jsp), [fa](https://corpus.quran.com/documentation/particlefa.jsp).
 - La fonction est lisible dans le tiroir habituel du mot, en français et en arabe, avec lien vers le groupe d'apprentissage. Dans un lecteur intégré, pas de lien qui sortirait du parcours. Aucun bouton permanent supplémentaire.
-- Quatre familles grammaticales dans Apprendre → Familles ; 12 formes exactes, cinq références distinctes contrôlées chacune. Ces groupes sont fonctionnels, non des champs de synonymes. Pas de lien de racine fictif ; la révision et sa progression restent séparées des racines. La sélection peut être enrichie après vérification des emplois.
+- Six familles grammaticales dans Apprendre → Familles : les quatre familles existantes (12 formes exactes, cinq références distinctes chacune) et deux familles وَ / فَ (huit fonctions, 38 occurrences vérifiées, dont 31 repères visuels et sept coordinations sans repère). Les emplois du préfixe sont identifiés par sourate, verset, position et forme arabe/translittération exactes, à partir de la morphologie du [Quranic Arabic Corpus](https://corpus.quran.com/). Les exemples en contexte n'impliquent pas une classification exhaustive. Ces groupes sont fonctionnels, non des champs de synonymes. Pas de lien de racine fictif ; la révision et sa progression restent séparées des racines. La sélection peut être enrichie après vérification des emplois.
 - Contrôle : scanner les 114 sourates ; vérifier les cas négatifs et positifs, les références et l'absence de modification du corpus. Ajouter uniquement des règles dont les conditions sont documentées.
 
 ## 9. Contrôle avant publication
