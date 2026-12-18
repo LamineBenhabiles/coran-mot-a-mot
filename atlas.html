@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atlas coranique · Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/couleurs.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icons/icon-192.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script src="assets/juz.js"></script><script src="assets/couleurs.js"></script><script src="assets/lecture.js?v=univers2"></script><script src="assets/langue.js"></script>
+<link rel="stylesheet" href="assets/univers.css">
+<style>
+:root{--atlas-accent:var(--or,var(--red));--atlas-lex:light-dark(#28578c,#9ec5f7);--atlas-structure:light-dark(#71518f,#d1b7f4);--atlas-theme:light-dark(#17674e,#81d4b3)}
+main.atlas{max-width:680px;padding-top:12px}main.atlas h1.compact{margin:4px 44px 14px 0} .atlas h1 .arx{font-size:24px}
+.atlas button,.atlas input{font:inherit;color:inherit} .atlas button{cursor:pointer}
+.atlas button:focus-visible,.atlas a:focus-visible,.atlas input:focus-visible{outline:2px solid var(--atlas-accent);outline-offset:3px}
+.atlas [hidden]{display:none!important}
+.atlas .search{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:4px 12px}
+.search svg{width:18px;height:18px;flex:none;color:var(--mut)}.search input{min-width:0;width:100%;border:0;background:none;min-height:44px;outline:none;font-size:16px}
+.search button{background:transparent;border:0;color:var(--mut);min-width:44px;min-height:44px}
+.atlas .results{display:grid;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:8px}
+.atlas .result{background:none;border:0;border-bottom:1px solid var(--line);padding:10px 12px;text-align:start;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.atlas .result:last-child{border-bottom:0}.atlas .result small{color:var(--mut);font-size:12px}
+.atlas .surface{margin-top:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:12px}
+.atlas .toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.atlas .mut{color:var(--mut);font-size:12px;margin:0}
+.atlas .seg{display:flex;border:1px solid var(--line);padding:3px;border-radius:12px;gap:2px}.seg button{min-height:44px;border:0;background:none;border-radius:9px;font-size:13px;padding:5px 12px}.seg button[aria-pressed=true]{background:color-mix(in srgb,var(--atlas-accent) 14%,var(--card));color:var(--atlas-accent);font-weight:600}
+.atlas .outil{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:44px;padding:8px 12px}.outil:disabled{opacity:.4;cursor:default}
+.atlas .graph{position:relative;aspect-ratio:1.06;min-height:270px;max-height:430px;margin:8px auto;width:100%;max-width:470px;isolation:isolate}
+.graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.atlas .node{position:absolute;transform:translate(-50%,-50%);left:var(--x);top:var(--y);width:clamp(60px,19%,84px);aspect-ratio:1;border:1px solid var(--rel,var(--atlas-theme));border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px;z-index:1;text-align:center;line-height:1.12;color:var(--ink)}
+.node strong{font-size:clamp(12px,3.3vw,16px);color:var(--rel,var(--atlas-theme));white-space:nowrap;direction:ltr}
+.node small{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:normal}
+.atlas .node.center{width:clamp(84px,25%,112px);--rel:var(--atlas-accent);background:color-mix(in srgb,var(--atlas-accent) 9%,var(--card));border-width:2px;box-shadow:0 0 0 7px color-mix(in srgb,var(--atlas-accent) 7%,transparent)}
+.node.center strong{font-size:clamp(18px,5vw,25px)}.node.center small{font-size:13px}
+.node[aria-pressed=true]{border-width:2px;background:color-mix(in srgb,var(--rel) 11%,var(--card))}
+.atlas .type-lexical{--rel:var(--atlas-lex)}.atlas .type-structure{--rel:var(--atlas-structure)}.atlas .type-theme{--rel:var(--atlas-theme)}
+.atlas .legend{display:flex;justify-content:center;gap:8px 14px;flex-wrap:wrap;margin:4px 0;font-size:11px;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--rel)}
+.atlas .listview{display:grid;margin:8px 0}
+.listview button{display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;padding:10px 4px}
+.listview button[aria-pressed=true]{background:color-mix(in srgb,var(--rel,var(--atlas-accent)) 10%,var(--card))}
+.listview .ref,.atlas .ref{color:var(--rel,var(--atlas-accent));font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.listview .desc{flex:1;min-width:0}.listview small{display:block;color:var(--mut);font-size:11px}
+.atlas .page-controls{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px}
+.atlas .detail{margin-top:12px;padding:14px 12px;border:1px solid var(--line);background:var(--card);border-radius:18px;overflow-wrap:anywhere}
+.detail h2{margin:0 0 4px;font-size:18px;line-height:1.35}.detail .meta{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px;font-size:12px;color:var(--mut)}
+.detail .arabic{font:400 clamp(28px,8vw,36px)/1.9 "Amiri Quran",Amiri,serif;text-align:center;direction:rtl;margin:10px 0;color:var(--ink)}
+.detail .trad{font-size:14px;line-height:1.55;margin:4px 0 12px;color:var(--mut)}
+.detail .relation{border-top:1px solid var(--line);padding:12px 0 6px}.relation h3{margin:0 0 6px;font-size:14px;color:var(--rel)}.relation p{font-size:14px;margin:5px 0}.relation a{font-size:12px;text-decoration:underline;color:var(--mut);display:inline-flex;align-items:center;min-height:44px}
+.detail .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:115px}.actions .prime{background:var(--atlas-accent);color:var(--bg);border:0;font-weight:600}
+.atlas .trail{display:flex;gap:5px;align-items:center;color:var(--mut);font-size:12px;flex-wrap:wrap;margin-top:12px}
+.atlas .trail button{min-height:44px;border:0;background:none;color:var(--atlas-accent);font-weight:600;padding:4px 6px}
+.atlas .empty{text-align:center;color:var(--mut);font-size:14px;padding:8px}.atlas .status{font-size:13px;color:var(--mut);margin:12px 0}
+@media(max-width:340px){main.atlas{padding-inline:10px}.atlas .surface{padding:8px}.graph{min-height:265px}.node small{font-size:9px}.seg button{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){.atlas *{scroll-behavior:auto!important}}
+</style></head><body>
+<main class="univers atlas">
+<a class="back" href="explorer.html">‹ Explorer</a>
+<h1 class="compact"><b class="frx">Atlas coranique</b><span class="arx" lang="ar">أطلس القرآن</span></h1>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="atlas-search" type="search" autocomplete="off" placeholder="Verset (3:113) ou thème" aria-label="Rechercher un verset ou un thème"></div>
+<div id="atlas-results" class="results" hidden aria-label="Résultats de recherche"></div>
+<p id="atlas-status" class="status" role="status">Chargement des connexions…</p>
+<div id="atlas-work" hidden>
+<section class="surface" aria-label="Connexions du verset">
+<div class="toolbar"><p class="mut" id="atlas-count"></p><div class="seg" role="group" aria-label="Présentation"><button id="atlas-network" type="button" aria-pressed="true">Réseau</button><button id="atlas-list" type="button" aria-pressed="false">Liste</button></div></div>
+<div id="atlas-graph" class="graph" aria-label="Réseau des versets"></div>
+<div id="atlas-items" class="listview" hidden></div>
+<div id="atlas-legend" class="legend"></div>
+<p id="atlas-empty" class="empty" hidden></p>
+<div id="atlas-pagination" class="page-controls" hidden><button class="outil" id="atlas-prev" type="button">‹</button><span class="mut" id="atlas-page"></span><button class="outil" id="atlas-next" type="button">›</button></div>
+</section>
+<div id="atlas-trail" class="trail"></div>
+<section id="atlas-detail" class="detail" aria-label="Verset sélectionné"></section>
+<p class="mut" id="atlas-note" style="margin:12px 2px">Liens éditoriaux vérifiés, non exhaustifs. Un rapprochement ne signifie pas une équivalence entre les versets.</p>
+</div></main>
+<script src="sourates.js"></script><script src="assets/carte-cadre.js"></script><script src="assets/atlas.js"></script></body></html>
