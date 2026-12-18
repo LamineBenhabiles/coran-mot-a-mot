@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.5 · décembre 2026
+Version 2.6 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -107,15 +107,16 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 ### Échos coraniques
 
 - Les rapprochements sont des aides éditoriales, non un tafsir ni une équivalence entre versets : une relation précise, une référence inclusive et un angle distinct par passage, dans les deux langues.
-- Les échos sont intégrés au tiroir des repères et à la lampe existante ; par défaut repliés si une explication est présente. Une famille à la fois, trois destinations visibles puis extension volontaire. Aucun bouton permanent de plus.
+- Les échos sont intégrés au tiroir des repères et à la lampe existante ; par défaut repliés si une explication est présente. Une famille à la fois, trois destinations visibles puis extension volontaire. L'accès direct au réseau utilise uniquement le bouton Atlas décrit ci-dessous.
 - Le passage associé est consulté dans la carte commune en plein écran, sans changer la position de lecture ni les versets vus. Le retour ferme ce parcours, retrouve le tiroir et remet le focus sur le lien. Éviter les parcours imbriqués.
 - Vérifier les références et les relations, ne pas forcer un rapprochement sur chaque verset. Ne jamais modifier le texte, la traduction ou le découpage pour les échos.
 
 ### Atlas coranique
 
-- Destination principale : Explorer → Atlas coranique. Lien contextuel dans le tiroir Échos, jamais un bouton permanent supplémentaire dans le lecteur.
+- Destination principale : Explorer → Atlas coranique. Sur chaque carte du lecteur principal, une icône de réseau immédiatement avant l’ampoule ouvre le même tiroir que la fiche d’un mot, centré sur le verset courant (même dans un fragment). Pas de second lien vers l’Atlas dans les Échos. L’icône reste utile sans connexion documentée grâce à la recherche. Ne pas ouvrir de nouveaux niveaux d’Atlas dans les lecteurs intégrés ou les cartes de transition.
 - Réseau centré sur un verset ; au plus cinq connexions visibles simultanément. Sélectionner un nœud révèle son angle et un aperçu du premier verset, puis permet de recentrer ou de consulter le passage complet avec CarteCadre.plein (sans changer la progression personnelle).
 - Afficher les types de liens par texte et couleur ; les anciens échos restent thématiques tant qu'une qualification plus précise n'est pas documentée. Ne pas confondre racines et mots identiques, ni proximité et interprétation certaine. Aucun lien généré automatiquement.
+- Le graphe embarqué réutilise exactement l’Atlas autonome : sans en-tête ni menu dupliqués, il conserve la recherche, le recentrage, les détails, la liste et la pagination. Le lecteur du passage associé s’ouvre au-dessus du tiroir et revient au même graphe, sans compter le passage comme lu. La fermeture native du tiroir retrouve le verset, le fragment et la face d’origine ; aucun geste de carte dans le réseau.
 - Liste accessible équivalente, recherche par thème, sourate ou référence, historique de recentrage distinct du retour contextuel. Le graphe est un contrôle de sélection et non une série de cartes : pas de swipe dédié. Scroll naturel et cibles tactiles de 44 px.
 - Réutiliser exclusivement la ligne JSON `echosCoraniques` de assets/extras.js (source commune au lecteur et à l'Atlas). L'Atlas la lit sans exécuter le code du lecteur ; les textes de versets sont chargés depuis les pages coraniques existantes. Toute nouvelle relation doit être vérifiée dans son contexte et bilingue. L'absence de lien indique seulement une sélection éditoriale non exhaustive.
 - Contrôler les bornes, l'origine de lecture, les états sans connexions, le recentrage, le retour, les thèmes, les deux langues, l'accès clavier et le rendu à 320 px.

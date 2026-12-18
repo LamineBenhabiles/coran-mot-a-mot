@@ -466,9 +466,6 @@
       select.addEventListener("change",()=>afficher(Number(select.value)));corps.append(select);
     }
     corps.append(contenu,status);
-    const atlas=el("a",t("Explorer dans l’Atlas ›","استكشف في الأطلس"),"echos-atlas");
-    atlas.href="../atlas.html?ref="+Number(S)+":"+Number(V);
-    corps.append(atlas);
     function afficher(index){
       const {g,src,autres}=matches[index];contenu.replaceChildren();status.hidden=true;
       if(matches.length===1)contenu.append(el("h3",t(g[0],g[1])));
@@ -665,7 +662,75 @@
   const cssFamilleMot=document.createElement("style");
   cssFamilleMot.textContent="#sheet .famille-mot-lien{display:grid;margin:12px 0;border-top:1px solid var(--line)}#sheet .famille-mot-lien a{display:flex;align-items:center;min-height:44px;color:var(--or,var(--red));font-size:14px;text-decoration:none;padding:8px 0}";
   document.head.append(cssFamilleMot);
+  // Atlas : le même tiroir que la fiche d'un mot, sans modifier le verset ou son fragment.
+  function atlasDisponible(){return !!(S&&V&&!self.CADRE&&self===top&&!self.tesbihLecture&&!self.dialogueRepere&&!passerelle)}
+  function majAtlas(){
+    const b=document.getElementById("atlas-verset");if(!b)return;
+    b.hidden=!atlasDisponible();
+    b.title=texteRepere("Atlas coranique","أطلس القرآن");
+    b.setAttribute("aria-label",b.title);
+  }
+  function fermerAtlas(retour=false){
+    const d=document.getElementById("atlas-tiroir");if(!d)return;
+    document.getElementById("sheet")?.classList.remove("open");
+    document.getElementById("scrim")?.classList.remove("open");
+    d.remove();
+    const b=document.getElementById("atlas-verset");
+    if(b){b.setAttribute("aria-expanded","false");if(retour&&!b.hidden)b.focus({preventScroll:true})}
+  }
+  function ouvrirAtlas(){
+    const b=document.getElementById("atlas-verset"),sb=document.getElementById("sb"),sh=document.getElementById("sheet"),sc=document.getElementById("scrim");
+    if(!atlasDisponible()||!b||!sb||!sh||!sc)return;
+    if(sh.classList.contains("open")&&sb.querySelector("#atlas-tiroir")){fermerAtlas(true);return}
+    const d=document.createElement("section");d.id="atlas-tiroir";d.dataset.sansSwipe="";
+    d.setAttribute("aria-labelledby","atlas-tiroir-titre");
+    const h=document.createElement("h2");h.id="atlas-tiroir-titre";h.textContent=b.title;
+    const f=document.createElement("iframe");f.id="atlas-tiroir-vue";f.title=b.title;
+    const url=new URL("atlas.html",racineEchos);url.searchParams.set("ref",S+":"+V);url.searchParams.set("embed","1");
+    f.src=url.href;d.append(h,f);sb.replaceChildren(d);
+    sh.classList.add("open");sc.classList.add("open");sh.scrollTop=0;
+    b.setAttribute("aria-expanded","true");
+    document.getElementById("sx")?.focus({preventScroll:true});
+  }
+  // Seul l'Atlas ouvert dans le tiroir courant peut demander le lecteur associé.
+  self.atlasFermerDepuisTiroir=source=>{
+    const f=document.querySelector("#sheet.open #atlas-tiroir-vue");
+    if(f&&source===f.contentWindow)fermerAtlas(true);
+  };
+  self.atlasLireDepuisTiroir=async(source,n,apres)=>{
+    const f=document.querySelector("#sheet.open #atlas-tiroir-vue"),origineS=S,origineV=V;
+    if(!f||source!==f.contentWindow||!n||!Number.isInteger(n.s)||!Number.isInteger(n.v)||!Number.isInteger(n.end)||n.v<1||n.end<n.v)throw Error("Atlas");
+    await chargerCadreEchos();
+    if(!f.isConnected||!f.closest("#sheet.open")||S!==origineS||V!==origineV)return;
+    const m=SOURATES.find(x=>x.n===n.s);if(!m||n.end>m.versets)throw Error("Référence");
+    self.lecture?.stop?.();
+    CarteCadre.plein({items:Array.from({length:n.end-n.v+1},(_,i)=>({s:n.s,v:n.v+i})),query:"&atlas=1",libelle:texteRepere("Atlas · ","الأطلس · ")+n.s+":"+n.v+(n.end>n.v?"–"+n.end:""),apres:()=>{if(f.isConnected){f.focus({preventScroll:true});apres?.()}}});
+  };
+  const cssAtlasTiroir=document.createElement("style");
+  cssAtlasTiroir.textContent=`
+    #page #atlas-verset{position:absolute;bottom:12px;left:62px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--or,var(--red));display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation}
+    #page #atlas-verset[hidden],#page.avec-lien #atlas-verset{display:none!important}
+    #page #atlas-verset svg{pointer-events:none}
+    @media(max-width:400px){
+      #page:has(#atlas-verset:not([hidden])){--pas-action:calc((100% - 12px) / 7)}
+      #page:has(#atlas-verset:not([hidden])) :is(#retourner-verset,#repeter-sourate,#atlas-verset,#lampe,#auto-lecture,#son,#partage,#coeur){width:min(42px,calc(var(--pas-action) - 4px));height:auto;aspect-ratio:1;bottom:12px}
+      #page:has(#atlas-verset:not([hidden])) :is(#retourner-verset,#repeter-sourate){left:8px}
+      #page:has(#atlas-verset:not([hidden])) #atlas-verset{left:calc(8px + var(--pas-action))}
+      #page:has(#atlas-verset:not([hidden])) #lampe{left:calc(8px + 2 * var(--pas-action))}
+      #page:has(#atlas-verset:not([hidden])) #coeur{right:8px}
+      #page:has(#atlas-verset:not([hidden])) #partage{right:calc(8px + var(--pas-action))}
+      #page:has(#atlas-verset:not([hidden])) #son{right:calc(8px + 2 * var(--pas-action))}
+      #page:has(#atlas-verset:not([hidden])) #auto-lecture{right:calc(8px + 3 * var(--pas-action))}
+    }
+    #sheet:has(#atlas-tiroir){padding-inline:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom));overflow:hidden}
+    #atlas-tiroir{touch-action:pan-y}
+    #atlas-tiroir-titre{text-align:center;margin:0 44px 10px;font-size:18px;line-height:1.5;color:var(--ink)}
+    #atlas-tiroir-vue{display:block;border:0;width:100%;height:min(660px,max(120px,calc(82vh - 96px)));height:min(660px,max(120px,calc(82dvh - 96px)));background:var(--card);border-radius:12px}
+    @media(max-height:430px){#atlas-tiroir-vue{height:calc(82vh - 90px);height:calc(82dvh - 90px)}}
+  `;
+  document.head.append(cssAtlasTiroir);
   function majLampe() {
+    majAtlas();
     var b = document.getElementById("lampe"); if (!b) return;
     const perspective=!!(S&&self.PERSPECTIVE&&self.PERSPECTIVE[S+":"+V]);
     const echos=!!(S&&echosPour(S,V,passageEtiquette()).length);
@@ -1092,7 +1157,7 @@
   document.head.append(repereCss);
   var vu0 = self.lecture && lecture.vu;
   var vuPrec = "";
-  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; if(nouv)fermerRepere(false); vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { if(passerelle)retirerLien(); sajda(); rahman(); if(!ouvertureVue) programmerEntree(); } };
+  if (vu0) lecture.vu = function (s, v) { var nouv = (s + ":" + v) !== vuPrec; vuPrec = s + ":" + v; S = s; V = v; if(nouv){fermerRepere(false);fermerAtlas(false)} vu0.apply(this, arguments); majCoeur(); majLampe(); ligne(); nom(); basmala(); if (nouv) { if(passerelle)retirerLien(); sajda(); rahman(); if(!ouvertureVue) programmerEntree(); } };
   // verset de prosternation (signe ۩ dans le texte) : écran doré, un toucher le fait disparaître
   // verset qui contient le nom de sa sourate (NOM, généré par outils/nom.py) : fond argenté
   // grille « Aller au verset » : cases argentées pour ces versets
@@ -1562,7 +1627,7 @@
   // toucher n'importe où sur la fiche d'un mot la ferme (sauf liens et boutons)
   document.addEventListener("click", function (e) {
     var sh = e.target.closest && e.target.closest("#sheet");
-    if (!sh || e.target.closest("a,button,summary,input,select,.echos-coraniques,.contrastes-coraniques")) return;
+    if (!sh || e.target.closest("a,button,summary,input,select,.echos-coraniques,.contrastes-coraniques,#atlas-tiroir")) return;
     var x = document.getElementById("sx"); if (x) x.click();
   });
 
@@ -1624,6 +1689,10 @@
     var proxy = { setAttribute: function (k, v) { sn.setAttribute(k, v); sn.innerHTML = String(v) === "true" ? IC.on : IC.off; }, set textContent(x) {} };
     sn.addEventListener("click", function (e) { e.stopPropagation(); if (self.lecture && S) lecture.ecouter(S, V, proxy); });
     c.appendChild(sn);
+    const at=document.createElement("button");at.id="atlas-verset";at.type="button";at.hidden=true;at.dataset.sansSwipe="";
+    at.setAttribute("aria-haspopup","dialog");at.setAttribute("aria-controls","sheet");at.setAttribute("aria-expanded","false");
+    at.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12 5 5m7 7 7-7m-7 7-7 7m7-7 7 7"/><circle cx="12" cy="12" r="3" fill="var(--card)"/><circle cx="5" cy="5" r="2.5" fill="var(--card)"/><circle cx="19" cy="5" r="2.5" fill="var(--card)"/><circle cx="5" cy="19" r="2.5" fill="var(--card)"/><circle cx="19" cy="19" r="2.5" fill="var(--card)"/></svg>';
+    at.addEventListener("click",e=>{e.stopPropagation();ouvrirAtlas()});c.appendChild(at);
     var lp = document.createElement("button"); lp.id = "lampe"; lp.type = "button"; lp.hidden = true; lp.title = "Perspective du verset"; lp.setAttribute("aria-label", "Perspective du verset");
     lp.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
     lp.addEventListener("click", function (e) { e.stopPropagation(); ouvrirPerspective(); });
@@ -1640,7 +1709,7 @@
       if(!lg.contains(e.target))afficherInfos(false);
     },true);
     document.addEventListener("keydown",e=>{
-      if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&document.querySelector("#sheet.open #repere-detail")){e.preventDefault();e.stopImmediatePropagation();return;}
+      if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&document.querySelector("#sheet.open :is(#repere-detail,#atlas-tiroir)")){e.preventDefault();e.stopImmediatePropagation();return;}
       if(e.key==="Escape" && lg.querySelector("#infos-verset:not([hidden])")){
         afficherInfos(false);
         lg.querySelector(".vs").focus();
@@ -1667,16 +1736,18 @@
     // Si aucun arrêt admissible ne permet de tenir sur une carte, le texte défile.
     var arE = document.getElementById("ar");
     var vn = document.getElementById("vn"); if (vn && self.MutationObserver) new MutationObserver(ligne).observe(vn, { childList: true, characterData: true, subtree: true });
-    for(const id of ["prev","next","go"])document.getElementById(id)?.addEventListener("click",()=>fermerRepere(false),true);
+    for(const id of ["prev","next","go"])document.getElementById(id)?.addEventListener("click",()=>{fermerRepere(false);fermerAtlas(false)},true);
+    document.addEventListener("transition-lecture-change",()=>{if(passerelle)fermerAtlas(false);majAtlas()});
     const faceRepere=document.getElementById('flip');
     if(faceRepere){
       let langueFace=faceRepere.classList.contains("inv");
-      new MutationObserver(()=>{const inv=faceRepere.classList.contains("inv");if(inv!==langueFace){langueFace=inv;fermerRepere(false)}}).observe(faceRepere,{attributes:true,attributeFilter:['class']});
+      new MutationObserver(()=>{const inv=faceRepere.classList.contains("inv");if(inv!==langueFace){langueFace=inv;fermerRepere(false);fermerAtlas(false)}}).observe(faceRepere,{attributes:true,attributeFilter:['class']});
     }
     // Les fermetures natives (croix, fond, Échap, geste du tiroir) synchronisent le repère.
     const tiroirRepere=document.getElementById("sheet");
     if(tiroirRepere)new MutationObserver(()=>{
       if(tiroirRepere.classList.contains("open"))return;
+      if(tiroirRepere.querySelector("#atlas-tiroir"))fermerAtlas(true);
       const detail=tiroirRepere.querySelector("#repere-detail");
       if(!detail)return;
       detail.remove();

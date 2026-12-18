@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Atlas coranique · Coran mot à mot</title>
+<script>if(window!==top&&new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("atlas-embarque");</script>
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/couleurs.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icons/icon-192.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <script src="assets/juz.js"></script><script src="assets/couleurs.js"></script><script src="assets/lecture.js?v=univers2"></script><script src="assets/langue.js"></script>
 <link rel="stylesheet" href="assets/univers.css">
@@ -48,6 +49,12 @@ main.atlas{max-width:680px;padding-top:12px}main.atlas h1.compact{margin:4px 44p
 .atlas .trail button{min-height:44px;border:0;background:none;color:var(--atlas-accent);font-weight:600;padding:4px 6px}
 .atlas .empty{text-align:center;color:var(--mut);font-size:14px;padding:8px}.atlas .status{font-size:13px;color:var(--mut);margin:12px 0}
 @media(max-width:340px){main.atlas{padding-inline:10px}.atlas .surface{padding:8px}.graph{min-height:265px}.node small{font-size:9px}.seg button{padding:5px 8px}}
+html.atlas-embarque body{background:var(--card);padding:0!important}
+html.atlas-embarque main.atlas{margin:0 auto;padding:2px 3px 14px;max-width:680px}
+html.atlas-embarque main.atlas>.back,html.atlas-embarque main.atlas>h1,html.atlas-embarque #bouton-retour{display:none!important}
+html.atlas-embarque .atlas .surface{margin-top:10px;padding:8px}
+html.atlas-embarque .atlas .graph{min-height:260px}
+html.atlas-embarque .atlas .detail{margin-top:10px}
 @media(prefers-reduced-motion:reduce){.atlas *{scroll-behavior:auto!important}}
 </style></head><body>
 <main class="univers atlas">
