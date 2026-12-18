@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 3.1 · 18 décembre 2026
+Version 3.2 · 18 décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -34,7 +34,7 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 
 - Le menu principal est commun à toutes les pages via assets/lecture.js. Le registre `CoranUI.routes` est la source unique des destinations, intitulés français/arabe, univers actifs et parents de retour. Ne pas réintroduire de second menu complet, ni les anciens `nav.onglets` dans les pages.
 - Un contenu a une destination principale ; les autres rubriques peuvent y renvoyer, sans le dupliquer.
-- Accueil = lecture : pas d’empilement de raccourcis éditoriaux.
+- Accueil = lecture : pas d’empilement de raccourcis éditoriaux. L’action de reprise ou de début de lecture précède les indicateurs personnels. Ceux-ci restent consultables sans concurrencer le catalogue des sourates ; l’ordre Sourates → Catégories → Ḥizb est maintenu.
 - Deux niveaux de navigation autant que possible. Un seul retour contextuel visible, avec une flèche et le nom de sa destination ; pas de retour redondant sur les pages racines des cinq univers.
 - Revenir à la page ou à la fiche d’origine, avec son ancre et ses paramètres, lorsque le parcours interne est identifié ; préserver son état et sa position autant que possible. En accès direct, revenir au parent explicite de la rubrique, sans dépendre d’un historique externe.
 - Centraliser cette convention dans assets/lecture.js. Précédent / Suivant dans le lecteur désignent uniquement les cartes ou versets ; fermer un panneau reste une action distincte.
@@ -103,7 +103,7 @@ Les valeurs communes sont définies dans `assets/design-system.css`. Ne pas red�
 - Surfaces simples, bordures fines, contraste lisible, hiérarchie typographique claire ; grille de 4/8 px pour les espacements. Préférer des rayons de 12–18 px pour les cartes et panneaux.
 - Les six thèmes existants (Clair, Sombre, Soir, Kenzy, Djohra, Kaaba) restent compatibles. Tester particulièrement Clair et Kaaba.
 - Éviter les images décoratives de personnages coraniques. Pour les icônes, reprendre le style de traits commun existant et une légende accessible.
-- Un titre de page clair, une seule action principale, aucune surenchère visuelle. Les animations servent la compréhension et respectent prefers-reduced-motion.
+- Un titre de page clair, une seule action principale, aucune surenchère visuelle. Hiérarchie par l'espace, la taille et le contraste plutôt que par des encadrements, badges et ombres répétés. Le catalogue privilégie des lignes cliquables avec icône, intitulé, description utile et séparateur, réunies sur une surface par groupe ; la destination principale peut avoir une teinte discrète. Ne pas subdiviser chaque indicateur informatif en une carte ou un bouton. Dans la liste des sourates, distinguer les commandes cliquables (compteur de parties, étoile) des métadonnées sans action (nombre de versets, lieu, signe de prosternation). Préserver l'accès direct aux commandes existantes. Pour les états actifs, employer une teinte et un libellé renforcé plutôt qu'une accumulation d'indicateurs. Les animations servent la compréhension et respectent prefers-reduced-motion.
 
 ## 6. Repères contextuels de lecture
 

@@ -415,16 +415,11 @@
       --surface:linear-gradient(130deg,color-mix(in srgb,var(--red) 5%,var(--card)),var(--card) 75%);
       background:var(--bg)
     }
-    ${racine} body{background:radial-gradient(ellipse 100% 320px at 50% 0,var(--halo),transparent),var(--bg)}
+    ${racine} body{background:var(--bg)}
     ${racine} svg.anneau{color:var(--or)}
     ${racine} #reprise{
       color:#fffaf4;border-color:var(--fond2);overflow:hidden;
-      background:linear-gradient(112deg,var(--fond1),var(--fond2));box-shadow:0 7px 17px -9px var(--fond2)
-    }
-    ${racine} #reprise::before{
-      content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
-      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84' fill='none' stroke='white'%3E%3Cpath d='M0 0H25L42 17L59 0H84V25L67 42L84 59V84H59L42 67L25 84H0V59L17 42L0 25ZM17 17H67V67H17ZM7 42L42 7L77 42L42 77Z'/%3E%3C/svg%3E") right center;
-      mask-image:linear-gradient(90deg,transparent 25%,black 88%);-webkit-mask-image:linear-gradient(90deg,transparent 25%,black 88%)
+      background:var(--fond1);box-shadow:none
     }
     ${racine} #reprise>span{position:relative}
     ${racine} #reprise :is(.action,[lang=ar]){color:var(--lumiere)}
@@ -432,17 +427,17 @@
     ${racine} #reprise .piste{background:#ffffff40}
     ${racine} #reprise .piste i{background:var(--lumiere)}
     ${racine} :is(.part,.s.mk,.s.md,.fv,.cal,.rev-carte,details.so,.vj .in){
-      background:var(--surface);box-shadow:var(--relief)
+      background:var(--surface);box-shadow:none
     }
     ${racine} :is(.s.mk,.s.md){border-color:var(--line)}
     ${racine} .sfav .s.nonlu{box-shadow:none}
     ${racine} :is(.sfav .s.luj,.fv.luj){border-color:var(--or);box-shadow:0 0 12px -5px var(--or);background:var(--hi)}
     ${racine} #vues button[aria-pressed=true],${racine} body>.raccourcis-accueil>:is(a,#raccourci-favoris,#raccourci-noms)[aria-current=page]{
-      color:var(--card);background:var(--red);box-shadow:var(--relief)
+      color:var(--red);background:var(--ui-selected);box-shadow:none
     }
     ${racine} .carte .page{
       background:radial-gradient(ellipse 95% 45% at 50% 0,var(--hi),transparent),var(--card);
-      box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line),var(--relief)
+      box-shadow:none
     }
     ${racine}[data-partie]:not(.sans-couleurs) .carte .page{
       border-color:color-mix(in srgb,var(--pt-b) 60%,var(--red));

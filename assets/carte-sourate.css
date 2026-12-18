@@ -22,3 +22,19 @@
 .s .etf{flex:none}
 .tgi .tg.avance b{direction:ltr;color:var(--ink)}
 .tgi .tg.avance .anneau{width:17px;height:17px}
+
+/* Métadonnées secondaires : texte et repères, seul le compteur est un bouton. */
+.s .tgi .tg:not(.avance):not(.sjt){background:transparent;border:0;padding:0 2px}
+.s .tgi .tg.li svg{width:18px;height:18px}
+.s .tgi .tg.avance{
+ min-height:44px;box-sizing:border-box;padding:0 7px;border:0;
+ background:var(--ui-selected,color-mix(in srgb,var(--red) 8%,var(--card)));border-radius:10px
+}
+.s .tgi .tg.avance:focus-visible,.s .etf:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.s .t>small{margin-top:1px;gap:4px}
+.s .tgi{gap:4px;align-items:center}
+.s .etf{width:44px;height:44px;margin:0 -5px 0 0}
+.s .etf svg{width:23px;height:23px}
+.s .etf.on svg{filter:none}
+[dir=rtl] .s .etf{margin:0 0 0 -5px}
+@media(max-width:350px){.s .tgi{gap:3px}.s .tgi .tg.avance{padding-inline:5px}.s .num{min-width:20px}}
