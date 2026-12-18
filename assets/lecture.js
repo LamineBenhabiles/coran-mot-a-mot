@@ -1604,13 +1604,22 @@
       b.innerHTML = `<b>${r ? r : "✓"}</b>`;
       b.title = `${T.liste[i].fr} · encore ${r} sur ${o} (toucher : +1 · appui long : recommencer)`;
       b.setAttribute("aria-label", b.title);
+      // Réactualiser immédiatement Suivant / Terminer, y compris quand l'objectif change.
+      self.CADRE?.bornes?.();
+      const h = document.querySelector("#fAr .hint");
+      if (h) {
+        const ar = document.documentElement.dataset.langue === "ar", fin = !r && parent.cadreEtat?.()?.dernier;
+        const txt = ar ? (fin ? "إنهاء · ↻ الفرنسية" : r ? "التالي أو السحب = مرة واحدة · ↻ الفرنسية" : "اكتمل الذكر · ↻ الفرنسية")
+                       : (fin ? "Terminer · ↻ Français" : r ? "« Suivant » ou balayage = une fois · ↻ Français" : "Formule terminée · ↻ Français");
+        if (h.textContent !== txt) h.textContent = txt;
+      }
     };
     const annoncer = () => {
       const i = index(), f = T.liste[i], r = reste(i); if (!f) return;
       info(r ? `${f.fr} · ${r} fois` : `${f.fr} · fait ✓`, `${f.ar} · ${arN(r)}`, r ? "« Suivant » (ou balayer) = une fois · le rond = +1 à l’objectif" : "« Suivant » pour la formule suivante");
     };
     let appui, debut = 0, remiseA = 0, suite;
-    const remettre = () => { remiseA = Date.now(); const i = index(); T.zero(i); maj(); document.dispatchEvent(new Event("tesbih-compte")); info("On recommence cette formule", "من جديد", `${T.objectif(i)} fois`); };
+    const remettre = () => { clearTimeout(suite); remiseA = Date.now(); const i = index(); T.zero(i); maj(); document.dispatchEvent(new Event("tesbih-compte")); info("On recommence cette formule", "من جديد", `${T.objectif(i)} fois`); };
     b.addEventListener("pointerdown", () => { if (Date.now() - remiseA < 1000) return; debut = Date.now(); clearTimeout(appui); appui = setTimeout(remettre, 600); });
     for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => clearTimeout(appui));
     b.addEventListener("contextmenu", e => e.preventDefault());
@@ -1621,15 +1630,19 @@
       if (Date.now() - remiseA < 1000) return;
       if (debut && Date.now() - debut >= 500) { debut = 0; remettre(); return; }
       debut = 0;
+      clearTimeout(suite);
       const i = index(), f = T.liste[i], o = Math.min(9999, T.objectif(i) + 1);
       T.objectif(i, o); maj(); document.dispatchEvent(new Event("tesbih-compte"));
       info(`${f.fr} : ${o} fois`, `${f.ar} ${arN(o)} مرة`, `encore ${reste(i)} · appui long pour recommencer`);
     }
     b.onclick = e => { e.stopPropagation(); if (e.pointerType === "touch" || b.dataset.tactile) return; toucher(); };
-    // « Suivant » compte une fois tant qu'il en reste (seulement sur la dernière partie d'un long verset)
+    // « Suivant » (bouton, balayage, clavier ou défilement) compte exactement une fois.
+    // Une formule est indépendante des fragments du verset utilisé comme support.
     addEventListener("click", e => {
-      const t = e.target.closest && e.target.closest("#next");
+      const t = e.target.closest && e.target.closest("#next,#prev,.maison");
       if (!t) return;
+      clearTimeout(suite); // un déplacement manuel annule l'avance différée
+      if (t.id !== "next") return;
       const i = index(), f = T.liste[i];
       if (!f || !reste(i)) return;
       e.preventDefault(); e.stopImmediatePropagation();
@@ -1640,9 +1653,14 @@
       document.dispatchEvent(new Event("tesbih-compte"));
       if (!r) {
         clearTimeout(suite);
-        const dernier = T.ordre ? i === T.ordre[T.ordre.length - 1] : i === T.liste.length - 1;
-        info(dernier ? "Tesbih terminé · بارك الله فيك" : `${f.fr} · ${T.objectif(i)} ✓`, dernier ? "تمّ التسبيح" : `${f.ar} ✓`);
-        suite = setTimeout(() => parent.cadreAller && parent.cadreAller(1), 900);
+        const position = parent.cadreEtat?.()?.index;
+        const dernier = parent.cadreEtat?.()?.dernier ?? (T.ordre ? i === T.ordre[T.ordre.length - 1] : i === T.liste.length - 1);
+        info(dernier ? "Dernière formule terminée · بارك الله فيك" : `${f.fr} · ${T.objectif(i)} ✓`, dernier ? "اكتمل الذكر الأخير" : `${f.ar} ✓`);
+        // Ne jamais fermer la séance par un balayage. Avancer automatiquement seulement
+        // s'il reste une autre formule et si le lecteur n'a pas changé de position.
+        if (!dernier) suite = setTimeout(() => {
+          if (parent.cadreEtat?.()?.index === position && index() === i && !reste(i)) parent.cadreAller?.(1);
+        }, 900);
       }
     }, true);
     // Afficher la formule et sa traduction sans les références du lecteur.
@@ -1662,7 +1680,6 @@
       ar.classList.add("tesbih-ar");
       ar.innerHTML = `<span class="tesbih-f" dir="rtl" lang="ar">${f.ar.split(" ").map(m => `<span class="w">${echap(m)}</span>`).join(" ")}</span>`;
       if (tr) tr.innerHTML = `${echap(f.sens || f.fr)}<i>${echap(f.tr || "")}</i>`;
-      const h = document.querySelector("#fAr .hint"); if (h) h.textContent = "« Suivant » = une fois · ↻ Français";
       const cr = document.querySelector("#fFr .trv > small"); if (cr) cr.hidden = true;
       pose = false;
     }
@@ -1678,6 +1695,7 @@
       // les id restent sur la copie (mise en page « #page … ») ; getElementById trouve toujours la vraie carte, placée avant
       copie.classList.remove("gl-d", "gl-g", "tesbih-monte");
       copie.setAttribute("aria-hidden", "true");
+      copie.inert = true; // la copie animée n'intercepte jamais les gestes de la carte réelle
       copie.classList.add("carte", "tesbih-vol");
       const cs = getComputedStyle(carte);
       Object.assign(copie.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", background: "color-mix(in srgb, var(--card) 78%, var(--or, var(--red)))", opacity: "1", borderRadius: cs.borderRadius, border: cs.border });

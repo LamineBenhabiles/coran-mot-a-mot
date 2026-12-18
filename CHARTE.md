@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 3.2 · 18 décembre 2026
+Version 3.3 · 18 décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -55,6 +55,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Les listes ordinaires, recherches, fiches longues et contenus déroulants conservent leur scroll naturel. Dans une carte dont le contenu est trop long, faire défiler la zone interne jusqu’au bord avant de naviguer, sans agrandir la carte extérieure.
 - Les pincements, gestes diagonaux et gestes dans les contrôles spécialisés ne changent pas de carte.
 - Ne jamais terminer une lecture, valider une attestation, supprimer des données ou effectuer un acte irréversible par un swipe. « Terminer » est une action distincte et explicite.
+- Dans le Tesbih en cartes, une formule est indépendante des fragments du verset servant de support. Dans le sens sélectionné, chaque balayage avant ou appui sur Suivant décompte exactement une répétition tant que l'objectif courant n'est pas atteint, y compris sur la dernière formule ou si une seule formule est sélectionnée. À zéro, passer à la formule suivante si elle existe sans saut ni double avance ; sur la dernière, afficher Terminer, qui ferme la séance uniquement sur action explicite. Le bouton Précédent navigue entre les formules sans modifier les comptes. Une copie animée de carte ne reçoit aucun geste. Les objectifs et les comptes existants sont conservés.
 - Exception : le déplacement des perles du chapelet représente une interaction de comptage, pas une navigation entre cartes ; il conserve son geste propre et le choix de direction. Les gestes de fermeture des panneaux restent également propres à ces panneaux.
 
 ## 4. Contrôles et accessibilité
@@ -240,6 +241,7 @@ Consigner les contrôles réellement réalisés, leurs résultats et les limites
 - [ ] Le même geste change une seule carte dans les deux modes, y compris sur les longues sourates et chaque fragment.
 - [ ] Toucher un mot, retourner la carte, écouter, partager, ajouter aux favoris et terminer fonctionnent toujours.
 - [ ] Les listes et panneaux longs défilent normalement, les gestes de comptage du chapelet restent indépendants.
+- [ ] Tesbih en cartes : vérifier une formule unique, la première, une intermédiaire et la dernière (objectif restant non nul et nul), les rappels longs, le retour précédent, les deux sens de balayage, un appui rapide après la dernière répétition d'une formule et le bouton Terminer. Une action = une répétition, aucun saut, aucune fermeture automatique de la séance.
 - [ ] Les commandes accessibles au clavier, l’état désactivé, les thèmes, le français et l’arabe sont cohérents.
 - [ ] La barre principale n’a pas été dupliquée et les boutons secondaires ne surchargent pas l’écran.
 - [ ] Tester le retour depuis une fiche, un parcours, un verset et un lien direct : une seule commande, destination annoncée, origine exacte si connue et parent logique sinon.
