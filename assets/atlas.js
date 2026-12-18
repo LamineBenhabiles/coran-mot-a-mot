@@ -2,7 +2,7 @@
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id), ar=document.documentElement.dataset.langue==="ar", frOnly=document.documentElement.dataset.langue==="fr", t=(fr,aa)=>ar?aa:fr;
-const typeLabels={expression:["Expression","تعبير"],lexical:["Lexical","لفظي"],structure:["Structurel","بنيوي"],theme:["Thématique","موضوعي"]}, priority={expression:0,lexical:1,structure:2,theme:3};
+const typeLabels={expression:["Expression","تعبير"],rectification:["Rectification","تصحيح"],lexical:["Lexical","لفظي"],structure:["Structurel","بنيوي"],theme:["Thématique","موضوعي"]}, priority={expression:0,rectification:1,lexical:2,structure:3,theme:4};
 const status=$("atlas-status"), work=$("atlas-work"), search=$("atlas-search"), results=$("atlas-results"), graph=$("atlas-graph"), list=$("atlas-items"), detail=$("atlas-detail");
 const meta=new Map(SOURATES.map(s=>[s.n,s])), valid=(s,v)=>Number.isInteger(s)&&Number.isInteger(v)&&v>=1&&v<=(meta.get(s)?.versets||0);
 const key=(s,v)=>s+":"+v, ref=(s,a,b=a)=>key(s,a)+(b>a?"–"+b:""), title=s=>t(meta.get(s)?.fr||String(s),meta.get(s)?.ar||String(s));
@@ -14,7 +14,7 @@ const parseRef=q=>{const m=String(q||"").trim().match(/^(\d{1,3})\s*[:.\-]\s*(\d
 const digits=x=>String(x).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c));
 const params=new URLSearchParams(location.search), embedded=window!==top&&params.get("embed")==="1";
 const requested=parseRef(digits(params.get("ref")));
-let groups=[],byVerse=new Map(),center=requested||{s:3,v:113,end:113},trail=[],selected=null,page=0,mode="network",epoch=0,connections=[],expressionId=requested?params.get("expression"):null,catalog=false;
+let groups=[],byVerse=new Map(),center=requested||{s:3,v:113,end:113},trail=[],selected=null,page=0,mode="network",epoch=0,connections=[],expressionId=requested?(params.get("family")||params.get("expression")):null,catalog=false;
 const saved=embedded?null:lecture.reprisePage?.atlas;
 if(!requested&&saved&&valid(saved.center?.s,saved.center?.v)){center={s:saved.center.s,v:saved.center.v,end:valid(saved.center.s,saved.center.end)&&saved.center.end>=saved.center.v?saved.center.end:saved.center.v};trail=Array.isArray(saved.trail)?saved.trail.filter(x=>valid(x.s,x.v)&&valid(x.s,x.end)&&x.end>=x.v).slice(-40):[];mode=saved.mode==="list"?"list":"network";page=Math.max(0,Number(saved.page)||0);selected=saved.selected||null;expressionId=typeof saved.expressionId==="string"?saved.expressionId:null}
 if(!embedded)lecture.memoriserPage?.(()=>({atlas:{center,trail,mode,page,selected,expressionId}}));
@@ -33,23 +33,26 @@ function indexer(){
 }
 const type=g=>Object.hasOwn(typeLabels,g[5])?g[5]:"theme";
 const isExpression=g=>type(g)==="expression"&&typeof g[7]?.id==="string"&&g[4].every(r=>typeof r[5]==="string");
+const isRectification=g=>type(g)==="rectification"&&g[7]?.kind==="rectification"&&g[4].every(r=>r[6]?.titre&&r[6]?.erreur&&r[6]?.attitude);
+const isFiltrable=g=>isExpression(g)||isRectification(g);
 const expr=g=>g[7], exprLabel=g=>expr(g).kind==="same"?t("Mêmes mots","الألفاظ نفسها"):t("Variantes proches","صيغ متقاربة");
 const occurrence=(g,c)=>g[4].find(r=>r[0]===c.s&&r[1]<=c.v&&r[2]>=c.v);
-const activeExpression=()=>groups.find(g=>isExpression(g)&&expr(g).id===expressionId);
+const activeExpression=()=>groups.find(g=>isFiltrable(g)&&expr(g).id===expressionId);
 const currentExpressions=()=>Array.from(byVerse.get(key(center.s,center.v))||[]).map(i=>groups[i]).filter(isExpression);
+const currentRectifications=()=>Array.from(byVerse.get(key(center.s,center.v))||[]).map(i=>groups[i]).filter(isRectification);
 function focusExpression(g){move(occurrence(g,center)?center:addr(g[4][0]),true,expr(g).id)}
 function closeCatalog(){catalog=false;results.hidden=true;$("atlas-expressions").setAttribute("aria-expanded","false");search.placeholder=t("Verset, thème ou expression","آية أو موضوع أو تعبير")}
 function renderExpressionFilter(){
- const box=$("atlas-active-expression"),g=activeExpression();box.replaceChildren();box.hidden=!g;
+ const box=$("atlas-active-expression"),g=activeExpression();box.replaceChildren();box.hidden=!g;box.classList.toggle("filtre-rectification",!!g&&isRectification(g));
  if(!g)return;
  const lab=el("div",null,"expr-active-label");
- lab.append(el("strong",t(g[0],g[1])),el("small",exprLabel(g)+" · "+g[4].length+" "+t("occurrences","مواضع")));
+ lab.append(el("strong",t(g[0],g[1])),el("small",isRectification(g)?t("Rectification","تصحيح")+" · "+g[4].length+" "+t("passages","مقاطع"):exprLabel(g)+" · "+g[4].length+" "+t("occurrences","مواضع")));
  box.append(lab,btn(t("Toutes les connexions","كل الروابط"),()=>move(center,true,null),"outil"));
 }
 function neighbors(c){
  const m=new Map(),indices=Array.from(byVerse.get(key(c.s,c.v))||[]).sort((a,b)=>priority[type(groups[a])]-priority[type(groups[b])]||a-b);
  for(const i of indices){
-  const g=groups[i];if(expressionId&&(!isExpression(g)||expr(g).id!==expressionId))continue;
+  const g=groups[i];if(expressionId&&(!isFiltrable(g)||expr(g).id!==expressionId))continue;
   const src=g[4].filter(r=>r[0]===c.s&&r[1]<=c.v&&r[2]>=c.v);
   for(const r of g[4]){
    if(src.includes(r))continue;
@@ -62,7 +65,7 @@ function neighbors(c){
 }
 function move(n,remember=true,nextExpression=expressionId){
  if(!valid(n.s,n.v))return;
- if(nextExpression&&!groups.some(g=>isExpression(g)&&expr(g).id===nextExpression&&occurrence(g,n)))nextExpression=null;
+ if(nextExpression&&!groups.some(g=>isFiltrable(g)&&expr(g).id===nextExpression&&occurrence(g,n)))nextExpression=null;
  if(remember&&(key(center.s,center.v)!==key(n.s,n.v)||expressionId!==nextExpression)){trail.push({...center,expressionId});if(trail.length>40)trail.shift()}
  expressionId=nextExpression;
  center={s:n.s,v:n.v,end:valid(n.s,n.end)&&n.end>=n.v?n.end:n.v};selected=null;page=0;closeCatalog();search.value="";render();if(embedded)work.scrollIntoView({block:"start"});
@@ -144,13 +147,30 @@ function expressionRelation(g,source,destination){
  if(expressionId!==expr(g).id)sec.append(btn(t("Voir les "+g[4].length+" occurrences","عرض المواضع "+g[4].length),()=>focusExpression(g),"outil expression-more"));
  return sec;
 }
+function ficheRectification(r,label){
+ const m=r[6],box=el("div",null,"rectification-fiche");
+ box.append(el("small",label+" · "+ref(r[0],r[1],r[2])),el("strong",t(...m.titre)),el("small",m.mode==="correction"?t("Manquement ou reproche explicite","عتاب أو تقصير صريح"):t("Prévention ou mise au point","تحذير أو تصحيح مفهوم")));
+ const erreur=el("p");erreur.append(el("b",t("Ce qui est corrigé : ","ما يُصحَّح: ")),document.createTextNode(t(...m.erreur)));
+ const attitude=el("p");attitude.append(el("b",t("L’attitude enseignée : ","السلوك الذي ترشد إليه الآية: ")),document.createTextNode(t(...m.attitude)));
+ box.append(erreur,attitude);return box;
+}
+function rectificationRelation(g,source,destination){
+ const sec=el("section",null,"relation type-rectification");
+ sec.append(el("h3",t(g[0],g[1])),el("p",t(g[2],g[3])));
+ if(source)sec.append(ficheRectification(source,t("Au centre","في المركز")));
+ if(destination)sec.append(ficheRectification(destination,t("Passage lié","المقطع المرتبط")));
+ if(expressionId!==expr(g).id)sec.append(btn(t("Voir les "+g[4].length+" passages","عرض المقاطع "+g[4].length),()=>focusExpression(g),"outil rectification-more"));
+ return sec;
+}
 async function showDetail(){
  const it=connections.find(n=>n.key===selected),n=it||center,seq=++epoch;detail.replaceChildren();
  const header=el("div",null,"meta");header.append(el("span",it?t("Connexion sélectionnée","الرابط المحدد"):t("Verset central","الآية المركزية")),el("b",ref(n.s,n.v,n.end),"ref"));detail.append(header,el("h2",title(n.s)));
  const preview=el("div");const loading=el("p",t("Chargement du verset…","جاري تحميل الآية…"),"mut");preview.append(loading);detail.append(preview);
  if(!it)for(const g of currentExpressions().filter(g=>!expressionId||expr(g).id===expressionId))detail.append(expressionRelation(g,occurrence(g,center),null));
+ if(!it)for(const g of currentRectifications().filter(g=>!expressionId||expr(g).id===expressionId))detail.append(rectificationRelation(g,occurrence(g,center),null));
  if(it)for(const rel of it.relations){
   if(isExpression(rel.g)){detail.append(expressionRelation(rel.g,rel.src[0],rel.r));continue}
+  if(isRectification(rel.g)){detail.append(rectificationRelation(rel.g,rel.src[0],rel.r));continue}
   const r=el("section",null,"relation type-"+rel.type);r.append(el("h3",t(...typeLabels[rel.type])+" · "+t(rel.g[0],rel.g[1])),el("p",t(rel.g[2],rel.g[3])),el("p",t(rel.r[3],rel.r[4])));
   if(typeof rel.g[6]==="string"&&rel.g[6].startsWith("https://")){const a=el("a",t("Source · Tafsir Ibn Kathir","المصدر · تفسير ابن كثير"));a.href=rel.g[6];a.target="_blank";a.rel="noopener noreferrer";r.append(a)}
   detail.append(r)
@@ -174,7 +194,7 @@ function searchNow(){
  const q=normalize(digits(search.value)).trim();results.replaceChildren();if(!q&&!catalog){results.hidden=true;return}
  results.hidden=false;
  const direct=parseRef(q);if(direct&&!catalog){results.append(btn(t("Aller à "+title(direct.s)+" · "+ref(direct.s,direct.v),"انتقل إلى "+title(direct.s)+" · "+ref(direct.s,direct.v)),()=>move(direct,true,null),"result"));return}
- const hits=groups.filter(g=>(!catalog||isExpression(g))&&(!q||normalize([g[0],g[1],g[2],g[3],...g[4].map(r=>[meta.get(r[0])?.fr,meta.get(r[0])?.ar,r[3],r[4],r[5],ref(r[0],r[1],r[2])].join(" "))].join(" ")).includes(q)));
+ const hits=groups.filter(g=>(!catalog||isExpression(g))&&(!q||normalize([g[0],g[1],g[2],g[3],...typeLabels[type(g)],...g[4].map(r=>[meta.get(r[0])?.fr,meta.get(r[0])?.ar,r[3],r[4],r[5],ref(r[0],r[1],r[2])].join(" "))].join(" ")).includes(q)));
  for(const g of hits.slice(0,20)){
   const r=g[4][0];
   if(isExpression(g)){
@@ -182,6 +202,7 @@ function searchNow(){
    labels.append(el("strong",t(g[0],g[1])));
    if(!ar){const a=el("span",g[1],"expression-result-ar");a.lang="ar";a.dir="rtl";labels.append(a)}
    b.append(labels,el("small",exprLabel(g)+" · "+g[4].length));results.append(b);
+  }else if(isRectification(g)){const b=btn(null,()=>focusExpression(g),"result rectification-result");b.append(el("span",t(g[0],g[1])),el("small",g[4].length+" "+t("passages","مقاطع")));results.append(b)
   }else{const b=btn(null,()=>move(addr(r),true,null),"result");b.append(el("span",t(g[0],g[1])),el("small",ref(r[0],r[1],r[2])));results.append(b)}
  }
  if(!hits.length)results.append(el("p",t("Aucun résultat. Essaie une autre expression ou un autre mot.","لا نتائج. جرّب تعبيرًا أو كلمة أخرى."),"empty"));

@@ -6,7 +6,7 @@
 <script src="assets/juz.js"></script><script src="assets/couleurs.js"></script><script src="assets/lecture.js?v=univers2"></script><script src="assets/langue.js"></script>
 <link rel="stylesheet" href="assets/univers.css">
 <style>
-:root{--atlas-accent:var(--or,var(--red));--atlas-lex:light-dark(#28578c,#9ec5f7);--atlas-structure:light-dark(#71518f,#d1b7f4);--atlas-theme:light-dark(#17674e,#81d4b3);--atlas-expression:light-dark(#994a2c,#f1ad83)}
+:root{--atlas-accent:var(--or,var(--red));--atlas-lex:light-dark(#28578c,#9ec5f7);--atlas-structure:light-dark(#71518f,#d1b7f4);--atlas-theme:light-dark(#17674e,#81d4b3);--atlas-expression:light-dark(#994a2c,#f1ad83);--atlas-rectification:light-dark(#94435f,#f0a8c1)}
 main.atlas{max-width:680px;padding-top:12px}main.atlas h1.compact{margin:4px 44px 14px 0} .atlas h1 .arx{font-size:24px}
 .atlas button,.atlas input{font:inherit;color:inherit} .atlas button{cursor:pointer}
 .atlas button:focus-visible,.atlas a:focus-visible,.atlas input:focus-visible{outline:2px solid var(--atlas-accent);outline-offset:3px}
@@ -30,7 +30,14 @@ main.atlas{max-width:680px;padding-top:12px}main.atlas h1.compact{margin:4px 44p
 .atlas .node.center{width:clamp(84px,25%,112px);--rel:var(--atlas-accent);background:color-mix(in srgb,var(--atlas-accent) 9%,var(--card));border-width:2px;box-shadow:0 0 0 7px color-mix(in srgb,var(--atlas-accent) 7%,transparent)}
 .node.center strong{font-size:clamp(18px,5vw,25px)}.node.center small{font-size:13px}
 .node[aria-pressed=true]{border-width:2px;background:color-mix(in srgb,var(--rel) 11%,var(--card))}
-.atlas .type-lexical{--rel:var(--atlas-lex)}.atlas .type-structure{--rel:var(--atlas-structure)}.atlas .type-theme{--rel:var(--atlas-theme)}.atlas .type-expression{--rel:var(--atlas-expression)}
+.atlas .type-lexical{--rel:var(--atlas-lex)}.atlas .type-structure{--rel:var(--atlas-structure)}.atlas .type-theme{--rel:var(--atlas-theme)}.atlas .type-expression{--rel:var(--atlas-expression)}.atlas .type-rectification{--rel:var(--atlas-rectification)}
+.atlas .rectification-result{color:var(--atlas-rectification)}
+.atlas .rectification-fiche{display:grid;gap:5px;background:color-mix(in srgb,var(--atlas-rectification) 5%,var(--card));border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.atlas .rectification-fiche small{font-size:11px;color:var(--mut)}
+.atlas .rectification-fiche strong,.atlas .rectification-more{color:var(--atlas-rectification)}
+.atlas .rectification-fiche p{margin:3px 0;font-size:13px;line-height:1.5}
+.atlas .filtre-rectification{border-color:color-mix(in srgb,var(--atlas-rectification) 45%,var(--line));background:color-mix(in srgb,var(--atlas-rectification) 6%,var(--card))}
+.atlas .filtre-rectification .expr-active-label strong{color:var(--atlas-rectification)}
 .atlas .legend{display:flex;justify-content:center;gap:8px 14px;flex-wrap:wrap;margin:4px 0;font-size:11px;color:var(--mut)}
 .legend span{display:flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--rel)}
 .atlas .listview{display:grid;margin:8px 0}
