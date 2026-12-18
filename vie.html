@@ -11,10 +11,10 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="assets/couleurs.js"></script>
-<script src="assets/lecture.js"></script>
+<link rel="stylesheet" href="assets/design-system.css?v=homogeneite1" data-design-system><script src="assets/lecture.js?v=homogeneite1"></script>
 <script src="assets/langue.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027)}
+/* Palette et dimensions fondamentales : assets/design-system.css. */
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif}
 main{max-width:620px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 96px}
@@ -91,7 +91,7 @@ h2 .arx{font:400 22px Amiri,serif;color:var(--red)}
 <main>
 <section id="accueil-vie">
 <a class="retour-acc" href="./">Accueil <span lang="ar" dir="rtl">الرئيسية</span></a>
-<h1>Dans ma vie <span class="arx">في حياتي</span></h1>
+<h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Dans ma vie</b><span class="ui-title-ar arx" lang="ar" dir="rtl">في حياتي</span></h1>
 <nav id="chemins" aria-label="Dans ma vie"><a href="#"><span class="frx">Ce que je traverse</span><span class="arn">ما أمرّ به</span></a><a href="#miroir"><span class="frx">Le miroir du Coran</span><span class="arn">مرآة القرآن</span></a></nav>
 <section id="miroirs" tabindex="-1" lang="fr" hidden></section>
 <div id="situations"><p class="intro"><span class="frx">Choisis ce que tu vis. Le Coran en parle : voici les versets, tels qu’ils sont écrits.</span> <span class="arx">اختر ما تعيشه، وهذه الآيات التي تتحدث عنه</span></p>

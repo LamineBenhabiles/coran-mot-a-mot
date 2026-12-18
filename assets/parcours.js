@@ -46,7 +46,7 @@
  .contenu-biface button.mot-extrait{display:inline;background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;direction:rtl;vertical-align:baseline}
  .mot-extrait:focus-visible,.mot-extrait:active{outline:1px solid var(--red);border-radius:5px}
  .vs button.favori-extrait{border:0;background:none;color:var(--red);font-size:25px;min-width:42px;height:42px;cursor:pointer}
- .vs button.favori-extrait[aria-pressed=true]{color:#e0245e}
+ .vs button.favori-extrait[aria-pressed=true]{color:var(--ui-favorite,var(--or))}
  .vs .hd:has(.favori-extrait){display:grid!important;grid-template-columns:minmax(0,1fr) 42px 42px;align-items:center;gap:0 4px}
  .vs .hd:has(.favori-extrait) .nom-sourate-ar{grid-column:2/4;grid-row:1;justify-self:end;max-width:100%;white-space:normal}
  .vs .hd:has(.favori-extrait) .ouvrir-extrait{grid-column:1;grid-row:1/3}
@@ -123,7 +123,7 @@
   if(sauver("favoris",liste))synchroniser();
  }
  function coeur(b,on){
-  b.setAttribute("aria-pressed",on);b.textContent=on?"♥":"♡";
+  b.setAttribute("aria-pressed",on);b.innerHTML=CoranUI.favoris(on);
   b.ariaLabel=on?lib("Retirer des favoris","إزالة من المفضلة"):lib("Ajouter aux favoris","إضافة إلى المفضلة");
  }
  document.addEventListener("click",e=>{

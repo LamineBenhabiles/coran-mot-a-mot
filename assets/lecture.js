@@ -1,3 +1,210 @@
+// Enveloppe commune : une seule carte des destinations et une seule grammaire visuelle.
+(() => {
+ const root=document.documentElement,source=document.currentScript?.src;
+ if(!source)return;
+ const routes={
+ "index.html": [
+  "Lire",
+  "اقرأ",
+  null,
+  "index.html",
+  "lecture"
+ ],
+ "explorer.html": [
+  "Explorer",
+  "استكشف",
+  null,
+  "explorer.html",
+  "catalogue"
+ ],
+ "vocabulaire.html": [
+  "Apprendre",
+  "تعلّم",
+  null,
+  "vocabulaire.html",
+  "apprentissage"
+ ],
+ "pratiquer.html": [
+  "Pratiquer",
+  "تدبّر",
+  null,
+  "pratiquer.html",
+  "catalogue"
+ ],
+ "espace.html": [
+  "Mon espace",
+  "مساحتي",
+  null,
+  "espace.html",
+  "tableau"
+ ],
+ "atlas.html": [
+  "Atlas coranique",
+  "أطلس القرآن",
+  "explorer.html",
+  "explorer.html",
+  "atlas"
+ ],
+ "recherche.html": [
+  "Recherche",
+  "البحث",
+  "explorer.html",
+  "explorer.html",
+  "catalogue"
+ ],
+ "personnages.html": [
+  "Personnages du Coran",
+  "شخصيات القرآن",
+  "explorer.html",
+  "explorer.html",
+  "catalogue"
+ ],
+ "prophetes.html": [
+  "Prophètes",
+  "الأنبياء",
+  "personnages.html#prophetes",
+  "explorer.html",
+  "catalogue"
+ ],
+ "themes.html": [
+  "Thèmes",
+  "المواضيع",
+  "explorer.html",
+  "explorer.html",
+  "catalogue"
+ ],
+ "questions.html": [
+  "Questions du Coran",
+  "أسئلة القرآن",
+  "explorer.html",
+  "explorer.html",
+  "catalogue"
+ ],
+ "paraboles.html": [
+  "Paraboles",
+  "الأمثال",
+  "explorer.html",
+  "explorer.html",
+  "catalogue"
+ ],
+ "annonces.html": [
+  "Annonces",
+  "بشارة ونذارة",
+  "explorer.html",
+  "explorer.html",
+  "cartes"
+ ],
+ "sira.html": [
+  "Sîra",
+  "السيرة النبوية",
+  "explorer.html",
+  "explorer.html",
+  "catalogue"
+ ],
+ "tesbih.html": [
+  "Tesbih",
+  "التسبيح",
+  "pratiquer.html",
+  "pratiquer.html",
+  "pratique"
+ ],
+ "noms-allah.html": [
+  "Noms d’Allah",
+  "أسماء الله الحسنى",
+  "pratiquer.html",
+  "pratiquer.html",
+  "cartes"
+ ],
+ "vie.html": [
+  "Dans ma vie",
+  "في حياتي",
+  "pratiquer.html",
+  "pratiquer.html",
+  "catalogue"
+ ],
+ "favoris.html": [
+  "Favoris",
+  "المفضلة",
+  "espace.html",
+  "espace.html",
+  "catalogue"
+ ],
+ "activite.html": [
+  "Activité",
+  "النشاط",
+  "espace.html",
+  "espace.html",
+  "tableau"
+ ],
+ "khatm.html": [
+  "Khatm",
+  "ختم القرآن",
+  "espace.html",
+  "espace.html",
+  "tableau"
+ ],
+ "transfert.html": [
+  "Transférer mon historique",
+  "نقل سجلّي",
+  "espace.html",
+  "espace.html",
+  "tableau"
+ ],
+ "racine.html": [
+  "Racines",
+  "الجذور",
+  "vocabulaire.html",
+  "vocabulaire.html",
+  "catalogue"
+ ],
+ "salons.html": [
+  "Salons",
+  "المجالس",
+  "espace.html",
+  "espace.html",
+  "tableau"
+ ]
+};
+ const page=location.pathname.split("/").pop()||"index.html",lecteur=location.pathname.includes("/sourates/");
+ const route=routes[page],interne=window.top===window.self;
+ const chemin=lecteur?"lecteur":page.replace(/\.html$/,"");
+ root.dataset.uiPage=chemin;
+ root.dataset.uiShell=lecteur?"lecteur":interne&&route?"page":"integre";
+ if(route)root.dataset.uiLayout=route[4];
+ const favoris=(on=false)=>'<svg class="ui-favorite-icon" viewBox="0 0 24 24" aria-hidden="true" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>';
+ const univers=(url=new URL(location.href))=>{
+  const nom=url.pathname.split("/").pop()||"index.html";
+  if(url.pathname.includes("/sourates/"))return "./";
+  const r=routes[nom], cible=nom==="themes.html"&&["#douaa","#invocation"].includes(url.hash)?"pratiquer.html":r?.[3]||"index.html";
+  return cible==="index.html"?"./":cible;
+ };
+ window.CoranUI={routes,univers,favoris,page,lib:(fr,ar)=>root.dataset.langue==="ar"?ar:fr};
+ // Un seul chargement y compris sur les 114 pages et dans les cartes intégrées.
+ const href=new URL("design-system.css?v=homogeneite1",source).href;
+ if(!document.querySelector('link[data-design-system]')){
+  const lien=document.createElement("link");lien.rel="stylesheet";lien.href=href;lien.dataset.designSystem="";document.head.append(lien);
+ }
+ if(!interne||lecteur||!route)return;
+ function entete(){
+  const h=document.querySelector("main > h1,main > header > h1");
+  if(!h)return;
+  const fr=page==="index.html"?"Le Coran mot à mot":route[0];
+  const ar=page==="index.html"?"القرآن كلمة كلمة":route[1];
+  h.classList.add("ui-title","compact");
+  if(!h.querySelector(".ui-title-fr")){
+   const a=document.createElement("b"),b=document.createElement("span");
+   a.className="ui-title-fr frx";a.lang="fr";a.textContent=fr;
+   b.className="ui-title-ar arx";b.lang="ar";b.dir="rtl";b.textContent=ar;
+   h.replaceChildren(a,b);
+  }
+  // Les titres de section redondants subsistent pour le nom accessible des contrôles,
+  // mais ne consomment plus une deuxième ligne de titre.
+  if(page==="noms-allah.html"){const n=document.getElementById("noms-titre");if(n){n.classList.add("ui-visually-hidden")}}
+  if(page==="tesbih.html"){const n=h.parentElement.querySelector(":scope > h2.hs");if(n)n.classList.add("ui-visually-hidden")}
+  if(page==="activite.html"){const n=h.parentElement.querySelector(":scope > .lead");if(n&&n.textContent.includes("Activité de lecture"))n.classList.add("ui-visually-hidden")}
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",entete,{once:true});else entete();
+})();
 // Préférence commune des cartes, y compris les lecteurs intégrés en iframe.
 // Lecture du mode avant l’affichage : aucune modification des données de progression.
 (() => {
@@ -908,7 +1115,7 @@
   function installerRaccourcis() {
     const barre = document.querySelector(".raccourcis-accueil") || document.createElement("div");
     if (!barre.children.length) {
-      barre.innerHTML = "\n<button id=\"reglages\" type=\"button\" aria-label=\"Réglages\" title=\"Réglages\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg></button>\n<a id=\"raccourci-favoris\" href=\"favoris.html\" aria-label=\"Mes favoris\" title=\"Mes favoris\"><span aria-hidden=\"true\">♥</span></a>\n<a id=\"raccourci-noms\" href=\"noms-allah.html\" aria-label=\"Les noms d’Allah\" title=\"Les noms d’Allah\"><span lang=\"ar\" dir=\"rtl\" aria-hidden=\"true\">الله</span></a>\n";
+      barre.innerHTML = "\n<button id=\"reglages\" type=\"button\" aria-label=\"Réglages\" title=\"Réglages\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg></button>\n<a id=\"raccourci-favoris\" href=\"favoris.html\" aria-label=\"Mes favoris\" title=\"Mes favoris\"><span aria-hidden=\"true\">★</span></a>\n<a id=\"raccourci-noms\" href=\"noms-allah.html\" aria-label=\"Les noms d’Allah\" title=\"Les noms d’Allah\"><span lang=\"ar\" dir=\"rtl\" aria-hidden=\"true\">الله</span></a>\n";
       for (const lien of barre.querySelectorAll("a")) {
         lien.href = new URL(lien.getAttribute("href"), racine).href;
       }
@@ -943,9 +1150,9 @@
       const el = dessin ? document.createElement("a") :
         barre.querySelector(chemin === "favoris.html" ? "#raccourci-favoris" : "#raccourci-noms");
       el.title = nom;
-      el.setAttribute("aria-label", nom);
+      el.setAttribute("aria-label", CoranUI.lib(nom,rubriques.find(x=>x[1]===chemin)?.[3]||nom));
       if (dessin) el.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + dessin + '"/></svg>';
-      else if (chemin === "favoris.html") el.innerHTML = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg>';
+      else if (chemin === "favoris.html") el.innerHTML = CoranUI.favoris(true);
       else el.innerHTML = '<span class="ic-allah" lang="ar" dir="rtl" aria-hidden="true">الله</span>';
       const court = chemin==="noms-allah.html"?"Allah":chemin==="khatm.html"?"Khatm":chemin==="vie.html"?"Ma vie":nom;
       const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = document.documentElement.dataset.langue==="ar" ? (rubriques.find(x=>x[1]===chemin)?.[3]||court) : court; el.append(lib);
@@ -983,17 +1190,17 @@
     }
     const cle = "coran-menu-bas-v1";
     const cleMode = "coran-menu-mode-v2";
-    const defaut = ["./","explorer.html","vocabulaire.html","pratiquer.html","espace.html"];
+    const defaut = Object.entries(CoranUI.routes).filter(([,r])=>r[2]===null).map(([p])=>p==="index.html"?"./":p);
     let choix = defaut.slice(), personnalise=false, boutonMode;
-    const sectionActive = () => { const url = new URL(location.href), page=url.pathname.split("/").pop(); if (url.pathname.includes("/sourates/") || page==="index.html" || !page) return "./"; if (["atlas.html","themes.html","prophetes.html","personnages.html","paraboles.html","questions.html","annonces.html","sira.html","explorer.html","recherche.html"].includes(page)) return page==="themes.html" && ["#douaa","#invocation"].includes(url.hash) ? "pratiquer.html" : "explorer.html"; if (["vocabulaire.html","racine.html"].includes(page)) return "vocabulaire.html"; if (["pratiquer.html","vie.html","tesbih.html","noms-allah.html"].includes(page)) return "pratiquer.html"; if (["espace.html","activite.html","favoris.html","khatm.html","transfert.html"].includes(page)) return "espace.html"; return "./"; };
+    const sectionActive = () => CoranUI.univers();
     const cases = new Map();
     let info;
     function afficher() {
-      if (!reglages.querySelector(".lib")) { const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = "Réglages"; reglages.append(lib); }
+      if (!reglages.querySelector(".lib")) { const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = CoranUI.lib("Réglages","الإعدادات"); reglages.append(lib); }
       const enHaut = !(document.querySelector("nav.bar") && document.getElementById("page"));
       if (enHaut) { reglages.classList.add("reglages-haut"); document.body.append(reglages); }
       const visibles=personnalise ? choix : defaut;
-      for(const [id,lien] of liens) { const meme = location.pathname.replace(/index\\.html$/, "") === new URL(lien.href).pathname; if (personnalise?meme:id===sectionActive()) lien.setAttribute("aria-current","page"); else lien.removeAttribute("aria-current"); }
+      for(const [id,lien] of liens) { const meme = location.pathname.replace(/index\.html$/, "") === new URL(lien.href).pathname; if (personnalise?meme:id===sectionActive()) lien.setAttribute("aria-current","page"); else lien.removeAttribute("aria-current"); }
       barre.replaceChildren(...visibles.map(id => liens.get(id)), ...(enHaut ? [] : [reglages]));
       barre.style.gridTemplateColumns = "repeat(" + (visibles.length + (enHaut ? 0 : 1) || 1) + ",minmax(0,1fr))";
       if(boutonMode){boutonMode.checked=personnalise; document.documentElement.dataset.menuPersonnalise=personnalise?"oui":"non";}
@@ -1559,8 +1766,8 @@
  // Retour de page : une destination explicite, distincte du déplacement entre cartes.
  if(window.top!==window.self)return;
  const cleRetour="navigation-retour-v2", derniers="navigation-retour-dernier-v2";
- const noms={"atlas.html":"Atlas coranique","index.html":"Lire","explorer.html":"Explorer","vocabulaire.html":"Apprendre","pratiquer.html":"Pratiquer","espace.html":"Mon espace","personnages.html":"Personnages","prophetes.html":"Prophètes","themes.html":"Thèmes","questions.html":"Questions","paraboles.html":"Paraboles","annonces.html":"Annonces","sira.html":"Sîra","vie.html":"Dans ma vie","tesbih.html":"Tesbih","noms-allah.html":"Noms d’Allah","favoris.html":"Favoris","khatm.html":"Khatm","activite.html":"Activité","racine.html":"Racines","recherche.html":"Recherche","salons.html":"Salons","transfert.html":"Transfert"};
- const parents={"atlas.html":"explorer.html","personnages.html":"explorer.html","prophetes.html":"personnages.html#prophetes","themes.html":"explorer.html","questions.html":"explorer.html","paraboles.html":"explorer.html","annonces.html":"explorer.html","sira.html":"explorer.html","vie.html":"pratiquer.html","tesbih.html":"pratiquer.html","noms-allah.html":"pratiquer.html","favoris.html":"espace.html","khatm.html":"espace.html","activite.html":"espace.html","racine.html":"vocabulaire.html","recherche.html":"explorer.html","salons.html":"espace.html","transfert.html":"espace.html"};
+ const noms=Object.fromEntries(Object.entries(CoranUI.routes).map(([p,r])=>[p,r[0]]));
+ const parents=Object.fromEntries(Object.entries(CoranUI.routes).filter(([,r])=>r[2]).map(([p,r])=>[p,r[2]]));
  function interne(v){try{const u=new URL(v,racine);return u.origin===racine.origin&&u.pathname.startsWith(racine.pathname)?u:null}catch{return null}}
  function fichier(u){return u.pathname.split("/").pop()||"index.html"}
  function memePage(a,b){return a&&b&&a.pathname===b.pathname&&a.search===b.search}
@@ -1591,7 +1798,7 @@
   #ligne .maison[data-retour-contextuel] svg{width:20px;height:20px}
   #ligne .maison[data-retour-contextuel] small{font:600 10px/1.1 Literata,serif;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
  `;document.head.append(cssRetour);
- const racines=new Set(["index.html","explorer.html","vocabulaire.html","pratiquer.html","espace.html"]);
+ const racines=new Set(Object.keys(CoranUI.routes).filter(p=>!CoranUI.routes[p][2]));
  const selectLocal="main #retour-vie,main #retour-annonce,main #retourLecture,main #tb-back,main #tb-close,main #ferme,main .entete-retour button";
  const selectLiens="main a.back,main a.retour-univers,main>a.retour-acc,main a[data-retour-page],body>a.home:not(.dlink),#ligne a.maison";
  const initial=new WeakMap();let programme=false;
@@ -1599,6 +1806,7 @@
  function afficherRetour(){
   programme=false;const ici=new URL(location.href), page=fichier(ici), main=document.querySelector("main");if(!main)return;
   const lecteur=ici.pathname.includes("/sourates/")&&document.querySelector("#ligne .maison");
+  const parent=page==="themes.html"&&["#douaa","#invocation"].includes(ici.hash)?"pratiquer.html":parents[page];
   let liens=[...document.querySelectorAll(selectLiens)].filter(visible);if(lecteur)liens=liens.filter(a=>a===lecteur);
   for(const a of liens)if(!initial.has(a))initial.set(a,{url:a.getAttribute("href"),nom:a.textContent.replace(/^\s*[‹←]\s*/,"").trim()});
   const origin=origine(), source=origin&&interne(origin.source);
@@ -1609,19 +1817,20 @@
   const arriveeExterne=source&&!memePage(source,ici)&&(origin.historique||page==="prophetes.html"&&fichier(source)==="personnages.html");
   let a=lecteur||(!bouton&&(local&&!arriveeExterne?local:liens.find(x=>x!==local)||local));
   const nePasAjouter=racines.has(page)&&!ici.hash;
-  if(!a&&!bouton&&!nePasAjouter&&(parents[page]||lecteur||ici.pathname.includes("/sourates/"))){a=document.createElement("a");a.className="retour-univers";a.href=parents[page]||racine.href;main.prepend(a);initial.set(a,{url:a.getAttribute("href"),nom:""});liens.push(a)}
+  if(!a&&!bouton&&!nePasAjouter&&(parent||lecteur||ici.pathname.includes("/sourates/")||arriveeExterne)){a=document.createElement("a");a.className="retour-univers";a.href=parent||source?.href||racine.href;main.prepend(a);initial.set(a,{url:a.getAttribute("href"),nom:""});liens.push(a)}
   for(const autre of liens)marquer(autre,autre!==a);
   if(!a)return;
-  const def=initial.get(a), prev=interne(new URL(def?.url||parents[page]||racine.href,location.href)), interRetour=!!source&&(arriveeExterne||memePage(source,ici)||!local);
-  const cible=(interRetour?source:local===a?prev:interne(parents[page]||def?.url||racine.href))||racine;
+  const def=initial.get(a), prev=interne(new URL(def?.url||parent||racine.href,location.href)), interRetour=!!source&&(arriveeExterne||memePage(source,ici)||!local);
+  const cible=(interRetour?source:local===a?prev:interne(parent||def?.url||racine.href))||racine;
   let nom=interRetour?(origin.nom||nomRetour(cible)):local===a?(def.nom||nomRetour(cible)):nomRetour(cible);
   if(lecteur&&!interRetour)nom="Lire";
   nom=nom.replace(/^Retour\s*(?:[àa]|vers|·)?\s*/i,"").trim()||"Accueil";
   const id=cible.href+"|"+nom;
+  if(!lecteur&&a.parentElement===main){const h=main.querySelector(":scope > .ui-title");if(h&&a.nextElementSibling!==h)h.before(a);}
   if(a.dataset.retourContextuel!==id){
    a.href=cible.href;a.dataset.retourContextuel=id;
    if(lecteur){a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg><small></small>';a.querySelector("small").textContent=nom;a.title="Retour · "+nom;a.setAttribute("aria-label",a.title)}
-   else {lecture.retour(a,nom,"رجوع");a.title="Retour · "+nom;a.setAttribute("aria-label",a.title)}
+   else {const ar=CoranUI.routes[fichier(cible)]?.[1]||"رجوع";lecture.retour(a,nom,ar);a.title=CoranUI.lib("Retour · "+nom,"الرجوع · "+ar);a.setAttribute("aria-label",a.title)}
   }
  }
  function programmerRetour(){if(!programme){programme=true;requestAnimationFrame(afficherRetour)}}

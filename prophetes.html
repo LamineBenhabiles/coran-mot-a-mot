@@ -8,13 +8,13 @@
 <script src="assets/couleurs.js"></script>
 <script src="assets/parcours.js?v=themes2"></script>
 <script src="assets/carte-cadre.js"></script>
-<script src="assets/lecture.js?v=univers2"></script><script src="assets/langue.js"></script>
+<link rel="stylesheet" href="assets/design-system.css?v=homogeneite1" data-design-system><script src="assets/lecture.js?v=homogeneite1"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+/* Palette et dimensions fondamentales : assets/design-system.css. */
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
@@ -226,7 +226,7 @@ html:has(#lecture-theme[open]){overflow:hidden}
 @media(max-width:360px){.explore .bar a{font-size:12px}.grid-noms{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-noms a{padding:9px}.explore .cmp-carte{padding-inline:11px}}
 @media(max-width:480px){.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><main>
-<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
+<h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Prophètes</b><span class="ui-title-ar arx" lang="ar" dir="rtl">الأنبياء</span></h1>
 <a class="retour-univers" href="personnages.html#prophetes">‹ Personnages</a><div id="liste" class="explore" lang="fr" dir="ltr"></div></main>
 <dialog id="lecture-theme" aria-labelledby="nom-theme">
 <header class="entete-retour"><button type="button">Retour</button><strong id="nom-theme"></strong></header>

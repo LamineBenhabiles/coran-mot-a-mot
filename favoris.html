@@ -11,13 +11,13 @@
 <script src="assets/collections.js"></script>
 <script src="assets/parcours.js?v=collections1"></script>
 <script src="assets/carte-cadre.js"></script>
-<script src="assets/lecture.js"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script>
+<link rel="stylesheet" href="assets/design-system.css?v=homogeneite1" data-design-system><script src="assets/lecture.js?v=homogeneite1"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+/* Palette et dimensions fondamentales : assets/design-system.css. */
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
@@ -28,7 +28,7 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 .onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
 .fv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px;box-shadow:0 10px 30px -22px rgba(60,30,10,.35)}
 .fv .h{display:flex;align-items:center;gap:8px}.fv .h b{flex:1;color:var(--red);font-size:14px}
-.fv .h button{border:0;background:none;color:#d6264b;font-size:22px;cursor:pointer;min-width:40px;min-height:40px}
+.fv .h button{border:0;background:none;color:var(--ui-favorite);font-size:22px;cursor:pointer;min-width:40px;min-height:40px}
 .fv .a{direction:rtl;text-align:right;font:400 calc(23px * var(--tx,1))/2.1 "Amiri Quran",Amiri,serif;margin:4px 0}
 .fv .f{color:var(--mut);font-size:14px}
 .fv .l{display:block;margin-top:8px;border:0;background:none;color:var(--red);font:14px Literata,serif;cursor:pointer;padding:6px 0}
@@ -144,8 +144,8 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
  #versets .parcours-cartes .l{min-height:27px}
 }
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg><main>
-<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html" aria-current="page">Favoris<small>المفضلة</small></a><a href="tesbih.html">Tesbih<small>التسبيح</small></a><a href="vie.html">Dans ma vie<small>في حياتي</small></a></div></details></nav>
+<h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Favoris</b><span class="ui-title-ar arx" lang="ar" dir="rtl">المفضلة</span></h1>
+
 <div id="vues" role="group" aria-label="Favoris">
 <button data-vue="versets"><span class="frx">Versets</span><span class="arn">الآيات</span></button>
 <button data-vue="sourates"><span class="frx">Sourates</span><span class="arn">السور</span></button>
@@ -176,7 +176,7 @@ function verset(f,A){
   <div class="h">
    <b>${f.s}. ${esc(P[f.s]?.fr||"")}</b><span class="nom-sourate-ar arx" dir="rtl" lang="ar">${esc(P[f.s]?.ar||"")}</span>
    <span class="ref-fav">${f.jour?'<span class="etiquette"><span class="frx">Verset du jour</span><span class="arn">آية اليوم</span></span> · ':'<span class="frx">Verset </span><span class="arn">آية </span>'}${f.v}</span>
-   ${boutonVerset()}<button data-coeur aria-pressed="${f.favori}" title="${titre}" aria-label="${titre}">${f.favori?"♥":"♡"}</button>
+   ${boutonVerset()}<button data-coeur aria-pressed="${f.favori}" title="${titre}" aria-label="${titre}">${CoranUI.favoris(f.favori)}</button>
   </div>
   ${lu?ETQ:""}
   <div class="contenu-biface" data-face="${faceVerset()}"><div class="a" lang="ar" dir="rtl">${Parcours.mots((f.a||"").split(/\s+/),esc).join(" ")}</div><div class="f">${esc(f.fr||"")}</div></div>

@@ -6,13 +6,13 @@
 <link rel="stylesheet" href="assets/couleurs.css">
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
-<script src="assets/parties.js"></script><script src="assets/lecture.js"></script><script src="assets/langue.js"></script>
+<script src="assets/parties.js"></script><link rel="stylesheet" href="assets/design-system.css?v=homogeneite1" data-design-system><script src="assets/lecture.js?v=homogeneite1"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
+/* Palette et dimensions fondamentales : assets/design-system.css. */
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:620px;margin:0 auto;padding:34px 18px 40px;text-align:center}main>h1,.onglets{text-align:left}
@@ -47,8 +47,8 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 main>a.retour-acc{float:left}main>h1{clear:both}
 </style></head><body><main>
 <a class="retour-acc" href="./">Accueil</a>
-<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary>Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html">Tesbih<small>التسبيح</small></a><a href="vie.html">Dans ma vie<small>في حياتي</small></a></div></details></nav>
+<h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Khatm</b><span class="ui-title-ar arx" lang="ar" dir="rtl">ختم القرآن</span></h1>
+
 <div class="kt"><b class="arx">ختم القرآن</b><span class="frx">Terminer le Coran</span></div>
 <div id="vue"></div>
 <p class="aide"><span class="frx">Touche l'étoile pour voir ton avancée.</span> <span class="arx">المس النجمة لترى تقدّمك</span></p>

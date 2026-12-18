@@ -8,13 +8,13 @@
 <script src="assets/couleurs.js"></script>
 
 <script src="assets/carte-cadre.js"></script>
-<script src="assets/lecture.js?v=univers2"></script><script src="assets/langue.js"></script>
+<link rel="stylesheet" href="assets/design-system.css?v=homogeneite1" data-design-system><script src="assets/lecture.js?v=homogeneite1"></script><script src="assets/langue.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f)}
+/* Palette et dimensions fondamentales : assets/design-system.css. */
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:670px;margin:auto;padding:16px 16px calc(115px + env(safe-area-inset-bottom))}
@@ -671,7 +671,7 @@ function tuile(i){
  return '<button type="button" class="ligne" data-i="'+i+'"><span class="libelle">'+r[4]+'<small>'+nom(i)+' · '+ref(i)+'</small></span>'+mot(i)+'<span class="chevron" aria-hidden="true">›</span></button>';
 }
 function catalogue(){
- g.innerHTML='<header class="entete"><h1>Paraboles</h1><div class="ar" lang="ar" dir="rtl">أمثال القرآن</div></header><input class="recherche" type="search" aria-label="Chercher une parabole" placeholder="Chercher une image ou un verset…"><div class="filtres" aria-label="Thèmes"></div><div class="liste"></div>';
+ g.innerHTML='<header class="entete"><h1 class="ui-title"><b class="frx">Paraboles</b><span class="arx" lang="ar" dir="rtl">الأمثال</span></h1></header><input class="recherche" type="search" aria-label="Chercher une parabole" placeholder="Chercher une image ou un verset…"><div class="filtres" aria-label="Thèmes"></div><div class="liste"></div>';
  const liste=g.querySelector('.liste'),champ=g.querySelector('input'),filtres=g.querySelector('.filtres');
  champ.value=recherche;
  filtres.innerHTML=[["Toutes",-1],...familles.map(([nom],i)=>[nom,i])].map(([n,i])=>'<button class="filtre" type="button" data-filtre="'+i+'" aria-pressed="'+(filtre===i)+'">'+n+'</button>').join("");

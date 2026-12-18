@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.16 · décembre 2026
+Version 3.0 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -22,7 +22,7 @@ Cette charte fixe les règles communes du site. Elle s’applique à toute nouve
 | Pratiquer | pratiquer.html | Tesbih, noms d’Allah, invocations, situations quotidiennes |
 | Mon espace | espace.html | Activité, favoris, Khatm, attestations, réglages, transfert |
 
-- Le menu principal est commun à toutes les pages via assets/lecture.js. Ne pas réintroduire de second menu complet.
+- Le menu principal est commun à toutes les pages via assets/lecture.js. Le registre `CoranUI.routes` est la source unique des destinations, intitulés français/arabe, univers actifs et parents de retour. Ne pas réintroduire de second menu complet, ni les anciens `nav.onglets` dans les pages.
 - Un contenu a une destination principale ; les autres rubriques peuvent y renvoyer, sans le dupliquer.
 - Accueil = lecture : pas d’empilement de raccourcis éditoriaux.
 - Deux niveaux de navigation autant que possible. Un seul retour contextuel visible, avec une flèche et le nom de sa destination ; pas de retour redondant sur les pages racines des cinq univers.
@@ -58,6 +58,14 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Vérifier les écrans de 320 à 430 px, la rotation, les zones de sécurité iOS, les textes agrandis et l’utilisation clavier.
 
 ## 5. Identité visuelle
+
+### Système de design commun
+
+- `assets/design-system.css` fournit la palette de base, les échelles d’espacement, le rayon des cartes et contrôles, le traitement du focus et la largeur de la page. `lecture.js` assure le chargement commun, y compris pour les lecteurs intégrés. Les six thèmes, les couleurs du texte et les préférences restent ceux du projet.
+- Quatre familles : catalogue (tuiles et listes au défilement naturel), carte de lecture/révision (hauteur stable, commandes visibles, débordement intérieur si nécessaire), fiche contextuelle (le même panneau et un retour à l’origine), tableau de bord (progression, historique, réglages). N’ajouter un style local que lorsqu’il correspond à une interaction propre : graphe, calendrier, chapelet, etc.
+- Chaque page possède un seul titre de destination, en français et en arabe suivant la langue. La marque « Le Coran mot à mot » reste le titre de l’accueil, pas celui de toutes les rubriques. Les retours et les navigations de cartes restent distincts. Les catalogues Explorer et Pratiquer regroupent les entrées selon l’intention du lecteur ; ne pas répéter les mêmes fonctionnalités dans plusieurs catalogues.
+- Une étoile signifie exclusivement un favori (verset ou sourate) : contour = non enregistré, remplissage = enregistré. Un cœur représente exclusivement une partie intégralement lue. Ne pas utiliser un cœur pour l’ajout aux favoris ni comme décoration. Les identifiants techniques historiques, les clés de favoris et les compteurs sont conservés. L’ampoule ouvre la compréhension, le réseau ouvre l’Atlas, le marque-page repère la reprise et l’engrenage ouvre les réglages. Ne pas ajouter un symbole sans légende accessible.
+- Le fil d’or du site est la lecture : comprendre, explorer, apprendre et pratiquer enrichissent le passage ; la consultation d’une connexion ou d’une fiche ne doit pas valider une lecture, et le retour retrouve l’origine. Les cinq univers restent accessibles ; le menu personnalisé et les raccourcis choisis restent disponibles.
 
 - Réutiliser les variables de thème --bg, --card, --ink, --mut, --red, --line, --ok et les couleurs sémantiques existantes. Ne pas imposer de couleur claire ou sombre indépendante du thème.
 - Literata pour le français ; Amiri / Amiri Quran pour l’arabe. Respecter les diacritiques, la direction RTL, les mots et les espacements du texte coranique.

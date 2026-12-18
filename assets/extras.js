@@ -421,7 +421,7 @@
     "#coeur{position:absolute;bottom:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
     "#ecoute{display:none!important}#son,#auto-lecture{position:absolute;bottom:12px;right:112px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}#auto-lecture{right:162px;font-size:18px;line-height:1;color:var(--red)}#son[aria-pressed=true]{color:var(--card);background:var(--red);border-color:var(--red)}" +
     "#partage{position:absolute;bottom:12px;right:62px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
-    "#coeur[aria-pressed=true]{color:#d6264b;border-color:#d6264b}" +
+    "#coeur[aria-pressed=true]{color:var(--ui-favorite,var(--or));border-color:var(--ui-favorite,var(--or))}" +
     "#coeur.pop{animation:cpop .35s}@keyframes cpop{50%{transform:scale(1.35)}}" +
     "#fete{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}" +
     "#fete .bl{position:absolute;bottom:-90px;font-size:46px;animation:monte var(--d) cubic-bezier(.3,.1,.5,1) forwards}" +
@@ -442,7 +442,7 @@
   // ---- favoris
   function favs() { return get("favoris", []); }
   function estFav() { return favs().some(function (f) { return f.s === S && f.v === V; }); }
-  function majCoeur() { var b = document.getElementById("coeur"); if (!b) return; var on = estFav(); b.setAttribute("aria-pressed", on); b.textContent = on ? "♥" : "♡"; b.title = on ? "Retirer des favoris" : "Ajouter aux favoris"; }
+  function majCoeur() { var b = document.getElementById("coeur"); if (!b) return; var on = estFav(); b.setAttribute("aria-pressed", on); b.innerHTML = CoranUI.favoris(on); b.title = CoranUI.lib(on ? "Retirer des favoris" : "Ajouter aux favoris",on?"إزالة من المفضلة":"إضافة إلى المفضلة"); b.setAttribute("aria-label",b.title); }
   function basculer() {
     var L = favs(), i = L.findIndex(function (f) { return f.s === S && f.v === V; });
     if (i >= 0) L.splice(i, 1);
@@ -1476,7 +1476,7 @@
     if (!c || !x || !x.w.some(function (w) { return estRahman(w.a); })) return;
     var z = document.createElement("div"); z.className = "coeurs"; z.setAttribute("aria-hidden","true");
     for (var k = 0; k < 6; k++) {
-      var i = document.createElement("i"); i.textContent = "♥";
+      var i = document.createElement("i"); i.textContent = "✧";
       i.style[k % 2 ? "right" : "left"] = "2px"; i.style.fontSize = "12px";
       i.style.animationDelay = (k * .18) + "s"; i.style.setProperty("--dx", "0px");
       z.appendChild(i);
@@ -1839,7 +1839,7 @@
     var fl = e.target.closest && e.target.closest("#flip");
     if (!fl || e.target.closest(".w,.fw,button,a")) return;
     e.stopPropagation(); e.preventDefault();
-    if (minuteur) { clearTimeout(minuteur); minuteur = null; if (!estFav()) basculer(); var g = document.createElement("div"); g.id = "gcoeur"; g.textContent = "♥"; var old = document.getElementById("gcoeur"); if (old) old.remove(); document.getElementById("page").appendChild(g); setTimeout(function () { g.remove(); }, 900); return; }
+    if (minuteur) { clearTimeout(minuteur); minuteur = null; if (!estFav()) basculer(); var g = document.createElement("div"); g.id = "gcoeur"; g.textContent = "★"; var old = document.getElementById("gcoeur"); if (old) old.remove(); document.getElementById("page").appendChild(g); setTimeout(function () { g.remove(); }, 900); return; }
     var cible = e.target;
     minuteur = setTimeout(function () { minuteur = null; laisse = true; cible.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); laisse = false; }, 260);
   }, true);
@@ -1891,7 +1891,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var c = document.getElementById("page");
     if (!c) return;
-    var b = document.createElement("button"); b.id = "coeur"; b.type = "button"; b.textContent = "♡";
+    var b = document.createElement("button"); b.id = "coeur"; b.type = "button"; b.innerHTML = CoranUI.favoris(); b.setAttribute("aria-label",CoranUI.lib("Ajouter aux favoris","إضافة إلى المفضلة"));
     b.addEventListener("click", function (e) { e.stopPropagation(); basculer(); });
     b.addEventListener("classer-verset",()=>{
       const x=D.find(y=>y.n===V);
