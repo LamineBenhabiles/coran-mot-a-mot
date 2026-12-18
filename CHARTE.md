@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.12 · décembre 2026
+Version 2.13 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -38,9 +38,10 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Horizontal (par défaut, sens existant de lecture du muṣḥaf) : glisser à droite = suivante, glisser à gauche = précédente.
 - Vertical : glisser vers le haut = suivante, glisser vers le bas = précédente. Un déplacement = une seule carte, transition courte et discrète (180 ms, réduite à zéro si le système demande moins d’animations).
 - Clavier : flèche gauche/bas = suivante, droite/haut = précédente ; ne pas intercepter les champs ni le défilement d’un contenu long.
+- Hauteur des cartes plein écran : une carte de lecture, de transition, de révision ou de parcours occupe au plus la zone visible entre son bord supérieur et la navigation du bas, marge de sécurité et zones sûres iOS comprises. Sa hauteur extérieure reste stable d’une carte à la suivante ; jamais de hauteur minimale seule qui laisse le contenu agrandir la carte ou passer sous les commandes. Tenir compte de la fenêtre visuelle, du changement de taille, de la rotation et de la hauteur réelle de la barre. Réserver l’espace de l’en-tête et des contrôles dans cette hauteur. Pour les cartes de transition et leurs contenus éditoriaux, mesurer le texte affiché et réduire automatiquement la police seulement si nécessaire, en choisissant la plus grande taille lisible qui tient ; rétablir la taille normale à la carte suivante ou quand l’espace augmente. Préserver un seuil de lisibilité et le zoom utilisateur ; sur une fenêtre exceptionnellement petite ou des textes agrandis, permettre le défilement interne en dernier recours. Ne jamais diminuer la taille arabe du lecteur de versets, couper une phrase ou cacher une commande pour faire tenir une carte. Tester aussi les textes les plus longs.
 - Un seul verset, ou un fragment d’un long verset, à la fois ; les fragments se suivent dans leur ordre. Ne jamais sauter de verset ou de fragment.
 - Toucher hors d’un mot retourne la carte arabe/français lorsque la carte possède deux faces ; toucher un mot ouvre sa fiche. Un swipe ne doit ni retourner la carte ni ouvrir un mot.
-- Les listes ordinaires, recherches, fiches longues et contenus déroulants conservent leur scroll naturel. Sur une carte débordante, laisser défiler le contenu jusqu’au bord avant de naviguer.
+- Les listes ordinaires, recherches, fiches longues et contenus déroulants conservent leur scroll naturel. Dans une carte dont le contenu est trop long, faire défiler la zone interne jusqu’au bord avant de naviguer, sans agrandir la carte extérieure.
 - Les pincements, gestes diagonaux et gestes dans les contrôles spécialisés ne changent pas de carte.
 - Ne jamais terminer une lecture, valider une attestation, supprimer des données ou effectuer un acte irréversible par un swipe. « Terminer » est une action distincte et explicite.
 - Exception : le déplacement des perles du chapelet représente une interaction de comptage, pas une navigation entre cartes ; il conserve son geste propre et le choix de direction. Les gestes de fermeture des panneaux restent également propres à ces panneaux.
@@ -157,6 +158,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 ## 9. Contrôle avant publication
 
 - [ ] À froid, au retour sur un verset et après restauration de la page, la police arabe garde la même taille ; le découpage respecte les signes d’arrêt et n’omet aucun mot.
+- [ ] Mesurer les limites de la carte par rapport à la fenêtre visuelle et à la barre fixe : bord inférieur entièrement visible, même hauteur d’une transition à l’autre, commandes accessibles, police de transition nominale si elle tient, réduction mesurée sinon (défilement interne en dernier recours), à 320–430 px, après rotation et avec agrandissement du texte.
 - [ ] Les parcours restent accessibles et les liens vers les versets mènent au bon chapitre et au bon passage.
 - [ ] Le même geste change une seule carte dans les deux modes, y compris sur les longues sourates et chaque fragment.
 - [ ] Toucher un mot, retourner la carte, écouter, partager, ajouter aux favoris et terminer fonctionnent toujours.

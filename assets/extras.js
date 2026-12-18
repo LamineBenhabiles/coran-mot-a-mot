@@ -155,6 +155,7 @@
     passerelle.element.remove();
     passerelle=null;
     document.getElementById("page").classList.remove("avec-lien");
+    document.getElementById("page").style.removeProperty("--hauteur-transition");
     document.body.classList.remove("lecture-lien");
     for(const id of ["next","go"])document.getElementById(id).removeAttribute("aria-label");
     navigationLien();
@@ -172,48 +173,52 @@
     el.setAttribute("aria-live","polite");
     el.setAttribute("aria-label",tr("Transition thématique","صلة المقاطع"));
     el.innerHTML=`<style>
+     #page.avec-lien{height:var(--hauteur-transition,var(--hc,calc(100dvh - 110px)));min-height:0;max-height:var(--hauteur-transition,var(--hc,calc(100dvh - 110px)))}
+     body.lecture-lien{padding-bottom:0!important;overflow-y:hidden}
      #page.avec-lien>#flip{position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none;overflow:hidden;height:1px}
      #page.avec-lien>:not(#flip,#transition-lecture,#ligne,#auto-lecture),#page.avec-lien #ligne>:not(.maison,.so){display:none!important}
      #page.avec-lien #ligne{justify-content:space-between;pointer-events:none}
      #page.avec-lien #ligne .maison{pointer-events:auto}
      #page.avec-lien #auto-lecture{left:50%;right:auto;transform:translateX(-50%)}
-     #transition-lecture{--or:color-mix(in srgb,#c49b42 60%,var(--ink));box-sizing:border-box;display:flex;flex-direction:column;min-height:var(--hc,calc(100dvh - 110px));border:1px solid color-mix(in srgb,#cdab59 50%,var(--line));border-radius:18px;background:linear-gradient(145deg,#d3aa481c,transparent 50%,#d3aa4810),var(--card);color:var(--ink);padding:74px clamp(18px,5vw,36px) 58px;line-height:1.65;overflow-wrap:anywhere}
-     #transition-lecture .fil{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.86rem;font-weight:600;color:var(--red)}
-     #transition-lecture .piste{margin:10px 0 0;height:3px;border-radius:4px;background:var(--line)}
+     #transition-lecture{--or:color-mix(in srgb,#c49b42 60%,var(--ink));box-sizing:border-box;display:flex;flex-direction:column;height:100%;min-height:0;max-height:100%;overflow:hidden;border:1px solid color-mix(in srgb,#cdab59 50%,var(--line));border-radius:18px;background:linear-gradient(145deg,#d3aa481c,transparent 50%,#d3aa4810),var(--card);color:var(--ink);padding:72px clamp(16px,4.6vw,32px) 58px;line-height:1.55;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+     #transition-lecture .fil{display:flex;flex:none;justify-content:space-between;align-items:center;gap:6px;font-size:.86rem;font-weight:600;color:var(--red)}
+     #transition-lecture .piste{flex:none;margin:8px 0 0;height:3px;border-radius:4px;background:var(--line)}
      #transition-lecture .piste i{display:block;height:100%;background:var(--or);border-radius:inherit}
-     #transition-lecture .vues-transition{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding-block:32px}
-     #transition-lecture .vue-transition{text-align:center;max-width:38rem;width:100%;margin-inline:auto}
+     #transition-lecture .vues-transition{flex:1 1 0;display:flex;flex-direction:column;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding-block:clamp(10px,2.1vh,20px);scrollbar-width:thin}
+     #transition-lecture .vues-transition:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+     #transition-lecture .vue-transition{flex:none;text-align:center;max-width:38rem;width:100%;margin:auto}
      #transition-lecture .vue-transition[hidden]{display:none!important}
      #transition-lecture.fil-baqara .vue-transition{text-align:start;max-width:35rem}
-     #transition-lecture.fil-baqara .vue-transition p{font-size:clamp(17px,2.4vh,21px);line-height:1.65}
-     #transition-lecture.fil-baqara[lang=ar] .vue-transition p{font-size:clamp(22px,3vh,28px);line-height:1.8}
-     #transition-lecture .vue-transition small{display:block;color:var(--red);font-weight:600;font-size:.85rem;letter-spacing:.01em;margin-bottom:14px}
+     #transition-lecture.fil-baqara .vue-transition p{font-size:calc(clamp(1.0625rem,2.4vh,1.3125rem) * var(--echelle-transition,1));line-height:1.55}
+     #transition-lecture.fil-baqara[lang=ar] .vue-transition p{font-size:calc(clamp(1.375rem,3vh,1.75rem) * var(--echelle-transition,1));line-height:1.7}
+     #transition-lecture .vue-transition small{display:block;color:var(--red);font-weight:600;font-size:.85rem;letter-spacing:.01em;margin-bottom:8px}
      #transition-lecture .vue-transition .ref-avant{display:block;color:var(--mut);font-size:.8rem;margin:0 0 16px}
-     #transition-lecture .vue-transition h2{font-size:clamp(23px,5.8vw,32px);line-height:1.35;margin:0 0 18px;font-weight:650;color:var(--ink)}
-     #transition-lecture .vue-transition p{font-size:clamp(18px,2.5vh,22px);line-height:1.65;margin:0;white-space:normal}
+     #transition-lecture .vue-transition h2{font-size:calc(clamp(1.4375rem,5.8vw,2rem) * var(--echelle-transition,1));line-height:1.3;margin:0 0 12px;font-weight:650;color:var(--ink)}
+     #transition-lecture .vue-transition p{font-size:calc(clamp(1.125rem,2.5vh,1.375rem) * var(--echelle-transition,1));line-height:1.55;margin:0;white-space:normal}
      #transition-lecture .vue-transition h2:last-child{margin-bottom:0}
      #transition-lecture .rappel-transition{border-inline-start:2px solid var(--or);text-align:start;margin:0 0 26px;padding:0 12px;color:var(--mut)}
      #transition-lecture .rappel-transition small{margin:0 0 3px;color:var(--mut);font-size:.76rem;font-weight:500}
      #transition-lecture .rappel-transition p{font-size:clamp(13px,1.8vh,15px);line-height:1.4;color:var(--mut)}
      #transition-lecture .vue-transition .repere-transition{display:block;color:var(--mut);font-size:.8rem;margin:18px 0 0;font-weight:400}
-     #transition-lecture .citation-transition{margin:0;padding:0;font:inherit;font-size:clamp(18px,2.5vh,22px);line-height:1.65}
-     #transition-lecture[lang=ar] .citation-transition{font-family:Amiri,serif;font-size:clamp(23px,3vh,30px);line-height:1.9}
+     #transition-lecture .citation-transition{margin:0;padding:0;font:inherit;font-size:calc(clamp(1.125rem,2.5vh,1.375rem) * var(--echelle-transition,1));line-height:1.65}
+     #transition-lecture[lang=ar] .citation-transition{font-family:Amiri,serif;font-size:calc(clamp(1.4375rem,3vh,1.875rem) * var(--echelle-transition,1));line-height:1.9}
      #transition-lecture[lang=ar] .rappel-transition p{font-size:18px;line-height:1.45}
-     #transition-lecture .onglets-transition{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 91%,var(--or));margin-inline:auto;width:min(100%,420px)}
+     #transition-lecture .onglets-transition{display:flex;flex:none;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 91%,var(--or));margin-inline:auto;width:min(100%,420px)}
      #transition-lecture .onglets-transition button{flex:1;min-width:0;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:600 13px/1.25 Literata,serif;cursor:pointer;padding:6px 3px}
      #transition-lecture .onglets-transition button[aria-pressed=true]{background:var(--card);color:var(--red);box-shadow:0 1px 4px #0002}
      #transition-lecture .onglets-transition button:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
      #transition-lecture .onglets-transition[hidden]{display:none}
      #transition-lecture[lang=ar] .vue-transition{font-family:Amiri,serif}
-     #transition-lecture[lang=ar] .vue-transition p{font-size:clamp(22px,3vh,28px)}
-     #transition-lecture[lang=ar] .vue-transition h2{font-size:clamp(28px,6vw,36px)}
+     #transition-lecture[lang=ar] .vue-transition p{font-size:calc(clamp(1.375rem,3vh,1.75rem) * var(--echelle-transition,1))}
+     #transition-lecture[lang=ar] .vue-transition h2{font-size:calc(clamp(1.75rem,6vw,2.25rem) * var(--echelle-transition,1))}
      #transition-lecture[lang=ar] .onglets-transition button{font:700 17px/1.25 Amiri,serif}
-     @media(max-height:700px){#transition-lecture{padding-bottom:42px}#transition-lecture .vues-transition{padding-block:20px}}
+     @media(max-height:700px){#transition-lecture .vues-transition{padding-block:8px}}
+     @media(max-height:460px){#transition-lecture{padding-inline:14px}#transition-lecture .fil{line-height:1.1}#transition-lecture .vues-transition{padding-block:4px}}
      body.lecture-lien nav.bar #go,body.lecture-lien nav.bar #next{font-size:0!important}
      body.lecture-lien nav.bar #next:after{content:attr(data-suite);font:600 15px Literata,serif}
      body.lecture-lien nav.bar #go:after{content:attr(data-partie);font:600 15px Literata,serif}
      @media(max-height:700px){#transition-lecture{line-height:1.42}}
-    </style><div class="fil"><span></span><bdi dir="ltr"></bdi></div><div class="piste"><i></i></div><div class="vues-transition"></div><div class="onglets-transition" role="group" data-sans-swipe></div>`;
+    </style><div class="fil"><span></span><bdi dir="ltr"></bdi></div><div class="piste"><i></i></div><div class="vues-transition" tabindex="0" role="region" aria-label="${tr("Contenu de la transition","محتوى المقطع")}"></div><div class="onglets-transition" role="group" data-sans-swipe></div>`;
     el.querySelector(".fil span").textContent=tr("Partie ","المقطع ")+lien.numero+" / "+lien.total;
     el.querySelector("bdi").textContent=S+":"+debut+(lien.fin>debut?"–"+lien.fin:"");
     el.querySelector(".piste i").style.width=100*lien.numero/lien.total+"%";
@@ -261,8 +266,9 @@
       if(i<0||i>=rubriques.length)return false;
       if(i===index&&notifier)return true;
       index=i;
+      vues.scrollTop=0;
       rubriques.forEach(({bloc,btn},j)=>{bloc.hidden=j!==i;btn?.setAttribute("aria-pressed",String(j===i))});
-      if(passerelle?.element===el){passerelle.index=i;passerelle.mots=rubriques[i].mots;if(notifier)signalLien()}
+      if(passerelle?.element===el){passerelle.index=i;passerelle.mots=rubriques[i].mots;ajusterTexteTransition(el);if(notifier)signalLien()}
       return true;
     }
     passerelle={element:el,debut,sens,index:0,mots:rubriques[0].mots,defiler:d=>afficher(index+d)};
@@ -279,6 +285,7 @@
     document.body.classList.add("lecture-lien");
     navigationLien();
     window.scrollTo({top:0});
+    dimensionnerTransition(page);
     signalLien();
     return true;
   }
@@ -330,6 +337,9 @@
     var pg = document.getElementById("page"), nav = document.querySelector("nav.bar"), face = document.getElementById("fAr") || pg;
     var top = pg.getBoundingClientRect().top + scrollY, cs = getComputedStyle(face);
     var hauteur = innerHeight;
+    // Les barres du navigateur mobile peuvent réduire la fenêtre visuelle sans rotation.
+    var vv=window.visualViewport;
+    if(!stable && vv && Math.abs(vv.scale-1)<0.01)hauteur=Math.min(hauteur,vv.height);
     if (stable && self.CSS && CSS.supports("height", "100svh")) {
       if (!hauteurStable) {
         hauteurStable = document.createElement("div");
@@ -341,6 +351,34 @@
     }
     var bas = nav ? hauteur - nav.offsetHeight : hauteur;
     return { h: bas - top - 14, pad: parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth) };
+  }
+  // Garder la police nominale quand le texte tient ; sinon chercher la plus grande taille qui tient.
+  function ajusterTexteTransition(el){
+    const zone=el?.querySelector(".vues-transition");
+    if(!zone||!zone.clientHeight)return;
+    const scroll=zone.scrollTop;
+    const appliquer=s=>el.style.setProperty("--echelle-transition",String(s));
+    const tient=()=>zone.scrollHeight<=zone.clientHeight+1;
+    appliquer(1);
+    if(!tient()){
+      const corps=zone.querySelector(".vue-transition:not([hidden]) > :is(p,blockquote)") || zone.querySelector(".vue-transition:not([hidden]) > h2");
+      const nominal=corps?parseFloat(getComputedStyle(corps).fontSize):20;
+      const minimum=el.lang==="ar"?18:15.5;
+      let bas=Math.min(1,Math.max(.80,minimum/nominal)),haut=1;
+      appliquer(bas);
+      if(tient()){
+        for(let i=0;i<7;i++){const milieu=(bas+haut)/2;appliquer(milieu);if(tient())bas=milieu;else haut=milieu;}
+        appliquer(bas);
+      }
+    }
+    zone.tabIndex=tient()?-1:0;
+    zone.scrollTop=Math.min(scroll,Math.max(0,zone.scrollHeight-zone.clientHeight));
+  }
+  function dimensionnerTransition(pg, h) {
+    if(!passerelle || !pg)return;
+    const hauteur=Number.isFinite(h)?h:dispo(false).h;
+    pg.style.setProperty("--hauteur-transition",Math.max(1,Math.floor(hauteur))+"px");
+    ajusterTexteTransition(passerelle.element);
   }
   self.MESURE = function (ws) {
     var ar = document.getElementById("ar"), pg = document.getElementById("page");
@@ -1958,9 +1996,15 @@
       if(b){b.setAttribute("aria-expanded","false");b.focus({preventScroll:true});}
     }).observe(tiroirRepere,{attributes:true,attributeFilter:["class"]});
     var taille = function () {
-      c.style.setProperty("--hc", Math.max(260, dispo(false).h) + "px");
+      const h=dispo(false).h;
+      c.style.setProperty("--hc", Math.max(260,h) + "px");
+      dimensionnerTransition(c,h);
     };
     taille(); addEventListener("resize", taille); window.addEventListener("pageshow", taille);
+    window.visualViewport?.addEventListener("resize",taille);
+    document.fonts?.addEventListener("loadingdone",taille);
+    const barreLecture=document.querySelector("nav.bar");
+    if(barreLecture && typeof ResizeObserver!=="undefined")new ResizeObserver(taille).observe(barreLecture);
     // Le premier render inline peut intervenir avant le chargement des polices.
     // Refaire ce rendu (et non go(cur), cur étant local à la page de sourate)
     // avant d'afficher ou de rendre interactive la carte.
