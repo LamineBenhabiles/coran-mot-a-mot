@@ -14,7 +14,7 @@ const parseRef=q=>{const m=String(q||"").trim().match(/^(\d{1,3})\s*[:.\-]\s*(\d
 const digits=x=>String(x).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c));
 const params=new URLSearchParams(location.search), embedded=window!==top&&params.get("embed")==="1";
 const requested=parseRef(digits(params.get("ref")));
-let groups=[],byVerse=new Map(),center=requested||{s:3,v:113,end:113},trail=[],selected=null,page=0,mode="network",epoch=0,connections=[],expressionId=requested?(params.get("family")||params.get("expression")):null,catalog=false;
+let groups=[],byVerse=new Map(),center=requested||{s:3,v:113,end:113},trail=[],selected=null,page=0,mode="list",epoch=0,connections=[],expressionId=requested?(params.get("family")||params.get("expression")):null,catalog=false;
 const saved=embedded?null:lecture.reprisePage?.atlas;
 if(!requested&&saved&&valid(saved.center?.s,saved.center?.v)){center={s:saved.center.s,v:saved.center.v,end:valid(saved.center.s,saved.center.end)&&saved.center.end>=saved.center.v?saved.center.end:saved.center.v};trail=Array.isArray(saved.trail)?saved.trail.filter(x=>valid(x.s,x.v)&&valid(x.s,x.end)&&x.end>=x.v).slice(-40):[];mode=saved.mode==="list"?"list":"network";page=Math.max(0,Number(saved.page)||0);selected=saved.selected||null;expressionId=typeof saved.expressionId==="string"?saved.expressionId:null}
 if(!embedded)lecture.memoriserPage?.(()=>({atlas:{center,trail,mode,page,selected,expressionId}}));
@@ -58,7 +58,7 @@ function neighbors(c){
   const src=g[4].filter(r=>r[0]===c.s&&r[1]<=c.v&&r[2]>=c.v);
   for(const r of g[4]){
    if(src.includes(r))continue;
-   const k=key(r[0],r[1]),rel={i,g,r,src,type:type(g)};
+   const k=embedded?ref(r[0],r[1],r[2]):key(r[0],r[1]),rel={i,g,r,src,type:type(g)};
    if(!m.has(k))m.set(k,{...addr(r),key:k,kind:rel.type,relations:[]});
    const n=m.get(k);if(!n.relations.some(x=>x.i===i))n.relations.push(rel);
   }
@@ -70,7 +70,7 @@ function move(n,remember=true,nextExpression=expressionId){
  if(nextExpression&&!groups.some(g=>isFiltrable(g)&&expr(g).id===nextExpression&&occurrence(g,n)))nextExpression=null;
  if(remember&&(key(center.s,center.v)!==key(n.s,n.v)||expressionId!==nextExpression)){trail.push({...center,expressionId});if(trail.length>40)trail.shift()}
  expressionId=nextExpression;
- center={s:n.s,v:n.v,end:valid(n.s,n.end)&&n.end>=n.v?n.end:n.v};selected=null;page=0;closeCatalog();search.value="";render();if(embedded)work.scrollIntoView({block:"start"});
+ center={s:n.s,v:n.v,end:valid(n.s,n.end)&&n.end>=n.v?n.end:n.v};selected=null;page=0;closeCatalog();search.value="";render();if(embedded)window.scrollTo(0,0);
 }
 function goTrail(i){const n=trail[i];if(!n)return;trail=trail.slice(0,i);move(n,false,n.expressionId||null)}
 function renderTrail(){
@@ -205,7 +205,28 @@ async function showDetail(){
  try{const d=await verse(n.s,n.v);if(seq!==epoch)return;preview.replaceChildren();if(n.end>n.v)preview.append(el("p",t("Aperçu · premier verset du passage","معاينة · أول آية في المقطع"),"mut"));const a=el("p",d.w.map(w=>w.a).join(" "),"arabic");a.lang="ar";a.dir="rtl";preview.append(a);if(!ar&&d.fr)preview.append(el("p",d.fr,"trad"))}
  catch{if(seq===epoch)loading.textContent=t("Aperçu indisponible. Le lecteur reste accessible.","المعاينة غير متاحة. يمكنك فتح القارئ.")}
 }
-function render(){if(expressionId&&(!activeExpression()||!occurrence(activeExpression(),center)))expressionId=null;connections=neighbors(center);if(selected&&!connections.some(n=>n.key===selected))selected=null;renderExpressionFilter();paint();renderTrail();showDetail()}
+function renderLinkedList(){
+ graph.hidden=true;list.hidden=false;detail.hidden=true;
+ list.replaceChildren();$("atlas-count").textContent=ref(center.s,center.v)+" · "+connections.length+" "+t(connections.length===1?"passage lié":"passages liés",connections.length===1?"مقطع مرتبط":"مقاطع مرتبطة");
+ $("atlas-pagination").hidden=true;$("atlas-empty").hidden=connections.length>0;
+ $("atlas-empty").textContent=t("Aucun lien documenté pour ce verset.","لا توجد روابط موثقة لهذه الآية.");
+ for(const n of connections){
+  const b=btn(null,async()=>{
+   b.disabled=true;
+   try{await parent.atlasLireDepuisTiroir(window,n,()=>b.focus({preventScroll:true}))}
+   catch{status.hidden=false;status.textContent=t("Impossible d’ouvrir le lecteur.","تعذر فتح القارئ.")}
+   finally{b.disabled=false}
+  },"linked-passage type-"+n.kind);
+  const content=el("span",null,"desc"),head=el("span",null,"linked-heading");
+  head.append(el("strong",title(n.s)),el("b",ref(n.s,n.v,n.end),"ref"));content.append(head);
+  for(const rel of n.relations){
+   const line=el("span",null,"linked-relation type-"+rel.type);
+   line.append(el("span",t(rel.g[0],rel.g[1]),"linked-topic"),el("span",t(rel.r[3],rel.r[4]),"linked-angle"));content.append(line);
+  }
+  b.append(content,el("span",ar?"‹":"›","linked-chevron"));list.append(b);
+ }
+}
+function render(){if(expressionId&&(!activeExpression()||!occurrence(activeExpression(),center)))expressionId=null;connections=neighbors(center);if(selected&&!connections.some(n=>n.key===selected))selected=null;renderExpressionFilter();if(embedded){renderLinkedList();return}paint();renderTrail();showDetail()}
 function switchMode(m){mode=m;paint()}
 $("atlas-network").onclick=()=>switchMode("network");$("atlas-list").onclick=()=>switchMode("list");
 $("atlas-prev").onclick=()=>{page--;selected=null;paint();showDetail()};
@@ -236,5 +257,5 @@ function searchNow(){
 search.addEventListener("input",searchNow);search.addEventListener("keydown",e=>{if(e.key==="Enter"){const r=parseRef(digits(search.value));if(r){e.preventDefault();move(r,true,null)}}if(e.key==="Escape"&&!results.hidden){closeCatalog();e.stopPropagation()}});
 if(embedded)document.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();parent.atlasFermerDepuisTiroir?.(window)}});
 status.textContent=t("Chargement des connexions…","جاري تحميل الروابط…");
-loadGroups().then(g=>{groups=g;indexer();status.hidden=true;work.hidden=false;expressionButton.hidden=false;expressionButton.textContent=t("Expressions récurrentes","التعابير المتكررة")+" · "+groups.filter(isExpression).length;render();if(saved&&!requested)lecture.replacer?.()}).catch(()=>{status.textContent=t("Impossible de charger les connexions. Actualise la page lorsque la connexion est disponible.","تعذر تحميل الروابط. أعد تحميل الصفحة عند توفر الاتصال.")});
+loadGroups().then(g=>{groups=g;indexer();status.hidden=true;work.hidden=false;expressionButton.hidden=embedded;expressionButton.textContent=t("Expressions récurrentes","التعابير المتكررة")+" · "+groups.filter(isExpression).length;render();if(saved&&!requested)lecture.replacer?.()}).catch(()=>{status.textContent=t("Impossible de charger les connexions. Actualise la page lorsque la connexion est disponible.","تعذر تحميل الروابط. أعد تحميل الصفحة عند توفر الاتصال.")});
 })();

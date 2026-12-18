@@ -803,11 +803,11 @@
     document.fonts?.ready.then(programmerExpressions);document.fonts?.addEventListener("loadingdone",programmerExpressions);
     programmerExpressions();
   }
-  function atlasDisponible(){return !!(S&&V&&!self.CADRE&&self===top&&!self.tesbihLecture&&!self.dialogueRepere&&!passerelle)}
+  function atlasDisponible(){return !!(S&&V&&!self.CADRE&&self===top&&!self.tesbihLecture&&!self.dialogueRepere&&!passerelle&&echosPour(S,V).length)}
   function majAtlas(){
     const b=document.getElementById("atlas-verset");if(!b)return;
     b.hidden=!atlasDisponible();
-    b.title=texteRepere("Atlas coranique","أطلس القرآن");
+    b.title=texteRepere("Versets liés","الآيات المرتبطة");
     b.setAttribute("aria-label",b.title);
   }
   function fermerAtlas(retour=false){
@@ -868,7 +868,16 @@
     #page #atlas-verset{position:absolute;bottom:12px;left:62px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--or,var(--red));display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation}
     #page #atlas-verset[hidden],#page.avec-lien #atlas-verset{display:none!important}
     #page #atlas-verset svg{pointer-events:none}
+    #page:has(#atlas-verset[hidden]) #lampe{left:62px}
     @media(max-width:400px){
+      #page:has(#atlas-verset[hidden]):has(#lampe:not([hidden])){--pas-action:calc((100% - 12px) / 6)}
+      #page:has(#atlas-verset[hidden]):has(#lampe:not([hidden])) :is(#retourner-verset,#repeter-sourate,#lampe,#auto-lecture,#son,#partage,#coeur){width:min(42px,calc(var(--pas-action) - 4px));height:auto;aspect-ratio:1;bottom:12px}
+      #page:has(#atlas-verset[hidden]):has(#lampe:not([hidden])) :is(#retourner-verset,#repeter-sourate){left:8px}
+      #page:has(#atlas-verset[hidden]):has(#lampe:not([hidden])) #lampe{left:calc(8px + var(--pas-action))}
+      #page:has(#atlas-verset[hidden]):has(#lampe:not([hidden])) #coeur{right:8px}
+      #page:has(#atlas-verset[hidden]):has(#lampe:not([hidden])) #partage{right:calc(8px + var(--pas-action))}
+      #page:has(#atlas-verset[hidden]):has(#lampe:not([hidden])) #son{right:calc(8px + 2 * var(--pas-action))}
+      #page:has(#atlas-verset[hidden]):has(#lampe:not([hidden])) #auto-lecture{right:calc(8px + 3 * var(--pas-action))}
       #page:has(#atlas-verset:not([hidden])){--pas-action:calc((100% - 12px) / 7)}
       #page:has(#atlas-verset:not([hidden])) :is(#retourner-verset,#repeter-sourate,#atlas-verset,#lampe,#auto-lecture,#son,#partage,#coeur){width:min(42px,calc(var(--pas-action) - 4px));height:auto;aspect-ratio:1;bottom:12px}
       #page:has(#atlas-verset:not([hidden])) :is(#retourner-verset,#repeter-sourate){left:8px}
@@ -1293,7 +1302,7 @@
     ajouter("h3",rect?texteRepere("L’attitude enseignée","السلوك الذي ترشد إليه الآية"):texteRepere("Le réconfort apporté","وجه التطمين"),"rectification-sous-titre");
     ajouter("p",texteRepere(...(rect?m.attitude:m.reconfort)),"rectification-texte");
     if(atlasDisponible()){
-      const lien=ajouter("button",texteRepere("Explorer la famille dans l’Atlas","استكشف المجموعة في الأطلس"),"repere-suite");
+      const lien=ajouter("button",texteRepere("Voir les versets liés","عرض الآيات المرتبطة"),"repere-suite");
       lien.type="button";lien.addEventListener("click",()=>ouvrirAtlas(m.famille,b));
     }
   }

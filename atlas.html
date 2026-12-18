@@ -86,9 +86,20 @@ main.atlas{max-width:680px;padding-top:12px}main.atlas h1.compact{margin:4px 44p
 html.atlas-embarque body{background:var(--card);padding:0!important}
 html.atlas-embarque main.atlas{margin:0 auto;padding:2px 3px 14px;max-width:680px}
 html.atlas-embarque main.atlas>.back,html.atlas-embarque main.atlas>h1,html.atlas-embarque #bouton-retour{display:none!important}
-html.atlas-embarque .atlas .surface{margin-top:10px;padding:8px}
-html.atlas-embarque .atlas .graph{min-height:260px}
-html.atlas-embarque .atlas .detail{margin-top:10px}
+html.atlas-embarque .atlas :is(.search,.expressions-toggle,.results,.seg,.graph,.legend,.page-controls,.trail,.detail){display:none!important}
+html.atlas-embarque .atlas .surface{margin-top:0;padding:0;border:0;background:transparent;border-radius:0}
+html.atlas-embarque .atlas .toolbar{padding:4px 4px 8px}
+html.atlas-embarque .atlas .active-expression{margin:0 0 10px}
+html.atlas-embarque .atlas .listview{margin:0}
+.atlas .linked-passage{width:100%;padding:12px 4px;gap:10px;min-height:64px;align-items:center}
+.atlas .linked-passage:disabled{opacity:.65}
+.atlas .linked-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:15px}
+.atlas .linked-heading .ref{white-space:nowrap}
+.atlas .linked-relation{display:grid;gap:3px;margin-top:6px;line-height:1.4}
+.atlas .linked-topic{color:var(--rel);font-size:13px;font-weight:600}
+.atlas .linked-angle{color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.atlas .linked-chevron{color:var(--atlas-accent);font-size:22px;flex:none}
+html.atlas-embarque .atlas #atlas-note{line-height:1.5}
 @media(prefers-reduced-motion:reduce){.atlas *{scroll-behavior:auto!important}}
 </style></head><body>
 <main class="univers atlas">
@@ -101,7 +112,7 @@ html.atlas-embarque .atlas .detail{margin-top:10px}
 <div id="atlas-work" hidden>
 <div id="atlas-active-expression" class="active-expression" hidden></div>
 <section class="surface" aria-label="Connexions du verset">
-<div class="toolbar"><p class="mut" id="atlas-count"></p><div class="seg" role="group" aria-label="Présentation"><button id="atlas-network" type="button" aria-pressed="true">Réseau</button><button id="atlas-list" type="button" aria-pressed="false">Liste</button></div></div>
+<div class="toolbar"><p class="mut" id="atlas-count"></p><div class="seg" role="group" aria-label="Présentation"><button id="atlas-network" type="button" aria-pressed="false">Réseau</button><button id="atlas-list" type="button" aria-pressed="true">Liste</button></div></div>
 <div id="atlas-graph" class="graph" aria-label="Réseau des versets"></div>
 <div id="atlas-items" class="listview" hidden></div>
 <div id="atlas-legend" class="legend"></div>
