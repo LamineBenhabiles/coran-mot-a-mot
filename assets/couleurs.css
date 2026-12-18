@@ -60,3 +60,7 @@ html[data-partie]:not(.sans-couleurs) .carte .page{background:var(--pt-f);border
 html:not(.sans-couleurs) :is(#ar .w.c-connecteur,#sb .big.c-connecteur,.fs-connecteur){color:var(--c-connecteur)}
 #sb .connecteur-role{margin:12px 0;color:var(--ink);font-size:14px;line-height:1.65}
 #sb .connecteur-role strong{display:block;color:var(--mut);font-size:12px;font-weight:600}
+
+/* وَ est non liant à gauche ; فَ est liant : ne pas couper son glyphe du mot. */
+html:not(.sans-couleurs) :is(#ar,#sb) .prefixe-wa{color:var(--c-connecteur)}
+html:not(.sans-couleurs) :is(#ar,#sb) .prefixe-fa{text-decoration:underline dotted var(--c-connecteur);text-decoration-thickness:1px;text-underline-offset:.30em;text-decoration-skip-ink:auto}
