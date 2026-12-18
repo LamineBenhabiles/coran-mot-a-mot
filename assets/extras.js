@@ -663,6 +663,112 @@
   cssFamilleMot.textContent="#sheet .famille-mot-lien{display:grid;margin:12px 0;border-top:1px solid var(--line)}#sheet .famille-mot-lien a{display:flex;align-items:center;min-height:44px;color:var(--or,var(--red));font-size:14px;text-decoration:none;padding:8px 0}";
   document.head.append(cssFamilleMot);
   // Atlas : le même tiroir que la fiche d'un mot, sans modifier le verset ou son fragment.
+  // Expressions : les bornes sont calculées exclusivement à partir des extraits exacts de l'Atlas.
+  const indexExpressions=new Map();
+  for(const g of echosCoraniques){
+    if(g[5]!=="expression"||!g[7]?.id)continue;
+    for(const r of g[4]){
+      const extraits=typeof r[5]==="string"?r[5].split("\n"):[];
+      if(extraits.length!==r[2]-r[1]+1)continue;
+      extraits.forEach((extrait,i)=>{
+        const k=r[0]+":"+(r[1]+i);
+        if(!indexExpressions.has(k))indexExpressions.set(k,[]);
+        indexExpressions.get(k).push({g,extrait});
+      });
+    }
+  }
+  function expressionBornes(mots,extrait){
+    let trouve=null;
+    for(let i=0;i<mots.length;i++){
+      let t="";
+      for(let j=i;j<mots.length;j++){
+        t+=(j===i?"":" ")+mots[j];
+        if(t===extrait){if(trouve)return null;trouve=[i,j+1];break}
+        if(!extrait.startsWith(t+" "))break;
+      }
+    }
+    return trouve;
+  }
+  let atlasDeclencheur=null,expressionFrame=0;
+  function programmerExpressions(){
+    if(!expressionFrame)expressionFrame=requestAnimationFrame(()=>{expressionFrame=0;peindreExpressions()});
+  }
+  function expressionBoutons(hint,marques){
+    let actions=hint.querySelector(".expression-hint-actions");
+    const signature=marques.map(m=>m.g[7].id).join("|");
+    if(!signature){
+      actions?.remove();hint.classList.remove("expression-hint-active");
+      hint.querySelector(".expression-hint-original")?.removeAttribute("aria-hidden");return;
+    }
+    let original=hint.querySelector(".expression-hint-original");
+    if(!original){
+      original=document.createElement("span");original.className="expression-hint-original";
+      for(const n of Array.from(hint.childNodes))if(n!==actions)original.append(n);
+      hint.prepend(original);
+    }
+    original.setAttribute("aria-hidden","true");hint.classList.add("expression-hint-active");
+    if(actions?.dataset.signature===signature)return;
+    actions?.remove();actions=document.createElement("span");actions.className="expression-hint-actions";
+    actions.dataset.signature=signature;
+    for(const {g} of marques){
+      const b=document.createElement("button");b.type="button";b.className="expression-marker";b.dataset.sansSwipe="";
+      b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-controls","sheet");b.setAttribute("aria-expanded","false");
+      const titre=texteRepere(g[0],g[1]),n=g[4].length;
+      const label=marques.length===1?texteRepere("Expression récurrente","تعبير متكرر"):titre;
+      b.title=titre+" · "+n+" "+texteRepere("occurrences","مواضع");
+      b.setAttribute("aria-label",texteRepere("Explorer : ","استكشف: ")+b.title);
+      const signe=document.createElement("span");signe.className="expression-marker-signe";signe.setAttribute("aria-hidden","true");
+      const texte=document.createElement("span");texte.className="expression-marker-label";texte.textContent=label+" · "+n;
+      b.append(signe,texte);b.addEventListener("click",e=>{e.stopPropagation();ouvrirAtlas(g[7].id,b)});actions.append(b);
+    }
+    hint.append(actions);
+  }
+  function peindreExpressions(){
+    const ar=document.getElementById("ar"),hint=document.querySelector("#fAr .hint");if(!ar||!hint)return;
+    ar.querySelector(".expression-lines")?.remove();ar.classList.remove("expression-reperes");
+    const liste=atlasDisponible()?indexExpressions.get(S+":"+V):null;
+    const v=liste?verset():null,marques=[];
+    if(v?.w?.length){
+      const mots=v.w.map(w=>w.a),visibles=Array.from(ar.querySelectorAll("button.w[data-i]"));
+      for(const {g,extrait} of liste){
+        const bornes=expressionBornes(mots,extrait);if(!bornes)continue;
+        const boutons=visibles.filter(b=>+b.dataset.i>=bornes[0]&&+b.dataset.i<bornes[1]);
+        if(boutons.length)marques.push({g,boutons});
+      }
+    }
+    expressionBoutons(hint,marques);
+    if(!marques.length)return;
+    ar.classList.add("expression-reperes");
+    const layer=document.createElement("span");layer.className="expression-lines";layer.setAttribute("aria-hidden","true");
+    const font=parseFloat(getComputedStyle(ar).fontSize)||32;
+    for(const {boutons} of marques){
+      const lignes=[];
+      for(const b of boutons){
+        if(!b.offsetWidth||!b.offsetHeight)continue;
+        const x=b.offsetLeft,y=b.offsetTop,w=b.offsetWidth,h=b.offsetHeight;
+        const milieu=y+h/2;let l=lignes.find(l=>Math.abs(l.milieu-milieu)<font*.65);
+        if(!l){l={milieu,gauche:x,droite:x+w,bas:y+h};lignes.push(l)}
+        else{l.gauche=Math.min(l.gauche,x);l.droite=Math.max(l.droite,x+w);l.bas=Math.max(l.bas,y+h)}
+      }
+      for(const l of lignes){
+        const trait=document.createElement("span");trait.className="expression-line";
+        trait.style.left=l.gauche+"px";trait.style.width=(l.droite-l.gauche)+"px";
+        trait.style.top=(l.bas-Math.max(4,font*.10))+"px";layer.append(trait);
+      }
+    }
+    ar.append(layer);
+  }
+  function initialiserExpressions(){
+    const ar=document.getElementById("ar");if(!ar)return;
+    new MutationObserver(records=>{
+      if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&n.matches("button.w"))))programmerExpressions();
+    }).observe(ar,{childList:true});
+    if(typeof ResizeObserver==="function")new ResizeObserver(programmerExpressions).observe(ar);
+    addEventListener("resize",programmerExpressions);addEventListener("pageshow",programmerExpressions);
+    document.addEventListener("transition-lecture-change",programmerExpressions);
+    document.fonts?.ready.then(programmerExpressions);document.fonts?.addEventListener("loadingdone",programmerExpressions);
+    programmerExpressions();
+  }
   function atlasDisponible(){return !!(S&&V&&!self.CADRE&&self===top&&!self.tesbihLecture&&!self.dialogueRepere&&!passerelle)}
   function majAtlas(){
     const b=document.getElementById("atlas-verset");if(!b)return;
@@ -676,9 +782,10 @@
     document.getElementById("scrim")?.classList.remove("open");
     d.remove();
     const b=document.getElementById("atlas-verset");
-    if(b){b.setAttribute("aria-expanded","false");if(retour&&!b.hidden)b.focus({preventScroll:true})}
+    const cible=atlasDeclencheur;atlasDeclencheur=null;cible?.setAttribute("aria-expanded","false");
+    if(b){b.setAttribute("aria-expanded","false");if(retour&&!b.hidden)(cible?.isConnected?cible:b).focus({preventScroll:true})}
   }
-  function ouvrirAtlas(){
+  function ouvrirAtlas(expressionId=null,declencheur=null){
     const b=document.getElementById("atlas-verset"),sb=document.getElementById("sb"),sh=document.getElementById("sheet"),sc=document.getElementById("scrim");
     if(!atlasDisponible()||!b||!sb||!sh||!sc)return;
     if(sh.classList.contains("open")&&sb.querySelector("#atlas-tiroir")){fermerAtlas(true);return}
@@ -687,6 +794,8 @@
     const h=document.createElement("h2");h.id="atlas-tiroir-titre";h.textContent=b.title;
     const f=document.createElement("iframe");f.id="atlas-tiroir-vue";f.title=b.title;
     const url=new URL("atlas.html",racineEchos);url.searchParams.set("ref",S+":"+V);url.searchParams.set("embed","1");
+    if(expressionId&&indexExpressions.get(S+":"+V)?.some(m=>m.g[7].id===expressionId))url.searchParams.set("expression",expressionId);
+    atlasDeclencheur=declencheur||b;atlasDeclencheur.setAttribute("aria-expanded","true");
     f.src=url.href;d.append(h,f);sb.replaceChildren(d);
     sh.classList.add("open");sc.classList.add("open");sh.scrollTop=0;
     b.setAttribute("aria-expanded","true");
@@ -708,6 +817,19 @@
   };
   const cssAtlasTiroir=document.createElement("style");
   cssAtlasTiroir.textContent=`
+    #ar.expression-reperes{position:relative;--expression-gold:light-dark(#946a15,#dfbd64)}
+    .expression-lines{position:absolute;inset:0;pointer-events:none;display:block;color:var(--expression-gold)}
+    .expression-line{position:absolute;height:5px;border:1.5px solid currentColor;border-top:0;border-radius:0 0 4px 4px;opacity:.85}
+    #fAr .hint.expression-hint-active{position:relative}
+    .expression-hint-active .expression-hint-original{visibility:hidden}
+    .expression-hint-actions{position:absolute;inset:0 0 auto;display:flex;justify-content:center;align-items:flex-start;gap:6px;pointer-events:none;z-index:1}
+    .expression-marker{pointer-events:auto;touch-action:manipulation;min-height:44px;max-width:100%;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;border:0;background:none;font:inherit;font-size:12px;font-weight:600;line-height:1.2;color:light-dark(#80590e,#dfbd64);cursor:pointer;border-radius:8px}
+    .expression-marker:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+    .expression-marker-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .expression-marker-signe{display:inline-block;flex:0 0 15px;height:7px;border:1.5px solid currentColor;border-top:0;border-radius:0 0 3px 3px}
+    html.sans-couleurs #ar.expression-reperes{--expression-gold:var(--mut)}
+    html.sans-couleurs .expression-marker{color:var(--mut)}
+    #page.avec-lien .expression-hint-actions,#page.avec-lien .expression-lines{display:none}
     #page #atlas-verset{position:absolute;bottom:12px;left:62px;z-index:3;width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--or,var(--red));display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation}
     #page #atlas-verset[hidden],#page.avec-lien #atlas-verset{display:none!important}
     #page #atlas-verset svg{pointer-events:none}
@@ -1694,7 +1816,7 @@
     const at=document.createElement("button");at.id="atlas-verset";at.type="button";at.hidden=true;at.dataset.sansSwipe="";
     at.setAttribute("aria-haspopup","dialog");at.setAttribute("aria-controls","sheet");at.setAttribute("aria-expanded","false");
     at.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12 5 5m7 7 7-7m-7 7-7 7m7-7 7 7"/><circle cx="12" cy="12" r="3" fill="var(--card)"/><circle cx="5" cy="5" r="2.5" fill="var(--card)"/><circle cx="19" cy="5" r="2.5" fill="var(--card)"/><circle cx="5" cy="19" r="2.5" fill="var(--card)"/><circle cx="19" cy="19" r="2.5" fill="var(--card)"/></svg>';
-    at.addEventListener("click",e=>{e.stopPropagation();ouvrirAtlas()});c.appendChild(at);
+    at.addEventListener("click",e=>{e.stopPropagation();ouvrirAtlas()});c.appendChild(at);initialiserExpressions();
     var lp = document.createElement("button"); lp.id = "lampe"; lp.type = "button"; lp.hidden = true; lp.title = "Perspective du verset"; lp.setAttribute("aria-label", "Perspective du verset");
     lp.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>';
     lp.addEventListener("click", function (e) { e.stopPropagation(); ouvrirPerspective(); });
@@ -1743,7 +1865,7 @@
     const faceRepere=document.getElementById('flip');
     if(faceRepere){
       let langueFace=faceRepere.classList.contains("inv");
-      new MutationObserver(()=>{const inv=faceRepere.classList.contains("inv");if(inv!==langueFace){langueFace=inv;fermerRepere(false);fermerAtlas(false)}}).observe(faceRepere,{attributes:true,attributeFilter:['class']});
+      new MutationObserver(()=>{const inv=faceRepere.classList.contains("inv");if(inv!==langueFace){langueFace=inv;fermerRepere(false);fermerAtlas(false);programmerExpressions()}}).observe(faceRepere,{attributes:true,attributeFilter:['class']});
     }
     // Les fermetures natives (croix, fond, Échap, geste du tiroir) synchronisent le repère.
     const tiroirRepere=document.getElementById("sheet");

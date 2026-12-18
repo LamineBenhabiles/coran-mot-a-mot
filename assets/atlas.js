@@ -14,7 +14,7 @@ const parseRef=q=>{const m=String(q||"").trim().match(/^(\d{1,3})\s*[:.\-]\s*(\d
 const digits=x=>String(x).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c));
 const params=new URLSearchParams(location.search), embedded=window!==top&&params.get("embed")==="1";
 const requested=parseRef(digits(params.get("ref")));
-let groups=[],byVerse=new Map(),center=requested||{s:3,v:113,end:113},trail=[],selected=null,page=0,mode="network",epoch=0,connections=[],expressionId=null,catalog=false;
+let groups=[],byVerse=new Map(),center=requested||{s:3,v:113,end:113},trail=[],selected=null,page=0,mode="network",epoch=0,connections=[],expressionId=requested?params.get("expression"):null,catalog=false;
 const saved=embedded?null:lecture.reprisePage?.atlas;
 if(!requested&&saved&&valid(saved.center?.s,saved.center?.v)){center={s:saved.center.s,v:saved.center.v,end:valid(saved.center.s,saved.center.end)&&saved.center.end>=saved.center.v?saved.center.end:saved.center.v};trail=Array.isArray(saved.trail)?saved.trail.filter(x=>valid(x.s,x.v)&&valid(x.s,x.end)&&x.end>=x.v).slice(-40):[];mode=saved.mode==="list"?"list":"network";page=Math.max(0,Number(saved.page)||0);selected=saved.selected||null;expressionId=typeof saved.expressionId==="string"?saved.expressionId:null}
 if(!embedded)lecture.memoriserPage?.(()=>({atlas:{center,trail,mode,page,selected,expressionId}}));
@@ -112,16 +112,35 @@ async function verse(s,v){
  if(!cache.has(s)){const p=fetch(meta.get(s).page).then(r=>{if(!r.ok)throw Error("Verset");return r.text()}).then(h=>{const start=h.indexOf("const D=");if(start<0)throw Error("Corpus");const raw=h.slice(start+8).split("\n",1)[0].trim().replace(/;$/,"");const rows=JSON.parse(raw);if(!Array.isArray(rows)||rows.length!==meta.get(s).versets)throw Error("Corpus");return rows});cache.set(s,p);p.catch(()=>cache.delete(s))}
  const d=(await cache.get(s))[v-1];if(d?.n!==v||!Array.isArray(d.w))throw Error("Référence");return d;
 }
-function expressionExcerpt(r,label){
+// Comparaison lexicale : les extraits affichés gardent exactement leur graphie et leurs espaces.
+function expressionTokens(quote){
+ return (quote.match(/\s+|\S+/gu)||[]).map(raw=>({raw,norm:raw.normalize("NFC").replace(/[\p{M}\u06d6-\u06edـ\s]/gu,"").replace(/ٱ/g,"ا")}));
+}
+function expressionDiff(a,b){
+ const A=expressionTokens(a).map((x,i)=>({...x,i})).filter(x=>x.norm),B=expressionTokens(b).map((x,i)=>({...x,i})).filter(x=>x.norm);
+ const dp=Array.from({length:A.length+1},()=>Array(B.length+1).fill(0));
+ for(let i=A.length-1;i>=0;i--)for(let j=B.length-1;j>=0;j--)dp[i][j]=A[i].norm===B[j].norm?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+ const da=new Set(A.map(x=>x.i)),db=new Set(B.map(x=>x.i));let i=0,j=0;
+ while(i<A.length&&j<B.length){
+  if(A[i].norm===B[j].norm){da.delete(A[i++].i);db.delete(B[j++].i)}
+  else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;
+ }
+ return [da,db];
+}
+function expressionExcerpt(r,label,diff=null){
  const b=el("div",null,"expression-extrait");
- const a=el("p",r[5],"expression-ar");a.lang="ar";a.dir="rtl";
+ const a=el("p",null,"expression-ar");a.lang="ar";a.dir="rtl";
+ if(diff)expressionTokens(r[5]).forEach((x,i)=>a.append(diff.has(i)?el("span",x.raw,"expression-difference"):document.createTextNode(x.raw)));
+ else a.textContent=r[5];
  b.append(el("small",label+" · "+ref(r[0],r[1],r[2])),a,el("p",t(r[3],r[4]),"expression-angle"));return b;
 }
 function expressionRelation(g,source,destination){
  const sec=el("section",null,"relation type-expression");
  sec.append(el("h3",t(g[0],g[1])),el("span",exprLabel(g),"expr-kind"),el("p",t(g[2],g[3])));
- if(source)sec.append(expressionExcerpt(source,t("Au centre","في المركز")));
- if(destination)sec.append(expressionExcerpt(destination,t("Expression liée","التعبير المرتبط")));
+ const [da,db]=source&&destination?expressionDiff(source[5],destination[5]):[null,null];
+ if(da?.size||db?.size)sec.append(el("small",t("Mots qui varient","الألفاظ المختلفة"),"expression-diff-note"));
+ if(source)sec.append(expressionExcerpt(source,t("Au centre","في المركز"),da));
+ if(destination)sec.append(expressionExcerpt(destination,t("Expression liée","التعبير المرتبط"),db));
  if(expressionId!==expr(g).id)sec.append(btn(t("Voir les "+g[4].length+" occurrences","عرض المواضع "+g[4].length),()=>focusExpression(g),"outil expression-more"));
  return sec;
 }

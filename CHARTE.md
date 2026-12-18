@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.7 · décembre 2026
+Version 2.8 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -107,7 +107,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 ### Échos coraniques
 
 - Les rapprochements sont des aides éditoriales, non un tafsir ni une équivalence entre versets : une relation précise, une référence inclusive et un angle distinct par passage, dans les deux langues.
-- Les échos sont intégrés au tiroir des repères et à la lampe existante ; par défaut repliés si une explication est présente. Une famille à la fois, trois destinations visibles puis extension volontaire. L'accès direct au réseau utilise uniquement le bouton Atlas décrit ci-dessous.
+- Les échos sont intégrés au tiroir des repères et à la lampe existante ; par défaut repliés si une explication est présente. Une famille à la fois, trois destinations visibles puis extension volontaire. L'accès direct au réseau général utilise le bouton Atlas décrit ci-dessous ; les repères d'expressions ouvrent leur famille.
 - Le passage associé est consulté dans la carte commune en plein écran, sans changer la position de lecture ni les versets vus. Le retour ferme ce parcours, retrouve le tiroir et remet le focus sur le lien. Éviter les parcours imbriqués.
 - Vérifier les références et les relations, ne pas forcer un rapprochement sur chaque verset. Ne jamais modifier le texte, la traduction ou le découpage pour les échos.
 
@@ -123,7 +123,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 
 ### Expressions coraniques récurrentes
 
-- Dans l’Atlas seulement, le catalogue « Expressions récurrentes » donne accès aux familles éditoriales ; sélectionner une famille isole ses occurrences dans le réseau existant, sans modifier la carte de lecture. Le bouton « Toutes les connexions » revient au réseau complet du même verset. Le recentrage et son historique conservent le filtre.
+- Le catalogue « Expressions récurrentes » donne accès aux familles éditoriales ; sélectionner une famille isole ses occurrences dans le réseau existant. Sur la face arabe du lecteur principal, un trait doré en forme d'accolade basse réunit les mots de chaque expression documentée, ligne par ligne ; un repère tactile de 44 px dans la zone d'aide ouvre directement sa famille dans le tiroir Atlas. Ne pas recolorer les mots, modifier leur toucher, déplacer le texte ou ajouter une action permanente. Dans un verset fragmenté seuls les mots et repères du fragment visible sont signalés ; plusieurs familles peuvent coexister. Sans couleurs, le repère prend la teinte neutre. Le bouton « Toutes les connexions » revient au réseau complet du même verset. Le recentrage et son historique conservent le filtre. Dans les détails d'une connexion d'expression, seuls les mots qui varient entre les deux extraits sont mis en évidence par comparaison lexicale ; l'arabe affiché reste strictement celui du corpus.
 - Le type de lien « Expression » distingue les répétitions des rapprochements thématiques. « Mêmes mots » signifie mêmes mots dans le corpus après neutralisation des marques de récitation et de vocalisation ; « Variantes proches » signifie variation textuelle explicitement documentée (particule, construction ou complément). Ne pas présenter des occurrences comme synonymes ni leur attribuer une nuance non attestée.
 - Source commune : ligne JSON `echosCoraniques`. Pour une famille de type `expression`, le sixième champ de chaque occurrence contient l'extrait exact issu des mots du corpus, et le huitième champ du groupe contient `{id,kind}` (identifiant stable et catégorie `same` ou `variant`). Pour une formule qui s'étend sur deux versets, indiquer les bornes inclusives et conserver les deux lignes. Le texte arabe est repris sans correction ni normalisation pour l'affichage.
 - Décembre 2026 : scan des 6 236 versets, 14 familles éditoriales (dont la famille existante sur l'observation de la Terre), 144 occurrences vérifiées. Les gloses contextuelles en français et arabe distinguent les usages ; la sélection des familles n'est pas exhaustive. Le catalogue et le graphe utilisent les mêmes données, sans répéter ces contenus dans un nouvel univers.
