@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.14 · décembre 2026
+Version 2.15 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -92,6 +92,8 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 
 ### Transitions thématiques
 
+- Un cœur correspond à une partie thématique dont tous les versets sont consultés, donc à une carte de transition (576 pour le Coran, 24 pour Al-Baqara). La consultation des transitions seules ne valide aucune lecture et ne crée aucun cœur. Toucher le compteur de parties sur la liste des sourates ou dans le lecteur ouvre les cartes de transition de la sourate en plein écran, dans leur ordre, depuis la première ; depuis une transition, le compteur ouvre la carte correspondante. Prévoir Précédent / Suivant, gestes communs et sélection directe d'une étape, références, progression en versets et statut du cœur. Utiliser les titres, résumés et macro-étapes de transitions.js comme source unique, même si les transitions intercalées sont désactivées. « Lire le passage » ouvre le premier verset de la partie ; fermer restitue la vue et la position de départ. Ne pas ajouter de nouvelles cartes au parcours de lecture ni de menu. Les cartes de consultation présentent la rubrique principale de chaque transition, sans dupliquer les onglets secondaires du lecteur. La légende du tajwîd reste inchangée.
+
 - Pilote Al-Baqara (uniquement sourate 2) : conserver les 24 parties du lecteur et les huit grandes étapes de « Comprendre ». Chaque carte montre une seule liaison narrative bilingue, sans onglets, sans citation séparée, sans rappel à ouvrir : étape de lecture, titre, court paragraphe reliant le passage à la trajectoire de la sourate et références précises. La première carte annonce le fil de la guidance ; les suivantes mettent en relation les versets sans inventer de causalité. Un geste ou un clic passe directement à la carte de verset adjacente. Mentionner les divergences et les exceptions au sein des groupes lorsque le texte les distingue. Le contenu est une proposition éditoriale de lecture, pas un tafsir imposé. Les autres sourates conservent pour l’instant les trois rubriques ci-dessous.
 
 - Faire évoluer les cartes de transition existantes, sans en ajouter, sans modifier les bornes des parties, les fragments ni l’ordre des versets. Respecter le réglage facultatif actuel.
@@ -177,6 +179,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - [ ] Tester le retour depuis une fiche, un parcours, un verset et un lien direct : une seule commande, destination annoncée, origine exacte si connue et parent logique sinon.
 - [ ] Vérifier les repères contextuels aux bornes inclusives, sur les fragments, dans les deux langues et en cartes intégrées ; l’explication utilise le tiroir des mots, se ferme sans perte de progression et ne déclenche ni retournement ni swipe ; vérifier que la fiche d’un mot fonctionne encore.
 - [ ] Pour toute sourate révisée, vérifier son fil d’or en relisant les cartes dans l’ordre et en les confrontant aux versets et à « Comprendre » : ouverture, articulation des passages, références, cohérence des deux langues et aboutissement ou reprise si attestés. Aucun résumé isolé ni enchaînement forcé.
+- [ ] Toucher le compteur de cœurs (y compris à 0 et au maximum) : retrouver chaque carte, naviguer et choisir une étape, revenir sans modifier la lecture, ouvrir explicitement le bon passage, respecter la langue, la hauteur et le réglage des gestes, même si les transitions intercalées sont désactivées.
 - [ ] Vérifier les 576 transitions dans les deux langues : mêmes bornes, lien entre parties, ouverture sans rappel fictif, une rubrique visible, sélection et gestes internes (sauf pilote Al-Baqara : une seule carte de liaison, sans gestes internes), navigation avant/arrière sans saut et option désactivée sans carte supplémentaire.
 - [ ] Vérifier les contrastes : extraits exacts, références individuelles, présentation neutre bilingue, absence de surcharge et de modification de la lecture.
 - [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.

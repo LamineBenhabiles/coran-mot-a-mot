@@ -1650,11 +1650,171 @@
     #guide-lecture .section-lecture small{display:flex;justify-content:space-between;gap:6px;align-items:center;color:var(--red);margin-bottom:6px}
     #guide-lecture .section-lecture bdi{display:block;text-align:right;color:var(--red);font:21px/1.6 Amiri,serif}
     #guide-lecture:lang(ar){font:20px/1.5 Amiri,serif}
+    #guide-lecture.guide-transitions{inset:0;margin:auto;padding:calc(12px + env(safe-area-inset-top)) clamp(12px,4vw,20px) calc(12px + env(safe-area-inset-bottom));width:min(100%,640px);height:var(--gt-hauteur,100dvh);max-height:100dvh;max-width:100%;border:0;border-radius:0;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+    #guide-lecture.guide-transitions:not([open]){display:none}
+    #guide-lecture .gt-entete{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px}
+    #guide-lecture .gt-identite{min-width:0;overflow-wrap:anywhere}
+    #guide-lecture .gt-nom{font-size:clamp(17px,4.6vw,23px);margin:0;line-height:1.3}
+    #guide-lecture .gt-coeurs{font-size:.78em;color:var(--mut)}
+    #guide-lecture .gt-fermer,#guide-lecture .gt-lire,#guide-lecture .gt-nav button,#guide-lecture .gt-choix{min-height:44px;min-width:44px;padding:6px 9px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:600 .88em/1.25 Literata,Georgia,serif;cursor:pointer}
+    #guide-lecture[lang=ar] :is(.gt-fermer,.gt-lire,.gt-nav button,.gt-choix){font-family:Amiri,serif}
+    #guide-lecture .gt-fermer{color:var(--red);flex:none}
+    #guide-lecture .gt-carte{--gt-or:color-mix(in srgb,#c49b42 60%,var(--ink));flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:clamp(12px,4vw,24px);border:1px solid color-mix(in srgb,#cdab59 50%,var(--line));border-radius:18px;background:linear-gradient(145deg,#d3aa481c,transparent 50%,#d3aa4810),var(--card)}
+    #guide-lecture .gt-meta{display:flex;justify-content:space-between;gap:8px;color:var(--red);font-weight:600;font-size:.9em}
+    #guide-lecture .gt-piste{height:3px;flex:none;margin-top:8px;background:var(--line);border-radius:4px}
+    #guide-lecture .gt-piste i{display:block;height:100%;background:var(--gt-or);border-radius:inherit}
+    #guide-lecture .gt-zone{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;display:flex;flex-direction:column;padding-block:10px}
+    #guide-lecture .gt-contenu{flex:none;margin:auto 0;width:100%;overflow-wrap:anywhere}
+    #guide-lecture .gt-etape{display:block;color:var(--red);font-weight:600;margin-bottom:10px}
+    #guide-lecture .gt-contenu h3{color:var(--ink);font-size:calc(clamp(1.4375rem,5.8vw,2rem) * var(--echelle-transition,1));line-height:1.3;margin:0 0 12px}
+    #guide-lecture .gt-contenu p{font-size:calc(clamp(1.0625rem,2.4vh,1.3125rem) * var(--echelle-transition,1));line-height:1.55;margin:0}
+    #guide-lecture[lang=ar] .gt-contenu h3{font-size:calc(clamp(1.75rem,6vw,2.25rem) * var(--echelle-transition,1))}
+    #guide-lecture[lang=ar] .gt-contenu p{font-size:calc(clamp(1.375rem,3vh,1.75rem) * var(--echelle-transition,1));line-height:1.7}
+    #guide-lecture .gt-rappel{border-inline-start:2px solid var(--gt-or);padding-inline-start:10px;margin-bottom:16px;color:var(--mut);font-size:.85em;line-height:1.35}
+    #guide-lecture .gt-rappel small,#guide-lecture .gt-repere{display:block;color:var(--mut);font-size:.8em}
+    #guide-lecture .gt-repere{margin-top:12px}
+    #guide-lecture .gt-statut{flex:none;color:var(--mut);font-size:.79em;text-align:center;margin:6px 0}
+    #guide-lecture .gt-acquis{color:var(--red);font-weight:600}
+    #guide-lecture .gt-lire{flex:none;width:100%;color:var(--red)}
+    #guide-lecture .gt-nav{display:grid;flex:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+    #guide-lecture .gt-nav button{white-space:normal;overflow-wrap:anywhere}
+    #guide-lecture .gt-nav button:disabled{opacity:.42;cursor:default}
+    #guide-lecture .gt-choix{width:100%;text-overflow:ellipsis}
+    #guide-lecture.guide-transitions :focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+    @media(max-height:500px){#guide-lecture.guide-transitions{gap:6px;padding-block:8px}#guide-lecture .gt-carte{padding:8px 12px}#guide-lecture .gt-zone{padding-block:4px}}
   `;
   document.head.append(styleGuide);
-  lecture.guide=({sourate:S,verset:V=0,ouvrir,legende})=>{
-    const parties=!legende;
+  // Catalogue partagé : consultable même si les transitions intercalées sont désactivées.
+  const sourceTransitions=new URL("transitions.js?v=baqara-fil1",document.currentScript.src).href;
+  let chargementTransitions=null;
+  lecture.chargerTransitions=()=>{
+    if(self.transitionsLecture)return Promise.resolve(self.transitionsLecture);
+    if(!chargementTransitions)chargementTransitions=new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.dataset.liensLecture="themes";
+      script.src=sourceTransitions;
+      script.onload=()=>self.transitionsLecture?resolve(self.transitionsLecture):reject(new Error("Transitions indisponibles"));
+      script.onerror=()=>{script.remove();reject(new Error("Transitions indisponibles"))};
+      document.head.append(script);
+    }).catch(error=>{chargementTransitions=null;throw error});
+    return chargementTransitions;
+  };
+  // Même adaptation de police pour les transitions insérées et la consultation du fil.
+  lecture.ajusterTexteEditorial=(el,zone,corps)=>{
+    if(!zone||!zone.clientHeight)return;
+    const scroll=zone.scrollTop;
+    const appliquer=s=>el.style.setProperty("--echelle-transition",String(s));
+    const tient=()=>zone.scrollHeight<=zone.clientHeight+1;
+    appliquer(1);
+    if(!tient()){
+      const nominal=corps?parseFloat(getComputedStyle(corps).fontSize):20;
+      const minimum=el.lang==="ar"?18:15.5;
+      let bas=Math.min(1,Math.max(.80,minimum/nominal)),haut=1;
+      appliquer(bas);
+      if(tient()){
+        for(let i=0;i<7;i++){const milieu=(bas+haut)/2;appliquer(milieu);if(tient())bas=milieu;else haut=milieu;}
+        appliquer(bas);
+      }
+    }
+    zone.tabIndex=tient()?-1:0;
+    zone.scrollTop=Math.min(scroll,Math.max(0,zone.scrollHeight-zone.clientHeight));
+  };
+  function guideTransitions({sourate:S,verset:V=0,ouvrir,depart=1}){
+    const d=document.createElement("dialog"),ar=libelle(false,true),lang=ar?1:0;
+    d.id="guide-lecture";d.className="guide-transitions";d.lang=ar?"ar":"fr";d.dir=ar?"rtl":"ltr";
+    d.setAttribute("aria-labelledby","guide-titre");
+    const source=lecture.partiesDe(S),progression=lecture.coeurs(S);
+    const nom=(self.NOMSS?.[S]||["Sourate "+S,"سورة "+S])[lang];
+    const ajouter=(parent,tag,value,cls)=>{
+      const n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;parent.append(n);return n;
+    };
+    const bouton=(parent,value,cls,action)=>{
+      const b=ajouter(parent,"button",value,cls);b.type="button";b.onclick=action;return b;
+    };
+    const entete=ajouter(d,"header",null,"gt-entete");
+    const identite=ajouter(entete,"div",null,"gt-identite");
+    ajouter(identite,"h2",nom,"gt-nom").id="guide-titre";
+    ajouter(identite,"span",libelle("Fil d’or","الخيط الناظم")+" · "+progression.k+"/"+progression.t+" "+libelle("cœurs","قلوب"),"gt-coeurs");
+    const fermer=bouton(entete,libelle("Fermer","إغلاق"),"gt-fermer",()=>d.close());
+    fermer.autofocus=true;
+    const carte=ajouter(d,"section",null,"gt-carte");
+    const meta=ajouter(carte,"div",null,"gt-meta");
+    const numero=ajouter(meta,"span"),reference=ajouter(meta,"bdi");reference.dir="ltr";
+    const piste=ajouter(carte,"div",null,"gt-piste");piste.setAttribute("aria-hidden","true");const barre=ajouter(piste,"i");
+    const zone=ajouter(carte,"div",null,"gt-zone");zone.setAttribute("role","region");zone.setAttribute("aria-label",libelle("Transition","صلة المقاطع"));
+    const contenu=ajouter(zone,"div",null,"gt-contenu");contenu.setAttribute("aria-live","polite");
+    const statut=ajouter(carte,"div",null,"gt-statut");
+    const lire=bouton(carte,libelle("Lire le passage","اقرأ المقطع"),"gt-lire",()=>{const v=source[index][0];d.close();ouvrir?.(v)});
+    const nav=ajouter(d,"nav",null,"gt-nav");nav.setAttribute("aria-label",libelle("Cartes de transition","بطاقات المقاطع"));
+    const prev=bouton(nav,libelle("‹ Précédent","السابق"),"gt-prev",()=>avancer(-1));
+    const choix=ajouter(nav,"select",null,"gt-choix");
+    choix.setAttribute("aria-label",libelle("Choisir une transition","اختر مقطعًا"));
+    const next=bouton(nav,libelle("Suivant ›","التالي"),"gt-next",()=>avancer(1));
+    let donnees=null,erreur=false,index=Math.max(0,source.findIndex(p=>p[0]===Number(depart)));
+    const ref=(a,b)=>S+":"+a+(b>a?"–"+b:"");
+    const entree=i=>donnees?.[source[i][0]];
+    const titre=i=>entree(i)?.[2+lang]||source[i][2+lang]||libelle("Partie ","المقطع ")+(i+1);
+    const remplis=(a,b)=>{let n=0;for(let v=a;v<=b;v++)if(lecture.lu(S,v))n++;return n};
+    function options(){
+      choix.replaceChildren();
+      source.forEach(([a,b],i)=>{
+        const lu=remplis(a,b)===b-a+1;
+        const option=ajouter(choix,"option",(lu?"✓ ":"")+(i+1)+"/"+source.length+" · "+titre(i));
+        option.value=String(i);
+      });
+    }
+    function ajuster(){
+      const h=window.visualViewport?.height||window.innerHeight;
+      d.style.setProperty("--gt-hauteur",Math.floor(Math.min(window.innerHeight||h,h))+"px");
+      lecture.ajusterTexteEditorial(d,zone,(contenu.querySelector("p")||contenu.querySelector("h3")));
+    }
+    function afficher(i){
+      if(i<0||i>=source.length)return false;
+      index=i;
+      const [a,b]=source[i],r=entree(i),n=remplis(a,b),total=b-a+1,lu=n===total;
+      choix.value=String(i);prev.disabled=i===0;next.disabled=i===source.length-1;
+      numero.textContent=libelle("Partie ","المقطع ")+(i+1)+" / "+source.length;
+      reference.textContent=ref(a,b);barre.style.width=(100*(i+1)/source.length)+"%";
+      contenu.replaceChildren();zone.scrollTop=0;
+      const fil=S===2?self.etapesTransitionsBaqara?.find(r=>a>=r[0]&&a<=r[1])?.[2+lang]:null;
+      if(fil)ajouter(contenu,"small",fil,"gt-etape");
+      else if(i>0&&donnees){
+        const [pa,pb]=source[i-1],rappel=ajouter(contenu,"aside",null,"gt-rappel");
+        ajouter(rappel,"small",libelle("Partie précédente · ","المقطع السابق · ")+ref(pa,pb));ajouter(rappel,"div",titre(i-1));
+      }
+      ajouter(contenu,"h3",titre(i));
+      if(r)ajouter(contenu,"p",r[lang]);
+      else ajouter(contenu,"p",erreur?libelle("Transition indisponible. Tu peux toujours lire le passage.","المقطع التوضيحي غير متاح. يمكنك قراءة الآيات."):libelle("Chargement…","جارٍ التحميل…"),"gt-attente");
+      if(r&&!fil&&r[7])ajouter(contenu,"small",libelle("Verset repère · ","آية من المقطع · ")+S+":"+r[7],"gt-repere");
+      statut.textContent=(lu?libelle("Cœur acquis · ","قلب مكتسب · "):"")+n+"/"+total+" "+libelle("versets lus","آيات مقروءة");
+      statut.classList.toggle("gt-acquis",lu);
+      if(V>=a&&V<=b)statut.textContent+=" · "+libelle("Position de lecture","موضع القراءة");
+      lire.hidden=!ouvrir;
+      ajuster();
+      return true;
+    }
+    function avancer(delta){return afficher(index+delta)}
+    choix.onchange=()=>afficher(Number(choix.value));
+    const vie=new AbortController(),signal=vie.signal;
+    navigationCarte(d,avancer,()=>d.open,{signal,animationElement:()=>carte});
+    d.onkeydown=e=>e.stopPropagation();
+    d.onclick=e=>e.stopPropagation();
+    const focusAvant=document.activeElement;
+    d.onclose=()=>{vie.abort();obs?.disconnect();d.remove();if(focusAvant?.isConnected)focusAvant.focus({preventScroll:true})};
+    document.body.append(d);d.showModal();
+    const obs=typeof ResizeObserver==="function"?new ResizeObserver(()=>lecture.ajusterTexteEditorial(d,zone,(contenu.querySelector("p")||contenu.querySelector("h3")))):null;
+    obs?.observe(zone);
+    window.addEventListener("resize",ajuster,{signal});
+    window.visualViewport?.addEventListener("resize",ajuster,{signal});
+    document.fonts?.addEventListener?.("loadingdone",ajuster,{signal});
+    options();afficher(index);
+    lecture.chargerTransitions().then(data=>{
+      if(!d.open)return;donnees=data[S];erreur=!donnees;options();afficher(index);
+    }).catch(()=>{if(d.open){erreur=true;afficher(index)}});
+  }
+  lecture.guide=({sourate:S,verset:V=0,ouvrir,legende,depart=1})=>{
     if(document.getElementById("guide-lecture"))return;
+    if(!legende)return guideTransitions({sourate:S,verset:V,ouvrir,depart});
     const d=document.createElement("dialog");
     d.id="guide-lecture";
     d.setAttribute("aria-labelledby","guide-titre");
@@ -1670,28 +1830,8 @@
     const tete=ajouter(d,"div","","guide-entete");
     tete.tabIndex=-1;
     tete.autofocus=true;
-    ajouter(tete,"strong",parties?libelle("Parties de la sourate","مقاطع السورة"):libelle("Légende du tajwîd","دليل التجويد")).id="guide-titre";
-    if(parties){
-      const progression=lecture.coeurs(S);
-      ajouter(d,"p",libelle("Parties lues en entier","المقاطع المكتملة")+" · "+progression.k+" / "+progression.t);
-      const portions=lecture.partiesDe(S);
-      portions.forEach(([a,b,fr,ar],index)=>{
-        let lus=0;
-        for(let v=a;v<=b;v++)if(lecture.lu(S,v))lus++;
-        const total=b-a+1, ici=V>=a&&V<=b;
-        const bouton=ajouter(d,"button","","section-lecture");
-        if(ici)bouton.setAttribute("aria-current","true");
-        const ligne=ajouter(bouton,"small");
-        const plage=a===b?libelle("Verset ","الآية ")+a:libelle("Versets ","الآيات ")+"\u2066"+a+"–"+b+"\u2069";
-        ajouter(ligne,"span",(index+1)+" · "+plage);
-        ajouter(ligne,"span",(ici?libelle("Ici · ","هنا · "):"")+(lus===total?"✓ ":"")+lus+"/"+total).dir="ltr";
-        if(fr)ajouter(bouton,"span",fr,"frx");
-        if(ar)ajouter(bouton,"bdi",ar,"arx").dir="rtl";
-        bouton.onclick=()=>{d.close();ouvrir(a)};
-      });
-    }else{
-      legende(d,ajouter);
-    }
+    ajouter(tete,"strong",libelle("Légende du tajwîd","دليل التجويد")).id="guide-titre";
+    legende(d,ajouter);
     d.onkeydown=e=>e.stopPropagation();
     d.onclick=e=>{
       e.stopPropagation();

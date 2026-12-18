@@ -93,7 +93,6 @@
   var S = 0, V = 0;
   // Le lien porte sur deux parties consécutives, jamais sur deux fragments du même verset.
   const liensAr = document.documentElement.dataset.langue === "ar";
-  const sourceLiens = new URL("transitions.js?v=baqara-fil1", document.currentScript.src).href;
   let ouvertureVue = false;
   function entreeLecture() {
     if (!S || !V || !document.body || document.body.classList.contains("dec") || ouvertureVue) return;
@@ -112,16 +111,7 @@
   };
   function chargerLiens() {
     if (self.CADRE || self !== top || !liensActifs()) return;
-    const pret = () => {if(self.transitionsLecture){programmerEntree();navigationLien()}};
-    const charger=(nom,src,disponible)=>{
-      if(disponible || document.querySelector('script[data-liens-lecture="'+nom+'"]'))return;
-      const script=document.createElement("script");
-      script.dataset.liensLecture=nom;
-      script.src=src;script.onload=pret;script.onerror=()=>script.remove();
-      document.head.append(script);
-    };
-    charger("themes",sourceLiens,self.transitionsLecture);
-    pret();
+    lecture.chargerTransitions().then(()=>{programmerEntree();navigationLien()}).catch(()=>{});
   }
   chargerLiens();
   window.addEventListener("pageshow", chargerLiens);
@@ -279,7 +269,7 @@
     document.getElementById("next").dataset.suite=tr("Suivant ›","التالي");
     document.getElementById("go").dataset.partie=lien.numero+" / "+lien.total;
     document.getElementById("next").setAttribute("aria-label",tr("Lire le verset ","اقرأ الآية ")+debut);
-    document.getElementById("go").setAttribute("aria-label",tr("Aller au verset","الذهاب إلى آية"));
+    document.getElementById("go").setAttribute("aria-label",tr("Voir toutes les transitions","عرض جميع المقاطع"));
     page.append(el);
     page.classList.add("avec-lien");
     document.body.classList.add("lecture-lien");
@@ -298,7 +288,10 @@
     if(!passerelle && !liensActifs())return;
     const b=e.target.closest?.("#prev,#next,#go");
     if(!b || b.disabled || horsLecture())return;
-    if(b.id==="go"){retirerLien();return}
+    if(b.id==="go"){
+      if(!passerelle)return;
+      e.preventDefault();e.stopImmediatePropagation();guide(true,passerelle.debut);return;
+    }
     const sens=b.id==="next"?1:-1;
     if(passerelle){
       const traverser=passerelle.sens===sens;
@@ -355,24 +348,8 @@
   // Garder la police nominale quand le texte tient ; sinon chercher la plus grande taille qui tient.
   function ajusterTexteTransition(el){
     const zone=el?.querySelector(".vues-transition");
-    if(!zone||!zone.clientHeight)return;
-    const scroll=zone.scrollTop;
-    const appliquer=s=>el.style.setProperty("--echelle-transition",String(s));
-    const tient=()=>zone.scrollHeight<=zone.clientHeight+1;
-    appliquer(1);
-    if(!tient()){
-      const corps=zone.querySelector(".vue-transition:not([hidden]) > :is(p,blockquote)") || zone.querySelector(".vue-transition:not([hidden]) > h2");
-      const nominal=corps?parseFloat(getComputedStyle(corps).fontSize):20;
-      const minimum=el.lang==="ar"?18:15.5;
-      let bas=Math.min(1,Math.max(.80,minimum/nominal)),haut=1;
-      appliquer(bas);
-      if(tient()){
-        for(let i=0;i<7;i++){const milieu=(bas+haut)/2;appliquer(milieu);if(tient())bas=milieu;else haut=milieu;}
-        appliquer(bas);
-      }
-    }
-    zone.tabIndex=tient()?-1:0;
-    zone.scrollTop=Math.min(scroll,Math.max(0,zone.scrollHeight-zone.clientHeight));
+    const corps=zone?.querySelector(".vue-transition:not([hidden]) > :is(p,blockquote)") || zone?.querySelector(".vue-transition:not([hidden]) > h2");
+    lecture.ajusterTexteEditorial(el,zone,corps);
   }
   function dimensionnerTransition(pg, h) {
     if(!passerelle || !pg)return;
@@ -1595,8 +1572,8 @@
         repere("",item.nom,noms[cle],cle==="allah"?"verset-nom":item.var.slice(2));
       }
   }
-  function guide(parties){
-    lecture.guide(parties ? {sourate:S,verset:V,ouvrir:v=>go(v-1)} : {legende});
+  function guide(parties,depart=1){
+    lecture.guide(parties ? {sourate:S,verset:V,depart,ouvrir:v=>{retirerLien();go(v-1)}} : {legende});
   }
 
   // ligne du haut (de droite à gauche) : ḥizb, juz’, sourate, verset
@@ -1624,7 +1601,7 @@
     h += `<button type="button" class="tg vs" aria-label="${info}" aria-controls="infos-verset" aria-expanded="false"><i>آية${part?" · "+part:""}</i><b>${V}</b></button>
       <div id="infos-verset" hidden>${reperes}`;
     const cz=lecture.coeurs(S);
-    const nomCompteur=libelle("Voir les parties de la sourate. Parties lues en entier","عرض مقاطع السورة. المقاطع المكتملة");
+    const nomCompteur=libelle("Voir toutes les transitions. Parties lues en entier","عرض جميع المقاطع. المقاطع المكتملة");
     h+=`<button type="button" class="tg cz" aria-haspopup="dialog" aria-label="${nomCompteur} · ${cz.k} / ${cz.t}"><span>${lecture.anneau(cz.k,cz.t)}<b>${cz.k}/${cz.t}</b></span><small>${libelle("Parties","المقاطع")}</small></button>`;
     h+=`<button type="button" id="aide-lecture" class="tg" aria-haspopup="dialog">${libelle("Légende","دليل العلامات")}</button>`;
     const focusRepere=document.activeElement?.id==="repere-passage";
@@ -1965,7 +1942,7 @@
       if(e.target.closest(".vs")){afficherInfos(lg.querySelector("#infos-verset").hidden);return}
       if(e.target.closest(".cz")){
         afficherInfos(false);
-        lg.querySelector(".vs").focus({preventScroll:true});
+        lg.querySelector(".cz").focus({preventScroll:true});
         guide(true);
         return;
       }

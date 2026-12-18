@@ -12,7 +12,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
     }
   });
   self.attributsParties=(n,k,t)=>{
-    const label=document.documentElement.dataset.langue==="ar"?"عرض مقاطع السورة":"Voir les parties de la sourate";
+    const label=document.documentElement.dataset.langue==="ar"?"عرض جميع المقاطع":"Voir toutes les transitions";
     return `data-parties="${n}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${label} · ${k}/${t}"`;
   };
   document.addEventListener("click",e=>{
