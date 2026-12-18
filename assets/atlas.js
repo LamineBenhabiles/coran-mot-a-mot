@@ -2,7 +2,7 @@
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id), ar=document.documentElement.dataset.langue==="ar", frOnly=document.documentElement.dataset.langue==="fr", t=(fr,aa)=>ar?aa:fr;
-const typeLabels={expression:["Expression","تعبير"],rectification:["Rectification","تصحيح"],lexical:["Lexical","لفظي"],structure:["Structurel","بنيوي"],theme:["Thématique","موضوعي"]}, priority={expression:0,rectification:1,lexical:2,structure:3,theme:4};
+const typeLabels={expression:["Expression","تعبير"],rectification:["Rectification","تصحيح"],consolation:["Consolation","تسلية"],lexical:["Lexical","لفظي"],structure:["Structurel","بنيوي"],theme:["Thématique","موضوعي"]}, priority={expression:0,rectification:1,consolation:2,lexical:3,structure:4,theme:5};
 const status=$("atlas-status"), work=$("atlas-work"), search=$("atlas-search"), results=$("atlas-results"), graph=$("atlas-graph"), list=$("atlas-items"), detail=$("atlas-detail");
 const meta=new Map(SOURATES.map(s=>[s.n,s])), valid=(s,v)=>Number.isInteger(s)&&Number.isInteger(v)&&v>=1&&v<=(meta.get(s)?.versets||0);
 const key=(s,v)=>s+":"+v, ref=(s,a,b=a)=>key(s,a)+(b>a?"–"+b:""), title=s=>t(meta.get(s)?.fr||String(s),meta.get(s)?.ar||String(s));
@@ -34,19 +34,21 @@ function indexer(){
 const type=g=>Object.hasOwn(typeLabels,g[5])?g[5]:"theme";
 const isExpression=g=>type(g)==="expression"&&typeof g[7]?.id==="string"&&g[4].every(r=>typeof r[5]==="string");
 const isRectification=g=>type(g)==="rectification"&&g[7]?.kind==="rectification"&&g[4].every(r=>r[6]?.titre&&r[6]?.erreur&&r[6]?.attitude);
-const isFiltrable=g=>isExpression(g)||isRectification(g);
+const isConsolation=g=>type(g)==="consolation"&&g[7]?.kind==="consolation"&&g[4].every(r=>r[6]?.titre&&r[6]?.epreuve&&r[6]?.reconfort);
+const isFiltrable=g=>isExpression(g)||isRectification(g)||isConsolation(g);
 const expr=g=>g[7], exprLabel=g=>expr(g).kind==="same"?t("Mêmes mots","الألفاظ نفسها"):t("Variantes proches","صيغ متقاربة");
 const occurrence=(g,c)=>g[4].find(r=>r[0]===c.s&&r[1]<=c.v&&r[2]>=c.v);
 const activeExpression=()=>groups.find(g=>isFiltrable(g)&&expr(g).id===expressionId);
 const currentExpressions=()=>Array.from(byVerse.get(key(center.s,center.v))||[]).map(i=>groups[i]).filter(isExpression);
 const currentRectifications=()=>Array.from(byVerse.get(key(center.s,center.v))||[]).map(i=>groups[i]).filter(isRectification);
+const currentConsolations=()=>Array.from(byVerse.get(key(center.s,center.v))||[]).map(i=>groups[i]).filter(isConsolation);
 function focusExpression(g){move(occurrence(g,center)?center:addr(g[4][0]),true,expr(g).id)}
 function closeCatalog(){catalog=false;results.hidden=true;$("atlas-expressions").setAttribute("aria-expanded","false");search.placeholder=t("Verset, thème ou expression","آية أو موضوع أو تعبير")}
 function renderExpressionFilter(){
- const box=$("atlas-active-expression"),g=activeExpression();box.replaceChildren();box.hidden=!g;box.classList.toggle("filtre-rectification",!!g&&isRectification(g));
+ const box=$("atlas-active-expression"),g=activeExpression();box.replaceChildren();box.hidden=!g;box.classList.toggle("filtre-rectification",!!g&&isRectification(g));box.classList.toggle("filtre-consolation",!!g&&isConsolation(g));
  if(!g)return;
  const lab=el("div",null,"expr-active-label");
- lab.append(el("strong",t(g[0],g[1])),el("small",isRectification(g)?t("Rectification","تصحيح")+" · "+g[4].length+" "+t("passages","مقاطع"):exprLabel(g)+" · "+g[4].length+" "+t("occurrences","مواضع")));
+ lab.append(el("strong",t(g[0],g[1])),el("small",(isRectification(g)||isConsolation(g))?t(...typeLabels[type(g)])+" · "+g[4].length+" "+t("passages","مقاطع"):exprLabel(g)+" · "+g[4].length+" "+t("occurrences","مواضع")));
  box.append(lab,btn(t("Toutes les connexions","كل الروابط"),()=>move(center,true,null),"outil"));
 }
 function neighbors(c){
@@ -162,15 +164,38 @@ function rectificationRelation(g,source,destination){
  if(expressionId!==expr(g).id)sec.append(btn(t("Voir les "+g[4].length+" passages","عرض المقاطع "+g[4].length),()=>focusExpression(g),"outil rectification-more"));
  return sec;
 }
+const consolationModes={
+ adresse:["Adresse rassurante","خطاب للتطمين"],
+ soutien:["Soutien dans l’épreuve","عون عند الابتلاء"],
+ recit:["Réconfort dans un récit","تطمين في القصة"],
+ promesse:["Promesse de sécurité · selon le contexte","بشارة بالأمن وفق سياقها"]
+};
+function ficheConsolation(r,label){
+ const m=r[6],box=el("div",null,"consolation-fiche");
+ box.append(el("small",label+" · "+ref(r[0],r[1],r[2])),el("strong",t(...m.titre)),el("small",t(...consolationModes[m.mode])));
+ const epreuve=el("p");epreuve.append(el("b",t("L’épreuve ou le contexte : ","الابتلاء أو السياق: ")),document.createTextNode(t(...m.epreuve)));
+ const reconfort=el("p");reconfort.append(el("b",t("Le réconfort apporté : ","وجه التطمين: ")),document.createTextNode(t(...m.reconfort)));
+ box.append(epreuve,reconfort);return box;
+}
+function consolationRelation(g,source,destination){
+ const sec=el("section",null,"relation type-consolation");
+ sec.append(el("h3",t(g[0],g[1])),el("p",t(g[2],g[3])));
+ if(source)sec.append(ficheConsolation(source,t("Au centre","في المركز")));
+ if(destination)sec.append(ficheConsolation(destination,t("Passage lié","المقطع المرتبط")));
+ if(expressionId!==expr(g).id)sec.append(btn(t("Voir les "+g[4].length+" passages","عرض المقاطع "+g[4].length),()=>focusExpression(g),"outil consolation-more"));
+ return sec;
+}
 async function showDetail(){
  const it=connections.find(n=>n.key===selected),n=it||center,seq=++epoch;detail.replaceChildren();
  const header=el("div",null,"meta");header.append(el("span",it?t("Connexion sélectionnée","الرابط المحدد"):t("Verset central","الآية المركزية")),el("b",ref(n.s,n.v,n.end),"ref"));detail.append(header,el("h2",title(n.s)));
  const preview=el("div");const loading=el("p",t("Chargement du verset…","جاري تحميل الآية…"),"mut");preview.append(loading);detail.append(preview);
  if(!it)for(const g of currentExpressions().filter(g=>!expressionId||expr(g).id===expressionId))detail.append(expressionRelation(g,occurrence(g,center),null));
  if(!it)for(const g of currentRectifications().filter(g=>!expressionId||expr(g).id===expressionId))detail.append(rectificationRelation(g,occurrence(g,center),null));
+ if(!it)for(const g of currentConsolations().filter(g=>!expressionId||expr(g).id===expressionId))detail.append(consolationRelation(g,occurrence(g,center),null));
  if(it)for(const rel of it.relations){
   if(isExpression(rel.g)){detail.append(expressionRelation(rel.g,rel.src[0],rel.r));continue}
   if(isRectification(rel.g)){detail.append(rectificationRelation(rel.g,rel.src[0],rel.r));continue}
+  if(isConsolation(rel.g)){detail.append(consolationRelation(rel.g,rel.src[0],rel.r));continue}
   const r=el("section",null,"relation type-"+rel.type);r.append(el("h3",t(...typeLabels[rel.type])+" · "+t(rel.g[0],rel.g[1])),el("p",t(rel.g[2],rel.g[3])),el("p",t(rel.r[3],rel.r[4])));
   if(typeof rel.g[6]==="string"&&rel.g[6].startsWith("https://")){const a=el("a",t("Source · Tafsir Ibn Kathir","المصدر · تفسير ابن كثير"));a.href=rel.g[6];a.target="_blank";a.rel="noopener noreferrer";r.append(a)}
   detail.append(r)
@@ -202,7 +227,7 @@ function searchNow(){
    labels.append(el("strong",t(g[0],g[1])));
    if(!ar){const a=el("span",g[1],"expression-result-ar");a.lang="ar";a.dir="rtl";labels.append(a)}
    b.append(labels,el("small",exprLabel(g)+" · "+g[4].length));results.append(b);
-  }else if(isRectification(g)){const b=btn(null,()=>focusExpression(g),"result rectification-result");b.append(el("span",t(g[0],g[1])),el("small",g[4].length+" "+t("passages","مقاطع")));results.append(b)
+  }else if(isRectification(g)||isConsolation(g)){const b=btn(null,()=>focusExpression(g),"result "+type(g)+"-result");b.append(el("span",t(g[0],g[1])),el("small",g[4].length+" "+t("passages","مقاطع")));results.append(b)
   }else{const b=btn(null,()=>move(addr(r),true,null),"result");b.append(el("span",t(g[0],g[1])),el("small",ref(r[0],r[1],r[2])));results.append(b)}
  }
  if(!hits.length)results.append(el("p",t("Aucun résultat. Essaie une autre expression ou un autre mot.","لا نتائج. جرّب تعبيرًا أو كلمة أخرى."),"empty"));
