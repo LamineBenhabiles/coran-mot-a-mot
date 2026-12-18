@@ -133,7 +133,7 @@
     ":root[data-theme=soir] #felic,:root[data-theme=soir] #felic .fc{transition:none}" +
     ".hc{display:inline-block;width:14px;height:13px;vertical-align:-1px;background:linear-gradient(to top,#e0245e var(--p,0%),color-mix(in srgb,var(--mut) 30%,transparent) var(--p,0%));-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5S3 16 1 10.2C-.6 5.6 2.6 1.2 7 1.2c2.3 0 3.8 1.2 5 2.9 1.2-1.7 2.7-2.9 5-2.9 4.4 0 7.6 4.4 6 9C21 16 12 21.5 12 21.5z'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5S3 16 1 10.2C-.6 5.6 2.6 1.2 7 1.2c2.3 0 3.8 1.2 5 2.9 1.2-1.7 2.7-2.9 5-2.9 4.4 0 7.6 4.4 6 9C21 16 12 21.5 12 21.5z'/%3E%3C/svg%3E\") center/contain no-repeat}" +
     ".hc.or{background:linear-gradient(170deg,#fff3c4,#f0cf6e 45%,#c9961f)}.hc.big{width:44px;height:40px}.hc.big2{width:64px;height:58px}.hc.rouge{background:#ff3b6b;filter:drop-shadow(0 0 10px rgba(255,80,120,.6))}" +
-    "#cplus{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:8px;width:max-content;max-width:90vw;box-sizing:border-box;padding:8px 15px;border:1px solid #bd345d;border-radius:24px;background:#270a15;color:#fff0f4;font:600 14px/1.35 Literata,serif;pointer-events:none;user-select:none}#cplus .hc{width:19px;height:18px;flex:none}#felic .stats{display:flex;justify-content:center;gap:28px;margin:2px 0 4px}#felic .stats div{display:flex;flex-direction:column;align-items:center}#felic .stats b{font:700 26px/1.1 Literata,serif;color:#fff6d6}#felic .stats small{display:block;font-size:13px;color:#f5e3b0;margin:0}#felic .stats .arx{font-size:16px;color:#ffe9a6}@keyframes hcpop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}" +
+    "#cplus{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:8px;width:max-content;max-width:90vw;box-sizing:border-box;padding:8px 15px;border:1px solid #bd345d;border-radius:24px;background:#270a15;color:#fff0f4;font:600 14px/1.35 Literata,serif;pointer-events:none;user-select:none}#cplus .hc{width:19px;height:18px;flex:none}#cplus .cpt{display:flex;flex-direction:column;min-width:0}#cplus .cpt small{font-weight:400;font-size:12.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#felic .stats{display:flex;justify-content:center;gap:28px;margin:2px 0 4px}#felic .stats div{display:flex;flex-direction:column;align-items:center}#felic .stats b{font:700 26px/1.1 Literata,serif;color:#fff6d6}#felic .stats small{display:block;font-size:13px;color:#f5e3b0;margin:0}#felic .stats .arx{font-size:16px;color:#ffe9a6}@keyframes hcpop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}" +
     `
     #felic.fsour{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:14px;border:none;overflow:hidden}
     #felic.fsour::backdrop{background:transparent}
@@ -335,17 +335,26 @@
   }
   function totalCoeurs() { var t = 0; for (var s = 1; s <= VC.length; s++) t += coeurs(s).k; return t; }
   function nomS(s) { return (self.NOMSS && NOMSS[s]) || ["Sourate " + s, ""]; }
-  function coeurPlus() {
+  // Fin d'une partie : le cœur récompense l'étape lue en entier (la carte de transition, elle, annonce seulement l'étape suivante).
+  function chiffresAr(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function coeurPlus(s, i) {
     var ancien = document.getElementById("cplus");
     if (ancien) ancien.remove();
+    var P = partsDe(s), p = P[i] || [], k = i + 1, t = P.length;
+    var esc = function (x) { return String(x || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     var d = document.createElement("div");
     d.id = "cplus";
     d.setAttribute("role", "status");
     d.setAttribute("aria-live", "polite");
     document.body.appendChild(d);
-    d.innerHTML = '<i class="hc" aria-hidden="true" style="--p:100%"></i><span>Tu as gagné 1 cœur !</span>';
+    d.innerHTML = '<i class="hc" aria-hidden="true" style="--p:100%"></i><span class="cpt">' +
+      '<b class="frx">Étape ' + k + ' / ' + t + ' lue en entier · +1 cœur</b>' +
+      '<b class="arn" lang="ar" dir="rtl">أتممت المقطع ' + chiffresAr(k) + ' / ' + chiffresAr(t) + ' · +١ قلب</b>' +
+      (p[2] ? '<small class="frx">' + esc(p[2]) + '</small>' : '') +
+      (p[3] ? '<small class="arn" lang="ar" dir="rtl">' + esc(p[3]) + '</small>' : '') + '</span>';
     setTimeout(function () { d.remove(); }, 5000);
   }
+  var coeurEnAttente = null;
   // Même classement sur l'accueil et à la fin d'une sourate.
   const motsParSourate = [29,6116,3481,3747,2804,3050,3320,1233,2498,1833,1917,1777,853,830,655,1844,1556,1579,961,1335,1169,1274,1050,1316,893,1318,1151,1430,976,817,546,372,1287,883,775,725,860,733,1172,1219,794,860,830,346,488,643,539,560,347,373,360,312,360,342,351,379,574,472,445,348,221,175,180,241,287,249,333,300,258,217,226,285,199,255,164,243,181,173,179,133,104,80,169,107,109,61,72,92,137,82,54,71,40,27,34,72,30,94,36,40,36,28,14,33,23,17,25,10,26,19,23,15,23,20];
   function classement(tri, dispo) {
@@ -812,7 +821,17 @@
       if (attestation) { khatm(attestation); return; }
       // La félicitation de sourate est réservée au clic explicite sur « Terminer ».
       if (!avantS && fini(SR)) return;
-      if (!avantP && fini(PR)) coeurPlus();
+      // Un verset long coupé en fragments : le cœur arrive avec son dernier fragment, à la vraie fin de la partie.
+      // vu() est appelé avant l'affichage du fragment : on regarde la carte juste après (marque de fin ﴿n﴾ ou « … »).
+      if (coeurEnAttente && coeurEnAttente.s + ":" + coeurEnAttente.v !== s + ":" + v) coeurEnAttente = null;
+      if (!avantP && fini(PR)) coeurEnAttente = { s: s, v: v, i: Pi };
+      if (coeurEnAttente) setTimeout(function () {
+        var c = coeurEnAttente, ar = document.getElementById("ar");
+        if (!c || c.s !== s || c.v !== v) return;
+        if (ar && (self.mesureLecturePrete === false || ar.querySelector(".suite"))) return;
+        coeurEnAttente = null;
+        coeurPlus(c.s, c.i);
+      }, 0);
       if (!reperes()) return;
       if (!avantJ && fini(J)) felicite("j", p.j);
       else if (!avantH && fini(H)) felicite("h", p.h);
