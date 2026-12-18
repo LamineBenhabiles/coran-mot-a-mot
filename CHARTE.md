@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.10 · décembre 2026
+Version 2.11 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -83,9 +83,9 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 ### Transitions thématiques
 
 - Faire évoluer les cartes de transition existantes, sans en ajouter, sans modifier les bornes des parties, les fragments ni l’ordre des versets. Respecter le réglage facultatif actuel.
-- Une transition entre deux parties contient trois rubriques dans une seule carte : « Avant », « À venir », « Observer ». Afficher une seule rubrique à la fois, avec un panneau de texte aéré et un sélecteur discret. Le rappel porte sa référence ; le lien thématique présente le passage à venir ; le repère d’observation reste dans ses bornes. À l’ouverture d’une sourate, annoncer uniquement le point de départ. Ne pas inventer un rapport causal entre les parties.
+- Une transition entre deux parties contient trois rubriques dans une seule carte : « Avant », « À venir », « Observer ». Ouvrir sur « À venir » avec un rappel discret du titre et de la référence de la partie précédente, puis présenter le titre et le résumé du passage qui commence. « Avant » développe uniquement la partie précédente avec ses propres bornes. « Observer » affiche un verset repère réel du passage à venir, avec sa référence et la langue choisie. À l’ouverture d’une sourate, annoncer uniquement le point de départ. Ne pas inventer de rapport causal ni de continuité thématique entre les parties.
 - Les gestes communs et les touches directionnelles font défiler les rubriques dans l’ordre ; aux extrémités ils reprennent la navigation habituelle. Les boutons Précédent et Suivant passent directement au verset, sans imposer la consultation de toutes les rubriques. Le défilement automatique, s’il est activé, tient compte du texte visible avant de passer à la rubrique suivante. Pas de gestionnaire tactile supplémentaire, ni de sous-cartes empilées.
-- Réutiliser les données des fiches « Comprendre » et les liens bilingues de transitions.js. Une observation doit rester dans les limites du passage ; lorsqu’aucune question ou synthèse en arabe n’est disponible, son titre thématique suffit.
+- Conserver le découpage des parties existantes et sa correspondance avec « Comprendre ». Pour chaque partie, transitions.js fournit un titre, un résumé éditorial bilingue et un numéro de verset repère. Lire le texte ou la traduction de ce verset directement dans le corpus de la sourate, sans le reproduire dans les données éditoriales. Vérifier systématiquement que les bornes sont contiguës, que le repère appartient à la partie et que les 114 sourates sont couvertes.
 - Le contenu éditorial est distinct du texte coranique ; le passage précédent n’est pas présenté comme nécessairement déjà lu. Respecter les deux langues, la progression, le défilement et la lisibilité mobile. Ne pas surcharger la carte par des répétitions.
 
 ## 7. Intégrité du contenu

@@ -93,9 +93,8 @@
   var S = 0, V = 0;
   // Le lien porte sur deux parties consécutives, jamais sur deux fragments du même verset.
   const liensAr = document.documentElement.dataset.langue === "ar";
-  const sourceLiens = new URL("transitions.js?v=thematique1", document.currentScript.src).href;
-  const sourceEtude = new URL("fiches-etude.js?v=thematique1", document.currentScript.src).href;
-  let reperesFr, ouvertureVue = false;
+  const sourceLiens = new URL("transitions.js?v=thematique2", document.currentScript.src).href;
+  let ouvertureVue = false;
   function entreeLecture() {
     if (!S || !V || !document.body || document.body.classList.contains("dec") || ouvertureVue) return;
     if (Number(V)!==1) { ouvertureVue=true; return; }
@@ -113,7 +112,7 @@
   };
   function chargerLiens() {
     if (self.CADRE || self !== top || !liensActifs()) return;
-    const pret = () => {if(self.transitionsLecture && (liensAr || self.transitionsEtude)){reperesFr=undefined;programmerEntree();navigationLien()}};
+    const pret = () => {if(self.transitionsLecture){programmerEntree();navigationLien()}};
     const charger=(nom,src,disponible)=>{
       if(disponible || document.querySelector('script[data-liens-lecture="'+nom+'"]'))return;
       const script=document.createElement("script");
@@ -122,7 +121,6 @@
       document.head.append(script);
     };
     charger("themes",sourceLiens,self.transitionsLecture);
-    if(!liensAr)charger("etude",sourceEtude,self.transitionsEtude);
     pret();
   }
   chargerLiens();
@@ -135,23 +133,15 @@
   const premierFragment = () => !/partie (?!1\/)\d+\//.test(document.getElementById("vn")?.textContent || "");
   function lienPour(v) {
     const lignes=self.transitionsLecture?.[S], a=lignes?.[v];
-    if(!a)return;
+    if(!a||a.length!==8)return;
     const precedent=Object.entries(lignes).find(([,r])=>r[4]===Number(v)-1);
-    const personnalise=self.titresTransitions?.[S+":"+v];
-    const parties=self.PARTIESV?.[S] || [];
-    if (!liensAr) {
-      if (!reperesFr && self.transitionsEtude) reperesFr=self.transitionsEtude(Number(S));
-      const fr=reperesFr?.[v];
-      if(!fr||fr.fin!==a[4])return;
-      return {...fr, avant:fr.rappel||fr.avant, debutAvant:precedent?.[0],
-        liaison:precedent?a[0]:"", titreLiaison:personnalise?.[0],
-        observation:fr.observation||fr.blocs[0]};
-    }
-    const theme=parties.find(r=>r[0]===Number(v))?.[3]||a[3];
-    const avant=precedent&&(parties.find(r=>r[0]===Number(precedent[0]))?.[3]||precedent[1][3]);
-    return {titre:Number(v)===1?theme:a[3],fin:a[4],numero:a[5],total:a[6],avant,
-      debutAvant:precedent?.[0],liaison:precedent?a[1]:"",titreLiaison:personnalise?.[1],
-      observation:self.observationsLecture?.[S]?.[v]||"",blocs:[]};
+    const lang=liensAr?1:0;
+    const p=precedent?.[1];
+    const d=typeof D!=="undefined" && D.find(r=>r.n===a[7]);
+    const repere=d&&a[7]>=Number(v)&&a[7]<=a[4]&&Array.isArray(d.w)?
+      {v:d.n,texte:liensAr?d.w.map(w=>w.a).join(" "):d.fr}:null;
+    return {titre:a[2+lang],resume:a[lang],fin:a[4],numero:a[5],total:a[6],
+      avantTitre:p?.[2+lang],avantResume:p?.[lang],debutAvant:precedent?.[0],finAvant:p?.[4],repere};
   }
   function navigationLien(){
     const prev=document.getElementById("prev");
@@ -197,6 +187,13 @@
      #transition-lecture .vue-transition h2{font-size:clamp(23px,5.8vw,32px);line-height:1.35;margin:0 0 18px;font-weight:650;color:var(--ink)}
      #transition-lecture .vue-transition p{font-size:clamp(18px,2.5vh,22px);line-height:1.65;margin:0;white-space:normal}
      #transition-lecture .vue-transition h2:last-child{margin-bottom:0}
+     #transition-lecture .rappel-transition{border-inline-start:2px solid var(--or);text-align:start;margin:0 0 26px;padding:0 12px;color:var(--mut)}
+     #transition-lecture .rappel-transition small{margin:0 0 3px;color:var(--mut);font-size:.76rem;font-weight:500}
+     #transition-lecture .rappel-transition p{font-size:clamp(13px,1.8vh,15px);line-height:1.4;color:var(--mut)}
+     #transition-lecture .vue-transition .repere-transition{display:block;color:var(--mut);font-size:.8rem;margin:18px 0 0;font-weight:400}
+     #transition-lecture .citation-transition{margin:0;padding:0;font:inherit;font-size:clamp(18px,2.5vh,22px);line-height:1.65}
+     #transition-lecture[lang=ar] .citation-transition{font-family:Amiri,serif;font-size:clamp(23px,3vh,30px);line-height:1.9}
+     #transition-lecture[lang=ar] .rappel-transition p{font-size:18px;line-height:1.45}
      #transition-lecture .onglets-transition{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 91%,var(--or));margin-inline:auto;width:min(100%,420px)}
      #transition-lecture .onglets-transition button{flex:1;min-width:0;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:600 13px/1.25 Literata,serif;cursor:pointer;padding:6px 3px}
      #transition-lecture .onglets-transition button[aria-pressed=true]{background:var(--card);color:var(--red);box-shadow:0 1px 4px #0002}
@@ -221,29 +218,32 @@
     const vues=el.querySelector(".vues-transition"), onglets=el.querySelector(".onglets-transition");
     onglets.setAttribute("aria-label",tr("Rubriques de la transition","أقسام المقطع"));
     const rubriques=[];
-    function rubrique(court,label,titre,contenu,ref){
+    function rubrique(court,label,titre,contenu,ref,options={}){
       const bloc=document.createElement("div");bloc.className="vue-transition";
       bloc.id="vue-transition-"+rubriques.length;
+      if(options.rappel){const rappel=texte(bloc,"aside","","rappel-transition");texte(rappel,"small",options.rappel.label);texte(rappel,"p",options.rappel.titre);}
       texte(bloc,"small",label);
       if(ref){const b=texte(bloc,"bdi",ref,"ref-avant");b.dir="ltr"}
       if(titre)texte(bloc,"h2",titre);
-      if(contenu)texte(bloc,"p",contenu);
+      if(contenu)texte(bloc,options.citation?"blockquote":"p",contenu,options.citation?"citation-transition":undefined);
+      if(options.repere)texte(bloc,"small",options.repere,"repere-transition");
       const btn=texte(onglets,"button",court);btn.type="button";btn.setAttribute("aria-label",label);
       btn.setAttribute("aria-controls",bloc.id);
       const i=rubriques.length;
       btn.addEventListener("click",()=>afficher(i));
-      rubriques.push({bloc,btn,mots:[titre,contenu].filter(Boolean).join(" ").trim().split(/\s+/).length});
+      rubriques.push({bloc,btn,mots:[options.rappel?.titre,titre,contenu].filter(Boolean).join(" ").trim().split(/\s+/).length});
       vues.append(bloc);
     }
-    if(lien.avant && lien.liaison){
-      const ref=S+":"+lien.debutAvant+(Number(lien.debutAvant)===debut-1?"":"–"+(debut-1));
-      rubrique(tr("Avant","السابق"),sens===1?tr("Ce que tu viens de lire","ما قرأته للتو"):tr("Partie précédente","المقطع السابق"),"",lien.avant,ref);
-      rubrique(tr("À venir","التالي"),tr("Ce que tu vas lire","ما ستقرؤه"),lien.titreLiaison||lien.titre,lien.liaison);
-    }else{
-      rubrique(tr("À venir","التالي"),tr("Ce que tu vas lire","ما ستقرؤه"),lien.titre,lien.observation);
+    const refAvant=lien.avantTitre?S+":"+lien.debutAvant+(Number(lien.debutAvant)===lien.finAvant?"":"–"+lien.finAvant):"";
+    if(lien.avantTitre){
+      rubrique(tr("Avant","السابق"),tr("Partie précédente","المقطع السابق"),lien.avantTitre,lien.avantResume,refAvant);
     }
-    if(lien.avant && lien.liaison){
-      rubrique(tr("Observer","تأمّل"),tr("À observer pendant la lecture","ما تتأمله أثناء القراءة"),lien.titreLiaison||!lien.observation?lien.titre:"",lien.observation);
+    rubrique(tr("À venir","التالي"),tr("Ce que tu vas lire","ما ستقرؤه"),lien.titre,lien.resume,null,{
+      rappel:lien.avantTitre?{label:tr("Partie précédente · ","المقطع السابق · ")+refAvant,titre:lien.avantTitre}:null,
+      repere:lien.repere?tr("Verset repère · ","آية في المقطع · ")+S+":"+lien.repere.v:null
+    });
+    if(lien.avantTitre && lien.repere?.texte){
+      rubrique(tr("Observer","تأمّل"),tr("Verset repère · traduction française","آية من المقطع · النص القرآني"),"",lien.repere.texte,S+":"+lien.repere.v,{citation:true});
     }
     onglets.hidden=rubriques.length===1;
     let index=0;
@@ -256,7 +256,8 @@
       return true;
     }
     passerelle={element:el,debut,sens,index:0,mots:rubriques[0].mots,defiler:d=>afficher(index+d)};
-    afficher(sens===-1?rubriques.length-1:0,false);
+    // Présenter d’abord le passage à lire, quel que soit le sens de navigation.
+    afficher(lien.avantTitre?1:0,false);
     ouvertureVue=true;
     self.lecture?.stop?.();
     document.getElementById("next").dataset.suite=tr("Suivant ›","التالي");
