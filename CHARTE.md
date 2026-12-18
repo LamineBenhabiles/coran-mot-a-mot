@@ -1,8 +1,18 @@
 # Charte de conception — Coran mot à mot
 
-Version 3.0 · décembre 2026
+Version 3.1 · 18 décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
+
+## Règles non négociables
+
+Cette charte est normative, non une simple liste de préférences. Avant toute contribution, lire ce document et les instructions du dépôt (AGENTS.md). Les critères suivants priment sur les choix locaux d’un module :
+
+1. **Un seul site, une seule expérience.** Toute évolution s'inscrit dans l'un des cinq univers, adopte le modèle d'écran et les composants communs, conserve les repères et le comportement déjà appris. Faire évoluer le composant commun avant de multiplier les exceptions locales.
+2. **Le Coran et son fil d’or en premier.** Le lecteur doit pouvoir suivre la progression de la sourate sans perdre sa place. La fidélité aux versets, aux références et aux nuances du texte prime sur la recherche d'une symétrie, d'un thème ou d'un effet visuel.
+3. **Une carte tient dans l'écran.** La carte plein écran, son en-tête, ses commandes et la navigation restent entièrement visibles et stables ; seul le contenu s'adapte. Pour un texte éditorial de transition, réduire la taille de police au besoin avant d'envisager un défilement interne ; respecter la lisibilité et l'agrandissement demandé. Le texte coranique arabe garde sa taille de lecture choisie et son intégrité.
+4. **Une action, un sens, un symbole.** Un cœur valide une partie lue, une étoile enregistre un favori. Un même geste a le même résultat partout. Un écran secondaire ne modifie pas implicitement la progression.
+5. **Aucune régression silencieuse.** Conserver les textes, sources, routes, favoris, historiques, réglages et thèmes. Ne déclarer une vérification réussie que si elle a été effectivement effectuée ; documenter les limites et les exceptions.
 
 ## 1. Intention
 
@@ -61,6 +71,26 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 
 ### Système de design commun
 
+| Modèle de référence | Utilisation | Structure et comportement obligatoires |
+|---|---|---|
+| Catalogue | Sourates, Explorer, Apprendre, Pratiquer | Titre unique, regroupements utiles, tuiles/listes cohérentes, défilement naturel, menu principal commun |
+| Carte plein écran | Verset, transition, révision, nom d'Allah, annonce, parcours | En-tête compact, contenu central, commandes communes dans un espace réservé, navigation et compteur accessibles ; hauteur stable |
+| Fiche contextuelle | Mot, perspective, repère, connexion de l'Atlas | Un seul panneau, détail à la demande, fermeture cohérente, retour exact au contexte initial |
+| Tableau de bord | Mon espace, activité, Khatm, favoris, progression | Même enveloppe et titres, états lisibles, historique et actions clairement distincts, défilement naturel |
+
+Choisir le modèle d'écran avant d'écrire le code. La carte de verset est la référence pour la lecture ; Al-Baqara est la référence pour les transitions ; Explorer et Pratiquer sont les références pour les catalogues ; Mon espace pour le tableau de bord. Un module spécialisé (graphe, calendrier, perles) conserve son interaction propre, mais partage l'enveloppe, les couleurs, les commandes et les règles de retour.
+
+| Élément commun | Convention technique |
+|---|---|
+| Largeur maximale des pages de catalogue/tableau de bord | `--ui-width: 660px` ; les lecteurs et panneaux plein écran ont leur propre enveloppe |
+| Espacements | Échelle commune : 4, 8, 12, 16, 24, 32 px ; utiliser les variables `--ui-space-*` |
+| Coins arrondis | `--ui-radius: 18px` pour les cartes ; `--ui-control-radius: 12px` pour les commandes ordinaires |
+| Zone tactile | `--ui-touch: 44px` au minimum |
+| Thèmes et états | Variables sémantiques communes ; distinguer actif, sélectionné, désactivé, lu et favori par forme ou texte, pas seulement par couleur |
+
+Les valeurs communes sont définies dans `assets/design-system.css`. Ne pas redéfinir ces valeurs dans chaque page. Lorsqu'une nouvelle variante est réellement nécessaire, la documenter et la centraliser. Une fonctionnalité n'introduit pas de nouvelle typographie, couleur ou iconographie indépendante.
+
+
 - `assets/design-system.css` fournit la palette de base, les échelles d’espacement, le rayon des cartes et contrôles, le traitement du focus et la largeur de la page. `lecture.js` assure le chargement commun, y compris pour les lecteurs intégrés. Les six thèmes, les couleurs du texte et les préférences restent ceux du projet.
 - Quatre familles : catalogue (tuiles et listes au défilement naturel), carte de lecture/révision (hauteur stable, commandes visibles, débordement intérieur si nécessaire), fiche contextuelle (le même panneau et un retour à l’origine), tableau de bord (progression, historique, réglages). N’ajouter un style local que lorsqu’il correspond à une interaction propre : graphe, calendrier, chapelet, etc.
 - Chaque page possède un seul titre de destination, en français et en arabe suivant la langue. La marque « Le Coran mot à mot » reste le titre de l’accueil, pas celui de toutes les rubriques. Les retours et les navigations de cartes restent distincts. Les catalogues Explorer et Pratiquer regroupent les entrées selon l’intention du lecteur ; ne pas répéter les mêmes fonctionnalités dans plusieurs catalogues.
@@ -93,12 +123,15 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 ### Le fil d’or : principe pédagogique fondamental de chaque sourate
 
 - Avant de rédiger le parcours d’une sourate, lire la sourate entière dans son ordre et dégager un fil conducteur propre à celle-ci, appuyé sur ses versets. Ne pas juxtaposer des résumés de thèmes. Identifier la question directrice ou le mouvement d’ensemble, les changements de destinataires et de discours, ainsi que les reprises et les échos internes réellement attestés. Si plusieurs axes sont nécessaires, les articuler sans réduire la sourate à une idée unique.
-- Dans « Comprendre », présenter la progression globale ; dans les cartes de transition, faire percevoir à chaque étape la place du passage dans cette progression. Les deux parcours ont un même fil d’or, à deux échelles, même si leurs découpages diffèrent. La première carte annonce le point de départ et le fil à suivre ; chaque carte suivante relie ce qui précède à ce qui commence et explique l’apport du nouveau passage à l’ensemble. La dernière étape rend perceptible l’aboutissement ou la reprise du mouvement, lorsque le texte le permet.
+- Dans « Comprendre », présenter la progression globale ; dans les cartes de transition, faire percevoir à chaque étape la place du passage dans cette progression. Les deux parcours ont un même fil d’or à deux échelles : les grandes étapes de « Comprendre » regroupent les parties de lecture sans changer leurs bornes, et chaque carte de transition se rattache à l'étape correspondante. Ne pas créer un second découpage concurrent ou une explication qui contredit le parcours. La première carte annonce le point de départ et le fil à suivre ; chaque carte suivante relie ce qui précède à ce qui commence et explique l’apport du nouveau passage à l’ensemble. La dernière étape rend perceptible l’aboutissement ou la reprise du mouvement, lorsque le texte le permet.
 - Pour chaque transition, répondre implicitement dans un bref paragraphe continu : d’où venons-nous, quel déplacement le texte opère-t-il, et que nous apporte ce passage pour comprendre la sourate ? Employer les liens attestés (récit, illustration, contraste, rappel, réponse, changement d’adresse ou de registre), avec des références précises. Ne pas inventer une intention divine, une chronologie ou un lien causal ; en cas de rupture ou de lien incertain, la signaler honnêtement. Les explications restent des propositions pédagogiques distinctes du texte et du tafsir.
 - Préférer des titres qui expriment la progression plutôt que de simples catégories thématiques. Éviter les répétitions et la surcharge : préserver une carte lisible en un regard et le rythme de lecture. Les versions française et arabe doivent transmettre le même fil et les mêmes nuances.
 - Relire toutes les transitions d’une sourate à la suite, puis les confronter à « Comprendre » et aux passages réels : le lecteur doit pouvoir raconter le chemin parcouru et situer chaque partie sans perdre le fil d’or. Une correction isolée ne doit jamais contredire les cartes voisines. Le pilote Al-Baqara sert de référence de méthode, pas de modèle thématique à imposer aux autres sourates.
 
 ### Transitions thématiques
+
+**Exemple pédagogique de référence — Al-Baqara :** la présentation initiale du Livre comme guidance et des différentes attitudes à son égard (2:1–20) mène à l'appel adressé à l'humanité (2:21–29), puis au récit d'Adam et à la promesse de guidance (2:30–39). Le rappel du pacte aux enfants d'Israël et de l'octroi du Livre (2:40–61, notamment 2:40, 2:53) permet de poursuivre la réflexion sur la réponse à cette guidance. Il s'agit d'une lecture pédagogique appuyée sur les passages, et non d'une affirmation que tous les enfants d'Israël auraient refusé la guidance. Ce type de lien explicite et nuancé doit être recherché dans chaque sourate, sans transposer artificiellement le thème d'Al-Baqara aux autres.
+
 
 - Un cœur correspond à une partie thématique dont tous les versets sont consultés, donc à une carte de transition (576 pour le Coran, 24 pour Al-Baqara). La consultation des transitions seules ne valide aucune lecture et ne crée aucun cœur. Distinguer deux moments : la carte de transition annonce l’étape qui commence ; la fin de la partie attribue le cœur, au moment où son dernier verset non lu s’affiche (pour un verset coupé en fragments, avec son dernier fragment). L’annonce du cœur nomme l’étape accomplie (« Étape k / t lue en entier · +1 cœur » et le titre de la partie, en français ou en arabe selon la langue), jamais l’étape suivante. Toucher le compteur de parties sur la liste des sourates ou dans le lecteur ouvre les cartes de transition de la sourate en plein écran, dans leur ordre, depuis la première ; depuis une transition, le compteur ouvre la carte correspondante. Prévoir Précédent / Suivant, gestes communs et sélection directe d'une étape, références, progression en versets et statut du cœur. Utiliser les titres, résumés et macro-étapes de transitions.js comme source unique, même si les transitions intercalées sont désactivées. « Lire le passage » ouvre le premier verset de la partie ; fermer restitue la vue et la position de départ. Ne pas ajouter de nouvelles cartes au parcours de lecture ni de menu. Les cartes de consultation présentent la rubrique principale de chaque transition, sans dupliquer les onglets secondaires du lecteur. La légende du tajwîd reste inchangée.
 
@@ -174,6 +207,32 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Contrôle : scanner les 114 sourates ; vérifier les cas négatifs et positifs, les références et l'absence de modification du corpus. Ajouter uniquement des règles dont les conditions sont documentées.
 
 ## 9. Contrôle avant publication
+
+### Processus de validation obligatoire
+
+1. **Avant modification :** identifier l'univers, le modèle d'écran, les composants communs concernés et les données à préserver. Examiner aussi les modules qui utilisent ces mêmes composants. Si une demande modifie une convention, modifier cette charte dans la même contribution.
+2. **Pendant la modification :** réutiliser les composants, les variables de design et le registre de routes. Tester les régressions induites par les composants communs. Pour un changement éditorial, vérifier les versets, leurs bornes, les deux langues et le fil de la sourate.
+3. **Avant publication :** exécuter les contrôles adaptés au périmètre. Un changement visuel commun exige une vérification représentative des quatre modèles d'écran, pas uniquement de la page modifiée. Pour toute transition révisée, inclure la plus longue et les changements précédent/suivant.
+4. **Après publication :** vérifier que la bonne version est accessible et que les parcours concernés fonctionnent. La réussite du déploiement ou du contrôle syntaxique n'est pas une validation visuelle ou fonctionnelle.
+
+### Matrice minimale de contrôle UI
+
+| Axe | Cas à couvrir pour une modification globale |
+|---|---|
+| Mobile | 320, 390 et 430 px de largeur ; orientation portrait et paysage ; Safari iOS, zones sûres et barres du navigateur visibles/masquées |
+| Bureau | Large écran, navigation par clavier et retour contextuel |
+| Thèmes | Les six thèmes ; contrastes, états actifs et désactivés, texte et bordures |
+| Langues | Français, arabe et mode bilingue lorsqu'il est disponible ; RTL, voyelles et signes de lecture |
+| Cartes | Verset court, verset long fragmenté, plus longue transition, révision et fiche contextuelle ouverte puis fermée |
+| Progression | Cœur, favori, compteur de parties cliquable, reprise, historique ; aucune validation implicite au cours d'une consultation |
+| Réseau | Chargement initial et hors ligne selon les possibilités du site, mise à jour du cache, conservation du contexte |
+
+Critère de dimensionnement : sur une carte plein écran, mesurer les bords de la carte, de l'en-tête, des commandes et de la barre fixe dans la fenêtre réellement visible. Aucune commande ne doit passer sous la barre ou les zones sûres. À dimensions, réglages et orientation inchangés, la hauteur extérieure ne varie pas avec le contenu d'une carte à la suivante. Adapter la police du texte éditorial au seul espace de contenu disponible, sans modifier les tailles des contrôles ni celle du texte coranique de lecture. Sur écran exceptionnellement petit ou en cas de zoom, préserver l'accès à tout le contenu par défilement interne.
+
+Consigner les contrôles réellement réalisés, leurs résultats et les limites (par exemple, navigateur iOS non disponible). Ne pas annoncer une compatibilité iPhone ou une validation entière des six thèmes sur la seule base d'un audit du code. Une non-conformité avérée doit être corrigée avant publication, sauf décision explicite et documentée du responsable du site.
+
+### Liste de contrôle
+
 
 - [ ] À froid, au retour sur un verset et après restauration de la page, la police arabe garde la même taille ; le découpage respecte les signes d’arrêt et n’omet aucun mot.
 - [ ] Mesurer les limites de la carte par rapport à la fenêtre visuelle et à la barre fixe : bord inférieur entièrement visible, même hauteur d’une transition à l’autre, commandes accessibles, police de transition nominale si elle tient, réduction mesurée sinon (défilement interne en dernier recours), à 320–430 px, après rotation et avec agrandissement du texte.
