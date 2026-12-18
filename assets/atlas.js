@@ -12,9 +12,10 @@ const btn=(txt,action,cls)=>{const n=el("button",txt,cls);n.type="button";n.addE
 const addr=(r)=>({s:r[0],v:r[1],end:r[2]});
 const parseRef=q=>{const m=String(q||"").trim().match(/^(\d{1,3})\s*[:.\-]\s*(\d{1,3})$/);return m&&valid(+m[1],+m[2])?{s:+m[1],v:+m[2],end:+m[2]}:null};
 const digits=x=>String(x).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c));
-let groups=[],byVerse=new Map(),center=parseRef(digits(new URLSearchParams(location.search).get("ref")))||{s:3,v:113,end:113},trail=[],selected=null,page=0,mode="network",epoch=0,connections=[];
+const requested=parseRef(digits(new URLSearchParams(location.search).get("ref")));
+let groups=[],byVerse=new Map(),center=requested||{s:3,v:113,end:113},trail=[],selected=null,page=0,mode="network",epoch=0,connections=[];
 const saved=lecture.reprisePage?.atlas;
-if(saved&&valid(saved.center?.s,saved.center?.v)){center={s:saved.center.s,v:saved.center.v,end:valid(saved.center.s,saved.center.end)&&saved.center.end>=saved.center.v?saved.center.end:saved.center.v};trail=Array.isArray(saved.trail)?saved.trail.filter(x=>valid(x.s,x.v)&&valid(x.s,x.end)&&x.end>=x.v).slice(-40):[];mode=saved.mode==="list"?"list":"network";page=Math.max(0,Number(saved.page)||0);selected=saved.selected||null}
+if(!requested&&saved&&valid(saved.center?.s,saved.center?.v)){center={s:saved.center.s,v:saved.center.v,end:valid(saved.center.s,saved.center.end)&&saved.center.end>=saved.center.v?saved.center.end:saved.center.v};trail=Array.isArray(saved.trail)?saved.trail.filter(x=>valid(x.s,x.v)&&valid(x.s,x.end)&&x.end>=x.v).slice(-40):[];mode=saved.mode==="list"?"list":"network";page=Math.max(0,Number(saved.page)||0);selected=saved.selected||null}
 lecture.memoriserPage?.(()=>({atlas:{center,trail,mode,page,selected}}));
 function loadGroups(){
  return fetch("assets/extras.js").then(r=>{if(!r.ok)throw Error("Données");return r.text()}).then(s=>{
@@ -65,10 +66,11 @@ const coord=n=>{
 function selectNode(n){selected=n?.key||null;paint();showDetail();const active=mode==="network"?graph:list;active.querySelector("[aria-pressed=true]")?.focus({preventScroll:true})}
 function paint(){
  const pages=Math.max(1,Math.ceil(connections.length/5));page=Math.max(0,Math.min(page,pages-1));
+ if(selected&&!connections.slice(page*5,page*5+5).some(n=>n.key===selected)){const target=connections.findIndex(n=>n.key===selected);if(target>=0)page=Math.floor(target/5)}
  const shown=connections.slice(page*5,page*5+5);
  graph.replaceChildren();list.replaceChildren();graph.hidden=mode!=="network";list.hidden=mode!=="list";
  $("atlas-network").setAttribute("aria-pressed",String(mode==="network"));$("atlas-list").setAttribute("aria-pressed",String(mode==="list"));
- $("atlas-count").textContent=t(connections.length+" connexion(s)",connections.length+" روابط");
+ $("atlas-count").textContent=t(connections.length+" connexion(s) · 5 maximum par vue",connections.length+" روابط · خمس روابط لكل عرض");
  $("atlas-empty").hidden=connections.length>0;$("atlas-empty").textContent=t("Aucun écho documenté pour ce verset pour le moment.","لا توجد روابط موثقة لهذا المقطع حاليًا.");
  $("atlas-pagination").hidden=pages<=1;$("atlas-page").textContent=(page+1)+" / "+pages;$("atlas-prev").disabled=page===0;$("atlas-next").disabled=page+1>=pages;
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");graph.append(svg);
@@ -127,5 +129,5 @@ function searchNow(){
 }
 search.addEventListener("input",searchNow);search.addEventListener("keydown",e=>{if(e.key==="Enter"){const r=parseRef(digits(search.value));if(r){e.preventDefault();move(r)}}if(e.key==="Escape")results.hidden=true});
 status.textContent=t("Chargement des connexions…","جاري تحميل الروابط…");
-loadGroups().then(g=>{groups=g;indexer();status.hidden=true;work.hidden=false;render();if(saved)lecture.replacer?.()}).catch(()=>{status.textContent=t("Impossible de charger les connexions. Actualise la page lorsque la connexion est disponible.","تعذر تحميل الروابط. أعد تحميل الصفحة عند توفر الاتصال.")});
+loadGroups().then(g=>{groups=g;indexer();status.hidden=true;work.hidden=false;render();if(saved&&!requested)lecture.replacer?.()}).catch(()=>{status.textContent=t("Impossible de charger les connexions. Actualise la page lorsque la connexion est disponible.","تعذر تحميل الروابط. أعد تحميل الصفحة عند توفر الاتصال.")});
 })();
