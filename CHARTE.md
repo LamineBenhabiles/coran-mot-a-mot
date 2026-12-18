@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.6 · décembre 2026
+Version 2.7 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -120,6 +120,13 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Liste accessible équivalente, recherche par thème, sourate ou référence, historique de recentrage distinct du retour contextuel. Le graphe est un contrôle de sélection et non une série de cartes : pas de swipe dédié. Scroll naturel et cibles tactiles de 44 px.
 - Réutiliser exclusivement la ligne JSON `echosCoraniques` de assets/extras.js (source commune au lecteur et à l'Atlas). L'Atlas la lit sans exécuter le code du lecteur ; les textes de versets sont chargés depuis les pages coraniques existantes. Toute nouvelle relation doit être vérifiée dans son contexte et bilingue. L'absence de lien indique seulement une sélection éditoriale non exhaustive.
 - Contrôler les bornes, l'origine de lecture, les états sans connexions, le recentrage, le retour, les thèmes, les deux langues, l'accès clavier et le rendu à 320 px.
+
+### Expressions coraniques récurrentes
+
+- Dans l’Atlas seulement, le catalogue « Expressions récurrentes » donne accès aux familles éditoriales ; sélectionner une famille isole ses occurrences dans le réseau existant, sans modifier la carte de lecture. Le bouton « Toutes les connexions » revient au réseau complet du même verset. Le recentrage et son historique conservent le filtre.
+- Le type de lien « Expression » distingue les répétitions des rapprochements thématiques. « Mêmes mots » signifie mêmes mots dans le corpus après neutralisation des marques de récitation et de vocalisation ; « Variantes proches » signifie variation textuelle explicitement documentée (particule, construction ou complément). Ne pas présenter des occurrences comme synonymes ni leur attribuer une nuance non attestée.
+- Source commune : ligne JSON `echosCoraniques`. Pour une famille de type `expression`, le sixième champ de chaque occurrence contient l'extrait exact issu des mots du corpus, et le huitième champ du groupe contient `{id,kind}` (identifiant stable et catégorie `same` ou `variant`). Pour une formule qui s'étend sur deux versets, indiquer les bornes inclusives et conserver les deux lignes. Le texte arabe est repris sans correction ni normalisation pour l'affichage.
+- Décembre 2026 : scan des 6 236 versets, 14 familles éditoriales (dont la famille existante sur l'observation de la Terre), 144 occurrences vérifiées. Les gloses contextuelles en français et arabe distinguent les usages ; la sélection des familles n'est pas exhaustive. Le catalogue et le graphe utilisent les mêmes données, sans répéter ces contenus dans un nouvel univers.
 
 ### Contrastes coraniques
 
