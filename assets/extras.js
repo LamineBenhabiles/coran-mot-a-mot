@@ -93,7 +93,7 @@
   var S = 0, V = 0;
   // Le lien porte sur deux parties consécutives, jamais sur deux fragments du même verset.
   const liensAr = document.documentElement.dataset.langue === "ar";
-  const sourceLiens = new URL("transitions.js?v=thematique2", document.currentScript.src).href;
+  const sourceLiens = new URL("transitions.js?v=baqara-fil1", document.currentScript.src).href;
   let ouvertureVue = false;
   function entreeLecture() {
     if (!S || !V || !document.body || document.body.classList.contains("dec") || ouvertureVue) return;
@@ -137,11 +137,12 @@
     const precedent=Object.entries(lignes).find(([,r])=>r[4]===Number(v)-1);
     const lang=liensAr?1:0;
     const p=precedent?.[1];
+    const fil=Number(S)===2?self.etapesTransitionsBaqara?.find(r=>Number(v)>=r[0]&&Number(v)<=r[1])?.[2+lang]:null;
     const d=typeof D!=="undefined" && D.find(r=>r.n===a[7]);
     const repere=d&&a[7]>=Number(v)&&a[7]<=a[4]&&Array.isArray(d.w)?
       {v:d.n,texte:liensAr?d.w.map(w=>w.a).join(" "):d.fr}:null;
     return {titre:a[2+lang],resume:a[lang],fin:a[4],numero:a[5],total:a[6],
-      avantTitre:p?.[2+lang],avantResume:p?.[lang],debutAvant:precedent?.[0],finAvant:p?.[4],repere};
+      avantTitre:p?.[2+lang],avantResume:p?.[lang],debutAvant:precedent?.[0],finAvant:p?.[4],repere,fil};
   }
   function navigationLien(){
     const prev=document.getElementById("prev");
@@ -165,6 +166,7 @@
     const ar=liensAr, tr=(fr,ara)=>ar?ara:fr;
     const el=document.createElement("section");
     el.id="transition-lecture";
+    if(lien.fil)el.classList.add("fil-baqara");
     el.dir=ar?"rtl":"ltr";
     el.lang=ar?"ar":"fr";
     el.setAttribute("aria-live","polite");
@@ -182,6 +184,9 @@
      #transition-lecture .vues-transition{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding-block:32px}
      #transition-lecture .vue-transition{text-align:center;max-width:38rem;width:100%;margin-inline:auto}
      #transition-lecture .vue-transition[hidden]{display:none!important}
+     #transition-lecture.fil-baqara .vue-transition{text-align:start;max-width:35rem}
+     #transition-lecture.fil-baqara .vue-transition p{font-size:clamp(17px,2.4vh,21px);line-height:1.65}
+     #transition-lecture.fil-baqara[lang=ar] .vue-transition p{font-size:clamp(22px,3vh,28px);line-height:1.8}
      #transition-lecture .vue-transition small{display:block;color:var(--red);font-weight:600;font-size:.85rem;letter-spacing:.01em;margin-bottom:14px}
      #transition-lecture .vue-transition .ref-avant{display:block;color:var(--mut);font-size:.8rem;margin:0 0 16px}
      #transition-lecture .vue-transition h2{font-size:clamp(23px,5.8vw,32px);line-height:1.35;margin:0 0 18px;font-weight:650;color:var(--ink)}
@@ -227,14 +232,18 @@
       if(titre)texte(bloc,"h2",titre);
       if(contenu)texte(bloc,options.citation?"blockquote":"p",contenu,options.citation?"citation-transition":undefined);
       if(options.repere)texte(bloc,"small",options.repere,"repere-transition");
-      const btn=texte(onglets,"button",court);btn.type="button";btn.setAttribute("aria-label",label);
-      btn.setAttribute("aria-controls",bloc.id);
       const i=rubriques.length;
-      btn.addEventListener("click",()=>afficher(i));
+      const btn=options.sansOnglet?null:texte(onglets,"button",court);
+      if(btn){btn.type="button";btn.setAttribute("aria-label",label);btn.setAttribute("aria-controls",bloc.id);btn.addEventListener("click",()=>afficher(i));}
       rubriques.push({bloc,btn,mots:[options.rappel?.titre,titre,contenu].filter(Boolean).join(" ").trim().split(/\s+/).length});
       vues.append(bloc);
     }
     const refAvant=lien.avantTitre?S+":"+lien.debutAvant+(Number(lien.debutAvant)===lien.finAvant?"":"–"+lien.finAvant):"";
+    if(lien.fil){
+      // Pilote Al-Baqara : un seul mouvement de lecture, une liaison narrative.
+      rubrique("",lien.fil,lien.titre,lien.resume,null,{sansOnglet:true});
+      onglets.remove();
+    }else{
     if(lien.avantTitre){
       rubrique(tr("Avant","السابق"),tr("Partie précédente","المقطع السابق"),lien.avantTitre,lien.avantResume,refAvant);
     }
@@ -246,18 +255,19 @@
       rubrique(tr("Observer","تأمّل"),tr("Verset repère · traduction française","آية من المقطع · النص القرآني"),"",lien.repere.texte,S+":"+lien.repere.v,{citation:true});
     }
     onglets.hidden=rubriques.length===1;
+    }
     let index=0;
     function afficher(i,notifier=true){
       if(i<0||i>=rubriques.length)return false;
       if(i===index&&notifier)return true;
       index=i;
-      rubriques.forEach(({bloc,btn},j)=>{bloc.hidden=j!==i;btn.setAttribute("aria-pressed",String(j===i))});
+      rubriques.forEach(({bloc,btn},j)=>{bloc.hidden=j!==i;btn?.setAttribute("aria-pressed",String(j===i))});
       if(passerelle?.element===el){passerelle.index=i;passerelle.mots=rubriques[i].mots;if(notifier)signalLien()}
       return true;
     }
     passerelle={element:el,debut,sens,index:0,mots:rubriques[0].mots,defiler:d=>afficher(index+d)};
     // Présenter d’abord le passage à lire, quel que soit le sens de navigation.
-    afficher(lien.avantTitre?1:0,false);
+    afficher(lien.fil?0:lien.avantTitre?1:0,false);
     ouvertureVue=true;
     self.lecture?.stop?.();
     document.getElementById("next").dataset.suite=tr("Suivant ›","التالي");

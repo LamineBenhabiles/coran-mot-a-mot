@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 2.11 · décembre 2026
+Version 2.12 · décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -81,6 +81,8 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - Le contenu éditorial long défile naturellement, sans transformer les rubriques en cartes obligatoires ni ajouter de gestes spécifiques.
 
 ### Transitions thématiques
+
+- Pilote Al-Baqara (uniquement sourate 2) : conserver les 24 parties du lecteur et les huit grandes étapes de « Comprendre ». Chaque carte montre une seule liaison narrative bilingue, sans onglets, sans citation séparée, sans rappel à ouvrir : étape de lecture, titre, court paragraphe reliant le passage à la trajectoire de la sourate et références précises. La première carte annonce le fil de la guidance ; les suivantes mettent en relation les versets sans inventer de causalité. Un geste ou un clic passe directement à la carte de verset adjacente. Mentionner les divergences et les exceptions au sein des groupes lorsque le texte les distingue. Le contenu est une proposition éditoriale de lecture, pas un tafsir imposé. Les autres sourates conservent pour l’instant les trois rubriques ci-dessous.
 
 - Faire évoluer les cartes de transition existantes, sans en ajouter, sans modifier les bornes des parties, les fragments ni l’ordre des versets. Respecter le réglage facultatif actuel.
 - Une transition entre deux parties contient trois rubriques dans une seule carte : « Avant », « À venir », « Observer ». Ouvrir sur « À venir » avec un rappel discret du titre et de la référence de la partie précédente, puis présenter le titre et le résumé du passage qui commence. « Avant » développe uniquement la partie précédente avec ses propres bornes. « Observer » affiche un verset repère réel du passage à venir, avec sa référence et la langue choisie. À l’ouverture d’une sourate, annoncer uniquement le point de départ. Ne pas inventer de rapport causal ni de continuité thématique entre les parties.
@@ -163,7 +165,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 - [ ] La barre principale n’a pas été dupliquée et les boutons secondaires ne surchargent pas l’écran.
 - [ ] Tester le retour depuis une fiche, un parcours, un verset et un lien direct : une seule commande, destination annoncée, origine exacte si connue et parent logique sinon.
 - [ ] Vérifier les repères contextuels aux bornes inclusives, sur les fragments, dans les deux langues et en cartes intégrées ; l’explication utilise le tiroir des mots, se ferme sans perte de progression et ne déclenche ni retournement ni swipe ; vérifier que la fiche d’un mot fonctionne encore.
-- [ ] Vérifier les 576 transitions dans les deux langues : mêmes bornes, lien entre parties, ouverture sans rappel fictif, une rubrique visible, sélection et gestes internes, navigation avant/arrière sans saut et option désactivée sans carte supplémentaire.
+- [ ] Vérifier les 576 transitions dans les deux langues : mêmes bornes, lien entre parties, ouverture sans rappel fictif, une rubrique visible, sélection et gestes internes (sauf pilote Al-Baqara : une seule carte de liaison, sans gestes internes), navigation avant/arrière sans saut et option désactivée sans carte supplémentaire.
 - [ ] Vérifier les contrastes : extraits exacts, références individuelles, présentation neutre bilingue, absence de surcharge et de modification de la lecture.
 - [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.
 - [ ] Vérifier le rendu final publié ; ne pas confondre un commit GitHub avec un test en production.

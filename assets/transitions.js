@@ -36,240 +36,240 @@ self.transitionsLecture = {
  },
  "2": {
   "1": [
-   "Le Livre est présenté comme guide. Le texte décrit les croyants, ceux qui rejettent la foi et les hypocrites, illustrés par deux paraboles.",
-   "يُعرض الكتاب هدى للمتقين، ثم تُذكر صفات المؤمنين والكافرين والمنافقين ومثلان للمنافقين.",
-   "Le Livre et trois attitudes",
-   "الكتاب ومواقف الناس منه",
+   "Le Livre s’ouvre en se présentant comme une guidance pour les pieux (2:2). Les versets distinguent trois attitudes : accueillir la foi, la rejeter ou la prétendre sans y adhérer. C’est un fil de lecture pour toute la sourate : comment répondre à la guidance d’Allah ?",
+   "يبدأ الكتاب بأنه هدى للمتقين (2:2)، ثم يصف ثلاثة مواقف: الإيمان، والكفر، وادعاء الإيمان دون حقيقته. وهذا مفتاح لقراءة السورة: كيف يستجيب الإنسان لهدى الله؟",
+   "À qui profite la guidance ?",
+   "لمن ينفع الهدى؟",
    20,
    1,
    24,
    2
   ],
   "21": [
-   "L’appel s’adresse à tous : adorer Celui qui crée et pourvoit. À ceux qui doutent est lancé le défi de produire une sourate semblable.",
-   "نداء الناس إلى عبادة خالقهم ورازقهم، وتحدي المرتابين بالإتيان بسورة من مثله.",
-   "Adorer le Créateur et le défi du Livre",
-   "عبادة الخالق والتحدي بالقرآن",
+   "Après avoir distingué les attitudes face au Livre, Allah appelle tous les êtres humains à adorer leur Créateur (2:21–22). Il met ceux qui doutent au défi de produire une sourate semblable et montre que Ses exemples guident les uns tandis que d’autres s’en détournent (2:26–27).",
+   "بعد بيان مواقف الناس من الكتاب، يدعو الله الناس جميعًا إلى عبادة ربهم الذي خلقهم (2:21–22)، ويتحداهم بالإتيان بسورة من مثله، ويبيّن اختلاف مواقفهم من أمثاله (2:26–27).",
+   "La guidance s’adresse à l’humanité",
+   "دعوة الناس جميعًا إلى الهدى",
    29,
    2,
    24,
    21
   ],
   "30": [
-   "Adam reçoit la connaissance des noms ; Iblis refuse de se prosterner. Après leur faute, Adam et son épouse quittent le jardin. Adam reçoit des paroles de son Seigneur, qui accepte son repentir ; la guidée est annoncée.",
-   "تعليم آدم الأسماء وإباء إبليس السجود، ثم زلة آدم وزوجه والهبوط، وتلقي آدم كلمات من ربه والتوبة عليه ووعد الهدى.",
-   "Adam, Iblis et la promesse de guidée",
-   "آدم وإبليس ووعد الهدى",
+   "Après l’appel à adorer le Créateur, le récit d’Adam revient à l’origine de la présence humaine sur terre (2:30). Iblis refuse par orgueil ; Adam reçoit des paroles et Allah accepte son repentir. La promesse de guidance (2:38–39) prépare la lecture des récits suivants.",
+   "بعد دعوة الناس إلى عبادة الخالق، يأتي نبأ آدم وجعل خليفة في الأرض (2:30). يأبى إبليس استكبارًا، ويتلقى آدم كلمات من ربه فيتوب عليه. ثم يأتي وعد الهدى وبيان عاقبة اتباعه أو رفضه (2:38–39).",
+   "Adam : la guidance après la faute",
+   "آدم: الهدى بعد الزلة",
    39,
    3,
    24,
    38
   ],
   "40": [
-   "Les enfants d’Israël sont appelés à tenir leur pacte. Sont rappelés la délivrance, le veau, le pardon, la nourriture et les réactions du peuple.",
-   "دعوة بني إسرائيل إلى الوفاء بالعهد، وتذكير بالنجاة والعجل والعفو والرزق ومواقف القوم.",
-   "Les bienfaits et le pacte des enfants d’Israël",
-   "نعم الله وميثاق بني إسرائيل",
+   "La promesse annoncée dans le récit d’Adam (2:38) est maintenant éclairée par une histoire collective : Allah rappelle aux enfants d’Israël Son pacte et le Livre donné à Moïse pour les guider (2:40, 53). Délivrance, ingratitude et pardon montrent que recevoir la guidance ne garantit pas de la suivre.",
+   "بعد وعد الهدى في قصة آدم (2:38)، يذكّر الله بني إسرائيل بنعمته وعهده، وبإيتاء موسى الكتاب والفرقان ليهتدوا (2:40، 53). وتكشف النجاة والجحود والعفو أن تلقي الهدى لا يعني دائمًا الاستجابة له.",
+   "Quand un peuple reçoit la guidance",
+   "بنو إسرائيل: حين يُؤتى قوم الهدى",
    61,
    4,
    24,
-   40
+   53
   ],
   "62": [
-   "Le texte évoque la foi et les œuvres, rappelle le pacte et le sabbat, puis raconte la demande de sacrifier une vache et la dureté des cœurs.",
-   "ذكر الإيمان والعمل والميثاق والسبت، ثم قصة ذبح البقرة وقسوة القلوب.",
-   "Foi, pacte et récit de la vache",
-   "الإيمان والميثاق وقصة البقرة",
+   "Le rappel des bienfaits et des manquements débouche sur la question des actes. Le verset 62 rappelle la foi et les bonnes œuvres ; le pacte et le sabbat sont évoqués, puis le récit de la vache montre comment ils ont failli ne pas exécuter l’ordre (2:67–74).",
+   "بعد ذكر النعم والمخالفات، يرد ذكر الإيمان والعمل الصالح (2:62)، ثم العهد والسبت. وتُظهر قصة البقرة كيف قارب القوم ألا يمتثلوا للأمر، ثم تذكر إحياء الميت وقسوة القلوب (2:67–74).",
+   "Du pacte à l’obéissance concrète",
+   "من العهد إلى الامتثال",
    74,
    5,
    24,
-   67
+   71
   ],
   "75": [
-   "Le passage évoque la déformation des paroles par certains, les engagements, Gabriel et l’épreuve liée à Hârût et Mârût.",
-   "ذكر تحريف بعضهم للكلام والمواثيق وجبريل وفتنة هاروت وماروت.",
-   "La parole, le pacte et la révélation",
-   "الكلام والميثاق والوحي",
+   "Après la dureté des cœurs (2:74), le texte montre d’autres manières de résister à la guidance : certains déforment la parole, rompent leurs engagements ou acceptent une partie du Livre en rejetant l’autre (2:75, 83–85). La formule « écouté et désobéi » (2:93) trouvera son contraste à la fin.",
+   "بعد ذكر قسوة القلوب (2:74)، يعرض النص صورًا أخرى لرفض الهدى: تحريف فريق للكلام، ونقض العهد، والإيمان ببعض الكتاب والكفر ببعض (2:75، 83–85). وتأمل قول «سمعنا وعصينا» (2:93) ومقابله في خاتمة السورة.",
+   "Entendre le Livre ou lui obéir ?",
+   "سماع الكتاب أم طاعته؟",
    103,
    6,
    24,
-   83
+   93
   ],
   "104": [
-   "Des consignes aux croyants ouvrent le passage. Il évoque le remplacement des signes, les prétentions au Paradis et la responsabilité de chaque communauté.",
-   "توجيه المؤمنين، وذكر النسخ ودعاوى دخول الجنة ومسؤولية الأمم عن أعمالها.",
-   "La Révélation et les prétentions au salut",
-   "الوحي ودعاوى النجاة",
+   "Après les manquements rapportés, l’appel se tourne vers les croyants : écouter et ne pas questionner leur Messager comme Moïse fut questionné (2:104, 108). Aux prétentions d’un salut réservé à une appartenance, le texte oppose la soumission à Allah et le bien (2:112) : la guidance est celle d’Allah (2:120).",
+   "بعد عرض تلك المخالفات يأتي النداء للمؤمنين بالسماع، وألا يسألوا رسولهم كما سئل موسى من قبل (2:104، 108). ويُردّ على ادعاء اختصاص الجنة ببيان فضل من أسلم وجهه لله وهو محسن (2:112)، فإن هدى الله هو الهدى (2:120).",
+   "Les croyants sont à leur tour interpellés",
+   "النداء يتوجه الآن إلى المؤمنين",
    123,
    7,
    24,
-   111
+   108
   ],
   "124": [
-   "Ibrahim reçoit une mission après les épreuves. Avec Ismaïl, il élève les fondations de la Maison et invoque Allah ; la foi d’Ibrahim est rappelée.",
-   "ابتلاء إبراهيم وإمامته، ورفعه قواعد البيت مع إسماعيل ودعاؤهما، والتذكير بملته.",
-   "Ibrahim, Ismaïl et la Maison",
-   "إبراهيم وإسماعيل والبيت",
+   "Après le rappel du pacte des enfants d’Israël, Allah présente Ibrahim, qui accomplit les épreuves de son Seigneur (2:124) et se soumet à Lui (2:131). Avec Ismaïl, il demande une communauté soumise et un Messager qui enseigne le Livre (2:128–129).",
+   "بعد تذكير بني إسرائيل بالعهد، يأتي إبراهيم الذي أتم ما ابتلاه به ربه (2:124) وأسلم لرب العالمين (2:131). ويدعو مع إسماعيل بأمة مسلمة وبعث رسول يعلّم الكتاب والحكمة (2:128–129).",
+   "Ibrahim : une autre réponse à l’épreuve",
+   "إبراهيم: الاستجابة للابتلاء",
    141,
    8,
    24,
-   127
+   124
   ],
   "142": [
-   "Le changement de direction de la prière suscite des objections. Le texte ordonne de se tourner vers la Mosquée sacrée et rappelle le bienfait de la guidée.",
-   "الاعتراض على تحويل القبلة، والأمر بالتوجه إلى المسجد الحرام، والتذكير بنعمة الهدى.",
-   "La qibla et la réponse des croyants",
-   "القبلة واتباع الرسول",
+   "La Maison dont Ibrahim et Ismaïl ont élevé les fondations (2:127) devient la direction prescrite aux croyants. La communauté reçoit une responsabilité de témoignage, et la qibla éprouve ceux qui suivent le Messager (2:143–144). Sa mission d’enseignement (2:151) fait écho à l’invocation d’Ibrahim (2:129).",
+   "البيت الذي رفع إبراهيم وإسماعيل قواعده (2:127) هو جهة القبلة المأمور بها. وتُجعل الأمة شاهدة على الناس، ويبيّن تحويل القبلة من يتبع الرسول (2:143–144). وتأتي مهمة تعليم الكتاب والحكمة (2:151) صدى لدعاء إبراهيم (2:129).",
+   "De la Maison d’Ibrahim à la qibla",
+   "من البيت إلى القبلة",
    152,
    9,
    24,
-   144
+   143
   ],
   "153": [
-   "Les croyants sont invités à chercher secours dans la patience et la prière. Le texte évoque les épreuves, Ṣafâ et Marwa, puis l’unicité et les signes d’Allah.",
-   "الاستعانة بالصبر والصلاة عند الابتلاء، وذكر الصفا والمروة والتوحيد وآيات الله.",
-   "Patience, rites et unicité",
-   "الصبر والشعائر والتوحيد",
+   "Après la qibla, Allah appelle à Le remercier et à se souvenir de Lui (2:152). La guidance se manifeste aussi dans l’épreuve : Allah invite à chercher secours dans la patience et la prière et annonce Sa miséricorde aux endurants (2:153–157). Le passage rappelle ensuite les signes, l’unicité d’Allah et le danger de suivre d’autres que Lui.",
+   "بعد الأمر بالذكر والشكر (2:152)، يظهر أثر الهدى عند الابتلاء: الاستعانة بالصبر والصلاة، وبشرى الصابرين بالرحمة والهداية (2:153–157). ثم يذكر المقطع الشعائر والآيات ووحدانية الله وخطر اتباع الأنداد.",
+   "Être guidé, même dans l’épreuve",
+   "الهدى عند الابتلاء",
    167,
    10,
    24,
-   153
+   157
   ],
   "168": [
-   "L’appel porte sur les aliments licites, le refus de suivre Satan, les interdits et le danger de dissimuler le Livre.",
-   "الأكل من الحلال الطيب، والنهي عن اتباع الشيطان، وبيان المحرمات وذم كتمان الكتاب.",
-   "Nourriture licite et refus de l’égarement",
-   "الحلال الطيب والتحذير من الضلال",
+   "Le passage précédent montre les meneurs et leurs suiveurs se désavouer (2:166–167). L’appel revient à tous les gens : consommer le licite, ne pas suivre Satan ni les traditions sans discernement (2:168–170). La fin reprend l’image du début : échanger la guidance contre l’égarement (2:16, 175).",
+   "بعد ذكر تبرؤ المتبوعين من أتباعهم (2:166–167)، يأتي النداء للناس بأكل الحلال وترك خطوات الشيطان وتقليد الآباء بلا اهتداء (2:168–170). ويعود معنى شراء الضلالة بالهدى الذي ورد في أول السورة (2:16، 175).",
+   "Choisir ce qu’Allah révèle",
+   "اتباع ما أنزل الله",
    176,
    11,
    24,
-   168
+   170
   ],
   "177": [
-   "Le texte définit la piété au-delà de l’orientation du visage : foi, dons, prière et engagements. Il précise ensuite le talion et le testament.",
-   "بيان البر بالإيمان والإنفاق والصلاة والوفاء، ثم أحكام القصاص والوصية.",
-   "La piété en actes, le talion et le testament",
-   "البر والقصاص والوصية",
+   "La qibla avait fixé une orientation (2:142–150) ; le verset 177 rappelle que la piété ne se réduit pas à tourner son visage. Il réunit foi, générosité, prière, engagements et endurance — les qualités annoncées au début du Livre (2:2–5). Viennent des prescriptions relatives à la préservation de la vie et au testament.",
+   "بعد بيان القبلة (2:142–150)، يبين الله أن البر ليس مجرد تولية الوجه، بل إيمان وإنفاق وصلاة ووفاء وصبر (2:177)، في صلة بصفات المتقين أول السورة (2:2–5). ثم تأتي أحكام القصاص والوصية.",
+   "De la direction du visage à la piété vécue",
+   "من اتجاه الوجه إلى حقيقة البر",
    182,
    12,
    24,
    177
   ],
   "183": [
-   "Le jeûne est prescrit avec des dispenses. Le texte rappelle le Ramadan, la proximité d’Allah, les limites du jeûne et interdit l’appropriation injuste des biens.",
-   "فرض الصيام ورخصه، وذكر رمضان وقرب الله وحدود الصيام والنهي عن أكل الأموال بالباطل.",
-   "Jeûne, invocation et limites",
-   "الصيام والدعاء والحدود",
+   "La piété définie en 2:177 devient une pratique quotidienne avec le jeûne, prescrit pour atteindre la piété (2:183). Le Ramadan renvoie au Coran comme guidance pour les gens (2:185), et l’invocation rappelle la proximité d’Allah (2:186). Les limites à respecter concernent aussi les biens (2:188).",
+   "بعد بيان البر (2:177)، يأتي الصيام لتحقيق التقوى (2:183). ويرتبط رمضان بالقرآن هدى للناس (2:185)، وتأتي آية الدعاء وقرب الله (2:186). وتُذكر حدود الصيام والنهي عن أكل الأموال بالباطل (2:188).",
+   "Le jeûne : apprendre la piété",
+   "الصيام: طريقٌ إلى التقوى",
    188,
    13,
    24,
-   186
+   185
   ],
   "189": [
-   "Les nouvelles lunes servent de repères temporels. Le passage aborde ensuite le comportement lors des conflits et l’interdiction de transgresser.",
-   "الأهلة مواقيت للناس والحج، ثم بيان أحكام القتال والنهي عن الاعتداء.",
-   "Les nouvelles lunes et les limites du combat",
-   "الأهلة وحدود القتال",
+   "Le jeûne avait introduit des limites et des moments précis (2:187). Les nouvelles lunes servent maintenant de repères au pèlerinage (2:189), puis les passages relatifs au combat interdisent de transgresser (2:190–195). La piété guide ainsi les actes, y compris dans des situations difficiles.",
+   "بعد حدود الصيام ومواقيته (2:187)، يبيّن النص أن الأهلة مواقيت للناس والحج (2:189)، ثم تأتي أحكام القتال والنهي عن الاعتداء (2:190–195). فالتقوى تضبط الأعمال حتى عند الشدة.",
+   "La piété lorsque les circonstances changent",
+   "التقوى عند تغير الأحوال",
    195,
    14,
    24,
    189
   ],
   "196": [
-   "Le pèlerinage et ses empêchements sont précisés. Le texte appelle à la piété, au rappel et au bien dans ce monde et l’au-delà.",
-   "بيان الحج والإحصار والتقوى والذكر والدعاء بخير الدنيا والآخرة.",
-   "Les rites du pèlerinage",
-   "مناسك الحج",
+   "Les nouvelles lunes ont annoncé le pèlerinage (2:189). Les rites de la Maison confiée à Ibrahim et Ismaïl (2:125) sont maintenant précisés. Leur fil conducteur est explicite : la meilleure provision est la piété (2:197), et le croyant se souvient d’Allah pour l’avoir guidé (2:198).",
+   "ذكر الأهلة مهّد للحج (2:189)، والآن تأتي أحكام شعائر البيت الذي عهد الله إلى إبراهيم وإسماعيل بتطهيره (2:125). وأصلها التقوى، خير الزاد (2:197)، وذكر الله كما هدى عباده (2:198).",
+   "Le pèlerinage : le sens derrière les rites",
+   "الحج: المقصد وراء الشعائر",
    203,
    15,
    24,
-   201
+   197
   ],
   "204": [
-   "Le texte oppose le beau discours destructeur au don de soi. Il appelle à la soumission, évoque les épreuves et pose des questions sur la dépense et le combat.",
-   "مقابلة القول المعجب بالسعي المفسد وبذل النفس، ثم الدعوة إلى السلم وذكر الابتلاء والإنفاق والقتال.",
-   "Paroles, actes, guidée et épreuve",
-   "الأقوال والأعمال والهدى والابتلاء",
+   "Après l’appel à la piété pendant le pèlerinage, le texte oppose la parole séduisante qui masque la corruption au don de soi pour Allah (2:204–208). Le rappel des signes donnés aux enfants d’Israël (2:211) avertit les croyants : les preuves reçues doivent conduire à une soumission véritable.",
+   "بعد الأمر بالتقوى في الحج، يقابل النص بين من يعجبك قوله ويفسد، ومن يشري نفسه ابتغاء مرضاة الله (2:204–208). ويعود ذكر الآيات التي أوتيها بنو إسرائيل (2:211) تنبيهًا إلى وجوب الاستجابة للهدى بعد مجيء البينات.",
+   "Au-delà des rites : la sincérité",
+   "بعد الشعائر: صدق الاستجابة",
    218,
    16,
    24,
-   204
+   208
   ],
   "219": [
-   "Des questions concernent les boissons enivrantes, les jeux de hasard, les orphelins, le mariage et la séparation. Le texte précise des droits et devoirs familiaux.",
-   "أسئلة الخمر والميسر والإنفاق واليتامى والنكاح والطلاق، وبيان حقوق الأسرة.",
-   "Réponses sur les biens et la famille",
-   "أجوبة عن المال والأسرة",
+   "Les questions sur la dépense et le combat (2:215–217) se prolongent par d’autres questions : les biens, les orphelins, puis les relations familiales. Les prescriptions de mariage, séparation et prière montrent comment le Livre et la sagesse enseignés aux croyants (2:151, 231) orientent leurs décisions concrètes.",
+   "تتواصل الأسئلة بعد النفقة والقتال (2:215–217) لتشمل الأموال واليتامى والعلاقات الأسرية. وتبيّن أحكام الزواج والفراق والصلاة كيف يهدي الكتاب والحكمة المؤمنين في قراراتهم اليومية (2:151، 231).",
+   "La guidance dans la vie quotidienne",
+   "الهدى في تفاصيل الحياة",
    242,
    17,
    24,
-   219
+   231
   ],
   "243": [
-   "Après le rappel de ceux qui fuient la mort, le récit présente le choix de Talout, l’épreuve de la rivière et le secours accordé face à Jalout.",
-   "ذكر الخارجين حذر الموت، ثم اختيار طالوت وابتلاء النهر والنصر على جالوت.",
-   "Talout, l’épreuve et la victoire",
-   "طالوت والابتلاء والنصر",
+   "Après les prescriptions, la vie, la mort et le don reviennent (2:243–245). Le récit de Talout éclaire ensuite l’épreuve annoncée en 2:214–216 : parmi ceux qui avaient demandé un roi, certains reculent tandis qu’une minorité reste endurante et invoque Allah (2:246–251).",
+   "بعد الأحكام يأتي ذكر الموت والإحياء والإنفاق (2:243–245). وتضيء قصة طالوت معنى الابتلاء المذكور سابقًا (2:214–216): طلب ملأ من بني إسرائيل ملكًا، ثم تولى كثير منهم، وثبتت فئة ودعت الله بالصبر (2:246–251).",
+   "Talout : la foi confrontée à l’épreuve",
+   "طالوت: الإيمان عند الاختبار",
    252,
    18,
    24,
    249
   ],
   "253": [
-   "Le passage distingue les messagers, évoque la souveraineté d’Allah dans le verset du Trône et affirme l’absence de contrainte en religion.",
-   "ذكر تفضيل بعض الرسل، وآية الكرسي وملك الله، ونفي الإكراه في الدين.",
-   "Les messagers, le Trône et la foi",
-   "الرسل وآية الكرسي والإيمان",
+   "Le récit de Talout se termine en rappelant le statut de Messager (2:252). Le texte montre ensuite la divergence après les preuves, puis la souveraineté d’Allah dans le verset du Kursî. La distinction entre guidance et égarement, lumière et ténèbres (2:256–257), fait écho aux paraboles du début (2:17–20).",
+   "يختم خبر طالوت بتأكيد رسالة النبي (2:252). ثم يذكر اختلاف الناس بعد البينات، وعظمة الله في آية الكرسي. ويعود تميّز الرشد من الغي والخروج من الظلمات إلى النور (2:256–257) في صلة بأمثال أول السورة (2:17–20).",
+   "La lumière et les ténèbres",
+   "النور والظلمات",
    257,
    19,
    24,
-   255
+   257
   ],
   "258": [
-   "Ibrahim répond à celui qui dispute au sujet de son Seigneur ; le texte évoque une cité en ruine, puis la demande d’Ibrahim d’être rassuré sur la résurrection.",
-   "محاجّة إبراهيم، وخبر الذي مرّ على قرية، ثم سؤال إبراهيم عن إحياء الموتى لطمأنينة قلبه.",
-   "Trois récits sur le pouvoir de donner la vie",
-   "ثلاثة أخبار عن الإحياء والإماتة",
+   "Après l’affirmation de la souveraineté d’Allah (2:255–257), trois récits rendent perceptibles Sa puissance sur la vie et la mort : Ibrahim face à un souverain, la cité dévastée, puis Ibrahim demandant à son cœur d’être rassuré (2:258–260). La résurrection, annoncée auparavant (2:28), revient au premier plan.",
+   "بعد بيان ملك الله وهدايته (2:255–257)، تأتي ثلاثة أخبار عن قدرته على الإحياء والإماتة: محاجّة إبراهيم للذي آتاه الله الملك، وخبر القرية، وسؤال إبراهيم لطمأنينة قلبه (2:258–260). ويعود معنى البعث المذكور سابقًا (2:28).",
+   "Celui qui guide est Celui qui donne la vie",
+   "من يهدي هو الذي يحيي ويميت",
    260,
    20,
    24,
    260
   ],
   "261": [
-   "Des paraboles illustrent les dons. Le texte distingue la générosité sincère de celle suivie de reproches, de torts ou d’ostentation.",
-   "أمثال الإنفاق، والفرق بين الصدقة الصادقة والرياء والمنّ والأذى.",
-   "Les dons, leurs intentions et leurs effets",
-   "الإنفاق ونيته وأثره",
+   "L’appel au don (2:254) se prolonge par des paraboles qui opposent la générosité sincère au don suivi de tort ou d’ostentation. La confiance est éprouvée par la peur de manquer (2:268). La promesse faite à Adam revient : ceux qui donnent sincèrement ne craindront ni ne s’affligeront (2:38, 262, 274).",
+   "يُفصّل الأمر بالإنفاق (2:254) بأمثال تبيّن الفرق بين الإنفاق الصادق والإنفاق المتبوع بالمنّ أو الأذى أو الرياء. وتظهر الثقة بالله في مواجهة تخويف الشيطان من الفقر (2:268)، وتعود بشارة عدم الخوف والحزن (2:38، 262، 274).",
+   "La foi se traduit par la générosité",
+   "الإيمان يظهر في الإنفاق",
    274,
    21,
    24,
-   261
+   262
   ],
   "275": [
-   "Le texte distingue le commerce de l’usure et appelle à renoncer à celle-ci, tout en accordant un délai au débiteur en difficulté.",
-   "تمييز البيع من الربا والأمر بتركه وإنظار المعسر.",
-   "L’usure et les dettes difficiles",
-   "الربا وإنظار المعسر",
+   "Après les paraboles de la générosité, un contraste est énoncé : Allah fait fructifier les aumônes et condamne l’usure (2:276). La foi implique de ne léser personne ni d’être lésé (2:279), de faire preuve de clémence envers le débiteur en difficulté et de se rappeler le Jour du retour (2:281).",
+   "بعد أمثال الإنفاق، يأتي التقابل الصريح: يمحق الله الربا ويربي الصدقات (2:276). ويُؤمر المؤمنون بترك الربا فلا يَظلمون ولا يُظلمون (2:279)، وبإنظار المعسر، وبتذكر يوم الرجوع إلى الله (2:281).",
+   "Le don qui fructifie, l’usure qui est condamnée",
+   "الصدقات والربا: ميزانان متقابلان",
    281,
    22,
    24,
-   280
+   276
   ],
   "282": [
-   "Les règles d’écriture, de témoignage et de garantie visent à protéger les engagements ; la confiance n’autorise pas à dissimuler le témoignage.",
-   "أحكام كتابة الدين والشهود والرهن والأمانة والنهي عن كتمان الشهادة.",
-   "Consigner les dettes et témoigner",
-   "كتابة الدين وأداء الشهادة",
+   "L’ordre de ne pas léser autrui (2:279) se prolonge dans la manière de contracter des dettes : écriture, témoignage, justice et confiance (2:282–283). À la fin de la sourate, l’attention aux engagements — déjà rappelée dans le pacte (2:83) — devient une responsabilité concrète entre croyants.",
+   "يتجلى النهي عن الظلم في المعاملات (2:279) في أحكام الدَّين والكتابة والشهادة والأمانة (2:282–283). ويظهر الوفاء بالعهد، الذي سبق ذكره في ميثاق بني إسرائيل (2:83)، مسؤولية عملية بين المؤمنين.",
+   "La guidance protège aussi les engagements",
+   "الهدى في حفظ الحقوق والعهود",
    283,
    23,
    24,
    282
   ],
   "284": [
-   "La souveraineté d’Allah et la responsabilité précèdent la réponse des croyants : ils affirment leur foi et demandent pardon, miséricorde et assistance.",
-   "ملك الله والحساب، ثم إقرار المؤمنين بالإيمان والسمع والطاعة والدعاء بالعفو والرحمة والنصر.",
-   "La foi, la responsabilité et l’invocation",
-   "الإيمان والتكليف والدعاء",
+   "Après les engagements visibles, Allah rappelle qu’Il connaît aussi ce que les âmes cachent (2:284). Le même verbe, سَمِعْنَا, ouvre deux réponses opposées : « écouté et désobéi » (2:93) et « entendu et obéi » (2:285). Les croyants demandent pardon et miséricorde, et de ne pas porter le fardeau de ceux qui les ont précédés (2:286).",
+   "بعد الأعمال والعهود الظاهرة، يذكر الله محاسبة النفوس على ما تبدي وما تخفي (2:284). وفي ختام السورة تقابل «سمعنا وأطعنا» (2:285) قول «سمعنا وعصينا» (2:93). ويسأل المؤمنون ربهم العفو والرحمة وألا يحمل عليهم إصرًا كما حمله على الذين من قبلهم (2:286).",
+   "La réponse finale : entendre et obéir",
+   "ختام الجواب: سمعنا وأطعنا",
    286,
    24,
    24,
@@ -5991,3 +5991,55 @@ self.transitionsLecture = {
   ]
  }
 };
+
+// Al-Baqara : les huit macro-étapes de « Comprendre », pour guider les 24 transitions du lecteur.
+self.etapesTransitionsBaqara = [
+ [
+  1,
+  29,
+  "Le Livre et l’appel à l’humanité",
+  "الكتاب ودعوة الناس"
+ ],
+ [
+  30,
+  39,
+  "Adam et la promesse de guidance",
+  "آدم ووعد الهدى"
+ ],
+ [
+  40,
+  123,
+  "Les enfants d’Israël et le pacte",
+  "بنو إسرائيل والميثاق"
+ ],
+ [
+  124,
+  141,
+  "Ibrahim et la fidélité à l’engagement",
+  "إبراهيم والوفاء بالعهد"
+ ],
+ [
+  142,
+  152,
+  "La qibla et la communauté",
+  "القبلة والأمّة"
+ ],
+ [
+  153,
+  242,
+  "La piété vécue",
+  "البرّ في الحياة"
+ ],
+ [
+  243,
+  283,
+  "La confiance à l’épreuve",
+  "الثقة بالله عند الابتلاء"
+ ],
+ [
+  284,
+  286,
+  "La réponse des croyants",
+  "جواب المؤمنين"
+ ]
+];
