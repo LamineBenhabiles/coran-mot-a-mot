@@ -1239,7 +1239,7 @@
     signe:["Signe","آية","<circle cx='12' cy='12' r='8'/><path d='m9 12 2 2 4-5'/>"],
     prophetie:["Prophétie","إخبار","<circle cx='12' cy='12' r='8'/><path d='M12 7v5l3 2'/>"],
     rectification:["Rectification","تصحيح","<circle cx='12' cy='12' r='9'/><path d='m15.5 8.5-2 5-5 2 2-5 5-2Z'/>"],
-    consolation:["Consolation","تسلية","<path d='M20.8 8.5c0 4-8.8 10.5-8.8 10.5S3.2 12.5 3.2 8.5a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z'/>"]
+    consolation:["Consolation","تسلية","<path d='M20 11a8 8 0 0 1-8 8H8l-4 2V11a8 8 0 0 1 16 0Z'/><path d='M8 11h8m-6 4h4'/>"]
   };
   function passagesEtiquettesCourantes(){
     if(self.tesbihLecture || self.dialogueRepere)return [];

@@ -106,7 +106,12 @@ html[data-ui-shell=page] main.univers .group-label .arx{font-size:17px}
 html[data-ui-shell=page] main.univers .action{border-radius:var(--ui-control-radius);min-height:var(--ui-touch)}
 html[data-ui-shell=page] main.univers > .action + .univers-grid{margin-top:var(--ui-space-3)}
 html[data-ui-shell=page] main.univers .list{border-radius:var(--ui-radius)}
-html[data-ui-shell=page] main.univers .list .action{border-radius:0;min-height:64px;padding:12px 16px;gap:16px}
+html[data-ui-shell=page] main.univers .list .action{display:grid;grid-template-columns:40px minmax(0,1fr) 14px;align-items:center;border-radius:0;min-height:72px;padding:12px 16px;gap:12px}
+html[data-ui-shell=page] main.univers .list .action>svg{justify-self:center;width:24px;height:24px}
+html[data-ui-shell=page] main.univers .list .action>span{font-size:16px;line-height:1.35}
+html[data-ui-shell=page] main.univers .list .action small{font-size:13px;line-height:1.45;margin-top:2px}
+html[data-ui-shell=page] main.univers .list .action>b{font-size:21px;font-weight:400;justify-self:end;color:var(--mut)}
+html[data-langue=ar][data-ui-shell=page] main.univers .list .action>b{transform:rotate(180deg)}
 html[data-langue=ar][data-ui-shell=page] main.univers{direction:rtl}
 html[data-langue=ar][data-ui-shell=page] main.univers .tile h2 .arx{display:inline!important;margin:0;font-size:22px}
 html[data-langue=ar][data-ui-shell=page] main.univers .arrow{transform:rotate(180deg)}
