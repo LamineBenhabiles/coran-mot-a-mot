@@ -607,31 +607,48 @@
     };
     new MutationObserver(relier).observe(sb,{childList:true,subtree:true});
   });
-  // Repère grammatical : uniquement les mots visibles du fragment, sans modifier le texte ni le calcul de taille.
+  // Repères grammaticaux : texte et indices préservés, aucun découpage des liaisons arabes.
   document.addEventListener("DOMContentLoaded",()=>{
     const ar=document.getElementById("ar"),sb=document.getElementById("sb");
     if(!ar||!sb||!self.CONNECTEURS)return;
     function info(b){
-      if(!b || !Number.isInteger(+b.dataset.i))return null;
-      const x=verset();return x?CONNECTEURS.identifier(x.w[+b.dataset.i],S,V,+b.dataset.i):null;
+      if(!b || !Number.isInteger(+b.dataset.i))return {};
+      const x=verset(),i=+b.dataset.i;
+      return x?{base:CONNECTEURS.identifier(x.w[i],S,V,i),pre:CONNECTEURS.prefixe?.(x.w[i],S,V,i)}:{};
+    }
+    function marquePrefixe(el,pre){
+      const wa=pre?.marque&&pre.prefix==="وَ",fa=pre?.marque&&pre.prefix==="فَ";
+      el.classList.toggle("prefixe-fa",!!fa);
+      const old=el.querySelector(":scope > .prefixe-wa");
+      if(old&&!wa){old.replaceWith(document.createTextNode(old.textContent));el.normalize()}
+      if(!wa||old)return;
+      const n=el.firstChild;
+      if(n?.nodeType!==3)return;
+      const m=n.textContent.match(/^و[\u064b-\u065f\u0670]*/u);
+      if(!m)return;
+      const span=document.createElement("span");span.className="prefixe-wa";span.textContent=m[0];
+      n.splitText(m[0].length);n.replaceWith(span);
     }
     function marquer(){
       for(const b of ar.querySelectorAll("button.w[data-i]")){
-        b.classList.toggle("c-connecteur",!!info(b));
+        const {base,pre}=info(b);
+        b.classList.toggle("c-connecteur",!!base);marquePrefixe(b,pre);
       }
     }
     function fiche(){
       if(sb.querySelector(".connecteur-role"))return;
-      const mot=sb.querySelector(".big"),b=ar.querySelector("button.w.on[data-i]"),d=info(b);
-      if(!mot||!d||mot.textContent.trim()!==b.textContent.trim())return;
-      mot.classList.add("c-connecteur");
+      const mot=sb.querySelector(".big"),b=ar.querySelector("button.w.on[data-i]"),{base,pre}=info(b);
+      if(!mot||(!base&&!pre)||mot.textContent.trim()!==b.textContent.trim())return;
+      mot.classList.toggle("c-connecteur",!!base);marquePrefixe(mot,pre);
       const bloc=document.createElement("div");bloc.className="connecteur-role";
-      const titre=document.createElement("strong");titre.textContent=texteRepere("Fonction grammaticale","الوظيفة النحوية");
-      const p=document.createElement("div");p.textContent=texteRepere(d.role,d.arFunc);bloc.append(titre,p);
-      if(!self.CADRE&&self===top){
-        const lien=document.createElement("div");lien.className="famille-mot-lien";
-        const a=document.createElement("a");a.href="../vocabulaire.html?lecture=1#familles/"+d.famille;
-        a.textContent=texteRepere(d.nom+" ›",d.nomAr+" ‹");lien.append(a);bloc.append(lien);
+      const titre=document.createElement("strong");titre.textContent=texteRepere("Fonction grammaticale","الوظيفة النحوية");bloc.append(titre);
+      for(const d of [pre,base].filter(Boolean)){
+        const p=document.createElement("div");p.textContent=(d.prefix?d.prefix+" · ":"")+texteRepere(d.role,d.arFunc);bloc.append(p);
+        if(!self.CADRE&&self===top){
+          const lien=document.createElement("div");lien.className="famille-mot-lien";
+          const a=document.createElement("a");a.href="../vocabulaire.html?lecture=1#familles/"+d.famille;
+          a.textContent=texteRepere(d.nom+" ›",d.nomAr+" ‹");lien.append(a);bloc.append(lien);
+        }
       }
       const mov=sb.querySelector(".mov");if(mov)mov.before(bloc);else sb.append(bloc);
     }
