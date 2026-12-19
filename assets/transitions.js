@@ -4287,8 +4287,8 @@ self.transitionsLecture = {
  },
  "58": {
   "1": [
-   "Allah entend la plainte d’une femme isolée aussi bien que les conversations dont un groupe voudrait exclure les autres. Comparer son épouse à sa mère ne la transforme pas en mère. Cette parole injuste exige réparation avant la reprise de la vie intime.",
-   "يسمع الله شكوى امرأة في بيتها كما يسمع النجوى التي قد يريد أصحابها إقصاء غيرهم. لا يجعل الظهار الزوجة أمًّا، وتُذكر كفارته قبل التماس؛ فيُسمع الله شكواها ويبيّن الحكم.",
+   "Allah entend la plainte d’une femme isolée (58:1) aussi bien que les conversations dont un groupe voudrait exclure les autres (58:7–8). Comparer son épouse à sa mère ne la transforme pas en mère (58:2). Cette parole injuste exige réparation avant la reprise de la vie intime (58:3–4).",
+   "يسمع الله شكوى امرأة في بيتها (58:1) كما يسمع النجوى التي قد يريد أصحابها إقصاء غيرهم (58:7–8). لا يجعل الظهار (58:2) الزوجة أمًّا، وتُذكر كفارته قبل التماس (58:3–4)؛ فيُسمع الله شكواها ويبيّن الحكم.",
    "Celle qui discutait · le ẓihâr",
    "التي تجادل · الظهار",
    4,
@@ -4297,8 +4297,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "Puisqu’Allah entend les propos privés, les confidences doivent servir le bien. Faire une place dans l’assemblée traduit le même souci d’inclusion.",
-   "ولما أحاط الله بالنجوى يُدعى المؤمنون ألا يتناجوا بالإثم بل بالبر والتقوى، وأن يتفسحوا في المجالس.",
+   "Puisqu’Allah entend les propos privés, les confidences doivent servir le bien (58:9). Faire une place dans l’assemblée traduit le même souci d’inclusion (58:11).",
+   "ولما أحاط الله بالنجوى يُدعى المؤمنون ألا يتناجوا بالإثم بل بالبر والتقوى (58:9)، وأن يتفسحوا في المجالس (58:11).",
    "Les conversations secrètes",
    "النجوى",
    13,
@@ -4307,8 +4307,8 @@ self.transitionsLecture = {
    5
   ],
   "14": [
-   "À l’inverse, les faux serments servent de bouclier à ceux qui veulent cacher leur conduite. Ils ne peuvent la dissimuler à Allah.",
-   "وتقابل ذلك أيمان من يتخذونها جُنّة لإخفاء مواقفهم؛ فلا تحجب أعمالهم عن الله.",
+   "À l’inverse, les faux serments servent de bouclier à ceux qui veulent cacher leur conduite (58:16). Ils ne peuvent la dissimuler à Allah (58:18).",
+   "وتقابل ذلك أيمان من يتخذونها جُنّة لإخفاء مواقفهم (58:16)؛ فلا تحجب أعمالهم عن الله (58:18).",
    "Le parti du Diable, le parti d'Allah",
    "حزب الشيطان وحزب الله",
    22,
@@ -4319,8 +4319,8 @@ self.transitionsLecture = {
  },
  "59": {
   "1": [
-   "L’expulsion d’un groupe retranché et l’accueil des émigrés montrent la différence entre se croire protégé et protéger réellement autrui. Les forteresses paraissaient garantir la sécurité. Pourtant, leurs habitants finissent par démolir leurs propres maisons.",
-   "يبيّن إجلاء المتحصنين وإيواء المهاجرين الفرق بين أمن موهوم وحماية حقيقية للغير. ظن المحاصرون أن حصونهم مانعتهم من الله، فإذا بهم يخربون بيوتهم بأيديهم.",
+   "L’expulsion d’un groupe retranché (59:2) et l’accueil des émigrés (59:9) montrent la différence entre se croire protégé et protéger réellement autrui. Les forteresses paraissaient garantir la sécurité. Pourtant, leurs habitants finissent par démolir leurs propres maisons (59:2).",
+   "يبيّن إجلاء المتحصنين (59:2) وإيواء المهاجرين (59:9) الفرق بين أمن موهوم وحماية حقيقية للغير. ظن المحاصرون أن حصونهم مانعتهم من الله، فإذا بهم يخربون بيوتهم بأيديهم (59:2).",
    "L'expulsion des gens du Livre",
    "إخراج أهل الكتاب",
    5,
@@ -4329,8 +4329,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Que faire des biens laissés ? Leur répartition évite qu’ils circulent seulement entre les riches. Les habitants qui accueillent les émigrés partagent malgré leurs propres besoins.",
-   "يُنظّم الفيء كي لا يكون دولة بين الأغنياء، ويؤثر الذين تبوّؤوا الدار غيرهم على أنفسهم ولو بهم خصاصة.",
+   "Que faire des biens laissés ? Leur répartition évite qu’ils circulent seulement entre les riches (59:7). Les habitants qui accueillent les émigrés partagent malgré leurs propres besoins (59:9).",
+   "يُنظّم الفيء كي لا يكون دولة بين الأغنياء (59:7)، ويؤثر الذين تبوّؤوا الدار غيرهم على أنفسهم ولو بهم خصاصة (59:9).",
    "Le butin, les émigrés, les Anṣâr",
    "الفيء والمهاجرون والأنصار",
    10,
@@ -4339,8 +4339,8 @@ self.transitionsLecture = {
    6
   ],
   "11": [
-   "À cet accueil réel s’opposent des alliés qui promettent de partir ensemble mais abandonnent les leurs au moment critique.",
-   "يقابل المؤازرة الصادقة وعد المنافقين بالذهاب مع الذين أُخرجوا، وهو وعد لا يفون به.",
+   "À cet accueil réel s’opposent des alliés qui promettent de partir ensemble mais abandonnent les leurs au moment critique (59:11–12).",
+   "يقابل المؤازرة الصادقة وعد المنافقين بالذهاب مع الذين أُخرجوا، وهو وعد لا يفون به (59:11–12).",
    "Les hypocrites et leurs promesses",
    "المنافقون ووعودهم",
    17,
@@ -4349,8 +4349,8 @@ self.transitionsLecture = {
    11
   ],
   "18": [
-   "La montagne qui se fendrait sous le poids du rappel invite à examiner son propre cœur. La fin nomme Celui qui connaît le visible et le caché.",
-   "مثل الجبل المتصدع خشيةً لو نزل عليه القرآن يدعو كل نفس إلى مراجعة عملها؛ وتختم السورة بأسماء من يعلم الغيب والشهادة.",
+   "La montagne qui se fendrait sous le poids du rappel invite à examiner son propre cœur (59:18, 21). La fin nomme Celui qui connaît le visible et le caché (59:22–24).",
+   "مثل الجبل المتصدع خشيةً لو نزل عليه القرآن يدعو كل نفس إلى مراجعة عملها (59:18، 21)؛ وتختم السورة بأسماء من يعلم الغيب والشهادة (59:22–24).",
    "Craignez Allah · les plus beaux noms",
    "اتقوا الله · الأسماء الحسنى",
    24,
@@ -4361,8 +4361,8 @@ self.transitionsLecture = {
  },
  "60": {
   "1": [
-   "La fidélité à Allah demande de distinguer une hostilité réelle d’une simple différence de croyance. Le texte aborde les liens entretenus secrètement avec ceux qui ont rejeté la vérité et expulsé le Messager et les croyants (60:1). La suite distinguera cette hostilité des relations avec ceux qui ne les combattent pas.",
-   "يقتضي الوفاء لله التفريق بين العداوة التي ظهرت بالفعل وبين مجرد اختلاف الدين. يتناول المطلع من أخرجوا الرسول والمؤمنين، وينهى عن إلقاء المودة إليهم سرًّا.",
+   "La fidélité à Allah demande de distinguer une hostilité réelle d’une simple différence de croyance (60:8–9). Le texte aborde les liens entretenus secrètement avec ceux qui ont rejeté la vérité et expulsé le Messager et les croyants (60:1). La suite distinguera cette hostilité des relations avec ceux qui ne les combattent pas (60:8).",
+   "يقتضي الوفاء لله التفريق بين العداوة التي ظهرت بالفعل وبين مجرد اختلاف الدين (60:8–9). يتناول المطلع من أخرجوا الرسول والمؤمنين، وينهى (60:1) عن إلقاء المودة إليهم سرًّا.",
    "Ne prenez pas Mes ennemis pour alliés",
    "لا تتخذوا عدوي أولياء",
    3,
@@ -4371,8 +4371,8 @@ self.transitionsLecture = {
    2
   ],
   "4": [
-   "Ibrahim refuse le culte de son peuple mais s’en remet à Allah. L’hostilité présente peut encore laisser place à l’affection.",
-   "يتبرّأ إبراهيم والذين معه من الشرك ويتوكلون على الله؛ ويذكر النص إمكان أن يجعل الله بعد العداوة مودة.",
+   "Ibrahim refuse le culte de son peuple mais s’en remet à Allah (60:4). L’hostilité présente peut encore laisser place à l’affection (60:7).",
+   "يتبرّأ إبراهيم والذين معه من الشرك ويتوكلون على الله (60:4)؛ ويذكر النص إمكان أن يجعل الله بعد العداوة مودة (60:7).",
    "Le bel exemple d'Abraham",
    "الأسوة الحسنة في إبراهيم",
    7,
@@ -4381,8 +4381,8 @@ self.transitionsLecture = {
    5
   ],
   "8": [
-   "La distinction est explicite. À qui ne combat ni n’expulse, le texte permet la bienveillance et recommande l’équité.",
-   "ويأتي التفصيل الصريح: لا يُنهى المؤمنون عن البر والقسط لمن لم يقاتلوهم في الدين ولم يخرجوهم.",
+   "La distinction est explicite. À qui ne combat ni n’expulse, le texte permet la bienveillance et recommande l’équité (60:8).",
+   "ويأتي التفصيل الصريح: لا يُنهى المؤمنون عن البر والقسط لمن لم يقاتلوهم في الدين ولم يخرجوهم (60:8).",
    "Ceux qui ne vous combattent pas",
    "الذين لم يقاتلوكم",
    9,
@@ -4391,8 +4391,8 @@ self.transitionsLecture = {
    8
   ],
   "10": [
-   "Dans le cas des femmes venues chercher refuge, cette équité implique de considérer leur foi déclarée et les droits matériels liés aux unions précédentes.",
-   "وفي شأن المهاجرات تُفحص دعوى الإيمان وتُراعى الحقوق المالية المرتبطة بالزواج السابق، وتُذكر البيعة.",
+   "Dans le cas des femmes venues chercher refuge, cette équité implique de considérer leur foi déclarée (60:10) et les droits matériels liés aux unions précédentes (60:10–11).",
+   "وفي شأن المهاجرات تُفحص دعوى الإيمان (60:10) وتُراعى الحقوق المالية المرتبطة بالزواج السابق (60:10–11)، وتُذكر البيعة (60:12).",
    "Les croyantes émigrées, l'allégeance",
    "المؤمنات المهاجرات والبيعة",
    13,
@@ -4403,8 +4403,8 @@ self.transitionsLecture = {
  },
  "61": {
   "1": [
-   "Une parole de foi prend sa force lorsque des personnes agissent ensemble pour tenir ce qu’elles ont promis. Les pierres d’un édifice se soutiennent mutuellement. L’image donne à voir la solidité d’un groupe dont les actes suivent les paroles.",
-   "تقوى كلمة الإيمان حين تصبح عملًا مشتركًا ووفاء بما يُقال. يُنكر النص أن يقول المؤمنون ما لا يفعلون، ويُذكر البنيان المرصوص مثالًا لقوة الصف.",
+   "Une parole de foi prend sa force lorsque des personnes agissent ensemble pour tenir ce qu’elles ont promis (61:2–4). Les pierres d’un édifice se soutiennent mutuellement. L’image donne à voir la solidité d’un groupe dont les actes suivent les paroles (61:4).",
+   "تقوى كلمة الإيمان حين تصبح عملًا مشتركًا ووفاء بما يُقال (61:2–4). يُنكر النص أن يقول المؤمنون ما لا يفعلون (61:2–3)، ويُذكر البنيان المرصوص مثالًا لقوة الصف (61:4).",
    "Pourquoi dites-vous ce que vous ne faites pas ?",
    "لم تقولون ما لا تفعلون؟",
    4,
@@ -4413,8 +4413,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "Les gens de Moussa savaient qu’il était envoyé et lui faisaient pourtant du tort. Issa confirme ce qui précède et annonce Ahmad.",
-   "كان قوم موسى يعلمون رسالته ويؤذونه؛ ويأتي عيسى مصدقًا لما قبله ومبشرًا بأحمد.",
+   "Les gens de Moussa savaient qu’il était envoyé et lui faisaient pourtant du tort (61:5). Issa confirme ce qui précède et annonce Ahmad (61:6).",
+   "كان قوم موسى يعلمون رسالته ويؤذونه (61:5)؛ ويأتي عيسى مصدقًا لما قبله ومبشرًا بأحمد (61:6).",
    "Moïse et Jésus",
    "موسى وعيسى",
    9,
@@ -4423,8 +4423,8 @@ self.transitionsLecture = {
    5
   ],
   "10": [
-   "Le commerce proposé engage les biens et les personnes en vue du pardon. Les disciples d’Issa en donnent l’exemple en répondant à son appel.",
-   "وتُعرض تجارة تنجي من العذاب بالإيمان والبذل؛ ويأتي جواب الحواريين «نحن أنصار الله» مثالًا للاستجابة.",
+   "Le commerce proposé engage les biens et les personnes en vue du pardon (61:10–12). Les disciples d’Issa en donnent l’exemple en répondant à son appel (61:14).",
+   "وتُعرض تجارة تنجي من العذاب بالإيمان والبذل (61:10–12)؛ ويأتي جواب الحواريين «نحن أنصار الله» مثالًا للاستجابة (61:14).",
    "Le commerce qui sauve · les alliés d'Allah",
    "التجارة المنجية · أنصار الله",
    14,
@@ -4435,8 +4435,8 @@ self.transitionsLecture = {
  },
  "62": {
   "1": [
-   "Le vendredi révèle ce que signifie avoir appris le Livre quand un gain immédiat réclame notre attention. Le Messager récite, purifie et enseigne. Recevoir des mots n’est donc qu’un commencement.",
-   "يُظهر يوم الجمعة معنى تلقي الكتاب عندما ينازع طلبُ المكسب وقتَ الصلاة. يتلو الرسول الآيات ويزكي ويعلّم الكتاب والحكمة؛ فالسماع أول طريق العمل.",
+   "Le vendredi (62:9) révèle ce que signifie avoir appris le Livre quand un gain immédiat réclame notre attention (62:11). Le Messager récite, purifie et enseigne (62:2). Recevoir des mots n’est donc qu’un commencement.",
+   "يُظهر يوم الجمعة (62:9) معنى تلقي الكتاب عندما ينازع طلبُ المكسب وقتَ الصلاة (62:11). يتلو الرسول الآيات ويزكي ويعلّم الكتاب والحكمة (62:2)؛ فالسماع أول طريق العمل.",
    "Un messager pour les illettrés",
    "رسول في الأميين",
    4,
@@ -4445,8 +4445,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "L’âne transporte des livres sans rien apprendre. L’image vise ceux qui ont reçu une responsabilité et n’en font rien.",
-   "مثل الحمار الحامل أسفارًا يكشف أن حمل الكتاب لا يضمن القيام بحقّه.",
+   "L’âne transporte des livres sans rien apprendre (62:5). L’image vise ceux qui ont reçu une responsabilité et n’en font rien.",
+   "مثل الحمار الحامل أسفارًا يكشف أن حمل الكتاب لا يضمن القيام بحقّه (62:5).",
    "Ceux chargés de la Thora",
    "الذين حملوا التوراة",
    8,
@@ -4467,8 +4467,8 @@ self.transitionsLecture = {
  },
  "63": {
   "1": [
-   "Ce que l’on fait de son argent et du temps qui reste révèle davantage que les déclarations les plus convaincantes. Les poutres appuyées impressionnent mais ne se tiennent pas seules. Ceux qui parlent si bien pensent que chaque cri les vise et veulent priver les autres de ressources.",
-   "يكشف استعمال المال والعمر الباقي ما وراء أبلغ دعاوى الإيمان. يعجب ظاهر المنافقين كأنهم خشب مسندة، ويتوهمون كل صيحة عليهم؛ ويَدعون إلى حبس النفقة عمن عند الرسول.",
+   "Ce que l’on fait de son argent et du temps qui reste (63:10) révèle davantage que les déclarations les plus convaincantes (63:1). Les poutres appuyées impressionnent mais ne se tiennent pas seules (63:4). Ceux qui parlent si bien pensent que chaque cri les vise et veulent priver les autres de ressources (63:7).",
+   "يكشف استعمال المال والعمر الباقي (63:10) ما وراء أبلغ دعاوى الإيمان (63:1). يعجب ظاهر المنافقين كأنهم خشب مسندة، ويتوهمون كل صيحة عليهم (63:4)؛ ويَدعون إلى حبس النفقة عمن عند الرسول (63:7).",
    "Les hypocrites : discours et comportement",
    "المنافقون: القول والسلوك",
    8,
@@ -4477,8 +4477,8 @@ self.transitionsLecture = {
    1
   ],
   "9": [
-   "L’avertissement se tourne alors vers les croyants. Donner aujourd’hui évite d’avoir à réclamer un délai quand la mort arrive.",
-   "ثم ينصرف الإنذار إلى المؤمنين: لا تلههم الأموال والأولاد عن الذكر، ولينفقوا قبل أن يأتي الموت.",
+   "L’avertissement se tourne alors vers les croyants (63:9). Donner aujourd’hui évite d’avoir à réclamer un délai quand la mort arrive (63:10–11).",
+   "ثم ينصرف الإنذار إلى المؤمنين: لا تلههم الأموال والأولاد عن الذكر (63:9)، ولينفقوا قبل أن يأتي الموت (63:10–11).",
    "Que vos biens ne vous distraient pas",
    "لا تلهكم أموالكم",
    11,
@@ -4489,8 +4489,8 @@ self.transitionsLecture = {
  },
  "64": {
   "1": [
-   "Le vrai gain apparaît au rassemblement et se prépare dans notre manière de traverser une perte, de pardonner et de partager. Le Créateur connaît ce qu’on ne dit pas. Il peut donc évaluer autrement que nous une vie apparemment réussie.",
-   "يتبين التغابن يوم الجمع، وتتهيأ العاقبة بالصبر والعفو والإنفاق في الابتلاء. يعلم خالقنا ما نسر وما نعلن، وإن اختلف تقييمنا لحياتنا عما يعلم الله.",
+   "Le vrai gain apparaît au rassemblement (64:9) et se prépare dans notre manière de traverser une perte, de pardonner et de partager (64:11, 14, 16). Le Créateur connaît ce qu’on ne dit pas (64:4). Il peut donc évaluer autrement que nous une vie apparemment réussie.",
+   "يتبين التغابن يوم الجمع (64:9)، وتتهيأ العاقبة بالصبر والعفو والإنفاق في الابتلاء (64:11، 14، 16). يعلم خالقنا ما نسر وما نعلن (64:4)، وإن اختلف تقييمنا لحياتنا عما يعلم الله.",
    "Il vous a créés",
    "خلقكم",
    4,
@@ -4499,8 +4499,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "Ceux qui niaient le retour verront ce qu’ils ont réellement gagné ou perdu.",
-   "من زعم أنه لن يبعث سيحضر يوم الجمع الذي يكشف التغابن.",
+   "Ceux qui niaient le retour verront ce qu’ils ont réellement gagné ou perdu (64:7, 9).",
+   "من زعم أنه لن يبعث سيحضر يوم الجمع الذي يكشف التغابن (64:7، 9).",
    "Les peuples d'avant · le jour de la grande perte",
    "الأقوام السابقة · يوم التغابن",
    10,
@@ -4509,8 +4509,8 @@ self.transitionsLecture = {
    5
   ],
   "11": [
-   "Une famille aimée peut devenir une épreuve. La réponse proposée allie vigilance, pardon et générosité selon ses moyens.",
-   "وقد يكون من الأزواج والأولاد فتنة، فيجمع التوجيه بين الحذر والعفو والإنفاق والتقوى بحسب الاستطاعة.",
+   "Une famille aimée peut devenir une épreuve (64:14–15). La réponse proposée allie vigilance, pardon et générosité selon ses moyens (64:14, 16).",
+   "وقد يكون من الأزواج والأولاد فتنة (64:14–15)، فيجمع التوجيه بين الحذر والعفو والإنفاق والتقوى بحسب الاستطاعة (64:14، 16).",
    "Obéissez et dépensez",
    "أطيعوا وأنفقوا",
    18,
@@ -4521,8 +4521,8 @@ self.transitionsLecture = {
  },
  "65": {
   "1": [
-   "La rupture du couple ne suspend pas les obligations envers la personne dont on se sépare. Compter le délai protège le logement et laisse ouverte une réconciliation. Si les parents se séparent, l’allaitement demande encore concertation et prise en charge.",
-   "لا يسقط الطلاق واجب العدل والحقوق لمن نفارقه. حساب العدّة يحفظ حق السكن ويفتح باب الرجعة، وتُراعى نفقة المرضعة والتشاور في شأن الطفل.",
+   "La rupture du couple ne suspend pas les obligations envers la personne dont on se sépare (65:1–2). Compter le délai protège le logement et laisse ouverte une réconciliation (65:1). Si les parents se séparent, l’allaitement demande encore concertation et prise en charge (65:6).",
+   "لا يسقط الطلاق واجب العدل والحقوق لمن نفارقه (65:1–2). حساب العدّة يحفظ حق السكن ويفتح باب الرجعة (65:1)، وتُراعى نفقة المرضعة والتشاور في شأن الطفل (65:6).",
    "Le divorce et le délai",
    "الطلاق والعدة",
    7,
@@ -4531,8 +4531,8 @@ self.transitionsLecture = {
    2
   ],
   "8": [
-   "Le rappel des cités qui ont négligé les commandements donne du poids à ces règles domestiques. Allah connaît aussi ce qui se passe dans une maison.",
-   "ويُعطي تذكير القرى التي عتت عن أمر ربها وزنًا للوصايا المنزلية؛ فالله محيط علمًا بكل شيء.",
+   "Le rappel des cités qui ont négligé les commandements donne du poids à ces règles domestiques (65:8–10). Allah connaît aussi ce qui se passe dans une maison (65:12).",
+   "ويُعطي تذكير القرى التي عتت عن أمر ربها وزنًا للوصايا المنزلية (65:8–10)؛ فالله محيط علمًا بكل شيء (65:12).",
    "Les cités qui ont refusé · sept cieux",
    "القرى التي عتت · سبع سماوات",
    12,
@@ -4543,8 +4543,8 @@ self.transitionsLecture = {
  },
  "66": {
   "1": [
-   "Même dans la maison d’un prophète, la confiance se répare par le repentir et chacun demeure responsable de sa foi. Le désir de satisfaire ses proches ne transforme pas le permis en interdit. La divulgation d’une confidence appelle ensuite un retour sincère.",
-   "حتى في بيت النبي يتطلب إصلاح الثقة التوبة، ولا يحمل أحد إيمان قريبه عنه. لا يجعل رضا الزوجات الحلال حرامًا؛ ويُذكر إفشاء الحديث الذي أسرّه النبي ووجوب التوبة.",
+   "Même dans la maison d’un prophète, la confiance se répare par le repentir (66:4) et chacun demeure responsable de sa foi (66:10–11). Le désir de satisfaire ses proches ne transforme pas le permis en interdit (66:1). La divulgation d’une confidence appelle ensuite un retour sincère (66:3–4).",
+   "حتى في بيت النبي يتطلب إصلاح الثقة التوبة (66:4)، ولا يحمل أحد إيمان قريبه عنه (66:10–11). لا يجعل رضا الزوجات الحلال حرامًا (66:1)؛ ويُذكر إفشاء الحديث الذي أسرّه النبي ووجوب التوبة (66:3–4).",
    "Le Prophète et ses épouses",
    "النبي وأزواجه",
    5,
@@ -4553,8 +4553,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Le passage du foyer du Prophète à toutes les familles élargit la responsabilité. Chacun commence par se corriger lui-même.",
-   "يتسع الخطاب من بيت النبي إلى المؤمنين جميعًا: قوا أنفسكم وأهليكم نارًا وتوبوا إلى الله توبة نصوحًا.",
+   "Le passage du foyer du Prophète à toutes les familles élargit la responsabilité. Chacun commence par se corriger lui-même (66:6, 8).",
+   "يتسع الخطاب من بيت النبي إلى المؤمنين جميعًا: قوا أنفسكم وأهليكم نارًا وتوبوا إلى الله توبة نصوحًا (66:6، 8).",
    "Préservez-vous du Feu · repentez-vous",
    "قوا أنفسكم النار · توبوا",
    9,
@@ -4563,8 +4563,8 @@ self.transitionsLecture = {
    6
   ],
   "10": [
-   "Être épouse d’un prophète ne sauve pas automatiquement. À l’inverse, l’épouse de Pharaon peut demander une demeure auprès d’Allah. Maryam illustre à son tour une foi personnelle.",
-   "لا ينفع الزوج الصالح من كفر بربه، وتضرب امرأة فرعون ومريم مثلًا للذين آمنوا بإيمانهم الشخصي.",
+   "Être épouse d’un prophète ne sauve pas automatiquement (66:10). À l’inverse, l’épouse de Pharaon peut demander une demeure auprès d’Allah (66:11). Maryam illustre à son tour une foi personnelle (66:12).",
+   "لا ينفع الزوج الصالح من كفر بربه (66:10)، وتضرب امرأة فرعون ومريم مثلًا للذين آمنوا بإيمانهم الشخصي (66:11–12).",
    "Les femmes de Noé, Loth, Pharaon, et Marie",
    "امرأة نوح ولوط وفرعون، ومريم",
    12,
