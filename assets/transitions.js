@@ -2467,8 +2467,8 @@ self.transitionsLecture = {
  },
  "28": {
   "1": [
-   "Allah fait grandir Moussa chez celui qui voulait sa perte et montre ainsi que le pouvoir visible ne décide pas de tout. Diviser les habitants permet à Pharaon de maintenir un groupe dans la faiblesse. C’est de ce groupe que viendra Moussa.",
-   "ينشأ موسى في بيت من أراد إضعاف قومه، فيظهر أن السلطان الظاهر لا يحكم عاقبة الأمور. يُفرّق فرعون أهل الأرض ويستضعف طائفة منهم، ويعلن الله إرادته أن يمنّ على المستضعفين.",
+   "Allah fait grandir Moussa chez celui qui voulait sa perte et montre ainsi que le pouvoir visible ne décide pas de tout (28:8–9). Diviser les habitants permet à Pharaon de maintenir un groupe dans la faiblesse (28:4). C’est de ce groupe que viendra Moussa (28:5–6).",
+   "ينشأ موسى في بيت من أراد إضعاف قومه، فيظهر أن السلطان الظاهر لا يحكم عاقبة الأمور (28:8–9). يُفرّق فرعون أهل الأرض ويستضعف طائفة منهم (28:4)، ويعلن الله إرادته أن يمنّ على المستضعفين (28:5–6).",
    "Pharaon hautain sur terre",
    "فرعون علا في الأرض",
    6,
@@ -2477,8 +2477,8 @@ self.transitionsLecture = {
    2
   ],
   "7": [
-   "Le fleuve redouté conduit le bébé chez son ennemi. Son refus des nourrices le ramène ensuite à sa mère.",
-   "يصل الطفل موسى باليم إلى آل فرعون، ثم يردّه الله إلى أمه برفضه المراضع.",
+   "Le fleuve redouté conduit le bébé chez son ennemi (28:7–8). Son refus des nourrices le ramène ensuite à sa mère (28:12–13).",
+   "يصل الطفل موسى باليم إلى آل فرعون (28:7–8)، ثم يردّه الله إلى أمه برفضه المراضع (28:12–13).",
    "Moïse bébé sur le fleuve",
    "موسى رضيعا في اليم",
    13,
@@ -2487,8 +2487,8 @@ self.transitionsLecture = {
    7
   ],
   "14": [
-   "Devenu fort, Moussa porte un coup mortel. Sa force ne le préserve ni du regret ni de la fuite.",
-   "ولما بلغ أشده يقتل رجلًا بضربة، فلا تمنع قوته ندمه واستغفاره ثم خروجه خائفًا.",
+   "Devenu fort, Moussa porte un coup mortel (28:14–15). Sa force ne le préserve ni du regret ni de la fuite (28:16, 21).",
+   "ولما بلغ أشده يقتل رجلًا بضربة (28:14–15)، فلا تمنع قوته ندمه واستغفاره ثم خروجه خائفًا (28:16، 21).",
    "Moïse et l'homme tué",
    "موسى والقتيل",
    21,
@@ -2497,8 +2497,8 @@ self.transitionsLecture = {
    14
   ],
   "22": [
-   "À Madyan, il emploie cette fois sa force pour aider. Ce service lui ouvre un foyer.",
-   "في مدين يستخدم موسى قوته للعون حين يسقي للمرأتين؛ ويتهيأ له بعد ذلك مأوى وأسرة.",
+   "À Madyan, il emploie cette fois sa force pour aider (28:23–24). Ce service lui ouvre un foyer (28:25–27).",
+   "في مدين يستخدم موسى قوته للعون حين يسقي للمرأتين (28:23–24)؛ ويتهيأ له بعد ذلك مأوى وأسرة (28:25–27).",
    "Moïse à Madyan",
    "موسى في مدين",
    28,
@@ -2507,8 +2507,8 @@ self.transitionsLecture = {
    22
   ],
   "29": [
-   "Celui qui avait fui reçoit l’ordre de retourner devant Pharaon. Haroun l’accompagnera.",
-   "يرجع من فرّ إلى مواجهة فرعون حين يُبعث رسولًا، ويُعطى أخاه هارون ردءًا.",
+   "Celui qui avait fui reçoit l’ordre de retourner devant Pharaon (28:32). Haroun l’accompagnera (28:34–35).",
+   "يرجع من فرّ إلى مواجهة فرعون حين يُبعث رسولًا (28:32)، ويُعطى أخاه هارون ردءًا (28:34–35).",
    "Le feu, le bâton, Pharaon",
    "النار والعصا وفرعون",
    42,
@@ -2517,8 +2517,8 @@ self.transitionsLecture = {
    29
   ],
   "43": [
-   "Le Prophète n’assistait pas à ces scènes. Leur transmission ramène à la question de l’accueil du Coran.",
-   "لم يكن محمد بجانب موسى حين جرت هذه الوقائع؛ فنقلها إليه بالوحي يعيد سؤال الاستجابة للقرآن.",
+   "Le Prophète n’assistait pas à ces scènes (28:44–46). Leur transmission ramène à la question de l’accueil du Coran (28:51–53).",
+   "لم يكن محمد بجانب موسى حين جرت هذه الوقائع (28:44–46)؛ فنقلها إليه بالوحي يعيد سؤال الاستجابة للقرآن (28:51–53).",
    "Le Livre donné à Moïse · ceux qui croient au Coran",
    "الكتاب لموسى · الذين يؤمنون بالقرآن",
    56,
@@ -2527,8 +2527,8 @@ self.transitionsLecture = {
    43
   ],
   "57": [
-   "Certains craignent de perdre leur territoire en suivant le guide. Le sanctuaire où affluent les fruits rappelle d’où vient leur sécurité.",
-   "يخشى بعض الناس أن يُتخطّفوا إذا اتبعوا الهدى، فيذكّرهم الله بالحرم الآمن الذي تُجبى إليه الثمرات.",
+   "Certains craignent de perdre leur territoire en suivant le guide (28:57). Le sanctuaire où affluent les fruits rappelle d’où vient leur sécurité (28:57).",
+   "يخشى بعض الناس أن يُتخطّفوا إذا اتبعوا الهدى (28:57)، فيذكّرهم الله بالحرم الآمن الذي تُجبى إليه الثمرات (28:57).",
    "Le refuge, les bienfaits et le jugement",
    "الأمن والنعم والحساب",
    75,
@@ -2537,8 +2537,8 @@ self.transitionsLecture = {
    57
   ],
   "76": [
-   "Qaroun croyait sa richesse acquise par son seul savoir. Quand la terre l’engloutit, ceux qui l’enviaient comprennent leur erreur.",
-   "وينسب قارون المال إلى علمه، فلما خُسف به وبماله أدرك من تمنوا مكانه خطأهم.",
+   "Qaroun croyait sa richesse acquise par son seul savoir (28:78). Quand la terre l’engloutit, ceux qui l’enviaient comprennent leur erreur (28:81–82).",
+   "وينسب قارون المال إلى علمه (28:78)، فلما خُسف به وبماله أدرك من تمنوا مكانه خطأهم (28:81–82).",
    "Qaroun : l’illusion de la richesse",
    "قارون: الاغترار بالمال",
    82,
@@ -2547,8 +2547,8 @@ self.transitionsLecture = {
    76
   ],
   "83": [
-   "Pharaon dominait par la force et Qaroun par la richesse. La fin promet l’autre demeure à ceux qui renoncent à dominer.",
-   "استعلى فرعون بسلطانه وقارون بماله، وتختم السورة بوعد الدار الآخرة لمن لا يريد علوًا في الأرض ولا فسادًا.",
+   "Pharaon dominait par la force et Qaroun par la richesse. La fin promet l’autre demeure à ceux qui renoncent à dominer (28:83).",
+   "استعلى فرعون بسلطانه وقارون بماله، وتختم السورة بوعد الدار الآخرة لمن لا يريد علوًا في الأرض ولا فسادًا (28:83).",
    "La Demeure dernière",
    "الدار الآخرة",
    88,
@@ -2559,8 +2559,8 @@ self.transitionsLecture = {
  },
  "29": {
   "1": [
-   "L’épreuve rend visible ce qui soutient réellement notre foi quand les protections familières cèdent. Dire « nous croyons » ouvre une épreuve. Même l’attachement aux parents peut entrer en tension avec cette parole.",
-   "يكشف الابتلاء صدق الإيمان وما نتخذ من دون الله من أسباب الأمن. يفتتح النص بسؤال من قال آمنا أن يُترك بلا فتنة؛ وحتى ضغط الوالدين لا يبرّر الشرك.",
+   "L’épreuve rend visible ce qui soutient réellement notre foi quand les protections familières cèdent (29:41). Dire « nous croyons » ouvre une épreuve (29:2–3). Même l’attachement aux parents peut entrer en tension avec cette parole (29:8).",
+   "يكشف الابتلاء صدق الإيمان وما نتخذ من دون الله من أسباب الأمن (29:41). يفتتح النص بسؤال من قال آمنا أن يُترك بلا فتنة (29:2–3)؛ وحتى ضغط الوالدين لا يبرّر الشرك (29:8).",
    "Les gens pensent-ils qu'on les laissera ?",
    "أحسب الناس أن يتركوا؟",
    13,
@@ -2569,8 +2569,8 @@ self.transitionsLecture = {
    2
   ],
   "14": [
-   "Chez Nouh, l’épreuve prend la forme du temps. Neuf cent cinquante ans parmi les siens ne forcent personne à croire.",
-   "عند نوح يأخذ الابتلاء صورة الزمن الطويل؛ فلم تضمن ألف سنة إلا خمسين عامًا استجابة قومه.",
+   "Chez Nouh, l’épreuve prend la forme du temps. Neuf cent cinquante ans parmi les siens ne forcent personne à croire (29:14).",
+   "عند نوح يأخذ الابتلاء صورة الزمن الطويل؛ فلم تضمن ألف سنة إلا خمسين عامًا استجابة قومه (29:14).",
    "Noé : le long appel et le déluge",
    "نوح: طول المكث والطوفان",
    15,
@@ -2579,8 +2579,8 @@ self.transitionsLecture = {
    14
   ],
   "16": [
-   "Chez Ibrahim, la pression devient violence. Le feu ne peut empêcher Allah de le sauver.",
-   "ويأخذ الأذى مع إبراهيم صورة القتل أو التحريق، فينجيه الله من النار.",
+   "Chez Ibrahim, la pression devient violence (29:24). Le feu ne peut empêcher Allah de le sauver (29:24).",
+   "ويأخذ الأذى مع إبراهيم صورة القتل أو التحريق (29:24)، فينجيه الله من النار (29:24).",
    "Ibrahim : le refus des idoles et sa délivrance",
    "إبراهيم: التوحيد والنجاة",
    27,
@@ -2589,8 +2589,8 @@ self.transitionsLecture = {
    16
   ],
   "28": [
-   "Lout, qui avait cru en la parole d’Ibrahim, connaît à son tour la peur pour ses hôtes. Ce sont eux qui le rassurent.",
-   "ويخاف لوط على ضيوفه، فيطمئنه الرسل كما جاءوا من قبل إلى إبراهيم الذي آمن به لوط.",
+   "Lout, qui avait cru en la parole d’Ibrahim (29:26), connaît à son tour la peur pour ses hôtes. Ce sont eux qui le rassurent (29:33).",
+   "ويخاف لوط على ضيوفه (29:33)، فيطمئنه الرسل كما جاءوا من قبل إلى إبراهيم الذي آمن به لوط (29:26).",
    "Lout et la visite des envoyés",
    "لوط ومجيء الرسل",
    35,
@@ -2599,8 +2599,8 @@ self.transitionsLecture = {
    28
   ],
   "36": [
-   "D’autres peuples se croyaient protégés par leurs richesses ou leur autorité. Chacun rencontre les conséquences de ses actes.",
-   "تُذكر أقوام أخرى لم تغن عنهم أموالهم أو قوتهم؛ فأخذ كلٌ بذنبه.",
+   "D’autres peuples se croyaient protégés par leurs richesses ou leur autorité (29:38–39). Chacun rencontre les conséquences de ses actes (29:40).",
+   "تُذكر أقوام أخرى لم تغن عنهم أموالهم أو قوتهم (29:38–39)؛ فأخذ كلٌ بذنبه (29:40).",
    "Madyan, ʿÂd, Thamûd, Coré, Pharaon",
    "مدين وعاد وثمود وقارون وفرعون",
    40,
@@ -2609,8 +2609,8 @@ self.transitionsLecture = {
    36
   ],
   "41": [
-   "La toile semble une maison mais offre peu d’abri. Ainsi les protecteurs choisis en dehors d’Allah font défaut au moment décisif.",
-   "ويجمع مثل العنكبوت هذه العبرة: ما اتُخذ من أولياء دون الله أوهن البيوت.",
+   "La toile semble une maison mais offre peu d’abri. Ainsi les protecteurs choisis en dehors d’Allah font défaut au moment décisif (29:41).",
+   "ويجمع مثل العنكبوت هذه العبرة: ما اتُخذ من أولياء دون الله أوهن البيوت (29:41).",
    "La toile de l’araignée : des appuis fragiles",
    "بيت العنكبوت وضعف الأولياء",
    44,
@@ -2619,8 +2619,8 @@ self.transitionsLecture = {
    41
   ],
   "45": [
-   "À ce refuge fragile répond un soutien quotidien. La prière détourne du mal et le dialogue réclame la meilleure manière.",
-   "ويقابل هشاشة هذا الملجأ ما يُستعان به يوميًا: تلاوة الكتاب والصلاة التي تنهى عن الفحشاء والمنكر والجدال بالحسنى.",
+   "À ce refuge fragile répond un soutien quotidien. La prière détourne du mal (29:45) et le dialogue réclame la meilleure manière (29:46).",
+   "ويقابل هشاشة هذا الملجأ ما يُستعان به يوميًا: تلاوة الكتاب والصلاة التي تنهى عن الفحشاء والمنكر (29:45) والجدال بالحسنى (29:46).",
    "Récite et accomplis la prière",
    "اتل وأقم الصلاة",
    55,
@@ -2629,8 +2629,8 @@ self.transitionsLecture = {
    45
   ],
   "56": [
-   "Si rester empêche d’adorer Allah, la terre est vaste. Les animaux qui ne stockent pas leur nourriture rappellent que la subsistance vient de Lui.",
-   "إذا ضاق مقام العابد فأرض الله واسعة، وتذكّر الدواب التي لا تحمل رزقها بأن الله يرزقها وإيانا، ويختم النص بالهداية لمن جاهد فيه.",
+   "Si rester empêche d’adorer Allah, la terre est vaste (29:56). Les animaux qui ne stockent pas leur nourriture rappellent que la subsistance vient de Lui (29:60).",
+   "إذا ضاق مقام العابد فأرض الله واسعة (29:56)، وتذكّر الدواب التي لا تحمل رزقها بأن الله يرزقها وإيانا (29:60)، ويختم النص بالهداية لمن جاهد فيه (29:69).",
    "Ô Mes serviteurs · la vie d'ici-bas n'est que jeu",
    "يا عبادي · وما هذه الحياة الدنيا إلا لهو ولعب",
    69,
@@ -2641,8 +2641,8 @@ self.transitionsLecture = {
  },
  "30": {
   "1": [
-   "Les revers des peuples et les saisons de notre vie rappellent que rien de ce qui nous paraît définitif ne limite Allah. Une défaite connue ouvre sur une victoire encore invisible. Le lecteur apprend à distinguer l’état présent de l’issue finale.",
-   "تذكّر تقلبات أحوال الأمم والإنسان أن الحال الحاضر لا يحدّد العاقبة التي يقدرها الله. بعد هزيمة الروم يأتي وعد بعودتهم إلى الغلبة؛ فلا يساوي ما نراه الآن النتيجة التي وعد الله بها.",
+   "Les revers des peuples et les saisons de notre vie rappellent que rien de ce qui nous paraît définitif ne limite Allah (30:4, 54). Une défaite connue ouvre sur une victoire encore invisible (30:2–4). Le lecteur apprend à distinguer l’état présent de l’issue finale (30:6–7).",
+   "تذكّر تقلبات أحوال الأمم والإنسان أن الحال الحاضر لا يحدّد العاقبة التي يقدرها الله (30:4، 54). بعد هزيمة الروم يأتي وعد بعودتهم إلى الغلبة (30:2–4)؛ فلا يساوي ما نراه الآن النتيجة التي وعد الله بها (30:6–7).",
    "Les Romains vaincus",
    "غلبت الروم",
    10,
@@ -2651,8 +2651,8 @@ self.transitionsLecture = {
    2
   ],
   "11": [
-   "Le renversement le plus difficile à imaginer est celui de la mort. La première création en donne la clé.",
-   "وأكبر انقلاب يستبعده الناس هو البعث؛ فمن بدأ الخلق قادر على إعادته.",
+   "Le renversement le plus difficile à imaginer est celui de la mort (30:19). La première création en donne la clé (30:11).",
+   "وأكبر انقلاب يستبعده الناس هو البعث (30:19)؛ فمن بدأ الخلق قادر على إعادته (30:11).",
    "Le jour où l'Heure arrivera",
    "يوم تقوم الساعة",
    19,
@@ -2661,8 +2661,8 @@ self.transitionsLecture = {
    11
   ],
   "20": [
-   "Cette puissance se découvre chez soi, dans l’affection du couple et la diversité des langues et des couleurs.",
-   "وتظهر آيات القدرة في أقرب ما نعيشه: السكن بين الزوجين واختلاف الألسنة والألوان.",
+   "Cette puissance se découvre chez soi, dans l’affection du couple (30:21) et la diversité des langues et des couleurs (30:22).",
+   "وتظهر آيات القدرة في أقرب ما نعيشه: السكن بين الزوجين (30:21) واختلاف الألسنة والألوان (30:22).",
    "Parmi Ses signes…",
    "ومن آياته…",
    27,
@@ -2671,8 +2671,8 @@ self.transitionsLecture = {
    20
   ],
   "28": [
-   "Ces différences renvoient à une origine commune. Se tourner vers Allah, c’est retrouver cette disposition.",
-   "من اختلاف الآيات يعود الخطاب إلى فطرة الله التي فطر الناس عليها، وعدم تفريق الدين.",
+   "Ces différences renvoient à une origine commune (30:30). Se tourner vers Allah, c’est retrouver cette disposition (30:30–31).",
+   "من اختلاف الآيات يعود الخطاب إلى فطرة الله التي فطر الناس عليها (30:30)، وعدم تفريق الدين (30:31–32).",
    "La nature originelle · revenez à Lui",
    "الفطرة · منيبين إليه",
    40,
@@ -2681,8 +2681,8 @@ self.transitionsLecture = {
    28
   ],
   "41": [
-   "Quand les choix humains dérèglent leur milieu, en éprouver les conséquences peut les conduire à revenir.",
-   "يظهر الفساد بما كسبت أيدي الناس، ويذيقهم الله بعض ما عملوا لعلهم يرجعون.",
+   "Quand les choix humains dérèglent leur milieu, en éprouver les conséquences peut les conduire à revenir (30:41).",
+   "يظهر الفساد بما كسبت أيدي الناس، ويذيقهم الله بعض ما عملوا لعلهم يرجعون (30:41).",
    "La corruption sur terre et en mer · les vents",
    "الفساد في البر والبحر · الرياح",
    53,
@@ -2691,8 +2691,8 @@ self.transitionsLecture = {
    41
   ],
   "54": [
-   "Notre propre corps résume ces changements. La force entre deux fragilités ne dure pas, mais Celui qui la donne peut nous relever.",
-   "ويختصر بدن الإنسان هذا التقلب: ضعف ثم قوة ثم ضعف وشيبة؛ ويُؤمر الرسول بالصبر على وعد الله الحق.",
+   "Notre propre corps résume ces changements. La force entre deux fragilités ne dure pas (30:54), mais Celui qui la donne peut nous relever (30:50).",
+   "ويختصر بدن الإنسان هذا التقلب: ضعف ثم قوة ثم ضعف وشيبة (30:54)؛ ويُؤمر الرسول بالصبر على وعد الله الحق (30:60).",
    "De la faiblesse à la force · patiente",
    "من ضعف إلى قوة · فاصبر",
    60,
