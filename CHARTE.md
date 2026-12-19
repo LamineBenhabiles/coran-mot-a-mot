@@ -312,3 +312,5 @@ Fil d’or autonome : titres bilingues alignés, listes de sourates prioritaires
 Fil d’or : titres sans encadré, suppression du volet « Ce que disent les versets » dans toutes les vues ; lecture intégrale sous le titre via une action textuelle bilingue avec icône de livre, sans carte. Données des transitions conservées.
 
 Sommaire Fil d’or : liste éditoriale numérotée 01–07, séparateurs fins, introduction condensée, français à gauche et arabe à droite, compteur réel avec icône de livre. Aucun changement des détails ni des données.
+
+Sommaire Al-Fâtiha harmonisé avec le Fil d’or : introduction condensée, numéros 01–07, traduction française à gauche et verset arabe à droite, compteur unique à droite, séparateurs fins. Les versets arabes restent visibles en mode français. Les détails restent inchangés.
