@@ -207,11 +207,14 @@ html[data-langue=ar] #fatiha-page .fo-ptr{display:none}
 #atlas-fil #atlas-fil-view .fo-pq-lire{display:inline-flex;align-items:center;gap:6px;justify-self:start;min-height:36px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:none;color:var(--red);font-size:13px;cursor:pointer}
 #fil-standalone .fo-pq-lire svg{width:15px;height:15px}
 /* Groupe « Lire ensemble » : un cadre qui englobe seulement ses sourates */
-#fil-standalone .fo-groupe{margin:10px 0 16px 44px;border-radius:10px;background:color-mix(in srgb,var(--or,#c9a24a) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--or,#c9a24a) 30%,transparent)}
-#fil-standalone .fo-groupe>.fo-pq{margin:0;padding:0 10px;background:color-mix(in srgb,var(--or,#c9a24a) 10%,transparent)}
-#fil-standalone .fo-membres{border-left:0;padding-bottom:4px}
+:is(#fil-standalone,#fatiha-page) .fo-groupe{margin:10px 0 16px 44px;border-radius:10px;background:color-mix(in srgb,var(--or,#c9a24a) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--or,#c9a24a) 30%,transparent)}
+:is(#fil-standalone,#fatiha-page) .fo-groupe>.fo-pq{margin:0;padding:0 10px;background:color-mix(in srgb,var(--or,#c9a24a) 10%,transparent)}
+:is(#fil-standalone,#fatiha-page) .fo-membres{border-left:0;padding-bottom:4px}
 /* Chevron : marge fixe à droite, détaché de l’arabe */
 :is(#fil-standalone,#fatiha-page) .fo-sourate{grid-template-columns:32px minmax(0,1fr) 22px;padding-right:6px;column-gap:14px}
 :is(#fil-standalone,#fatiha-page) .fo-sourate>.fo-chev{justify-self:center;align-self:center}
 #fil-standalone .fo-pq-plus[hidden]{display:none}
-#fil-standalone .fo-membres .fo-pq{padding-left:8px}
+:is(#fil-standalone,#fatiha-page) .fo-membres .fo-pq{padding-left:8px}
+#fatiha-page .fo-parts>li.fo-groupe[data-p]::before{left:-29px;top:-10px;bottom:-16px}
+#fatiha-page .fo-parts .fo-groupe{background:color-mix(in srgb,var(--pc) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 30%,transparent)}
+#fatiha-page .fo-parts .fo-groupe-tete{background:color-mix(in srgb,var(--pc) 10%,transparent)!important}
