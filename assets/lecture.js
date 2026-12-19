@@ -3,6 +3,7 @@
  const root=document.documentElement,source=document.currentScript?.src;
  if(!source)return;
  const routes={
+ "fatiha.html": ["Le Coran à travers Al-Fâtiha","القرآن من خلال الفاتحة","index.html","index.html","catalogue"],
  "index.html": [
   "Lire",
   "اقرأ",
