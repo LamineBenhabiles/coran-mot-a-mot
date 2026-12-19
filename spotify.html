@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Export personnel vers Spotify · Coran mot à mot</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/design-system.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg,#f8f6f1);color:var(--ink,#27251f);font:16px/1.55 Literata,Georgia,serif}main{width:min(100%,var(--ui-width,660px));margin:auto;padding:24px 16px 48px}h1{font-size:25px;line-height:1.3;margin:16px 0 8px}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0 16px}a{color:var(--red,#765c33);text-underline-offset:3px}section{margin:20px 0;padding:16px;background:var(--card,#fff);border:1px solid var(--line,#ddd8ce);border-radius:var(--ui-radius,18px)}button,input{font:inherit;min-height:44px;border-radius:var(--ui-control-radius,12px);max-width:100%}button{padding:10px 16px;border:1px solid var(--red,#765c33);background:var(--red,#765c33);color:white;cursor:pointer}button:disabled{opacity:.55;cursor:default}button.secondary{background:transparent;color:var(--ink,#27251f);border-color:var(--line,#ddd8ce)}input[type=url]{width:100%;padding:10px;border:1px solid var(--line,#ddd8ce);background:var(--bg,#f8f6f1);color:inherit}label{display:block;margin:12px 0 6px}label.check{display:flex;gap:10px;align-items:center;min-height:44px;margin:4px 0}input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none}small,.muted{color:var(--mut,#676258);font-size:13px}details{border-top:1px solid var(--line,#ddd8ce);padding:12px 0}summary{cursor:pointer;min-height:44px;display:list-item;align-content:center}ol{margin:0;padding-left:24px}li{padding:5px 0;overflow-wrap:anywhere}.warning{color:var(--red,#765c33);font-weight:600}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.results{padding-left:20px}.arabic{font:20px Amiri,serif;display:block;color:var(--mut,#676258)}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--red,#765c33);outline-offset:3px}
+</style>
+</head>
+<body><main>
+<a href="fatiha.html#familles">‹ Le Coran à travers Al-Fâtiha</a>
+<h1>Exporter vers Spotify</h1><span class="arabic" lang="ar" dir="rtl">تصدير المسارات إلى سبوتيفاي</span>
+<p class="muted">Outil personnel · Classement pédagogique, distinct de l’ordre canonique du muṣḥaf.</p>
+<section>
+<h2>Connexion</h2>
+<p>Autorise l’application à créer et vérifier des playlists privées sur ton compte Spotify. Aucun mot de passe ni Client Secret n’est demandé.</p>
+<div class="row"><button id="connect">Connecter mon compte Spotify</button><button id="disconnect" class="secondary" hidden>Déconnecter</button></div>
+<p id="status" aria-live="polite" role="status" class="muted"></p>
+</section>
+<section id="source" hidden>
+<h2>Récitation</h2>
+<p>Saad Al Ghamidi — <a href="https://open.spotify.com/album/0oGF9ErSrziMHxfwU68NQe" target="_blank" rel="noopener noreferrer">The Holy Quran (2011)</a> · 114 pistes.</p>
+<label for="album">Album Spotify (114 sourates, une piste par sourate, dans l’ordre du muṣḥaf)</label>
+<input id="album" type="url" value="https://open.spotify.com/album/0oGF9ErSrziMHxfwU68NQe" spellcheck="false" autocapitalize="off">
+<p class="muted">Tu peux remplacer cet album par une autre édition complète. L’application vérifie le nombre de pistes et te présente l’ordre avant toute création.</p>
+<button id="load">Préparer les playlists</button>
+<p id="loadStatus" role="status" aria-live="polite" class="muted"></p>
+</section>
+<section id="preview" hidden>
+<h2>Ordre de lecture</h2>
+<p id="summary"></p>
+<div id="mapping"></div>
+<p class="muted">Les titres des pistes proviennent de Spotify et sont cliquables. Vérifie que chaque titre correspond bien à la sourate annoncée, surtout les titres signalés.</p>
+<label class="check"><input type="checkbox" id="confirm">J’ai vérifié la correspondance des sourates et des pistes.</label>
+<label class="check"><input type="checkbox" id="families" checked>Créer les 7 playlists thématiques</label>
+<label class="check"><input type="checkbox" id="complete" checked>Créer aussi le parcours intégral (114 sourates, Al-Fâtiha en ouverture)</label>
+<button id="export" disabled>Créer les playlists privées</button>
+<p id="exportStatus" role="status" aria-live="polite"></p>
+<ol id="results" class="results"></ol>
+</section>
+</main>
+<script>
+"use strict";
+const CLIENT_ID="99a3298faa1a46779aab5558bfa5fb3b";
+const REDIRECT="https://laminebenhabiles.github.io/coran-mot-a-mot/spotify.html";
+const AUTH="coran-spotify-pkce-v1";
+const SCOPES="playlist-modify-private playlist-read-private";
+const $=id=>document.getElementById(id);
+const set=(id,message)=>{$(id).textContent=message};
+const random=()=>b64(crypto.getRandomValues(new Uint8Array(48)));
+const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+let token=null,plan=null,busy=false,started=false;
+function connected(value){$("source").hidden=!value;$("disconnect").hidden=!value;$("connect").hidden=value}
+function errorText(e){return e instanceof Error?e.message:"Erreur inconnue."}
+async function connect(){
+ try{
+  if(location.origin+location.pathname!==REDIRECT)throw new Error("Ouvre l’adresse officielle du site pour te connecter.");
+  const verifier=random(),state=random(),challenge=b64(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier)));
+  sessionStorage.setItem(AUTH,JSON.stringify({verifier,state,created:Date.now()}));
+  const q=new URLSearchParams({client_id:CLIENT_ID,response_type:"code",redirect_uri:REDIRECT,scope:SCOPES,code_challenge_method:"S256",code_challenge:challenge,state});
+  location.assign("https://accounts.spotify.com/authorize?"+q);
+ }catch(e){set("status",errorText(e))}
+}
+async function callback(){
+ const q=new URLSearchParams(location.search);
+ if(!q.has("code")&&!q.has("error"))return;
+ const code=q.get("code"),state=q.get("state");
+ history.replaceState(null,"",location.pathname);
+ try{
+  const raw=sessionStorage.getItem(AUTH);sessionStorage.removeItem(AUTH);
+  const saved=raw?JSON.parse(raw):null;
+  if(!saved||!state||state!==saved.state||Date.now()-saved.created>600000)throw new Error("Session de connexion invalide ou expirée. Recommence la connexion.");
+  if(q.has("error")||!code)throw new Error("Autorisation Spotify refusée ou annulée.");
+  set("status","Connexion à Spotify…");
+  const r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"authorization_code",client_id:CLIENT_ID,code,redirect_uri:REDIRECT,code_verifier:saved.verifier})});
+  const j=await r.json();
+  if(!r.ok||!j.access_token)throw new Error("Spotify a refusé la connexion. Vérifie l’URI de redirection et les permissions dans le tableau de bord.");
+  if(!SCOPES.split(" ").every(s=>(j.scope||"").split(" ").includes(s)))throw new Error("Les permissions nécessaires n’ont pas été accordées.");
+  token=j.access_token;connected(true);set("status","Compte Spotify connecté.");
+ }catch(e){set("status",errorText(e));connected(false)}
+}
+async function api(path,method="GET",body){
+ if(!token)throw new Error("Connecte ton compte Spotify.");
+ const url=new URL(path,"https://api.spotify.com/v1/");
+ if(url.origin!=="https://api.spotify.com"||!url.pathname.startsWith("/v1/"))throw new Error("Adresse API non autorisée.");
+ const h={Authorization:"Bearer "+token};if(body)h["Content-Type"]="application/json";
+ const r=await fetch(url,{method,headers:h,body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>null);
+ if(!r.ok){
+  if(r.status===401)throw new Error("Session Spotify expirée. Reconnecte-toi. Si une création avait commencé, vérifie d’abord tes playlists.");
+  if(r.status===403)throw new Error("Accès refusé : vérifie le compte autorisé, Spotify Premium et les permissions de l’application Personal.");
+  if(r.status===429)throw new Error("Limite Spotify atteinte. Attends "+(r.headers.get("Retry-After")?r.headers.get("Retry-After")+" secondes":"avant de réessayer")+", puis vérifie tes playlists avant de recommencer.");
+  throw new Error("Erreur Spotify ("+r.status+"). "+(j?.error?.message||""));
+ }
+ return j;
+}
+async function pages(path){
+ const items=[];let next=path,loops=0;
+ while(next){if(++loops>20)throw new Error("Pagination inattendue.");const p=await api(next);if(!Array.isArray(p?.items))throw new Error("Réponse Spotify inattendue.");items.push(...p.items);next=p.next}
+ return items;
+}
+const albumID=value=>{
+ const u=new URL(value.trim());const m=u.pathname.match(/^\/(?:intl-[a-z-]+\/)?album\/([A-Za-z0-9]{22})\/?$/);
+ if(u.origin!=="https://open.spotify.com"||!m)throw new Error("Colle un lien d’album Spotify valide.");return m[1];
+};
+async function getFamilies(){
+ const r=await fetch("fatiha.html",{cache:"no-store",credentials:"same-origin"});if(!r.ok)throw new Error("Impossible de charger le classement.");
+ const doc=new DOMParser().parseFromString(await r.text(),"text/html"),groups=[];
+ for(let i=1;i<=7;i++){
+  const section=doc.querySelector("#famille-"+i);
+  if(!section)throw new Error("Famille absente du classement.");
+  const title=section.querySelector("h2 .frx")?.textContent.trim().replace(/^\d+\s*·\s*/,"");
+  const members=[...section.querySelectorAll('a.fil-row[href^="sourates/"]')].map(a=>({
+   n:Number(a.getAttribute("href").match(/sourates\/(\d+)-/)?.[1]),fr:a.querySelector(".frx")?.textContent.trim(),ar:a.querySelector(".arx")?.textContent.trim(),slug:a.getAttribute("href").match(/\d+-(.+)\.html$/)?.[1]
+  }));
+  if(!title||!members.length||members.some(m=>!m.fr||!m.ar||!m.slug||!Number.isInteger(m.n)))throw new Error("Données du classement incomplètes.");
+  groups.push({title,members});
+ }
+ const all=groups.flatMap(g=>g.members.map(m=>m.n));
+ if(all.length!==113||new Set(all).size!==113||all.some(n=>n<2||n>114))throw new Error("Le classement ne contient pas exactement les 113 sourates attendues.");
+ return groups;
+}
+const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g,"").toLowerCase().replace(/\b(surah|surat|sourat|sourate|sura)\b|سورة/g,"").replace(/[أإآٱ]/g,"ا").replace(/[^a-z\u0621-\u064a]/g,"");
+const aliases={1:["al fatihah"],3:["ali imran","aal imran"],9:["at tauba","at taubah","at tawbah"],26:["ash shuaraa","ash shuara"],35:["fatir","faatir"],40:["ghafir","al mumin"],41:["fussilat","fussilat","ha mim sajdah"],94:["ash sharh","al inshirah"],107:["al maun","al maoun"],111:["al lahab","al masad","al masadd"],112:["al ikhlas","al ikhlaas"]};
+const skeleton=s=>normalize(s).replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/h$/,"");
+function matchName(m,t){const names=[m.fr,m.ar,m.slug,...(aliases[m.n]||[])];const n=normalize(t.name),s=skeleton(t.name);return names.some(a=>normalize(a)===n||(s.length>=3&&skeleton(a)===s))}
+function update(){ $("export").disabled=!plan||busy||started||!$("confirm").checked||!($("families").checked||$("complete").checked) }
+function makeLink(uri,label){const a=document.createElement("a");a.href="https://open.spotify.com/track/"+uri.split(":").pop();a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a}
+async function prepare(){
+ if(busy||started)return;busy=true;plan=null;$("preview").hidden=true;$("load").disabled=true;set("loadStatus","Chargement de l’album et du parcours…");
+ try{
+  const id=albumID($("album").value);
+  const groups=await getFamilies();
+  const tracks=await pages("albums/"+id+"/tracks?limit=50");
+  if(tracks.length!==114||new Set(tracks.map(t=>t.uri)).size!==114||tracks.some(t=>!/^spotify:track:[A-Za-z0-9]{22}$/.test(t.uri)||!t.name||t.is_playable===false||t.restrictions?.reason))
+   throw new Error("Cet album ne fournit pas 114 pistes distinctes et disponibles pour ton compte. Essaie une autre édition complète.");
+  // L'API fournit les pistes dans l'ordre de l'album. Ne pas utiliser le numéro de piste seul : il recommence à chaque disque.
+  const opening={n:1,fr:"Al-Fâtiha",ar:"الفاتحة",slug:"al-fatiha"};
+  const canonical=[opening,...groups.flatMap(g=>g.members)].sort((a,b)=>a.n-b.n);
+  // Priorité aux titres uniques. En cas de variation orthographique, proposer la position canonique, jamais une substitution silencieuse.
+  const candidates=canonical.map(m=>tracks.filter(t=>matchName(m,t)));
+  if(candidates.some((c,i)=>c.length===1&&c[0]!==tracks[i]))throw new Error("Au moins un titre identifié se trouve à une position inattendue. Utilise un album dans l’ordre canonique.");
+  const byN=new Map(canonical.map((m,i)=>[m.n,{...m,track:tracks[i],checked:matchName(m,tracks[i])}]));
+  const warnings=[...byN.values()].filter(m=>!m.checked);
+  if(warnings.length>30)throw new Error("Trop de titres ne correspondent pas au classement. Choisis une autre édition complète.");
+  const reciter=tracks[0].artists?.map(a=>a.name).join(", ")||"Récitation";
+  const parts=groups.map((g,i)=>({name:(i+1)+" · "+g.title,items:g.members.map(m=>byN.get(m.n))}));
+  plan={reciter,parts,full:[byN.get(1),...parts.flatMap(g=>g.items)]};
+  $("mapping").replaceChildren();
+  const addGroup=(name,items)=>{const d=document.createElement("details"),s=document.createElement("summary"),o=document.createElement("ol");s.textContent=name+" · "+items.length+" sourates";d.append(s,o);let needs=false;
+   for(const m of items){const li=document.createElement("li");li.append(document.createTextNode(m.n+" · "+m.fr+" — "),makeLink(m.track.uri,m.track.name));if(!m.checked){const w=document.createElement("small");w.className="warning";w.textContent=" (titre à vérifier)";li.append(w);needs=true}o.append(li)}
+   if(needs)d.open=true;$("mapping").append(d)};
+  addGroup("Ouverture du parcours intégral",[byN.get(1)]);parts.forEach(p=>addGroup(p.name,p.items));
+  set("summary","114 pistes distinctes · "+reciter+" · "+warnings.length+" titre(s) à vérifier. Les 7 familles suivent exactement la page Al-Fâtiha.");
+  $("confirm").checked=false;$("preview").hidden=false;set("loadStatus","Album chargé. Vérifie l’aperçu ci-dessous.");
+ }catch(e){set("loadStatus",errorText(e))}
+ finally{busy=false;$("load").disabled=false;update()}
+}
+async function create(){
+ if(!plan||busy||started||!$("confirm").checked)return;
+ const jobs=[];
+ if($("families").checked)jobs.push(...plan.parts);
+ if($("complete").checked)jobs.push({name:"00 · Le Coran à travers Al-Fâtiha — Intégral",items:plan.full});
+ if(!jobs.length)return;
+ busy=true;started=true;update();$("load").disabled=true;$("album").disabled=true;$("disconnect").disabled=true;
+ for(const id of ["confirm","families","complete"])$(id).disabled=true;
+ let completed=0;
+ try{
+  for(const job of jobs){
+   set("exportStatus","Création "+(completed+1)+"/"+jobs.length+" : "+job.name+"…");
+   const list=await api("me/playlists","POST",{name:job.name+" · "+plan.reciter,public:false,description:"Coran mot à mot — parcours pédagogique selon Al-Fâtiha. Récitation : "+plan.reciter});
+   if(!/^[A-Za-z0-9]{22}$/.test(list?.id))throw new Error("Spotify n’a pas renvoyé l’identifiant de la playlist.");
+   const li=document.createElement("li"),link=document.createElement("a"),status=document.createElement("span");link.href="https://open.spotify.com/playlist/"+list.id;link.target="_blank";link.rel="noopener noreferrer";link.textContent=job.name;status.textContent=" — création en cours";li.append(link,status);$("results").append(li);
+   try{
+    const uris=job.items.map(m=>m.track.uri);
+    for(let k=0;k<uris.length;k+=100)await api("playlists/"+list.id+"/items","POST",{uris:uris.slice(k,k+100)});
+    const actual=await pages("playlists/"+list.id+"/items?limit=100");
+    const actualURIs=actual.map(x=>(x.item||x.track)?.uri);
+    if(actualURIs.length!==uris.length||actualURIs.some((u,i)=>u!==uris[i]))throw new Error("La vérification de l’ordre n’a pas abouti.");
+    status.textContent=" — "+uris.length+" pistes, ordre vérifié";completed++;
+   }catch(e){status.textContent=" — à vérifier sur Spotify";throw e}
+  }
+  set("exportStatus",completed+" playlist(s) créée(s) et vérifiée(s). Dans Spotify, sélectionne l’ordre personnalisé et désactive la lecture aléatoire.");
+ }catch(e){set("exportStatus",completed+" playlist(s) vérifiée(s). Export arrêté : "+errorText(e)+" Consulte les liens ci-dessus avant de relancer pour éviter les doublons.")}
+ finally{busy=false;$("disconnect").disabled=false}
+}
+$("connect").onclick=connect;$("disconnect").onclick=()=>{if(busy)return;token=null;sessionStorage.removeItem(AUTH);location.replace(REDIRECT)};
+$("load").onclick=prepare;$("export").onclick=create;
+$("album").addEventListener("input",()=>{if(!started){plan=null;$("preview").hidden=true;update()}});
+["confirm","families","complete"].forEach(id=>$(id).addEventListener("change",update));
+callback();
+</script>
+</body></html>
