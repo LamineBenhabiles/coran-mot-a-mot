@@ -282,3 +282,19 @@ Détail Al-Fâtiha : liste légère de sourates directement cliquables, sans car
 Dans les sous-groupes Al-Fâtiha, lorsqu’un fragment de verset sert de titre, supprimer le titre thématique redondant dans les deux langues. Conserver les titres des groupes sans fragment distinct.
 
 Titres coraniques Al-Fâtiha : traduction française à gauche, texte arabe à droite ; en mode arabe seul, alignement à droite. Ne pas confondre traduction et intitulé thématique redondant.
+
+### Progression pédagogique Al-Fâtiha
+Ordre de lecture proposé, distinct de l’ordre canonique ; classement des 114 sourates conservé. Justifications des douze listes :
+- 1 : Révélation initiale → valeur et transmission → réception → responsabilité de transmettre.
+- 2 : Unicité → création et souveraineté → signes et bienfaits → gratitude → finalité de la création.
+- 3 : Miséricorde et pardon → consolation → récits de secours et de repentir → victoire et pardon.
+- 4 : Annonce → arguments de résurrection → bouleversements → jugement et destinées → responsabilité individuelle.
+- 5A : Exclusivité du culte → discipline et purification → qualités du croyant → pratiques collectives et familiales → synthèse du salut.
+- 5B : Épreuve de la foi → persévérance → récits de secours → confiance → refuge auprès d’Allah.
+- 6A : Fondements → discernement → signes → consultation → engagement.
+- 6B : Civilité → vie privée → droits et famille → relations communautaires → conflits → engagements et prescriptions.
+- 6C : Sagesse → principes moraux → solidarité → sincérité → justice → cohérence entre parole et action → examen de soi.
+- 7A : Promesse de droiture → histoire de la guidance → persévérance prophétique → défense de la vérité → engagement.
+- 7B.1 : Refus d’écouter → pression morale → démenti des signes → arrogance du pouvoir → hypocrisie → conséquence du rejet.
+- 7B.2 : Imitation héritée → passions → ingratitude → rivalité → accumulation et médisance → défaillance concrète de la solidarité et du culte.
+Validation exégétique approfondie distincte de cette proposition éditoriale.
