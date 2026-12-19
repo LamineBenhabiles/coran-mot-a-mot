@@ -3167,8 +3167,8 @@ self.transitionsLecture = {
  },
  "38": {
   "1": [
-   "Daoud, Soulayman et Ayyoub reviennent vers Allah dans des situations opposées, tandis qu’Iblis s’enferme dans sa justification. Le serment par le Coran porteur de rappel précède le diagnostic. L’orgueil empêche les notables d’écouter.",
-   "يعود داود وسليمان وأيوب إلى ربهم في أحوال مختلفة، بينما يصر إبليس على تبرير رفضه. يفتتح القرآن ذي الذكر القسم، ثم يُذكر استكبار الذين كفروا وشقاقهم.",
+   "Daoud, Soulayman et Ayyoub reviennent vers Allah dans des situations opposées (38:17–44), tandis qu’Iblis s’enferme dans sa justification (38:75–76). Le serment par le Coran porteur de rappel précède le diagnostic (38:1–2). L’orgueil empêche les notables d’écouter (38:2–7).",
+   "يعود داود وسليمان وأيوب إلى ربهم في أحوال مختلفة (38:17–44)، بينما يصر إبليس على تبرير رفضه (38:75–76). يفتتح القرآن ذي الذكر القسم (38:1)، ثم يُذكر استكبار الذين كفروا وشقاقهم (38:2–7).",
    "Ṣâd · l'étonnement des notables",
    "ص · عجب الملأ",
    16,
@@ -3177,8 +3177,8 @@ self.transitionsLecture = {
    1
   ],
   "17": [
-   "Daoud dispose pourtant du pouvoir. Devant la plainte du propriétaire d’une seule brebis, il reconnaît une épreuve et demande pardon.",
-   "يؤتى داود الملك والحكمة، وفي نبأ الخصمين يدرك أنه ابتُلي فيستغفر ربه ويخر راكعًا.",
+   "Daoud dispose pourtant du pouvoir (38:20). Devant la plainte du propriétaire d’une seule brebis, il reconnaît une épreuve et demande pardon (38:23–24).",
+   "يؤتى داود الملك والحكمة (38:20)، وفي نبأ الخصمين يدرك أنه ابتُلي فيستغفر ربه ويخر راكعًا (38:21–24).",
    "David et les deux plaideurs",
    "داود والخصمان",
    29,
@@ -3187,8 +3187,8 @@ self.transitionsLecture = {
    17
   ],
   "30": [
-   "Son fils revient lui aussi vers Allah. Même lorsqu’il demande un royaume exceptionnel, il commence par demander pardon.",
-   "ويذكر سليمان أوّابًا كذلك؛ فيبدأ طلب الملك بقوله رب اغفر لي.",
+   "Son fils revient lui aussi vers Allah (38:30). Même lorsqu’il demande un royaume exceptionnel, il commence par demander pardon (38:35).",
+   "ويذكر سليمان أوّابًا كذلك (38:30)؛ فيبدأ طلب الملك بقوله رب اغفر لي (38:35).",
    "Soulayman : les épreuves et son retour à Allah",
    "سليمان: الابتلاء والإنابة",
    40,
@@ -3197,8 +3197,8 @@ self.transitionsLecture = {
    30
   ],
   "41": [
-   "Après le roi comblé vient l’homme souffrant. Ayyoub exprime son mal et reçoit un moyen concret de se soulager.",
-   "بعد ذكر الملك يأتي ألم أيوب، فينادي ربه ويُعطى سببًا لزوال ما أصابه.",
+   "Après le roi comblé vient l’homme souffrant. Ayyoub exprime son mal et reçoit un moyen concret de se soulager (38:41–42).",
+   "بعد ذكر الملك يأتي ألم أيوب، فينادي ربه ويُعطى سببًا لزوال ما أصابه (38:41–42).",
    "Job, Abraham, Isaac, Jacob, Ismaël",
    "أيوب وإبراهيم وإسحاق ويعقوب وإسماعيل",
    48,
@@ -3207,8 +3207,8 @@ self.transitionsLecture = {
    41
   ],
   "49": [
-   "Ces retours préparent le contraste entre ceux qui trouvent un refuge et ceux qui se reprochent de s’être entraînés dans l’erreur.",
-   "تمهد أخبار المنيبين لذكر حسن المآب للمتقين وسوء مآب الطاغين الذين يلوم بعضهم بعضًا.",
+   "Ces retours préparent le contraste entre ceux qui trouvent un refuge (38:49–54) et ceux qui se reprochent de s’être entraînés dans l’erreur (38:55–64).",
+   "تمهد أخبار المنيبين لذكر حسن المآب للمتقين (38:49–54) وسوء مآب الطاغين الذين يلوم بعضهم بعضًا (38:55–64).",
    "Le Paradis des pieux, l'Enfer des rebelles",
    "جنة المتقين وجهنم الطاغين",
    64,
@@ -3217,8 +3217,8 @@ self.transitionsLecture = {
    49
   ],
   "65": [
-   "Le Messager avertit avant cette séparation. Un dernier récit va montrer d’où vient le refus.",
-   "والنذير يدعو إلى الإله الواحد قبل ذلك المصير؛ وتأتي قصة إبليس مثالًا للإعراض.",
+   "Le Messager avertit avant cette séparation (38:65). Un dernier récit va montrer d’où vient le refus (38:71–76).",
+   "والنذير يدعو إلى الإله الواحد قبل ذلك المصير (38:65)؛ وتأتي قصة إبليس مثالًا للإعراض (38:71–76).",
    "Je ne suis qu'un avertisseur",
    "إنما أنا منذر",
    70,
@@ -3239,8 +3239,8 @@ self.transitionsLecture = {
  },
  "39": {
   "1": [
-   "Si le culte revient à Allah seul, même celui qui a commis de graves fautes peut revenir directement vers Lui. Ceux qui invoquent des intermédiaires disent vouloir se rapprocher d’Allah. La sourate demande de Lui consacrer directement leur adoration.",
-   "إذا كان الدين الخالص لله وحده، فباب الإنابة إليه مفتوح لمن أسرف على نفسه. يقول من اتخذوا أولياء إنهم يقربونهم إلى الله؛ ويبيّن النص أن الدين الخالص لله.",
+   "Si le culte revient à Allah seul, même celui qui a commis de graves fautes peut revenir directement vers Lui (39:53–54). Ceux qui invoquent des intermédiaires disent vouloir se rapprocher d’Allah (39:3). La sourate demande de Lui consacrer directement leur adoration (39:2–3).",
+   "إذا كان الدين الخالص لله وحده، فباب الإنابة إليه مفتوح لمن أسرف على نفسه (39:53–54). يقول من اتخذوا أولياء إنهم يقربونهم إلى الله (39:3)؛ ويبيّن النص أن الدين الخالص لله (39:2–3).",
    "Le culte pur pour Allah",
    "الدين الخالص لله",
    9,
@@ -3249,8 +3249,8 @@ self.transitionsLecture = {
    1
   ],
   "10": [
-   "Cette sincérité s’éprouve dans l’écoute. Entendre plusieurs paroles engage à suivre la meilleure.",
-   "وتظهر حقيقة الإخلاص في الاستماع إلى القول واتباع أحسنه.",
+   "Cette sincérité s’éprouve dans l’écoute. Entendre plusieurs paroles engage à suivre la meilleure (39:17–18).",
+   "وتظهر حقيقة الإخلاص في الاستماع إلى القول واتباع أحسنه (39:17–18).",
    "Dis : « Il m'a été ordonné »",
    "قل: «إني أمرت»",
    20,
@@ -3259,8 +3259,8 @@ self.transitionsLecture = {
    10
   ],
   "21": [
-   "La pluie pénètre la terre. De même, le rappel touche jusqu’à la peau, puis laisse les cœurs s’apaiser.",
-   "يُذكّر الماء والنبات بزوال الدنيا، ويُشبّه أثر أحسن الحديث باقشعرار الجلود ثم لينها والقلوب إلى ذكر الله.",
+   "La pluie pénètre la terre (39:21). De même, le rappel touche jusqu’à la peau, puis laisse les cœurs s’apaiser (39:23).",
+   "يُذكّر الماء والنبات بزوال الدنيا (39:21)، ويُشبّه أثر أحسن الحديث باقشعرار الجلود ثم لينها والقلوب إلى ذكر الله (39:23).",
    "Le plus beau des récits",
    "أحسن الحديث",
    35,
@@ -3269,8 +3269,8 @@ self.transitionsLecture = {
    21
   ],
   "36": [
-   "Chaque sommeil rappelle que l’âme peut être retenue. Se réveiller donne un nouveau temps pour agir.",
-   "يقبض الله الأنفس عند الموت وعند النوم؛ وما يُرد منها يؤذن بوقت آخر للعمل.",
+   "Chaque sommeil rappelle que l’âme peut être retenue. Se réveiller donne un nouveau temps pour agir (39:42).",
+   "يقبض الله الأنفس عند الموت وعند النوم (39:42)؛ وما يُرد منها يؤذن بوقت آخر للعمل.",
    "Allah ne suffit-Il pas ? · les âmes saisies",
    "أليس الله بكاف؟ · الأنفس حين موتها",
    52,
@@ -3279,8 +3279,8 @@ self.transitionsLecture = {
    36
   ],
   "53": [
-   "Que faire de ce délai après une faute grave ? Revenir maintenant, sans confondre le pardon offert avec la permission de remettre à demain.",
-   "فلا يقنط من أسرف؛ يُدعى إلى الإنابة قبل أن يأتي العذاب الذي لا يرد.",
+   "Que faire de ce délai après une faute grave ? Revenir maintenant, sans confondre le pardon offert avec la permission de remettre à demain (39:53–55).",
+   "فلا يقنط من أسرف؛ يُدعى إلى الإنابة قبل أن يأتي العذاب الذي لا يرد (39:53–55).",
    "Ne désespérez pas de la miséricorde d'Allah",
    "لا تقنطوا من رحمة الله",
    61,
@@ -3289,8 +3289,8 @@ self.transitionsLecture = {
    53
   ],
   "62": [
-   "Le temps du retour volontaire s’achève. La terre éclairée et le registre déposé rendent les actes visibles.",
-   "عند النفخ في الصور وإشراق الأرض بنور ربها ووضع الكتاب ينتهي وقت الإنابة الاختيارية.",
+   "Le temps du retour volontaire s’achève (39:68). La terre éclairée et le registre déposé rendent les actes visibles (39:69–70).",
+   "عند النفخ في الصور (39:68) وإشراق الأرض بنور ربها ووضع الكتاب (39:69) ينتهي وقت الإنابة الاختيارية.",
    "La Trompe et la terre qui resplendit",
    "الصور وإشراق الأرض",
    70,
@@ -3299,8 +3299,8 @@ self.transitionsLecture = {
    62
   ],
   "71": [
-   "Les deux cortèges aboutissent à deux accueils. Les uns reconnaissent avoir été avertis, les autres remercient Allah d’avoir tenu Sa promesse.",
-   "تساق الزمر إلى مصيرين: يعترف قوم بإنذار الرسل، ويحمد الآخرون الله الذي صدق وعده.",
+   "Les deux cortèges aboutissent à deux accueils. Les uns reconnaissent avoir été avertis (39:71), les autres remercient Allah d’avoir tenu Sa promesse (39:74).",
+   "تساق الزمر إلى مصيرين: يعترف قوم بإنذار الرسل (39:71)، ويحمد الآخرون الله الذي صدق وعده (39:74).",
    "Conduits par groupes : à l'Enfer, au Paradis",
    "وسيق الذين…: إلى جهنم، إلى الجنة",
    75,
@@ -3311,8 +3311,8 @@ self.transitionsLecture = {
  },
  "40": {
   "1": [
-   "Au milieu d’un pouvoir qui menace Moussa, un homme jusque-là discret montre comment la foi peut devenir une parole de courage. Les anges demandent pour ceux qui reviennent à Allah ce que le début annonce, le pardon.",
-   "تتحول عقيدة الإيمان إلى كلمة شجاعة أمام سلطان يكذب موسى، وتدعو السورة إلى الاستغفار قبل فوات الوقت. يُذكر الله غافر الذنب وقابل التوب، وتستغفر الملائكة لمن تاب واتبع سبيله.",
+   "Au milieu d’un pouvoir qui menace Moussa (40:26), un homme jusque-là discret montre comment la foi peut devenir une parole de courage (40:28). Les anges demandent pour ceux qui reviennent à Allah ce que le début annonce, le pardon (40:3, 7).",
+   "تتحول عقيدة الإيمان إلى كلمة شجاعة أمام سلطان يكذب موسى (40:26، 28)، وتدعو السورة إلى الاستغفار قبل فوات الوقت (40:84–85). يُذكر الله غافر الذنب وقابل التوب، وتستغفر الملائكة لمن تاب واتبع سبيله (40:3، 7).",
    "Le Pardonneur · les anges qui portent le Trône",
    "غافر الذنب · الذين يحملون العرش",
    9,
@@ -3321,8 +3321,8 @@ self.transitionsLecture = {
    2
   ],
   "10": [
-   "Le temps de demander pardon contraste avec celui où toute dissimulation devient impossible.",
-   "يقابل وقت التوبة الآن يومٌ لا يخفى على الله فيه من الناس شيء.",
+   "Le temps de demander pardon contraste avec celui où toute dissimulation devient impossible (40:16).",
+   "يقابل وقت التوبة الآن يومٌ لا يخفى على الله فيه من الناس شيء (40:16).",
    "Le jour de la Rencontre",
    "يوم التلاق",
    22,
@@ -3331,8 +3331,8 @@ self.transitionsLecture = {
    10
   ],
   "23": [
-   "Pour comprendre le danger de l’orgueil, le récit revient à Pharaon qui veut faire tuer Moussa.",
-   "لتجسيد خطر الاستكبار يذكر النص فرعون وموسى وعزم فرعون على قتل موسى.",
+   "Pour comprendre le danger de l’orgueil, le récit revient à Pharaon qui veut faire tuer Moussa (40:26).",
+   "لتجسيد خطر الاستكبار يذكر النص فرعون وموسى وعزم فرعون على قتل موسى (40:26).",
    "Moïse envoyé à Pharaon, Hâmân et Coré",
    "موسى إلى فرعون وهامان وقارون",
    27,
@@ -3341,8 +3341,8 @@ self.transitionsLecture = {
    23
   ],
   "28": [
-   "Un homme de son entourage rompt le silence. Même dans le doute, explique-t-il, tuer Moussa expose à rejeter une parole vraie.",
-   "ويقول رجل مؤمن من آل فرعون كاتم إيمانه: أتقتلون رجلًا أن يقول ربي الله؟ ويحاجّ قومه بالحكمة.",
+   "Un homme de son entourage rompt le silence. Même dans le doute, explique-t-il, tuer Moussa expose à rejeter une parole vraie (40:28).",
+   "ويقول رجل مؤمن من آل فرعون كاتم إيمانه: أتقتلون رجلًا أن يقول ربي الله (40:28)؟ ويحاجّ قومه بالحكمة (40:29–44).",
    "Le croyant de la famille de Pharaon",
    "مؤمن آل فرعون",
    46,
@@ -3351,8 +3351,8 @@ self.transitionsLecture = {
    29
   ],
   "47": [
-   "L’homme avait osé contredire les puissants. Ceux qui les ont suivis découvrent trop tard qu’ils ne peuvent alléger leur peine.",
-   "كان الرجل المؤمن يحذّر من اتباع السلطة في الباطل؛ وعند النار لا يغني المستكبرون عن أتباعهم شيئًا.",
+   "L’homme avait osé contredire les puissants (40:28–44). Ceux qui les ont suivis découvrent trop tard qu’ils ne peuvent alléger leur peine (40:47–48).",
+   "كان الرجل المؤمن يحذّر من اتباع السلطة في الباطل (40:28–44)؛ وعند النار لا يغني المستكبرون عن أتباعهم شيئًا (40:47–48).",
    "La dispute dans le Feu · Nous secourons Nos messagers",
    "التحاج في النار · إنا لننصر رسلنا",
    55,
@@ -3361,8 +3361,8 @@ self.transitionsLecture = {
    47
   ],
   "56": [
-   "À ces appels sans secours répond une invitation encore ouverte au lecteur. Allah invite à L’invoquer et promet de répondre.",
-   "في مقابل الدعاء الذي لا يغني عن أهل النار يأتي نداءٌ ما زال مفتوحًا: ادعوني أستجب لكم.",
+   "À ces appels sans secours répond une invitation encore ouverte au lecteur. Allah invite à L’invoquer et promet de répondre (40:60).",
+   "في مقابل الدعاء الذي لا يغني عن أهل النار يأتي نداءٌ ما زال مفتوحًا: ادعوني أستجب لكم (40:60).",
    "Appelez-Moi, Je vous répondrai",
    "ادعوني أستجب لكم",
    68,
@@ -3371,8 +3371,8 @@ self.transitionsLecture = {
    56
   ],
   "69": [
-   "La fin précise l’urgence. Attendre de voir le châtiment pour croire prive la décision de sa portée.",
-   "ويبيّن الختام أن الإيمان عند معاينة البأس لا ينفع صاحبه؛ فتظهر قيمة الاستجابة قبل ذلك.",
+   "La fin précise l’urgence. Attendre de voir le châtiment pour croire prive la décision de sa portée (40:84–85).",
+   "ويبيّن الختام أن الإيمان عند معاينة البأس لا ينفع صاحبه (40:84–85)؛ فتظهر قيمة الاستجابة قبل ذلك.",
    "Ceux qui discutent les versets",
    "الذين يجادلون في آيات الله",
    85,
