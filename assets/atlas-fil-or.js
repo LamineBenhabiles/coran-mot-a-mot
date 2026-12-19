@@ -15,6 +15,7 @@ function bilingual(parent,fr,aa,tag="p",cls=""){
  const p=create(tag,t(fr,aa),cls);p.lang=t("fr","ar");p.dir=t("ltr","rtl");parent.append(p);
  if(both){const a=create(tag,aa,cls+" fil-ar");a.lang="ar";a.dir="rtl";parent.append(a);}
 }
+let MAJ=null;window.addEventListener("pageshow",()=>MAJ&&MAJ());window.addEventListener("storage",e=>{if(e.key==="lus"&&MAJ)MAJ()});
 let loaded=null, active=false, family=null, serial=0, scrollEcho=0;
 const view=$("atlas-fil-view"), tab=$("atlas-fil-tab"), origin=$("atlas-echo-tab");
 if(!home){origin.textContent=t("Versets liés","الآيات المترابطة");tab.textContent=t("Fil d’or global","الخيط الناظم للقرآن");
@@ -30,9 +31,9 @@ function setUrl(n){
  const u=new URL(location.href);if(n===null)u.searchParams.delete("fil");else u.searchParams.set("fil",String(n));
  history.replaceState(history.state,"",u);
 }
-function read(list,label,b){
+function read(list,label,b,cle,apres){
  if(!list.length)return;
- CarteCadre.plein({items:list,query:home?"&atlas=1&fil-accueil=1":"&atlas=1",libelle:label,apres:()=>b.focus({preventScroll:true})});
+ CarteCadre.plein({items:list,cle,query:home?"&atlas=1&fil-accueil=1":"&atlas=1",libelle:label,apres:()=>{apres&&apres();b.focus({preventScroll:true})}});
 }
 // Phrase d’orientation de chaque parcours (angle choisi), sous la description.
 const ORIENT=[["Ce parcours commence par l’unicité d’Allah, puis passe à la création qui dépend de Lui et aux bienfaits qui appellent la gratitude.", "يبدأ هذا المسار بتوحيد الله، ثم ينتقل إلى الخلق المفتقر إليه، وإلى النعم التي تدعو إلى الشكر."], ["Ce parcours suit la guidance, de la demande du droit chemin à la descente de la révélation, jusqu’à ceux qui l’écoutent sincèrement.", "يتتبّع هذا المسار الهداية، من سؤال الصراط المستقيم إلى نزول الوحي، وصولًا إلى من يستمعون إليه بصدق."], ["Ce parcours rassemble les obstacles qui détournent de la vérité : l’orgueil, le refus des messagers, l’oreille fermée et l’illusion de la richesse.", "يجمع هذا المسار العوائق التي تصرف عن الحق: الكِبر، وردّ الرسل، وإغلاق السمع، ووهم الغنى."], ["Ce parcours traverse l’épreuve de la foi, les détresses des prophètes et leur secours, jusqu’à la consolation et l’espérance.", "يمرّ هذا المسار بابتلاء الإيمان وشدائد الأنبياء ونجاتهم، وصولًا إلى المواساة والرجاء."], ["Ce parcours va de la dignité de l’être humain à la purification de l’âme, au retour vers Allah et à la sincérité des actes.", "يمضي هذا المسار من كرامة الإنسان إلى تزكية النفس، والرجوع إلى الله، وصدق الأعمال."], ["Ce parcours fait de la foi une responsabilité envers les autres : parents, parole donnée, justice, et partage avec le pauvre.", "يجعل هذا المسار الإيمان مسؤولية تجاه الآخرين: الوالدين، والكلمة المعطاة، والعدل، ومواساة الفقير."], ["Ce parcours mène de la possibilité de la résurrection au Jour de la décision, où chaque acte, même infime, est pesé.", "يقود هذا المسار من إمكان البعث إلى يوم الفصل، حيث يُوزن كل عمل ولو كان مثقال ذرّة."]];
@@ -44,7 +45,7 @@ function titres(parent,fr,aa,tag="span",cls="fo-titres"){
  w.append(f,a);parent.append(w);return w;
 }
 function catalog(){
- family=null;setUrl(0);view.replaceChildren();
+ MAJ=null;family=null;setUrl(0);view.replaceChildren();
  document.documentElement.dataset.filVue="sommaire";
  const intro=create("p",t("Sept parcours pour relier les sourates entre elles, du plus simple au plus large.","سبعة مسارات تربط السور بعضها ببعض، من الأيسر إلى الأوسع."),"fo-intro");view.append(intro);
  const list=create("div",null,"fil-global-menu fo-sommaire");
@@ -60,7 +61,7 @@ function catalog(){
 }
 // Ligne de sourate de la page autonome : rang dans le parcours sur le fil, noms FR/AR, versets.
 function ligneSourate(s,j){
- const m=meta.get(s.n),a=create("a",null,"fo-sourate");a.href=m.page;
+ const m=meta.get(s.n),a=create("a",null,"fo-sourate");a.href=m.page;if(a.dataset)a.dataset.n=s.n;
  a.addEventListener("click",ev=>{ev.preventDefault();read(all(s),name(s.n),a)});
  const pt=create("span",String(j+1),"fo-point");pt.setAttribute("aria-hidden","true");
  const noms=create("span",null,"fo-noms");titres(noms,m.fr,m.ar);
@@ -116,7 +117,8 @@ function showFamily(i,focus=true){
  if(standalone){entete.append(create("small",t("Parcours "+(i+1)+" sur "+self.filOrGlobal.length,"المسار "+(i+1)+" من "+self.filOrGlobal.length),"fo-sur"));titres(entete,g.fr,g.ar,"h2","fo-titres fo-h");entete.append(create("p",t(g.desc[0],g.desc[1]),"fo-desc"));const o=ORIENT[i];if(o){const po=create("p",null,"fo-orient"),f=create("span",o[0],"frx"),a=create("span",o[1],"arx");f.lang="fr";a.lang="ar";a.dir="rtl";po.append(f,a);entete.append(po)}}
  else{bilingual(entete,g.fr,g.ar,"h2");bilingual(entete,g.desc[0],g.desc[1]);}
  view.append(entete);
- const start=button(null,()=>read(g.steps.flatMap(all),t(g.fr,g.ar),start),standalone?"fil-start fo-lire":"fil-start fil-read-link");
+ const cleP="fil-or-"+(i+1),majP=()=>{if(standalone&&self.ProgParcours&&start.querySelector){ProgParcours.bouton(start,g.steps.map(s=>s.n));ProgParcours.points(view)}};
+ const start=button(null,()=>{if(standalone&&self.ProgParcours&&start.dataset)ProgParcours.ouvrir(cleP,start,g.steps.map(s=>s.n));read(g.steps.flatMap(all),t(g.fr,g.ar),start,standalone?cleP:undefined,majP)},standalone?"fil-start fo-lire":"fil-start fil-read-link");
  if(standalone){const nbV=g.steps.reduce((n,s)=>n+meta.get(s.n).versets,0);
   const ic=create("span",null,"fo-lire-ic");ic.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
   const tx=create("span",null,"fo-lire-txt"),f=create("b","Lire le parcours","frx"),r=create("b","قراءة المسار","arx");r.lang="ar";r.dir="rtl";
@@ -159,6 +161,7 @@ function showFamily(i,focus=true){
  });view.append(list);
  }
 
+ majP();MAJ=majP;
  const suite=create("nav",null,"fil-suite");suite.setAttribute("aria-label",t("Passer d’un parcours à l’autre","التنقل بين المسارات"));
  [[i-1,"prec"],[i+1,"suiv"]].forEach(([k,cls])=>{
   const h=self.filOrGlobal[k];if(!h)return;
