@@ -1176,7 +1176,7 @@ self.transitionsLecture = {
  "12": {
   "1": [
    "La vision de Youssouf ouvre tout le récit (12:4). Ya‘qoub lui demande de ne pas la raconter à ses frères et lui annonce l’enseignement et les bienfaits d’Allah (12:5–6).",
-   "يسمع يعقوب رؤيا يوسف، فينصحه ألا يقصّها على إخوته، ويذكر ما يعلّمه الله من تأويل الأحاديث.",
+   "يسمع يعقوب رؤيا يوسف (12:4)، فينصحه ألا يقصّها على إخوته، ويذكر ما يعلّمه الله من تأويل الأحاديث (12:5–6).",
    "Le meilleur des récits · le rêve de Joseph",
    "أحسن القصص · رؤيا يوسف",
    6,
@@ -1185,8 +1185,8 @@ self.transitionsLecture = {
    1
   ],
   "7": [
-   "Les frères présentent à leur père une chemise tachée de faux sang. Ils veulent lui faire croire qu’un loup a dévoré Youssouf. Ya‘qoub ne se laisse pas convaincre.",
-   "يأتي الإخوة أباهم بقميص عليه دم كذب ليصدّق أن الذئب أكله، لكن يعقوب لا يقبل دعواهم.",
+   "Les frères présentent à leur père une chemise tachée de faux sang (12:18). Ils veulent lui faire croire qu’un loup a dévoré Youssouf (12:17). Ya‘qoub ne se laisse pas convaincre (12:18).",
+   "يأتي الإخوة أباهم بقميص عليه دم كذب (12:18) ليصدّق أن الذئب أكله (12:17)، لكن يعقوب لا يقبل دعواهم (12:18).",
    "Les frères de Joseph et le puits",
    "إخوة يوسف والجب",
    20,
@@ -1196,7 +1196,7 @@ self.transitionsLecture = {
   ],
   "21": [
    "Après le puits, Youssouf est recueilli en Égypte ; la sourate souligne qu’Allah mène Son dessein à bien (12:21). Une seconde chemise, déchirée par derrière, devient un indice en sa faveur (12:25–28).",
-   "في مصر يدلّ قميص آخر قُدّ من دبر على صدق يوسف في هذه الواقعة.",
+   "في مصر (12:21) يدلّ قميص آخر قُدّ من دبر على صدق يوسف في هذه الواقعة (12:25–28).",
    "Joseph dans la maison du ʿAzîz",
    "يوسف في بيت العزيز",
    35,
@@ -1205,8 +1205,8 @@ self.transitionsLecture = {
    21
   ],
   "36": [
-   "Malgré cet indice, il est emprisonné. Ses compagnons lui font confiance, ce qui lui permet de parler d’Allah avant d’expliquer leurs rêves.",
-   "ومع ظهور الآيات يدخل يوسف السجن، فيدعوه رفيقاه لتأويل رؤياهما، فيذكّرهما بتوحيد الله قبل التأويل.",
+   "Malgré cet indice, il est emprisonné (12:35–36). Ses compagnons lui font confiance, ce qui lui permet de parler d’Allah (12:37–40) avant d’expliquer leurs rêves (12:41).",
+   "ومع ظهور الآيات يدخل يوسف السجن (12:35–36)، فيدعوه رفيقاه لتأويل رؤياهما، فيذكّرهما بتوحيد الله (12:37–40) قبل التأويل (12:41).",
    "La prison et les deux compagnons",
    "السجن والصاحبان",
    42,
@@ -1215,8 +1215,8 @@ self.transitionsLecture = {
    36
   ],
   "43": [
-   "L’un des anciens détenus se souvient de lui. Youssouf traduit le rêve du roi en un plan pour traverser la famine.",
-   "يتذكر الناجي يوسف، فيحوّل تأويل رؤيا الملك إلى تدبير للسنوات العجاف.",
+   "L’un des anciens détenus se souvient de lui (12:45). Youssouf traduit le rêve du roi en un plan pour traverser la famine (12:47–49).",
+   "يتذكر الناجي يوسف (12:45)، فيحوّل تأويل رؤيا الملك إلى تدبير للسنوات العجاف (12:47–49).",
    "Le rêve du roi",
    "رؤيا الملك",
    57,
@@ -1225,8 +1225,8 @@ self.transitionsLecture = {
    43
   ],
   "58": [
-   "La famine fait venir ses frères. Ils dépendent maintenant de celui qu’ils avaient abandonné, sans le reconnaître.",
-   "تأتي سنوات الحاجة بإخوة يوسف إليه؛ فيحتاجون إلى من ألقوه في الجب ولا يعرفونه.",
+   "La famine fait venir ses frères. Ils dépendent maintenant de celui qu’ils avaient abandonné, sans le reconnaître (12:58).",
+   "تأتي سنوات الحاجة بإخوة يوسف إليه؛ فيحتاجون إلى من ألقوه في الجب ولا يعرفونه (12:58).",
    "Les frères viennent en Égypte · Benjamin",
    "الإخوة في مصر · بنيامين",
    82,
@@ -1235,8 +1235,8 @@ self.transitionsLecture = {
    58
   ],
   "83": [
-   "La disparition du second fils ravive le premier chagrin. Ya‘qoub garde espoir et Youssouf choisit de pardonner.",
-   "يعيد غياب الابن الثاني حزن يعقوب القديم لكنه لا ييأس من روح الله، ثم يكشف يوسف عن نفسه ويعفو.",
+   "La disparition du second fils ravive le premier chagrin (12:83–84). Ya‘qoub garde espoir (12:86–87) et Youssouf choisit de pardonner (12:90–92).",
+   "يعيد غياب الابن الثاني حزن يعقوب القديم (12:83–84) لكنه لا ييأس من روح الله (12:86–87)، ثم يكشف يوسف عن نفسه ويعفو (12:90–92).",
    "La tristesse de Jacob · « Je suis Joseph »",
    "حزن يعقوب · «أنا يوسف»",
    98,
@@ -1245,8 +1245,8 @@ self.transitionsLecture = {
    83
   ],
   "99": [
-   "Les onze étoiles, le soleil et la lune prennent sens quand sa famille réunie s’incline devant lui.",
-   "تتضح رؤيا الكواكب والشمس والقمر حين تجتمع الأسرة ويقرّ يوسف بنعمة ربه ولطفه.",
+   "Les onze étoiles, le soleil et la lune (12:4) prennent sens quand sa famille réunie s’incline devant lui (12:99–100).",
+   "تتضح رؤيا الكواكب والشمس والقمر (12:4) حين تجتمع الأسرة ويقرّ يوسف بنعمة ربه ولطفه (12:100–101).",
    "Les parents en Égypte · le rêve réalisé",
    "الأبوان في مصر · تأويل الرؤيا",
    101,
@@ -1267,8 +1267,8 @@ self.transitionsLecture = {
  },
  "13": {
   "1": [
-   "Comme l’eau utile qui demeure après la disparition de l’écume, la vérité se reconnaît à ce qui reste et porte du fruit. Une même pluie nourrit des fruits différents. De même, les hommes ne répondent pas tous de la même façon au rappel.",
-   "كماء السيل النافع الذي يبقى بعد ذهاب الزبد، يظهر الحق في ما ينفع ويثبت. تُسقى قطع الأرض المتجاورة بماء واحد وتختلف ثمارها، كما يختلف الناس في تلقّي آيات الله.",
+   "Comme l’eau utile qui demeure après la disparition de l’écume, la vérité se reconnaît à ce qui reste et porte du fruit (13:17). Une même pluie nourrit des fruits différents (13:4). De même, les hommes ne répondent pas tous de la même façon au rappel.",
+   "كماء السيل النافع الذي يبقى بعد ذهاب الزبد، يظهر الحق في ما ينفع ويثبت (13:17). تُسقى قطع الأرض المتجاورة بماء واحد وتختلف ثمارها (13:4)، كما يختلف الناس في تلقّي آيات الله.",
    "Le ciel élevé, la terre étendue",
    "السماء المرفوعة والأرض الممدودة",
    4,
@@ -1277,8 +1277,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "L’écume occupe la surface du torrent, puis disparaît. L’eau qui profite aux gens reste, comme la vérité face au faux.",
-   "يعلو الزبد سطح السيل ثم يذهب، ويبقى ما ينفع الناس؛ وهذا مثل الحق والباطل.",
+   "L’écume occupe la surface du torrent, puis disparaît. L’eau qui profite aux gens reste, comme la vérité face au faux (13:17).",
+   "يعلو الزبد سطح السيل ثم يذهب، ويبقى ما ينفع الناس؛ وهذا مثل الحق والباطل (13:17).",
    "Le tonnerre Le glorifie · l'écume et l'eau",
    "ويسبح الرعد بحمده · الزبد والماء",
    18,
@@ -1287,8 +1287,8 @@ self.transitionsLecture = {
    5
   ],
   "19": [
-   "Ce qui reste se voit dans les liens entretenus, les promesses tenues et le mal repoussé par le bien.",
-   "ويظهر أثر الحق الباقي في الوفاء بالعهد وصلة ما أمر الله به أن يوصل ودفع السيئة بالحسنة.",
+   "Ce qui reste se voit dans les liens entretenus, les promesses tenues (13:20–21) et le mal repoussé par le bien (13:22).",
+   "ويظهر أثر الحق الباقي في الوفاء بالعهد وصلة ما أمر الله به أن يوصل (13:20–21) ودفع السيئة بالحسنة (13:22).",
    "Ceux qui remplissent leur engagement · les cœurs s'apaisent",
    "الذين يوفون بالعهد · تطمئن القلوب",
    29,
@@ -1297,8 +1297,8 @@ self.transitionsLecture = {
    19
   ],
   "30": [
-   "À ceux qui réclament encore un miracle, la fin rappelle que le Messager transmet et qu’Allah juge de la réponse.",
-   "أمام طلب المزيد من الآيات يردّ الختام أمر البلاغ إلى الرسول والحساب إلى الله.",
+   "À ceux qui réclament encore un miracle (13:27, 31), la fin rappelle que le Messager transmet (13:40) et qu’Allah juge de la réponse (13:41).",
+   "أمام طلب المزيد من الآيات (13:27، 31) يردّ الختام أمر البلاغ إلى الرسول (13:40) والحساب إلى الله (13:41).",
    "Si un Coran pouvait… · Allah efface ou confirme",
    "ولو أن قرآنا… · يمحو الله ما يشاء ويثبت",
    43,
@@ -1309,8 +1309,8 @@ self.transitionsLecture = {
  },
  "14": {
   "1": [
-   "La gratitude donne des racines à la foi et la fait fructifier jusque dans la vie de ceux qui viennent après nous. La lumière représente une direction devenue visible pour qui ne savait plus où aller.",
-   "تصل السورة بين نور الوحي وشكر النعمة وثبات الكلمة الطيبة التي تؤتي ثمرها. يُنزَل الكتاب ليُخرج الناس من الظلمات إلى النور بإذن ربهم.",
+   "La gratitude (14:7) donne des racines à la foi et la fait fructifier jusque dans la vie de ceux qui viennent après nous (14:24–25). La lumière représente une direction devenue visible pour qui ne savait plus où aller (14:1).",
+   "تصل السورة بين نور الوحي وشكر النعمة (14:7) وثبات الكلمة الطيبة التي تؤتي ثمرها (14:24–25). يُنزَل الكتاب ليُخرج الناس من الظلمات إلى النور بإذن ربهم (14:1).",
    "Des ténèbres vers la lumière",
    "من الظلمات إلى النور",
    4,
@@ -1319,8 +1319,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "Moussa rend cette image concrète en rappelant le passage de l’oppression à la liberté.",
-   "ويأخذ هذا الخروج صورة واقعية في تذكير موسى قومه بنجاتهم من آل فرعون.",
+   "Moussa rend cette image concrète en rappelant le passage de l’oppression à la liberté (14:6).",
+   "ويأخذ هذا الخروج صورة واقعية في تذكير موسى قومه بنجاتهم من آل فرعون (14:6).",
    "Moïse : « Si vous êtes reconnaissants »",
    "موسى: «لئن شكرتم»",
    8,
@@ -1329,8 +1329,8 @@ self.transitionsLecture = {
    5
   ],
   "9": [
-   "Certains refusent pourtant qu’un homme comme eux les guide. Les messagers répondent qu’ils dépendent eux aussi d’Allah.",
-   "ومع ذلك يعترض أقوام على أن يكون الرسل بشرًا مثلهم؛ ويذكر الرسل أن توفيقهم من الله وعليه توكلهم.",
+   "Certains refusent pourtant qu’un homme comme eux les guide (14:10). Les messagers répondent qu’ils dépendent eux aussi d’Allah (14:11–12).",
+   "ومع ذلك يعترض أقوام على أن يكون الرسل بشرًا مثلهم (14:10)؛ ويذكر الرسل أن توفيقهم من الله وعليه توكلهم (14:11–12).",
    "Les messagers et leurs peuples",
    "الرسل وأقوامهم",
    21,
@@ -1339,8 +1339,8 @@ self.transitionsLecture = {
    11
   ],
   "22": [
-   "Au Jugement, Satan reconnaît avoir seulement invité. Ceux qui l’ont suivi découvrent la part de leur propre décision.",
-   "وفي الحساب يتبرأ الشيطان من وعده ويقرّ بأنه دعا الناس فاستجابوا؛ فتظهر مسؤولية اختيارهم.",
+   "Au Jugement, Satan reconnaît avoir seulement invité (14:22). Ceux qui l’ont suivi découvrent la part de leur propre décision.",
+   "وفي الحساب يتبرأ الشيطان من وعده ويقرّ بأنه دعا الناس فاستجابوا (14:22)؛ فتظهر مسؤولية اختيارهم.",
    "La parole du Diable et la réponse des serviteurs",
    "خطاب الشيطان وجزاء المؤمنين",
    23,
@@ -1349,8 +1349,8 @@ self.transitionsLecture = {
    23
   ],
   "24": [
-   "À l’invitation trompeuse s’oppose la parole vraie. Comme un arbre bien enraciné, elle produit régulièrement des actes utiles.",
-   "وتقابل وعدَه الكاذبَ الكلمةُ الطيبة التي يشبّهها النص بشجرة ثابتة الأصل تؤتي أكلها.",
+   "À l’invitation trompeuse s’oppose la parole vraie. Comme un arbre bien enraciné, elle produit régulièrement des actes utiles (14:24–25).",
+   "وتقابل وعدَه الكاذبَ الكلمةُ الطيبة التي يشبّهها النص بشجرة ثابتة الأصل تؤتي أكلها (14:24–25).",
    "La bonne parole, l'arbre bon",
    "الكلمة الطيبة والشجرة الطيبة",
    34,
@@ -1359,8 +1359,8 @@ self.transitionsLecture = {
    24
   ],
   "35": [
-   "Dans une vallée sans culture, Ibrahim demande des fruits pour sa famille et surtout des descendants fidèles à la prière.",
-   "في واد غير ذي زرع يسأل إبراهيم ربه الثمرات والرزق وإقامة الصلاة في ذريته.",
+   "Dans une vallée sans culture, Ibrahim demande des fruits pour sa famille (14:37) et surtout des descendants fidèles à la prière (14:40).",
+   "في واد غير ذي زرع يسأل إبراهيم ربه الثمرات والرزق (14:37) وإقامة الصلاة في ذريته (14:40).",
    "Les invocations d'Abraham",
    "دعوات إبراهيم",
    41,
@@ -1369,8 +1369,8 @@ self.transitionsLecture = {
    35
   ],
   "42": [
-   "La demande de pardon d’Ibrahim prépare la scène du Jugement. Le délai accordé aux injustes ne signifie pas que leurs actes sont oubliés.",
-   "ويصل دعاء إبراهيم بالمغفرة إلى يوم الحساب الذي تصفه الخاتمة؛ فتأخير الظالمين ليس غفلة عن أعمالهم.",
+   "La demande de pardon d’Ibrahim (14:41) prépare la scène du Jugement (14:48–51). Le délai accordé aux injustes ne signifie pas que leurs actes sont oubliés (14:42).",
+   "ويصل دعاء إبراهيم بالمغفرة (14:41) إلى يوم الحساب الذي تصفه الخاتمة (14:48–51)؛ فتأخير الظالمين ليس غفلة عن أعمالهم (14:42).",
    "Le jour où la terre sera changée",
    "يوم تبدل الأرض",
    52,
@@ -1403,8 +1403,8 @@ self.transitionsLecture = {
   "26": [
    "Après les ressources offertes à l’homme vient son origine. Iblis réduit l’homme créé d’argile à sa matière et refuse l’ordre d’Allah (15:33).",
    "من الأرزاق في الأرض ينتقل الحديث إلى أصل الإنسان؛ ويختزل إبليس البشر المخلوق من صلصال في مادته فيرفض السجود (15:33).",
-   "Adam et Iblîs",
-   "آدم وإبليس",
+   "L'homme créé d'argile et Iblîs",
+   "خلق البشر من صلصال وإبليس",
    44,
    3,
    8,
@@ -3227,10 +3227,10 @@ self.transitionsLecture = {
    65
   ],
   "71": [
-   "Iblis se croit supérieur parce qu’il est de feu. Contrairement aux prophètes, il invoque son origine pour justifier sa faute.",
-   "خلافًا للمنيبين يزعم إبليس أنه خير من آدم بسبب أصل خلقه، فيصرّ على رفض الأمر.",
-   "Adam et Iblîs",
-   "آدم وإبليس",
+   "Iblis se croit supérieur parce qu’il est de feu (38:76). Contrairement aux prophètes, il invoque son origine pour justifier sa faute (38:75–76).",
+   "خلافًا للمنيبين يزعم إبليس أنه خير من البشر المخلوق من طين بسبب أصل خلقه (38:76)، فيصرّ على رفض الأمر (38:74–75).",
+   "L'homme créé d'argile et Iblîs",
+   "خلق البشر من طين وإبليس",
    88,
    7,
    7,
@@ -3601,8 +3601,8 @@ self.transitionsLecture = {
   "17": [
    "Une autre nuit, le noble Messager part avec les serviteurs d’Allah (44:17, 23). Les poursuivants laissent derrière eux jardins et richesses.",
    "وفي ليلة أخرى يسري الرسول الكريم بعباد الله (44:17، 23)، ويترك المطاردون جناتهم وعيونهم ومقامهم.",
-   "Moïse et Pharaon",
-   "موسى وفرعون",
+   "Le noble Messager et Pharaon",
+   "الرسول الكريم وفرعون",
    33,
    2,
    5,
@@ -6137,8 +6137,8 @@ self.etapesTransitions = {
   [
    121,
    175,
-   "Badr et Ouhoud",
-   "بدر وأُحد"
+   "Badr et l’épreuve",
+   "بدر والابتلاء"
   ],
   [
    176,
@@ -6273,8 +6273,8 @@ self.etapesTransitions = {
   [
    1,
    19,
-   "Le butin de Badr",
-   "أنفال بدر"
+   "Le butin et l’appel au secours",
+   "الأنفال والاستغاثة"
   ],
   [
    20,
@@ -8324,8 +8324,8 @@ self.axeTransitions = {
   "كيف نستجيب لهداية الله؟"
  ],
  "3": [
-  "De la guidance du Livre à la prière finale, la confiance en Allah et la fermeté du cœur traversent les récits de Zakariya, d’Issa et les épreuves d’Ouhoud.",
-  "الثبات على هدى الله والثقة به يجمعان بين دعاء زكريا ودروس أُحد ودعاء ختام السورة."
+  "De la guidance du Livre à la prière finale, la confiance en Allah et la fermeté du cœur traversent les récits de Zakariya, d’Issa et l’épreuve du jour où les deux troupes se rencontrèrent.",
+  "الثبات على هدى الله والثقة به يجمعان بين دعاء زكريا ودروس يوم التقى الجمعان ودعاء ختام السورة."
  ],
  "4": [
   "De l’origine commune des humains au dernier verset sur l’héritage, la justice envers les personnes vulnérables et la fidélité à Allah se traduisent en droits concrets.",
@@ -8344,8 +8344,8 @@ self.axeTransitions = {
   "من قصة آدم إلى أنباء القرى تتكرر مسألة الاستجابة لتذكير الله والرجوع عند الخطأ."
  ],
  "8": [
-  "À Badr, le partage du butin oblige les croyants à reconnaître d’où vient la victoire et à préserver leurs liens.",
-  "يُذكّر توزيع أنفال بدر المؤمنين بمصدر النصر وضرورة حفظ روابطهم."
+  "Après la rencontre des deux troupes, le partage du butin oblige les croyants à reconnaître d’où vient la victoire et à préserver leurs liens.",
+  "يُذكّر توزيع الأنفال بعد التقاء الجمعين المؤمنين بمصدر النصر وضرورة حفظ روابطهم."
  ],
  "9": [
   "Quand la sécurité, le confort ou le prestige sont en jeu, les actes révèlent la sincérité des engagements et le repentir reste possible.",
