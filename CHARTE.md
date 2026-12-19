@@ -271,7 +271,7 @@ Consigner les contrôles réellement réalisés, leurs résultats et les limites
 
 ### Parcours pédagogique de l’accueil
 
-Sous la reprise, une surface unique bilingue présente quatre accès : Al-Fâtiha (sens), Fil d’or global (direction), Comprendre (cohérence, choix de sourate puis lecteur d’étude existant), Lire mot à mot (précision, catalogue Sourates). Conserver les cinq univers, les filtres et le suivi existants.
+Sous la reprise, une surface unique bilingue présente trois accès : Al-Fâtiha (sens), Fil d’or global (direction), Comprendre (cohérence, choix de sourate puis lecteur d’étude existant). L’entrée « Lire mot à mot » est retirée (Lamine, 2026-12-19) : le catalogue Sourates juste en dessous y suffit. Français et arabe sur deux lignes, jamais collés. Conserver les cinq univers, les filtres et le suivi existants.
 
 Le menu du catalogue ne contient que Sourates et Catégories. Le Fil d’or global reste accessible depuis le parcours pédagogique ; le filtre Ḥizb est retiré du menu, sans supprimer les données de repérage.
 
@@ -314,3 +314,5 @@ Fil d’or : titres sans encadré, suppression du volet « Ce que disent les ver
 Sommaire Fil d’or : liste éditoriale numérotée 01–07, séparateurs fins, introduction condensée, français à gauche et arabe à droite, compteur réel avec icône de livre. Aucun changement des détails ni des données.
 
 Sommaire Al-Fâtiha harmonisé avec le Fil d’or : introduction condensée, numéros 01–07, traduction française à gauche et verset arabe à droite, compteur unique à droite, séparateurs fins. Les versets arabes restent visibles en mode français. Les détails restent inchangés.
+
+Fil d’or autonome, refonte (Lamine, 2026-12-19) : sommaire compact (numéro 01–07 doré, titre français à gauche et arabe à droite sur une même ligne, une description dans la langue choisie, nombre de sourates et chevron). Page d’un parcours : bouton « ‹ Les 7 parcours », surtitre « Parcours n sur 7 », titre bilingue, description, lecture intégrale entre deux filets avec le nombre de sourates ; les sourates sont reliées par un fil doré vertical avec leur rang dans le parcours (pastille ronde), nom français et arabe, numéro et nombre de versets. Lecture conjointe : intertitre bilingue cliquable « Lire ensemble » et accolade fine à gauche des sourates du groupe. Parcours voisins en deux liens texte. Pas de cartes dorées ni de texte entre les sourates.
