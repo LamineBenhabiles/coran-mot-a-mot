@@ -298,3 +298,5 @@ Ordre de lecture proposé, distinct de l’ordre canonique ; classement des 114 
 - 7B.1 : Refus d’écouter → pression morale → démenti des signes → arrogance du pouvoir → hypocrisie → conséquence du rejet.
 - 7B.2 : Imitation héritée → passions → ingratitude → rivalité → accumulation et médisance → défaillance concrète de la solidarité et du culte.
 Validation exégétique approfondie distincte de cette proposition éditoriale.
+
+Les douze listes Al-Fâtiha sont ponctuées de repères pédagogiques bilingues discrets, sans cartes, numérotation ni clic supplémentaire. Les repères décrivent des angles de lecture proposés, non des catégories exégétiques exclusives.
