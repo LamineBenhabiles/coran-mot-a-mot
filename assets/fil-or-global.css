@@ -81,3 +81,70 @@ html[data-langue=ar] #atlas-fil .fil-point{font:17px/1.7 Amiri,serif}
 #atlas-fil #atlas-fil-view .fil-read-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 12px;padding:4px 0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--red);font-size:13px;font-weight:400}
 #atlas-fil .fil-read-label{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px}
 #atlas-fil .fil-read-label [lang=ar]{font:17px/1.4 Amiri,serif}
+
+/* Page autonome fil-or.html, refonte du 2026-12-19 : sommaire compact et parcours en « fil » (sans cartes dorées). */
+#fil-standalone .fo-titres{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;direction:ltr;min-width:0}
+#fil-standalone .fo-titres .fo-fr{text-align:left;min-width:0}
+#fil-standalone .fo-titres .fo-ar{margin-left:auto;text-align:right;font-family:Amiri,serif}
+#fil-standalone .fo-intro{margin:0 0 6px;color:var(--mut);font-size:14px;line-height:1.5}
+html[data-langue=ar] #fil-standalone .fo-intro,html[data-langue=ar] #fil-standalone .fo-desc{font:17px/1.6 Amiri,serif}
+#fil-standalone .fo-sommaire{display:block;max-width:680px;margin:0 auto}
+#atlas-fil #atlas-fil-view .fo-sommaire .fo-entree{display:grid;grid-template-columns:30px minmax(0,1fr) auto 14px;align-items:center;gap:10px;width:100%;min-height:64px;padding:14px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left;direction:ltr}
+#atlas-fil #atlas-fil-view .fo-sommaire .fo-entree:last-child{border-bottom:0}
+#atlas-fil #atlas-fil-view .fo-sommaire .fo-entree:active{background:var(--card)}
+#fil-standalone .fo-num{align-self:start;padding-top:4px;color:var(--or,var(--red));font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#fil-standalone .fo-txt{display:grid;gap:3px;min-width:0}
+#fil-standalone .fo-entree .fo-fr{font-size:17px;font-weight:600;line-height:1.3}
+#fil-standalone .fo-entree .fo-ar{font-size:20px;line-height:1.35;color:var(--red)}
+#fil-standalone .fo-desc{color:var(--mut);font-size:13px;line-height:1.45}
+#fil-standalone .fo-compte{display:grid;justify-items:center;line-height:1.1;color:var(--mut);min-width:44px}
+#fil-standalone .fo-compte b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+#fil-standalone .fo-compte small{font-size:11px}
+#fil-standalone .fo-chev{color:var(--mut);font-size:22px;line-height:1}
+
+/* Détail d’un parcours. */
+html[data-fil-vue=parcours] #fil-standalone>.ui-title{display:none}
+#fil-standalone .fo-barre{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+#atlas-fil #atlas-fil-view .fo-barre .fil-back{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;margin:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--red);font-size:14px}
+#fil-standalone .fo-pos{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+#atlas-fil #atlas-fil-view .fo-tete{display:block;padding:10px 0 2px;margin:0;border:0;background:none;text-align:left}
+#fil-standalone .fo-sur{display:block;color:var(--or,var(--red));font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+html[data-langue=ar] #fil-standalone .fo-sur{text-align:right;letter-spacing:0;font-size:14px}
+#atlas-fil #atlas-fil-view .fo-tete h2.fo-h{margin:4px 0 6px;font-size:24px;line-height:1.25}
+#fil-standalone .fo-h .fo-ar{font-size:28px;font-weight:400;color:var(--red)}
+#fil-standalone .fo-tete .fo-desc{margin:0;font-size:14px}
+#atlas-fil #atlas-fil-view .fil-read-link{justify-content:flex-start;gap:10px;margin:8px 0 14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+#fil-standalone .fil-read-link .fo-nb{margin-inline-start:auto;color:var(--mut);font-size:12px}
+#fil-standalone .fil-read-label{justify-content:flex-start}
+html[data-langue=ar] #atlas-fil #atlas-fil-view .fil-read-link{direction:rtl}
+
+/* Le fil : une ligne dorée relie les sourates du parcours, dans l’ordre. */
+#fil-standalone .fo-fil,#fil-standalone .fo-membres{list-style:none;margin:0;padding:0}
+#fil-standalone .fo-fil{position:relative;margin:0 0 14px}
+#fil-standalone .fo-fil::before{content:"";position:absolute;top:24px;bottom:24px;left:15px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--or,#c9a24a) 60%,transparent)}
+#fil-standalone .fo-fil .fil-step{margin:0}
+#fil-standalone .fo-sourate{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) 14px;align-items:center;gap:12px;min-height:60px;padding:8px 2px;color:var(--ink);text-decoration:none;direction:ltr;border-radius:12px}
+#fil-standalone .fo-sourate:active{background:var(--card)}
+#fil-standalone .fo-point{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--or,#c9a24a);color:var(--ink);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;position:relative;z-index:1}
+#fil-standalone .fo-noms{display:grid;gap:1px;min-width:0}
+#fil-standalone .fo-sourate .fo-fr{font-size:16px;font-weight:600}
+#fil-standalone .fo-sourate .fo-ar{font-size:22px;line-height:1.3}
+#fil-standalone .fo-info{color:var(--mut);font-size:12px}
+html[data-langue=ar] #fil-standalone .fo-info{text-align:right;font-size:13px}
+
+/* Lecture conjointe : intertitre cliquable et accolade fine qui réunit les sourates du groupe. */
+#fil-standalone .fo-groupe{margin:6px 0 6px 44px;padding:0 0 0 0}
+#atlas-fil #atlas-fil-view .fo-groupe-tete{display:grid;gap:2px;width:100%;min-height:44px;margin:4px 0 0;padding:8px 10px 6px;border:0;border-radius:10px 10px 0 0;background:color-mix(in srgb,var(--or,#c9a24a) 10%,transparent);color:var(--ink);text-align:left;direction:ltr;font-size:13px}
+#fil-standalone .fo-groupe-tete .fo-fr{font-weight:600}
+#fil-standalone .fo-groupe-tete .fo-ar{font-size:17px}
+#fil-standalone .fo-ensemble{display:flex;align-items:center;gap:6px;color:var(--red);font-size:12px}
+#fil-standalone .fo-ensemble svg{width:15px;height:15px}
+#fil-standalone .fo-membres{border-left:2px solid color-mix(in srgb,var(--or,#c9a24a) 45%,transparent);border-radius:0 0 0 10px;margin-left:0}
+#fil-standalone .fo-groupe .fo-sourate{margin-left:-44px}
+
+/* Parcours voisins : deux liens texte, sans encadré. */
+#atlas-fil #atlas-fil-view .fil-suite{gap:0;margin:4px 0 12px;border-top:1px solid var(--line)}
+#atlas-fil #atlas-fil-view .fil-suite .fil-voisin{background:none;border:0;border-radius:0;padding:12px 2px;min-height:60px}
+#atlas-fil #atlas-fil-view .fil-suite .fil-voisin.suiv{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+#fil-standalone .fo-barre{padding-right:56px}
+html[data-langue=ar] #fil-standalone .fo-intro,html[data-langue=ar] #fil-standalone .fo-desc{direction:rtl;text-align:right}
