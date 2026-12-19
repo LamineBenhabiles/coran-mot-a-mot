@@ -92,3 +92,10 @@ self.CONNECTEURS = (()=>{
   const infos=Object.fromEntries(familles.flatMap(g=>g.words.map(w=>[w.id.split(":")[1],{...w,famille:g.id,nom:g.fr,nomAr:g.ar,role:w.fr.split(" — ")[1]}])));
   return {familles,identifier(w,s,v,i){return infos[classer(w,s,v,i)]||null},prefixe(w,s,v,i){const p=prefixes[s+":"+v+":"+i];return p&&w?.a===p[1]&&w?.t===p[2]?infos[p[0]]:null}};
 })();
+
+// Pas de cadre de focus (« carrés bleus ») sur le site : demande de Lamine, 2026-12-19.
+(function(){
+  var s=document.createElement("style");s.id="sans-focus";
+  s.textContent="*:focus,*:focus-visible{outline:none!important;box-shadow:none}*{-webkit-tap-highlight-color:transparent}";
+  (document.head||document.documentElement).appendChild(s);
+})();
