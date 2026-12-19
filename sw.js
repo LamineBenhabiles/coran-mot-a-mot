@@ -1,6 +1,6 @@
 // Permet au site de marcher sans internet une fois ouvert une première fois.
 // Changer ce numéro à chaque mise à jour du site.
-const VERSION = "parcours-editoriaux-2026-12-19";
+const VERSION = "spotify-personnel-2026-12-19";
 importScripts("sourates.js?v=" + VERSION);
 const CACHE = "mot-a-mot-" + VERSION;
 const FILES = [
@@ -37,6 +37,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  // OAuth Spotify : jamais de stockage du callback ni de page de secours hors ligne.
+  if (url.pathname.endsWith("/spotify.html")) return;
   const fixe = /\/assets\/(fonts|icons)\//.test(url.pathname);
   const enLigne = () => fetch(e.request, { cache: "no-cache" }).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
