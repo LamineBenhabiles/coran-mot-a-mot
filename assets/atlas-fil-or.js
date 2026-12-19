@@ -116,10 +116,15 @@ function showFamily(i,focus=true){
  if(standalone){entete.append(create("small",t("Parcours "+(i+1)+" sur "+self.filOrGlobal.length,"المسار "+(i+1)+" من "+self.filOrGlobal.length),"fo-sur"));titres(entete,g.fr,g.ar,"h2","fo-titres fo-h");entete.append(create("p",t(g.desc[0],g.desc[1]),"fo-desc"));const o=ORIENT[i];if(o){const po=create("p",null,"fo-orient"),f=create("span",o[0],"frx"),a=create("span",o[1],"arx");f.lang="fr";a.lang="ar";a.dir="rtl";po.append(f,a);entete.append(po)}}
  else{bilingual(entete,g.fr,g.ar,"h2");bilingual(entete,g.desc[0],g.desc[1]);}
  view.append(entete);
- const start=button(null,()=>read(g.steps.flatMap(all),t(g.fr,g.ar),start),"fil-start fil-read-link");
+ const start=button(null,()=>read(g.steps.flatMap(all),t(g.fr,g.ar),start),standalone?"fil-start fo-lire":"fil-start fil-read-link");
+ if(standalone){const nbV=g.steps.reduce((n,s)=>n+meta.get(s.n).versets,0);
+  const ic=create("span",null,"fo-lire-ic");ic.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
+  const tx=create("span",null,"fo-lire-txt"),f=create("b","Lire le parcours","frx"),r=create("b","قراءة المسار","arx");r.lang="ar";r.dir="rtl";
+  tx.append(f,r,create("small",g.steps.length+t(" sourates"," سورة")+" · "+nbV+t(" versets"," آية")));
+  const fl=create("span","→","fo-lire-fl");fl.setAttribute("aria-hidden","true");start.append(ic,tx,fl);
+ }else{
  start.innerHTML=BOOK;
- const label=create("span",null,"fil-read-label");bilingual(label,"Lire tout le parcours","قراءة المسار كاملًا","span");start.append(label);
- if(standalone)start.append(create("small",g.steps.length+t(" sourates"," سورة"),"fo-nb"));
+ const label=create("span",null,"fil-read-label");bilingual(label,"Lire tout le parcours","قراءة المسار كاملًا","span");start.append(label);}
  view.append(start);
  const related=together(g);
  if(standalone)view.append(detailAutonome(g,i,related));else{

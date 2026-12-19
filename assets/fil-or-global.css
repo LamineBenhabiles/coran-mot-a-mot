@@ -228,3 +228,18 @@ html[data-langue=fr] :is(#fil-standalone,#fatiha-page) .fo-orient .arx,html[data
 html[data-langue=ar] :is(#fil-standalone,#fatiha-page) .fo-orient{border-left:0;border-right:3px solid var(--or,#c9a24a);border-radius:10px 0 0 10px}
 html[data-langue=ar] :is(#fil-standalone,#fatiha-page) .fo-orient .arx{margin-top:0}
 :is(#fil-standalone,#fatiha-page) .fo-sourate{padding-right:10px}
+/* Bouton « Lire le parcours » commun (Al-Fâtiha et Fil d’or) */
+#atlas-fil #atlas-fil-view .fo-lire{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin:14px 0 20px;padding:12px 18px 12px 12px;border:0;border-radius:20px;background:var(--red);color:var(--bg);text-align:start;direction:ltr;font:inherit;cursor:pointer;touch-action:manipulation;box-shadow:0 8px 22px -10px color-mix(in srgb,var(--red) 70%,transparent);transition:transform .12s,filter .12s}
+#atlas-fil #atlas-fil-view .fo-lire:active{transform:scale(.985);filter:brightness(1.08)}
+#atlas-fil .fo-lire-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--bg) 20%,transparent)}
+#atlas-fil .fo-lire-ic svg{margin-left:2px}
+#atlas-fil .fo-lire-txt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;flex:1;min-width:0}
+#atlas-fil .fo-lire-txt .frx{font:600 17px/1.3 Literata,Georgia,serif}
+#atlas-fil .fo-lire-txt :is(.arx,.frx){color:inherit!important}
+#atlas-fil .fo-lire-txt .arx{font:700 19px/1.3 Amiri,serif;margin:0}
+#atlas-fil .fo-lire-txt small{flex-basis:100%;margin-top:2px;font-size:12.5px;opacity:.8;font-variant-numeric:tabular-nums}
+#atlas-fil .fo-lire-fl{flex:none;font-size:22px;line-height:1;opacity:.9}
+html[data-langue=fr] #atlas-fil .fo-lire-txt .arx,html[data-langue=ar] #atlas-fil .fo-lire-txt .frx{display:none}
+html[data-langue=ar] #atlas-fil #atlas-fil-view .fo-lire{direction:rtl;padding:12px 12px 12px 18px}
+html[data-langue=ar] #atlas-fil .fo-lire-fl{transform:scaleX(-1)}
+html[data-langue=ar] #atlas-fil .fo-lire-ic svg{margin:0 2px 0 0}
