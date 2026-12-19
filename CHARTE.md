@@ -276,3 +276,5 @@ Sous la reprise, une surface unique bilingue présente quatre accès : Al-Fâtih
 Le menu du catalogue ne contient que Sourates et Catégories. Le Fil d’or global reste accessible depuis le parcours pédagogique ; le filtre Ḥizb est retiré du menu, sans supprimer les données de repérage.
 
 Al-Fâtiha : accueil sous forme de lecture interactive sans bordures ni flèches répétées, versets centrés et repères numérotés discrets, compteurs secondaires, lien de lecture simple. Les vues de détail conservent les cellules de sourates et les sous-groupes existants.
+
+Détail Al-Fâtiha : liste légère de sourates directement cliquables, sans cartes dorées ni métadonnées répétées. Sous-groupes affichés en intertitres sur la même page ; pas de sous-dossiers supplémentaires. Les anciens fragments de sous-groupes restent compatibles avec la vue du verset.
