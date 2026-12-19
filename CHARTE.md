@@ -325,3 +325,4 @@ Ordre de lecture proposé, distinct de l’ordre canonique ; classement des 114 
 Validation exégétique approfondie distincte de cette proposition éditoriale.
 
 Les douze listes Al-Fâtiha sont ponctuées de repères pédagogiques bilingues discrets. Les repères décrivent des angles de lecture proposés, non des catégories exégétiques exclusives.
+- Lecture en cartes d'un parcours (query « compter=1 ») : les versets lus comptent (extras.js ne neutralise plus lecture.vu) ; ailleurs (Thèmes…), une carte regardée ne compte toujours pas.

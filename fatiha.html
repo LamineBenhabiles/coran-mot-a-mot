@@ -40,7 +40,7 @@ const pourquoiHTML=n=>{const st=ETAPES.get(n);if(!st)return"";const m=meta.get(n
  return `<div class="fo-pq"><button type="button" class="fo-pq-btn" aria-expanded="false"><span class="fo-pq-txt" lang="${ar?"ar":"fr"}" dir="${ar?"rtl":"ltr"}">${esc(ar?st.ar:st.fr)}</span><span class="fo-pq-ic" aria-hidden="true">▾</span></button><div class="fo-pq-plus" hidden>${both?`<p class="fo-pq-ar" lang="ar" dir="rtl">${esc(st.ar)}</p>`:""}${partiel?`<button type="button" class="fo-pq-lire" data-s="${n}" data-a="${st.a}" data-b="${st.b}">${BOOK}<span>${st.a===st.b?(ar?"قراءة الآية ":"Lire le verset "):(ar?"قراءة الآيات ":"Lire les versets ")}${r}</span></button>`:""}</div></div>`};
 document.addEventListener("click",e=>{
  const l=e.target.closest?.("#fatiha-page .fo-pq-lire");
- if(l){const n=+l.dataset.s,a=+l.dataset.a,b=+l.dataset.b,items=Array.from({length:b-a+1},(_,k)=>({s:n,v:a+k}));if(self.CarteCadre)CarteCadre.plein({items,query:"&atlas=1",libelle:((meta.get(n)||{})[ar?"ar":"fr"]||"")+" "+a+(a===b?"":"–"+b),apres:()=>l.focus({preventScroll:true})});return}
+ if(l){const n=+l.dataset.s,a=+l.dataset.a,b=+l.dataset.b,items=Array.from({length:b-a+1},(_,k)=>({s:n,v:a+k}));if(self.CarteCadre)CarteCadre.plein({items,query:"&atlas=1&compter=1",libelle:((meta.get(n)||{})[ar?"ar":"fr"]||"")+" "+a+(a===b?"":"–"+b),apres:()=>l.focus({preventScroll:true})});return}
  const b=e.target.closest?.("#fatiha-page .fo-pq-btn");if(!b)return;
  const w=b.parentElement,o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));w.classList.toggle("ouvert",o);w.querySelector(".fo-pq-plus").hidden=!o;
 });
@@ -77,7 +77,7 @@ versets.forEach((p,i)=>{
   for(let x=li.nextElementSibling;x&&x.classList.contains("fil-step");){const nx=x.nextElementSibling;mem.append(x);x=nx}
   const nb=mem.children.length,head=document.createElement("button");head.type="button";head.className="fil-group-heading fo-groupe-tete";
   head.innerHTML=li.innerHTML+`<small class="fo-ensemble">${BOOK}<span>${nb>1?(ar?"قراءة معًا · "+nb+" سور":"Lire ensemble · "+nb+" sourates"):(ar?"قراءة السورة":"Lire la sourate")}</span></small>`;
-  head.onclick=()=>{const ns=[...mem.querySelectorAll(".fo-info")].map(x=>Number(x.textContent.match(/\d+/)[0])),items=ns.flatMap(n=>Array.from({length:(meta.get(n)||{}).versets||0},(_,k)=>({s:n,v:k+1})));if(self.CarteCadre&&items.length)CarteCadre.plein({items,query:"&atlas=1",libelle:li.textContent.trim(),apres:()=>head.focus({preventScroll:true})})};
+  head.onclick=()=>{const ns=[...mem.querySelectorAll(".fo-info")].map(x=>Number(x.textContent.match(/\d+/)[0])),items=ns.flatMap(n=>Array.from({length:(meta.get(n)||{}).versets||0},(_,k)=>({s:n,v:k+1})));if(self.CarteCadre&&items.length)CarteCadre.plein({items,query:"&atlas=1&compter=1",libelle:li.textContent.trim(),apres:()=>head.focus({preventScroll:true})})};
   li.replaceWith(g);g.append(head,mem);
  });
  const nbV=[...ol.querySelectorAll(".fo-sourate .fo-info")].reduce((t,x)=>t+((meta.get(Number(x.textContent.match(/\d+/)[0]))||{}).versets||0),0);
@@ -86,7 +86,7 @@ versets.forEach((p,i)=>{
  const nums=[...ol.querySelectorAll(".fo-sourate .fo-info")].map(x=>Number(x.textContent.match(/\d+/)[0]));
  const btn=tete.querySelector(".fo-lire");
  const cleP="fatiha-v"+(i+1),majP=()=>{if(self.ProgParcours){ProgParcours.bouton(btn,nums);ProgParcours.points(ol)}};majP();MAJ.push(majP);
- btn.onclick=()=>{const items=nums.flatMap(n=>Array.from({length:(meta.get(n)||{}).versets||0},(_,k)=>({s:n,v:k+1})));self.ProgParcours&&ProgParcours.ouvrir(cleP,btn,nums);if(self.CarteCadre&&items.length)CarteCadre.plein({items,cle:cleP,query:"&atlas=1",libelle:(ar?"الآية ":"Verset ")+(i+1),apres:()=>{majP();btn.focus({preventScroll:true})}});else{const a=ol.querySelector("a.fo-sourate");if(a)location.href=a.href}};
+ btn.onclick=()=>{const items=nums.flatMap(n=>Array.from({length:(meta.get(n)||{}).versets||0},(_,k)=>({s:n,v:k+1})));self.ProgParcours&&ProgParcours.ouvrir(cleP,btn,nums);if(self.CarteCadre&&items.length)CarteCadre.plein({items,cle:cleP,query:"&atlas=1&compter=1",libelle:(ar?"الآية ":"Verset ")+(i+1),apres:()=>{majP();btn.focus({preventScroll:true})}});else{const a=ol.querySelector("a.fo-sourate");if(a)location.href=a.href}};
  const nav=document.createElement("nav");nav.className="fil-suite";nav.setAttribute("aria-label",ar?"التنقل بين الآيات":"Passer d’un verset à l’autre");
  nav.innerHTML=[[i-1,"prec"],[i+1,"suiv"]].map(([k,c])=>versets[k]?`<a class="fil-voisin ${c}" data-sans-retour href="#${versets[k].id}"><small>${c==="prec"?"‹ "+(ar?"الآية السابقة":"Verset précédent"):(ar?"الآية التالية":"Verset suivant")+" ›"}</small><span>${ar?"الآية "+(k+1):"Verset "+(k+1)}</span></a>`:"").join("");
  p.replaceChildren(tete,ol,nav);
