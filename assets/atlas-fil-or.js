@@ -61,16 +61,28 @@ function showFamily(i,focus=true){
  const start=button(t("Lire le parcours intégral","قراءة المسار كاملًا"),()=>read(g.steps.flatMap(all),t(g.fr,g.ar),start),"outil fil-start");
  view.append(start);
  const related=together(g);
+ // « Ce que disent les versets » : les phrases du parcours en points, avec leurs références (même cellule que l’onglet Thèmes).
+ const resume=create("details",null,"fil-resume");resume.open=true;
+ const sum=create("summary");const rt=create("span",null,"rt");
+ rt.append(create("span",t("📖 Ce que disent les versets","📖 ما تقوله الآيات"),ar?"":"frx"));
+ if(both){const a=create("span","ما تقوله الآيات","arx");a.lang="ar";a.dir="rtl";rt.append(a);}
+ sum.append(rt,create("small",g.steps.length+t(" points"," نقطة")));resume.append(sum);
+ const points=create("ol",null,"fil-points");
+ g.steps.forEach((s,j)=>{
+  const li=create("li",null,"fil-point");
+  const txt=create("span",t(s.fr,s.ar));txt.lang=t("fr","ar");li.append(txt);
+  const pills=create("span",null,"refs");
+  (j?[g.steps[j-1],s]:[s]).forEach(r=>{
+   const b=button(ref(r),()=>read(items(r),ref(r),b),"fil-ref");b.dir="ltr";
+   b.setAttribute("aria-label",t("Lire ","قراءة ")+ref(r));pills.append(b);
+  });
+  li.append(pills);points.append(li);
+ });
+ resume.append(points);view.append(resume);
+ // Les sourates du parcours, sans texte entre les cellules.
  const list=create("ol",null,"fil-steps");
  g.steps.forEach((s,j)=>{
-  const prev=g.steps[j-1], e=create("li",null,"fil-step");
-  const transition=create("div",null,"fil-transition");
-  bilingual(transition,s.fr,s.ar);
-  const refs=prev?[prev,s]:[s];
-  const reference=button(t("Lire le passage : ","قراءة المقطع: ")+refs.map(ref).join(" · "),()=>read(refs.flatMap(items),refs.map(ref).join(" · "),reference),"fil-ref");
-  reference.dir=ar?"rtl":"ltr";transition.append(reference);e.append(transition);
-  const card=create("div",null,"fil-sourate");
-  card.append(create("p",t("Étape ","المرحلة ")+(j+1)+" / "+g.steps.length,"fil-etape"));
+  const e=create("li",null,"fil-step");
   if(self.celluleSourate){
    const ul=create("ul",null,"cellules");ul.innerHTML="<li>"+celluleSourate(s.n)+"</li>";
    const cell=ul.querySelector("a.s");
@@ -80,23 +92,21 @@ function showFamily(i,focus=true){
     if(st){basculerFavoriSourate(st);return}
     read(all(s),name(s.n),cell);
    });
-   card.append(ul);
+   e.append(ul);
   }else{
    const title=create("h3",null,"fil-title");
-   title.append(create("strong",name(s.n)));
-   if(both){const a=create("span",meta.get(s.n).ar,"fil-ar");a.lang="ar";a.dir="rtl";title.append(a);}
-   card.append(title);
+   title.append(create("span",String(j+1)+" / "+g.steps.length,"mut"),create("strong",name(s.n)));
+   const lire=button(t("Lire la sourate","قراءة السورة"),()=>read(all(s),name(s.n),lire),"outil");
+   e.append(title,lire);
   }
-  const axis=self.axeTransitions[s.n];bilingual(card,axis[0],axis[1],"p","fil-axe");
   const rel=related.get(s.n);
   if(rel){
    const peers=rel.refs.filter(r=>r.n!==s.n).map(r=>name(r.n)).join(" · ");
    const marker=button(t("À lire avec : ","تُقرأ مع: ")+peers,()=>read(rel.refs.flatMap(all),t(rel.fr,rel.ar),marker),"fil-together-marker");
    marker.setAttribute("aria-label",marker.textContent+t(" — lire le groupe"," — قراءة المجموعة"));
-   card.append(marker);
+   e.append(marker);
   }
-  if(!self.celluleSourate){const lire=button(t("Lire la sourate","قراءة السورة"),()=>read(all(s),name(s.n),lire),"outil");card.append(lire);}
-  e.append(card);list.append(e);
+  list.append(e);
  });view.append(list);
  const suite=create("nav",null,"fil-suite");suite.setAttribute("aria-label",t("Passer d’un parcours à l’autre","التنقل بين المسارات"));
  [[i-1,"prec"],[i+1,"suiv"]].forEach(([k,cls])=>{

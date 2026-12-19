@@ -27,7 +27,7 @@ async function test(lang,embedded=false,query='',home=false){
  for(let i=0;i<7;i++){
  rows[i].onclick();
  let steps=view.querySelectorAll('.fil-step');assert.equal(steps.length,[12,13,16,16,16,24,17][i]);
- liaisonCount+=steps.length-1; let refs=steps.flatMap(s=>s.querySelectorAll('.fil-ref'));assert.equal(refs.length,steps.length);
+ liaisonCount+=steps.length-1; const points=view.querySelectorAll('.fil-point');assert.equal(points.length,steps.length);let refs=points.flatMap(s=>s.querySelectorAll('.fil-ref'));assert.equal(refs.length,2*steps.length-1);assert.equal(view.querySelectorAll('.fil-resume').length,1);
  const g=ctx.filOrGlobal[i];seen.push(...g.steps.map(s=>s.n));
  const groups=g.together, markers=view.querySelectorAll('.fil-together-marker');
  assert.equal(view.querySelectorAll('.fil-together').length,0);
@@ -51,7 +51,7 @@ async function test(lang,embedded=false,query='',home=false){
  assert.equal(steps.filter(s=>s.querySelectorAll('.fil-together-marker').length).length,members.length);
 
  for(let j=0;j<refs.length;j++){
- refs[j].onclick();const exp=(j?[g.steps[j-1],g.steps[j]]:[g.steps[j]]).flatMap(s=>Array.from({length:s.b-s.a+1},(_,v)=>s.n+':'+(s.a+v)));
+ refs[j].onclick();const r=j===0?g.steps[0]:g.steps[Math.ceil(j/2)-(j%2)];const exp=Array.from({length:r.b-r.a+1},(_,v)=>r.n+':'+(r.a+v));
  assert.equal(called.items.map(x=>x.s+':'+x.v).join(),exp.join());assert.equal(called.query,home?'&atlas=1&fil-accueil=1':'&atlas=1');called.apres();assert.equal(focus,refs[j]);
  }
  view.querySelectorAll('.fil-start')[0].onclick();assert.equal(called.items.map(x=>x.s+':'+x.v).join(),g.steps.flatMap(r=>Array.from({length:ctx.SOURATES.find(s=>s.n===r.n).versets},(_,v)=>r.n+':'+(v+1))).join());
