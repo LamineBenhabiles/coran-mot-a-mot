@@ -1611,7 +1611,7 @@
     const echoCadre=!!self.CADRE&&new URLSearchParams(location.search).get("echo")==="1";
     const paraboleCadre=!!self.CADRE&&new URLSearchParams(location.search).get("parabole")==="1";
     const familleCadre=!!self.CADRE&&new URLSearchParams(location.search).get("famille")==="1";
-    const accueil=atlasCadre?libelle("Retour à l’Atlas","العودة إلى الأطلس"):echoCadre?libelle("Retour aux échos","العودة إلى الأصداء"):paraboleCadre?libelle("Retour à la parabole","العودة إلى المثل"):familleCadre?libelle("Retour à la famille de mots","العودة إلى الحقل الدلالي"):libelle("Accueil","الرئيسية");
+    const accueil=atlasCadre?(new URLSearchParams(location.search).get("fil-accueil")==="1"?libelle("Retour au Fil d’or","العودة إلى الخيط الناظم"):libelle("Retour à l’Atlas","العودة إلى الأطلس")):echoCadre?libelle("Retour aux échos","العودة إلى الأصداء"):paraboleCadre?libelle("Retour à la parabole","العودة إلى المثل"):familleCadre?libelle("Retour à la famille de mots","العودة إلى الحقل الدلالي"):libelle("Accueil","الرئيسية");
     h += `<span class="tg so" lang="ar" dir="rtl"><i>سورة ${S}</i><b>${NOM}</b></span>
       <a class="tg maison" href="../" title="${accueil}" aria-label="${accueil}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${(atlasCadre||echoCadre||paraboleCadre||familleCadre)?'<path d="M19 12H5m7-7-7 7 7 7"/>':'<path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/>'}</svg></a>`;
     const info=libelle("Verset "+V+" · Juz’, Ḥizb et parties","الآية "+V+" · الجزء والحزب والمقاطع");

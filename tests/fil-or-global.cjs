@@ -31,7 +31,7 @@ async function test(lang,embedded=false,query='',home=false){
  const g=ctx.filOrGlobal[i];seen.push(...g.steps.map(s=>s.n));
  for(let j=0;j<refs.length;j++){
  refs[j].onclick();const exp=(j?[g.steps[j-1],g.steps[j]]:[g.steps[j]]).flatMap(s=>Array.from({length:s.b-s.a+1},(_,v)=>s.n+':'+(s.a+v)));
- assert.equal(called.items.map(x=>x.s+':'+x.v).join(),exp.join());assert.equal(called.query,'&atlas=1');called.apres();assert.equal(focus,refs[j]);
+ assert.equal(called.items.map(x=>x.s+':'+x.v).join(),exp.join());assert.equal(called.query,home?'&atlas=1&fil-accueil=1':'&atlas=1');called.apres();assert.equal(focus,refs[j]);
  }
  view.querySelectorAll('.fil-start')[0].onclick();assert.equal(called.items.length,g.steps.reduce((n,s)=>n+ctx.SOURATES.find(x=>x.n===s.n).versets,0));
  view.querySelectorAll('.fil-back')[0].onclick();rows=view.querySelectorAll('.fil-row');

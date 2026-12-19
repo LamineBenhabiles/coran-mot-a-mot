@@ -32,7 +32,7 @@ function setUrl(n){
 }
 function read(list,label,b){
  if(!list.length)return;
- CarteCadre.plein({items:list,query:"&atlas=1",libelle:label,apres:()=>b.focus({preventScroll:true})});
+ CarteCadre.plein({items:list,query:home?"&atlas=1&fil-accueil=1":"&atlas=1",libelle:label,apres:()=>b.focus({preventScroll:true})});
 }
 function catalog(){
  family=null;setUrl(0);view.replaceChildren();
