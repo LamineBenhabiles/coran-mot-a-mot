@@ -280,3 +280,5 @@ Al-Fâtiha : accueil sous forme de lecture interactive sans bordures ni flèches
 Détail Al-Fâtiha : liste légère de sourates directement cliquables, sans cartes dorées ni métadonnées répétées. Sous-groupes affichés en intertitres sur la même page ; pas de sous-dossiers supplémentaires. Les anciens fragments de sous-groupes restent compatibles avec la vue du verset.
 
 Dans les sous-groupes Al-Fâtiha, lorsqu’un fragment de verset sert de titre, supprimer le titre thématique redondant dans les deux langues. Conserver les titres des groupes sans fragment distinct.
+
+Titres coraniques Al-Fâtiha : traduction française à gauche, texte arabe à droite ; en mode arabe seul, alignement à droite. Ne pas confondre traduction et intitulé thématique redondant.
