@@ -65,20 +65,28 @@ let dernier=null;
 const DBG=/[?&]debug=1/.test(location.search)?(()=>{const b=document.createElement("pre");b.style.cssText="position:fixed;left:4px;right:4px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99999;max-height:30vh;overflow:auto;margin:0;padding:6px;background:#000c;color:#0f0;font:11px/1.3 monospace;pointer-events:none;white-space:pre-wrap";document.body.append(b);const l=[];return t=>{l.unshift(new Date().toISOString().slice(17,23)+" "+t);b.textContent=l.slice(0,14).join("\n")}})():null;
 const nom=el=>el?(el.tagName||"#text")+(el.className&&typeof el.className==="string"?"."+el.className.split(" ").join("."):"")+(el.getAttribute&&el.getAttribute("href")?"["+el.getAttribute("href")+"]":""):"null";
 if(DBG){["touchstart","touchend","click"].forEach(t=>document.addEventListener(t,e=>{const x=e.changedTouches?e.changedTouches[0]:e;DBG(t+" "+nom(e.target)+" @"+nom(document.elementFromPoint(x.clientX,x.clientY))+(e.defaultPrevented?" (bloqué)":""))},true))}
+// Position de défilement mémorisée par vue (liste des 7 versets, chaque verset) : au retour, on revient au même endroit.
+try{history.scrollRestoration="manual"}catch{}
+const POS="fatiha-positions";
+const lirePos=()=>{try{return JSON.parse(sessionStorage.getItem(POS))||{}}catch{return {}}};
+const garderPos=(v,y)=>{const o=lirePos();o[v]=Math.round(y);try{sessionStorage.setItem(POS,JSON.stringify(o))}catch{}};
+let dernierVue=null,suivi=false;
+addEventListener("scroll",()=>{if(suivi&&dernierVue)garderPos(dernierVue,scrollY)},{passive:true});
 function show(){
  DBG&&DBG("show "+location.hash);
  // Un lecteur resté ouvert (retour arrière pendant la lecture) ne doit jamais bloquer la page.
  document.querySelectorAll("dialog.carte-plein").forEach(d=>{try{d.open&&d.close()}catch{}d.remove()});
  const id=location.hash.slice(1),p=panels.find(x=>x.id===id)||panels.find(x=>id.startsWith(x.id+"-"));
+ const vue=p?p.id:"familles";
+ if(vue===dernierVue)return; // même vue (retour d’une sourate, pageshow) : on ne bouge pas
+ if(dernierVue&&suivi)garderPos(dernierVue,scrollY);
+ const premiere=dernierVue===null;dernierVue=vue;suivi=false; // pas d’enregistrement pendant le changement
  catalogue.hidden=!!p;panels.forEach(x=>x.hidden=x!==p);document.documentElement.dataset.filVue=p?"parcours":"sommaire";
- const precedent=dernier;dernier=p?p.id:null;
- if(p){
-  const r=precedent&&precedent.startsWith(p.id+"-")&&p.querySelector('a[href="#'+precedent+'"]');
-  if(r){window.scrollTo(0,0);r.scrollIntoView({block:"center",behavior:"instant"});return}
-  window.scrollTo({top:0,behavior:"instant"});return;
- }
- if(precedent){const v=precedent.split("-").slice(0,2).join("-"),r=catalogue.querySelector('a[href="#'+v+'"]');if(r)r.scrollIntoView({block:"center",behavior:"instant"})}
- else window.scrollTo({top:0,behavior:"instant"});
+ dernier=p?p.id:null;
+ // Liste : toujours la position quittée ; verset : sa position seulement au rechargement, sinon le haut.
+ const y=(!p||premiere)?(lirePos()[vue]||0):0;
+ scrollTo({top:y,behavior:"instant"});
+ requestAnimationFrame(()=>{scrollTo({top:y,behavior:"instant"});setTimeout(()=>{if(dernierVue===vue)suivi=true},120)});
 }
 let dernierClic=0;
 // Navigation locale : réafficher même si le fragment est déjà sélectionné.

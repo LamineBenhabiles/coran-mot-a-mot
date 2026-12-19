@@ -326,3 +326,5 @@ Un seul bouton retour (Lamine, 2026-12-19) : dans un verset d’Al-Fâtiha ou un
 Al-Fâtiha, page d’un verset (Lamine, 2026-12-19) : bouton « Commencer la lecture / ابدأ القراءة » sous la traduction, avec le nombre de sourates ; il ouvre la lecture en cartes (CarteCadre.plein) de toutes les sourates du verset, dans l’ordre de la page.
 
 Lecteur plein écran (CarteCadre.plein) : un retour arrière du navigateur (ou balayage iOS) referme le lecteur (Lamine, 2026-12-19 : il restait ouvert par-dessus la page et bloquait les touchers).
+
+Al-Fâtiha : au retour à la liste des 7 versets (bouton ou retour arrière), on revient à la position de défilement quittée ; position gardée par vue dans sessionStorage « fatiha-positions » (Lamine, 2026-12-19).
