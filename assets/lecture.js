@@ -22,7 +22,7 @@
   "تعلّم",
   null,
   "vocabulaire.html",
-  "apprentissage"
+  "catalogue"
  ],
  "pratiquer.html": [
   "Pratiquer",
@@ -36,7 +36,7 @@
   "مساحتي",
   null,
   "espace.html",
-  "tableau"
+  "catalogue"
  ],
  "atlas.html": [
   "Atlas coranique",

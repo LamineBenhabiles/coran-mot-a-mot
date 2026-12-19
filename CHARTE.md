@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 3.4 · 18 décembre 2026
+Version 3.5 · 18 décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -34,6 +34,8 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 
 - Le menu principal est commun à toutes les pages via assets/lecture.js. Le registre `CoranUI.routes` est la source unique des destinations, intitulés français/arabe, univers actifs et parents de retour. Ne pas réintroduire de second menu complet, ni les anciens `nav.onglets` dans les pages.
 - Un contenu a une destination principale ; les autres rubriques peuvent y renvoyer, sans le dupliquer.
+- Les racines Explorer, Apprendre, Pratiquer et Mon espace ont exactement le même modèle de catalogue que Pratiquer : titre bilingue commun, groupes de destinations, une surface par groupe, lignes avec icône, intitulé, description et chevron. Utiliser `main.univers`, `.group-label`, `.univers-grid` et `.tile` avec `assets/univers.css` et `assets/design-system.css`, sans réintroduire de bandeau de sous-onglets, de grille parallèle ou de variante décorative propre à un univers. Lire conserve son catalogue de sourates, sa reprise et ses filtres, mais partage la même enveloppe et le même traitement du titre. Les écrans de travail spécialisés conservent leurs gestes et contenus.
+- Apprendre s’ouvre sur les destinations Mots, Familles de sens, Réviser mes mots et Progression. Les liens directs `#apprendre`, `#familles`, `#familles/<id>`, `#revision`, `#progression` et les anciens liens de niveau restent fonctionnels. Un seul sous-écran s’affiche à la fois, avec un titre et un retour contextuel ; le menu principal reste apparent. Aucune modification des mots, des familles, de la progression ni des cartes de révision.
 - Accueil = lecture : pas d’empilement de raccourcis éditoriaux. L’action de reprise ou de début de lecture précède les indicateurs personnels. Ceux-ci restent consultables sans concurrencer le catalogue des sourates ; l’ordre Sourates → Catégories → Ḥizb est maintenu.
 - Deux niveaux de navigation autant que possible. Un seul retour contextuel visible, avec une flèche et le nom de sa destination ; pas de retour redondant sur les pages racines des cinq univers.
 - Revenir à la page ou à la fiche d’origine, avec son ancre et ses paramètres, lorsque le parcours interne est identifié ; préserver son état et sa position autant que possible. En accès direct, revenir au parent explicite de la rubrique, sans dépendre d’un historique externe.
@@ -79,7 +81,7 @@ Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur
 | Fiche contextuelle | Mot, perspective, repère, connexion de l'Atlas | Un seul panneau, détail à la demande, fermeture cohérente, retour exact au contexte initial |
 | Tableau de bord | Mon espace, activité, Khatm, favoris, progression | Même enveloppe et titres, états lisibles, historique et actions clairement distincts, défilement naturel |
 
-Choisir le modèle d'écran avant d'écrire le code. La carte de verset est la référence pour la lecture ; Al-Baqara est la référence pour les transitions ; Explorer et Pratiquer sont les références pour les catalogues ; Mon espace pour le tableau de bord. Un module spécialisé (graphe, calendrier, perles) conserve son interaction propre, mais partage l'enveloppe, les couleurs, les commandes et les règles de retour.
+Choisir le modèle d'écran avant d'écrire le code. La carte de verset est la référence pour la lecture ; Al-Baqara est la référence pour les transitions ; Pratiquer est la référence unique pour les catalogues des univers ; les vues de suivi de Mon espace servent de référence pour les tableaux de bord. Un module spécialisé (graphe, calendrier, perles) conserve son interaction propre, mais partage l'enveloppe, les couleurs, les commandes et les règles de retour.
 
 | Élément commun | Convention technique |
 |---|---|
@@ -94,7 +96,7 @@ Les valeurs communes sont définies dans `assets/design-system.css`. Ne pas red�
 
 - `assets/design-system.css` fournit la palette de base, les échelles d’espacement, le rayon des cartes et contrôles, le traitement du focus et la largeur de la page. `lecture.js` assure le chargement commun, y compris pour les lecteurs intégrés. Les six thèmes, les couleurs du texte et les préférences restent ceux du projet.
 - Quatre familles : catalogue (tuiles et listes au défilement naturel), carte de lecture/révision (hauteur stable, commandes visibles, débordement intérieur si nécessaire), fiche contextuelle (le même panneau et un retour à l’origine), tableau de bord (progression, historique, réglages). N’ajouter un style local que lorsqu’il correspond à une interaction propre : graphe, calendrier, chapelet, etc.
-- Chaque page possède un seul titre de destination, en français et en arabe suivant la langue. La marque « Le Coran mot à mot » reste le titre de l’accueil, pas celui de toutes les rubriques. Les retours et les navigations de cartes restent distincts. Les catalogues Explorer et Pratiquer regroupent les entrées selon l’intention du lecteur ; ne pas répéter les mêmes fonctionnalités dans plusieurs catalogues.
+- Chaque page possède un seul titre de destination, en français et en arabe suivant la langue. La marque « Le Coran mot à mot » reste le titre de l’accueil, pas celui de toutes les rubriques. Les retours et les navigations de cartes restent distincts. Les catalogues Explorer, Apprendre, Pratiquer et Mon espace partagent le même composant de présentation et regroupent les entrées selon l’intention du lecteur ; ne pas répéter les mêmes fonctionnalités dans plusieurs catalogues.
 - Une étoile signifie exclusivement un favori (verset ou sourate) : contour = non enregistré, remplissage = enregistré. Un cœur représente exclusivement une partie intégralement lue. Le repère de consolation utilise une bulle de parole, pas un cœur. Ne pas utiliser un cœur pour l’ajout aux favoris ni comme décoration. Les identifiants techniques historiques, les clés de favoris et les compteurs sont conservés. L’ampoule ouvre la compréhension, le réseau ouvre l’Atlas, le marque-page repère la reprise et l’engrenage ouvre les réglages. Ne pas ajouter un symbole sans légende accessible.
 - Le fil d’or du site est la lecture : comprendre, explorer, apprendre et pratiquer enrichissent le passage ; la consultation d’une connexion ou d’une fiche ne doit pas valider une lecture, et le retour retrouve l’origine. Les cinq univers restent accessibles ; le menu personnalisé et les raccourcis choisis restent disponibles.
 

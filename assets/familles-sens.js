@@ -14,13 +14,14 @@ function sauver(x,st){etat[x.id]=st;try{localStorage.setItem(cle,JSON.stringify(
 const connu=x=>etat[x.id]==="ok", nb=g=>g.words.filter(connu).length;
 let q="",courante=null,scrollListe=0,quiz=[],pos=0,depart=null;
 const depuisLecture=new URLSearchParams(location.search).has("lecture")&&document.referrer.startsWith(new URL("sourates/",location.href).href);
-function retourSource(){const b=bouton(frAr("‹ Retour au verset","‹ العودة إلى الآية"),"fs-retour");b.onclick=()=>history.back();return b}
+function retourSource(){const b=lecture.retour(bouton(null,"fs-retour"),"Retour au verset","العودة إلى الآية");b.onclick=()=>history.back();return b}
+function enteteRetour(b){const d=el("div",null,"entete-retour");d.append(b);return d}
 const noms=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
 const normal=x=>String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g,"").replace(/[ٱأإآ]/g,"ا");
 function selection(){const h=location.hash.slice(1);return h.startsWith("familles/")?familles.find(g=>g.id===h.split("/")[1])||null:null}
 function estVue(){return location.hash==="#familles"||location.hash.startsWith("#familles/")}
-function naviguer(g){if(!courante&&g)scrollListe=scrollY;history.replaceState(history.state,"","#familles"+(g?"/"+g.id:""));dessiner();requestAnimationFrame(()=>{scrollTo(0,g?0:scrollListe);vue.focus({preventScroll:true})})}
-function titre(){const h=el("h2",frAr("Familles de sens","الحقول الدلالية"),"fs-h");return h}
+function naviguer(g){if(!courante&&g)scrollListe=scrollY;history.replaceState(history.state,"","#familles"+(g?"/"+g.id:""));afficherVueMots();dessiner();requestAnimationFrame(()=>{scrollTo(0,g?0:scrollListe);vue.focus({preventScroll:true})})}
+function titre(){const h=el("h2",frAr("Familles de sens","الحقول الدلالية"),"fs-h ui-visually-hidden");return h}
 function bouton(txt,cls){const b=el("button",txt,cls);b.type="button";return b}
 function progression(g){return nb(g)+" / "+g.words.length+" "+frAr("reconnus","معروفة")}
 function liste(){
@@ -28,7 +29,7 @@ function liste(){
  const entete=el("header",null,"fs-heading");
  entete.append(titre(),el("p",frAr("Apprends les mots par thème ou par fonction grammaticale.","تعلّم الكلمات حسب معناها أو وظيفتها النحوية."),"fs-muted"));
  const champ=el("input",null,"fs-search");champ.type="search";champ.value=q;champ.placeholder=frAr("Rechercher une famille ou un mot…","ابحث عن حقل أو كلمة…");champ.setAttribute("aria-label",champ.placeholder);
- const items=el("div",null,"fs-liste");if(depuisLecture)vue.append(retourSource());vue.append(entete,champ,items);
+ const items=el("div",null,"fs-liste");if(depuisLecture)vue.append(enteteRetour(retourSource()));vue.append(entete,champ,items);
  function filtrer(){q=champ.value;const texte=normal(q.trim());items.replaceChildren();for(const g of familles){
   if(texte&&!normal([g.fr,g.ar,...g.words.flatMap(m=>[m.ar,m.fr,m.lex,m.root,m.arFunc])].join(" ")).includes(texte))continue;
   const b=bouton(null,"fs-ligne"),info=el("span",null,"fs-info");info.append(el("strong",frAr(g.fr,g.ar)),el("small",progression(g),"fs-progression"));
@@ -49,7 +50,7 @@ function exemples(w){
 }
 function detail(g){
  courante=g;vue.replaceChildren();
- const retour=depuisLecture?retourSource():bouton(frAr("‹ Familles de sens","‹ الحقول الدلالية"),"fs-retour");if(!depuisLecture)retour.onclick=()=>naviguer(null);
+ const retour=depuisLecture?retourSource():lecture.retour(bouton(null,"fs-retour"),"Familles de sens","الحقول الدلالية");if(!depuisLecture)retour.onclick=()=>naviguer(null);
  const entete=el("header",null,"fs-heading fs-detail-head");const h=el("h2",frAr(g.fr,g.ar),"fs-h"),ar=el("p",frAr(g.ar,g.fr),"fs-ar-title");ar.lang=frAr("ar","fr");entete.append(h,ar);
  const progress=el("div",null,"fs-jauge");const barre=el("progress");barre.max=g.words.length;barre.value=nb(g);barre.setAttribute("aria-label",frAr("Mots reconnus","الكلمات المعروفة"));progress.append(barre,el("span",progression(g),"fs-progression"));
  const training=bouton(frAr("Réviser cette famille","راجع هذا الحقل"),"fs-prime");training.onclick=()=>entrainer(g);
@@ -59,9 +60,9 @@ function detail(g){
    const s=el("summary",null,"fs-mot-summary"),a=el("bdi",w.ar,"fs-mot-ar"+(w.arFunc&&!w.prefix?" fs-connecteur":""));a.lang="ar";a.dir="rtl";
    const f=el("span",null,"fs-mot-sens");f.append(el("strong",frAr(w.fr,w.arFunc||w.fr)),el("small",etat[w.id]==="ok"?frAr("Reconnu","معروفة"):etat[w.id]==="revoir"?frAr("À revoir","للمراجعة"):"","fs-statut"));s.append(a,f,el("span","+","fs-chevron"));d.append(s,exemples(w));mots.append(d);
  });
- vue.append(retour,entete,progress,training,mots,el("p",g.prefixes?frAr("Chaque carte présente un emploi en contexte. Les exemples sont choisis selon leur fonction, pas selon une forme unique. Sélection non exhaustive.","تعرض كل بطاقة استعمالاً في سياقه، وتُختار الأمثلة حسب الوظيفة لا حسب الصيغة. مجموعة مختارة غير شاملة."):g.connecteurs?frAr("Ces particules sont regroupées par fonction, pas par racine. Les exemples montrent la forme écrite exacte ; les autres formes et les fonctions dépendent du contexte. Sélection non exhaustive.","تُجمع هذه الأدوات حسب الوظيفة لا الجذر. تعرض الأمثلة الصيغة المكتوبة نفسها، وقد تختلف الوظائف بحسب السياق. هذه مجموعة مختارة غير شاملة."):frAr("Les mots sont présentés dans une forme réellement attestée. Les sens français sont indicatifs et varient selon le contexte ; les mots d’une famille ne sont pas interchangeables.","تُعرض الكلمات بصيغ وردت في القرآن، ومعانيها الفرنسية تقريبية تتغير بحسب السياق، وليست مترادفات بالضرورة."),"fs-note"));if(depuisLecture){const toutes=bouton(frAr("Toutes les familles","جميع الحقول"),"fs-retour");toutes.onclick=()=>naviguer(null);vue.append(toutes)}
+ vue.append(enteteRetour(retour),entete,progress,training,mots,el("p",g.prefixes?frAr("Chaque carte présente un emploi en contexte. Les exemples sont choisis selon leur fonction, pas selon une forme unique. Sélection non exhaustive.","تعرض كل بطاقة استعمالاً في سياقه، وتُختار الأمثلة حسب الوظيفة لا حسب الصيغة. مجموعة مختارة غير شاملة."):g.connecteurs?frAr("Ces particules sont regroupées par fonction, pas par racine. Les exemples montrent la forme écrite exacte ; les autres formes et les fonctions dépendent du contexte. Sélection non exhaustive.","تُجمع هذه الأدوات حسب الوظيفة لا الجذر. تعرض الأمثلة الصيغة المكتوبة نفسها، وقد تختلف الوظائف بحسب السياق. هذه مجموعة مختارة غير شاملة."):frAr("Les mots sont présentés dans une forme réellement attestée. Les sens français sont indicatifs et varient selon le contexte ; les mots d’une famille ne sont pas interchangeables.","تُعرض الكلمات بصيغ وردت في القرآن، ومعانيها الفرنسية تقريبية تتغير بحسب السياق، وليست مترادفات بالضرورة."),"fs-note"));if(depuisLecture){const toutes=bouton(frAr("Toutes les familles","جميع الحقول"),"fs-retour");toutes.onclick=()=>naviguer(null);vue.append(toutes)}
 }
-function dessiner(){if(!estVue())return;const g=selection();if(g)detail(g);else liste()}
+function dessiner(){if(!estVue())return;const g=selection();document.getElementById("vocab-retour").hidden=!!g||depuisLecture;if(g)detail(g);else liste()}
 const carte=document.getElementById("fs-carte"),posEl=document.getElementById("fs-pos"),title=document.getElementById("fs-titre"),prev=document.getElementById("fs-prev"),next=document.getElementById("fs-next"),oui=document.getElementById("fs-oui"),non=document.getElementById("fs-non"),statut=document.getElementById("fs-etat");
 const presenter=carteRevision(carte,delta=>{if(pos+delta>=0&&pos+delta<quiz.length){pos+=delta;face()}});
 function face(){const w=quiz[pos];if(!w)return;posEl.textContent=(pos+1)+" / "+quiz.length;
@@ -77,7 +78,6 @@ prev.onclick=()=>{if(pos>0){pos--;face()}};
 next.onclick=()=>{if(pos+1<quiz.length){pos++;face()}else dialogue.close()};
 lecture.retour(document.getElementById("fs-fermer"),frAr("Retour à la famille","العودة إلى الحقل"),"رجوع").onclick=()=>dialogue.close();
 dialogue.addEventListener("close",()=>{if(courante){const p=vue.querySelector("progress");p.value=nb(courante);vue.querySelector(".fs-progression").textContent=progression(courante);vue.querySelectorAll(".fs-mot").forEach(d=>{const st=etat[d.dataset.mot];d.querySelector(".fs-statut").textContent=st==="ok"?frAr("Reconnu","معروفة"):st==="revoir"?frAr("À revoir","للمراجعة"):""})}if(depart?.isConnected)depart.focus({preventScroll:true})});
-document.getElementById("vues").addEventListener("click",e=>{if(e.target.closest('[data-vue="familles"]'))queueMicrotask(dessiner)});
 addEventListener("hashchange",dessiner);
 dessiner();
 })();

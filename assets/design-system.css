@@ -45,15 +45,13 @@ html[data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title
 html[data-langue=fr][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-ar,
 html[data-langue=ar][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-fr{display:none!important}
 html[data-langue=ar][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-ar{font-size:clamp(28px,7vw,34px)!important;margin-top:0!important}
-html[data-ui-page=index] body>main > header > .ui-title{display:block!important;padding-inline:48px;text-align:center;font-size:clamp(22px,5.5vw,28px)!important;line-height:1.2!important}
-html[data-ui-page=index] body>main > header > .ui-title .ui-title-ar{font-size:clamp(19px,4.7vw,23px)!important;line-height:1.3!important;margin-top:3px!important}
 html[data-langue=ar][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title){direction:rtl}
-html[data-ui-page=index] body>main > header > .ui-title > :is(.ui-title-fr,.ui-title-ar){text-align:center!important}
 html[data-ui-shell=page] :is(.retour-univers,a[data-retour-contextuel]):not(.maison){
  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:flex-start;
  min-height:var(--ui-touch);max-width:100%;gap:var(--ui-space-2);color:var(--red);font-size:.875rem;
  text-decoration:none;margin:0 0 var(--ui-space-1);padding-inline:0 var(--ui-space-2);
 }
+html[data-ui-page=index] body > #tesbih-haut{inset-inline:auto var(--ui-space-3)}
 html[data-ui-shell=page] body > #reglages.reglages-haut{inset-inline:auto var(--ui-space-3);top:calc(env(safe-area-inset-top,0px) + var(--ui-space-2));width:var(--ui-touch);height:var(--ui-touch)}
 html[data-langue=ar] body>.raccourcis-accueil{direction:rtl}
 html[data-ui-page] body>.raccourcis-accueil{max-width:var(--ui-width);padding-block-start:4px;border-top:var(--ui-divider)}

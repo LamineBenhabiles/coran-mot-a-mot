@@ -11,17 +11,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/univers.css">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 /* Palette et dimensions fondamentales : assets/design-system.css. */
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:620px;margin:0 auto;padding:34px 18px 40px}
-h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
-h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);font-size:34px;direction:rtl;text-align:left;margin-top:4px}
-.onglets{display:flex;gap:2px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--line)}
-.onglets a{padding:8px 9px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;white-space:nowrap}
-.onglets a.on{color:var(--red);border-color:var(--red);font-weight:600}
 .jauge{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
 .jauge b{font-size:28px;color:var(--red)}.jauge p{margin:2px 0 8px;color:var(--mut);font-size:14px}
 .barre{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.barre i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .4s}
@@ -72,22 +66,8 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 #revision .rev-note{font-size:14px;color:var(--mut);line-height:1.5}#revision .rev-carte{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:22px 12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}#revision .rev-ar{font:36px/1.6 "Amiri Quran",Amiri,serif}#revision .rev-fr{font-size:18px;font-weight:600}#revision .rev-actions{display:flex;gap:8px;flex-wrap:wrap}#rev-contenu button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:11px 13px;font:600 14px Literata,serif;cursor:pointer}#revision button.principal{background:var(--red);color:var(--card);border-color:var(--red)}#revision .rev-ref{font-size:12px;color:var(--mut)}
 
 /* Navigation compacte : quatre entrées et menu secondaire. */
-.onglets{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
-.onglets>a,.onglets .plus-menu>summary{min-width:0;text-align:center;padding:8px 3px;display:block;font-size:14px;line-height:1.3;white-space:nowrap;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;text-decoration:none}
-.onglets>a.on,.onglets .plus-menu>summary.on,.onglets .plus-menu[open]>summary{color:var(--red);border-bottom-color:var(--red);font-weight:600}
-.onglets .plus-menu{min-width:0;position:relative}
-.onglets .plus-menu>summary{cursor:pointer;list-style:none}
-.onglets .plus-menu>summary::-webkit-details-marker{display:none}
-.onglets .plus-menu small{display:block;font:14px/1.3 Amiri,serif;text-align:center;direction:rtl}
-.onglets .plus-links{position:absolute;z-index:90;right:0;top:100%;width:min(270px,85vw);padding:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
-.onglets .plus-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;text-decoration:none;color:var(--ink);border-radius:9px;font-size:15px;white-space:normal}
-.onglets .plus-links a[aria-current="page"]{color:var(--red);font-weight:600;background:color-mix(in srgb,var(--red) 9%,transparent)}
-.onglets .plus-links a small{font-size:17px;color:var(--mut)}
-.onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 /* Page Mots allégée (2026-12-12) */
-h1.compact{font-size:15px;color:var(--mut);font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-inline-end:44px;margin:0 0 8px;min-height:40px}main{padding-top:calc(env(safe-area-inset-top,0px) + 14px)!important}
-h1.compact span{display:inline;font-size:18px;margin:0}
 .calc{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card)}
 .calc summary{cursor:pointer;padding:12px 0;color:var(--ink);font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.calc summary::-webkit-details-marker{display:none}
 .calc .arx{font-family:Amiri,serif;font-size:16px;color:var(--mut)}.calc p{margin:0 0 12px}
@@ -127,11 +107,6 @@ html:has(#rev-dialog[open]){overflow:hidden}
  #revision .rev-eval button{padding:6px 2px;min-width:0;font-size:13px}
  #revision .rev-eval .rv-nav{flex-basis:36px}
 }
-#vues{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px;gap:3px;margin-bottom:10px}
-#vues button{flex:1;min-height:40px;background:none;border:0;border-radius:10px;color:var(--mut);font:600 14px Literata,serif;cursor:pointer}
-#vues button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
-#vues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-#vues button{min-width:0;padding:0 2px;font-size:clamp(12px,3.45vw,14px)}
 #progression h2{font-size:17px;margin:0 0 12px}
 #progression .pn{margin:0 0 12px}
 #progression .pn:last-child{margin-bottom:0}
@@ -141,13 +116,10 @@ html:has(#rev-dialog[open]){overflow:hidden}
 #progression .serie{display:grid;gap:9px}
 #revision summary .arx{display:block;margin:2px 0 0}
 #revision .desc{padding-bottom:10px}
-#vues .arn{font:19px Amiri,serif}
 #revision{scroll-margin-top:160px}
 #revision[hidden],#niv[hidden],#niv>.part[hidden]{display:none!important}
 
 /* Familles de sens : le même univers d'apprentissage, avec un catalogue et des cartes facultatives. */
-#vues{grid-template-columns:repeat(4,minmax(0,1fr))}
-#vues button{min-height:44px;font-size:clamp(11px,3.15vw,14px)}
 #familles-sens[hidden]{display:none!important}
 #fs-vue{outline:none}
 #fs-vue button,#fs-dialog button{font:inherit;cursor:pointer;color:var(--ink);border:0;background:none;min-height:44px}
@@ -203,16 +175,19 @@ html:has(#fs-dialog[open]){overflow:hidden}
 #fs-dialog .fs-nav{min-width:44px}
 #fs-dialog .fs-nav:disabled{opacity:.35;cursor:default}
 @media(max-width:360px){#fs-vue .fs-ligne,#fs-vue .fs-mot-summary{padding-inline:9px}#fs-vue .fs-mot-ar{min-width:70px;font-size:25px}#fs-dialog .fs-actions button{font-size:12px;padding-inline:6px}}
-</style></head><body><main>
-<h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Apprendre</b><span class="ui-title-ar arx" lang="ar" dir="rtl">تعلّم</span></h1>
 
-<div id="vues" role="group" aria-label="Vocabulaire">
-<button type="button" data-vue="revision" aria-controls="revision" aria-pressed="true"><span class="frx">Réviser</span><span class="arn" lang="ar">مراجعة</span></button>
-<button type="button" data-vue="apprendre" aria-controls="niv" aria-pressed="false"><span class="frx">Mots</span><span class="arn" lang="ar">الكلمات</span></button>
-<button type="button" data-vue="familles" aria-controls="familles-sens" aria-pressed="false"><span class="frx">Familles</span><span class="arn" lang="ar">حقول</span></button>
-<button type="button" data-vue="progression" aria-controls="progression" aria-pressed="false"><span class="frx">Progression</span><span class="arn" lang="ar">التقدّم</span></button>
+/* Accueil Apprendre = catalogue commun de Pratiquer ; les sous-vues gardent leur contenu. */
+#vues[hidden],#vocab-retour[hidden],#revision[hidden],#niv[hidden],#familles-sens[hidden],#progression[hidden]{display:none!important}
+#vocab-titre:focus{outline:none}
+</style></head><body><main class="univers">
+<a id="vocab-retour" class="back" href="#accueil" hidden>‹ Apprendre</a>
+<h1 id="vocab-titre" class="compact ui-title" tabindex="-1"><b class="ui-title-fr frx" lang="fr">Apprendre</b><span class="ui-title-ar arx" lang="ar" dir="rtl">تعلّم</span></h1>
+
+<div id="vues">
+<h2 class="group-label"><span class="frx">Découvrir le vocabulaire</span><span class="arx" lang="ar">اكتشاف المفردات</span></h2><div class="univers-grid"><a class="tile" href="#apprendre" data-vue="apprendre"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7M6.5 3v2M4 8q2 4 6 6M9 5q-1 6-6 9M13 20l4-10 4 10M15 16h4"/></svg></span><h2><span class="frx">Mots</span><span class="arx" lang="ar">الكلمات</span></h2><p><span class="frx">Apprendre les mots par niveau.</span><span class="arn" lang="ar" dir="rtl">تعلّم الكلمات حسب المستوى.</span></p><span class="arrow" aria-hidden="true">›</span></a><a class="tile" href="#familles" data-vue="familles"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h5v5H5zM14 4h5v5h-5zM9 15h6v5H9zM7.5 9v3h9V9M12 12v3"/></svg></span><h2><span class="frx">Familles de sens</span><span class="arx" lang="ar">الحقول الدلالية</span></h2><p><span class="frx">Regrouper les mots par sens et fonction.</span><span class="arn" lang="ar" dir="rtl">تعلّم الكلمات حسب المعنى والوظيفة.</span></p><span class="arrow" aria-hidden="true">›</span></a></div>
+<h2 class="group-label"><span class="frx">Mes acquis</span><span class="arx" lang="ar">مكتسباتي</span></h2><div class="univers-grid"><a class="tile" href="#revision" data-vue="revision"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M10 8h6m-6 4h6m-6 4h3M3 7v10"/></svg></span><h2><span class="frx">Réviser mes mots</span><span class="arx" lang="ar">مراجعة كلماتي</span></h2><p><span class="frx">Revoir les mots consultés, connus et à revoir.</span><span class="arn" lang="ar" dir="rtl">راجع الكلمات التي بحثت عنها والمعروفة وتلك التي تحتاج إلى مراجعة.</span></p><span class="arrow" aria-hidden="true">›</span></a><a class="tile" href="#progression" data-vue="progression"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M5 15v-3m5 3V8m5 7v-5m5 5V4"/></svg></span><h2><span class="frx">Progression</span><span class="arx" lang="ar">التقدّم</span></h2><p><span class="frx">Suivre les mots reconnus et les niveaux.</span><span class="arn" lang="ar" dir="rtl">تابع الكلمات المعروفة ومستويات تقدّمك.</span></p><span class="arrow" aria-hidden="true">›</span></a></div>
 </div>
-<section id="revision">
+<section id="revision" hidden>
  <div id="groupes"></div>
  <dialog id="rev-dialog" aria-labelledby="rev-titre">
   <div class="ch entete-retour"><button type="button" id="rev-fin">Retour</button><b id="rev-titre">Réviser mes mots</b></div>
@@ -374,25 +349,29 @@ function jauge(){
 lecture.memoriserPage(()=>({niveaux:Object.fromEntries([...document.querySelectorAll("#niv details.part[open]")].map(d=>[d.dataset.k,{liste:!d.querySelector(".mots").hidden,mots:[...d.querySelectorAll(".mot")].flatMap((m,j)=>m.open?[j]:[])}]))}));
 const vuesMots=document.getElementById("vues");
 const anciens=new Map([["base","p"],["intermediaire","2"],["avance","3"]]);
+const titresMots={accueil:["Apprendre","تعلّم"],revision:["Réviser mes mots","مراجعة كلماتي"],apprendre:["Mots","الكلمات"],familles:["Familles de sens","الحقول الدلالية"],progression:["Progression","التقدّم"]};
+const panneauxMots={revision:"revision",apprendre:"niv",familles:"familles-sens",progression:"progression"};
+const retourVocab=document.getElementById("vocab-retour"),titreVocab=document.getElementById("vocab-titre");
+const familleDepuisLecture=new URLSearchParams(location.search).has("lecture")&&document.referrer.startsWith(new URL("sourates/",location.href).href);
+let vueMotsCourante=null;
 function afficherVueMots(){
  const choix=location.hash.slice(1);
- const vue=anciens.has(choix)?"apprendre":choix==="familles"||choix.startsWith("familles/")?"familles":["apprendre","progression"].includes(choix)?choix:"revision";
- for(const bouton of vuesMots.querySelectorAll("button")){
-  const actif=bouton.dataset.vue===vue;
-  bouton.setAttribute("aria-pressed",String(actif));
-  document.getElementById(bouton.getAttribute("aria-controls")).hidden=!actif;
- }
+ const vue=anciens.has(choix)?"apprendre":choix==="familles"||choix.startsWith("familles/")?"familles":["apprendre","progression","revision"].includes(choix)?choix:"accueil";
+ const change=vueMotsCourante!==null&&vueMotsCourante!==vue;
+ vueMotsCourante=vue;
+ vuesMots.hidden=vue!=="accueil";
+ for(const [nom,id] of Object.entries(panneauxMots))document.getElementById(id).hidden=nom!==vue;
+ // La fiche d’une famille possède déjà son retour vers la liste ou le verset.
+ retourVocab.hidden=vue==="accueil"||(vue==="familles"&&(choix.startsWith("familles/")||familleDepuisLecture));
+ titreVocab.querySelector(".ui-title-fr").textContent=titresMots[vue][0];
+ titreVocab.querySelector(".ui-title-ar").textContent=titresMots[vue][1];
+ if(change)requestAnimationFrame(()=>{scrollTo(0,0);titreVocab.focus({preventScroll:true})});
  if(anciens.has(choix)){
   const niveau=document.querySelector(`#niv details[data-k="${anciens.get(choix)}"]`);
   if(niveau)niveau.open=true;
  }
 }
-vuesMots.addEventListener("click",e=>{
- const bouton=e.target.closest("button[data-vue]");
- if(!bouton)return;
- history.replaceState(history.state,"","#"+bouton.dataset.vue);
- afficherVueMots();
-});
+// Les liens du catalogue utilisent l’historique natif, comme les autres univers.
 addEventListener("hashchange",afficherVueMots);
 afficherVueMots();
 actualiser();
