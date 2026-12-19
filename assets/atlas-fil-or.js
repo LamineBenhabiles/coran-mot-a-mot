@@ -2,7 +2,7 @@
 (()=>{
 "use strict";
 if(window!==top&&new URLSearchParams(location.search).get("embed")==="1")return;
-const $=id=>document.getElementById(id), home=!!$("home-fil-tab"), nav=$(home?"vues":"atlas-fil-nav"), panel=$("atlas-fil"), echoes=$("atlas-echoes");
+const $=id=>document.getElementById(id), home=!!$("vues"), nav=$(home?"vues":"atlas-fil-nav"), panel=$("atlas-fil"), echoes=$("atlas-echoes");
 const lang=document.documentElement.dataset.langue, ar=lang==="ar", both=lang!=="fr"&&!ar;
 const t=(fr,aa)=>ar?aa:fr, meta=new Map(SOURATES.map(s=>[s.n,s]));
 const create=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
