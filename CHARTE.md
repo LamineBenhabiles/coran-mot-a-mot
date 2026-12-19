@@ -42,7 +42,7 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 - Centraliser cette convention dans assets/lecture.js. Précédent / Suivant dans le lecteur désignent uniquement les cartes ou versets ; fermer un panneau reste une action distincte.
 - Le menu personnalisé reste optionnel. Ne jamais écraser les choix ni les historiques existants.
 
-- Exception demandée : un accès direct « Le Coran à travers Al-Fâtiha » sous la reprise, avant les indicateurs personnels. Destination fatiha.html, dans Lire, distincte du Fil d’or global. Arbre bilingue dépliable au défilement naturel, 1 racine et 113 sourates réparties en sept familles, liens vers les lecteurs existants. Classification pédagogique provisoire, non canonique ; validation exégétique distincte. Aucun changement des cinq univers ni des filtres existants.
+- Exception demandée : un accès direct « Le Coran à travers Al-Fâtiha » sous la reprise, avant les indicateurs personnels. Destination fatiha.html, dans Lire, distincte du Fil d’or global. Catalogue bilingue reprenant les surfaces et lignes du Fil d’or global (assets/fil-or-global.css) : trois en-têtes discrets, sept familles directement accessibles, Al-Fâtiha en lien simple, sous-familles en séparateurs non interactifs dans la vue de détail. Conserver les 114 liens vers les lecteurs existants et le retour au catalogue. Classification pédagogique provisoire, non canonique ; validation exégétique distincte. Aucun changement des cinq univers ni des filtres existants.
 
 ## 3. Carte et gestes : convention obligatoire
 
