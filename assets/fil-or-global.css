@@ -29,3 +29,18 @@
 #atlas-fil .outil{border:1px solid var(--line);border-radius:var(--ui-control-radius,12px);background:var(--bg);min-height:44px;padding:8px 12px}
 #atlas-fil .fil-transition{border-inline-start-color:var(--or,var(--red))}
 #atlas-fil button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* Lectures conjointes : un seul panneau facultatif par famille. */
+#atlas-fil .fil-together{margin:8px 0 16px;padding:0 12px}
+#atlas-fil .fil-together-summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;list-style:none;color:var(--red);padding:8px 0}
+#atlas-fil .fil-together-summary::-webkit-details-marker{display:none}
+#atlas-fil .fil-together-summary>span:first-child{flex:1;display:grid;gap:2px}
+#atlas-fil .fil-together-summary::after{content:"›";font-size:22px;line-height:1;transform:rotate(90deg)}
+#atlas-fil .fil-together[open] .fil-together-summary::after{transform:rotate(-90deg)}
+#atlas-fil .fil-together-summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#atlas-fil .fil-together-group{padding:12px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+#atlas-fil .fil-together-group h3{font-size:16px;margin:0}
+#atlas-fil .fil-together-group .fil-together-names{color:var(--red);font-weight:600;font-size:14px}
+#atlas-fil .fil-together-group .fil-together-ref{display:block;width:100%;text-align:start}
+#atlas-fil .fil-together-read{width:100%;margin-top:4px}
+#atlas-fil .fil-together-marker{background:none;border:0;border-inline-start:2px solid var(--or,var(--red));padding:8px 10px;display:block;text-align:start;width:100%;min-height:44px;color:var(--red);font-size:13px;overflow-wrap:anywhere;margin:8px 0}

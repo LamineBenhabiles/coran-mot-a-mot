@@ -92,6 +92,83 @@ self.filOrGlobal = [
     "fr": "La sincérité du rite rejoint le refus de confondre les cultes.",
     "ar": "يلتقي إخلاص الشعيرة برفض الخلط بين العبادات."
    }
+  ],
+  "together": [
+   {
+    "fr": "L’unicité et l’exclusivité du culte",
+    "ar": "التوحيد وإخلاص العبادة",
+    "why": [
+     "Al-Ikhlâṣ affirme qui est Allah ; Al-Kâfirûn exprime le refus de mêler les cultes.",
+     "تبيّن الإخلاص وحدانية الله، وتعبّر الكافرون عن رفض الخلط بين العبادات."
+    ],
+    "refs": [
+     {
+      "n": 112,
+      "a": 1,
+      "b": 4
+     },
+     {
+      "n": 109,
+      "a": 1,
+      "b": 6
+     }
+    ]
+   },
+   {
+    "fr": "Création et dépendance",
+    "ar": "الخلق والافتقار إلى الله",
+    "why": [
+     "La question de l’origine (Aṭ-Ṭûr), le besoin d’Allah (Fâṭir) et Sa souveraineté sur la vie et la mort (Al-Mulk) se complètent.",
+     "يتكامل سؤال أصل الخلق في الطور مع افتقار الناس إلى الله في فاطر وملكه للحياة والموت في الملك."
+    ],
+    "refs": [
+     {
+      "n": 52,
+      "a": 35,
+      "b": 36
+     },
+     {
+      "n": 35,
+      "a": 15,
+      "b": 18
+     },
+     {
+      "n": 67,
+      "a": 1,
+      "b": 4
+     }
+    ]
+   },
+   {
+    "fr": "Des bienfaits à la gratitude",
+    "ar": "من النعم إلى الشكر",
+    "why": [
+     "Les bienfaits rappelés dans Ar-Raḥmân et An-Naḥl prennent une forme concrète chez Quraych ; Ibrâhîm rappelle l’appel à la gratitude.",
+     "تتجسد النعم المذكورة في الرحمن والنحل في أمن قريش ورزقها، وتذكّر إبراهيم بالدعوة إلى الشكر."
+    ],
+    "refs": [
+     {
+      "n": 55,
+      "a": 1,
+      "b": 13
+     },
+     {
+      "n": 16,
+      "a": 18,
+      "b": 21
+     },
+     {
+      "n": 106,
+      "a": 1,
+      "b": 4
+     },
+     {
+      "n": 14,
+      "a": 5,
+      "b": 8
+     }
+    ]
+   }
   ]
  },
  {
@@ -192,6 +269,78 @@ self.filOrGlobal = [
     "b": 10,
     "fr": "La transmission du rappel conduit enfin à privilégier celui qui vient sincèrement le chercher.",
     "ar": "ينتهي المسار بأولوية من يسعى مخلصًا إلى تلقي الذكر."
+   }
+  ],
+  "together": [
+   {
+    "fr": "Demander, recevoir et préserver la guidance",
+    "ar": "طلب الهدى وتلقيه والثبات عليه",
+    "why": [
+     "La Fâtiha demande le chemin droit, Al-Baqara présente le Livre comme guidance et Âl ʿImrân demande que les cœurs ne dévient pas après avoir été guidés.",
+     "تطلب الفاتحة الصراط المستقيم، وتعرض البقرة الكتاب هدى، وتدعو آل عمران إلى ثبات القلوب بعد الهداية."
+    ],
+    "refs": [
+     {
+      "n": 1,
+      "a": 5,
+      "b": 7
+     },
+     {
+      "n": 2,
+      "a": 1,
+      "b": 5
+     },
+     {
+      "n": 3,
+      "a": 7,
+      "b": 9
+     }
+    ]
+   },
+   {
+    "fr": "La révélation et la transmission",
+    "ar": "الوحي وتبليغه",
+    "why": [
+     "Al-Qadr évoque la descente du Coran, An-Najm souligne la fidélité du message transmis, Al-ʿAlaq appelle à lire au nom du Créateur.",
+     "تذكر القدر نزول القرآن، وتؤكد النجم صدق الوحي، وتدعو العلق إلى القراءة باسم الخالق."
+    ],
+    "refs": [
+     {
+      "n": 97,
+      "a": 1,
+      "b": 5
+     },
+     {
+      "n": 53,
+      "a": 1,
+      "b": 18
+     },
+     {
+      "n": 96,
+      "a": 1,
+      "b": 5
+     }
+    ]
+   },
+   {
+    "fr": "L’écoute sincère",
+    "ar": "الإنصات الصادق",
+    "why": [
+     "Les djinns reconnaissent le caractère guidant du Coran ; ʿAbasa rappelle l’importance de celui qui vient chercher le rappel.",
+     "يعترف الجن بهداية القرآن، وتذكّر عبس بأهمية من يسعى إلى الذكر."
+    ],
+    "refs": [
+     {
+      "n": 72,
+      "a": 1,
+      "b": 2
+     },
+     {
+      "n": 80,
+      "a": 1,
+      "b": 10
+     }
+    ]
    }
   ]
  },
@@ -315,6 +464,103 @@ self.filOrGlobal = [
     "fr": "L’illusion de la richesse trouve un contre-exemple dans le sort annoncé d’Abou Lahab.",
     "ar": "يجد وهم المال مثالًا مضادًا في المصير المذكور لأبي لهب."
    }
+  ],
+  "together": [
+   {
+    "fr": "L’orgueil face à la vérité",
+    "ar": "الاستكبار أمام الحق",
+    "why": [
+     "Iblis invoque sa supériorité ; An-Naml décrit le rejet des signes malgré la conviction intérieure.",
+     "يحتج إبليس بتفوقه، وتصف النمل جحود الآيات مع استيقان النفس بها."
+    ],
+    "refs": [
+     {
+      "n": 7,
+      "a": 11,
+      "b": 25
+     },
+     {
+      "n": 27,
+      "a": 13,
+      "b": 14
+     }
+    ]
+   },
+   {
+    "fr": "Trois regards sur l’appel de Nouh",
+    "ar": "ثلاث زوايا لدعوة نوح",
+    "why": [
+     "Ash-Shuʿarâʾ rapporte les objections du peuple, Nûḥ ses démarches et Al-Qamar le dénouement du récit et son avertissement.",
+     "تعرض الشعراء اعتراضات قوم نوح، وتبيّن نوح جهوده في الدعوة، وتذكر القمر عاقبة القصة وعبرتها."
+    ],
+    "refs": [
+     {
+      "n": 26,
+      "a": 105,
+      "b": 122
+     },
+     {
+      "n": 71,
+      "a": 5,
+      "b": 10
+     },
+     {
+      "n": 54,
+      "a": 9,
+      "b": 17
+     }
+    ]
+   },
+   {
+    "fr": "Écouter ou se fermer au rappel",
+    "ar": "الإنصات للذكر أو الإعراض عنه",
+    "why": [
+     "Dans Al-Aḥqâf les djinns écoutent puis avertissent leur peuple ; dans Fuṣṣilat certains déclarent leurs cœurs et leurs oreilles fermés au message.",
+     "في الأحقاف ينصت الجن ثم ينذرون قومهم، وفي فصلت يعلن بعض المخاطبين وجود حجاب وثقل في السمع."
+    ],
+    "refs": [
+     {
+      "n": 46,
+      "a": 29,
+      "b": 35
+     },
+     {
+      "n": 41,
+      "a": 4,
+      "b": 5
+     }
+    ]
+   },
+   {
+    "fr": "La richesse et ses illusions",
+    "ar": "المال وأوهامه",
+    "why": [
+     "L’amour des biens, la rivalité dans l’accumulation et l’illusion de l’immortalité par la fortune sont mis en regard de l’inutilité des biens d’Abou Lahab.",
+     "يوضع حب المال والتكاثر ووهم الخلود به في مقابل عدم إغناء مال أبي لهب عنه."
+    ],
+    "refs": [
+     {
+      "n": 100,
+      "a": 6,
+      "b": 11
+     },
+     {
+      "n": 102,
+      "a": 1,
+      "b": 8
+     },
+     {
+      "n": 104,
+      "a": 1,
+      "b": 3
+     },
+     {
+      "n": 111,
+      "a": 1,
+      "b": 5
+     }
+    ]
+   }
   ]
  },
  {
@@ -437,6 +683,108 @@ self.filOrGlobal = [
     "fr": "Le soutien dans la difficulté s’accompagne d’une invitation à croire, à pardonner et à partager selon ses forces.",
     "ar": "يقترن العون في الشدة بالدعوة إلى الإيمان والعفو والإنفاق قدر الاستطاعة."
    }
+  ],
+  "together": [
+   {
+    "fr": "La foi à l’épreuve",
+    "ar": "الإيمان والابتلاء",
+    "why": [
+     "Al-ʿAnkabût annonce que la foi est éprouvée ; Al-Burûj rapporte la persécution de croyants, sans réduire l’épreuve à une délivrance terrestre.",
+     "تبيّن العنكبوت أن الإيمان يُبتلى، وتذكر البروج اضطهاد المؤمنين دون حصر معنى الابتلاء في النجاة الدنيوية."
+    ],
+    "refs": [
+     {
+      "n": 29,
+      "a": 2,
+      "b": 3
+     },
+     {
+      "n": 85,
+      "a": 4,
+      "b": 11
+     }
+    ]
+   },
+   {
+    "fr": "L’illusion de la sécurité",
+    "ar": "وهم الأمان",
+    "why": [
+     "Le propriétaire des jardins se croit à l’abri de la perte ; Yûnus montre la fragilité en mer et le risque d’oublier le secours reçu.",
+     "يظن صاحب الجنتين أنه في مأمن من الزوال، وتبيّن يونس الشدة في البحر وخطر نسيان النجاة."
+    ],
+    "refs": [
+     {
+      "n": 18,
+      "a": 32,
+      "b": 44
+     },
+     {
+      "n": 10,
+      "a": 22,
+      "b": 23
+     }
+    ]
+   },
+   {
+    "fr": "Moussa : la peur et le soutien",
+    "ar": "موسى: الخوف والعون",
+    "why": [
+     "Ṭâ-Hâ rassure Moussa et Haroun dans leur mission ; Al-Qaṣaṣ raconte le soutien reçu par sa mère lorsqu’elle craint pour son enfant.",
+     "تطمئن طه موسى وهارون في مهمتهما، وتروي القصص ما تلقته أم موسى من عون حين خافت على طفلها."
+    ],
+    "refs": [
+     {
+      "n": 20,
+      "a": 42,
+      "b": 46
+     },
+     {
+      "n": 28,
+      "a": 7,
+      "b": 13
+     }
+    ]
+   },
+   {
+    "fr": "Deux visions : accomplissement et promesse",
+    "ar": "رؤيتان: التحقق والوعد",
+    "why": [
+     "Yûsuf reconnaît l’accomplissement de son rêve ; Al-Fatḥ évoque la vision véridique de l’entrée dans le sanctuaire, promise dans le texte.",
+     "يعترف يوسف بتحقق رؤياه، ويذكر الفتح الرؤيا الصادقة والوعد بدخول المسجد الحرام."
+    ],
+    "refs": [
+     {
+      "n": 12,
+      "a": 99,
+      "b": 101
+     },
+     {
+      "n": 48,
+      "a": 27,
+      "b": 28
+     }
+    ]
+   },
+   {
+    "fr": "La consolation et l’espérance",
+    "ar": "التسلية والرجاء",
+    "why": [
+     "Ad-Duḥâ rappelle les bienfaits et l’accompagnement reçus ; Ash-Sharḥ associe la facilité à la difficulté et invite à se tourner vers Allah.",
+     "تذكّر الضحى بالنعم والرعاية، وتقرن الشرح اليسر بالعسر وتدعو إلى التوجه إلى الله."
+    ],
+    "refs": [
+     {
+      "n": 93,
+      "a": 1,
+      "b": 8
+     },
+     {
+      "n": 94,
+      "a": 5,
+      "b": 8
+     }
+    ]
+   }
   ]
  },
  {
@@ -558,6 +906,93 @@ self.filOrGlobal = [
     "b": 3,
     "fr": "Louange et retour s’intègrent à la synthèse du temps bien employé : foi, actes, vérité et patience.",
     "ar": "يندرج الحمد والرجوع ضمن خلاصة حسن اغتنام الزمن: الإيمان والعمل والحق والصبر."
+   }
+  ],
+  "together": [
+   {
+    "fr": "Les dispositions de l’âme et les actes",
+    "ar": "أحوال النفس والعمل",
+    "why": [
+     "Ash-Shams pose la purification de l’âme, Al-Layl oppose les choix de conduite et Al-Maʿârij décrit notamment la constance et le partage.",
+     "تطرح الشمس تزكية النفس، وتقابل الليل بين اختيارات السلوك، وتذكر المعارج الثبات والإنفاق."
+    ],
+    "refs": [
+     {
+      "n": 91,
+      "a": 7,
+      "b": 10
+     },
+     {
+      "n": 92,
+      "a": 4,
+      "b": 11
+     },
+     {
+      "n": 70,
+      "a": 19,
+      "b": 35
+     }
+    ]
+   },
+   {
+    "fr": "Revenir sans désespérer",
+    "ar": "الإنابة وعدم القنوط",
+    "why": [
+     "Ṣâd illustre l’orientation de Soulayman vers Allah après son épreuve ; Az-Zumar appelle ceux qui ont commis des excès à ne pas désespérer et à revenir.",
+     "تبيّن ص إنابة سليمان بعد ابتلائه، وتدعو الزمر المسرفين إلى عدم القنوط والإنابة."
+    ],
+    "refs": [
+     {
+      "n": 38,
+      "a": 30,
+      "b": 35
+     },
+     {
+      "n": 39,
+      "a": 53,
+      "b": 55
+     }
+    ]
+   },
+   {
+    "fr": "Les deux demandes de protection",
+    "ar": "المعوذتان",
+    "why": [
+     "Al-Falaq demande refuge contre différents maux ; An-Nâs précise le refuge contre la suggestion insidieuse.",
+     "تدعو الفلق إلى الاستعاذة من شرور متعددة، وتخصّ الناس الاستعاذة من شر الوسواس الخناس."
+    ],
+    "refs": [
+     {
+      "n": 113,
+      "a": 1,
+      "b": 5
+     },
+     {
+      "n": 114,
+      "a": 1,
+      "b": 6
+     }
+    ]
+   },
+   {
+    "fr": "Se préparer et agir",
+    "ar": "الاستعداد والعمل",
+    "why": [
+     "La récitation nocturne et le rappel dans Al-Muzzammil éclairent, par complémentarité, l’appel à avertir et à se purifier dans Al-Muddaththir.",
+     "تكمل تلاوة الليل والذكر في المزمل الأمر بالإنذار والتطهر في المدثر."
+    ],
+    "refs": [
+     {
+      "n": 73,
+      "a": 1,
+      "b": 9
+     },
+     {
+      "n": 74,
+      "a": 1,
+      "b": 7
+     }
+    ]
    }
   ]
  },
@@ -737,6 +1172,138 @@ self.filOrGlobal = [
     "fr": "Le refus d’un petit secours rejoint l’injustice commerciale : prendre pleinement et donner moins, malgré le compte à venir.",
     "ar": "يلتقي منع المعونة بظلم المعاملة: استيفاء الحق وبخس حق الغير رغم الحساب."
    }
+  ],
+  "together": [
+   {
+    "fr": "Les devoirs envers les parents",
+    "ar": "حقوق الوالدين",
+    "why": [
+     "Al-Isrâʾ rappelle la bienveillance envers les parents ; Luqmân en précise l’importance dans un ensemble de conseils et de devoirs.",
+     "تذكّر الإسراء بالإحسان إلى الوالدين، وتبيّن لقمان أهميته ضمن الوصايا والواجبات."
+    ],
+    "refs": [
+     {
+      "n": 17,
+      "a": 22,
+      "b": 39
+     },
+     {
+      "n": 31,
+      "a": 12,
+      "b": 19
+     }
+    ]
+   },
+   {
+    "fr": "La justice malgré la différence",
+    "ar": "العدل رغم الاختلاف",
+    "why": [
+     "Al-Mâʾida interdit de laisser l’hostilité détourner de la justice ; Al-Mumtaḥana autorise la bienveillance et l’équité envers ceux qui ne combattent pas les croyants pour leur foi et ne les expulsent pas.",
+     "تنهى المائدة عن أن يحمل البغض على ترك العدل، وتجيز الممتحنة البر والقسط لمن لم يقاتل المؤمنين في الدين ولم يخرجهم من ديارهم."
+    ],
+    "refs": [
+     {
+      "n": 5,
+      "a": 8,
+      "b": 8
+     },
+     {
+      "n": 60,
+      "a": 8,
+      "b": 9
+     }
+    ]
+   },
+   {
+    "fr": "La responsabilité de la parole",
+    "ar": "مسؤولية الكلمة",
+    "why": [
+     "An-Nûr traite de l’accusation, Al-Ḥujurât de la vérification des nouvelles et du respect, Al-Mujâdila des conversations privées et de leur contenu.",
+     "تعالج النور الاتهام، والحجرات التثبت من الأخبار واحترام الآخرين، والمجادلة النجوى ومضمونها."
+    ],
+    "refs": [
+     {
+      "n": 24,
+      "a": 11,
+      "b": 20
+     },
+     {
+      "n": 49,
+      "a": 6,
+      "b": 13
+     },
+     {
+      "n": 58,
+      "a": 7,
+      "b": 11
+     }
+    ]
+   },
+   {
+    "fr": "La fidélité à la parole donnée",
+    "ar": "الوفاء بالقول والعهد",
+    "why": [
+     "Al-Aḥzâb loue la fidélité à l’engagement pris ; Aṣ-Ṣaff reproche la contradiction entre ce qu’on dit et ce qu’on fait.",
+     "تمدح الأحزاب صدق العهد، ويعاتب الصف على مخالفة القول للفعل."
+    ],
+    "refs": [
+     {
+      "n": 33,
+      "a": 23,
+      "b": 24
+     },
+     {
+      "n": 61,
+      "a": 2,
+      "b": 4
+     }
+    ]
+   },
+   {
+    "fr": "L’oubli du pauvre",
+    "ar": "إهمال المحتاج",
+    "why": [
+     "Le récit du jardin dans Al-Qalam, le blâme dans Al-Fajr et le portrait d’Al-Mâʿûn éclairent le refus d’aider le pauvre ou l’orphelin.",
+     "تضيء قصة أصحاب الجنة في القلم والعتاب في الفجر والوصف في الماعون صور حرمان المحتاج أو إهمال اليتيم."
+    ],
+    "refs": [
+     {
+      "n": 68,
+      "a": 17,
+      "b": 33
+     },
+     {
+      "n": 89,
+      "a": 15,
+      "b": 20
+     },
+     {
+      "n": 107,
+      "a": 1,
+      "b": 7
+     }
+    ]
+   },
+   {
+    "fr": "Vers une solidarité désintéressée",
+    "ar": "الإحسان دون انتظار الجزاء",
+    "why": [
+     "Al-Balad décrit la voie difficile par des actes de solidarité ; Al-Insân souligne le don sans recherche de récompense ou de remerciement humains.",
+     "تصف البلد العقبة بأعمال الإحسان، وتؤكد الإنسان الإطعام دون طلب جزاء أو شكر من الناس."
+    ],
+    "refs": [
+     {
+      "n": 90,
+      "a": 11,
+      "b": 18
+     },
+     {
+      "n": 76,
+      "a": 8,
+      "b": 9
+     }
+    ]
+   }
   ]
  },
  {
@@ -865,6 +1432,98 @@ self.filOrGlobal = [
     "b": 8,
     "fr": "La balance rappelle qu’aucun acte, même infime, n’échappe à la rétribution.",
     "ar": "تذكّر الموازين بأن كل عمل ولو مثقال ذرة يظهر في الجزاء."
+   }
+  ],
+  "together": [
+   {
+    "fr": "La possibilité de la résurrection",
+    "ar": "إمكان البعث",
+    "why": [
+     "Maryam rappelle la première création, Yâ-Sîn répond à l’objection des os desséchés et Al-Qiyâma évoque la capacité de reconstituer le corps.",
+     "تذكّر مريم بالخلق الأول، وتجيب يس عن اعتراض العظام الرميم، وتذكر القيامة القدرة على إعادة تركيب الجسد."
+    ],
+    "refs": [
+     {
+      "n": 19,
+      "a": 66,
+      "b": 67
+     },
+     {
+      "n": 36,
+      "a": 77,
+      "b": 83
+     },
+     {
+      "n": 75,
+      "a": 1,
+      "b": 4
+     }
+    ]
+   },
+   {
+    "fr": "Le bouleversement et le dévoilement",
+    "ar": "انقلاب الكون وظهور الأعمال",
+    "why": [
+     "Al-Infiṭâr et At-Takwîr décrivent des bouleversements liés à la connaissance des actes ; Al-Inshiqâq évoque la rencontre et la réception du livre personnel.",
+     "تصف الانفطار والتكوير انقلاب الكون وظهور الأعمال، وتذكر الانشقاق اللقاء وتسلم الكتاب."
+    ],
+    "refs": [
+     {
+      "n": 82,
+      "a": 1,
+      "b": 12
+     },
+     {
+      "n": 81,
+      "a": 1,
+      "b": 14
+     },
+     {
+      "n": 84,
+      "a": 6,
+      "b": 15
+     }
+    ]
+   },
+   {
+    "fr": "Le Jour de la décision",
+    "ar": "يوم الفصل",
+    "why": [
+     "An-Nabaʾ annonce le Jour de la décision ; Al-Mursalât met en regard les sorts des pieux et des négateurs.",
+     "تعلن النبأ يوم الفصل، وتقابل المرسلات بين مصير المتقين والمكذبين."
+    ],
+    "refs": [
+     {
+      "n": 78,
+      "a": 6,
+      "b": 17
+     },
+     {
+      "n": 77,
+      "a": 41,
+      "b": 50
+     }
+    ]
+   },
+   {
+    "fr": "La balance et les actes infimes",
+    "ar": "الميزان والعمل اليسير",
+    "why": [
+     "Al-Qâriʿa oppose balances lourdes et légères ; Az-Zalzala rappelle que même le poids infime d’un bien ou d’un mal sera vu.",
+     "تقابل القارعة بين ثقل الموازين وخفتها، وتذكّر الزلزلة بأن مثقال الذرة من الخير أو الشر يُرى."
+    ],
+    "refs": [
+     {
+      "n": 101,
+      "a": 6,
+      "b": 11
+     },
+     {
+      "n": 99,
+      "a": 6,
+      "b": 8
+     }
+    ]
    }
   ]
  }

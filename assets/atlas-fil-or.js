@@ -46,6 +46,31 @@ function catalog(){
   label.append(count);btn.append(label,create("span",ar?"‹":"›","fil-chevron"));list.append(btn);
  });view.append(list);
 }
+// Les lectures conjointes sont des sélections éditoriales, pas des prescriptions.
+function together(g){
+ const groups=g.together||[], targets=new Map();
+ if(!groups.length)return targets;
+ const details=create("details",null,"fil-together surface");
+ const summary=create("summary",null,"fil-together-summary");
+ const heading=create("span");
+ bilingual(heading,"À lire ensemble","قراءات مقترحة معًا","strong");
+ summary.append(heading,create("span",String(groups.length),"mut"));
+ details.append(summary);
+ bilingual(details,"Lectures recommandées pour éclairer ces sourates l’une par l’autre, sans obligation ni ordre canonique.","قراءات مقترحة لفهم السور في ضوء بعضها، دون إلزام أو ترتيب توقيفي.","p","mut");
+ groups.forEach(group=>{
+  const article=create("div",null,"fil-together-group");
+  bilingual(article,group.fr,group.ar,"h3");
+  bilingual(article,group.refs.map(r=>meta.get(r.n).fr).join(" · "),group.refs.map(r=>meta.get(r.n).ar).join(" · "),"p","fil-together-names");
+  bilingual(article,group.why[0],group.why[1]);
+  const label=t(group.fr,group.ar);
+  const excerpts=button(t("Comparer les passages : ","مقارنة المقاطع: ")+group.refs.map(ref).join(" · "),()=>read(group.refs.flatMap(items),label,excerpts),"fil-ref fil-together-ref");
+  const full=button(t("Lire les sourates ensemble","قراءة السور معًا"),()=>read(group.refs.flatMap(all),label,full),"outil fil-together-read");
+  article.append(excerpts,full);details.append(article);
+  for(const r of group.refs)targets.set(r.n,{group,open:()=>{details.open=true;full.focus({preventScroll:true});article.scrollIntoView({block:"start",behavior:"instant"});}});
+ });
+ view.append(details);
+ return targets;
+}
 function showFamily(i,focus=true){
  const g=self.filOrGlobal[i];if(!g)return catalog();
  family=i;setUrl(i+1);view.replaceChildren();
@@ -54,6 +79,7 @@ function showFamily(i,focus=true){
  bilingual(view,g.fr,g.ar,"h2");bilingual(view,g.desc[0],g.desc[1]);
  const start=button(t("Lire le parcours intégral","قراءة المسار كاملًا"),()=>read(g.steps.flatMap(all),t(g.fr,g.ar),start),"outil fil-start");
  view.append(start);
+ const related=together(g);
  const list=create("ol",null,"fil-steps");
  g.steps.forEach((s,j)=>{
   const prev=g.steps[j-1], e=create("li",null,"fil-step");
@@ -68,6 +94,12 @@ function showFamily(i,focus=true){
   if(both){const a=create("span",meta.get(s.n).ar,"fil-ar");a.lang="ar";a.dir="rtl";title.append(a);}
   card.append(title);
   const axis=self.axeTransitions[s.n];bilingual(card,axis[0],axis[1]);
+  const rel=related.get(s.n);
+  if(rel){
+   const peers=rel.group.refs.filter(r=>r.n!==s.n).map(r=>name(r.n)).join(" · ");
+   const marker=button(t("À lire avec : ","تُقرأ مع: ")+peers,rel.open,"fil-together-marker");
+   card.append(marker);
+  }
   const lire=button(t("Lire la sourate","قراءة السورة"),()=>read(all(s),name(s.n),lire),"outil");
   card.append(lire);e.append(card);list.append(e);
  });view.append(list);
