@@ -34,6 +34,8 @@ function read(list,label,b){
  if(!list.length)return;
  CarteCadre.plein({items:list,query:home?"&atlas=1&fil-accueil=1":"&atlas=1",libelle:label,apres:()=>b.focus({preventScroll:true})});
 }
+// Phrase d’orientation de chaque parcours (angle choisi), sous la description.
+const ORIENT=[["Ce parcours commence par l’unicité d’Allah, puis passe à la création qui dépend de Lui et aux bienfaits qui appellent la gratitude.", "يبدأ هذا المسار بتوحيد الله، ثم ينتقل إلى الخلق المفتقر إليه، وإلى النعم التي تدعو إلى الشكر."], ["Ce parcours suit la guidance, de la demande du droit chemin à la descente de la révélation, jusqu’à ceux qui l’écoutent sincèrement.", "يتتبّع هذا المسار الهداية، من سؤال الصراط المستقيم إلى نزول الوحي، وصولًا إلى من يستمعون إليه بصدق."], ["Ce parcours rassemble les obstacles qui détournent de la vérité : l’orgueil, le refus des messagers, l’oreille fermée et l’illusion de la richesse.", "يجمع هذا المسار العوائق التي تصرف عن الحق: الكِبر، وردّ الرسل، وإغلاق السمع، ووهم الغنى."], ["Ce parcours traverse l’épreuve de la foi, les détresses des prophètes et leur secours, jusqu’à la consolation et l’espérance.", "يمرّ هذا المسار بابتلاء الإيمان وشدائد الأنبياء ونجاتهم، وصولًا إلى المواساة والرجاء."], ["Ce parcours va de la dignité de l’être humain à la purification de l’âme, au retour vers Allah et à la sincérité des actes.", "يمضي هذا المسار من كرامة الإنسان إلى تزكية النفس، والرجوع إلى الله، وصدق الأعمال."], ["Ce parcours fait de la foi une responsabilité envers les autres : parents, parole donnée, justice, et partage avec le pauvre.", "يجعل هذا المسار الإيمان مسؤولية تجاه الآخرين: الوالدين، والكلمة المعطاة، والعدل، ومواساة الفقير."], ["Ce parcours mène de la possibilité de la résurrection au Jour de la décision, où chaque acte, même infime, est pesé.", "يقود هذا المسار من إمكان البعث إلى يوم الفصل، حيث يُوزن كل عمل ولو كان مثقال ذرّة."]];
 const BOOK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 5v15c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 1zm0 0v14"/></svg>';
 // Titre bilingue sur une ligne : français à gauche, arabe à droite (dans toutes les langues).
 function titres(parent,fr,aa,tag="span",cls="fo-titres"){
@@ -111,7 +113,7 @@ function showFamily(i,focus=true){
  document.documentElement.dataset.filVue="parcours";
  if(standalone){const barre=create("div",null,"fo-barre");barre.append(back);view.append(barre);}else view.append(back);
  const entete=create("div",null,standalone?"fil-entete fo-tete":"fil-entete");
- if(standalone){entete.append(create("small",t("Parcours "+(i+1)+" sur "+self.filOrGlobal.length,"المسار "+(i+1)+" من "+self.filOrGlobal.length),"fo-sur"));titres(entete,g.fr,g.ar,"h2","fo-titres fo-h");entete.append(create("p",t(g.desc[0],g.desc[1]),"fo-desc"));}
+ if(standalone){entete.append(create("small",t("Parcours "+(i+1)+" sur "+self.filOrGlobal.length,"المسار "+(i+1)+" من "+self.filOrGlobal.length),"fo-sur"));titres(entete,g.fr,g.ar,"h2","fo-titres fo-h");entete.append(create("p",t(g.desc[0],g.desc[1]),"fo-desc"));const o=ORIENT[i];if(o){const po=create("p",null,"fo-orient"),f=create("span",o[0],"frx"),a=create("span",o[1],"arx");f.lang="fr";a.lang="ar";a.dir="rtl";po.append(f,a);entete.append(po)}}
  else{bilingual(entete,g.fr,g.ar,"h2");bilingual(entete,g.desc[0],g.desc[1]);}
  view.append(entete);
  const start=button(null,()=>read(g.steps.flatMap(all),t(g.fr,g.ar),start),"fil-start fil-read-link");
