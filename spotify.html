@@ -15,7 +15,7 @@
 <body><main>
 <a href="fatiha.html#familles">‹ Le Coran à travers Al-Fâtiha</a>
 <h1>Exporter vers Spotify</h1><span class="arabic" lang="ar" dir="rtl">تصدير المسارات إلى سبوتيفاي</span>
-<p class="muted">Outil personnel · v2 · Classement pédagogique, distinct de l’ordre canonique du muṣḥaf.</p>
+<p class="muted">Outil personnel · v3 · Classement pédagogique, distinct de l’ordre canonique du muṣḥaf.</p>
 <section>
 <h2>Connexion</h2>
 <p>Autorise l’application à créer et vérifier des playlists privées sur ton compte Spotify. Aucun mot de passe ni Client Secret n’est demandé.</p>
@@ -24,10 +24,10 @@
 </section>
 <section id="source" hidden>
 <h2>Récitation</h2>
-<p>Saad Al Ghamidi — <a href="https://open.spotify.com/album/2p9UjhiM8pRrAEhZLQbaay" target="_blank" rel="noopener noreferrer">Recited Quran (2018)</a> · 114 pistes.</p>
-<label for="album">Album Spotify (114 sourates, une piste par sourate, dans l’ordre du muṣḥaf)</label>
-<input id="album" type="url" value="https://open.spotify.com/album/2p9UjhiM8pRrAEhZLQbaay" spellcheck="false" autocapitalize="off">
-<p class="muted">Si une sourate est indisponible, l’outil essaie automatiquement les autres éditions de Saad Al Ghamidi. Aucune playlist n’est créée avant validation des 114 sourates.</p>
+<p>Saad Al Ghamidi — <a href="https://open.spotify.com/album/0oGF9ErSrziMHxfwU68NQe" target="_blank" rel="noopener noreferrer">The Holy Quran (2011)</a> · édition de référence.</p>
+<label for="album">Album de référence Spotify (idéalement les 114 sourates dans l’ordre du muṣḥaf)</label>
+<input id="album" type="url" value="https://open.spotify.com/album/0oGF9ErSrziMHxfwU68NQe" spellcheck="false" autocapitalize="off">
+<p class="muted">L’outil complète les sourates indisponibles avec d’autres éditions du même récitant. Une sourate longue peut comporter plusieurs pistes consécutives si tous ses versets sont couverts.</p>
 <button id="load">Préparer les playlists</button>
 <p id="loadStatus" role="status" aria-live="polite" class="muted"></p>
 <details id="diagnostic" hidden><summary>Diagnostic des éditions</summary><ul id="diagnosticList"></ul><p id="missing" class="warning"></p></details>
@@ -37,9 +37,10 @@
 <p id="summary"></p>
 <div id="mapping"></div>
 <p class="muted">Les titres des pistes proviennent de Spotify et sont cliquables. Vérifie que chaque titre correspond bien à la sourate annoncée, surtout les titres signalés.</p>
+<label class="check" id="partialLabel" hidden><input type="checkbox" id="allowPartial">J’accepte explicitement de créer un parcours incomplet, avec les sourates manquantes signalées dans le titre et la description des playlists.</label>
 <label class="check"><input type="checkbox" id="confirm">J’ai vérifié la correspondance des sourates et des pistes.</label>
 <label class="check"><input type="checkbox" id="families" checked>Créer les 7 playlists thématiques</label>
-<label class="check"><input type="checkbox" id="complete" checked>Créer aussi le parcours intégral (114 sourates, Al-Fâtiha en ouverture)</label>
+<label class="check"><input type="checkbox" id="complete" checked><span id="completeLabel">Créer aussi le parcours intégral (114 sourates, Al-Fâtiha en ouverture)</span></label>
 <button id="export" disabled>Créer les playlists privées</button>
 <p id="exportStatus" role="status" aria-live="polite"></p>
 <ol id="results" class="results"></ol>
@@ -137,7 +138,7 @@ async function getFamilies(){
  return groups;
 }
 const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g,"").toLowerCase().replace(/\b(surah|surat|sourat|sourate|sura)\b|سورة/g,"").replace(/[أإآٱ]/g,"ا").replace(/[^a-z\u0621-\u064a]/g,"");
-const aliases={1:["al fatihah"],3:["ali imran","aal imran"],9:["at tauba","at taubah","at tawbah"],21:["al anbya"],22:["al haj"],26:["ash shuaraa","ash shuara"],35:["fatir","faatir"],37:["as saffat"],40:["ghafir","al mumin"],41:["fussilat","ha mim sajdah"],42:["ash shuraa","ash shura"],51:["adh dhariyat"],58:["al mujadila"],61:["as saf","as saff"],64:["at tagabun"],74:["al muddathth"],75:["al qiyamat"],76:["ad dahr"],83:["al mutaffifin"],93:["ad duhaa"],94:["ash sharh","al inshirah"],106:["quraysh"],107:["al maun","al maoun"],108:["al kawthar"],111:["al lahab","al masad"],112:["al ikhlas","al ikhlaas"]};
+const aliases={1:["al fatihah"],2:["al baqarah","baqara","baqarah"],3:["ali imran","aal imran"],9:["at tauba","at taubah","at tawbah"],21:["al anbya"],22:["al haj"],26:["ash shuaraa","ash shuara"],35:["fatir","faatir"],37:["as saffat"],40:["ghafir","al mumin"],41:["fussilat","ha mim sajdah"],42:["ash shuraa","ash shura"],51:["adh dhariyat"],58:["al mujadila"],61:["as saf","as saff"],64:["at tagabun"],74:["al muddathth"],75:["al qiyamat"],76:["ad dahr"],83:["al mutaffifin"],93:["ad duhaa"],94:["ash sharh","al inshirah"],106:["quraysh","quraish","quraych"],107:["al maun","al maoun"],108:["al kawthar"],111:["al lahab","al masad","lahab","masad"],112:["al ikhlas","al ikhlaas"]};
 const skeleton=s=>normalize(s).replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/h$/,"");
 const namesFor=m=>[m.fr,m.ar,m.slug,...(aliases[m.n]||[])].map(normalize);
 function identify(canonical,t){
@@ -164,7 +165,31 @@ const DEFAULT_EDITIONS=[
  {id:"2p9UjhiM8pRrAEhZLQbaay",label:"Recited Quran (2018)"},
  {id:"0oGF9ErSrziMHxfwU68NQe",label:"The Holy Quran (2011)"}
 ];
+const EXTRA_EDITIONS=[
+ {id:"4h9moETVmmUiVdzef2jLkP",label:"The Holy Quran (2012, Jasmine Music)"},
+ {id:"69mS4Ccu9sEFphTexZuutp",label:"Al-Quran Al-Karim (2012, version découpée)",split:true}
+];
 const MARKET="CA"; // Avec un jeton utilisateur Spotify, le pays du compte est prioritaire.
+const pack=t=>({...t,uri:uriForWrite(t),playableUri:trackURI(t)});
+const recordings=m=>m?.tracks||(m?.track?[m.track]:[]);
+const durationOk=(n,t)=>n!==2||(Number.isFinite(t.duration_ms)&&t.duration_ms>=100*60*1000);
+function baqaraSegments(canonical,tracks,edition){
+ const m=canonical.find(x=>x.n===2);
+ // L'album indique précisément les plages de versets. Ne jamais accepter une plage partielle,
+ // un doublon, un saut, un chevauchement ou une piste indisponible.
+ const matches=tracks.flatMap(t=>{
+  const range=String(t?.name||"").match(/^\s*(?:surah|surat|sourat|sourate)?\s*(?:al[-\s]+)?baqarah?\s*\(\s*verse\s+(\d+)\s*[-–—]\s*verse\s+(\d+)\s*\)\s*$/i);
+  return range?[{t,start:Number(range[1]),end:Number(range[2])}]:[];
+ }).sort((a,b)=>a.start-b.start);
+ if(!m||matches.length<2)return null;
+ let expected=1;const ids=new Set(),parts=[];
+ for(const {t,start,end} of matches){
+  if(start!==expected||end<start||end>286||reason(t)||ids.has(uriForWrite(t))||ids.has(trackURI(t)))return null;
+  ids.add(uriForWrite(t));ids.add(trackURI(t));parts.push(pack(t));expected=end+1;
+ }
+ if(expected!==287)return null;
+ return {...m,track:parts[0],tracks:parts,checked:true,edition};
+}
 function mapEdition(canonical,tracks,edition){
  const map=new Map(),used=new Set(),bad=new Map();let unidentified=0,duplicate=0;
  const ids=tracks.map(t=>identify(canonical,t));
@@ -175,9 +200,10 @@ function mapEdition(canonical,tracks,edition){
   const problem=reason(t);if(problem){bad.set(problem,(bad.get(problem)||0)+1);return}
   const m=ids[i]||(safeOrder?canonical[i]:null);
   if(!m){unidentified++;return}
+  if(!durationOk(m.n,t)){bad.set("extrait trop court",(bad.get("extrait trop court")||0)+1);return}
   const original=uriForWrite(t),playable=trackURI(t);
   if(map.has(m.n)||used.has(playable)||used.has(original)){duplicate++;return}
-  map.set(m.n,{...m,track:{...t,uri:original,playableUri:playable},checked:!!ids[i],edition});used.add(playable);used.add(original);
+  map.set(m.n,{...m,track:pack(t),checked:!!ids[i],edition});used.add(playable);used.add(original);
  });
  return {map,diagnostic:tracks.length+" piste(s) reçue(s), "+map.size+" sourates utilisables"+(bad.size?" ; "+[...bad].map(([k,v])=>v+" "+k).join(", "):"")+(unidentified?" ; "+unidentified+" titre(s) non reconnu(s)":"")+(duplicate?" ; "+duplicate+" doublon(s)":"")};
 }
@@ -185,8 +211,8 @@ function combineEditions(canonical,results){
  // Privilégier une seule édition ; si aucune n'est complète, compléter uniquement avec le même récitant.
  const sorted=[...results].sort((a,b)=>b.map.size-a.map.size),merged=new Map(),used=new Set();
  for(const r of sorted)for(const [n,m] of r.map){
-  if(merged.has(n)||used.has(m.track.uri)||used.has(m.track.playableUri))continue;
-  merged.set(n,m);used.add(m.track.uri);used.add(m.track.playableUri);
+  if(merged.has(n)||recordings(m).some(t=>used.has(t.uri)||used.has(t.playableUri)))continue;
+  merged.set(n,m);for(const t of recordings(m)){used.add(t.uri);used.add(t.playableUri)}
  }
  return merged;
 }
@@ -198,28 +224,50 @@ async function loadEdition(canonical,edition){
  try{
   const tracks=await pages("albums/"+edition.id+"/tracks?limit=50&market="+MARKET);
   const result=mapEdition(canonical,tracks,edition.label);
-  diagnose(edition.label,result.diagnostic);return result;
+  diagnose(edition.label,result.diagnostic);
+  if(edition.split&&!result.map.has(2)){
+   const split=baqaraSegments(canonical,tracks,edition.label);
+   if(split){result.map.set(2,split);diagnose("Al-Baqara",recordings(split).length+" pistes consécutives, versets 1 à 286 vérifiés.")}
+   else diagnose("Al-Baqara","Découpage complet non confirmé ou piste indisponible.");
+  }
+  return result;
  }catch(e){diagnose(edition.label,errorText(e));if(mayTryAnother(e))return {map:new Map()};throw e}
 }
 async function findMissing(canonical,byN){
- // Chercher les pistes manquantes seulement : quota personnel limité.
+ // Limiter les requêtes aux seules sourates restantes, en variant la translittération.
  const missing=canonical.filter(m=>!byN.has(m.n));
  if(missing.length>12)return;
- const used=new Set([...byN.values()].flatMap(m=>[m.track.uri,m.track.playableUri]));
+ const used=new Set([...byN.values()].flatMap(m=>recordings(m).flatMap(t=>[t.uri,t.playableUri])));
+ const variants={2:["Surat Baqara","Al Baqarah","سورة البقرة"],106:["Quraish","Quraysh","سورة قريش"],111:["Al Lahab","Al Masad","سورة المسد"]};
  for(const m of missing){
   set("loadStatus","Recherche ciblée : "+m.fr+" ("+byN.size+"/114)…");
-  const title=(aliases[m.n]?.[0]||m.slug.replace(/-/g," "));
-  const query=new URLSearchParams({q:'track:"'+title+'" artist:"Saad Al Ghamidi"',type:"track",limit:"10",market:MARKET});
-  const r=await api("search?"+query);
-  const candidates=(r?.tracks?.items||[]).filter(t=>!reason(t)&&identify(canonical,t)?.n===m.n&&!used.has(uriForWrite(t))&&!used.has(trackURI(t)));
-  if(!candidates.length)continue;
-  // Éviter les versions courtes/partielles : conserver une correspondance de titre exacte, sans suffixe de fragment.
-  const t=candidates[0],original=uriForWrite(t),playable=trackURI(t);
-  byN.set(m.n,{...m,track:{...t,uri:original,playableUri:playable},checked:true,edition:t.album?.name||"Autre édition Spotify"});
-  used.add(original);used.add(playable);
+  let best=null,attempts=0;
+  for(const title of variants[m.n]||[m.slug.replace(/-/g," ")]){
+   attempts++;
+   const q=/[\u0600-\u06ff]/.test(title)?title+" سعد الغامدي":title+' artist:"Al Sheikh Saad Al Ghamidi"';
+   const query=new URLSearchParams({q,type:"track",limit:"10",market:MARKET});
+   const r=await api("search?"+query);
+   const candidates=(r?.tracks?.items||[]).filter(t=>!reason(t)&&identify(canonical,t)?.n===m.n&&durationOk(m.n,t)&&!used.has(uriForWrite(t))&&!used.has(trackURI(t)));
+   if(candidates.length){best=candidates[0];break}
+  }
+  // Le single « Surat Baqara » de 2011 existe dans le catalogue, en plus des albums complets.
+  if(!best&&m.n===2){
+   const q=new URLSearchParams({q:'Surat Baqara artist:"Al Sheikh Saad Al Ghamidi"',type:"album",limit:"10",market:MARKET});
+   const r=await api("search?"+q);
+   const albums=(r?.albums?.items||[]).filter(a=>isGhamidi(a)&&identify(canonical,a)?.n===2&&a.total_tracks===1&&/^[A-Za-z0-9]{22}$/.test(a.id||"")).slice(0,3);
+   for(const album of albums){
+    const ts=await pages("albums/"+album.id+"/tracks?limit=50&market="+MARKET);
+    best=ts.find(t=>!reason(t)&&identify(canonical,t)?.n===2&&durationOk(2,t)&&!used.has(uriForWrite(t))&&!used.has(trackURI(t)));
+    if(best){best={...best,album};break}
+   }
+  }
+  if(!best){diagnose(m.fr,"Aucune piste complète et disponible après "+attempts+" recherche(s).");continue}
+  const t=pack(best);byN.set(m.n,{...m,track:t,checked:true,edition:best.album?.name||"Autre édition Spotify"});
+  used.add(t.uri);used.add(t.playableUri);diagnose(m.fr,"Piste complète trouvée : "+best.name);
  }
 }
-function update(){ $("export").disabled=!plan||busy||started||!$("confirm").checked||!($("families").checked||$("complete").checked) }
+function canExport(){return plan&&!busy&&!started&&$("confirm").checked&&(!plan.missing.length||$("allowPartial").checked)&&($("families").checked||$("complete").checked)}
+function update(){ $("export").disabled=!canExport() }
 function makeLink(uri,label){const a=document.createElement("a");a.href="https://open.spotify.com/track/"+uri.split(":").pop();a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a}
 async function prepare(){
  if(busy||started)return;busy=true;plan=null;$("preview").hidden=true;$("load").disabled=true;set("loadStatus","Chargement de l’album et du parcours…");
@@ -244,54 +292,80 @@ async function prepare(){
    try{
     const t=await api("tracks/6XK4F3pLRGev8tqFyzDUVH?market="+MARKET);
     if(isGhamidi(t)&&/^[A-Za-z0-9]{22}$/.test(t.album?.id||"")&&!seen.has(t.album.id)){
-     const edition={id:t.album.id,label:t.album.name||"Édition supplémentaire"};
+     seen.add(t.album.id);const edition={id:t.album.id,label:t.album.name||"Édition supplémentaire"};
      set("loadStatus","Vérification : "+edition.label+"…");
      results.push(await loadEdition(canonical,edition));byN=combineEditions(canonical,results);
     }
    }catch(e){diagnose("Édition supplémentaire",errorText(e));if(!mayTryAnother(e))throw e}
   }
+  // Le catalogue comporte aussi une édition arabe (2008) distincte de l'édition anglaise.
+  if(byN.size<114){
+   try{
+    const t=await api("tracks/0wDyB7LTSi0wYJzaBkzvdt?market="+MARKET);
+    if(isGhamidi(t)&&/^[A-Za-z0-9]{22}$/.test(t.album?.id||"")&&!seen.has(t.album.id)){
+     seen.add(t.album.id);const edition={id:t.album.id,label:t.album.name||"Édition arabe"};
+     set("loadStatus","Vérification : "+edition.label+"…");
+     results.push(await loadEdition(canonical,edition));byN=combineEditions(canonical,results);
+    }
+   }catch(e){diagnose("Édition arabe",errorText(e));if(!mayTryAnother(e))throw e}
+  }
+  // Les deux éditions 2012 sont des recours distincts, pas des substitutions de récitant.
+  for(const edition of EXTRA_EDITIONS){
+   if(byN.size===114)break;if(seen.has(edition.id))continue;
+   seen.add(edition.id);set("loadStatus","Vérification : "+edition.label+"…");
+   results.push(await loadEdition(canonical,edition));byN=combineEditions(canonical,results);
+  }
   if(byN.size<114)await findMissing(canonical,byN);
-  if(byN.size!==114){
-   const missing=canonical.filter(m=>!byN.has(m.n));set("missing","Sourates manquantes : "+missing.map(m=>m.n+" "+m.fr).join(" · "));$("diagnostic").open=true;
-   throw new Error(byN.size+"/114 sourates disponibles et identifiées. Aucune playlist n’a été créée. Consulte le diagnostic ci-dessous.");
+  const missing=canonical.filter(m=>!byN.has(m.n));
+  if(missing.length){
+   set("missing","Sourates manquantes : "+missing.map(m=>m.n+" "+m.fr).join(" · "));$("diagnostic").open=true;
+   if(!byN.size)throw new Error("Aucune sourate disponible. Aucune playlist créée.");
   }
   const warnings=[...byN.values()].filter(m=>!m.checked);
   const reciter="Saad Al Ghamidi";
-  const parts=groups.map((g,i)=>({name:(i+1)+" · "+g.title,items:g.members.map(m=>byN.get(m.n))}));
-  plan={reciter,parts,full:[byN.get(1),...parts.flatMap(g=>g.items)]};
+  const item=m=>byN.get(m.n)||{...m,missing:true};
+  const parts=groups.map((g,i)=>({name:(i+1)+" · "+g.title,items:g.members.map(item)}));
+  plan={reciter,parts,full:[item(opening),...parts.flatMap(g=>g.items)],missing};
   $("mapping").replaceChildren();
   const addGroup=(name,items)=>{const d=document.createElement("details"),s=document.createElement("summary"),o=document.createElement("ol");s.textContent=name+" · "+items.length+" sourates";d.append(s,o);let needs=false;
-   for(const m of items){const li=document.createElement("li");li.append(document.createTextNode(m.n+" · "+m.fr+" — "),makeLink(m.track.playableUri||m.track.uri,m.track.name),document.createTextNode(" · "+m.edition));if(!m.checked){const w=document.createElement("small");w.className="warning";w.textContent=" (titre à vérifier)";li.append(w);needs=true}o.append(li)}
+   for(const m of items){const li=document.createElement("li");li.append(document.createTextNode(m.n+" · "+m.fr+" — "));
+    if(m.missing){const w=document.createElement("small");w.className="warning";w.textContent="Indisponible sur Spotify";li.append(w);needs=true}
+    else{recordings(m).forEach((t,i)=>{if(i)li.append(document.createTextNode(" · "));li.append(makeLink(t.playableUri||t.uri,t.name))});li.append(document.createTextNode(" · "+m.edition));if(!m.checked){const w=document.createElement("small");w.className="warning";w.textContent=" (titre à vérifier)";li.append(w);needs=true}}o.append(li)}
    if(needs)d.open=true;$("mapping").append(d)};
-  addGroup("Ouverture du parcours intégral",[byN.get(1)]);parts.forEach(p=>addGroup(p.name,p.items));
+  addGroup("Ouverture du parcours intégral",[item(opening)]);parts.forEach(p=>addGroup(p.name,p.items));
   const editionsUsed=[...new Set([...byN.values()].map(m=>m.edition))];
-  set("summary","114 sourates distinctes · "+reciter+" · "+editionsUsed.length+" édition(s) · "+warnings.length+" titre(s) à vérifier. Les 7 familles suivent exactement la page Al-Fâtiha.");
-  $("confirm").checked=false;$("preview").hidden=false;set("loadStatus","114/114 sourates prêtes. Vérifie l’aperçu ci-dessous.");
+  const totalTracks=[...byN.values()].reduce((n,m)=>n+recordings(m).length,0);
+  set("summary",byN.size+"/114 sourates · "+totalTracks+" pistes · "+reciter+" · "+editionsUsed.length+" édition(s) · "+warnings.length+" titre(s) à vérifier.");
+  $("partialLabel").hidden=!missing.length;$("allowPartial").checked=false;
+  set("completeLabel",missing.length?"Créer aussi le parcours disponible ("+byN.size+"/114 sourates)":"Créer aussi le parcours intégral (114 sourates, Al-Fâtiha en ouverture)");
+  $("confirm").checked=false;$("preview").hidden=false;
+  set("loadStatus",byN.size+"/114 sourates prêtes. "+(missing.length?"Les pistes manquantes sont signalées ; aucun export incomplet sans ton accord.":"Vérifie l’aperçu ci-dessous."));
  }catch(e){set("loadStatus",errorText(e))}
  finally{busy=false;$("load").disabled=false;update()}
 }
 async function create(){
- if(!plan||busy||started||!$("confirm").checked)return;
+ if(!canExport())return;
  const jobs=[];
  if($("families").checked)jobs.push(...plan.parts);
- if($("complete").checked)jobs.push({name:"00 · Le Coran à travers Al-Fâtiha — Intégral",items:plan.full});
- if(!jobs.length)return;
+ if($("complete").checked)jobs.push({name:"00 · Le Coran à travers Al-Fâtiha — "+(plan.missing.length?"Parcours disponible":"Intégral"),items:plan.full});
+ const ready=jobs.map(job=>{const absent=job.items.filter(m=>m.missing);return {name:job.name+(absent.length?" ("+(job.items.length-absent.length)+"/"+job.items.length+")":""),missing:absent,items:job.items.filter(m=>!m.missing)}}).filter(j=>j.items.length);
+ if(!ready.length){set("exportStatus","Aucune sourate disponible pour les playlists sélectionnées.");return}
  busy=true;started=true;update();$("load").disabled=true;$("album").disabled=true;$("disconnect").disabled=true;
- for(const id of ["confirm","families","complete"])$(id).disabled=true;
+ for(const id of ["confirm","families","complete","allowPartial"])$(id).disabled=true;
  let completed=0;
  try{
-  for(const job of jobs){
-   set("exportStatus","Création "+(completed+1)+"/"+jobs.length+" : "+job.name+"…");
-   const list=await api("me/playlists","POST",{name:job.name+" · "+plan.reciter,public:false,description:"Coran mot à mot — parcours pédagogique selon Al-Fâtiha. Récitation : "+plan.reciter});
+  for(const job of ready){
+   set("exportStatus","Création "+(completed+1)+"/"+ready.length+" : "+job.name+"…");
+   const list=await api("me/playlists","POST",{name:job.name+" · "+plan.reciter,public:false,description:"Coran mot à mot. Récitation : "+plan.reciter+(job.missing.length?". Incomplet : sourates absentes "+job.missing.map(m=>m.n).sort((a,b)=>a-b).join(", ")+".":"")});
    if(!/^[A-Za-z0-9]{22}$/.test(list?.id))throw new Error("Spotify n’a pas renvoyé l’identifiant de la playlist.");
    const li=document.createElement("li"),link=document.createElement("a"),status=document.createElement("span");link.href="https://open.spotify.com/playlist/"+list.id;link.target="_blank";link.rel="noopener noreferrer";link.textContent=job.name;status.textContent=" — création en cours";li.append(link,status);$("results").append(li);
    try{
-    const uris=job.items.map(m=>m.track.uri);
+    const expectedTracks=job.items.flatMap(recordings),uris=expectedTracks.map(t=>t.uri);
     for(let k=0;k<uris.length;k+=100)await api("playlists/"+list.id+"/items","POST",{uris:uris.slice(k,k+100)});
     const actual=await pages("playlists/"+list.id+"/items?limit=100&market="+MARKET);
     const actualTracks=actual.map(x=>x.item||x.track);
-    if(actualTracks.length!==uris.length||actualTracks.some((t,i)=>{const expected=job.items[i].track;return ![expected.uri,expected.playableUri].includes(trackURI(t))&&![expected.uri,expected.playableUri].includes(trackURI(t?.linked_from))}))throw new Error("La vérification de l’ordre n’a pas abouti.");
-    status.textContent=" — "+uris.length+" pistes, ordre vérifié";completed++;
+    if(actualTracks.length!==uris.length||actualTracks.some((t,i)=>{const expected=expectedTracks[i];return ![expected.uri,expected.playableUri].includes(trackURI(t))&&![expected.uri,expected.playableUri].includes(trackURI(t?.linked_from))}))throw new Error("La vérification de l’ordre n’a pas abouti.");
+    status.textContent=" — "+job.items.length+" sourates, "+uris.length+" pistes, ordre vérifié"+(job.missing.length?" (incomplet)":"");completed++;
    }catch(e){status.textContent=" — à vérifier sur Spotify";throw e}
   }
   set("exportStatus",completed+" playlist(s) créée(s) et vérifiée(s). Dans Spotify, sélectionne l’ordre personnalisé et désactive la lecture aléatoire.");
@@ -301,7 +375,7 @@ async function create(){
 $("connect").onclick=connect;$("disconnect").onclick=()=>{if(busy)return;token=null;sessionStorage.removeItem(AUTH);location.replace(REDIRECT)};
 $("load").onclick=prepare;$("export").onclick=create;
 $("album").addEventListener("input",()=>{if(!started){plan=null;$("preview").hidden=true;update()}});
-["confirm","families","complete"].forEach(id=>$(id).addEventListener("change",update));
+["confirm","families","complete","allowPartial"].forEach(id=>$(id).addEventListener("change",update));
 callback();
 </script>
 </body></html>
