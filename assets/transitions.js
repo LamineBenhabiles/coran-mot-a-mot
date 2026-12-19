@@ -3589,8 +3589,8 @@ self.transitionsLecture = {
  },
  "44": {
   "1": [
-   "L’avertissement donné par miséricorde invite à changer avant que les avantages dont on se croyait maître ne disparaissent. Le serment par le Livre clair souligne le sérieux du message révélé de nuit. Face à la fumée, les hommes promettent de croire si elle se dissipe.",
-   "الإنذار رحمة تدعو إلى الرجوع قبل زوال ما يظن الإنسان أنه يملكه. يقسم الله بالكتاب المبين الذي أُنزِل في ليلة مباركة؛ وعند الدخان يعد الناس بالإيمان إن كُشف عنهم.",
+   "L’avertissement donné par miséricorde invite à changer avant que les avantages dont on se croyait maître ne disparaissent (44:25–28). Le serment par le Livre clair souligne le sérieux du message révélé de nuit (44:2–3). Face à la fumée, les hommes promettent de croire si elle se dissipe (44:10–12).",
+   "الإنذار رحمة تدعو إلى الرجوع قبل زوال ما يظن الإنسان أنه يملكه (44:25–28). يقسم الله بالكتاب المبين الذي أُنزِل في ليلة مباركة (44:2–3)؛ وعند الدخان يعد الناس بالإيمان إن كُشف عنهم (44:10–12).",
    "La nuit bénie · la fumée",
    "الليلة المباركة · الدخان",
    16,
@@ -3609,8 +3609,8 @@ self.transitionsLecture = {
    17
   ],
   "34": [
-   "Ces disparitions répondent à ceux qui ne voient rien après la mort. La création a un but et un jour départagera les hommes.",
-   "تقابل هذه العاقبة إنكار الرجوع بعد الموت؛ فلم يخلق الله السماوات والأرض لاعبين، ويوم الفصل ميقات الجميع.",
+   "Ces disparitions répondent à ceux qui ne voient rien après la mort (44:34–35). La création a un but et un jour départagera les hommes (44:38–40).",
+   "تقابل هذه العاقبة إنكار الرجوع بعد الموت (44:34–35)؛ فلم يخلق الله السماوات والأرض لاعبين، ويوم الفصل ميقات الجميع (44:38–40).",
    "« Il n'y a qu'une mort »",
    "«إن هي إلا موتتنا الأولى»",
    42,
@@ -3619,8 +3619,8 @@ self.transitionsLecture = {
    34
   ],
   "43": [
-   "La nourriture comparée au métal fondu fait sentir une souffrance intérieure que l’ancien prestige ne peut atténuer.",
-   "ويقابل ما افتتن به الناس من النعيم طعام الزقوم الذي يغلي في البطون غلي الحميم.",
+   "La nourriture comparée au métal fondu fait sentir une souffrance intérieure que l’ancien prestige ne peut atténuer (44:43–49).",
+   "ويقابل ما افتتن به الناس من النعيم طعام الزقوم الذي يغلي في البطون غلي الحميم (44:43–46).",
    "L'arbre de Zaqqûm",
    "شجرة الزقوم",
    50,
@@ -3629,8 +3629,8 @@ self.transitionsLecture = {
    43
   ],
   "51": [
-   "À cette fausse sécurité répond une demeure où l’on peut demander des fruits sans craindre de tout perdre.",
-   "بعد ذلك العذاب يصف النص مقام المتقين الآمن، يدعون فيه بكل فاكهة ولا يذوقون فيه الموت إلا الموتة الأولى.",
+   "À cette fausse sécurité répond une demeure où l’on peut demander des fruits sans craindre de tout perdre (44:51–56).",
+   "بعد ذلك العذاب يصف النص مقام المتقين الآمن، يدعون فيه بكل فاكهة ولا يذوقون فيه الموت إلا الموتة الأولى (44:51–56).",
    "Les pieux en lieu sûr",
    "المتقون في مقام أمين",
    59,
@@ -3641,8 +3641,8 @@ self.transitionsLecture = {
  },
  "45": {
   "1": [
-   "Prendre ses désirs pour guide empêche de lire les signes du monde et prépare la surprise de retrouver ses actes inscrits. La pluie et les vents sont familiers. Les reconnaître comme des signes demande pourtant de dépasser l’habitude.",
-   "من اتخذ هواه دليلًا قد يعرض عن الآيات ويُفاجأ بما سجله كتاب أعماله. المطر والرياح مشهودة كل يوم؛ لكن الانتفاع بكونها آيات يحتاج إلى يقين وعقل.",
+   "Prendre ses désirs pour guide empêche de lire les signes du monde (45:23) et prépare la surprise de retrouver ses actes inscrits (45:28–29). La pluie et les vents sont familiers (45:5). Les reconnaître comme des signes demande pourtant de dépasser l’habitude (45:3–5).",
+   "من اتخذ هواه دليلًا قد يعرض عن الآيات (45:23) ويُفاجأ بما سجله كتاب أعماله (45:28–29). المطر والرياح مشهودة كل يوم (45:5)؛ لكن الانتفاع بكونها آيات يحتاج إلى يقين وعقل (45:3–5).",
    "Les signes dans les cieux et la terre",
    "الآيات في السماوات والأرض",
    15,
@@ -3651,8 +3651,8 @@ self.transitionsLecture = {
    2
   ],
   "16": [
-   "Recevoir un Livre ne suffit pas davantage. La rivalité peut diviser ceux qui possèdent déjà la connaissance.",
-   "ولا يكفي تلقي الكتاب إذا وقع الاختلاف بعد العلم بغيًا بين الناس.",
+   "Recevoir un Livre ne suffit pas davantage (45:16). La rivalité peut diviser ceux qui possèdent déjà la connaissance (45:17).",
+   "ولا يكفي تلقي الكتاب (45:16) إذا وقع الاختلاف بعد العلم بغيًا بين الناس (45:17).",
    "Les enfants d'Israël · la voie",
    "بنو إسرائيل · الشريعة",
    20,
@@ -3661,8 +3661,8 @@ self.transitionsLecture = {
    16
   ],
   "21": [
-   "Le registre met fin aux prétentions. À genoux, chaque communauté découvre ce qu’elle a fait du savoir reçu.",
-   "تجثو كل أمة وتُدعى إلى كتابها؛ فينقطع الوهم حين تُرى الأعمال التي استُنسخت.",
+   "Le registre met fin aux prétentions (45:29). À genoux, chaque communauté découvre ce qu’elle a fait du savoir reçu (45:28).",
+   "تجثو كل أمة وتُدعى إلى كتابها (45:28)؛ فينقطع الوهم حين تُرى الأعمال التي استُنسخت (45:29).",
    "Celui qui prend sa passion pour dieu · chaque communauté à genoux",
    "من اتخذ إلهه هواه · كل أمة جاثية",
    37,
@@ -3673,8 +3673,8 @@ self.transitionsLecture = {
  },
  "46": {
   "1": [
-   "Un proche peut rejeter un appel bienveillant tandis que des auditeurs inattendus l’écoutent et le transmettent. Le Messager s’inscrit dans une continuité. Il suit ce qui lui est révélé sans prétendre maîtriser l’avenir.",
-   "قد يرفض قريب الدعوة الرحيمة، بينما يصغي مستمع غير متوقع ثم ينقل ما سمع. الرسول ليس بدعًا من الرسل، بل يتبع ما يوحى إليه ولا يدعي علم ما سيُفعل به أو بمخاطبيه.",
+   "Un proche peut rejeter un appel bienveillant (46:17) tandis que des auditeurs inattendus l’écoutent et le transmettent (46:29). Le Messager s’inscrit dans une continuité. Il suit ce qui lui est révélé sans prétendre maîtriser l’avenir (46:9).",
+   "قد يرفض قريب الدعوة الرحيمة (46:17)، بينما يصغي مستمع غير متوقع ثم ينقل ما سمع (46:29). الرسول ليس بدعًا من الرسل، بل يتبع ما يوحى إليه ولا يدعي علم ما سيُفعل به أو بمخاطبيه (46:9).",
    "Le Livre · dis : « Je ne suis pas une innovation »",
    "الكتاب · قل: «ما كنت بدعا من الرسل»",
    14,
@@ -3683,8 +3683,8 @@ self.transitionsLecture = {
    2
   ],
   "15": [
-   "La réponse au message divise jusque dans les foyers. Un enfant prie pour ses parents, un autre raille leur appel à croire au retour.",
-   "ويظهر اختلاف الاستجابة داخل الأسرة: يدعو إنسان لوالديه، ويستهزئ آخر بوعد البعث الذي يذكّرانه به.",
+   "La réponse au message divise jusque dans les foyers. Un enfant prie pour ses parents (46:15), un autre raille leur appel à croire au retour (46:17).",
+   "ويظهر اختلاف الاستجابة داخل الأسرة: يدعو إنسان لوالديه (46:15)، ويستهزئ آخر بوعد البعث الذي يذكّرانه به (46:17).",
    "Les parents et l'enfant",
    "الوالدان والولد",
    20,
@@ -3703,8 +3703,8 @@ self.transitionsLecture = {
    21
   ],
   "29": [
-   "Les djinns, eux, demandent le silence puis retournent avertir les leurs. Le Prophète peut donc patienter même quand les siens refusent.",
-   "أما الجن فيطلب بعضهم الإنصات للقرآن، ثم يرجعون منذرين قومهم؛ فيختم النص بدعوة النبي للصبر.",
+   "Les djinns, eux, demandent le silence puis retournent avertir les leurs (46:29). Le Prophète peut donc patienter même quand les siens refusent (46:35).",
+   "أما الجن فيطلب بعضهم الإنصات للقرآن، ثم يرجعون منذرين قومهم (46:29)؛ فيختم النص بدعوة النبي للصبر (46:35).",
    "Les djinns écoutent le Coran · endure",
    "الجن يستمعون القرآن · فاصبر",
    35,
@@ -3715,8 +3715,8 @@ self.transitionsLecture = {
  },
  "47": {
   "1": [
-   "La manière d’écouter, d’obéir et de donner révèle si la foi a vraiment changé nos priorités. Le contraste entre les œuvres perdues et les œuvres préservées devient sensible dans la description de l’eau, du lait, du vin et du miel du Paradis.",
-   "تكشف الاستجابة بالسماع والطاعة والإنفاق هل غيّر الإيمان أولويات الإنسان. يظهر الفرق بين إضلال الأعمال وإصلاح حال المؤمنين، ويُجسّد وصف أنهار الجنة عاقبة من اتقى.",
+   "La manière d’écouter, d’obéir et de donner révèle si la foi a vraiment changé nos priorités (47:16, 21, 38). Le contraste entre les œuvres perdues et les œuvres préservées (47:1–2) devient sensible dans la description de l’eau, du lait, du vin et du miel du Paradis (47:15).",
+   "تكشف الاستجابة بالسماع والطاعة والإنفاق هل غيّر الإيمان أولويات الإنسان (47:16، 21، 38). يظهر الفرق بين إضلال الأعمال وإصلاح حال المؤمنين (47:1–2)، ويُجسّد وصف أنهار الجنة عاقبة من اتقى (47:15).",
    "Ceux qui ont cru et ceux qui ont mécru · le Paradis",
    "الذين آمنوا والذين كفروا · الجنة",
    15,
@@ -3725,8 +3725,8 @@ self.transitionsLecture = {
    1
   ],
   "16": [
-   "Certains sortent sans savoir ce qui vient d’être dit. Le verrou sur le cœur décrit le refus de réfléchir malgré une écoute apparente.",
-   "وبعض من استمعوا يخرجون يسألون ماذا قال آنفًا؛ وتربط الآيات ذلك بالإعراض عن التدبر والأقفال على القلوب.",
+   "Certains sortent sans savoir ce qui vient d’être dit (47:16). Le verrou sur le cœur décrit le refus de réfléchir malgré une écoute apparente (47:24).",
+   "وبعض من استمعوا يخرجون يسألون ماذا قال آنفًا (47:16)؛ وتربط الآيات ذلك بالإعراض عن التدبر والأقفال على القلوب (47:24).",
    "Les hypocrites · ne méditent-ils pas ?",
    "المنافقون · أفلا يتدبرون؟",
    31,
@@ -3735,8 +3735,8 @@ self.transitionsLecture = {
    16
   ],
   "32": [
-   "L’appel à donner révèle ce blocage. Celui qui garde tout croit gagner, mais se prive lui-même du bien de son geste.",
-   "يُختبر هذا الإعراض عند الدعوة إلى الإنفاق؛ فمن يبخل فإنما يبخل عن نفسه والله الغني.",
+   "L’appel à donner révèle ce blocage. Celui qui garde tout croit gagner, mais se prive lui-même du bien de son geste (47:38).",
+   "يُختبر هذا الإعراض عند الدعوة إلى الإنفاق (47:38)؛ فمن يبخل فإنما يبخل عن نفسه والله الغني (47:38).",
    "Ne faiblissez pas · la vie présente n'est que jeu",
    "فلا تهنوا · إنما الحياة الدنيا لعب",
    38,
@@ -3747,8 +3747,8 @@ self.transitionsLecture = {
  },
  "48": {
   "1": [
-   "Ce qui paraît un retard peut ouvrir un chemin de paix et préparer une victoire que les croyants ne voient pas encore. Les croyants ont été empêchés d’atteindre le sanctuaire. Pourtant, Allah parle déjà de victoire et apaise leurs cœurs.",
-   "قد يكون ما يبدو تأخرًا طريقًا إلى فتح وأمن لم يتبين للمؤمنين بعد. مُنع المؤمنون من المسجد الحرام، ومع ذلك يعلن الله فتحًا مبينًا وينزل السكينة في قلوبهم.",
+   "Ce qui paraît un retard peut ouvrir un chemin de paix et préparer une victoire que les croyants ne voient pas encore (48:1, 27). Les croyants ont été empêchés d’atteindre le sanctuaire (48:25). Pourtant, Allah parle déjà de victoire et apaise leurs cœurs (48:1, 4).",
+   "قد يكون ما يبدو تأخرًا طريقًا إلى فتح وأمن لم يتبين للمؤمنين بعد (48:1، 27). مُنع المؤمنون من المسجد الحرام (48:25)، ومع ذلك يعلن الله فتحًا مبينًا وينزل السكينة في قلوبهم (48:1، 4).",
    "La victoire éclatante · l'allégeance",
    "الفتح المبين · البيعة",
    10,
@@ -3757,8 +3757,8 @@ self.transitionsLecture = {
    1
   ],
   "11": [
-   "Ceux qui sont restés pensaient que le Prophète et ses compagnons ne reviendraient pas. Leur excuse masque cette attente.",
-   "ظن المتخلّفون أن الرسول والمؤمنين لن يرجعوا إلى أهليهم أبدًا؛ فيكشف النص ظنهم وراء اعتذارهم.",
+   "Ceux qui sont restés pensaient que le Prophète et ses compagnons ne reviendraient pas (48:12). Leur excuse masque cette attente (48:11–12).",
+   "ظن المتخلّفون أن الرسول والمؤمنين لن يرجعوا إلى أهليهم أبدًا (48:12)؛ فيكشف النص ظنهم وراء اعتذارهم (48:11–12).",
    "Les Bédouins restés en arrière",
    "المخلفون من الأعراب",
    17,
@@ -3767,8 +3767,8 @@ self.transitionsLecture = {
    12
   ],
   "18": [
-   "Sous l’arbre, les présents s’engagent malgré l’incertitude. Allah connaît leur intention et leur donne la sérénité.",
-   "تحت الشجرة يبايع المؤمنون فيصدقهم الله ويعلم ما في قلوبهم وينزل السكينة عليهم.",
+   "Sous l’arbre, les présents s’engagent malgré l’incertitude. Allah connaît leur intention et leur donne la sérénité (48:18, 26).",
+   "تحت الشجرة يبايع المؤمنون فيصدقهم الله ويعلم ما في قلوبهم وينزل السكينة عليهم (48:18، 26).",
    "L’allégeance sous l’arbre et la sérénité",
    "البيعة تحت الشجرة والسكينة",
    26,
@@ -3777,8 +3777,8 @@ self.transitionsLecture = {
    18
   ],
   "27": [
-   "L’entrée annoncée se fera en sécurité. Comme une jeune pousse qui épaissit avant de tenir debout, la communauté se fortifie progressivement.",
-   "يتحقق وعد دخول المسجد الحرام آمنين بمشيئة الله، ويختم النص بمثل الزرع الذي يقوى تدريجيًا ويستوي على سوقه.",
+   "L’entrée annoncée se fera en sécurité (48:27). Comme une jeune pousse qui épaissit avant de tenir debout, la communauté se fortifie progressivement (48:29).",
+   "يتحقق وعد دخول المسجد الحرام آمنين بمشيئة الله (48:27)، ويختم النص بمثل الزرع الذي يقوى تدريجيًا ويستوي على سوقه (48:29).",
    "La vision véridique · Muḥammad et ceux qui sont avec lui",
    "الرؤيا الصادقة · محمد والذين معه",
    29,
