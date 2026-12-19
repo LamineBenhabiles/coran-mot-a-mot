@@ -28,5 +28,28 @@ self.ProgParcours=(()=>{
    const l=L();for(const n of ns||[])for(let v=1;v<=(V[n]||0);v++)if(l.charCodeAt(OFF[n]+v-1)!==49){if(n!==ns[0]||v>1)localStorage.setItem("position-"+cle,JSON.stringify(n+":"+v));return}
   }catch{}
  }
- return {bouton,points,ouvrir};
+ // Groupes repliables : seul le groupe en cours (première sourate non lue) est ouvert au chargement.
+ function ouvrirG(g,o){g.classList.toggle("ouvert",o);const b=g.querySelector(":scope>.fo-gbar");if(b)b.setAttribute("aria-expanded",String(o));const c=g.querySelector(":scope>.fo-gcorps");if(c)c.hidden=!o}
+ function groupes(liste){
+  if(!liste)return;const gs=[...liste.querySelectorAll("li.fo-groupe")];if(!gs.length)return;
+  gs.forEach(g=>{
+   if(!g.dataset.pli){
+    const head=g.querySelector(":scope>.fo-groupe-tete");if(!head)return;
+    const tg=document.createElement("button");tg.type="button";tg.className="fo-gbar";
+    const tit=head.querySelector(".fo-titres");if(tit)tg.append(tit);
+    const info=document.createElement("small");info.className="fo-ginfo";
+    const ic=document.createElement("span");ic.className="fo-gic";ic.textContent="▾";ic.setAttribute("aria-hidden","true");
+    tg.append(info,ic);
+    const corps=document.createElement("div");corps.className="fo-gcorps";
+    while(g.firstChild)corps.append(g.firstChild);
+    g.append(tg,corps);g.dataset.pli="1";
+    tg.onclick=()=>ouvrirG(g,!g.classList.contains("ouvert"));
+   }
+   const n=g.querySelectorAll(".fo-sourate").length,l=g.querySelectorAll(".fo-point.lu").length,info=g.querySelector(".fo-ginfo");
+   if(info)info.textContent=(ar()?n+" سورة":n+(n>1?" sourates":" sourate"))+(l?" · "+(l>=n?"✓":ar()?l+"/"+n+" مقروءة":l+"/"+n+(l>1?" lues":" lue")):"");
+   g.classList.toggle("fini",n>0&&l>=n);
+  });
+  if(!liste.dataset.pliInit){liste.dataset.pliInit="1";const cible=gs.find(g=>g.querySelector(".fo-point:not(.lu)"))||gs[0];gs.forEach(g=>ouvrirG(g,g===cible))}
+ }
+ return {bouton,points,ouvrir,groupes};
 })();

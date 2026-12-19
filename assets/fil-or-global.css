@@ -249,3 +249,24 @@ html[data-langue=ar] #atlas-fil .fo-lire-ic svg{margin:0 2px 0 0}
 #atlas-fil .fo-lire-barre[hidden]{display:none}
 #atlas-fil .fo-lire-barre i{display:block;height:100%;background:var(--bg);opacity:.85;border-radius:0 2px 2px 0}
 :is(#fil-standalone,#fatiha-page) .fo-point.lu{background:var(--pc,var(--or,#c9a24a));border-color:var(--pc,var(--or,#c9a24a));color:var(--bg)}
+/* Lignes compactes : la phrase « pourquoi ici » reste repliée derrière ▾, sur la ligne de la sourate */
+:is(#fil-standalone,#fatiha-page) .fil-step{position:relative}
+:is(#fil-standalone,#fatiha-page) .fil-step>.fo-pq:not(.ouvert){position:absolute;right:36px;bottom:8px;margin:0!important;padding:0!important;z-index:2;background:none}
+:is(#fil-standalone,#fatiha-page) .fil-step>.fo-pq:not(.ouvert) .fo-pq-txt{display:none}
+#atlas-fil #atlas-fil-view .fil-step>.fo-pq:not(.ouvert) .fo-pq-btn{width:34px;height:34px;min-height:0;padding:0;justify-content:center;align-items:center;border-radius:50%}
+#atlas-fil #atlas-fil-view .fil-step>.fo-pq:not(.ouvert) .fo-pq-btn:active{background:color-mix(in srgb,var(--or,#c9a24a) 15%,transparent)}
+:is(#fil-standalone,#fatiha-page) .fil-step>.fo-pq.ouvert{margin-top:-4px}
+/* Groupes repliables */
+#atlas-fil #atlas-fil-view .fo-gbar{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:2px 8px;width:100%;margin:0;padding:10px 12px;border:0;border-radius:10px;background:color-mix(in srgb,var(--or,#c9a24a) 10%,transparent);color:var(--ink);text-align:start;direction:ltr;font:inherit;font-size:13px;cursor:pointer;touch-action:manipulation}
+#atlas-fil #atlas-fil-view .fo-gbar .fo-titres{grid-column:1}
+#atlas-fil #atlas-fil-view .fo-gbar .fo-fr{font-weight:600}
+#atlas-fil #atlas-fil-view .fo-gbar .fo-ar{font-size:17px}
+#atlas-fil .fo-ginfo{grid-column:1;color:var(--mut);font-size:12px}
+#atlas-fil .fo-gic{grid-column:2;grid-row:1/span 2;justify-self:center;color:var(--or,#c9a24a);transition:transform .2s}
+#atlas-fil .fo-groupe.ouvert>.fo-gbar{border-radius:10px 10px 0 0}
+#atlas-fil .fo-groupe.ouvert .fo-gic{transform:rotate(180deg)}
+#atlas-fil .fo-groupe.fini .fo-ginfo{color:var(--or,#c9a24a)}
+#atlas-fil .fo-gcorps[hidden]{display:none}
+#atlas-fil #atlas-fil-view .fo-gcorps>.fo-groupe-tete{min-height:36px;margin:0;padding:6px 12px;border-radius:0;background:none!important}
+#fatiha-page .fo-parts .fo-gbar{background:color-mix(in srgb,var(--pc) 10%,transparent)!important}
+:is(#fil-standalone,#fatiha-page) .fo-gcorps>.fo-pq{margin:0;padding:0 12px}
