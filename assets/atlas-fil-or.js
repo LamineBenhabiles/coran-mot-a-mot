@@ -2,7 +2,7 @@
 (()=>{
 "use strict";
 if(window!==top&&new URLSearchParams(location.search).get("embed")==="1")return;
-const $=id=>document.getElementById(id), home=!!$("vues"), nav=$(home?"vues":"atlas-fil-nav"), panel=$("atlas-fil"), echoes=$("atlas-echoes");
+const $=id=>document.getElementById(id), standalone=!!$("fil-standalone"), home=standalone||!!$("vues"), nav=$(standalone?"fil-standalone":home?"vues":"atlas-fil-nav"), panel=$("atlas-fil"), echoes=$("atlas-echoes");
 const lang=document.documentElement.dataset.langue, ar=lang==="ar", both=lang!=="fr"&&!ar;
 const t=(fr,aa)=>ar?aa:fr, meta=new Map(SOURATES.map(s=>[s.n,s]));
 const create=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
@@ -65,7 +65,7 @@ function showFamily(i,focus=true){
  view.append(start);
  const related=together(g);
  // « Ce que disent les versets » : les phrases du parcours en points, avec leurs références (même cellule que l’onglet Thèmes).
- const resume=create("details",null,"fil-resume");resume.open=true;
+ const resume=create("details",null,"fil-resume");resume.open=!standalone;
  const sum=create("summary");const rt=create("span",null,"rt");
  rt.append(create("span",t("📖 Ce que disent les versets","📖 ما تقوله الآيات"),ar?"":"frx"));
  if(both){const a=create("span","ما تقوله الآيات","arx");a.lang="ar";a.dir="rtl";rt.append(a);}
@@ -86,7 +86,10 @@ function showFamily(i,focus=true){
  const list=create("ol",null,"fil-steps");
  g.steps.forEach((s,j)=>{
   const e=create("li",null,"fil-step");
-  if(self.celluleSourate){
+  if(standalone){
+   const m=meta.get(s.n),a=create("a",null,"fil-row fil-simple");a.href=m.page;
+   a.append(create("small",String(s.n),"mut"));const label=create("span",null,"fil-simple-label");bilingual(label,m.fr,m.ar,"span");a.append(label);e.append(a);
+  }else if(self.celluleSourate){
    const ul=create("ul",null,"cellules");ul.innerHTML="<li>"+celluleSourate(s.n)+"</li>";
    const cell=ul.querySelector("a.s");
    if(cell)cell.addEventListener("click",ev=>{
@@ -131,6 +134,7 @@ function close(){
  active=false;++serial;panel.hidden=true;if(!home){echoes.hidden=false;origin.setAttribute("aria-pressed","true");tab.setAttribute("aria-pressed","false");}setUrl(null);if(!home)window.scrollTo(0,scrollEcho);
 }
 const requested=()=>{const n=Number(new URLSearchParams(location.search).get("fil"));return Number.isInteger(n)&&n>=1&&n<=7?n:0};
-if(home){self.FilOrGlobalUI={ouvrir:()=>{if(!active)show(requested())},fermer:()=>{if(active)close();else if(new URLSearchParams(location.search).has("fil"))setUrl(null)}};}
+if(standalone){show(requested());}
+else if(home){self.FilOrGlobalUI={ouvrir:()=>{if(!active)show(requested())},fermer:()=>{if(active)close();else if(new URLSearchParams(location.search).has("fil"))setUrl(null)}};}
 else{origin.onclick=()=>{if(active)close()};tab.onclick=()=>{if(!active)show(0)};if(new URLSearchParams(location.search).has("fil"))show(requested());}
 })();
