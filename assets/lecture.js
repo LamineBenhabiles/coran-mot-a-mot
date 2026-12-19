@@ -1582,9 +1582,35 @@
       "#ar.tesbih-ar .tesbih-f{display:block;font-size:1.35em;line-height:1.9}#ar.tesbih-ar .w{cursor:inherit}" +
       "html.tesbih #ligne :is(.so,.vs,#infos-verset),html.tesbih #jz,html.tesbih #vn{display:none!important}" +
       "html.tesbih #mam{display:none!important}html.tesbih #tr{text-align:center;font-size:1.25em}html.tesbih #tr i{display:block;color:var(--mut);font-size:.8em;margin-top:6px;font-style:normal}" +
-      "html.tesbih main{padding-bottom:30px}html.tesbih #page{--fantome:color-mix(in srgb,var(--red) 55%,var(--line));box-shadow:0 12px 0 -5px var(--card),0 12px 0 -3px var(--fantome),0 24px 0 -11px var(--card),0 24px 0 -9px color-mix(in srgb,var(--fantome) 70%,transparent),0 26px 34px -16px rgba(0,0,0,.35)}";
+      "html.tesbih main{padding-bottom:30px}html.tesbih #page{--fantome:color-mix(in srgb,var(--red) 55%,var(--line));box-shadow:0 12px 0 -5px var(--card),0 12px 0 -3px var(--fantome),0 24px 0 -11px var(--card),0 24px 0 -9px color-mix(in srgb,var(--fantome) 70%,transparent),0 26px 34px -16px rgba(0,0,0,.35)}" +
+      "html.tesbih #page:is(.gl-d,.gl-g){animation:none}" +
+      "#page.tesbih-monte{animation:tesbihMonte .42s cubic-bezier(.2,.8,.3,1)}@keyframes tesbihMonte{from{transform:translateY(8px) scale(.985)}}" +
+      ".tesbih-vol{position:fixed!important;margin:0!important;z-index:60;pointer-events:none;box-sizing:border-box;box-shadow:0 20px 40px -10px rgba(0,0,0,.55)!important;animation:tesbihVol .55s cubic-bezier(.3,.6,.35,1) forwards}" +
+      ".tesbih-vol.g{animation-name:tesbihVolG}" +
+      "@keyframes tesbihVol{0%{transform:none}25%{transform:translate(18vw,-8px) rotate(5deg)}100%{transform:translate(125vw,-40px) rotate(12deg)}}" +
+      "@keyframes tesbihVolG{0%{transform:none}25%{transform:translate(-18vw,-8px) rotate(-5deg)}100%{transform:translate(-125vw,-40px) rotate(-12deg)}}" +
+      "@media(prefers-reduced-motion:reduce){.tesbih-vol{animation-duration:.01s}#page.tesbih-monte{animation:none}}";
     document.head.appendChild(st);
     document.documentElement.classList.add("tesbih", "carte-nom");
+    // Effet du Tesbih : la carte du dessus s'envole (à droite pour Suivant, à gauche pour Précédent)
+    // et la carte suivante monte du paquet.
+    function envoler(gauche) {
+      const r = carte.getBoundingClientRect(), copie = carte.cloneNode(true);
+      copie.classList.remove("gl-d", "gl-g", "tesbih-monte");
+      copie.setAttribute("aria-hidden", "true"); copie.inert = true;
+      copie.classList.add("carte", "tesbih-vol"); if (gauche) copie.classList.add("g");
+      const cs = getComputedStyle(carte);
+      Object.assign(copie.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", background: "color-mix(in srgb, var(--card) 78%, var(--or, var(--red)))", opacity: "1", borderRadius: cs.borderRadius, border: cs.border });
+      carte.after(copie);
+      copie.addEventListener("animationend", e => { if (e.target === copie) copie.remove(); });
+      setTimeout(() => copie.remove(), 650);
+      carte.classList.remove("tesbih-monte"); void carte.offsetWidth; carte.classList.add("tesbih-monte");
+    }
+    addEventListener("click", e => {
+      const t = e.target.closest && e.target.closest("#next,#prev");
+      if (!t || t.disabled || t.classList.contains("fin")) return;
+      envoler(t.id === "prev");
+    }, true);
     const index = () => { const e = parent.cadreEtat && parent.cadreEtat(); return e && typeof e.index === "number" ? e.index : 0; };
     const echap = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     let pose = false, dernier = -1;
