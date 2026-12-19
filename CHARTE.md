@@ -310,3 +310,5 @@ Fil d’or global : page autonome fil-or.html accessible depuis l’accueil, dé
 Fil d’or autonome : titres bilingues alignés, listes de sourates prioritaires, groupes contigus indiqués par un intertitre discret cliquable pour lire ensemble, transitions et lecture intégrale en fin de liste. La page autonome est incluse dans le cache hors ligne.
 
 Fil d’or : titres sans encadré, suppression du volet « Ce que disent les versets » dans toutes les vues ; lecture intégrale sous le titre via une action textuelle bilingue avec icône de livre, sans carte. Données des transitions conservées.
+
+Sommaire Fil d’or : liste éditoriale numérotée 01–07, séparateurs fins, introduction condensée, français à gauche et arabe à droite, compteur réel avec icône de livre. Aucun changement des détails ni des données.
