@@ -1482,6 +1482,25 @@
     if (sh) { var m2 = function () { var g = sh.querySelector(".big"); if (g) { var o = estAllah(g.textContent); if (g.classList.contains("al") !== o) g.classList.toggle("al", o); } }; new MutationObserver(m2).observe(sh, { childList: true, subtree: true }); } };
     if (document.getElementById("ar")) go2(); else document.addEventListener("DOMContentLoaded", go2);
   })();
+  // Famille de fitna (racine ف ت ن, 60 mots) : mise en évidence en carmin + vague (demande de Lamine, 2026-12-19).
+  // Repérée par la racine du mot dans D (jamais par le texte), sans toucher au texte du Coran. Suit le réglage « Couleurs ».
+  (function () {
+    var estFitna = function (w) { return !!w && w.r === "فتن"; };
+    self.estFitna = estFitna;
+    var go = function () {
+      var ar = document.getElementById("ar"); if (!ar) return;
+      // Formes de la racine présentes dans la sourate (D de la page) : le bouton du mot porte exactement w.a.
+      var formes = new Set(); try { D.forEach(function (y) { y.w.forEach(function (w) { if (estFitna(w)) formes.add(w.a); }); }); } catch (e) {}
+      if (!formes.size) return;
+      var est = function (t) { return formes.has(t); };
+      var marque = function () { ar.querySelectorAll(".w[data-i]").forEach(function (b) { var o = est(b.textContent); if (b.classList.contains("ft") !== o) b.classList.toggle("ft", o); }); };
+      new MutationObserver(marque).observe(ar, { childList: true, subtree: true }); marque();
+      var sh = document.getElementById("sheet");
+      if (sh) { var fiche = function () { var g = sh.querySelector(".big"), b = ar.querySelector(".w.on[data-i]"); if (!g || !b) return; var o = est(b.textContent); g.classList.toggle("ft", o); var t = sh.querySelector(".tag-ft"); if (o && !t) { var d = document.createElement("div"); d.style.textAlign = "center"; d.innerHTML = '<span class="tag tag-ft">Famille de fitna <span class="arx">أسرة الفتنة</span></span>'; var fr = sh.querySelector(".fr"); if (fr) fr.after(d); } else if (!o && t) t.parentNode.remove(); };
+        new MutationObserver(fiche).observe(sh, { childList: true, subtree: true }); }
+    };
+    if (document.getElementById("ar")) go(); else document.addEventListener("DOMContentLoaded", go);
+  })();
   // Repères (réglages ⚙, tous actifs par défaut) : seul le mot repère reçoit un fond coloré, le texte ne change pas.
   // Dialogue : parole / question (قال، قالوا، يسألونك، وما أدراك…) en ambre, « dis » (قل، قولوا) en vert — par règle.
   // Appel (bleu), serment (violet), parabole (orange), invocation (rose) — liste REPERES (assets/reperes.js).
