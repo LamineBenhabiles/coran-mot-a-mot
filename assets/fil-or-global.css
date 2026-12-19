@@ -166,3 +166,5 @@ html[data-langue=ar] #fatiha-page .fo-v .fo-vfr{display:none}
 #fatiha-page .fo-lirefa{display:flex;align-items:center;gap:10px;min-height:44px;margin:10px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--red);text-decoration:none;font-size:14px}
 #fatiha-page .fo-lirefa .arx{font:17px/1.4 Amiri,serif;margin:0}
 html[data-langue=ar] :is(#fil-standalone,#fatiha-page) .fo-barre{padding-right:0;padding-left:56px}
+/* Un seul bouton retour dans un parcours ou un verset : le retour général du haut est masqué (Lamine, 2026-12-19). */
+html[data-fil-vue=parcours] :is(#fil-standalone,#fatiha-page)>a:is(.retour-univers,.retour-acc,.back,[data-retour-page]){display:none!important}
