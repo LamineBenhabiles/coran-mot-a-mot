@@ -14,7 +14,8 @@
   SP.setItem = function (k) { if (this === localStorage && cle.test(k)) return; return ecrireCle.apply(this, arguments); };
   // comme avant dans les thèmes : regarder une carte ne compte pas comme une lecture de la sourate
   if (self.lecture) {
-    lecture.vu = function () {};
+    // sauf dans la lecture d’un parcours (Al-Fâtiha, Fil d’or : « compter=1 ») : les versets lus y comptent (progression, cœurs).
+    if (!/[?&]compter=1(&|$)/.test(location.search)) lecture.vu = function () {};
     var guide0 = lecture.guide;
     if (guide0) lecture.guide = function (o) {
       if (o && o.ouvrir && o.sourate) { var s = o.sourate; o = Object.assign({}, o, { ouvrir: function (v) { hote.cadreOuvrir && hote.cadreOuvrir(s, v); } }); }
