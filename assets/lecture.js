@@ -181,7 +181,7 @@
  };
  window.CoranUI={routes,univers,favoris,page,lib:(fr,ar)=>root.dataset.langue==="ar"?ar:fr};
  // Un seul chargement y compris sur les 114 pages et dans les cartes intégrées.
- const href=new URL("design-system.css?v=homogeneite1",source).href;
+ const href=new URL("design-system.css?v=relief1",source).href;
  if(!document.querySelector('link[data-design-system]')){
   const lien=document.createElement("link");lien.rel="stylesheet";lien.href=href;lien.dataset.designSystem="";document.head.append(lien);
  }

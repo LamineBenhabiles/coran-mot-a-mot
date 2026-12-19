@@ -227,3 +227,151 @@ html[data-ui-page=lecteur] #page:not(.avec-lien) :is(#retourner-verset,#repeter-
   width:44px;height:44px
  }
 }
+
+/* ─────────────────────────────────────────────────────────────────────
+   Relief et accent par thème (Lamine, 2026-12-19, « interface un peu fade »).
+   Trois plans distincts dans chaque thème : fond de page < cartes < carte
+   principale « Reprendre » ; la barre du bas forme un quatrième plan, posé
+   au-dessus du contenu. L'accent de chaque thème (--red) porte les points
+   focaux : libellé et barre de progression de la reprise, icônes des
+   parcours, onglet actif. Aucune nouvelle couleur de base : tout dérive des
+   variables du thème (--bg, --card, --red, --fond1, --fond2, --lumiere).
+   ───────────────────────────────────────────────────────────────────── */
+:root{
+ --ui-accent:var(--red);
+ /* accent lisible sur la carte principale foncée (thèmes clairs) */
+ --ui-accent-vif:color-mix(in srgb,var(--red) 28%,#fff);
+ --ui-accent-doux:color-mix(in srgb,var(--red) 13%,var(--card));
+ --ui-ombre-carte:0 1px 2px rgb(30 20 10/.05),0 6px 18px -12px color-mix(in srgb,var(--fond1,#000) 45%,transparent);
+ --ui-ombre-forte:0 14px 30px -16px color-mix(in srgb,var(--fond1,#000) 85%,transparent),0 3px 8px -4px rgb(0 0 0/.18);
+ --ui-reflet:inset 0 1px 0 rgb(255 255 255/.7);
+ --ui-fond-page:radial-gradient(130% 55% at 50% -8%,color-mix(in srgb,var(--red) 8%,transparent),transparent 62%),var(--bg);
+ --ui-barre:color-mix(in srgb,var(--card) 90%,transparent);
+}
+/* Thèmes sombres : l'accent est déjà clair ; reliefs par la lumière du haut. */
+html:root:is([data-theme=dark],[data-theme=soir],[data-theme=kenzy],[data-theme=kaaba]){
+ --ui-accent-vif:color-mix(in srgb,var(--red) 75%,#fff);
+ --ui-accroche:.85;
+ --ui-ombre-carte:0 8px 22px -14px rgb(0 0 0/.75);
+ --ui-ombre-forte:0 16px 34px -14px rgb(0 0 0/.85),0 0 0 1px color-mix(in srgb,var(--red) 18%,transparent);
+ --ui-reflet:inset 0 1px 0 color-mix(in srgb,var(--ink) 9%,transparent);
+ --ui-fond-page:radial-gradient(130% 55% at 50% -8%,color-mix(in srgb,var(--red) 10%,transparent),transparent 62%),var(--bg);
+ --ui-barre:color-mix(in srgb,var(--card) 82%,var(--bg))
+}
+@media(prefers-color-scheme:dark){
+ html:root:not([data-theme]){
+  --ui-accent-vif:color-mix(in srgb,var(--red) 75%,#fff);--ui-accroche:.85;--ui-ombre-carte:0 8px 22px -14px rgb(0 0 0/.75);
+  --ui-ombre-forte:0 16px 34px -14px rgb(0 0 0/.85),0 0 0 1px color-mix(in srgb,var(--red) 18%,transparent);
+  --ui-reflet:inset 0 1px 0 color-mix(in srgb,var(--ink) 9%,transparent);
+  --ui-fond-page:radial-gradient(130% 55% at 50% -8%,color-mix(in srgb,var(--red) 10%,transparent),transparent 62%),var(--bg);
+  --ui-barre:color-mix(in srgb,var(--card) 82%,var(--bg))
+ }
+}
+/* Kaaba : noir de la kiswa, l'or comme seul accent. */
+html:root[data-theme=kenzy]{--ui-accent-vif:color-mix(in srgb,var(--red) 60%,#fff)}
+html:root[data-theme=kaaba]{--ui-accent-vif:var(--red);--fond1:#1d1708;--fond2:#3a2d0c;--lumiere:#f3d98a;--ui-accent-doux:color-mix(in srgb,var(--red) 14%,#0b0b0b)}
+
+/* 1. Fond de page : une lueur très légère de l'accent en haut. */
+html:root[data-ui-shell=page] body{background:var(--ui-fond-page) no-repeat,var(--bg);background-attachment:scroll}
+
+/* Cartes standards : bord fin, reflet en haut, ombre douce. */
+html:root[data-ui-page=index] body :is(.method-list,#parts>details,#parts .part),
+html:root[data-ui-shell=page] body main.univers .univers-grid{
+ box-shadow:var(--ui-reflet),var(--ui-ombre-carte)
+}
+
+/* Carte principale « Reprendre ma lecture » : dégradé, élévation, bord haut lumineux. */
+html:root[data-ui-page=index] body #reprise{
+ position:relative;overflow:hidden;color:#fffaf4;
+ background:
+  radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--fond2) 75%,transparent),transparent 65%),
+  linear-gradient(165deg,color-mix(in srgb,var(--fond2) 55%,var(--fond1)) 0%,var(--fond1) 72%);
+ border:1px solid color-mix(in srgb,var(--fond2) 80%,var(--fond1));
+ border-top-color:color-mix(in srgb,var(--lumiere) 55%,var(--fond2));
+ box-shadow:inset 0 1px 0 color-mix(in srgb,var(--lumiere) 35%,transparent),var(--ui-ombre-forte)
+}
+html:root[data-ui-page=index] body #reprise .action{color:var(--ui-accent-vif);letter-spacing:.02em}
+html:root[data-ui-page=index] body #reprise [lang=ar]{color:var(--lumiere)}
+html:root[data-ui-page=index] body #reprise .position{color:color-mix(in srgb,#fffaf4 78%,transparent)}
+html:root[data-ui-page=index] body #reprise .piste{height:4px;background:rgb(255 255 255/.16);border-radius:4px}
+html:root[data-ui-page=index] body #reprise .piste i{
+ border-radius:4px;
+ background:linear-gradient(90deg,var(--ui-accent-vif),color-mix(in srgb,var(--ui-accent-vif) 55%,var(--lumiere)));
+ box-shadow:0 0 8px color-mix(in srgb,var(--ui-accent-vif) 70%,transparent)
+}
+html:root[data-ui-page=index][data-theme=kaaba] body #reprise{color:var(--ink)}
+html:root[data-ui-page=index][data-theme=kaaba] body #reprise .position{color:var(--mut)}
+
+/* 2. Icônes des parcours : pastille teintée de l'accent. */
+html:root[data-ui-page=index] body .method-row>svg{
+ box-sizing:content-box;width:22px;height:22px;padding:9px;border-radius:12px;
+ color:var(--ui-accent);background:var(--ui-accent-doux);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ui-accent) 22%,transparent)
+}
+html:root[data-ui-page=index] body .method-chevron{color:var(--mut)}
+@media(hover:hover){html:root[data-ui-page=index] body .method-row:hover .method-chevron{color:var(--ui-accent)}}
+
+/* Barre de navigation du bas : plan à part, onglet actif marqué par l'accent. */
+html:root[data-ui-page] body>.raccourcis-accueil{
+ background:var(--ui-barre);
+ -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+ border-top:1px solid color-mix(in srgb,var(--line) 85%,transparent);
+ box-shadow:0 -10px 26px -18px rgb(0 0 0/.45)
+}
+html:root[data-ui-page] body>.raccourcis-accueil>:is(a,button){color:var(--mut)}
+html:root[data-ui-page] body>.raccourcis-accueil>:is(#raccourci-favoris,#raccourci-noms){color:var(--or,var(--mut))}
+html:root[data-ui-page] body>.raccourcis-accueil>:is(a,button)[aria-current=page]{
+ color:var(--ui-accent);background:var(--ui-accent-doux);font-weight:600
+}
+html:root[data-ui-page] body>.raccourcis-accueil>:is(a,button)[aria-current=page]::before{
+ content:"";position:absolute;top:-4px;left:50%;width:22px;height:3px;margin-left:-11px;
+ border-radius:0 0 3px 3px;background:var(--ui-accent)
+}
+
+/* 3. Parcours de l'accueil : français (titre + sous-titre) à gauche, titre arabe
+   seul à droite. Le sous-titre arabe n'est gardé qu'en mode arabe seul. */
+html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label{
+ grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center
+}
+html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label>:is(b,small){display:contents}
+html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label>b>.frx{grid-area:1/1;font-weight:600;font-size:15.5px;line-height:1.3}
+html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label>small>.frx{grid-area:2/1;color:var(--mut);font-size:12.5px}
+html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label>b>.arx{
+ grid-area:1/2/3/3;align-self:center;margin:0!important;text-align:right;
+ font:400 17px/1.45 var(--ui-ar);color:var(--ui-accent);justify-self:end;white-space:nowrap
+}
+html:root[data-ui-page=index]:not([data-langue=ar]) body .method-label>small>.arx{display:none!important}
+
+/* Phrase d'accroche plus douce. */
+html:root[data-ui-page=index] body .home-method>p{font-size:12.5px;line-height:1.45;opacity:var(--ui-accroche,1);margin-bottom:10px}
+html:root[data-ui-page=index] body .home-method>p .arx{font-size:14px}
+
+/* 4. En-tête : réglages et chapelet sur une même ligne en haut à droite. */
+html:root[data-ui-page=index] body>#reglages.reglages-haut,
+html:root[data-ui-page=index] body>#tesbih-haut{
+ top:calc(env(safe-area-inset-top,0px) + 10px);width:40px;height:40px;
+ display:grid;place-items:center;border-radius:12px;color:var(--mut)
+}
+html:root[data-ui-page=index]:not([data-langue=ar]) body>#reglages.reglages-haut{
+ right:max(calc(16px + env(safe-area-inset-right,0px)),calc((100% - var(--ui-width))/2 + 16px));left:auto
+}
+html:root[data-ui-page=index]:not([data-langue=ar]) body>#tesbih-haut{
+ right:max(calc(60px + env(safe-area-inset-right,0px)),calc((100% - var(--ui-width))/2 + 60px));left:auto
+}
+html:root[data-ui-page=index][data-langue=ar] body>#reglages.reglages-haut{
+ left:max(calc(16px + env(safe-area-inset-left,0px)),calc((100% - var(--ui-width))/2 + 16px));right:auto
+}
+html:root[data-ui-page=index][data-langue=ar] body>#tesbih-haut{
+ left:max(calc(60px + env(safe-area-inset-left,0px)),calc((100% - var(--ui-width))/2 + 60px));right:auto
+}
+/* Le titre s'aligne sur le bord des cartes et laisse la place aux deux icônes. */
+html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:0 96px}
+html:root[data-ui-page=index][data-langue=ar] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:96px 0}
+@media(min-width:620px){html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:96px}}
+@media(prefers-reduced-transparency:reduce){html:root[data-ui-page] body>.raccourcis-accueil{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:360px){
+ html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}
+ html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label>b>.arx{white-space:normal;font-size:16px;line-height:1.35}
+ html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label>b>.frx{font-size:14.5px}
+ html:root[data-ui-page=index] body .method-row>svg{padding:7px}
+}
