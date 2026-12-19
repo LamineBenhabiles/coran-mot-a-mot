@@ -336,3 +336,4 @@ Al-Fâtiha : au retour à la liste des 7 versets (bouton ou retour arrière), on
 - Masquer le retour général (pastille « ‹ Lire ») sans display:none : lecture.js le croirait absent et en recréerait un à chaque image (boucle infinie, bouton qui ne répond plus). Utiliser visibility:hidden + position:absolute.
 - Al-Fâtiha : phrase d'orientation par verset (ORIENT dans fatiha.html, .fo-orient) sous la traduction ; « pourquoi ici » sur 2 lignes avant de déplier ; An-Naml mentionne la Basmala de 27:30 (vérifié sur quran.com).
 - Fil d'or : phrase d'orientation par parcours (ORIENT dans atlas-fil-or.js, .fo-orient commun avec Al-Fâtiha).
+- Bouton commun « Lire le parcours / قراءة المسار » (.fo-lire) dans Al-Fâtiha et le Fil d'or : plein, couleur d'accent, icône lecture, « N sourates · N versets », flèche. Remplace « Commencer la lecture » et « Lire tout le parcours ».
