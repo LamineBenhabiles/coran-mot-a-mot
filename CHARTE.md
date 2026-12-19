@@ -327,3 +327,7 @@ Validation exégétique approfondie distincte de cette proposition éditoriale.
 Les douze listes Al-Fâtiha sont ponctuées de repères pédagogiques bilingues discrets. Les repères décrivent des angles de lecture proposés, non des catégories exégétiques exclusives.
 - Lecture en cartes d'un parcours (query « compter=1 ») : les versets lus comptent (extras.js ne neutralise plus lecture.vu) ; ailleurs (Thèmes…), une carte regardée ne compte toujours pas.
 - Parcours (Al-Fâtiha, Fil d'or) : lignes de sourate compactes (« pourquoi ici » replié derrière ▾ sur la ligne) et groupes repliables (.fo-gbar : titre, nombre de sourates, « k/n lues ») ; seul le groupe de la première sourate non lue est ouvert au chargement (ProgParcours.groupes).
+
+
+### Al-Fâtiha — famille de la Basmala (2026-12-19)
+Hypothèse pédagogique métatextuelle : la famille rassemble 14 sourates en six étapes. Al-Muzzammil (73), Fuṣṣilat (41), Ash-Shûrâ (42) et Al-Furqân (25) rejoignent cette famille ; Al-Ḥâqqa (69) reste dans le Jugement. Répartition 14/11/13/18/19/21/17, soit 113 sourates distinctes hors Al-Fâtiha. Classification exploratoire, à valider indépendamment. Le Fil d’or global demeure inchangé.
