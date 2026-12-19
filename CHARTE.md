@@ -269,3 +269,5 @@ Consigner les contrôles réellement réalisés, leurs résultats et les limites
 ### Parcours pédagogique de l’accueil
 
 Sous la reprise, une surface unique bilingue présente quatre accès : Al-Fâtiha (sens), Fil d’or global (direction), Comprendre (cohérence, choix de sourate puis lecteur d’étude existant), Lire mot à mot (précision, catalogue Sourates). Conserver les cinq univers, les filtres et le suivi existants.
+
+Le menu du catalogue ne contient que Sourates et Catégories. Le Fil d’or global reste accessible depuis le parcours pédagogique ; le filtre Ḥizb est retiré du menu, sans supprimer les données de repérage.
