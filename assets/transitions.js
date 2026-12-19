@@ -593,8 +593,8 @@ self.transitionsLecture = {
  },
  "6": {
   "1": [
-   "Reconnaître Allah comme Créateur conduit Ibrahim à L’adorer seul et interdit d’inventer en Son nom des règles sur Ses dons. Les ténèbres et la lumière ont le même Créateur. Comment mettre sur le même plan Celui qui crée et ce qui est créé ? Rien de créé ne Lui est égal.",
-   "معرفة الله خالقًا تدعو إلى إفراده بالعبادة وتمنع اختلاق الأحكام باسمه في ما رزق. خالق السماوات والأرض والظلمات والنور هو وحده المستحق للعبادة؛ فكيف يُسوّى به غيره؟",
+   "Reconnaître Allah comme Créateur conduit Ibrahim à L’adorer seul (6:79) et interdit d’inventer en Son nom des règles sur Ses dons (6:136–140). Les ténèbres et la lumière ont le même Créateur (6:1). Comment mettre sur le même plan Celui qui crée et ce qui est créé ? Rien de créé ne Lui est égal.",
+   "معرفة الله خالقًا تدعو إلى إفراده بالعبادة (6:79) وتمنع اختلاق الأحكام باسمه في ما رزق (6:136–140). خالق السماوات والأرض والظلمات والنور (6:1) هو وحده المستحق للعبادة؛ فكيف يُسوّى به غيره؟",
    "Création et rejet des signes",
    "الخلق والإعراض عن الآيات",
    11,
@@ -603,8 +603,8 @@ self.transitionsLecture = {
    1
   ],
   "12": [
-   "Puisque tout Lui appartient, le texte précise comment Il traite les créatures. Il S’est prescrit la miséricorde et les rassemblera.",
-   "لما كان كل شيء لله، يبيّن النص أنه كتب على نفسه الرحمة وأنه سيجمع الخلق ليوم القيامة.",
+   "Puisque tout Lui appartient, le texte précise comment Il traite les créatures. Il S’est prescrit la miséricorde et les rassemblera (6:12).",
+   "لما كان كل شيء لله، يبيّن النص أنه كتب على نفسه الرحمة وأنه سيجمع الخلق ليوم القيامة (6:12).",
    "La souveraineté d’Allah et le jugement",
    "ملك الله والحساب",
    32,
@@ -613,8 +613,8 @@ self.transitionsLecture = {
    12
   ],
   "33": [
-   "Ce rassemblement concerne même les animaux. L’être humain n’est pas la seule créature dont Allah prend soin.",
-   "ويذكّر النص بأن الدواب والطير أمم أمثالنا تُحشر إلى ربها؛ فالعناية الإلهية لا تقتصر على الإنسان.",
+   "Ce rassemblement concerne même les animaux (6:38). L’être humain n’est pas la seule créature dont Allah prend soin.",
+   "ويذكّر النص بأن الدواب والطير أمم أمثالنا تُحشر إلى ربها (6:38)؛ فالعناية الإلهية لا تقتصر على الإنسان.",
    "Consolation du Messager et signes d’Allah",
    "تسلية الرسول وآيات الله",
    58,
@@ -623,8 +623,8 @@ self.transitionsLecture = {
    33
   ],
   "59": [
-   "De peuples entiers, le regard descend jusqu’à une seule feuille. Rien de ce qui nous échappe ne Lui échappe.",
-   "من شأن الأمم ينتقل النظر إلى ورقة واحدة تسقط؛ لا يعزب عن علم الله شيء.",
+   "De peuples entiers, le regard descend jusqu’à une seule feuille (6:59). Rien de ce qui nous échappe ne Lui échappe.",
+   "من شأن الأمم ينتقل النظر إلى ورقة واحدة تسقط (6:59)؛ لا يعزب عن علم الله شيء.",
    "Connaissance, protection et retour à Allah",
    "علم الله وحفظه والرجوع إليه",
    73,
@@ -633,8 +633,8 @@ self.transitionsLecture = {
    59
   ],
   "74": [
-   "Ibrahim examine à son tour ce qu’il voit. Chaque astre disparaît. Il se tourne donc vers Celui qui les a tous créés.",
-   "في محاجّة إبراهيم تظهر حجة أفول الكوكب والقمر والشمس، ويتوجّه إلى فاطر السماوات والأرض.",
+   "Ibrahim examine à son tour ce qu’il voit. Chaque astre disparaît (6:76–78). Il se tourne donc vers Celui qui les a tous créés (6:79).",
+   "في محاجّة إبراهيم تظهر حجة أفول الكوكب والقمر والشمس (6:76–78)، ويتوجّه إلى فاطر السماوات والأرض (6:79).",
    "Ibrahim et les prophètes guidés",
    "إبراهيم والأنبياء المهديون",
    90,
@@ -643,8 +643,8 @@ self.transitionsLecture = {
    79
   ],
   "91": [
-   "De l’astre qui se couche à l’aube qui se lève, les phénomènes observés deviennent des signes du Créateur.",
-   "من أفول الكوكب إلى فلق الإصباح والحب والنوى، تدعو الآيات إلى معرفة الخالق من آيات خلقه.",
+   "De l’astre qui se couche à l’aube qui se lève (6:95–96), les phénomènes observés deviennent des signes du Créateur (6:99).",
+   "من أفول الكوكب إلى فلق الإصباح والحب والنوى (6:95–96)، تدعو الآيات إلى معرفة الخالق من آيات خلقه (6:99).",
    "Le Livre et les signes de la création",
    "الكتاب وآيات الخلق",
    110,
@@ -654,7 +654,7 @@ self.transitionsLecture = {
   ],
   "111": [
    "Après les signes de la création, le texte rappelle qu’ils ne contraignent personne à croire (6:111). Il oppose ensuite la guidance et l’égarement par l’image d’une poitrine ouverte ou resserrée (6:125).",
-   "ليست مشاهدة الآيات ضمانًا للإيمان. ويضرب النص مثل الصدر الضيق كأنما يصّعّد صاحبه في السماء.",
+   "ليست مشاهدة الآيات ضمانًا للإيمان (6:111). ويضرب النص مثل الصدر الضيق كأنما يصّعّد صاحبه في السماء (6:125).",
    "Réception des signes, lumière et responsabilité",
    "تلقي الآيات والنور والمسؤولية",
    135,
@@ -663,8 +663,8 @@ self.transitionsLecture = {
    122
   ],
   "136": [
-   "Ce refus a des effets concrets. Des hommes répartissent les récoltes entre Allah et des idoles, puis attribuent leurs propres interdits à Allah.",
-   "يظهر أثر الإعراض في العمل حين يجعل الناس لله نصيبًا من الحرث والأنعام ولشركائهم نصيبًا ويفترون التحريم.",
+   "Ce refus a des effets concrets. Des hommes répartissent les récoltes entre Allah et des idoles (6:136), puis attribuent leurs propres interdits à Allah (6:138–140).",
+   "يظهر أثر الإعراض في العمل حين يجعل الناس لله نصيبًا من الحرث والأنعام ولشركائهم نصيبًا (6:136) ويفترون التحريم (6:138–140).",
    "Les interdits et les règles inventés",
    "المحرمات والتشريعات المفتراة",
    150,
@@ -673,8 +673,8 @@ self.transitionsLecture = {
    148
   ],
   "151": [
-   "Aux interdits inventés succèdent des obligations précises. Préserver la vie, les biens des orphelins et la justesse des mesures trace un seul chemin.",
-   "في مقابل المحرّمات المفتراة تُذكر وصايا التوحيد والإحسان للوالدين وصون النفس ومال اليتيم والعدل؛ وهذا صراط مستقيم.",
+   "Aux interdits inventés succèdent des obligations précises. Préserver la vie, les biens des orphelins et la justesse des mesures trace un seul chemin (6:151–153).",
+   "في مقابل المحرّمات المفتراة تُذكر وصايا التوحيد والإحسان للوالدين وصون النفس ومال اليتيم والعدل؛ وهذا صراط مستقيم (6:151–153).",
    "Les interdits et le chemin droit",
    "المحرمات والصراط المستقيم",
    157,
@@ -683,8 +683,8 @@ self.transitionsLecture = {
    151
   ],
   "158": [
-   "Ibrahim revient à la fin. Le choix qu’il avait fait devant les astres engage maintenant la prière, la vie et la mort du croyant.",
-   "تعود ملة إبراهيم في الخاتمة، ويغدو التوحيد المبيّن في السورة التزامًا في الصلاة والنسك والمحيا والممات.",
+   "Ibrahim revient à la fin (6:161). Le choix qu’il avait fait devant les astres engage maintenant la prière, la vie et la mort du croyant (6:162).",
+   "تعود ملة إبراهيم في الخاتمة (6:161)، ويغدو التوحيد المبيّن في السورة التزامًا في الصلاة والنسك والمحيا والممات (6:162).",
    "La foi, l’adoration et le compte",
    "الإيمان والعبادة والحساب",
    165,
@@ -695,8 +695,8 @@ self.transitionsLecture = {
  },
  "7": {
   "1": [
-   "D’Adam aux cités disparues, la différence décisive se voit dans la manière de réagir lorsqu’Allah rappelle une faute. La balance donne du poids aux choix humains. L’histoire d’Adam va montrer comment ces choix se forment.",
-   "من قصة آدم إلى أنباء القرى تتكرر مسألة الاستجابة لتذكير الله والرجوع عند الخطأ. يُفتتح الكتاب بالإنذار والتذكير وتُذكر موازين الآخرة؛ ثم تبدأ قصة آدم لتبيّن اختلاف الاستجابة لأمر الله.",
+   "D’Adam (7:11) aux cités disparues (7:4), la différence décisive se voit dans la manière de réagir lorsqu’Allah rappelle une faute. La balance donne du poids aux choix humains (7:8–9). L’histoire d’Adam va montrer comment ces choix se forment.",
+   "من قصة آدم (7:11) إلى أنباء القرى (7:4) تتكرر مسألة الاستجابة لتذكير الله والرجوع عند الخطأ. يُفتتح الكتاب بالإنذار والتذكير وتُذكر موازين الآخرة (7:8–9)؛ ثم تبدأ قصة آدم لتبيّن اختلاف الاستجابة لأمر الله.",
    "Le Livre, l’avertissement et la pesée",
    "الكتاب والإنذار والميزان",
    10,
@@ -705,8 +705,8 @@ self.transitionsLecture = {
    8
   ],
   "11": [
-   "Iblis justifie son refus par sa prétendue supériorité. Adam et son épouse reconnaissent au contraire avoir été injustes envers eux-mêmes.",
-   "يبرّر إبليس رفضه بدعوى التفوق، بينما يقرّ آدم وزوجه بأنهما ظلما أنفسهما.",
+   "Iblis justifie son refus par sa prétendue supériorité (7:12). Adam et son épouse reconnaissent au contraire avoir été injustes envers eux-mêmes (7:23).",
+   "يبرّر إبليس رفضه بدعوى التفوق (7:12)، بينما يقرّ آدم وزوجه بأنهما ظلما أنفسهما (7:23).",
    "Adam, Iblis et le jardin",
    "آدم وإبليس والجنة",
    25,
@@ -715,8 +715,8 @@ self.transitionsLecture = {
    23
   ],
   "26": [
-   "Après la nudité découverte au jardin, le vêtement protège le corps. La conscience d’Allah protège aussi des pièges qui ont surpris Adam.",
-   "بعد ظهور السوءات في الجنة يأتي ذكر اللباس الذي يسترها ولباس التقوى، والتحذير من فتنة الشيطان.",
+   "Après la nudité découverte au jardin, le vêtement protège le corps (7:26). La conscience d’Allah protège aussi des pièges qui ont surpris Adam (7:27).",
+   "بعد ظهور السوءات في الجنة يأتي ذكر اللباس الذي يسترها ولباس التقوى (7:26)، والتحذير من فتنة الشيطان (7:27).",
    "Les enfants d’Adam : parure et piété",
    "بنو آدم: اللباس والتقوى",
    36,
@@ -725,8 +725,8 @@ self.transitionsLecture = {
    31
   ],
   "37": [
-   "Les conséquences apparaissent dans le dialogue entre les groupes. Depuis les hauteurs, des hommes reconnaissent les uns et les autres à leurs signes.",
-   "وتظهر عواقب الاستجابة أو الإعراض في حوار أهل الجنة والنار وأصحاب الأعراف، الذين يعرفون كلًا بسيماهم.",
+   "Les conséquences apparaissent dans le dialogue entre les groupes (7:38–50). Depuis les hauteurs, des hommes reconnaissent les uns et les autres à leurs signes (7:46–48).",
+   "وتظهر عواقب الاستجابة أو الإعراض في حوار أهل الجنة والنار (7:38–50) وأصحاب الأعراف، الذين يعرفون كلًا بسيماهم (7:46–48).",
    "Dialogue au Jour du jugement",
    "الحوار يوم القيامة",
    53,
@@ -735,8 +735,8 @@ self.transitionsLecture = {
    46
   ],
   "54": [
-   "Comment imaginer ce retour à la vie ? Le vent porte l’eau vers un sol mort qui produit à nouveau des fruits.",
-   "يضرب إحياء الأرض بعد موتها مثلًا للخروج من الموت؛ فالريح تحمل المطر إلى البلد الميت.",
+   "Comment imaginer ce retour à la vie ? Le vent porte l’eau vers un sol mort qui produit à nouveau des fruits (7:57).",
+   "يضرب إحياء الأرض بعد موتها مثلًا للخروج من الموت؛ فالريح تحمل المطر إلى البلد الميت (7:57).",
    "Création, invocation et pluie",
    "الخلق والدعاء والمطر",
    58,
@@ -746,7 +746,7 @@ self.transitionsLecture = {
   ],
   "59": [
    "Après les signes de la création et l’image de la résurrection (7:57), le texte présente des peuples face à l’avertissement de leurs messagers. Nouh ouvre cette série : refus, rappel et salut de ceux qui croient.",
-   "بعد ذكر الآيات في الأرض يأتي نبأ نوح: يستجيب له المؤمنون وينجون معه في الفلك.",
+   "بعد ذكر الآيات في الأرض (7:57) يأتي نبأ نوح: يستجيب له المؤمنون وينجون معه في الفلك.",
    "Noé : l’appel et la délivrance",
    "نوح: الدعوة والنجاة",
    64,
@@ -755,8 +755,8 @@ self.transitionsLecture = {
    59
   ],
   "65": [
-   "Les ‘Ad succèdent au peuple de Nouh. Leur force devait les rendre reconnaissants. Ils s’en servent pour contester Houd.",
-   "يذكّر هود قوم عاد بنعمة القوة والخلافة من بعد قوم نوح، لكن المكذّبين يرفضون دعوته.",
+   "Les ‘Ad succèdent au peuple de Nouh. Leur force devait les rendre reconnaissants (7:69). Ils s’en servent pour contester Houd (7:66, 70).",
+   "يذكّر هود قوم عاد بنعمة القوة والخلافة من بعد قوم نوح (7:69)، لكن المكذّبين يرفضون دعوته (7:66، 70).",
    "Houd et le peuple de ‘Ad",
    "هود وقوم عاد",
    72,
@@ -765,8 +765,8 @@ self.transitionsLecture = {
    69
   ],
   "73": [
-   "Après la force des ‘Ad, les demeures taillées dans la roche des Thamoud. Elles ne les protègent pas après qu’ils tuent la chamelle.",
-   "بعد قوة عاد تُذكر مساكن ثمود المنحوتة في الجبال؛ لم تحمهم من عاقبة عقر الناقة.",
+   "Après la force des ‘Ad, les demeures taillées dans la roche des Thamoud (7:74). Elles ne les protègent pas après qu’ils tuent la chamelle (7:77–78).",
+   "بعد قوة عاد تُذكر مساكن ثمود المنحوتة في الجبال (7:74)؛ لم تحمهم من عاقبة عقر الناقة (7:77–78).",
    "Salih, Thamoud et la chamelle",
    "صالح وثمود والناقة",
    79,
@@ -775,8 +775,8 @@ self.transitionsLecture = {
    73
   ],
   "80": [
-   "Cette fois, le peuple veut expulser ceux qui cherchent à rester purs. Allah sauve Lout et les siens, sauf son épouse.",
-   "يريد قوم لوط إخراج من يتطهّر، فينجي الله لوطًا وأهله إلا امرأته.",
+   "Cette fois, le peuple veut expulser ceux qui cherchent à rester purs (7:82). Allah sauve Lout et les siens, sauf son épouse (7:83).",
+   "يريد قوم لوط إخراج من يتطهّر (7:82)، فينجي الله لوطًا وأهله إلا امرأته (7:83).",
    "Lout : l’avertissement et la réponse du peuple",
    "لوط: الإنذار وجواب قومه",
    84,
@@ -785,8 +785,8 @@ self.transitionsLecture = {
    82
   ],
   "85": [
-   "À Madyan, le refus du message se lit sur la balance du marchand. Donner moins que le poids dû lèse les autres.",
-   "في مدين يظهر اختبار الاستجابة في الكيل والميزان، إذ ينهى شعيب قومه عن بخس الناس أشياءهم.",
+   "À Madyan, le refus du message se lit sur la balance du marchand. Donner moins que le poids dû lèse les autres (7:85).",
+   "في مدين يظهر اختبار الاستجابة في الكيل والميزان، إذ ينهى شعيب قومه عن بخس الناس أشياءهم (7:85).",
    "Chouayb et Madyan : la justice",
    "شعيب ومدين: العدل",
    93,
@@ -795,8 +795,8 @@ self.transitionsLecture = {
    85
   ],
   "94": [
-   "Ces histoires permettent de relire la prospérité. Une période facile après la détresse peut encore être une épreuve.",
-   "تجمع الآيات العبرة من هذه الأنباء: الشدة والرخاء كلاهما موضع امتحان.",
+   "Ces histoires permettent de relire la prospérité. Une période facile après la détresse peut encore être une épreuve (7:94–95).",
+   "تجمع الآيات العبرة من هذه الأنباء: الشدة والرخاء كلاهما موضع امتحان (7:94–95).",
    "Les cités : l’épreuve puis l’aisance",
    "القرى: الشدة ثم الرخاء",
    102,
@@ -805,8 +805,8 @@ self.transitionsLecture = {
    96
   ],
   "103": [
-   "Chez Pharaon, le refus vient du pouvoir. Les magiciens reconnaissent pourtant le signe de Moussa et se prosternent malgré les menaces.",
-   "عند فرعون يتجلى رفض صاحب السلطان، لكن السحرة يسجدون ويؤمنون رغم تهديده.",
+   "Chez Pharaon, le refus vient du pouvoir. Les magiciens reconnaissent pourtant le signe de Moussa et se prosternent malgré les menaces (7:120–126).",
+   "عند فرعون يتجلى رفض صاحب السلطان، لكن السحرة يسجدون ويؤمنون رغم تهديده (7:120–126).",
    "Moussa, Pharaon et la délivrance",
    "موسى وفرعون والنجاة",
    137,
@@ -815,8 +815,8 @@ self.transitionsLecture = {
    126
   ],
   "138": [
-   "Même ceux qui ont traversé la mer peuvent s’égarer. Pendant l’absence de Moussa, ils prennent un veau pour objet d’adoration.",
-   "حتى بعد عبور البحر يقع بعض بني إسرائيل في الفتنة، فيتخذون العجل في غياب موسى.",
+   "Même ceux qui ont traversé la mer peuvent s’égarer (7:138). Pendant l’absence de Moussa, ils prennent un veau pour objet d’adoration (7:148).",
+   "حتى بعد عبور البحر يقع بعض بني إسرائيل في الفتنة (7:138)، فيتخذون العجل في غياب موسى (7:148).",
    "Le rendez-vous de Moussa et le veau",
    "ميقات موسى والعجل",
    156,
@@ -825,8 +825,8 @@ self.transitionsLecture = {
    148
   ],
   "157": [
-   "L’épreuve revient sous une autre forme. Quand les poissons abondent le jour du sabbat, respecter l’interdit devient coûteux.",
-   "ويتكرر الامتحان بصورة أخرى حين تأتي الحيتان يوم السبت، فيعتدي بعض أهل القرية وينهى آخرون عن السوء.",
+   "L’épreuve revient sous une autre forme. Quand les poissons abondent le jour du sabbat, respecter l’interdit devient coûteux (7:163–165).",
+   "ويتكرر الامتحان بصورة أخرى حين تأتي الحيتان يوم السبت، فيعتدي بعض أهل القرية وينهى آخرون عن السوء (7:163–165).",
    "Le Messager à suivre et l’alliance",
    "اتباع الرسول والميثاق",
    171,
@@ -835,8 +835,8 @@ self.transitionsLecture = {
    157
   ],
   "172": [
-   "Le récit d’un peuple s’élargit à toute l’humanité. Le témoignage rendu à Allah empêche de rejeter toute la responsabilité sur ses ancêtres.",
-   "يتّسع الخطاب من قصة قوم إلى بني آدم جميعًا؛ فشهادة الربوبية لا تترك للإنسان عذرًا باتباع آبائه وحدهم.",
+   "Le récit d’un peuple s’élargit à toute l’humanité (7:172). Le témoignage rendu à Allah empêche de rejeter toute la responsabilité sur ses ancêtres (7:173).",
+   "يتّسع الخطاب من قصة قوم إلى بني آدم جميعًا (7:172)؛ فشهادة الربوبية لا تترك للإنسان عذرًا باتباع آبائه وحدهم (7:173).",
    "Le pacte, les signes et les plus beaux noms",
    "الميثاق والآيات والأسماء الحسنى",
    188,
@@ -845,8 +845,8 @@ self.transitionsLecture = {
    172
   ],
   "189": [
-   "La sourate revient à l’origine commune des humains et aux dangers de l’association. Elle s’achève sur l’écoute du Coran et l’humilité devant Allah (7:204–206), à l’opposé du refus orgueilleux d’Iblis au début (7:11–13).",
-   "تعود السورة إلى أصل الإنسان والتحذير من الشرك، وتُختَم بالاستماع للقرآن وذكر الله والسجود له (7:204–206)، على خلاف استكبار إبليس في مطلعها (7:11–13).",
+   "La sourate revient à l’origine commune des humains (7:189) et aux dangers de l’association. Elle s’achève sur l’écoute du Coran et l’humilité devant Allah (7:204–206), à l’opposé du refus orgueilleux d’Iblis au début (7:11–13).",
+   "تعود السورة إلى أصل الإنسان (7:189) والتحذير من الشرك، وتُختَم بالاستماع للقرآن وذكر الله والسجود له (7:204–206)، على خلاف استكبار إبليس في مطلعها (7:11–13).",
    "La création, les idoles et le rappel",
    "الخلق والأصنام والذكر",
    206,
@@ -867,8 +867,8 @@ self.transitionsLecture = {
    2
   ],
   "5": [
-   "Pour comprendre cette priorité, retour au moment où certains craignaient la rencontre. Ils ont eux-mêmes eu besoin de secours.",
-   "لفهم هذه الأولوية يعود النص إلى خوف بعض المؤمنين قبل اللقاء، واستغاثتهم بربهم وحاجتهم إلى نصره.",
+   "Pour comprendre cette priorité, retour au moment où certains craignaient la rencontre (8:5–6). Ils ont eux-mêmes eu besoin de secours (8:9).",
+   "لفهم هذه الأولوية يعود النص إلى خوف بعض المؤمنين قبل اللقاء (8:5–6)، واستغاثتهم بربهم وحاجتهم إلى نصره (8:9).",
    "Le secours et l’apaisement des croyants",
    "النصر والطمأنينة",
    19,
@@ -877,8 +877,8 @@ self.transitionsLecture = {
    10
   ],
   "20": [
-   "Puisque le secours a été reçu, écouter engage à répondre. Une parole entendue sans effet sur la conduite perd son utilité.",
-   "بعد ذكر النصر يُدعى المؤمنون إلى الاستجابة للرسول، فلا يكفي ادّعاء السماع دون إصغاء وعمل.",
+   "Puisque le secours a été reçu, écouter engage à répondre (8:20, 24). Une parole entendue sans effet sur la conduite perd son utilité (8:21).",
+   "بعد ذكر النصر يُدعى المؤمنون إلى الاستجابة للرسول (8:20، 24)، فلا يكفي ادّعاء السماع دون إصغاء وعمل (8:21).",
    "Répondre, écouter et garder les dépôts",
    "الاستجابة والسماع والأمانة",
    29,
@@ -887,7 +887,7 @@ self.transitionsLecture = {
    24
   ],
   "30": [
-   "La protection reçue lors de cette rencontre rappelle une délivrance antérieure (8:30). Les adversaires voulaient retenir, tuer ou expulser le Messager. Leur projet a échoué.",
+   "La protection reçue lors de cette rencontre rappelle une délivrance antérieure. Les adversaires voulaient retenir, tuer ou expulser le Messager (8:30). Leur projet a échoué.",
    "ويذكّر الله رسوله بتدبير المشركين السابق لإثباته أو قتله أو إخراجه، وأن الله أبطل كيدهم (8:30).",
    "Complots et opposition au message",
    "المكر والصد عن سبيل الله",
@@ -897,8 +897,8 @@ self.transitionsLecture = {
    30
   ],
   "41": [
-   "Le récit revient alors au butin. Une part est destinée notamment aux orphelins, aux pauvres et aux voyageurs.",
-   "يعود الحديث إلى الأنفال ويبيّن حقّ المصارف المذكورة فيها، ومنها اليتامى والمساكين وابن السبيل.",
+   "Le récit revient alors au butin (8:41). Une part est destinée notamment aux orphelins, aux pauvres et aux voyageurs.",
+   "يعود الحديث إلى الأنفال (8:41) ويبيّن حقّ المصارف المذكورة فيها، ومنها اليتامى والمساكين وابن السبيل.",
    "Le partage et la cohésion dans l’épreuve",
    "الخمس والثبات والاجتماع",
    54,
@@ -907,8 +907,8 @@ self.transitionsLecture = {
    46
   ],
   "55": [
-   "Même dans le conflit, la loyauté compte. Une rupture doit être annoncée clairement et une offre de paix accueillie.",
-   "تستمر أمانة العهود في حال النزاع؛ فإذا خيفت خيانة فالمعاملة على سواء، وإذا جنح الطرف الآخر للسلم جُنح لها.",
+   "Même dans le conflit, la loyauté compte. Une rupture doit être annoncée clairement (8:58) et une offre de paix accueillie (8:61).",
+   "تستمر أمانة العهود في حال النزاع؛ فإذا خيفت خيانة فالمعاملة على سواء (8:58)، وإذا جنح الطرف الآخر للسلم جُنح لها (8:61).",
    "Pactes, vigilance et possibilité de paix",
    "العهود والاستعداد والسلم",
    66,
@@ -917,8 +917,8 @@ self.transitionsLecture = {
    61
   ],
   "67": [
-   "Après la question des captifs, la conclusion décrit les liens entre ceux qui ont émigré et ceux qui les ont accueillis (8:72–75). La fraternité et les engagements rappellent l’appel initial à préserver les relations.",
-   "بعد ذكر الأسرى تتسع صورة الجماعة إلى المهاجرين والذين آووا ونصروا، مع مراعاة العهود؛ وبذلك تُختتم السورة برباط الإيمان والعمل.",
+   "Après la question des captifs (8:67–71), la conclusion décrit les liens entre ceux qui ont émigré et ceux qui les ont accueillis (8:72–75). La fraternité et les engagements rappellent l’appel initial à préserver les relations (8:1).",
+   "بعد ذكر الأسرى (8:67–71) تتسع صورة الجماعة إلى المهاجرين والذين آووا ونصروا (8:72–75)، مع مراعاة العهود؛ وبذلك تُختتم السورة برباط الإيمان والعمل، كما في دعوتها الأولى إلى إصلاح ذات البين (8:1).",
    "Captifs, émigration et solidarité",
    "الأسرى والهجرة والنصرة",
    75,
@@ -930,7 +930,7 @@ self.transitionsLecture = {
  "9": {
   "1": [
    "Quand la sécurité, le confort ou le prestige sont en jeu, les actes révèlent la sincérité des engagements et le repentir reste possible. La sourate examine d’abord la fidélité aux pactes. Elle distingue notamment ceux qui les ont respectés : pour eux, l’engagement doit être tenu jusqu’à son terme (9:4).",
-   "تكشف المواقف التي تهدد الأمن والراحة والمكانة مدى صدق الالتزام، ويبقى الرجوع إلى الله ممكنًا. يميّز النص من نكث عهده ممن استقام عليه؛ ولهؤلاء يُتمّ عهدهم إلى مدّته.",
+   "تكشف المواقف التي تهدد الأمن والراحة والمكانة مدى صدق الالتزام، ويبقى الرجوع إلى الله ممكنًا. يميّز النص من نكث عهده ممن استقام عليه؛ ولهؤلاء يُتمّ عهدهم إلى مدّته (9:4).",
    "Pactes, exceptions et protection",
    "العهود والاستثناءات والأمان",
    16,
@@ -939,8 +939,8 @@ self.transitionsLecture = {
    4
   ],
   "17": [
-   "Après la fidélité aux traités, la fidélité dans le culte. Donner à boire aux pèlerins ne dispense pas de s’engager quand cela coûte.",
-   "ومن الوفاء بالعهود ينتقل الحديث إلى صدق العبادة: سقاية الحاج وعمارة المسجد لا تقومان مقام الإيمان والبذل.",
+   "Après la fidélité aux traités, la fidélité dans le culte. Donner à boire aux pèlerins (9:19) ne dispense pas de s’engager quand cela coûte (9:20, 24).",
+   "ومن الوفاء بالعهود ينتقل الحديث إلى صدق العبادة: سقاية الحاج وعمارة المسجد لا تقومان مقام الإيمان (9:19) والبذل (9:20، 24).",
    "Les mosquées, le service et la foi",
    "المساجد والخدمة والإيمان",
    24,
@@ -949,8 +949,8 @@ self.transitionsLecture = {
    19
   ],
   "25": [
-   "À Hounayn, les croyants se croient forts parce qu’ils sont nombreux. Ils fuient pourtant, puis Allah leur rend la quiétude. Leur nombre ne garantissait rien.",
-   "في حُنين أعجبت المؤمنين كثرتهم فلم تُغنِ عنهم شيئًا، ثم أنزل الله سكينته؛ فليست الكثرة ضمان النصر.",
+   "À Hounayn, les croyants se croient forts parce qu’ils sont nombreux (9:25). Ils fuient pourtant, puis Allah leur rend la quiétude (9:26). Leur nombre ne garantissait rien.",
+   "في حُنين أعجبت المؤمنين كثرتهم فلم تُغنِ عنهم شيئًا (9:25)، ثم أنزل الله سكينته (9:26)؛ فليست الكثرة ضمان النصر.",
    "Hounayn, sérénité et règles cultuelles",
    "حنين والسكينة وأحكام الشعائر",
    37,
@@ -959,8 +959,8 @@ self.transitionsLecture = {
    26
   ],
   "38": [
-   "La grotte renverse la scène de Hounayn. Avec un seul compagnon, le Prophète garde confiance. La multitude n’avait pas suffi, la solitude apparente n’empêche pas le secours.",
-   "ويأتي مشهد الغار في مقابل حنين: مع صاحب واحد يطمئن النبي صاحبه بأن الله معهما؛ فلا الكثرة وحدها تنصر ولا القلة تمنع النصرة.",
+   "La grotte renverse la scène de Hounayn. Avec un seul compagnon, le Prophète garde confiance (9:40). La multitude n’avait pas suffi, la solitude apparente n’empêche pas le secours.",
+   "ويأتي مشهد الغار في مقابل حنين: مع صاحب واحد يطمئن النبي صاحبه بأن الله معهما (9:40)؛ فلا الكثرة وحدها تنصر ولا القلة تمنع النصرة.",
    "L’appel à partir et les réactions",
    "النفير ومواقف الناس",
    59,
@@ -969,8 +969,8 @@ self.transitionsLecture = {
    40
   ],
   "60": [
-   "Certains critiquent la distribution selon ce qu’ils reçoivent. Le verset 60 recentre la décision sur huit catégories de bénéficiaires.",
-   "بعد ذكر من يلمز في الصدقات بحسب ما ينال، تُبيّن الآية 60 مصارفها الثمانية.",
+   "Certains critiquent la distribution selon ce qu’ils reçoivent (9:58). Le verset 60 (9:60) recentre la décision sur huit catégories de bénéficiaires.",
+   "بعد ذكر من يلمز في الصدقات بحسب ما ينال (9:58)، تُبيّن الآية 60 مصارفها الثمانية (9:60).",
    "Les aumônes et deux attitudes",
    "مصارف الصدقات ومواقف الناس",
    72,
@@ -979,8 +979,8 @@ self.transitionsLecture = {
    60
   ],
   "73": [
-   "Comme pour les dons, le geste visible peut tromper. Certains restent par confort, d’autres pleurent de ne pouvoir partir faute de moyens.",
-   "كما لا تكشف المصلحة في الصدقات صدق الجميع، لا يتساوى من يتخلّف تهاونًا مع من تفيض عيناه لأنه لا يجد ما يحمل عليه.",
+   "Comme pour les dons, le geste visible peut tromper. Certains restent par confort (9:81), d’autres pleurent de ne pouvoir partir faute de moyens (9:92).",
+   "كما لا تكشف المصلحة في الصدقات صدق الجميع، لا يتساوى من يتخلّف تهاونًا (9:81) مع من تفيض عيناه لأنه لا يجد ما يحمل عليه (9:92).",
    "Promesses, excuses et diversité des Bédouins",
    "الوعود والأعذار وأحوال الأعراب",
    99,
@@ -989,8 +989,8 @@ self.transitionsLecture = {
    99
   ],
   "100": [
-   "Même un édifice religieux peut diviser. Bâtir au bord d’une falaise qui s’effondre représente la fragilité d’un projet fondé sur la tromperie.",
-   "وقد يخفي البناء الديني غرض التفريق؛ فمثل البنيان على جرف هار يبيّن خطر تأسيس العمل على غير التقوى.",
+   "Même un édifice religieux peut diviser (9:107). Bâtir au bord d’une falaise qui s’effondre représente la fragilité d’un projet fondé sur la tromperie (9:109).",
+   "وقد يخفي البناء الديني غرض التفريق (9:107)؛ فمثل البنيان على جرف هار يبيّن خطر تأسيس العمل على غير التقوى (9:109).",
    "Les premiers croyants, les fautes et les deux mosquées",
    "السابقون والتوبة والمسجدان",
    110,
@@ -1011,8 +1011,8 @@ self.transitionsLecture = {
  },
  "10": {
   "1": [
-   "La confiance véritable se reconnaît à terre, quand le danger qui nous faisait prier en mer est passé. Le calcul des années repose sur des cycles visibles. Ce même Créateur annonce le retour que certains jugent impossible.",
-   "يُعرف صدق التوكل بما يفعله الإنسان بعد النجاة، حين يزول الخطر الذي أخلص فيه الدعاء. اختلاف منازل القمر وحساب السنين من الآيات المشهودة، ويُذكّر النص بأن الخالق يعيد الخلق بعد الموت.",
+   "La confiance véritable se reconnaît à terre, quand le danger qui nous faisait prier en mer est passé (10:22–23). Le calcul des années repose sur des cycles visibles (10:5). Ce même Créateur annonce le retour que certains jugent impossible (10:4).",
+   "يُعرف صدق التوكل بما يفعله الإنسان بعد النجاة، حين يزول الخطر الذي أخلص فيه الدعاء (10:22–23). اختلاف منازل القمر وحساب السنين من الآيات المشهودة (10:5)، ويُذكّر النص بأن الخالق يعيد الخلق بعد الموت (10:4).",
    "Le Livre sage, la création et le retour à Allah",
    "الكتاب الحكيم والخلق والرجوع إلى الله",
    10,
@@ -1021,8 +1021,8 @@ self.transitionsLecture = {
    1
   ],
   "11": [
-   "En mer, ceux qui doutaient se tournent vers Allah seul. Sauvés, ils oublient leur promesse.",
-   "في البحر يخلص الناس الدعاء لله عند الشدة، ثم يبغي بعضهم في الأرض بعد النجاة.",
+   "En mer, ceux qui doutaient se tournent vers Allah seul (10:22). Sauvés, ils oublient leur promesse (10:23).",
+   "في البحر يخلص الناس الدعاء لله عند الشدة (10:22)، ثم يبغي بعضهم في الأرض بعد النجاة (10:23).",
    "L'homme dans le malheur et sur la mer",
    "الإنسان في الضر وفي البحر",
    30,
@@ -1031,8 +1031,8 @@ self.transitionsLecture = {
    11
   ],
   "31": [
-   "Ils reconnaissent pourtant Celui qui les nourrit. La question devient alors celle de la cohérence de leur conduite.",
-   "يقرّون بأن الله يرزقهم ويدبّر الأمر؛ فكيف تكون الاستجابة لهذا الإقرار؟",
+   "Ils reconnaissent pourtant Celui qui les nourrit (10:31). La question devient alors celle de la cohérence de leur conduite.",
+   "يقرّون بأن الله يرزقهم ويدبّر الأمر (10:31)؛ فكيف تكون الاستجابة لهذا الإقرار؟",
    "Dis : « Qui vous attribue la subsistance ? » · le défi du Coran",
    "قل: «من يرزقكم؟» · التحدي بالقرآن",
    56,
@@ -1041,8 +1041,8 @@ self.transitionsLecture = {
    31
   ],
   "57": [
-   "Le Livre contesté propose un remède à cette contradiction en soignant les doutes du cœur.",
-   "الكتاب الذي جادلوا فيه يأتي موعظة وشفاء لما في الصدور وهدى ورحمة.",
+   "Le Livre contesté propose un remède à cette contradiction en soignant les doutes du cœur (10:57).",
+   "الكتاب الذي جادلوا فيه يأتي موعظة وشفاء لما في الصدور وهدى ورحمة (10:57).",
    "Une exhortation · les alliés d'Allah",
    "موعظة · أولياء الله",
    70,
@@ -1051,8 +1051,8 @@ self.transitionsLecture = {
    57
   ],
   "71": [
-   "Nouh illustre cette assurance. Malgré l’hostilité des siens, il continue à les avertir sans attendre de salaire.",
-   "يثبت نوح في البلاغ رغم إعراض قومه، متوكّلًا على الله غير سائل لهم أجرًا.",
+   "Nouh illustre cette assurance. Malgré l’hostilité des siens, il continue à les avertir (10:71) sans attendre de salaire (10:72).",
+   "يثبت نوح في البلاغ رغم إعراض قومه (10:71)، متوكّلًا على الله غير سائل لهم أجرًا (10:72).",
    "Noé : l’appel, la confiance et la délivrance",
    "نوح: الدعوة والتوكل والنجاة",
    74,
@@ -1061,8 +1061,8 @@ self.transitionsLecture = {
    71
   ],
   "75": [
-   "Pharaon attend de se noyer pour déclarer sa foi. La question du moment où l’on croit devient décisive.",
-   "حين يدرك الغرق فرعون يعلن الإيمان؛ ويبرز هنا سؤال وقت الاستجابة.",
+   "Pharaon attend de se noyer pour déclarer sa foi (10:90–91). La question du moment où l’on croit devient décisive.",
+   "حين يدرك الغرق فرعون يعلن الإيمان (10:90–91)؛ ويبرز هنا سؤال وقت الاستجابة.",
    "Moïse, Pharaon et la noyade",
    "موسى وفرعون والغرق",
    93,
@@ -1071,8 +1071,8 @@ self.transitionsLecture = {
    75
   ],
   "94": [
-   "Le peuple de Younous, lui, croit à temps. Le châtiment est écarté et sa vie se poursuit.",
-   "أما قوم يونس فنفعهم إيمانهم وكُشف عنهم العذاب، ويُختم الخطاب بالدعوة إلى اتباع الوحي والصبر.",
+   "Le peuple de Younous, lui, croit à temps (10:98). Le châtiment est écarté et sa vie se poursuit. La sourate s’achève sur l’appel à suivre la révélation et à patienter (10:109).",
+   "أما قوم يونس فنفعهم إيمانهم وكُشف عنهم العذاب (10:98)، ويُختم الخطاب بالدعوة إلى اتباع الوحي والصبر (10:109).",
    "Le peuple de Jonas · dis : « Ô gens ! »",
    "قوم يونس · قل: «يا أيها الناس»",
    109,
@@ -1083,8 +1083,8 @@ self.transitionsLecture = {
  },
  "11": {
   "1": [
-   "Rester droit comme Allah le demande, c’est continuer à faire le bien même quand ses proches ou tout un peuple refusent de suivre. Le contraste entre ceux qui voient et ceux qui restent aveugles évoque deux manières de recevoir le même avertissement.",
-   "الاستقامة التي يأمر بها الله لا تتوقف على قبول الأقربين أو الأقوام للرسالة. يمهّد مثل الأعمى والأصم والبصير والسميع لقصص اختلاف الناس في الاستجابة للإنذار.",
+   "Rester droit comme Allah le demande (11:112), c’est continuer à faire le bien même quand ses proches ou tout un peuple refusent de suivre. Le contraste entre ceux qui voient et ceux qui restent aveugles évoque deux manières de recevoir le même avertissement (11:24).",
+   "الاستقامة التي يأمر بها الله (11:112) لا تتوقف على قبول الأقربين أو الأقوام للرسالة. يمهّد مثل الأعمى والأصم والبصير والسميع (11:24) لقصص اختلاف الناس في الاستجابة للإنذار.",
    "Un Livre aux versets précis · les deux groupes",
    "كتاب أحكمت آياته · الفريقان",
    24,
@@ -1093,8 +1093,8 @@ self.transitionsLecture = {
    1
   ],
   "25": [
-   "Le fils de Nouh voit la montée des eaux mais se fie à une montagne. Même son père ne peut le sauver.",
-   "يظن ابن نوح أن الجبل يعصمه من الماء؛ فلا القرابة من النبي ولا الجبل يغنيان عن أمر الله.",
+   "Le fils de Nouh voit la montée des eaux mais se fie à une montagne (11:42–43). Même son père ne peut le sauver (11:45–46).",
+   "يظن ابن نوح أن الجبل يعصمه من الماء (11:42–43)؛ فلا القرابة من النبي ولا الجبل يغنيان عن أمر الله (11:45–46).",
    "Noé : le récit de l’arche et de son fils",
    "نوح: قصة الفلك وابنه",
    49,
@@ -1103,8 +1103,8 @@ self.transitionsLecture = {
    25
   ],
   "50": [
-   "Après la montagne, une autre fausse sécurité apparaît, la puissance des ‘Ad. Houd s’en remet au Seigneur qui les gouverne.",
-   "بعد أمان الجبل الموهوم يظهر الاغترار بقوة عاد؛ وهود يتوكّل على ربه وربهم.",
+   "Après la montagne, une autre fausse sécurité apparaît, la puissance des ‘Ad (11:52). Houd s’en remet au Seigneur qui les gouverne (11:56).",
+   "بعد أمان الجبل الموهوم يظهر الاغترار بقوة عاد (11:52)؛ وهود يتوكّل على ربه وربهم (11:56).",
    "Houd : la confiance face au rejet",
    "هود: التوكل عند التكذيب",
    60,
@@ -1113,8 +1113,8 @@ self.transitionsLecture = {
    50
   ],
   "61": [
-   "Les Thamoud réclament un signe puis tuent la chamelle. Le délai de trois jours rend l’avertissement imminent.",
-   "يأتي قوم ثمود بآية الناقة فيعقرونها، فيُمهلون ثلاثة أيام؛ وهكذا يقترب حلول ما أنذروا به.",
+   "Sâlih présente aux Thamoud la chamelle comme un signe (11:64) ; ils la tuent (11:65). Le délai de trois jours (11:65) rend l’avertissement imminent.",
+   "يأتي صالح قومه ثمود بآية الناقة (11:64) فيعقرونها، فيُمهلون ثلاثة أيام (11:65)؛ وهكذا يقترب حلول ما أنذروا به.",
    "Salih, Thamoud et la chamelle",
    "صالح وثمود والناقة",
    68,
@@ -1123,8 +1123,8 @@ self.transitionsLecture = {
    61
   ],
   "69": [
-   "Les messagers venus annoncer le jugement du peuple de Lout rassurent d’abord Ibrahim et annoncent la naissance d’Ishaq.",
-   "يحمل رسل الله لإبراهيم بشارة إسحاق ويطمئنونه، ويخبرونه بأنهم أرسلوا إلى قوم لوط.",
+   "Les messagers venus annoncer le jugement du peuple de Lout (11:70) rassurent d’abord Ibrahim et annoncent la naissance d’Ishaq (11:71).",
+   "يحمل رسل الله لإبراهيم بشارة إسحاق (11:71) ويطمئنونه، ويخبرونه بأنهم أرسلوا إلى قوم لوط (11:70).",
    "Les messagers chez Abraham",
    "رسل إبراهيم",
    76,
@@ -1133,8 +1133,8 @@ self.transitionsLecture = {
    69
   ],
   "77": [
-   "Les mêmes visiteurs arrivent chez Lout. Celui qui voulait protéger ses hôtes apprend qu’ils sont venus le sauver.",
-   "يصل الرسل أنفسهم إلى لوط، ويطمئنونه بأنهم مرسلو ربه وأنه سينجو بأهله إلا امرأته.",
+   "Les mêmes visiteurs arrivent chez Lout (11:77). Celui qui voulait protéger ses hôtes apprend qu’ils sont venus le sauver (11:81).",
+   "يصل الرسل أنفسهم إلى لوط (11:77)، ويطمئنونه بأنهم مرسلو ربه وأنه سينجو بأهله إلا امرأته (11:81).",
    "Lout et les envoyés",
    "لوط والرسل",
    83,
@@ -1143,8 +1143,8 @@ self.transitionsLecture = {
    77
   ],
   "84": [
-   "À Madyan, la droiture demandée prend une mesure concrète. Chouayb refuse de pratiquer lui-même ce qu’il interdit aux autres.",
-   "في مدين تتخذ الاستقامة صورة الكيل والميزان، ولا يريد شعيب أن يخالف قومه إلى ما ينهاهم عنه.",
+   "À Madyan, la droiture demandée prend une mesure concrète (11:84–85). Chouayb refuse de pratiquer lui-même ce qu’il interdit aux autres (11:88).",
+   "في مدين تتخذ الاستقامة صورة الكيل والميزان (11:84–85)، ولا يريد شعيب أن يخالف قومه إلى ما ينهاهم عنه (11:88).",
    "Shuʿayb et Madyan",
    "شعيب ومدين",
    95,
@@ -1153,8 +1153,8 @@ self.transitionsLecture = {
    84
   ],
   "96": [
-   "Après les intérêts marchands, l’autorité politique égare aussi. Pharaon entraîne son peuple jusque dans le Feu.",
-   "ثم يبرز خطر اتباع السلطان حين يتبع قوم فرعون أمره، فيقدمهم يوم القيامة إلى النار.",
+   "Après les intérêts marchands, l’autorité politique égare aussi. Pharaon entraîne son peuple jusque dans le Feu (11:97–98).",
+   "ثم يبرز خطر اتباع السلطان حين يتبع قوم فرعون أمره، فيقدمهم يوم القيامة إلى النار (11:97–98).",
    "Moussa, Pharaon et la responsabilité des suiveurs",
    "موسى وفرعون وعاقبة الأتباع",
    99,
@@ -1163,8 +1163,8 @@ self.transitionsLecture = {
    96
   ],
   "100": [
-   "Ces récits soutiennent le cœur du Prophète. Tenir bon passe désormais par la prière et les bonnes actions qui effacent les mauvaises.",
-   "تصرّح الآية 120 بثمرة هذه القصص: تثبيت فؤاد الرسول. وبعدها نرى أمر الاستقامة والصلاة والتوكل الذي يوجّه العمل.",
+   "Ces récits soutiennent le cœur du Prophète (11:120). Tenir bon passe désormais par la prière et les bonnes actions qui effacent les mauvaises (11:112–114).",
+   "تصرّح الآية 120 بثمرة هذه القصص: تثبيت فؤاد الرسول (11:120). وبعدها نرى أمر الاستقامة والصلاة والتوكل الذي يوجّه العمل (11:112–114).",
    "Les récits des cités · demeure sur le droit chemin",
    "أنباء القرى · فاستقم",
    123,
