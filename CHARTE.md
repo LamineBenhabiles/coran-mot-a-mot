@@ -335,3 +335,7 @@ Hypothèse pédagogique métatextuelle : la famille rassemble 14 sourates en six
 
 ### Al-Fâtiha — ordre fonctionnel
 Les 113 sourates hors Al-Fâtiha conservent leur famille principale et sont ordonnées en piliers, développement, charnières. Les liens secondaires des charnières sont accompagnés de références de versets. Classification éditoriale exploratoire, fondée sur les transitions et à valider sur le texte intégral. Les anciennes sous-parties sont remplacées dans cette vue par les trois rôles ; le Fil d’or global reste inchangé.
+
+
+### Correction — subdivisions des versets 5 et 7
+Les subdivisions textuelles historiques sont rétablies : deux expressions pour le verset 5 et trois pour le verset 7. Dans chaque expression, les sourates gardent leur rôle (pilier, développement, charnière), leur appartenance et leurs liens secondaires. Les groupes vides ne sont pas affichés. Cette règle remplace la suppression des sous-parties indiquée précédemment.
