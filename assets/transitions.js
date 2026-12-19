@@ -3789,8 +3789,8 @@ self.transitionsLecture = {
  },
  "49": {
   "1": [
-   "Préserver la fraternité commence par savoir quand baisser la voix, vérifier une nouvelle ou garder le silence. Devant le Prophète, le respect du message passe déjà par le volume de la voix et la patience devant sa porte.",
-   "يحفظ الإيمان أخوة الناس بخفض الصوت والتثبت من الأخبار وصون ألسنتهم. يبدأ الأدب مع النبي بعدم التقدم بين يديه وبرفع الصوت عنده أقل من صوت المعتاد، والصبر أمام الحجرات.",
+   "Préserver la fraternité commence par savoir quand baisser la voix, vérifier une nouvelle ou garder le silence (49:2, 6, 12). Devant le Prophète, le respect du message passe déjà par le volume de la voix et la patience devant sa porte (49:2–5).",
+   "يحفظ الإيمان أخوة الناس بخفض الصوت والتثبت من الأخبار وصون ألسنتهم (49:2، 6، 12). يبدأ الأدب مع النبي بعدم التقدم بين يديه وبرفع الصوت عنده أقل من صوت المعتاد، والصبر أمام الحجرات (49:1–5).",
    "Le respect du Prophète",
    "الأدب مع النبي",
    5,
@@ -3799,8 +3799,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Le même frein s’applique aux nouvelles. Vérifier avant de réagir évite de blesser des innocents puis d’avoir à réparer.",
-   "وينتقل ضبط السلوك إلى الأخبار؛ فالتبيّن يقي من إصابة قوم بجهالة والندم على ما فُعل.",
+   "Le même frein s’applique aux nouvelles. Vérifier avant de réagir évite de blesser des innocents puis d’avoir à réparer (49:6).",
+   "وينتقل ضبط السلوك إلى الأخبار؛ فالتبيّن يقي من إصابة قوم بجهالة والندم على ما فُعل (49:6).",
    "Vérifiez · réconciliez vos frères",
    "فتبينوا · أصلحوا بين أخويكم",
    10,
@@ -3809,8 +3809,8 @@ self.transitionsLecture = {
    6
   ],
   "11": [
-   "Médire ressemble à manger la chair d’un frère mort. Absent, il ne peut se défendre. Les différences entre peuples appellent la connaissance mutuelle.",
-   "ويصوّر النص الغيبة بأكل لحم الأخ الميت، ويذكّر بأن اختلاف الشعوب والقبائل للتعارف.",
+   "Médire ressemble à manger la chair d’un frère mort (49:12). Absent, il ne peut se défendre. Les différences entre peuples appellent la connaissance mutuelle (49:13).",
+   "ويصوّر النص الغيبة بأكل لحم الأخ الميت (49:12)، ويذكّر بأن اختلاف الشعوب والقبائل للتعارف (49:13).",
    "Ne vous moquez pas · d'un mâle et d'une femelle",
    "لا يسخر قوم · من ذكر وأنثى",
    13,
@@ -3819,8 +3819,8 @@ self.transitionsLecture = {
    12
   ],
   "14": [
-   "Le dernier mot concerne ce que chacun dit de lui-même. Affirmer sa foi ne prouve pas encore qu’elle a pénétré le cœur.",
-   "ثم يعود الخطاب إلى قول المرء عن نفسه؛ فدعوى الإيمان لا تعني بالضرورة أنه دخل القلب.",
+   "Le dernier mot concerne ce que chacun dit de lui-même. Affirmer sa foi ne prouve pas encore qu’elle a pénétré le cœur (49:14).",
+   "ثم يعود الخطاب إلى قول المرء عن نفسه؛ فدعوى الإيمان لا تعني بالضرورة أنه دخل القلب (49:14).",
    "Les Bédouins · la vraie foi",
    "الأعراب · الإيمان الحق",
    18,
@@ -3831,8 +3831,8 @@ self.transitionsLecture = {
  },
  "50": {
   "1": [
-   "Celui qui fait revivre la terre connaît déjà nos paroles les plus discrètes et nous ramènera devant Lui. Le serment par le Coran glorieux précède une objection. Comment retrouver les corps dispersés ? Allah sait exactement ce que la terre en retire.",
-   "من يحيي الأرض يعلم ما توسوس به نفوسنا ويجمعنا للحساب. يقسم الله بالقرآن المجيد، ثم يذكر إنكار البعث، مع إحاطته بما تنقص الأرض من الأجساد.",
+   "Celui qui fait revivre la terre (50:11) connaît déjà nos paroles les plus discrètes (50:16) et nous ramènera devant Lui (50:43–44). Le serment par le Coran glorieux précède une objection (50:1–3). Comment retrouver les corps dispersés ? Allah sait exactement ce que la terre en retire (50:4).",
+   "من يحيي الأرض (50:11) يعلم ما توسوس به نفوسنا (50:16) ويجمعنا للحساب (50:43–44). يقسم الله بالقرآن المجيد، ثم يذكر إنكار البعث (50:1–3)، مع إحاطته بما تنقص الأرض من الأجساد (50:4).",
    "Le Coran glorieux et l'étonnement",
    "القرآن المجيد والعجب",
    5,
@@ -3841,8 +3841,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "La terre qui semblait morte produit pourtant des palmiers chargés de fruits. Voilà comment envisager la sortie des tombes.",
-   "تنبت الأرض بعد موتها جنات وحبًا ونخلًا؛ ويصرح النص بأن كذلك الخروج.",
+   "La terre qui semblait morte produit pourtant des palmiers chargés de fruits (50:9–10). Voilà comment envisager la sortie des tombes (50:11).",
+   "تنبت الأرض بعد موتها جنات وحبًا ونخلًا (50:9–10)؛ ويصرح النص بأن كذلك الخروج (50:11).",
    "Le ciel, la terre, la pluie",
    "السماء والأرض والمطر",
    11,
@@ -3851,8 +3851,8 @@ self.transitionsLecture = {
    6
   ],
   "12": [
-   "Les peuples précédents avaient aussi rejeté les avertissements. La première création n’a pourtant pas épuisé Celui qui peut la renouveler.",
-   "كذبت أمم قبلهم أيضًا بالوعد؛ وما أعيا الله الخلق الأول حتى يعجز عن خلق جديد.",
+   "Les peuples précédents avaient aussi rejeté les avertissements (50:12–14). La première création n’a pourtant pas épuisé Celui qui peut la renouveler (50:15).",
+   "كذبت أمم قبلهم أيضًا بالوعد (50:12–14)؛ وما أعيا الله الخلق الأول حتى يعجز عن خلق جديد (50:15).",
    "Les peuples d'avant",
    "الأقوام السابقة",
    15,
@@ -3862,7 +3862,7 @@ self.transitionsLecture = {
   ],
   "16": [
    "Après le rappel de la première création, Allah affirme connaître la pensée intime de l’être humain et emploie l’image de la veine jugulaire (50:16). Les paroles sont recueillies (50:17–18) : rien n’échappe à la responsabilité.",
-   "يشير ذكر حبل الوريد إلى القرب والإحاطة؛ فلا تخفى وسوسة النفس ولا لفظ يلفظه الإنسان.",
+   "يشير ذكر حبل الوريد إلى القرب والإحاطة (50:16)؛ فلا تخفى وسوسة النفس ولا لفظ يلفظه الإنسان (50:17–18).",
    "Plus proche que la veine jugulaire",
    "أقرب من حبل الوريد",
    18,
@@ -3871,8 +3871,8 @@ self.transitionsLecture = {
    16
   ],
   "19": [
-   "Au moment du retour, le voile levé signifie que ce que l’homme pouvait ignorer devient évident.",
-   "وعند مجيء سكرة الموت والنفخ في الصور يكشف الغطاء، فيبدو ما كان الإنسان في غفلة عنه.",
+   "Au moment du retour, le voile levé signifie que ce que l’homme pouvait ignorer devient évident (50:22).",
+   "وعند مجيء سكرة الموت والنفخ في الصور (50:19–20) يكشف الغطاء، فيبدو ما كان الإنسان في غفلة عنه (50:22).",
    "La mort, la Trompe, le compagnon",
    "الموت والصور والقرين",
    29,
@@ -3881,8 +3881,8 @@ self.transitionsLecture = {
    19
   ],
   "30": [
-   "Le Feu demande encore des occupants tandis que le Paradis est rapproché de ceux qui revenaient déjà vers Allah.",
-   "وتقابل مطالبة جهنم بالمزيد تقريبَ الجنة لمن كان أوابًا حفيظًا يخشى الرحمن بالغيب.",
+   "Le Feu demande encore des occupants (50:30) tandis que le Paradis est rapproché de ceux qui revenaient déjà vers Allah (50:31–33).",
+   "وتقابل مطالبة جهنم بالمزيد (50:30) تقريبَ الجنة لمن كان أوابًا حفيظًا يخشى الرحمن بالغيب (50:31–33).",
    "L'Enfer et le Paradis",
    "جهنم والجنة",
    35,
@@ -3891,8 +3891,8 @@ self.transitionsLecture = {
    30
   ],
   "36": [
-   "Le cri que tous entendront contraste avec la liberté présente. Aujourd’hui le Prophète rappelle le Coran sans contraindre à croire.",
-   "سيُسمع النداء يوم الخروج؛ أما الآن فوظيفة الرسول التذكير بالقرآن لا الإكراه.",
+   "Le cri que tous entendront contraste avec la liberté présente (50:41–42). Aujourd’hui le Prophète rappelle le Coran sans contraindre à croire (50:45).",
+   "سيُسمع النداء يوم الخروج (50:41–42)؛ أما الآن فوظيفة الرسول التذكير بالقرآن لا الإكراه (50:45).",
    "Endure, célèbre Sa gloire, le Cri",
    "اصبر وسبح، والصيحة",
    45,
@@ -3903,8 +3903,8 @@ self.transitionsLecture = {
  },
  "51": {
   "1": [
-   "Puisque la subsistance vient d’Allah, l’homme peut consacrer ses nuits à la prière et réserver une part de ses biens au démuni. Les serments évoquent des forces qui dispersent, portent et répartissent. Cet ordre en mouvement souligne la certitude de la rétribution.",
-   "لما كان الرزق من الله، يمكن للمؤمن أن يخصّص من الليل والمال نصيبًا للعبادة والعطاء. تلفت الأقسام إلى أشياء تتحرك وتوزع، وتؤكد أن ما يوعد الناس صادق وأن الدين واقع.",
+   "Puisque la subsistance vient d’Allah (51:22, 58), l’homme peut consacrer ses nuits à la prière et réserver une part de ses biens au démuni (51:17–19). Les serments évoquent des forces qui dispersent, portent et répartissent (51:1–4). Cet ordre en mouvement souligne la certitude de la rétribution (51:5–6).",
+   "لما كان الرزق من الله (51:22، 58)، يمكن للمؤمن أن يخصّص من الليل والمال نصيبًا للعبادة والعطاء (51:17–19). تلفت الأقسام إلى أشياء تتحرك وتوزع (51:1–4)، وتؤكد أن ما يوعد الناس صادق وأن الدين واقع (51:5–6).",
    "Les serments et la Rétribution",
    "الأقسام والدين",
    14,
@@ -3913,8 +3913,8 @@ self.transitionsLecture = {
    1
   ],
   "15": [
-   "Cette certitude change deux habitudes privées, le sommeil et l’usage de l’argent.",
-   "ويظهر أثر اليقين في السلوك الخفي: الاستغفار في الأسحار وحق السائل والمحروم في المال.",
+   "Cette certitude change deux habitudes privées, le sommeil et l’usage de l’argent (51:17–19).",
+   "ويظهر أثر اليقين في السلوك الخفي: الاستغفار في الأسحار وحق السائل والمحروم في المال (51:17–19).",
    "Les pieux, et les signes sur terre",
    "المتقون، وآيات في الأرض",
    23,
@@ -3933,8 +3933,8 @@ self.transitionsLecture = {
    24
   ],
   "38": [
-   "Après ce peuple viennent d’autres avertissements. Même le vent qui transporte peut devenir destructeur.",
-   "بعدهم تُذكر آيات في موسى وعاد وثمود ونوح؛ فالريح نفسها قد تكون عقيمًا مدمرة.",
+   "Après ce peuple viennent d’autres avertissements (51:38–46). Même le vent qui transporte peut devenir destructeur (51:41–42).",
+   "بعدهم تُذكر آيات في موسى وعاد وثمود ونوح (51:38–46)؛ فالريح نفسها قد تكون عقيمًا مدمرة (51:41–42).",
    "Moïse, ʿÂd, Thamûd, Noé",
    "موسى وعاد وثمود ونوح",
    46,
@@ -3943,8 +3943,8 @@ self.transitionsLecture = {
    38
   ],
   "47": [
-   "Celui qui déploie le ciel n’a pas besoin de notre nourriture. L’adoration répond à notre vocation, pas à un manque chez Lui.",
-   "من بنى السماء وفرش الأرض لا يطلب رزقًا ولا إطعامًا من خلقه؛ وإنما خلق الجن والإنس لعبادته.",
+   "Celui qui déploie le ciel (51:47) n’a pas besoin de notre nourriture (51:57). L’adoration répond à notre vocation, pas à un manque chez Lui (51:56–58).",
+   "من بنى السماء وفرش الأرض (51:47–48) لا يطلب رزقًا ولا إطعامًا من خلقه (51:57)؛ وإنما خلق الجن والإنس لعبادته (51:56).",
    "Le ciel, la terre · fuyez vers Allah",
    "السماء والأرض · ففروا إلى الله",
    60,
@@ -3955,8 +3955,8 @@ self.transitionsLecture = {
  },
  "52": {
   "1": [
-   "Les objections contre le Messager ramènent chacun à une évidence, personne n’a pu se donner lui-même l’existence. Le mont, le Livre et la mer sont pris à témoin. Même ce qui semble inébranlable bougera quand le jugement arrivera.",
-   "تردّ أسئلة السورة عن رسالة النبي كل إنسان إلى حقيقة أنه لم يخلق نفسه ولا الكون. يُقسم بالطور والكتاب والبيت والسقف والبحر على وقوع العذاب؛ فتتحرك يومه السماء والجبال.",
+   "Les objections contre le Messager ramènent chacun à une évidence, personne n’a pu se donner lui-même l’existence (52:35–36). Le mont, le Livre et la mer sont pris à témoin (52:1–6). Même ce qui semble inébranlable bougera quand le jugement arrivera (52:7–10).",
+   "تردّ أسئلة السورة عن رسالة النبي كل إنسان إلى حقيقة أنه لم يخلق نفسه ولا الكون (52:35–36). يُقسم بالطور والكتاب والبيت والسقف والبحر على وقوع العذاب (52:1–8)؛ فتتحرك يومه السماء والجبال (52:9–10).",
    "Les serments et le châtiment",
    "الأقسام والعذاب",
    16,
@@ -3965,8 +3965,8 @@ self.transitionsLecture = {
    2
   ],
   "17": [
-   "À l’effondrement des repères répond la joie des familles réunies. Elles se souviennent d’avoir craint ce jour ensemble.",
-   "ويقابل اضطراب الكون نعيم المتقين واجتماع الذرية المؤمنة بهم، ويتذكرون خوفهم من قبل.",
+   "À l’effondrement des repères répond la joie des familles réunies (52:21). Elles se souviennent d’avoir craint ce jour ensemble (52:25–27).",
+   "ويقابل اضطراب الكون نعيم المتقين واجتماع الذرية المؤمنة بهم (52:21)، ويتذكرون خوفهم من قبل (52:25–27).",
    "Les pieux dans les Jardins",
    "المتقون في الجنات",
    28,
@@ -3975,8 +3975,8 @@ self.transitionsLecture = {
    17
   ],
   "29": [
-   "Les contestataires sont ramenés à leur propre origine. Ils n’ont créé ni leur personne ni les cieux. Leurs accusations ne leur donnent aucune autorité sur la révélation.",
-   "تُردّ اعتراضات المكذبين إلى أصلهم: أم خُلقوا من غير شيء أم هم الخالقون؟ فلا تمنحهم اتهاماتهم حجة على الوحي.",
+   "Les contestataires sont ramenés à leur propre origine. Ils n’ont créé ni leur personne ni les cieux (52:35–36). Leurs accusations ne leur donnent aucune autorité sur la révélation (52:29–34).",
+   "تُردّ اعتراضات المكذبين إلى أصلهم: أم خُلقوا من غير شيء أم هم الخالقون (52:35–36)؟ فلا تمنحهم اتهاماتهم حجة على الوحي (52:29–34).",
    "Rappelle · les « ou bien ? »",
    "فذكر · «أم» المتكررة",
    44,
@@ -3985,8 +3985,8 @@ self.transitionsLecture = {
    29
   ],
   "45": [
-   "Puisque le Messager ne maîtrise pas l’échéance, la réponse immédiate est de patienter et de louer Allah au fil du jour.",
-   "ينتهي النص إلى ما كُلّف به الرسول حتى يأتي حكم الله: الصبر والتسبيح في أوقات اليوم والليل.",
+   "Puisque le Messager ne maîtrise pas l’échéance, la réponse immédiate est de patienter et de louer Allah au fil du jour (52:48–49).",
+   "ينتهي النص إلى ما كُلّف به الرسول حتى يأتي حكم الله: الصبر والتسبيح في أوقات اليوم والليل (52:48–49).",
    "Patiente et glorifie",
    "اصبر وسبح",
    49,
@@ -3997,8 +3997,8 @@ self.transitionsLecture = {
  },
  "53": {
   "1": [
-   "La certitude du message reçu par le Prophète contraste avec les suppositions sur lesquelles les hommes fondent leurs cultes. Le serment par l’étoile qui descend appuie la fiabilité du Messager. Son regard n’a pas dévié de ce qui lui a été montré.",
-   "تُقابل السورة صدق الوحي وما رآه الرسول بأسماء وتصورات لا تقوم على العلم. يقسم الله بالنجم إذا هوى على أن صاحب المخاطبين ما ضل وما غوى، ولم يزغ بصره عما رأى.",
+   "La certitude du message reçu par le Prophète (53:4–11) contraste avec les suppositions sur lesquelles les hommes fondent leurs cultes (53:23, 28). Le serment par l’étoile qui descend appuie la fiabilité du Messager (53:1–2). Son regard n’a pas dévié de ce qui lui a été montré (53:17–18).",
+   "تُقابل السورة صدق الوحي وما رآه الرسول (53:4–11) بأسماء وتصورات لا تقوم على العلم (53:23، 28). يقسم الله بالنجم إذا هوى على أن صاحب المخاطبين ما ضل وما غوى (53:1–2)، ولم يزغ بصره عما رأى (53:17–18).",
    "L'étoile et ce que le cœur a vu",
    "النجم وما رأى الفؤاد",
    18,
@@ -4007,8 +4007,8 @@ self.transitionsLecture = {
    1
   ],
   "19": [
-   "À ce témoignage s’opposent des noms transmis sans preuve. Donner un nom à une idole ne lui confère aucun pouvoir.",
-   "وفي المقابل أسماء آلهة ما أنزل الله بها من سلطان، وظنون لا تغني عن الحق شيئًا.",
+   "À ce témoignage s’opposent des noms transmis sans preuve (53:23). Donner un nom à une idole ne lui confère aucun pouvoir.",
+   "وفي المقابل أسماء آلهة ما أنزل الله بها من سلطان (53:23)، وظنون لا تغني عن الحق شيئًا (53:28).",
    "Al-Lât, Al-ʿUzzâ, Manât",
    "اللات والعزى ومناة",
    32,
@@ -4017,8 +4017,8 @@ self.transitionsLecture = {
    19
   ],
   "33": [
-   "Les feuillets anciens apportent un critère plus solide. Nul ne portera le fardeau d’un autre et chacun retrouvera son effort.",
-   "يتكرر معيار صحف موسى وإبراهيم: لا تزر وازرة وزر أخرى، وليس للإنسان إلا ما سعى.",
+   "Les feuillets anciens apportent un critère plus solide (53:36–37). Nul ne portera le fardeau d’un autre et chacun retrouvera son effort (53:38–40).",
+   "يتكرر معيار صحف موسى وإبراهيم (53:36–37): لا تزر وازرة وزر أخرى، وليس للإنسان إلا ما سعى (53:38–40).",
    "Ce que disent les feuilles de Moïse et d'Abraham",
    "ما في صحف موسى وإبراهيم",
    55,
@@ -4027,8 +4027,8 @@ self.transitionsLecture = {
    33
   ],
   "56": [
-   "Si mes actes m’engagent personnellement, la prosternation finale est une réponse que personne ne peut donner à ma place.",
-   "ومن هذا الحساب الشخصي يعود النص إلى الإنذار القريب، وينتهي بالأمر بالسجود لله والعبادة.",
+   "Si mes actes m’engagent personnellement, la prosternation finale est une réponse que personne ne peut donner à ma place (53:62).",
+   "ومن هذا الحساب الشخصي يعود النص إلى الإنذار القريب (53:56–57)، وينتهي بالأمر بالسجود لله والعبادة (53:62).",
    "L'Imminente · prosternez-vous",
    "الآزفة · فاسجدوا",
    62,
