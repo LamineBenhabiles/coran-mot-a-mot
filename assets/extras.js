@@ -386,6 +386,7 @@
       clone.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;z-index:-1;left:0;top:0;height:auto";
       clone.id = "mesure-ar"; document.body.appendChild(clone);
     }
+    if (ar.style.fontSize) ar.style.removeProperty("font-size"); // mesurer à la taille nominale (voir ajusterPoliceVerset)
     var cs = getComputedStyle(ar);
     clone.style.width = ar.clientWidth + "px";
     clone.style.fontFamily = cs.fontFamily; clone.style.fontWeight = cs.fontWeight; clone.style.fontSize = cs.fontSize;
@@ -407,6 +408,43 @@
       return clone.offsetHeight <= H;
     } };
   };
+  // Carte de taille fixe (Lamine, 2026-12-19) : si un verset (ou un fragment sans signe
+  // d'arrêt où couper) dépasse la carte, la police arabe se réduit jusqu'à ce qu'il tienne.
+  // Le texte n'est jamais modifié ; la taille nominale revient dès que le verset tient.
+  function hauteurArabe() {
+    var ar = document.getElementById("ar"); if (!ar) return 0;
+    var cs = getComputedStyle(ar), hint = document.querySelector("#fAr .hint"), d = dispo(true);
+    var hs = hint && getComputedStyle(hint);
+    return d.h - d.pad - (hint && hint.offsetHeight ? hint.offsetHeight + parseFloat(hs.marginTop) + parseFloat(hs.marginBottom) : 32)
+      - parseFloat(cs.marginTop) - parseFloat(cs.marginBottom);
+  }
+  var ajustement = false;
+  self.ajusterPoliceVerset = function () {
+    var ar = document.getElementById("ar");
+    if (ajustement || !ar || ar.classList.contains("tesbih-ar") || passerelle) return;
+    ajustement = true;
+    try {
+      ar.style.removeProperty("font-size");
+      if (!ar.offsetHeight) return;
+      var H = hauteurArabe();
+      if (!(H > 0) || ar.offsetHeight <= H) return;
+      var max = parseFloat(getComputedStyle(ar).fontSize), min = 14, bon = min;
+      for (var k = 0; k < 8; k++) {
+        var f = (min + max) / 2;
+        ar.style.setProperty("font-size", f + "px", "important");
+        if (ar.offsetHeight <= H) { bon = f; min = f; } else max = f;
+      }
+      ar.style.setProperty("font-size", Math.floor(bon * 10) / 10 + "px", "important");
+    } finally { ajustement = false; }
+  };
+  document.addEventListener("DOMContentLoaded", function () {
+    var ar = document.getElementById("ar"); if (!ar) return;
+    var prevu = 0, plan = function () { cancelAnimationFrame(prevu); prevu = requestAnimationFrame(self.ajusterPoliceVerset); };
+    new MutationObserver(plan).observe(ar, { childList: true });
+    addEventListener("resize", plan);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(plan);
+    plan();
+  });
   var st = document.createElement("style");
   st.textContent =
     ".carte{position:relative;touch-action:manipulation}" +
