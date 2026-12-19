@@ -21,7 +21,7 @@ if(!home){origin.textContent=t("Versets liés","الآيات المترابطة"
 nav.setAttribute("aria-label",t("Explorer l’Atlas","استكشاف الأطلس"));nav.hidden=false;}
 function scripts(){
  if(loaded)return loaded;
- loaded=Promise.all([...(!self.axeTransitions?["assets/transitions.js"]:[]),...(!self.filOrGlobal?["assets/fil-or-global.js?v=2"]:[])].map(src=>new Promise((resolve,reject)=>{
+ loaded=Promise.all([...(!self.axeTransitions?["assets/transitions.js"]:[]),...(!self.filOrGlobal?["assets/fil-or-global.js?v=3"]:[])].map(src=>new Promise((resolve,reject)=>{
   const script=document.createElement("script");script.src=src;script.onload=resolve;script.onerror=()=>{script.remove();reject(Error(src))};document.head.append(script);
  }))).catch(e=>{loaded=null;throw e});
  return loaded;

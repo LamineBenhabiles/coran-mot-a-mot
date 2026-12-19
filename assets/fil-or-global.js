@@ -363,8 +363,8 @@ self.filOrGlobal = [
     "n": 27,
     "a": 13,
     "b": 14,
-    "fr": "Devant des signes clairs, certains les nient par injustice et orgueil, alors qu’en eux-mêmes ils en sont certains.",
-    "ar": "أمام آيات مبصرة جحد بها قوم ظلمًا وعلوًّا مع أن أنفسهم استيقنتها."
+    "fr": "Devant des signes clairs, certains les nient par injustice et orgueil, alors qu’en eux-mêmes ils en sont certains. En dehors d’Al-Fâtiha, c’est la seule sourate où la Basmala complète figure dans le texte : au verset 30, en tête de la lettre de Salomon.",
+    "ar": "أمام آيات مبصرة جحد بها قوم ظلمًا وعلوًّا مع أن أنفسهم استيقنتها. وهي، بعد الفاتحة، السورة الوحيدة التي ترد البسملة كاملةً في نصّها: في الآية ٣٠، في كتاب سليمان."
    },
    {
     "n": 26,

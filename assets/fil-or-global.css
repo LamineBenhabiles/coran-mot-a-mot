@@ -198,7 +198,7 @@ html[data-langue=ar] #fatiha-page .fo-ptr{display:none}
 :is(#fil-standalone,#fatiha-page) .fo-fil>.fil-step>.fo-pq{margin-left:44px}
 :is(#fil-standalone,#fatiha-page) .fo-pq{margin:-6px 0 6px;padding-right:8px}
 #atlas-fil #atlas-fil-view .fo-pq-btn{display:flex;align-items:flex-start;gap:6px;width:100%;min-height:30px;margin:0;padding:2px 0 6px;border:0;background:none;color:var(--mut);font:italic 13.5px/1.45 Literata,Georgia,serif;text-align:start;cursor:pointer;touch-action:manipulation}
-:is(#fil-standalone,#fatiha-page) .fo-pq-txt{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+:is(#fil-standalone,#fatiha-page) .fo-pq-txt{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 :is(#fil-standalone,#fatiha-page) .fo-pq-txt[lang=ar]{font:16px/1.6 Amiri,serif;font-style:normal}
 :is(#fil-standalone,#fatiha-page) .fo-pq.ouvert .fo-pq-txt{-webkit-line-clamp:unset;display:block;color:var(--ink)}
 :is(#fil-standalone,#fatiha-page) .fo-pq-ic{flex:none;color:var(--or,#c9a24a);font-style:normal;transition:transform .2s}
@@ -222,3 +222,9 @@ html[data-langue=ar] #fatiha-page .fo-ptr{display:none}
 #fatiha-page .fo-fil>.fil-step>.fo-pq{margin-left:44px}
 #fatiha-page .fo-pq-btn{display:flex;align-items:flex-start;gap:6px;width:100%;min-height:30px;margin:0;padding:2px 0 6px;border:0;background:none;color:var(--mut);font:italic 13.5px/1.45 Literata,Georgia,serif;text-align:start;cursor:pointer;touch-action:manipulation}
 #fatiha-page .fo-pq-lire{display:inline-flex;align-items:center;gap:6px;justify-self:start;min-height:36px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:none;color:var(--red);font-size:13px;cursor:pointer;touch-action:manipulation}
+#fatiha-page .fo-orient{margin:6px 0 14px;padding:10px 12px;border-left:3px solid var(--or,#c9a24a);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--or,#c9a24a) 8%,transparent);font-size:14px;line-height:1.55;color:var(--ink)}
+#fatiha-page .fo-orient .arx{display:block;margin-top:6px;font:17px/1.7 Amiri,serif;text-align:right}
+html[data-langue=fr] #fatiha-page .fo-orient .arx,html[data-langue=ar] #fatiha-page .fo-orient .frx{display:none}
+html[data-langue=ar] #fatiha-page .fo-orient{border-left:0;border-right:3px solid var(--or,#c9a24a);border-radius:10px 0 0 10px}
+html[data-langue=ar] #fatiha-page .fo-orient .arx{margin-top:0}
+:is(#fil-standalone,#fatiha-page) .fo-sourate{padding-right:10px}
