@@ -2931,8 +2931,8 @@ self.transitionsLecture = {
  },
  "35": {
   "1": [
-   "Tout être dépend d’Allah pour vivre et chacun répond personnellement de ce qu’il fait des dons reçus. Nul ne peut retenir la miséricorde qu’Allah ouvre. Le texte demande donc à qui nous devons notre subsistance.",
-   "يفتقر كل حي إلى الله، ويحاسب كل إنسان على ما يفعل بما آتاه. لا ممسك لما يفتح الله للناس من رحمة؛ فيعود السؤال عمّن يرزقهم.",
+   "Tout être dépend d’Allah pour vivre (35:15) et chacun répond personnellement de ce qu’il fait des dons reçus (35:18). Nul ne peut retenir la miséricorde qu’Allah ouvre (35:2). Le texte demande donc à qui nous devons notre subsistance (35:3).",
+   "يفتقر كل حي إلى الله (35:15)، ويحاسب كل إنسان على ما يفعل بما آتاه (35:18). لا ممسك لما يفتح الله للناس من رحمة (35:2)؛ فيعود السؤال عمّن يرزقهم (35:3).",
    "Le Créateur et la promesse d'Allah",
    "فاطر السماوات ووعد الله",
    8,
@@ -2941,8 +2941,8 @@ self.transitionsLecture = {
    1
   ],
   "9": [
-   "La pluie répond sous nos yeux. Un sol sans vie reverdit, rendant imaginable notre propre résurrection.",
-   "ويجيب إحياء البلد الميت بالمطر عن استبعاد النشور.",
+   "La pluie répond sous nos yeux. Un sol sans vie reverdit, rendant imaginable notre propre résurrection (35:9).",
+   "ويجيب إحياء البلد الميت بالمطر عن استبعاد النشور (35:9).",
    "Les vents, les deux mers, la nuit et le jour",
    "الرياح والبحران والليل والنهار",
    17,
@@ -2951,8 +2951,8 @@ self.transitionsLecture = {
    9
   ],
   "18": [
-   "Revenir ensemble ne signifie pas partager les fautes. Même un proche ne portera pas notre charge à notre place.",
-   "اجتماع الناس في الرجوع إلى الله لا يجعل أحدًا يحمل وزر غيره، ولو كان قريبًا.",
+   "Revenir ensemble ne signifie pas partager les fautes. Même un proche ne portera pas notre charge à notre place (35:18).",
+   "اجتماع الناس في الرجوع إلى الله لا يجعل أحدًا يحمل وزر غيره، ولو كان قريبًا (35:18).",
    "Nul ne porte le fardeau d'autrui",
    "ولا تزر وازرة وزر أخرى",
    26,
@@ -2961,8 +2961,8 @@ self.transitionsLecture = {
    18
   ],
   "27": [
-   "Les couleurs des montagnes et des êtres vivants invitent à connaître leur Créateur. Ce savoir nourrit la révérence.",
-   "تدعو ألوان الجبال والناس والدواب إلى معرفة الخالق التي تورث الخشية.",
+   "Les couleurs des montagnes et des êtres vivants invitent à connaître leur Créateur (35:27–28). Ce savoir nourrit la révérence (35:28).",
+   "تدعو ألوان الجبال والناس والدواب إلى معرفة الخالق (35:27–28) التي تورث الخشية (35:28).",
    "Les couleurs de la création · ceux qui récitent le Livre",
    "ألوان الخلق · الذين يتلون كتاب الله",
    35,
@@ -2971,8 +2971,8 @@ self.transitionsLecture = {
    27
   ],
   "36": [
-   "Au moment des regrets, la demande de revenir pour agir autrement n’est pas accordée (35:37). Le rappel avait déjà laissé du temps pour se ressaisir. La fin oppose les faux appuis à Allah, qui connaît l’invisible.",
-   "وعندما يطلب أهل النار الخروج للعمل الصالح، يُذكّرون بالعمر والإنذار اللذين أُتيحا لهم.",
+   "Au moment des regrets, la demande de revenir pour agir autrement n’est pas accordée (35:37). Le rappel avait déjà laissé du temps pour se ressaisir. La fin oppose les faux appuis à Allah, qui connaît l’invisible (35:38, 40).",
+   "وعندما يطلب أهل النار الخروج للعمل الصالح (35:37)، يُذكّرون بالعمر والإنذار اللذين أُتيحا لهم (35:37).",
    "Les mécréants dans le Feu · les associés",
    "الكافرون في النار · الشركاء",
    45,
@@ -2983,8 +2983,8 @@ self.transitionsLecture = {
  },
  "36": {
   "1": [
-   "La terre qui reverdit répond à la question finale sur les os desséchés et donne tout son sérieux à l’appel des messagers. Le serment par le Coran plein de sagesse confirme la mission du Prophète. Même les traces laissées par nos actes seront inscrites.",
-   "تجيب الأرض الميتة التي تحيا عن سؤال العظام الرميم في الخاتمة، وتظهر جدية دعوة الرسل. يقسم الله بالقرآن الحكيم على رسالة النبي، ويُذكّر بأنه يكتب للناس ما قدّموا وآثارهم.",
+   "La terre qui reverdit (36:33) répond à la question finale sur les os desséchés (36:78–79) et donne tout son sérieux à l’appel des messagers (36:13–14). Le serment par le Coran plein de sagesse confirme la mission du Prophète (36:2–3). Même les traces laissées par nos actes seront inscrites (36:12).",
+   "تجيب الأرض الميتة التي تحيا (36:33) عن سؤال العظام الرميم في الخاتمة (36:78–79)، وتظهر جدية دعوة الرسل (36:13–14). يقسم الله بالقرآن الحكيم على رسالة النبي (36:2–3)، ويُذكّر بأنه يكتب للناس ما قدّموا وآثارهم (36:12).",
    "Le Coran et le messager",
    "القرآن والرسول",
    12,
@@ -2994,7 +2994,7 @@ self.transitionsLecture = {
   ],
   "13": [
    "Après la confirmation de la mission du Prophète, le récit d’une cité illustre deux réponses aux envoyés. Un homme accourt de l’extrémité de la ville pour les soutenir ; accueilli au Paradis, il souhaite que son peuple connaisse le bienfait reçu (36:20–27).",
-   "يأتي رجل من أقصى المدينة مؤيدًا المرسلين، وبعد دخوله الجنة يتمنى أن يعلم قومه بمغفرة ربه له.",
+   "يأتي رجل من أقصى المدينة مؤيدًا المرسلين، وبعد دخوله الجنة يتمنى أن يعلم قومه بمغفرة ربه له (36:20–27).",
    "Les habitants de la cité",
    "أصحاب القرية",
    32,
@@ -3003,8 +3003,8 @@ self.transitionsLecture = {
    13
   ],
   "33": [
-   "Après l’exemple de ceux qui accueillent ou rejettent les envoyés, les signes accessibles à tous apparaissent : la terre morte revit (36:33), le jour et la nuit alternent. La possibilité du retour s’éclaire par la création.",
-   "ومن دعوته لعبادة من فطره ينتقل النص إلى آية الأرض الميتة التي تُخرج الحب حين يحييها الله.",
+   "Après l’exemple de ceux qui accueillent ou rejettent les envoyés, les signes accessibles à tous apparaissent : la terre morte revit (36:33), le jour et la nuit alternent (36:37). La possibilité du retour s’éclaire par la création (36:36).",
+   "ومن دعوته لعبادة من فطره (36:22) ينتقل النص إلى آية الأرض الميتة التي تُخرج الحب حين يحييها الله (36:33).",
    "Les signes : terre, nuit, soleil, lune, bateau",
    "الآيات: الأرض والليل والشمس والقمر والفلك",
    44,
@@ -3013,8 +3013,8 @@ self.transitionsLecture = {
    33
   ],
   "45": [
-   "On peut pourtant négliger ces signes. Le cri surprend les hommes en pleine dispute et les prive du temps de régler leurs affaires.",
-   "ومع ذلك قد يُعرض الناس عن الآيات؛ فتأخذهم الصيحة وهم يخصّمون فلا يستطيعون توصية.",
+   "On peut pourtant négliger ces signes (36:46). Le cri surprend les hommes en pleine dispute et les prive du temps de régler leurs affaires (36:49–50).",
+   "ومع ذلك قد يُعرض الناس عن الآيات (36:46)؛ فتأخذهم الصيحة وهم يخصّمون فلا يستطيعون توصية (36:49–50).",
    "Le refus, la Trompe, le Cri",
    "الإعراض والصور والصيحة",
    54,
@@ -3023,8 +3023,8 @@ self.transitionsLecture = {
    45
   ],
   "55": [
-   "Au temps des disputes succède celui du témoignage. Les bouches se taisent et les mains dévoilent les actes.",
-   "بعد الخصام يأتي الحساب، وتصمت الأفواه وتشهد الأيدي والأرجل بما عمل أصحابها.",
+   "Au temps des disputes succède celui du témoignage. Les bouches se taisent et les mains dévoilent les actes (36:65).",
+   "بعد الخصام يأتي الحساب، وتصمت الأفواه وتشهد الأيدي والأرجل بما عمل أصحابها (36:65).",
    "Les gens du Paradis et l'Enfer",
    "أصحاب الجنة والنار",
    65,
@@ -3033,8 +3033,8 @@ self.transitionsLecture = {
    55
   ],
   "66": [
-   "Avant ce jour, les troupeaux permettent déjà de réfléchir à la puissance qui les a mis à notre service.",
-   "وقبل ذلك اليوم تُذكّر الأنعام المسخّرة بنعم الله وقدرته، فلا ينفع اتخاذ آلهة من دونه.",
+   "Avant ce jour, les troupeaux permettent déjà de réfléchir à la puissance qui les a mis à notre service (36:71–73).",
+   "وقبل ذلك اليوم تُذكّر الأنعام المسخّرة بنعم الله وقدرته (36:71–73)، فلا ينفع اتخاذ آلهة من دونه (36:74–75).",
    "« Si Nous voulions », la poésie, les divinités",
    "«ولو نشاء» والشعر والآلهة",
    76,
@@ -3043,8 +3043,8 @@ self.transitionsLecture = {
    66
   ],
   "77": [
-   "La réponse à celui qui présente un os décomposé tient en une phrase. Celui qui l’a créé la première fois le fera revivre.",
-   "الجواب عن العظام الرميم يرجع إلى الخلق الأول: يحييها من أنشأها أول مرة، وإليه المرجع.",
+   "La réponse à celui qui présente un os décomposé (36:78) tient en une phrase. Celui qui l’a créé la première fois le fera revivre (36:79).",
+   "الجواب عن العظام الرميم يرجع إلى الخلق الأول (36:78): يحييها من أنشأها أول مرة، وإليه المرجع (36:79، 83).",
    "La création et le retour à la vie",
    "الخلق والبعث",
    83,
@@ -3055,8 +3055,8 @@ self.transitionsLecture = {
  },
  "37": {
   "1": [
-   "Les récits des prophètes donnent un visage à la confiance qui permet de résister à la pression du groupe. Le serment par les rangs et ceux qui récitent le rappel souligne l’unité du Seigneur auquel cet ordre obéit.",
-   "تجسّد قصص الأنبياء التوكل على الله والثبات في وجه ضغط الأقوام. يؤكد القسم بالصافات والزاجرات والتاليات أن الإله واحد ورب السماوات والأرض.",
+   "Les récits des prophètes donnent un visage à la confiance qui permet de résister à la pression du groupe (37:75–148). Le serment par les rangs et ceux qui récitent le rappel souligne l’unité du Seigneur auquel cet ordre obéit (37:1–5).",
+   "تجسّد قصص الأنبياء التوكل على الله والثبات في وجه ضغط الأقوام (37:75–148). يؤكد القسم بالصافات والزاجرات والتاليات أن الإله واحد ورب السماوات والأرض (37:1–5).",
    "Les rangés en rangs · le ciel protégé",
    "الصافات · السماء المحفوظة",
    10,
@@ -3065,8 +3065,8 @@ self.transitionsLecture = {
    1
   ],
   "11": [
-   "Devant un ciel aussi vaste, recréer des hommes faits d’argile ne dépasse pas le Créateur. Un cri suffit à les rassembler.",
-   "ومن خلق السماوات كلها قادر على إنشاء البشر من طين ثم بعثهم بزجرة واحدة.",
+   "Devant un ciel aussi vaste, recréer des hommes faits d’argile ne dépasse pas le Créateur (37:11). Un cri suffit à les rassembler (37:19).",
+   "ومن خلق السماوات كلها قادر على إنشاء البشر من طين (37:11) ثم بعثهم بزجرة واحدة (37:19).",
    "« Serons-nous ressuscités ? » · le Jour du Jugement",
    "«أإنا لمبعوثون؟» · يوم الدين",
    39,
@@ -3075,8 +3075,8 @@ self.transitionsLecture = {
    11
   ],
   "40": [
-   "Au Paradis, un homme mesure combien un compagnon qui niait la résurrection avait failli l’entraîner.",
-   "في الجنة يتذكر أحد أهلها قرينًا كاد يرديه بإنكاره البعث.",
+   "Au Paradis, un homme mesure combien un compagnon qui niait la résurrection avait failli l’entraîner (37:51–57).",
+   "في الجنة يتذكر أحد أهلها قرينًا كاد يرديه بإنكاره البعث (37:51–57).",
    "Les serviteurs élus au Paradis",
    "عباد الله المخلصون في الجنة",
    61,
@@ -3085,8 +3085,8 @@ self.transitionsLecture = {
    40
   ],
   "62": [
-   "Au repas partagé dans la joie s’oppose un arbre dont le fruit nourrit la souffrance. Le contraste rend le choix présent concret.",
-   "ويقابل رزق أهل الجنة شجرة الزقوم التي تكون فتنة للظالمين، فيظهر تباين العاقبتين.",
+   "Au repas partagé dans la joie s’oppose un arbre dont le fruit nourrit la souffrance (37:62–66). Le contraste rend le choix présent concret.",
+   "ويقابل رزق أهل الجنة شجرة الزقوم التي تكون فتنة للظالمين (37:62–66)، فيظهر تباين العاقبتين.",
    "L'arbre de Zaqqûm",
    "شجرة الزقوم",
    74,
@@ -3095,8 +3095,8 @@ self.transitionsLecture = {
    62
   ],
   "75": [
-   "Comment trouver secours ? Nouh appelle Allah et sa famille échappe à la détresse.",
-   "كيف تكون النجاة؟ ينادي نوح ربه فينجيه وأهله من الكرب العظيم.",
+   "Comment trouver secours ? Nouh appelle Allah et sa famille échappe à la détresse (37:75–76).",
+   "كيف تكون النجاة؟ ينادي نوح ربه فينجيه وأهله من الكرب العظيم (37:75–76).",
    "Noé : l’invocation et la délivrance",
    "نوح: الدعاء والنجاة",
    82,
@@ -3105,8 +3105,8 @@ self.transitionsLecture = {
    75
   ],
   "83": [
-   "Après le salut de Nouh, Ibrahim confie son rêve à son fils. Tous deux acceptent l’épreuve et Allah substitue une victime au fils.",
-   "ويأتي إبراهيم في هذا السياق؛ يخبر ابنه برؤياه فيستسلمان لأمر الله ويفديه الله بذبح عظيم.",
+   "Après le salut de Nouh, Ibrahim confie son rêve à son fils (37:102). Tous deux acceptent l’épreuve et Allah substitue une victime au fils (37:103–107).",
+   "ويأتي إبراهيم في هذا السياق؛ يخبر ابنه برؤياه (37:102) فيستسلمان لأمر الله ويفديه الله بذبح عظيم (37:103–107).",
    "Abraham et son fils",
    "إبراهيم وابنه",
    113,
@@ -3115,8 +3115,8 @@ self.transitionsLecture = {
    83
   ],
   "114": [
-   "La délivrance s’élargit encore. Deux frères sont sauvés avec leur peuple et reçoivent de quoi le guider.",
-   "ويمتد ذكر النجاة إلى موسى وهارون وقومهما، ثم يؤتيهما الله الكتاب المستبين.",
+   "La délivrance s’élargit encore. Deux frères sont sauvés avec leur peuple (37:115–116) et reçoivent de quoi le guider (37:117–118).",
+   "ويمتد ذكر النجاة إلى موسى وهارون وقومهما (37:115–116)، ثم يؤتيهما الله الكتاب المستبين (37:117).",
    "Moïse et Aaron",
    "موسى وهارون",
    122,
@@ -3125,8 +3125,8 @@ self.transitionsLecture = {
    114
   ],
   "123": [
-   "Ilyas rappelle alors la première question de la sourate. Pourquoi invoquer Baal en délaissant le Créateur ? Lui seul mérite le culte.",
-   "يعيد إلياس بيان التوحيد الذي قامت عليه السورة: أتدعون بعلًا وتذرون أحسن الخالقين؟",
+   "Ilyas rappelle alors la première question de la sourate. Pourquoi invoquer Baal en délaissant le Créateur (37:125) ? Lui seul mérite le culte (37:126).",
+   "يعيد إلياس بيان التوحيد الذي قامت عليه السورة: أتدعون بعلًا وتذرون أحسن الخالقين (37:125–126)؟",
    "Ilyas : l’appel à délaisser le culte de Baal",
    "إلياس: الدعوة إلى التوحيد",
    132,
@@ -3135,8 +3135,8 @@ self.transitionsLecture = {
    123
   ],
   "133": [
-   "Chez Lout, la parenté seule ne suffit pas. Les voyageurs passent encore devant les traces de ce refus.",
-   "وفي قصة لوط لا تنفع القرابة وحدها؛ ويُذكّر المخاطبون بمرورهم بآثار قومه.",
+   "Chez Lout, la parenté seule ne suffit pas (37:134–135). Les voyageurs passent encore devant les traces de ce refus (37:137–138).",
+   "وفي قصة لوط لا تنفع القرابة وحدها (37:134–135)؛ ويُذكّر المخاطبون بمرورهم بآثار قومه (37:137–138).",
    "Lout : la délivrance",
    "لوط: النجاة",
    138,
@@ -3145,8 +3145,8 @@ self.transitionsLecture = {
    133
   ],
   "139": [
-   "Younous est sauvé après avoir été englouti. Sa faiblesse n’empêche pas que sa mission reprenne auprès d’un peuple qui croit.",
-   "ينجو يونس بعد أن التقمه الحوت، ويُرسل إلى قوم يؤمنون فيمتعون إلى حين.",
+   "Younous est sauvé après avoir été englouti (37:142–145). Sa faiblesse n’empêche pas que sa mission reprenne auprès d’un peuple qui croit (37:147–148).",
+   "ينجو يونس بعد أن التقمه الحوت (37:142–145)، ويُرسل إلى قوم يؤمنون فيمتعون إلى حين (37:147–148).",
    "Younous : du poisson à la délivrance",
    "يونس: الحوت والنجاة",
    148,
@@ -3155,8 +3155,8 @@ self.transitionsLecture = {
    139
   ],
   "149": [
-   "La fin revient aux rangs initiaux. Les anges se présentent comme serviteurs d’Allah, ce qui dément la filiation qu’on leur prête.",
-   "تعود الخاتمة إلى الصافّين في المطلع؛ فالملائكة عباد لهم مقامات يسبّحون، لا بنات لله.",
+   "La fin revient aux rangs initiaux (37:1, 165). Les anges se présentent comme serviteurs d’Allah, ce qui dément la filiation qu’on leur prête (37:149–150, 164–166).",
+   "تعود الخاتمة إلى الصافّين في المطلع (37:1، 165)؛ فالملائكة عباد لهم مقامات يسبّحون، لا بنات لله (37:149–150، 164–166).",
    "Les anges ne sont pas Ses filles · paix sur les messagers",
    "ليست الملائكة بناته · وسلام على المرسلين",
    182,
