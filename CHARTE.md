@@ -331,3 +331,7 @@ Les douze listes Al-Fâtiha sont ponctuées de repères pédagogiques bilingues 
 
 ### Al-Fâtiha — famille de la Basmala (2026-12-19)
 Hypothèse pédagogique métatextuelle : la famille rassemble 14 sourates en six étapes. Al-Muzzammil (73), Fuṣṣilat (41), Ash-Shûrâ (42) et Al-Furqân (25) rejoignent cette famille ; Al-Ḥâqqa (69) reste dans le Jugement. Répartition 14/11/13/18/19/21/17, soit 113 sourates distinctes hors Al-Fâtiha. Classification exploratoire, à valider indépendamment. Le Fil d’or global demeure inchangé.
+
+
+### Al-Fâtiha — ordre fonctionnel
+Les 113 sourates hors Al-Fâtiha conservent leur famille principale et sont ordonnées en piliers, développement, charnières. Les liens secondaires des charnières sont accompagnés de références de versets. Classification éditoriale exploratoire, fondée sur les transitions et à valider sur le texte intégral. Les anciennes sous-parties sont remplacées dans cette vue par les trois rôles ; le Fil d’or global reste inchangé.
