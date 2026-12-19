@@ -174,3 +174,21 @@ html[data-fil-vue=parcours] :is(#fil-standalone,#fatiha-page)>a:is(.retour-unive
 #fatiha-page .fo-commencer .arx{font:400 18px/1.3 Amiri,serif;margin:0}
 #fatiha-page .fo-commencer small{color:var(--mut);font-weight:400;font-size:12px}
 #fatiha-page :is(.fo-entree,.fo-sourate,.fil-back,.fil-voisin,.fo-commencer){touch-action:manipulation;cursor:pointer}
+/* Versets 5 et 7 d’Al-Fâtiha : une couleur par partie du verset, sur l’en-tête, le fil et les pastilles (Lamine, 2026-12-19). */
+#fatiha-page .fo-parts [data-p="1"]{--pc:var(--red)}
+#fatiha-page .fo-parts [data-p="2"]{--pc:var(--or,#c9a24a)}
+#fatiha-page .fo-parts [data-p="3"]{--pc:#9a6cc4}
+#fatiha-page .fo-fil.fo-parts::before{display:none}
+#fatiha-page .fo-parts>li{position:relative}
+#fatiha-page .fo-parts>li[data-p]::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:3px;border-radius:2px;background:color-mix(in srgb,var(--pc) 75%,transparent)}
+#fatiha-page .fo-parts>li.fo-etape[data-p]::before{left:-29px;top:-10px;bottom:0}
+#fatiha-page .fo-parts .fo-point{border-color:var(--pc)}
+#fatiha-page .fo-partie{display:grid;gap:2px;margin:18px 0 6px;padding:12px 12px 12px 44px;border-radius:0 14px 14px 0;background:color-mix(in srgb,var(--pc) 11%,transparent);border-top:2px solid var(--pc)}
+#fatiha-page .fo-partie:first-child{margin-top:4px}
+#fatiha-page .fo-partie::after{content:"";position:absolute;left:9px;top:16px;width:15px;height:15px;border-radius:4px;transform:rotate(45deg);background:var(--pc)}
+#fatiha-page .fo-pbadge{display:flex;justify-content:space-between;gap:10px;color:var(--pc);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+#fatiha-page .fo-pbadge .arx{font:15px/1.3 Amiri,serif;letter-spacing:0;text-transform:none;margin:0}
+#fatiha-page .fo-pexpr{font:clamp(26px,6.5vw,32px)/1.6 Amiri,serif;color:var(--pc);text-align:right}
+#fatiha-page .fo-ptr{font-style:italic;font-size:15px;color:var(--ink)}
+#fatiha-page .fo-pnb{color:var(--mut);font-size:12px}
+html[data-langue=ar] #fatiha-page .fo-ptr{display:none}
