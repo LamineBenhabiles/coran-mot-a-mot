@@ -64,3 +64,11 @@ html:not(.sans-couleurs) :is(#ar .w.c-connecteur,#sb .big.c-connecteur,.fs-conne
 /* وَ est non liant à gauche ; فَ est liant : ne pas couper son glyphe du mot. */
 html:not(.sans-couleurs) :is(#ar,#sb) .prefixe-wa{color:var(--c-connecteur)}
 html:not(.sans-couleurs) :is(#ar,#sb) .prefixe-fa{text-decoration:underline dotted var(--c-connecteur);text-decoration-thickness:1px;text-underline-offset:.30em;text-decoration-skip-ink:auto}
+
+/* Famille de fitna (racine ف ت ن) : carmin + soulignement en vague, distinct du rouge du mot touché (--red, uni, fond surligné). Suit « Couleurs ». */
+:root{--c-fitna:light-dark(#c8102e,#ff6b81)}
+html:not(.sans-couleurs) #sheet .big.ft{color:var(--c-fitna)}
+html:not(.sans-couleurs) #ar .w.ft:not(.on){color:var(--c-fitna);text-decoration:underline wavy var(--c-fitna);text-decoration-thickness:1.5px;text-underline-offset:.55em;text-decoration-skip-ink:none}
+html:not(.sans-couleurs) #ar .w.ft.on{text-decoration:underline wavy currentColor;text-decoration-thickness:1.5px;text-underline-offset:.55em;text-decoration-skip-ink:none}
+.tag.tag-ft{background:var(--c-fitna);color:#fff}.tag.tag-ft .arx{color:inherit!important;opacity:.95;margin-inline-start:6px}
+html.sans-couleurs .tag-ft{display:none}
