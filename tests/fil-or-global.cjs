@@ -5,7 +5,7 @@ async function test(lang,embedded=false,query='',home=false,solo=false){
  let ctx,called,focus;
  class E{
  constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.hidden=false;this.className='';this.textContent=''}
- append(...x){this.children.push(...x);for(let e of x)if(e.tag==='script'){load(ctx,e.src);e.onload()}}
+ append(...x){this.children.push(...x);for(let e of x)if(e.tag==='script'){load(ctx,e.src.split('?')[0]);e.onload()}}
  replaceChildren(...x){this.children=[];this.append(...x)}
  setAttribute(k,v){this.attrs[k]=v}
  focus(){focus=this}

@@ -19,22 +19,22 @@ self.filOrGlobal = [
     "n": 109,
     "a": 1,
     "b": 6,
-    "fr": "L’unicité affirmée dans Al-Ikhlâṣ se traduit ici par le refus de confondre les cultes.",
-    "ar": "ينتقل المعنى من توحيد الله في الإخلاص إلى رفض الخلط بين العبادات في الكافرون."
+    "fr": "La sourate distingue nettement le culte rendu à Allah de celui des autres : à chacun sa religion.",
+    "ar": "تفصل السورة بوضوح بين عبادة الله وما يعبده غيره: لكلٍّ دينه."
    },
    {
     "n": 6,
     "a": 74,
     "b": 79,
-    "fr": "Le refus de mêler les cultes trouve un éclairage dans le discernement d’Ibrahim, qui se tourne vers le Créateur plutôt que vers les astres.",
-    "ar": "يتضح رفض الخلط بين العبادات في تمييز إبراهيم وتوجهه إلى الخالق بدل الأجرام السماوية."
+    "fr": "Ibrahim voit disparaître l’étoile, la lune et le soleil, puis se tourne vers Celui qui a créé les cieux et la terre.",
+    "ar": "يرى إبراهيم الكوكب والقمر والشمس تأفل، ثم يوجّه وجهه للذي فطر السماوات والأرض."
    },
    {
     "n": 52,
     "a": 35,
     "b": 36,
-    "fr": "Le refus des astres comme seigneurs conduit à interroger l’origine même de notre existence.",
-    "ar": "يقود رفض اتخاذ الأجرام أربابًا إلى السؤال عن أصل وجودنا."
+    "fr": "Deux questions : ont-ils été créés de rien, ou sont-ils eux-mêmes les créateurs, des cieux et de la terre ?",
+    "ar": "سؤالان: أخُلقوا من غير شيء أم هم الخالقون، أم خلقوا السماوات والأرض؟"
    },
    {
     "n": 35,
@@ -54,15 +54,15 @@ self.filOrGlobal = [
     "n": 55,
     "a": 1,
     "b": 13,
-    "fr": "L’ordre de la création invite aussi à reconnaître les bienfaits du Miséricordieux et à respecter la balance.",
-    "ar": "يدعو نظام الخلق أيضًا إلى معرفة نعم الرحمن ومراعاة الميزان."
+    "fr": "Le Tout Miséricordieux enseigne le Coran, crée l’homme, établit la balance et étend la terre ; puis vient la question : lequel de Ses bienfaits nier ?",
+    "ar": "الرحمن علّم القرآن وخلق الإنسان ووضع الميزان والأرض، ثم يأتي السؤال: بأيّ نعمه يُكذَّب؟"
    },
    {
     "n": 16,
     "a": 18,
     "b": 21,
-    "fr": "Le refrain des bienfaits rejoint l’impossibilité de les dénombrer et la distinction entre Créateur et créatures.",
-    "ar": "يلتقي تكرار ذكر النعم مع العجز عن إحصائها والتمييز بين الخالق والمخلوق."
+    "fr": "Les bienfaits d’Allah ne peuvent être dénombrés, et ce qu’on invoque en dehors de Lui ne crée rien.",
+    "ar": "نعم الله لا تُحصى، والذين يُدعَون من دونه لا يخلقون شيئًا."
    },
    {
     "n": 106,
@@ -204,8 +204,8 @@ self.filOrGlobal = [
     "n": 97,
     "a": 1,
     "b": 5,
-    "fr": "Le Livre évoqué dans Âl ʿImrân invite à méditer le moment béni de sa descente.",
-    "ar": "يدعو ذكر الكتاب في آل عمران إلى تأمل ليلة نزوله المباركة."
+    "fr": "La nuit d’Al-Qadr, où le Coran est descendu, est meilleure que mille mois ; elle est paix jusqu’à l’aube.",
+    "ar": "ليلة القدر التي أُنزل فيها القرآن خير من ألف شهر، وهي سلام حتى مطلع الفجر."
    },
    {
     "n": 53,
@@ -239,29 +239,29 @@ self.filOrGlobal = [
     "n": 98,
     "a": 1,
     "b": 5,
-    "fr": "L’attention à celui qui cherche le rappel rejoint la question de la réponse concrète à la preuve claire : sincérité du culte, prière et aumône.",
-    "ar": "يلتقي الاهتمام بمن يسعى إلى الذكر بمسألة الاستجابة العملية للبينة: إخلاص العبادة والصلاة والزكاة."
+    "fr": "La preuve évidente est un Messager qui récite des feuilles purifiées ; il n’est demandé que d’adorer Allah sincèrement, de prier et de donner l’aumône.",
+    "ar": "البيّنة رسول يتلو صحفًا مطهّرة، وما أُمروا إلا بعبادة الله مخلصين وإقامة الصلاة وإيتاء الزكاة."
    },
    {
     "n": 13,
     "a": 17,
     "b": 22,
-    "fr": "La réponse concrète trouve une image dans l’eau utile qui demeure et dans les engagements tenus.",
-    "ar": "تجد الاستجابة العملية صورتها في الماء النافع الباقي والوفاء بالعهد."
+    "fr": "La parabole de l’écume qui s’en va et de ce qui est utile et demeure, puis le portrait de ceux qui tiennent leur engagement envers Allah.",
+    "ar": "مثل الزبد الذي يذهب جفاءً وما ينفع الناس فيمكث في الأرض، ثم صفات الذين يوفون بعهد الله."
    },
    {
     "n": 25,
     "a": 63,
     "b": 77,
-    "fr": "Le fruit durable de la vérité se lit dans les attitudes des serviteurs du Miséricordieux.",
-    "ar": "تظهر ثمرة الحق الباقية في صفات عباد الرحمن."
+    "fr": "Le portrait des serviteurs du Tout Miséricordieux : humilité, prière la nuit, juste milieu dans la dépense, repentir.",
+    "ar": "صفات عباد الرحمن: التواضع وقيام الليل والاعتدال في الإنفاق والتوبة."
    },
    {
     "n": 87,
     "a": 9,
     "b": 19,
-    "fr": "Ces attitudes invitent à accueillir le rappel, à se purifier et à préférer ce qui demeure.",
-    "ar": "تدعو هذه الصفات إلى قبول الذكر والتزكي وتفضيل ما يبقى."
+    "fr": "Rappeler là où le rappel est utile : réussit celui qui se purifie, invoque le nom de son Seigneur et prie.",
+    "ar": "التذكير حيث تنفع الذكرى: أفلح من تزكّى وذكر اسم ربه فصلّى."
    },
    {
     "n": 15,
@@ -363,8 +363,8 @@ self.filOrGlobal = [
     "n": 27,
     "a": 13,
     "b": 14,
-    "fr": "L’orgueil d’Iblis rappelle le refus de signes pourtant reconnus intérieurement.",
-    "ar": "يذكّر استكبار إبليس بجحود الآيات مع استيقان النفس بها."
+    "fr": "Devant des signes clairs, certains les nient par injustice et orgueil, alors qu’en eux-mêmes ils en sont certains.",
+    "ar": "أمام آيات مبصرة جحد بها قوم ظلمًا وعلوًّا مع أن أنفسهم استيقنتها."
    },
    {
     "n": 26,
@@ -377,8 +377,8 @@ self.filOrGlobal = [
     "n": 71,
     "a": 5,
     "b": 10,
-    "fr": "Ce rejet éclaire les efforts répétés de Nouh pour faire entendre son appel.",
-    "ar": "يضيء هذا الرفض تكرار جهود نوح لإسماع دعوته."
+    "fr": "Nouh appelle son peuple nuit et jour, en public et en secret, à implorer le pardon de leur Seigneur.",
+    "ar": "دعا نوح قومه ليلًا ونهارًا، جهارًا وإسرارًا، إلى استغفار ربّهم."
    },
    {
     "n": 54,
@@ -391,8 +391,8 @@ self.filOrGlobal = [
     "n": 46,
     "a": 29,
     "b": 35,
-    "fr": "À ces refus contraste l’écoute attentive des djinns qui transmettent ensuite l’avertissement.",
-    "ar": "يقابل هذا الرفض إنصات الجن ثم تبليغهم الإنذار."
+    "fr": "Des djinns écoutent le Coran, reconnaissent un Livre qui guide vers la vérité, puis retournent avertir leur peuple.",
+    "ar": "يستمع نفر من الجن إلى القرآن ويعرفون أنه يهدي إلى الحق، ثم يرجعون منذرين إلى قومهم."
    },
    {
     "n": 41,
@@ -419,29 +419,29 @@ self.filOrGlobal = [
     "n": 44,
     "a": 10,
     "b": 16,
-    "fr": "À côté de l’emprise du désir, un autre obstacle apparaît : une déclaration de foi sous la menace d’un châtiment, suivie d’un retour au refus.",
-    "ar": "إلى جانب اتباع الهوى يظهر عائق آخر: إعلان الإيمان عند التهديد بالعذاب ثم العودة إلى الإعراض."
+    "fr": "Sous la menace du châtiment, ils disent croire ; le châtiment levé un temps, ils reviennent à leur refus.",
+    "ar": "عند العذاب يقولون إنهم مؤمنون، فإذا كُشف قليلًا عادوا إلى الإعراض."
    },
    {
     "n": 63,
     "a": 1,
     "b": 4,
-    "fr": "Cette distance entre parole et réponse réelle invite à examiner le discours des hypocrites.",
-    "ar": "يدعو الفرق بين القول والاستجابة إلى تأمل خطاب المنافقين."
+    "fr": "Les hypocrites attestent par la parole, mais leurs serments leur servent de bouclier et leur apparence trompe.",
+    "ar": "يشهد المنافقون بألسنتهم ويتّخذون أيمانهم جُنّة، ومظهرهم يخدع."
    },
    {
     "n": 62,
     "a": 9,
     "b": 11,
-    "fr": "La distance entre parole et acte invite aussi les croyants à examiner la priorité donnée à un gain immédiat au détriment du rappel.",
-    "ar": "يدعو الفرق بين القول والعمل المؤمنين أيضًا إلى النظر في تقديم الكسب العاجل على الذكر."
+    "fr": "À l’appel de la prière du vendredi, laisser le commerce : ce qui est auprès d’Allah vaut mieux que le négoce et le divertissement.",
+    "ar": "عند النداء لصلاة الجمعة يُترك البيع، وما عند الله خير من اللهو والتجارة."
    },
    {
     "n": 100,
     "a": 6,
     "b": 11,
-    "fr": "L’attrait du commerce ouvre une réflexion plus générale sur l’ingratitude et l’amour des biens.",
-    "ar": "يفتح الانجذاب إلى التجارة تأملًا أوسع في الجحود وحب المال."
+    "fr": "L’homme est ingrat envers son Seigneur et ardent dans l’amour des richesses, jusqu’au jour où tout sera dévoilé.",
+    "ar": "الإنسان كنود لربّه وشديد الحبّ للمال، حتى يوم يُكشف ما في القبور والصدور."
    },
    {
     "n": 102,
@@ -596,8 +596,8 @@ self.filOrGlobal = [
     "n": 10,
     "a": 22,
     "b": 23,
-    "fr": "L’illusion de sécurité dans les jardins rejoint la fragilité ressentie en mer puis oubliée après le secours.",
-    "ar": "يلتقي وهم الأمن في الجنتين بالشدة في البحر ثم نسيانها بعد النجاة."
+    "fr": "En mer, face au danger, les gens invoquent Allah avec sincérité ; une fois sauvés, ils transgressent.",
+    "ar": "في البحر وعند الخطر يدعون الله مخلصين، فإذا نجّاهم بغوا في الأرض."
    },
    {
     "n": 11,
@@ -617,8 +617,8 @@ self.filOrGlobal = [
     "n": 21,
     "a": 83,
     "b": 90,
-    "fr": "À l’épreuve d’Ibrahim répondent d’autres détresses prophétiques traversées par l’invocation.",
-    "ar": "يقابل ابتلاء إبراهيم شدائد أنبياء آخرين لجؤوا إلى الدعاء."
+    "fr": "Job, Jonas et Zacharie invoquent leur Seigneur dans la détresse, et chacun est exaucé.",
+    "ar": "دعا أيوب ويونس وزكريا ربّهم في الشدّة، فاستجاب لكل منهم."
    },
    {
     "n": 20,
@@ -638,8 +638,8 @@ self.filOrGlobal = [
     "n": 30,
     "a": 2,
     "b": 5,
-    "fr": "Le renversement de situation dans ce récit invite à ne pas tenir une défaite présente pour définitive.",
-    "ar": "يدعو تبدل الحال في القصة إلى ألا نعد الهزيمة الحاضرة نهائية."
+    "fr": "Les Romains vaincus seront vainqueurs en quelques années : à Allah appartient le commandement, avant comme après.",
+    "ar": "غُلبت الروم وستغلب في بضع سنين، ولله الأمر من قبل ومن بعد."
    },
    {
     "n": 105,
@@ -652,8 +652,8 @@ self.filOrGlobal = [
     "n": 12,
     "a": 99,
     "b": 101,
-    "fr": "Le renversement des attentes prend une dimension personnelle dans l’accomplissement du rêve de Youssouf.",
-    "ar": "يتجلى تبدل التوقعات على المستوى الشخصي في تحقق رؤيا يوسف."
+    "fr": "Youssouf retrouve ses parents : son rêve d’autrefois se réalise, et il demande à mourir soumis à Allah.",
+    "ar": "يجتمع يوسف بأبويه وتتحقق رؤياه، ويسأل ربّه أن يتوفّاه مسلمًا."
    },
    {
     "n": 48,
@@ -666,8 +666,8 @@ self.filOrGlobal = [
     "n": 93,
     "a": 1,
     "b": 8,
-    "fr": "À la promesse d’une entrée en sécurité dans Al-Fatḥ répond un autre registre de réconfort : le rappel des bienfaits déjà reçus et l’espérance.",
-    "ar": "يقابل وعد الدخول آمنين في الفتح وجه آخر من التسلية: التذكير بالنعم السابقة والرجاء."
+    "fr": "Ton Seigneur ne t’a ni abandonné ni détesté : rappel de l’orphelin accueilli, de l’égaré guidé et du pauvre enrichi.",
+    "ar": "ما ودّعك ربك وما قلى: تذكير باليتيم الذي آواه والضالّ الذي هداه والعائل الذي أغناه."
    },
    {
     "n": 94,
@@ -806,8 +806,8 @@ self.filOrGlobal = [
     "n": 91,
     "a": 7,
     "b": 10,
-    "fr": "La responsabilité liée à cette dignité se précise dans la purification de l’âme.",
-    "ar": "تتضح المسؤولية المرتبطة بهذه الكرامة في تزكية النفس."
+    "fr": "Par l’âme et Celui qui l’a façonnée : réussit qui la purifie, perd qui la corrompt.",
+    "ar": "النفس وقد سوّاها خالقها: أفلح من زكّاها وخاب من دسّاها."
    },
    {
     "n": 92,
@@ -834,8 +834,8 @@ self.filOrGlobal = [
     "n": 39,
     "a": 53,
     "b": 55,
-    "fr": "Le retour de Soulayman rejoint l’appel adressé à ceux qui ont commis des excès à ne pas désespérer.",
-    "ar": "تلتقي إنابة سليمان بدعوة المسرفين إلى عدم القنوط."
+    "fr": "Allah appelle ceux qui ont commis des excès à ne pas désespérer de Sa miséricorde : Il pardonne tous les péchés.",
+    "ar": "ينادي الله من أسرفوا على أنفسهم ألا يقنطوا من رحمته، فهو يغفر الذنوب جميعًا."
    },
    {
     "n": 113,
@@ -862,8 +862,8 @@ self.filOrGlobal = [
     "n": 74,
     "a": 1,
     "b": 7,
-    "fr": "La préparation intérieure est éclairée par l’appel complémentaire à avertir et à purifier sa conduite.",
-    "ar": "يكمل الاستعداد الداخلي الأمر بالإنذار وتطهير السلوك."
+    "fr": "« Lève-toi et avertis » : l’appel à transmettre s’accompagne de magnifier son Seigneur, de purifier ses vêtements et d’endurer.",
+    "ar": "الأمر بالقيام والإنذار يقترن بتكبير الرب وتطهير الثياب والصبر."
    },
    {
     "n": 23,
@@ -876,15 +876,15 @@ self.filOrGlobal = [
     "n": 47,
     "a": 16,
     "b": 24,
-    "fr": "Ce portrait invite à distinguer l’écoute sincère de celle qui ne conduit pas à méditer le Coran.",
-    "ar": "يدعو هذا الوصف إلى التمييز بين الإنصات الصادق والاستماع دون تدبر القرآن."
+    "fr": "Certains écoutent sans retenir, ceux qui suivent la bonne voie reçoivent davantage de guidance ; puis la question : ne méditent-ils pas le Coran ?",
+    "ar": "منهم من يستمع ولا يعي، والذين اهتدوا زادهم الله هدى؛ ثم السؤال: ألا يتدبّرون القرآن؟"
    },
    {
     "n": 66,
     "a": 6,
     "b": 8,
-    "fr": "La méditation appelle une responsabilité envers soi et sa famille, ainsi qu’un repentir sincère.",
-    "ar": "يدعو التدبر إلى المسؤولية عن النفس والأهل والتوبة النصوح."
+    "fr": "Préserver soi-même et sa famille du Feu, et revenir à Allah d’un repentir sincère.",
+    "ar": "وقاية النفس والأهل من النار، والتوبة إلى الله توبة نصوحًا."
    },
    {
     "n": 108,
@@ -904,8 +904,8 @@ self.filOrGlobal = [
     "n": 103,
     "a": 1,
     "b": 3,
-    "fr": "Louange et retour s’intègrent à la synthèse du temps bien employé : foi, actes, vérité et patience.",
-    "ar": "يندرج الحمد والرجوع ضمن خلاصة حسن اغتنام الزمن: الإيمان والعمل والحق والصبر."
+    "fr": "Par le Temps : l’homme est en perte, sauf ceux qui croient, font le bien et s’enjoignent la vérité et l’endurance.",
+    "ar": "بالعصر: الإنسان في خسر إلا الذين آمنوا وعملوا الصالحات وتواصوا بالحق والصبر."
    }
   ],
   "together": [
@@ -1015,8 +1015,8 @@ self.filOrGlobal = [
     "n": 31,
     "a": 12,
     "b": 19,
-    "fr": "Les devoirs envers les parents se prolongent dans l’éducation du fils par Louqman.",
-    "ar": "تتصل واجبات الوالدين بتربية لقمان لابنه."
+    "fr": "Les conseils de Louqman à son fils : ne rien associer à Allah, accomplir la prière, rester humble ; entre eux, la reconnaissance due aux parents.",
+    "ar": "وصايا لقمان لابنه: لا يشرك بالله، ويقيم الصلاة، ويتواضع؛ وبينها الأمر بشكر الوالدين."
    },
    {
     "n": 4,
@@ -1036,8 +1036,8 @@ self.filOrGlobal = [
     "n": 60,
     "a": 8,
     "b": 9,
-    "fr": "La justice qui ne doit pas céder à la haine se précise ici par la distinction entre hostilité et absence d’hostilité religieuse.",
-    "ar": "يتضح العدل الذي لا ينبغي أن يضعف أمام البغض في التمييز بين من اعتدى على المؤمنين بسبب دينهم ومن لم يعتد عليهم."
+    "fr": "La bienfaisance et l’équité restent permises envers ceux qui n’ont pas combattu les croyants pour leur religion.",
+    "ar": "البرّ والقسط جائزان مع من لم يقاتل المؤمنين في الدين."
    },
    {
     "n": 24,
@@ -1050,15 +1050,15 @@ self.filOrGlobal = [
     "n": 49,
     "a": 6,
     "b": 13,
-    "fr": "La responsabilité de la parole rejoint la vérification des nouvelles et le refus du mépris.",
-    "ar": "تلتقي مسؤولية الكلمة بالتثبت من الخبر وترك السخرية."
+    "fr": "Vérifier une nouvelle avant d’agir, réconcilier les croyants, ne pas se railler les uns des autres.",
+    "ar": "التبيّن من الخبر قبل الحكم، والإصلاح بين المؤمنين، وترك السخرية بينهم."
    },
    {
     "n": 58,
     "a": 7,
     "b": 11,
-    "fr": "L’éthique de la parole s’étend aux conversations secrètes et à la place accordée aux autres.",
-    "ar": "تمتد أخلاق الكلام إلى النجوى وإفساح المجال للآخرين."
+    "fr": "Allah est présent dans toute conversation secrète : ne se concerter que dans la bonté et la piété, et faire place aux autres dans les assemblées.",
+    "ar": "الله حاضر في كل نجوى: فلا تناجي إلا بالبرّ والتقوى، والتفسّح في المجالس."
    },
    {
     "n": 65,
@@ -1071,8 +1071,8 @@ self.filOrGlobal = [
     "n": 42,
     "a": 36,
     "b": 43,
-    "fr": "La concertation convenable exigée dans la séparation rejoint une éthique plus large de consultation, de défense face à l’injustice et de pardon.",
-    "ar": "يلتقي التشاور بالمعروف عند الانفصال بأخلاق أوسع تشمل الشورى والدفاع أمام الظلم والعفو."
+    "fr": "Le portrait des croyants : ils évitent les grands péchés, pardonnent, se consultent et peuvent se défendre face à l’injustice.",
+    "ar": "صفات المؤمنين: اجتناب الكبائر والعفو والشورى والانتصار من البغي."
    },
    {
     "n": 33,
@@ -1113,15 +1113,15 @@ self.filOrGlobal = [
     "n": 59,
     "a": 7,
     "b": 10,
-    "fr": "La parole courageuse en faveur d’autrui rejoint les actes de solidarité envers les émigrés.",
-    "ar": "يلتقي القول الشجاع لنصرة الآخرين بأعمال التضامن مع المهاجرين."
+    "fr": "Le partage des biens pour qu’ils ne circulent pas entre les seuls riches, et l’accueil des émigrés par ceux qui les préfèrent à eux-mêmes.",
+    "ar": "توزيع المال كي لا يكون دُولةً بين الأغنياء، وإيثار من استقبلوا المهاجرين على أنفسهم."
    },
    {
     "n": 34,
     "a": 10,
     "b": 21,
-    "fr": "Cette solidarité éclaire l’usage des ressources : gratitude active ou ingratitude, illustrées par David et Saba.",
-    "ar": "يضيء هذا التضامن استعمال الموارد: الشكر العملي أو الجحود كما في قصتي داود وسبأ."
+    "fr": "David et Salomon reçoivent des grâces et l’appel à œuvrer par gratitude ; le peuple de Saba se détourne et perd ses jardins.",
+    "ar": "يُنعَم على داود وسليمان ويُؤمر آل داود بالعمل شكرًا، ويُعرض أهل سبأ فيفقدون جنّتيهم."
    },
    {
     "n": 57,
@@ -1134,8 +1134,8 @@ self.filOrGlobal = [
     "n": 68,
     "a": 17,
     "b": 33,
-    "fr": "L’appel au partage contraste avec les propriétaires du jardin qui veulent exclure les pauvres.",
-    "ar": "تقابل دعوة الإنفاق موقف أصحاب الجنة الذين أرادوا منع المساكين."
+    "fr": "Les propriétaires du jardin décident d’en écarter les pauvres et le trouvent dévasté ; ils reconnaissent alors leur injustice.",
+    "ar": "يعزم أصحاب الجنة على منع المساكين فيجدونها هالكة، فيعترفون بظلمهم."
    },
    {
     "n": 89,
@@ -1148,15 +1148,15 @@ self.filOrGlobal = [
     "n": 107,
     "a": 1,
     "b": 7,
-    "fr": "Le reproche de négliger l’orphelin et le pauvre réapparaît ici, associé au déni de la rétribution et à l’ostentation.",
-    "ar": "يتكرر هنا ذم إهمال اليتيم والمسكين مقترنًا بالتكذيب بالدين والرياء."
+    "fr": "Celui qui dément la Rétribution repousse l’orphelin et n’encourage pas à nourrir le pauvre ; malheur à ceux qui négligent leur prière par ostentation.",
+    "ar": "الذي يكذّب بالدين يدفع اليتيم ولا يحضّ على طعام المسكين؛ والويل لمن يسهون عن صلاتهم ويراؤون."
    },
    {
     "n": 90,
     "a": 11,
     "b": 18,
-    "fr": "Au refus de secourir l’orphelin et le pauvre s’oppose la voie difficile : libérer, nourrir et s’encourager à la miséricorde.",
-    "ar": "يقابل الامتناع عن إعانة اليتيم والمسكين اقتحام العقبة: التحرير والإطعام والتواصي بالمرحمة."
+    "fr": "La voie difficile : affranchir, nourrir l’orphelin et le pauvre, s’enjoindre l’endurance et la miséricorde.",
+    "ar": "العقبة: فكّ رقبة وإطعام اليتيم والمسكين، والتواصي بالصبر والمرحمة."
    },
    {
     "n": 76,
@@ -1318,8 +1318,8 @@ self.filOrGlobal = [
     "n": 19,
     "a": 66,
     "b": 67,
-    "fr": "La question de la résurrection rappelle le premier acte de création.",
-    "ar": "يذكّر سؤال البعث بالخلق الأول."
+    "fr": "À l’homme qui doute d’être ramené à la vie, il est rappelé qu’il a été créé alors qu’il n’était rien.",
+    "ar": "يُذكَّر الإنسان الذي يشكّ في بعثه بأنه خُلق ولم يك شيئًا."
    },
    {
     "n": 36,
@@ -1339,8 +1339,8 @@ self.filOrGlobal = [
     "n": 78,
     "a": 6,
     "b": 17,
-    "fr": "La capacité de reconstituer le corps s’inscrit dans l’évocation des signes de la création, qui précède l’annonce du Jour de la décision.",
-    "ar": "تندرج القدرة على إعادة خلق الجسد ضمن تأمل آيات الخلق التي تسبق إعلان يوم الفصل."
+    "fr": "La terre, les montagnes, le sommeil, la nuit, la pluie : des signes énumérés avant l’annonce du Jour de la Décision.",
+    "ar": "الأرض والجبال والنوم والليل والمطر: آيات تُعدَّد قبل ذكر يوم الفصل."
    },
    {
     "n": 77,
@@ -1360,8 +1360,8 @@ self.filOrGlobal = [
     "n": 56,
     "a": 57,
     "b": 74,
-    "fr": "L’humilité devant le Créateur s’appuie sur les gestes familiers dont nous ne maîtrisons pas l’origine : semer, boire, allumer.",
-    "ar": "يستند الخضوع للخالق إلى التأمل في الزرع والماء والنار التي لا نملك أصلها."
+    "fr": "Semer, boire, allumer le feu : pour chaque geste familier, la même question sur qui en est le Créateur.",
+    "ar": "الحرث والماء والنار: عند كل نعمة مألوفة السؤال نفسه عمّن خلقها."
    },
    {
     "n": 50,
@@ -1402,8 +1402,8 @@ self.filOrGlobal = [
     "n": 79,
     "a": 34,
     "b": 41,
-    "fr": "La rencontre avec Allah et la réception du livre individuel invitent à examiner les choix qui distinguent la préférence pour la vie présente de la maîtrise du désir.",
-    "ar": "يدعو لقاء الله وتسلم الكتاب إلى النظر في الاختيارات التي تميز إيثار الحياة الدنيا عن نهي النفس عن الهوى."
+    "fr": "Le jour du grand cataclysme, l’homme se rappelle ses efforts : l’Enfer pour qui a préféré la vie présente, le Paradis pour qui a retenu sa passion.",
+    "ar": "يوم الطامّة الكبرى يتذكّر الإنسان ما سعى: الجحيم لمن آثر الحياة الدنيا، والجنة لمن نهى النفس عن الهوى."
    },
    {
     "n": 88,
@@ -1416,8 +1416,8 @@ self.filOrGlobal = [
     "n": 69,
     "a": 19,
     "b": 37,
-    "fr": "La différence des visages rejoint celle des personnes recevant leur livre et découvrant leur bilan.",
-    "ar": "يلتقي اختلاف الوجوه باختلاف من يتلقون كتبهم ويعرفون حسابهم."
+    "fr": "Celui qui reçoit son livre dans la main droite se réjouit ; celui qui le reçoit dans la main gauche regrette.",
+    "ar": "من أوتي كتابه بيمينه يفرح، ومن أوتيه بشماله يتحسّر."
    },
    {
     "n": 101,
