@@ -173,3 +173,4 @@ html[data-fil-vue=parcours] :is(#fil-standalone,#fatiha-page)>a:is(.retour-unive
 #fatiha-page .fo-commencer>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;flex:1}
 #fatiha-page .fo-commencer .arx{font:400 18px/1.3 Amiri,serif;margin:0}
 #fatiha-page .fo-commencer small{color:var(--mut);font-weight:400;font-size:12px}
+#fatiha-page :is(.fo-entree,.fo-sourate,.fil-back,.fil-voisin,.fo-commencer){touch-action:manipulation;cursor:pointer}
