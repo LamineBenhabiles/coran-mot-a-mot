@@ -61,7 +61,12 @@ document.addEventListener("click",e=>{
  if(st){e.preventDefault();e.stopPropagation();basculerFavoriSourate(st)}
 });
 let dernier=null;
+// Journal de diagnostic : fatiha.html?debug=1 affiche les touchers en bas de l’écran.
+const DBG=/[?&]debug=1/.test(location.search)?(()=>{const b=document.createElement("pre");b.style.cssText="position:fixed;left:4px;right:4px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99999;max-height:30vh;overflow:auto;margin:0;padding:6px;background:#000c;color:#0f0;font:11px/1.3 monospace;pointer-events:none;white-space:pre-wrap";document.body.append(b);const l=[];return t=>{l.unshift(new Date().toISOString().slice(17,23)+" "+t);b.textContent=l.slice(0,14).join("\n")}})():null;
+const nom=el=>el?(el.tagName||"#text")+(el.className&&typeof el.className==="string"?"."+el.className.split(" ").join("."):"")+(el.getAttribute&&el.getAttribute("href")?"["+el.getAttribute("href")+"]":""):"null";
+if(DBG){["touchstart","touchend","click"].forEach(t=>document.addEventListener(t,e=>{const x=e.changedTouches?e.changedTouches[0]:e;DBG(t+" "+nom(e.target)+" @"+nom(document.elementFromPoint(x.clientX,x.clientY))+(e.defaultPrevented?" (bloqué)":""))},true))}
 function show(){
+ DBG&&DBG("show "+location.hash);
  // Un lecteur resté ouvert (retour arrière pendant la lecture) ne doit jamais bloquer la page.
  document.querySelectorAll("dialog.carte-plein").forEach(d=>{try{d.open&&d.close()}catch{}d.remove()});
  const id=location.hash.slice(1),p=panels.find(x=>x.id===id)||panels.find(x=>id.startsWith(x.id+"-"));
@@ -75,19 +80,27 @@ function show(){
  if(precedent){const v=precedent.split("-").slice(0,2).join("-"),r=catalogue.querySelector('a[href="#'+v+'"]');if(r)r.scrollIntoView({block:"center",behavior:"instant"})}
  else window.scrollTo({top:0,behavior:"instant"});
 }
+let dernierClic=0;
 // Navigation locale : réafficher même si le fragment est déjà sélectionné.
 window.addEventListener("click",e=>{
  const a=e.target.closest?.("#atlas-fil a[href^='#']");
  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  const hash=a.getAttribute("href");
  if(hash!=="#familles"&&!panels.some(p=>hash==="#"+p.id))return;
- e.preventDefault();e.stopImmediatePropagation();
+ e.preventDefault();e.stopImmediatePropagation();dernierClic=Date.now();DBG&&DBG("click "+hash);
  if(location.hash!==hash)history.pushState(null,"",hash);
  show();
 },true);
 // Chaque lien interne a aussi son propre gestionnaire (plus sûr sur iPhone que la seule délégation).
 const aller=hash=>{if(location.hash!==hash)history.pushState(null,"",hash);show()};
-document.querySelectorAll("#atlas-fil a[href^='#']").forEach(a=>{const h=a.getAttribute("href");if(h==="#familles"||panels.some(p=>h==="#"+p.id))a.onclick=e=>{e.preventDefault();e.stopPropagation();aller(h)}});
+// Sur iPhone, si le « click » ne vient pas après un toucher court sur un lien interne, on navigue quand même.
+document.querySelectorAll("#atlas-fil a[href^='#']").forEach(a=>{
+ const h=a.getAttribute("href");if(h!=="#familles"&&!panels.some(p=>h==="#"+p.id))return;
+ a.onclick=e=>{e.preventDefault();e.stopPropagation();dernierClic=Date.now();aller(h)};
+ let d=null;
+ a.addEventListener("touchstart",e=>{const t=e.touches[0];d={x:t.clientX,y:t.clientY,t:Date.now()}},{passive:true});
+ a.addEventListener("touchend",e=>{const t=e.changedTouches[0];if(!d)return;const court=Date.now()-d.t<700&&Math.abs(t.clientX-d.x)<12&&Math.abs(t.clientY-d.y)<12;d=null;if(!court)return;const debut=Date.now();setTimeout(()=>{if(dernierClic<debut){DBG&&DBG("secours "+h);aller(h)}},450)},{passive:true});
+});
 window.addEventListener("hashchange",show);
 window.addEventListener("popstate",show);
 window.addEventListener("pageshow",show);
