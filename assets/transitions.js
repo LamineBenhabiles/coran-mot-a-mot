@@ -4869,8 +4869,8 @@ self.transitionsLecture = {
  },
  "74": {
   "1": [
-   "Se lever pour avertir exige de purifier sa conduite et de rester lucide devant ceux qui refusent d’écouter. Celui qui s’enveloppe est invité à se lever. Avant le discours aux autres viennent la grandeur d’Allah, la propreté et la patience.",
-   "القيام بالإنذار يبدأ بتطهير السلوك والثبات عند إعراض من لا يريد سماع الذكر. يُدعى المدثر للقيام والإنذار وتكبير ربه وتطهير ثيابه وهجر الرجز والصبر لربه.",
+   "Se lever pour avertir exige de purifier sa conduite et de rester lucide devant ceux qui refusent d’écouter (74:49–51). Celui qui s’enveloppe est invité à se lever (74:1–2). Avant le discours aux autres viennent la grandeur d’Allah, la propreté et la patience (74:3–7).",
+   "القيام بالإنذار يبدأ بتطهير السلوك والثبات عند إعراض من لا يريد سماع الذكر (74:49–51). يُدعى المدثر للقيام والإنذار وتكبير ربه وتطهير ثيابه وهجر الرجز والصبر لربه (74:1–7).",
    "Lève-toi et avertis",
    "قم فأنذر",
    7,
@@ -4879,8 +4879,8 @@ self.transitionsLecture = {
    1
   ],
   "8": [
-   "Un homme réfléchit longuement mais utilise sa réflexion pour disqualifier le message comme magie. Sa richesse n’empêche pas son erreur.",
-   "يقابل ذلك من فكر وقدّر ثم وصف الوحي بسحر يؤثر؛ فلم يغنه ما أوتي من مال وبنين.",
+   "Un homme réfléchit longuement mais utilise sa réflexion pour disqualifier le message comme magie (74:18–24). Sa richesse n’empêche pas son erreur (74:12–13).",
+   "يقابل ذلك من فكر وقدّر ثم وصف الوحي بسحر يؤثر (74:18–24)؛ فلم يغنه ما أوتي من مال وبنين (74:12–13).",
    "Celui qui a dit « ce n'est que magie » · Saqar",
    "الذي قال «إن هذا إلا سحر» · سقر",
    31,
@@ -4889,8 +4889,8 @@ self.transitionsLecture = {
    8
   ],
   "32": [
-   "La lune, la nuit et l’aube sont prises à témoin de la gravité de l’avertissement. Les intéressés reconnaissent avoir négligé la prière et le pauvre et nié le Jugement.",
-   "يُقسم بالقمر والليل والصبح على عظم الإنذار؛ ويقرّ أهل سقر بأنهم أهملوا الصلاة وإطعام المسكين وكذبوا بيوم الدين.",
+   "La lune, la nuit et l’aube sont prises à témoin de la gravité de l’avertissement (74:32–36). Les intéressés reconnaissent avoir négligé la prière et le pauvre et nié le Jugement (74:42–46).",
+   "يُقسم بالقمر والليل والصبح على عظم الإنذار (74:32–36)؛ ويقرّ أهل سقر بأنهم أهملوا الصلاة وإطعام المسكين وكذبوا بيوم الدين (74:42–46).",
    "Toute âme est otage de ses actes",
    "كل نفس بما كسبت رهينة",
    48,
@@ -4899,8 +4899,8 @@ self.transitionsLecture = {
    32
   ],
   "49": [
-   "Les ânes sauvages qui fuient le lion rendent visible le paradoxe. On fuit le rappel comme un danger alors qu’il avertit du danger.",
-   "يشبّه إعراضهم بحمر مستنفرة فرت من قسورة؛ يفرون من التذكرة التي تنذرهم بالخطر.",
+   "Les ânes sauvages qui fuient le lion rendent visible le paradoxe (74:50–51). On fuit le rappel comme un danger alors qu’il avertit du danger (74:49, 54).",
+   "يشبّه إعراضهم بحمر مستنفرة فرت من قسورة (74:50–51)؛ يفرون من التذكرة التي تنذرهم بالخطر (74:49، 54).",
    "Pourquoi se détournent-ils du Rappel ?",
    "فما لهم عن التذكرة معرضين؟",
    56,
@@ -4911,8 +4911,8 @@ self.transitionsLecture = {
  },
  "75": {
   "1": [
-   "Celui qui a formé notre corps jusque dans les détails peut nous relever et nous faire reconnaître ce que nous avons fait. Les serments par la Résurrection et l’âme qui se blâme rapprochent le compte futur d’une expérience présente, le reproche intérieur.",
-   "من سوّى أعضاء الإنسان قادر على بعثه وتعريفه بما قدم وأخر. يقرب القسم بيوم القيامة والنفس اللوامة الحسابَ الآتي من خبرة اللوم الداخلي.",
+   "Celui qui a formé notre corps jusque dans les détails (75:3–4) peut nous relever et nous faire reconnaître ce que nous avons fait (75:13). Les serments par la Résurrection et l’âme qui se blâme rapprochent le compte futur d’une expérience présente, le reproche intérieur (75:1–2).",
+   "من سوّى أعضاء الإنسان قادر على بعثه (75:3–4) وتعريفه بما قدم وأخر (75:13). يقرب القسم بيوم القيامة والنفس اللوامة الحسابَ الآتي من خبرة اللوم الداخلي (75:1–2).",
    "Le Jour de la Résurrection",
    "يوم القيامة",
    15,
@@ -4921,8 +4921,8 @@ self.transitionsLecture = {
    1
   ],
   "16": [
-   "Celui qui peut réunir les os assure aussi au Prophète qu’Il rassemblera la récitation. Il peut donc écouter sans précipiter sa langue.",
-   "والله القادر على تسوية البنان يطمئن الرسول إلى أنه يجمع القرآن وقراءته، فلا يعجّل به لسانه.",
+   "Celui qui peut réunir les os assure aussi au Prophète qu’Il rassemblera la récitation (75:17). Il peut donc écouter sans précipiter sa langue (75:16, 18).",
+   "والله القادر على تسوية البنان يطمئن الرسول إلى أنه يجمع القرآن وقراءته (75:17)، فلا يعجّل به لسانه (75:16).",
    "Ne remue pas ta langue",
    "لا تحرك به لسانك",
    19,
@@ -4931,8 +4931,8 @@ self.transitionsLecture = {
    16
   ],
   "20": [
-   "Une autre hâte apparaît chez ceux qui préfèrent l’immédiat. Le contraste entre les visages lumineux et assombris dévoile le résultat de ce choix.",
-   "ويقابل هذه العجلة حبّ العاجلة وترك الآخرة؛ وتكشف الوجوه الناضرة والباسرة اختلاف المآل.",
+   "Une autre hâte apparaît chez ceux qui préfèrent l’immédiat (75:20–21). Le contraste entre les visages lumineux et assombris dévoile le résultat de ce choix (75:22–25).",
+   "ويقابل هذه العجلة حبّ العاجلة وترك الآخرة (75:20–21)؛ وتكشف الوجوه الناضرة والباسرة اختلاف المآل (75:22–25).",
    "Visages éclatants, visages assombris",
    "وجوه ناضرة ووجوه باسرة",
    25,
@@ -4941,8 +4941,8 @@ self.transitionsLecture = {
    20
   ],
   "26": [
-   "Au dernier souffle, personne ne peut retenir la vie. Celui qui l’avait donnée à partir d’une goutte peut la rendre.",
-   "وعند بلوغ الروح التراقي لا يجد الإنسان من يدفع الفراق؛ ومن خلقه من نطفة قادر على إحياء الموتى.",
+   "Au dernier souffle, personne ne peut retenir la vie (75:26–30). Celui qui l’avait donnée à partir d’une goutte peut la rendre (75:37–40).",
+   "وعند بلوغ الروح التراقي لا يجد الإنسان من يدفع الفراق (75:26–30)؛ ومن خلقه من نطفة قادر على إحياء الموتى (75:37–40).",
    "Au moment de la mort · de quoi l'homme est créé",
    "عند الموت · مم خلق الإنسان",
    40,
@@ -4953,8 +4953,8 @@ self.transitionsLecture = {
  },
  "76": {
   "1": [
-   "La reconnaissance prend sa forme la plus désintéressée lorsqu’on nourrit quelqu’un sans même attendre son merci. L’homme a reçu de quoi entendre, voir et choisir sa route. Ses dons lui permettent de répondre librement.",
-   "يتجلى الشكر الصادق بإطعام المحتاج ابتغاء وجه الله دون انتظار جزاء أو شكر. يُذكّر الإنسان بنشأته وإعطائه السمع والبصر وهدايته السبيل، شاكرًا أو كفورًا.",
+   "La reconnaissance prend sa forme la plus désintéressée lorsqu’on nourrit quelqu’un sans même attendre son merci (76:8–9). L’homme a reçu de quoi entendre, voir et choisir sa route (76:2–3). Ses dons lui permettent de répondre librement.",
+   "يتجلى الشكر الصادق بإطعام المحتاج ابتغاء وجه الله دون انتظار جزاء أو شكر (76:8–9). يُذكّر الإنسان بنشأته وإعطائه السمع والبصر وهدايته السبيل، شاكرًا أو كفورًا (76:2–3).",
    "L'homme créé et guidé",
    "الإنسان المخلوق المهدي",
    4,
@@ -4963,8 +4963,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "Les justes utilisent cette liberté pour nourrir même un captif. Ils ne demandent rien aux bénéficiaires et Allah reconnaît Lui-même leur effort.",
-   "ويعمل الأبرار بمقتضى هذا الاختيار؛ يطعمون المسكين واليتيم والأسير لوجه الله لا لجَزاء ولا شكور.",
+   "Les justes utilisent cette liberté pour nourrir même un captif (76:8). Ils ne demandent rien aux bénéficiaires et Allah reconnaît Lui-même leur effort (76:9, 22).",
+   "ويعمل الأبرار بمقتضى هذا الاختيار؛ يطعمون المسكين واليتيم والأسير (76:8) لوجه الله لا لجَزاء ولا شكور (76:9).",
    "Les vertueux et leur récompense",
    "الأبرار وجزاؤهم",
    22,
@@ -4973,8 +4973,8 @@ self.transitionsLecture = {
    5
   ],
   "23": [
-   "La patience et le rappel quotidien entretiennent cette liberté face à l’attrait du gain immédiat.",
-   "ويحفظ الصبر والذكر في الليل والنهار هذا التوجه في مقابل من يحبون العاجلة ويذرون وراءهم يومًا ثقيلًا.",
+   "La patience et le rappel quotidien entretiennent cette liberté face à l’attrait du gain immédiat (76:24–27).",
+   "ويحفظ الصبر والذكر في الليل والنهار هذا التوجه في مقابل من يحبون العاجلة ويذرون وراءهم يومًا ثقيلًا (76:24–27).",
    "Endure, invoque, prosterne-toi",
    "اصبر واذكر واسجد",
    31,
@@ -4985,8 +4985,8 @@ self.transitionsLecture = {
  },
  "77": {
   "1": [
-   "Chaque retour du refrain invite à reconsidérer un signe du jugement avant qu’il ne soit trop tard pour répondre. Les serments enchaînent des mouvements d’envoi, de dispersion et de séparation. Leur cadence prépare l’affirmation que le rendez-vous annoncé aura lieu.",
-   "تكرار الإنذار ينبه السامع إلى كل شاهد على يوم الفصل قبل أن ينتهي وقت الاستجابة. تتوالى الأقسام بالمرسلات والعاصفات والناشرات والفارقات، لتؤكد أن ما يوعد الناس واقع.",
+   "Chaque retour du refrain invite à reconsidérer un signe du jugement avant qu’il ne soit trop tard pour répondre (77:15, 19). Les serments enchaînent des mouvements d’envoi, de dispersion et de séparation (77:1–4). Leur cadence prépare l’affirmation que le rendez-vous annoncé aura lieu (77:7).",
+   "تكرار الإنذار ينبه السامع إلى كل شاهد على يوم الفصل قبل أن ينتهي وقت الاستجابة (77:15، 19). تتوالى الأقسام بالمرسلات والعاصفات والناشرات والفارقات (77:1–4)، لتؤكد أن ما يوعد الناس واقع (77:7).",
    "Les serments et le Jour de la décision",
    "الأقسام ويوم الفصل",
    15,
@@ -4995,8 +4995,8 @@ self.transitionsLecture = {
    1
   ],
   "16": [
-   "Le rappel passe des peuples disparus à notre propre origine. La même terre accueille les vivants et les morts.",
-   "ينتقل التذكير من هلاك الأولين إلى أصل خلق الإنسان، والأرض التي تكفت الأحياء والأموات.",
+   "Le rappel passe des peuples disparus à notre propre origine (77:16–23). La même terre accueille les vivants et les morts (77:25–26).",
+   "ينتقل التذكير من هلاك الأولين إلى أصل خلق الإنسان (77:16–23)، والأرض التي تكفت الأحياء والأموات (77:25–26).",
    "N'avons-Nous pas… ?",
    "ألم…؟",
    28,
@@ -5005,8 +5005,8 @@ self.transitionsLecture = {
    16
   ],
   "29": [
-   "L’ombre attendue ne protège même pas des flammes. L’image retourne en déception l’espoir d’un abri de dernière minute.",
-   "الظل ذو الثلاث شعب لا يظل ولا يغني من اللهب؛ فالمأوى المرتجى لا ينفع المكذبين.",
+   "L’ombre attendue ne protège même pas des flammes (77:30–31). L’image retourne en déception l’espoir d’un abri de dernière minute.",
+   "الظل ذو الثلاث شعب لا يظل ولا يغني من اللهب (77:30–31)؛ فالمأوى المرتجى لا ينفع المكذبين.",
    "Allez vers ce que vous traitiez de mensonge",
    "انطلقوا إلى ما كنتم به تكذبون",
    40,
@@ -5015,8 +5015,8 @@ self.transitionsLecture = {
    29
   ],
   "41": [
-   "À cette ombre trompeuse répondent l’ombre fraîche et les sources des pieux. Le refrain invite à croire avant de constater la différence.",
-   "ويقابل هذا الظلَ نعيمُ المتقين في ظلال وعيون وفواكه؛ وتعود اللازمة تذكرة قبل يوم الفصل.",
+   "À cette ombre trompeuse répondent l’ombre fraîche et les sources des pieux (77:41–42). Le refrain invite à croire avant de constater la différence (77:49–50).",
+   "ويقابل هذا الظلَ نعيمُ المتقين في ظلال وعيون وفواكه (77:41–42)؛ وتعود اللازمة تذكرة قبل يوم الفصل (77:49–50).",
    "Les pieux · en quelle parole croiront-ils ?",
    "المتقون · فبأي حديث يؤمنون؟",
    50,
@@ -5027,8 +5027,8 @@ self.transitionsLecture = {
  },
  "78": {
   "1": [
-   "Le rythme du sommeil et du réveil prépare à comprendre la grande nouvelle disputée au début, celle de la résurrection. La nouvelle divise les auditeurs. Avant d’en décrire l’accomplissement, la sourate leur fait regarder une journée ordinaire.",
-   "يدلّ تعاقب النوم واليقظة وآيات الخلق على إمكان البعث الذي يتساءل عنه الناس في المطلع. يتساءل الناس عن النبأ العظيم الذي هم فيه مختلفون؛ وقبل وصفه يدعوهم النص إلى النظر في خلق الله.",
+   "Le rythme du sommeil et du réveil (78:9–11) prépare à comprendre la grande nouvelle disputée au début, celle de la résurrection (78:1–3). La nouvelle divise les auditeurs (78:3). Avant d’en décrire l’accomplissement, la sourate leur fait regarder une journée ordinaire (78:6–16).",
+   "يدلّ تعاقب النوم واليقظة وآيات الخلق (78:9–11) على إمكان البعث الذي يتساءل عنه الناس في المطلع (78:1–3). يتساءل الناس عن النبأ العظيم الذي هم فيه مختلفون (78:3)؛ وقبل وصفه يدعوهم النص إلى النظر في خلق الله (78:6–16).",
    "La grande nouvelle",
    "النبأ العظيم",
    5,
@@ -5037,8 +5037,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "La terre est comparée à un lit et les montagnes à des piquets. La nuit couvre les activités comme un vêtement et le jour les relance.",
-   "الأرض مهاد والجبال أوتاد والنوم سبات والليل لباس والنهار معاش؛ وهذه الآيات تمهد لذكر اليوم الآتي.",
+   "La terre est comparée à un lit et les montagnes à des piquets (78:6–7). La nuit couvre les activités comme un vêtement et le jour les relance (78:10–11).",
+   "الأرض مهاد والجبال أوتاد (78:6–7) والنوم سبات والليل لباس والنهار معاش؛ وهذه الآيات تمهد لذكر اليوم الآتي (78:9–17).",
    "Les signes : terre, montagnes, nuit, pluie",
    "الآيات: الأرض والجبال والليل والمطر",
    16,
@@ -5047,8 +5047,8 @@ self.transitionsLecture = {
    6
   ],
   "17": [
-   "Au réveil quotidien succède un réveil collectif. La Trompe rassemble les hommes et les montagnes elles-mêmes semblent devenir un mirage.",
-   "وبعد اليقظة المعتادة يأتي النفخ في الصور فيجيء الناس أفواجًا، وتسير الجبال فتصير سرابًا.",
+   "Au réveil quotidien succède un réveil collectif. La Trompe rassemble les hommes (78:18) et les montagnes elles-mêmes semblent devenir un mirage (78:20).",
+   "وبعد اليقظة المعتادة يأتي النفخ في الصور فيجيء الناس أفواجًا (78:18)، وتسير الجبال فتصير سرابًا (78:20).",
    "Le Jour de la Décision",
    "يوم الفصل",
    20,
@@ -5057,8 +5057,8 @@ self.transitionsLecture = {
    17
   ],
   "21": [
-   "Ce qui paraissait oublié est alors retrouvé dans un registre. Les transgresseurs n’attendaient aucun compte.",
-   "من لم يرج حسابًا يجد كل شيء أحصاه الله كتابًا، فتظهر عاقبة الطغيان.",
+   "Ce qui paraissait oublié est alors retrouvé dans un registre (78:29). Les transgresseurs n’attendaient aucun compte (78:27).",
+   "من لم يرج حسابًا (78:27) يجد كل شيء أحصاه الله كتابًا (78:29)، فتظهر عاقبة الطغيان.",
    "L'Enfer des transgresseurs",
    "جهنم للطاغين",
    30,
@@ -5067,8 +5067,8 @@ self.transitionsLecture = {
    21
   ],
   "31": [
-   "Au manque d’eau fraîche répondent les jardins. Le don du Seigneur dépasse la seule idée d’un décompte.",
-   "في مقابل الحميم يذكر النص حدائق المتقين ونعيمهم، عطاءً من ربهم.",
+   "Au manque d’eau fraîche répondent les jardins (78:24–25, 31–32). Le don du Seigneur dépasse la seule idée d’un décompte (78:36).",
+   "في مقابل الحميم يذكر النص حدائق المتقين ونعيمهم (78:31–35)، عطاءً من ربهم (78:36).",
    "La réussite des pieux",
    "فوز المتقين",
    36,
@@ -5077,8 +5077,8 @@ self.transitionsLecture = {
    31
   ],
   "37": [
-   "Même les anges attendent la permission de parler. Souhaiter devenir poussière exprime le regret extrême de celui qui voit ses actes.",
-   "حتى الملائكة لا يتكلمون إلا بإذن الرحمن؛ ويبلغ ندم الكافر أن يتمنى لو كان ترابًا.",
+   "Même les anges attendent la permission de parler (78:38). Souhaiter devenir poussière exprime le regret extrême de celui qui voit ses actes (78:40).",
+   "حتى الملائكة لا يتكلمون إلا بإذن الرحمن (78:38)؛ ويبلغ ندم الكافر أن يتمنى لو كان ترابًا (78:40).",
    "Le Jour où l'Esprit et les anges se tiennent",
    "يوم يقوم الروح والملائكة",
    40,
@@ -5089,8 +5089,8 @@ self.transitionsLecture = {
  },
  "79": {
   "1": [
-   "La question urgente porte sur ce que chacun prépare pour l’Heure dont seul Allah connaît le moment. Les serments évoquent des mouvements puissants et ordonnés. Ils préparent le passage soudain de l’immobilité des tombes au rassemblement.",
-   "بدل الانشغال بموعد الساعة المجهول، يُسأل الإنسان عما قدّمه لها. تبدأ أقسام بمشاهد حركة وتدبير، تمهّد للمشهد الذي تضطرب فيه الأرض وتردفها الرادفة.",
+   "La question urgente porte sur ce que chacun prépare pour l’Heure dont seul Allah connaît le moment (79:42–44). Les serments évoquent des mouvements puissants et ordonnés (79:1–5). Ils préparent le passage soudain de l’immobilité des tombes au rassemblement (79:6–7).",
+   "بدل الانشغال بموعد الساعة المجهول، يُسأل الإنسان عما قدّمه لها (79:35، 42–44). تبدأ أقسام بمشاهد حركة وتدبير (79:1–5)، تمهّد للمشهد الذي تضطرب فيه الأرض وتردفها الرادفة (79:6–7).",
    "Les serments",
    "الأقسام",
    5,
@@ -5099,8 +5099,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Ceux qui trouvent impossible de revenir à partir d’os usés découvrent qu’un seul cri suffit.",
-   "يستبعد المنكرون العودة بعظام نخرة، فإذا البعث بزجرة واحدة.",
+   "Ceux qui trouvent impossible de revenir à partir d’os usés (79:10–11) découvrent qu’un seul cri suffit (79:13–14).",
+   "يستبعد المنكرون العودة بعظام نخرة (79:10–11)، فإذا البعث بزجرة واحدة (79:13–14).",
    "Le jour du tremblement",
    "يوم الرجفة",
    14,
@@ -5109,8 +5109,8 @@ self.transitionsLecture = {
    6
   ],
   "15": [
-   "Pharaon illustre le refus de toute limite. Moussa l’invite à se purifier mais il proclame sa propre suprématie.",
-   "يمثل فرعون رفض الحدّ: يدعوه موسى إلى التزكي والخشية فيعلن أنه الرب الأعلى فيؤخذ بالعقاب.",
+   "Pharaon illustre le refus de toute limite. Moussa l’invite à se purifier (79:18–19) mais il proclame sa propre suprématie (79:24).",
+   "يمثل فرعون رفض الحدّ: يدعوه موسى إلى التزكي والخشية (79:18–19) فيعلن أنه الرب الأعلى فيؤخذ بالعقاب (79:24–25).",
    "Le récit de Moïse et Pharaon",
    "قصة موسى وفرعون",
    26,
@@ -5119,8 +5119,8 @@ self.transitionsLecture = {
    15
   ],
   "27": [
-   "La hauteur du ciel remet cette prétention à sa place. Celui qui l’a construit peut aisément recréer l’homme.",
-   "ويجيء السؤال عن عظمة بناء السماء لتقريب القدرة على إعادة خلق الإنسان.",
+   "La hauteur du ciel remet cette prétention à sa place (79:27–28). Celui qui l’a construit peut aisément recréer l’homme (79:27).",
+   "ويجيء السؤال عن عظمة بناء السماء (79:27–28) لتقريب القدرة على إعادة خلق الإنسان (79:27).",
    "Le ciel, la terre, les montagnes",
    "السماء والأرض والجبال",
    33,
@@ -5129,8 +5129,8 @@ self.transitionsLecture = {
    27
   ],
   "34": [
-   "La véritable différence se situe donc dans nos choix. Préférer l’immédiat ou retenir un désir conduit à deux demeures différentes.",
-   "وتأتي نتيجة الاختيار الشخصي: من طغى وآثر الدنيا فالجحيم مأواه، ومن خاف مقام ربه ونهى النفس فلَه الجنة.",
+   "La véritable différence se situe donc dans nos choix. Préférer l’immédiat ou retenir un désir conduit à deux demeures différentes (79:37–41).",
+   "وتأتي نتيجة الاختيار الشخصي: من طغى وآثر الدنيا فالجحيم مأواه، ومن خاف مقام ربه ونهى النفس فلَه الجنة (79:37–41).",
    "Le grand cataclysme : Enfer ou Paradis",
    "الطامة الكبرى: الجحيم أو الجنة",
    41,
@@ -5139,8 +5139,8 @@ self.transitionsLecture = {
    34
   ],
   "42": [
-   "La date appartient à Allah. Le Messager peut déjà nous avertir et une vie entière semblera alors aussi courte qu’un soir.",
-   "علم الموعد عند الله، ووظيفة النبي الإنذار؛ وإذا عاينوا الساعة بدا لهم المكث كعشية أو ضحاها.",
+   "La date appartient à Allah (79:44). Le Messager peut déjà nous avertir et une vie entière semblera alors aussi courte qu’un soir (79:45–46).",
+   "علم الموعد عند الله (79:44)، ووظيفة النبي الإنذار؛ وإذا عاينوا الساعة بدا لهم المكث كعشية أو ضحاها (79:45–46).",
    "Ils t'interrogent sur l'Heure",
    "يسألونك عن الساعة",
    46,
@@ -5151,8 +5151,8 @@ self.transitionsLecture = {
  },
  "80": {
   "1": [
-   "La personne qui cherche sincèrement à apprendre mérite l’attention même quand quelqu’un de plus influent occupe déjà la conversation. L’aveugle fait la démarche de venir. L’autre se croit sans besoin. Le reproche réoriente l’attention vers la disponibilité de l’auditeur.",
-   "الساعي إلى التزكي يستحق العناية ولو كان أقل مكانة في أعين الناس ممن يُرجى إقباله. يأتي الأعمى يسعى ويخشى، والآخر يستغني؛ فيوجّه العتاب الاهتمام إلى من ينتفع بالذكرى.",
+   "La personne qui cherche sincèrement à apprendre mérite l’attention même quand quelqu’un de plus influent occupe déjà la conversation (80:1–10). L’aveugle fait la démarche de venir (80:8–9). L’autre se croit sans besoin (80:5). Le reproche réoriente l’attention vers la disponibilité de l’auditeur (80:3–4, 11–12).",
+   "الساعي إلى التزكي يستحق العناية ولو كان أقل مكانة في أعين الناس ممن يُرجى إقباله (80:1–10). يأتي الأعمى يسعى ويخشى (80:8–9)، والآخر يستغني (80:5)؛ فيوجّه العتاب الاهتمام إلى من ينتفع بالذكرى (80:3–4، 11–12).",
    "La priorité donnée au rappel",
    "الأولوية لطالب التذكرة",
    16,
@@ -5161,8 +5161,8 @@ self.transitionsLecture = {
    1
   ],
   "17": [
-   "Celui qui se croit indépendant est invité à regarder son commencement. Il n’a maîtrisé ni sa naissance ni le terme de sa vie.",
-   "ويُذكّر من يستغني بأصل خلقه وضعفه: من نطفة خُلِق، ثم قُدّر سبيله ومات وسيُنشَر.",
+   "Celui qui se croit indépendant est invité à regarder son commencement (80:18–19). Il n’a maîtrisé ni sa naissance ni le terme de sa vie (80:20–22).",
+   "ويُذكّر من يستغني بأصل خلقه وضعفه: من نطفة خُلِق (80:18–19)، ثم قُدّر سبيله ومات وسيُنشَر (80:20–22).",
    "De quoi l'homme est créé",
    "مم خلق الإنسان",
    23,
@@ -5171,8 +5171,8 @@ self.transitionsLecture = {
    17
   ],
   "24": [
-   "Pour s’en convaincre, un repas suffit. Avant le fruit, il a fallu la pluie, la terre ouverte et la pousse.",
-   "ولتأمل افتقاره ينظر إلى طعامه، من صب الماء وشق الأرض إلى الحب والثمار.",
+   "Pour s’en convaincre, un repas suffit (80:24). Avant le fruit, il a fallu la pluie, la terre ouverte et la pousse (80:25–31).",
+   "ولتأمل افتقاره ينظر إلى طعامه (80:24)، من صب الماء وشق الأرض إلى الحب والثمار (80:25–31).",
    "Que l'homme regarde sa nourriture",
    "فلينظر الإنسان إلى طعامه",
    32,
@@ -5181,8 +5181,8 @@ self.transitionsLecture = {
    24
   ],
   "33": [
-   "Ceux qui partageaient la même table auront chacun leur préoccupation. Les visages révèlent alors la joie ou l’angoisse.",
-   "ويكون لكل امرئ يوم الصاخة شأن يغنيه عن أهله؛ فتظهر وجوه مسفرة ضاحكة وأخرى عليها غبرة.",
+   "Ceux qui partageaient la même table auront chacun leur préoccupation (80:34–37). Les visages révèlent alors la joie ou l’angoisse (80:38–41).",
+   "ويكون لكل امرئ يوم الصاخة شأن يغنيه عن أهله (80:34–37)؛ فتظهر وجوه مسفرة ضاحكة وأخرى عليها غبرة (80:38–41).",
    "Le Fracas : visages rayonnants et visages sombres",
    "الصاخة: وجوه مسفرة ووجوه عليها غبرة",
    42,
