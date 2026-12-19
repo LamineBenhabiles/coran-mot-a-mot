@@ -1851,6 +1851,8 @@
  document.addEventListener("click",e=>{
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   const a=e.target.closest?.("a[href]");if(!a||a.hasAttribute("download")||a.target&&a.target!=="_self")return;
+  // Liens internes à une même page (dossiers d’Al-Fâtiha) : pas de retour contextuel.
+  if(a.hasAttribute("data-sans-retour"))return;
   const cible=interne(a.href);if(!cible||cible.href===location.href)return;
   if(a.hasAttribute("data-retour-contextuel")){
    const o=origine();garderRetour(cleRetour,null);
