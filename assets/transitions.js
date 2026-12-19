@@ -4039,8 +4039,8 @@ self.transitionsLecture = {
  },
  "54": {
   "1": [
-   "À chaque récit, le même refrain offre au lecteur la possibilité d’entendre aujourd’hui ce que d’autres ont refusé hier. Un signe peut être vu et aussitôt écarté comme magie. Les récits montrent les conséquences de ce réflexe.",
-   "يعيد اللازمة في قصص السابقين فرصة الاتعاظ بما أعرض عنه غيرنا من قبل. قد يرى الناس الآية ثم يعرضون ويقولون سحر مستمر؛ وتأتي القصص لتبيّن عاقبة التكذيب.",
+   "À chaque récit, le même refrain offre au lecteur la possibilité d’entendre aujourd’hui ce que d’autres ont refusé hier (54:17, 22, 32, 40). Un signe peut être vu et aussitôt écarté comme magie (54:2). Les récits montrent les conséquences de ce réflexe (54:9–42).",
+   "يعيد اللازمة في قصص السابقين فرصة الاتعاظ بما أعرض عنه غيرنا من قبل (54:17، 22، 32، 40). قد يرى الناس الآية ثم يعرضون ويقولون سحر مستمر (54:2)؛ وتأتي القصص لتبيّن عاقبة التكذيب (54:9–42).",
    "L'Heure et la lune fendue",
    "الساعة وانشقاق القمر",
    8,
@@ -4049,8 +4049,8 @@ self.transitionsLecture = {
    1
   ],
   "9": [
-   "Nouh, traité de fou, appelle au secours. Les eaux du ciel et du sol se rejoignent tandis que l’arche le porte.",
-   "يصف قوم نوح رسولهم بالجنون، فيدعو ربه؛ وتلتقي مياه السماء والأرض وتنجو السفينة.",
+   "Nouh, traité de fou, appelle au secours (54:9–10). Les eaux du ciel et du sol se rejoignent tandis que l’arche le porte (54:11–13).",
+   "يصف قوم نوح رسولهم بالجنون، فيدعو ربه (54:9–10)؛ وتلتقي مياه السماء والأرض وتنجو السفينة (54:11–13).",
    "Noé : le déluge et l’arche",
    "نوح: الطوفان والفلك",
    17,
@@ -4059,8 +4059,8 @@ self.transitionsLecture = {
    9
   ],
   "18": [
-   "Après l’eau, le vent. Les hommes arrachés comme des troncs de palmiers paraissaient pourtant solidement établis.",
-   "بعد الماء تُرسل على عاد ريح صرصر، تنزع الناس كأعجاز نخل منقعر.",
+   "Après l’eau, le vent. Les hommes arrachés comme des troncs de palmiers paraissaient pourtant solidement établis (54:19–20).",
+   "بعد الماء تُرسل على عاد ريح صرصر، تنزع الناس كأعجاز نخل منقعر (54:19–20).",
    "Les ‘Ad : le rejet et l’avertissement",
    "عاد: التكذيب والإنذار",
    22,
@@ -4069,8 +4069,8 @@ self.transitionsLecture = {
    18
   ],
   "23": [
-   "Cette fois, l’eau est à partager. Le refus des tours d’eau aboutit à la mise à mort de la chamelle.",
-   "هنا الامتحان في قسمة الماء، فينادون صاحبهم فيعقر الناقة ويتحقق الإنذار.",
+   "Cette fois, l’eau est à partager (54:28). Le refus des tours d’eau aboutit à la mise à mort de la chamelle (54:29).",
+   "هنا الامتحان في قسمة الماء (54:28)، فينادون صاحبهم فيعقر الناقة ويتحقق الإنذار (54:29–31).",
    "Thamoud : la chamelle et le partage de l’eau",
    "ثمود: الناقة وقسمة الماء",
    32,
@@ -4079,8 +4079,8 @@ self.transitionsLecture = {
    23
   ],
   "33": [
-   "Au milieu de la destruction, le salut de la famille de Lout rappelle que la reconnaissance a aussi des conséquences.",
-   "وفي عاقبة قوم لوط يذكر النص نجاة آل لوط بسحر ونعمة من الله جزاء الشكر.",
+   "Au milieu de la destruction, le salut de la famille de Lout rappelle que la reconnaissance a aussi des conséquences (54:34–35).",
+   "وفي عاقبة قوم لوط يذكر النص نجاة آل لوط بسحر ونعمة من الله جزاء الشكر (54:34–35).",
    "Le peuple de Lout et sa délivrance",
    "قوم لوط والنجاة",
    40,
@@ -4089,8 +4089,8 @@ self.transitionsLecture = {
    33
   ],
   "41": [
-   "Après Pharaon, le rappel s’adresse aux auditeurs eux-mêmes. Leur nombre ne les met pas à l’abri.",
-   "بعد آل فرعون يعود الخطاب للمستمعين: أَكفاركم خير من أولئكم؟ فلا تعصمهم كثرتهم.",
+   "Après Pharaon, le rappel s’adresse aux auditeurs eux-mêmes (54:43). Leur nombre ne les met pas à l’abri (54:44–45).",
+   "بعد آل فرعون يعود الخطاب للمستمعين: أَكفاركم خير من أولئكم (54:43)؟ فلا تعصمهم كثرتهم (54:44–45).",
    "Les gens de Pharaon · vos mécréants",
    "آل فرعون · أكفاركم",
    46,
@@ -4099,8 +4099,8 @@ self.transitionsLecture = {
    41
   ],
   "47": [
-   "La répétition des avertissements aboutit à cette précision. Même les plus petits actes sont inscrits.",
-   "تبلغ التذكرة خاتمتها: كل فعل في الزبر، وكل صغير وكبير مستطر، والمتقون في جنات ونهر.",
+   "La répétition des avertissements aboutit à cette précision (54:49). Même les plus petits actes sont inscrits (54:52–53).",
+   "تبلغ التذكرة خاتمتها: كل فعل في الزبر (54:52)، وكل صغير وكبير مستطر، والمتقون في جنات ونهر (54:53–54).",
    "Toute chose avec mesure",
    "كل شيء بقدر",
    55,
@@ -4111,8 +4111,8 @@ self.transitionsLecture = {
  },
  "55": {
   "1": [
-   "Le refrain adressé aux humains et aux djinns invite à reconnaître la miséricorde dans les dons reçus, la justice et la promesse du retour. La balance relie le ciel à l’étal du marchand. L’ordre établi dans la création appelle chacun à peser honnêtement.",
-   "يدعو اللازمة السورة الإنس والجن إلى الاعتراف بالنعم والعدل ووعد الرجوع إلى الرحمن. يُربط الميزان برفع السماء، ويُؤمر الإنسان بإقامة الوزن بالقسط وعدم الإخسار.",
+   "Le refrain adressé aux humains et aux djinns invite à reconnaître la miséricorde dans les dons reçus, la justice et la promesse du retour (55:13). La balance relie le ciel à l’étal du marchand (55:7–8). L’ordre établi dans la création appelle chacun à peser honnêtement (55:9).",
+   "يدعو اللازمة السورة الإنس والجن إلى الاعتراف بالنعم والعدل ووعد الرجوع إلى الرحمن (55:13). يُربط الميزان برفع السماء (55:7–8)، ويُؤمر الإنسان بإقامة الوزن بالقسط وعدم الإخسار (55:9).",
    "Ar-Raḥmân a enseigné le Coran",
    "الرحمن علم القرآن",
    13,
@@ -4121,8 +4121,8 @@ self.transitionsLecture = {
    1
   ],
   "14": [
-   "Argile et feu rappellent les origines différentes des deux destinataires. Le même refrain les invite à reconnaître les dons qui les entourent.",
-   "يُذكّر خلق الإنسان من صلصال والجان من مارج من نار المخاطبين بأصلهما، ويتكرر السؤال عن النعم.",
+   "Argile et feu rappellent les origines différentes des deux destinataires (55:14–15). Le même refrain les invite à reconnaître les dons qui les entourent (55:16–25).",
+   "يُذكّر خلق الإنسان من صلصال والجان من مارج من نار المخاطبين بأصلهما (55:14–15)، ويتكرر السؤال عن النعم (55:16–25).",
    "L'homme, les djinns, les deux mers",
    "الإنسان والجان والبحران",
    25,
@@ -4131,8 +4131,8 @@ self.transitionsLecture = {
    14
   ],
   "26": [
-   "Même ces merveilles passent. Seul demeure le Seigneur vers qui se tournent les créatures et devant qui elles répondront.",
-   "ويفنى ما على الأرض ويبقى وجه الرب؛ وإليه حاجة الخلق وأمام حكمه الحساب.",
+   "Même ces merveilles passent (55:26). Seul demeure le Seigneur vers qui se tournent les créatures et devant qui elles répondront (55:27–31).",
+   "ويفنى ما على الأرض ويبقى وجه الرب (55:26–27)؛ وإليه حاجة الخلق وأمام حكمه الحساب (55:29–31).",
    "Tout disparaît · l'Enfer des criminels",
    "كل من عليها فان · جهنم المجرمين",
    45,
@@ -4141,8 +4141,8 @@ self.transitionsLecture = {
    26
   ],
   "46": [
-   "La crainte de comparaître change alors de perspective. Elle ouvre sur des jardins où l’eau et les fruits sont à portée de main.",
-   "ويفتح الخوف من مقام الرب أفق الوعد بجنتين فيهما عينان تجريان وألوان من النعم.",
+   "La crainte de comparaître change alors de perspective (55:46). Elle ouvre sur des jardins où l’eau et les fruits sont à portée de main (55:50–54).",
+   "ويفتح الخوف من مقام الرب أفق الوعد بجنتين (55:46) فيهما عينان تجريان وألوان من النعم (55:50–54).",
    "Les deux Jardins",
    "الجنتان",
    61,
@@ -4151,8 +4151,8 @@ self.transitionsLecture = {
    46
   ],
   "62": [
-   "Deux autres jardins prolongent l’invitation. Le refrain qui accompagnait les dons présents revient devant les dons promis.",
-   "ثم تُذكر جنتان أخريان؛ ويعود سؤال الآلاء في النعم الموعودة كما عاد في نعم الحياة، وتُختم السورة باسم الرب المبارك.",
+   "Deux autres jardins prolongent l’invitation (55:62). Le refrain qui accompagnait les dons présents revient devant les dons promis (55:63–77).",
+   "ثم تُذكر جنتان أخريان (55:62)؛ ويعود سؤال الآلاء في النعم الموعودة كما عاد في نعم الحياة (55:63–77)، وتُختم السورة باسم الرب المبارك (55:78).",
    "Deux autres Jardins",
    "ومن دونهما جنتان",
    78,
@@ -4163,8 +4163,8 @@ self.transitionsLecture = {
  },
  "56": {
   "1": [
-   "Les gestes ordinaires de semer, boire et allumer un feu préparent à reconnaître Celui dont dépend aussi notre dernier souffle. L’événement renverse les rangs humains. Les montagnes deviennent poussière et trois groupes apparaissent.",
-   "تمهّد مشاهد الزرع والماء والنار لمعرفة من يملك الحياة والموت والبعث. تقلب الواقعة الموازين، وتبث الجبال، ويصير الناس أزواجًا ثلاثة.",
+   "Les gestes ordinaires de semer, boire et allumer un feu (56:63–73) préparent à reconnaître Celui dont dépend aussi notre dernier souffle (56:83–87). L’événement renverse les rangs humains (56:3). Les montagnes deviennent poussière et trois groupes apparaissent (56:5–10).",
+   "تمهّد مشاهد الزرع والماء والنار (56:63–73) لمعرفة من يملك الحياة والموت والبعث (56:83–87). تقلب الواقعة الموازين (56:3)، وتبث الجبال، ويصير الناس أزواجًا ثلاثة (56:5–10).",
    "L'Événement et les trois groupes",
    "الواقعة والأزواج الثلاثة",
    10,
@@ -4173,8 +4173,8 @@ self.transitionsLecture = {
    1
   ],
   "11": [
-   "Ceux qui prenaient les devants sont désormais les plus proches. Leur parole est débarrassée de toute blessure.",
-   "السابقون هم المقربون، وفي وصف نعيمهم لا لغو ولا تأثيم بل سلام.",
+   "Ceux qui prenaient les devants sont désormais les plus proches (56:10–11). Leur parole est débarrassée de toute blessure (56:25–26).",
+   "السابقون هم المقربون (56:10–11)، وفي وصف نعيمهم لا لغو ولا تأثيم بل سلام (56:25–26).",
    "Les rapprochés",
    "المقربون",
    26,
@@ -4183,8 +4183,8 @@ self.transitionsLecture = {
    11
   ],
   "27": [
-   "Le deuxième groupe reçoit l’ombre et l’eau abondantes, images d’un repos sans menace de manque.",
-   "ويأتي أصحاب اليمين في ظل ممدود وماء مسكوب ونعيم لا ينقطع.",
+   "Le deuxième groupe reçoit l’ombre et l’eau abondantes, images d’un repos sans menace de manque (56:30–33).",
+   "ويأتي أصحاب اليمين في ظل ممدود وماء مسكوب ونعيم لا ينقطع (56:30–33).",
    "Les gens de la droite",
    "أصحاب اليمين",
    40,
@@ -4193,8 +4193,8 @@ self.transitionsLecture = {
    27
   ],
   "41": [
-   "La même attente d’ombre et d’eau tourne au désarroi pour ceux qui niaient le retour. Fumée et eau brûlante ne soulagent rien.",
-   "ويقابل ذلك أصحاب الشمال في سموم وحميم وظل من يحموم؛ إذ كانوا ينكرون البعث.",
+   "La même attente d’ombre et d’eau tourne au désarroi pour ceux qui niaient le retour (56:47). Fumée et eau brûlante ne soulagent rien (56:42–44).",
+   "ويقابل ذلك أصحاب الشمال في سموم وحميم وظل من يحموم (56:42–44)؛ إذ كانوا ينكرون البعث (56:47).",
    "Les gens de la gauche",
    "أصحاب الشمال",
    56,
@@ -4203,8 +4203,8 @@ self.transitionsLecture = {
    41
   ],
   "57": [
-   "Avant le dernier souffle, un simple champ révèle déjà la limite de notre pouvoir. Nous semons sans pouvoir garantir la germination.",
-   "وقبل معاينة الموت يُرى حد قدرتنا في الحقل: نحن نحرث، فهل نحن الزارعون؟ وكذلك الماء والنار.",
+   "Avant le dernier souffle, un simple champ révèle déjà la limite de notre pouvoir. Nous semons sans pouvoir garantir la germination (56:63–64).",
+   "وقبل معاينة الموت يُرى حد قدرتنا في الحقل: نحن نحرث، فهل نحن الزارعون (56:63–64)؟ وكذلك الماء والنار (56:68–72).",
    "Voyez-vous ? semence, labour, eau, feu",
    "أفرأيتم؟ المني والحرث والماء والنار",
    74,
@@ -4213,8 +4213,8 @@ self.transitionsLecture = {
    57
   ],
   "75": [
-   "Le serment par les positions des étoiles souligne la grandeur du Coran. Au chevet du mourant, aucun témoin ne peut faire revenir l’âme.",
-   "يقسم الله بمواقع النجوم على عظمة القرآن، ثم ينتقل إلى المحتضر الذي لا يستطيع من حوله ردّ نفسه.",
+   "Le serment par les positions des étoiles souligne la grandeur du Coran (56:75–77). Au chevet du mourant, aucun témoin ne peut faire revenir l’âme (56:83–87).",
+   "يقسم الله بمواقع النجوم على عظمة القرآن (56:75–77)، ثم ينتقل إلى المحتضر الذي لا يستطيع من حوله ردّ نفسه (56:83–87).",
    "Le serment et le Coran noble",
    "القسم والقرآن الكريم",
    87,
@@ -4223,8 +4223,8 @@ self.transitionsLecture = {
    75
   ],
   "88": [
-   "Les trois groupes du début reparaissent. L’événement cosmique rejoint ainsi l’expérience la plus personnelle, la fin de chaque vie.",
-   "تعود الأقسام الثلاثة عند الخاتمة وتُذكر حال المقربين وأصحاب اليمين والمكذبين؛ فتتصل الواقعة بمصير كل نفس.",
+   "Les trois groupes du début reparaissent (56:88–94). L’événement cosmique rejoint ainsi l’expérience la plus personnelle, la fin de chaque vie.",
+   "تعود الأقسام الثلاثة عند الخاتمة وتُذكر حال المقربين وأصحاب اليمين والمكذبين (56:88–94)؛ فتتصل الواقعة بمصير كل نفس.",
    "Au moment de la mort",
    "عند الموت",
    96,
@@ -4235,8 +4235,8 @@ self.transitionsLecture = {
  },
  "57": {
   "1": [
-   "Ce que nous possédons nous est confié pour un temps et prend sa valeur dans ce que nous en faisons pour la justice. Le Premier et le Dernier connaît même ce qui entre dans la terre. Nos possessions s’inscrivent dans une histoire plus longue que nous.",
-   "ما في أيدينا من مال متاع مؤقت، وتظهر قيمته بالبذل والعمل بالقسط. الأول والآخر يعلم ما يلج في الأرض وما يخرج منها؛ وممتلكات الإنسان داخلة في ملكه الواسع.",
+   "Ce que nous possédons nous est confié pour un temps (57:7, 20) et prend sa valeur dans ce que nous en faisons pour la justice (57:25). Le Premier et le Dernier connaît même ce qui entre dans la terre (57:3–4). Nos possessions s’inscrivent dans une histoire plus longue que nous (57:5).",
+   "ما في أيدينا من مال متاع مؤقت (57:7، 20)، وتظهر قيمته بالبذل والعمل بالقسط (57:25). الأول والآخر يعلم ما يلج في الأرض وما يخرج منها (57:3–4)؛ وممتلكات الإنسان داخلة في ملكه الواسع (57:5).",
    "Le Premier et le Dernier",
    "الأول والآخر",
    6,
@@ -4245,8 +4245,8 @@ self.transitionsLecture = {
    1
   ],
   "7": [
-   "Ce qui nous est parvenu passera à d’autres. Le don est appelé un beau prêt pour rendre sensible la promesse d’une récompense multipliée.",
-   "وما استخلفنا الله فيه ينتقل إلى غيرنا، ويُسمّى الإنفاق قرضًا حسنًا يُضاعفه الله.",
+   "Ce qui nous est parvenu passera à d’autres (57:7, 10). Le don est appelé un beau prêt pour rendre sensible la promesse d’une récompense multipliée (57:11).",
+   "وما استخلفنا الله فيه ينتقل إلى غيرنا (57:7، 10)، ويُسمّى الإنفاق قرضًا حسنًا يُضاعفه الله (57:11).",
    "Croyez et dépensez",
    "آمنوا وأنفقوا",
    11,
@@ -4255,8 +4255,8 @@ self.transitionsLecture = {
    7
   ],
   "12": [
-   "La lumière des croyants rend visible ce qu’ils ont préparé. Derrière le mur, les autres découvrent qu’on ne peut emprunter cette lumière au dernier moment.",
-   "يسعى نور المؤمنين بين أيديهم، ويعلم المنافقون خلف السور أنهم لا يستعيرون هذا النور عند الحساب.",
+   "La lumière des croyants rend visible ce qu’ils ont préparé (57:12). Derrière le mur, les autres découvrent qu’on ne peut emprunter cette lumière au dernier moment (57:13–14).",
+   "يسعى نور المؤمنين بين أيديهم (57:12)، ويعلم المنافقون خلف السور أنهم لا يستعيرون هذا النور عند الحساب (57:13–14).",
    "La lumière des croyants, les hypocrites",
    "نور المؤمنين، والمنافقون",
    15,
@@ -4265,8 +4265,8 @@ self.transitionsLecture = {
    12
   ],
   "16": [
-   "Le cœur peut encore revivre comme un sol arrosé. En revanche, le prestige de ce monde jaunit comme une récolte.",
-   "لا يزال القلب قادرًا على الخشوع كالبلد الذي يحييه المطر؛ وزينة الدنيا تهيج ثم تصفر كالنبات.",
+   "Le cœur peut encore revivre comme un sol arrosé (57:16–17). En revanche, le prestige de ce monde jaunit comme une récolte (57:20).",
+   "لا يزال القلب قادرًا على الخشوع كالبلد الذي يحييه المطر (57:16–17)؛ وزينة الدنيا تهيج ثم تصفر كالنبات (57:20).",
    "La vie présente n'est que jeu",
    "إنما الحياة الدنيا لعب",
    24,
@@ -4275,8 +4275,8 @@ self.transitionsLecture = {
    16
   ],
   "25": [
-   "Le Livre donne des repères, la balance figure l’équité et le fer rappelle les moyens concrets dont les hommes disposent pour agir.",
-   "يذكر النص الكتاب والميزان ليقوم الناس بالقسط، والحديد الذي فيه بأس ومنافع، ثم يذكّر بالإيمان بالله ورسوله.",
+   "Le Livre donne des repères, la balance figure l’équité et le fer rappelle les moyens concrets dont les hommes disposent pour agir (57:25).",
+   "يذكر النص الكتاب والميزان ليقوم الناس بالقسط، والحديد الذي فيه بأس ومنافع (57:25)، ثم يذكّر بالإيمان بالله ورسوله (57:28).",
    "Les messagers, Noé, Abraham, Jésus",
    "الرسل ونوح وإبراهيم وعيسى",
    29,
