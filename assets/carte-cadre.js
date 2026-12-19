@@ -14,7 +14,11 @@
  const css=document.createElement("style");
  css.textContent=".carte-cadre{display:block;width:100%;height:100%;border:0;background:var(--bg)}"+
   "dialog.carte-plein{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:var(--bg)}"+
-  "html:has(dialog.carte-plein[open]){overflow:hidden}";
+  "html:has(dialog.carte-plein[open]){overflow:hidden}"+
+  "dialog.carte-plein,dialog.carte-plein .carte-cadre{overscroll-behavior:none}"+
+  // iOS ignore overflow:hidden au toucher : la page dessous (ex. la longue liste des noms d’Allah) défilait,
+  // iOS annulait alors le geste (touchcancel) et le balayage vers le haut ne changeait plus de carte.
+  "body.carte-plein-fige{position:fixed;left:0;right:0;width:100%;overflow:hidden}";
  document.head.append(css);
  function monter(hote,{items,identifiant=x=>x.s+":"+x.v,cle,fermer,query=""}){
   actif?.detruire();
@@ -52,12 +56,16 @@
  function plein(options){
   const d=document.createElement("dialog");d.className="carte-plein";if(options.libelle)d.setAttribute("aria-label",options.libelle);
   document.body.append(d);
+  // Figer la page dessous pendant la lecture (comme le Tesbih, dont la page ne défile pas), position rendue à la fermeture.
+  const b=document.body,y=scrollY,fige=!b.classList.contains("carte-plein-fige");
+  if(fige){b.style.top=-y+"px";b.classList.add("carte-plein-fige")}
+  const defiger=()=>{if(!fige)return;b.classList.remove("carte-plein-fige");b.style.top="";scrollTo(0,y)};
   const c=monter(d,{...options,fermer:()=>d.close()});
   // Retour arrière du navigateur (ou balayage iOS) pendant la lecture : on referme le lecteur,
   // sinon il resterait ouvert par-dessus la page et bloquerait les touchers.
   const surNavigation=()=>{if(d.open)d.close()};
   addEventListener("popstate",surNavigation);addEventListener("hashchange",surNavigation);
-  d.addEventListener("close",()=>{removeEventListener("popstate",surNavigation);removeEventListener("hashchange",surNavigation);c.detruire();d.remove();options.apres&&options.apres()});
+  d.addEventListener("close",()=>{defiger();removeEventListener("popstate",surNavigation);removeEventListener("hashchange",surNavigation);c.detruire();d.remove();options.apres&&options.apres()});
   d.showModal();
   return c;
  }
