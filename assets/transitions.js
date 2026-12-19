@@ -4575,8 +4575,8 @@ self.transitionsLecture = {
  },
  "67": {
   "1": [
-   "Le ciel, les oiseaux et l’eau sous nos pieds révèlent combien notre sécurité quotidienne dépend de Celui qui éprouve nos actes. Le regard cherche une faille et revient épuisé, sans en trouver. Celui qui nous invite à examiner la création nous demande aussi de veiller à la qualité de nos actes.",
-   "تكشف السماء والطير والماء تحت أقدامنا افتقار أمننا اليومي إلى من يختبر أحسننا عملًا. يدعونا الله الذي خلق الموت والحياة للابتلاء إلى تكرار النظر في السماء؛ فيرجع البصر خاسئًا حسيرًا.",
+   "Le ciel (67:16), les oiseaux (67:19) et l’eau sous nos pieds (67:30) révèlent combien notre sécurité quotidienne dépend de Celui qui éprouve nos actes (67:2). Le regard cherche une faille et revient épuisé, sans en trouver (67:3–4). Celui qui nous invite à examiner la création nous demande aussi de veiller à la qualité de nos actes.",
+   "تكشف السماء (67:16) والطير (67:19) والماء تحت أقدامنا (67:30) افتقار أمننا اليومي إلى من يختبر أحسننا عملًا (67:2). يدعونا الله الذي خلق الموت والحياة للابتلاء إلى تكرار النظر في السماء؛ فيرجع البصر خاسئًا حسيرًا (67:3–4).",
    "La souveraineté et l’épreuve des actes",
    "الملك والابتلاء بالعمل",
    5,
@@ -4585,8 +4585,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "À ce regard attentif s’oppose le regret de ceux qui n’ont voulu ni écouter ni réfléchir.",
-   "ويقابل هذا النظر رجوع أهل السعير إلى الندم لأنهم لم يسمعوا ولم يعقلوا.",
+   "À ce regard attentif s’oppose le regret de ceux qui n’ont voulu ni écouter ni réfléchir (67:10).",
+   "ويقابل هذا النظر رجوع أهل السعير إلى الندم لأنهم لم يسمعوا ولم يعقلوا (67:10).",
    "L'Enfer et l'aveu",
    "جهنم والاعتراف",
    11,
@@ -4595,8 +4595,8 @@ self.transitionsLecture = {
    6
   ],
   "12": [
-   "L’écoute sincère change les choix faits loin des regards. Le Créateur connaît même les intentions cachées.",
-   "تظهر ثمرة السمع في خشية الرحمن بالغيب؛ فالخالق يعلم السر وأخفى.",
+   "L’écoute sincère change les choix faits loin des regards (67:12). Le Créateur connaît même les intentions cachées (67:13–14).",
+   "تظهر ثمرة السمع في خشية الرحمن بالغيب (67:12)؛ فالخالق يعلم السر وأخفى (67:13–14).",
    "Ceux qui redoutent leur Seigneur",
    "الذين يخشون ربهم",
    14,
@@ -4605,8 +4605,8 @@ self.transitionsLecture = {
    12
   ],
   "15": [
-   "Ce même Seigneur soutient les oiseaux quand ils replient leurs ailes et rend la terre praticable. Cette stabilité est un don.",
-   "من جعل الأرض ذلولًا وأمسك الطير في الجو هو الذي نطلب منه الرزق والأمان.",
+   "Ce même Seigneur soutient les oiseaux quand ils replient leurs ailes et rend la terre praticable (67:15, 19). Cette stabilité est un don (67:16–17, 21).",
+   "من جعل الأرض ذلولًا وأمسك الطير في الجو (67:15، 19) هو الذي نطلب منه الرزق والأمان (67:16–17، 21).",
    "La terre, le ciel, les oiseaux",
    "الأرض والسماء والطير",
    22,
@@ -4615,8 +4615,8 @@ self.transitionsLecture = {
    15
   ],
   "23": [
-   "La dernière question ramène à un verre d’eau. Si toute l’eau devenait inaccessible, aucun de nos prétendus protecteurs ne pourrait en garantir le retour.",
-   "وتعيد آخر آية سؤال الملك إلى الماء الذي نشربه: إن أصبح غورًا فمن يأتينا بماء معين؟",
+   "La dernière question ramène à un verre d’eau. Si toute l’eau devenait inaccessible, aucun de nos prétendus protecteurs ne pourrait en garantir le retour (67:30).",
+   "وتعيد آخر آية سؤال الملك إلى الماء الذي نشربه: إن أصبح غورًا فمن يأتينا بماء معين (67:30)؟",
    "Six fois « Dis »",
    "«قل» ست مرات",
    30,
@@ -4627,8 +4627,8 @@ self.transitionsLecture = {
  },
  "68": {
   "1": [
-   "La noblesse du caractère se mesure au traitement des plus faibles, surtout lorsqu’on croit pouvoir agir sans témoin. Le serment par la plume et ce qu’on écrit donne du poids au témoignage sur le caractère du Prophète face aux accusations.",
-   "تظهر حقيقة الخلق في معاملة الضعفاء ولا سيما حين يظن المرء أن لا أحد يراه. يقسم الله بالقلم وما يسطرون، ويشهد للنبي بأنه على خلق عظيم أمام اتهامات المكذبين.",
+   "La noblesse du caractère se mesure au traitement des plus faibles, surtout lorsqu’on croit pouvoir agir sans témoin (68:17–25). Le serment par la plume et ce qu’on écrit donne du poids au témoignage sur le caractère du Prophète face aux accusations (68:1–4).",
+   "تظهر حقيقة الخلق في معاملة الضعفاء ولا سيما حين يظن المرء أن لا أحد يراه (68:17–25). يقسم الله بالقلم وما يسطرون، ويشهد للنبي بأنه على خلق عظيم أمام اتهامات المكذبين (68:1–4).",
    "La plume · une moralité éminente",
    "القلم · خلق عظيم",
    7,
@@ -4637,8 +4637,8 @@ self.transitionsLecture = {
    1
   ],
   "8": [
-   "À ce caractère s’oppose celui qui jure beaucoup mais sème la médisance. Son assurance ne mérite pas la confiance.",
-   "ويقابل هذا الخلق أصحاب كثرة الحلف والهمز والمنع للخير؛ فلا يدل كثرة كلامهم على الصدق.",
+   "À ce caractère s’oppose celui qui jure beaucoup mais sème la médisance (68:10–11). Son assurance ne mérite pas la confiance (68:8–10).",
+   "ويقابل هذا الخلق أصحاب كثرة الحلف والهمز والمنع للخير (68:10–12)؛ فلا يدل كثرة كلامهم على الصدق (68:8–10).",
    "N'obéis pas au grand jureur",
    "لا تطع كل حلاف",
    16,
@@ -4647,8 +4647,8 @@ self.transitionsLecture = {
    8
   ],
   "17": [
-   "Les propriétaires jurent de récolter tôt pour écarter les pauvres. Au matin, le jardin dévasté leur fait reconnaître leur propre injustice.",
-   "يريد أصحاب الجنة صرامها صباحًا دون إطعام مسكين، فإذا هي كالصريم ويعترفون بظلمهم.",
+   "Les propriétaires jurent de récolter tôt pour écarter les pauvres (68:17, 24). Au matin, le jardin dévasté leur fait reconnaître leur propre injustice (68:26–29).",
+   "يريد أصحاب الجنة صرامها صباحًا دون إطعام مسكين (68:17، 24)، فإذا هي كالصريم ويعترفون بظلمهم (68:26–29).",
    "Le jardin perdu et le refus de donner",
    "الجنة وحرمان المساكين",
    33,
@@ -4657,8 +4657,8 @@ self.transitionsLecture = {
    17
   ],
   "34": [
-   "Le jardin perdu dément l’idée qu’être riche garantit un accueil favorable. Aucune promesse ne rend justes et coupables interchangeables.",
-   "يبطل هلاك الجنة توهم أن المال يضمن المآب الحسن؛ أفنجعل المسلمين كالمجرمين؟",
+   "Le jardin perdu dément l’idée qu’être riche garantit un accueil favorable (68:34–35). Aucune promesse ne rend justes et coupables interchangeables (68:35–39).",
+   "يبطل هلاك الجنة توهم أن المال يضمن المآب الحسن (68:34)؛ أفنجعل المسلمين كالمجرمين (68:35)؟",
    "Les pieux · « Comment jugez-vous ? »",
    "المتقون · «ما لكم كيف تحكمون؟»",
    47,
@@ -4667,8 +4667,8 @@ self.transitionsLecture = {
    34
   ],
   "48": [
-   "Devant ces résistances, le Prophète est invité à patienter. L’histoire de Younous rappelle aussi qu’Allah peut relever celui qui L’appelle dans la détresse.",
-   "ويؤمر النبي بالصبر لحكم ربه، ويُذكّر بصاحب الحوت الذي تداركته نعمة ربه.",
+   "Devant ces résistances, le Prophète est invité à patienter (68:48). L’histoire de Younous rappelle aussi qu’Allah peut relever celui qui L’appelle dans la détresse (68:48–50).",
+   "ويؤمر النبي بالصبر لحكم ربه (68:48)، ويُذكّر بصاحب الحوت الذي تداركته نعمة ربه (68:48–50).",
    "Patiente · l'homme du poisson",
    "اصبر · صاحب الحوت",
    52,
@@ -4679,8 +4679,8 @@ self.transitionsLecture = {
  },
  "69": {
   "1": [
-   "Le Jugement qui semblait lointain devient personnel au moment où chacun reçoit le récit de sa propre vie. Le titre répété éveille l’attention. Les peuples qui avaient traité le jugement de mensonge n’ont pu empêcher leur propre chute.",
-   "يتحول أمر الحاقة من مصير الأمم إلى قضية كل فرد حين يؤتى كتابه. يتكرر اسم الحاقة لإيقاظ الانتباه، وتذكر عواقب من كذبوا بالقارعة من الأقوام.",
+   "Le Jugement qui semblait lointain devient personnel au moment où chacun reçoit le récit de sa propre vie (69:19, 25). Le titre répété éveille l’attention (69:1–3). Les peuples qui avaient traité le jugement de mensonge n’ont pu empêcher leur propre chute (69:4–10).",
+   "يتحول أمر الحاقة من مصير الأمم إلى قضية كل فرد حين يؤتى كتابه (69:19، 25). يتكرر اسم الحاقة لإيقاظ الانتباه (69:1–3)، وتذكر عواقب من كذبوا بالقارعة من الأقوام (69:4–10).",
    "L'Inévitable : Thamûd, ʿÂd, Pharaon",
    "الحاقة: ثمود وعاد وفرعون",
    12,
@@ -4689,8 +4689,8 @@ self.transitionsLecture = {
    1
   ],
   "13": [
-   "Les désastres locaux laissent place à un bouleversement qui touche la terre et les montagnes ensemble.",
-   "ثم تتسع الصورة من مصير القرى إلى النفخة التي تُدكّ فيها الأرض والجبال.",
+   "Les désastres locaux laissent place à un bouleversement qui touche la terre et les montagnes ensemble (69:13–14).",
+   "ثم تتسع الصورة من مصير القرى إلى النفخة التي تُدكّ فيها الأرض والجبال (69:13–14).",
    "La Trompe et l'Événement",
    "الصور والواقعة",
    18,
@@ -4699,8 +4699,8 @@ self.transitionsLecture = {
    13
   ],
   "19": [
-   "La scène se resserre sur une personne. Heureuse de s’être préparée, elle invite les autres à lire son livre.",
-   "وتأتي لحظة الفرد الذي يؤتى كتابه بيمينه فيفرح ويدعو غيره إلى قراءته.",
+   "La scène se resserre sur une personne. Heureuse de s’être préparée, elle invite les autres à lire son livre (69:19).",
+   "وتأتي لحظة الفرد الذي يؤتى كتابه بيمينه فيفرح ويدعو غيره إلى قراءته (69:19).",
    "Le livre dans la main droite",
    "الكتاب باليمين",
    24,
@@ -4709,8 +4709,8 @@ self.transitionsLecture = {
    19
   ],
   "25": [
-   "L’autre voudrait n’avoir rien reçu. Son argent et son autorité ne compensent pas son indifférence envers le pauvre.",
-   "ومن يؤتى كتابه بشماله يتمنى ألا يكون أوتيه؛ فلا يغني المال والسلطان عن إيمانه وحق المسكين.",
+   "L’autre voudrait n’avoir rien reçu (69:25). Son argent et son autorité ne compensent pas son indifférence envers le pauvre (69:28–34).",
+   "ومن يؤتى كتابه بشماله يتمنى ألا يكون أوتيه (69:25)؛ فلا يغني المال والسلطان عن إيمانه وحق المسكين (69:28–34).",
    "Le livre dans la main gauche",
    "الكتاب بالشمال",
    37,
@@ -4719,8 +4719,8 @@ self.transitionsLecture = {
    25
   ],
   "38": [
-   "Le serment par le visible et l’invisible garantit le sérieux de cet avertissement. Il vient du Seigneur des mondes.",
-   "يُقسم بما يُبصر الناس وما لا يبصرون على أن القرآن قول رسول كريم وتنزيل من رب العالمين.",
+   "Le serment par le visible et l’invisible garantit le sérieux de cet avertissement (69:38–40). Il vient du Seigneur des mondes (69:43).",
+   "يُقسم بما يُبصر الناس وما لا يبصرون على أن القرآن قول رسول كريم (69:38–40) وتنزيل من رب العالمين (69:43).",
    "Ce n'est pas la parole d'un poète",
    "ما هو بقول شاعر",
    52,
@@ -4731,8 +4731,8 @@ self.transitionsLecture = {
  },
  "70": {
   "1": [
-   "Contre l’impatience qui nous affole dans le manque et nous ferme dans l’abondance, la sourate propose la constance et le partage. Quelqu’un demande la venue du châtiment (70:1). L’ascension des anges rappelle que notre mesure du temps ne détermine pas l’échéance ; le passage appelle à la patience (70:5).",
-   "في مقابل هلع الإنسان عند الشر ومنعه عند الخير، تربي السورة على الصلاة والوفاء والبذل. يسأل سائل بعذاب واقع، ويُذكّر بعروج الملائكة وباختلاف زمنه عن ما يتعجله الناس.",
+   "Contre l’impatience qui nous affole dans le manque et nous ferme dans l’abondance (70:19–21), la sourate propose la constance et le partage (70:22–25). Quelqu’un demande la venue du châtiment (70:1). L’ascension des anges rappelle que notre mesure du temps ne détermine pas l’échéance ; le passage appelle à la patience (70:5).",
+   "في مقابل هلع الإنسان عند الشر ومنعه عند الخير (70:19–21)، تربي السورة على الصلاة والوفاء والبذل (70:22–25). يسأل سائل بعذاب واقع (70:1)، ويُذكّر بعروج الملائكة وباختلاف زمنه عن ما يتعجله الناس (70:4–5).",
    "Les voies d'ascension",
    "ذي المعارج",
    7,
@@ -4741,8 +4741,8 @@ self.transitionsLecture = {
    1
   ],
   "8": [
-   "Le ciel semble fondre et les montagnes perdent la consistance de la roche. Même les liens familiaux ne garantissent plus de protection.",
-   "يوم تكون السماء كالمهل والجبال كالعهن، يتمنى الإنسان لو افتدى بأقرب أهله ولا يجد مخرجًا.",
+   "Le ciel semble fondre et les montagnes perdent la consistance de la roche (70:8–9). Même les liens familiaux ne garantissent plus de protection (70:10–14).",
+   "يوم تكون السماء كالمهل والجبال كالعهن (70:8–9)، يتمنى الإنسان لو افتدى بأقرب أهله ولا يجد مخرجًا (70:10–14).",
    "Le jour où le ciel sera comme du métal fondu",
    "يوم تكون السماء كالمهل",
    18,
@@ -4751,8 +4751,8 @@ self.transitionsLecture = {
    8
   ],
   "19": [
-   "Comment sortir de la panique ? La prière régulière, les droits accordés au pauvre et les engagements tenus transforment les habitudes.",
-   "ويستثنى من الهلع المصلون الدائمون على صلاتهم، الذين في أموالهم حق معلوم ويحفظون عهودهم.",
+   "Comment sortir de la panique ? La prière régulière, les droits accordés au pauvre et les engagements tenus transforment les habitudes (70:22–35).",
+   "ويستثنى من الهلع المصلون الدائمون على صلاتهم، الذين في أموالهم حق معلوم ويحفظون عهودهم (70:22–35).",
    "L'homme instable, sauf ceux qui prient",
    "الإنسان الهلوع، إلا المصلين",
    35,
@@ -4761,8 +4761,8 @@ self.transitionsLecture = {
    19
   ],
   "36": [
-   "Se presser autour du Messager ne suffit donc pas. À la sortie des tombes, chacun retrouvera ce qu’il a préparé.",
-   "فالإهطاع حول النبي لا يغني عن العمل، والختام يصور الخروج من الأجداث أذلاء في اليوم الموعود.",
+   "Se presser autour du Messager ne suffit donc pas (70:36–38). À la sortie des tombes, chacun retrouvera ce qu’il a préparé (70:43–44).",
+   "فالإهطاع حول النبي لا يغني عن العمل (70:36–38)، والختام يصور الخروج من الأجداث أذلاء في اليوم الموعود (70:43–44).",
    "Qu'ont donc ceux qui ont mécru ?",
    "فمال الذين كفروا؟",
    44,
@@ -4773,8 +4773,8 @@ self.transitionsLecture = {
  },
  "71": {
   "1": [
-   "Nouh varie les moments, les mots et la manière d’appeler son peuple sans pouvoir choisir la réponse à sa place. Nouh avertit avant le châtiment. Le temps qui reste permet encore de demander pardon.",
-   "ينوّع نوح أوقات الدعوة وأساليبها، ولا يملك أن يختار استجابة قومه عنهم. يُنذر نوح قومه قبل مجيء العذاب، وما زال وقت الاستغفار والتوبة متاحًا.",
+   "Nouh varie les moments, les mots et la manière d’appeler son peuple sans pouvoir choisir la réponse à sa place (71:5–9). Nouh avertit avant le châtiment (71:1). Le temps qui reste permet encore de demander pardon (71:3–4).",
+   "ينوّع نوح أوقات الدعوة وأساليبها، ولا يملك أن يختار استجابة قومه عنهم (71:5–9). يُنذر نوح قومه قبل مجيء العذاب (71:1)، وما زال وقت الاستغفار والتوبة متاحًا (71:3–4).",
    "Noé envoyé à son peuple",
    "نوح مرسلا إلى قومه",
    4,
@@ -4783,8 +4783,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "Aux doigts dans les oreilles et aux vêtements rabattus pour ne pas entendre, il répond par de nouvelles approches, de l’entretien discret à l’appel public.",
-   "في مقابل من جعلوا أصابعهم في آذانهم واستغشوا ثيابهم، نوّع نوح دعوته بين الجهر والإسرار والليل والنهار.",
+   "Aux doigts dans les oreilles et aux vêtements rabattus pour ne pas entendre (71:7), il répond par de nouvelles approches, de l’entretien discret à l’appel public (71:8–9).",
+   "في مقابل من جعلوا أصابعهم في آذانهم واستغشوا ثيابهم (71:7)، نوّع نوح دعوته بين الجهر والإسرار والليل والنهار (71:5، 8–9).",
    "Noé raconte son appel",
    "نوح يحكي دعوته",
    20,
@@ -4793,8 +4793,8 @@ self.transitionsLecture = {
    5
   ],
   "21": [
-   "L’influence des chefs et des idoles explique cet enfermement. Après avoir exposé ses efforts, Nouh remet leur sort à Allah et demande pardon pour les croyants.",
-   "يذكر نوح أثر اتباع الزعماء والتشبث بالأصنام، وبعد بيان جهده يفوّض الحكم إلى ربه ويستغفر للمؤمنين.",
+   "L’influence des chefs et des idoles explique cet enfermement (71:21–23). Après avoir exposé ses efforts, Nouh remet leur sort à Allah et demande pardon pour les croyants (71:26–28).",
+   "يذكر نوح أثر اتباع الزعماء والتشبث بالأصنام (71:21–23)، وبعد بيان جهده يفوّض الحكم إلى ربه ويستغفر للمؤمنين (71:26–28).",
    "Les idoles et la prière de Noé",
    "الأصنام ودعاء نوح",
    28,
@@ -4805,8 +4805,8 @@ self.transitionsLecture = {
  },
  "72": {
   "1": [
-   "En écoutant le Coran, des djinns apprennent à distinguer la direction venue d’Allah des prétentions à connaître l’invisible. Ces auditeurs inattendus révisent les propos qu’ils acceptaient autrefois. Ils reconnaissent aussi que tous les djinns ne font pas les mêmes choix.",
-   "يتعلم نفر من الجن بسماع القرآن الفرق بين الهدى من الله ودعاوى العلم بالغيب. يراجع المستمعون من الجن ما كانوا يصدقونه من قبل، ويقرّون بأن منهم الصالحين ومنهم دون ذلك.",
+   "En écoutant le Coran, des djinns apprennent à distinguer la direction venue d’Allah des prétentions à connaître l’invisible (72:8–10). Ces auditeurs inattendus révisent les propos qu’ils acceptaient autrefois (72:4–7). Ils reconnaissent aussi que tous les djinns ne font pas les mêmes choix (72:11, 14).",
+   "يتعلم نفر من الجن بسماع القرآن الفرق بين الهدى من الله ودعاوى العلم بالغيب (72:8–10). يراجع المستمعون من الجن ما كانوا يصدقونه من قبل (72:4–7)، ويقرّون بأن منهم الصالحين ومنهم دون ذلك (72:11، 14).",
    "Les djinns ont écouté le Coran",
    "استمع نفر من الجن",
    15,
@@ -4815,8 +4815,8 @@ self.transitionsLecture = {
    1
   ],
   "16": [
-   "L’eau abondante elle-même peut devenir une épreuve. L’essentiel reste de savoir qui l’on invoque quand on entre dans un lieu de prière.",
-   "وقد يكون الماء الغدق فتنة؛ ويبقى الأهم إفراد الله بالدعاء في المساجد.",
+   "L’eau abondante elle-même peut devenir une épreuve (72:16–17). L’essentiel reste de savoir qui l’on invoque quand on entre dans un lieu de prière (72:18).",
+   "وقد يكون الماء الغدق فتنة (72:16–17)؛ ويبقى الأهم إفراد الله بالدعاء في المساجد (72:18).",
    "La voie droite · les mosquées",
    "الطريقة · المساجد",
    19,
@@ -4825,8 +4825,8 @@ self.transitionsLecture = {
    16
   ],
   "20": [
-   "Le Messager répond en son propre nom. Il invoque Allah seul et ne connaît pas de lui-même la date de ce qui est annoncé.",
-   "يقول الرسول إنه يدعو ربه ولا يشرك به أحدًا، ولا يدري من نفسه أبعيد ما يوعدون أم قريب.",
+   "Le Messager répond en son propre nom. Il invoque Allah seul (72:20) et ne connaît pas de lui-même la date de ce qui est annoncé (72:25).",
+   "يقول الرسول إنه يدعو ربه ولا يشرك به أحدًا (72:20)، ولا يدري من نفسه أبعيد ما يوعدون أم قريب (72:25).",
    "Dis : « Je n'invoque que mon Seigneur »",
    "قل: «إنما أدعو ربي»",
    28,
@@ -4837,8 +4837,8 @@ self.transitionsLecture = {
  },
  "73": {
   "1": [
-   "La récitation patiente de la nuit prépare à supporter les paroles difficiles du jour, selon les forces de chacun. Quand les occupations se taisent, la voix et l’attention peuvent mieux se rejoindre. Cette préparation soutient une lourde mission.",
-   "تهيئ تلاوة الليل المطمئنة لتحمل القول الثقيل وإعراض النهار، وفق وسع كل إنسان. في هدوء الليل تكون الناشئة أشد وطئًا وأقوم قيلًا، ويمهّد القيام لتلقي القول الثقيل.",
+   "La récitation patiente de la nuit prépare à supporter les paroles difficiles du jour (73:5, 10), selon les forces de chacun (73:20). Quand les occupations se taisent, la voix et l’attention peuvent mieux se rejoindre (73:6). Cette préparation soutient une lourde mission.",
+   "تهيئ تلاوة الليل المطمئنة لتحمل القول الثقيل وإعراض النهار (73:5، 10)، وفق وسع كل إنسان (73:20). في هدوء الليل تكون الناشئة أشد وطئًا وأقوم قيلًا (73:6)، ويمهّد القيام لتلقي القول الثقيل.",
    "Lève-toi la nuit et récite",
    "قم الليل ورتل",
    9,
@@ -4847,8 +4847,8 @@ self.transitionsLecture = {
    1
   ],
   "10": [
-   "La première épreuve de cette préparation est d’entendre le démenti sans répondre avec brutalité. Le sort de Pharaon rappelle que le jugement appartient à Allah.",
-   "تظهر ثمرة هذا الاستعداد في الصبر على ما يقول المكذبون وهجرهم هجرًا جميلًا، ويذكّر مصير فرعون بأن الحكم لله.",
+   "La première épreuve de cette préparation est d’entendre le démenti sans répondre avec brutalité (73:10). Le sort de Pharaon rappelle que le jugement appartient à Allah (73:15–16).",
+   "تظهر ثمرة هذا الاستعداد في الصبر على ما يقول المكذبون وهجرهم هجرًا جميلًا (73:10)، ويذكّر مصير فرعون بأن الحكم لله (73:15–16).",
    "Endure · le messager envoyé à Pharaon",
    "اصبر · الرسول المرسل إلى فرعون",
    19,
@@ -4857,8 +4857,8 @@ self.transitionsLecture = {
    10
   ],
   "20": [
-   "Le dernier verset tient compte de la maladie et des voyages. L’allègement permet de garder le lien avec le Coran malgré des capacités différentes.",
-   "يراعي الختام أحوال المرضى والمسافرين ومن يقاتلون في سبيل الله، بالتيسير في القراءة والقيام بما تيسّر.",
+   "Le dernier verset tient compte de la maladie et des voyages (73:20). L’allègement permet de garder le lien avec le Coran malgré des capacités différentes.",
+   "يراعي الختام أحوال المرضى والمسافرين ومن يقاتلون في سبيل الله، بالتيسير في القراءة والقيام بما تيسّر (73:20).",
    "Une veille nocturne allégée",
    "التخفيف في قيام الليل",
    20,
