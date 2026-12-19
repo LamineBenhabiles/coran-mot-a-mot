@@ -270,3 +270,11 @@ html[data-langue=ar] #atlas-fil .fo-lire-ic svg{margin:0 2px 0 0}
 #atlas-fil #atlas-fil-view .fo-gcorps>.fo-groupe-tete{min-height:36px;margin:0;padding:6px 12px;border-radius:0;background:none!important}
 #fatiha-page .fo-parts .fo-gbar{background:color-mix(in srgb,var(--pc) 10%,transparent)!important}
 :is(#fil-standalone,#fatiha-page) .fo-gcorps>.fo-pq{margin:0;padding:0 12px}
+
+/* Parcours éditoriaux allégés : mêmes règles pour les deux vues. */
+#atlas-fil :is(.fo-groupe,.fo-parts .fo-groupe){background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--line);margin-top:12px}
+#atlas-fil #atlas-fil-view .fo-groupe-tete,#fatiha-page .fo-parts .fo-groupe-tete{background:none!important;border-radius:0;position:relative;padding-right:32px}
+#atlas-fil .fo-ensemble{position:absolute;right:8px;bottom:8px;gap:0}#atlas-fil .fo-ensemble span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#atlas-fil .fo-membres{border:0;border-radius:0}#atlas-fil .fo-membres .fil-step{border-bottom:1px solid var(--line);box-shadow:none;background:none;border-radius:0}
+#fatiha-page .fo-role{display:inline-flex;vertical-align:middle;margin:0 3px;opacity:1}#fatiha-page .fo-role:before{width:7px;height:7px}#fatiha-page .fo-role-d:before{background:none;border:1px solid currentColor}#fatiha-page .fo-legende{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11px;color:var(--mut);margin:8px 0}#fatiha-page .fo-legende>span{display:inline-flex;align-items:center;gap:3px}
+#fatiha-page details.fo-pont{font-size:11px;margin:0 44px 6px 8px;padding:0;background:none;border:0}#fatiha-page .fo-pont summary{display:inline-flex;align-items:center;gap:5px;cursor:pointer;min-height:30px;color:var(--mut);list-style:none}#fatiha-page .fo-pont summary::-webkit-details-marker{display:none}#fatiha-page .fo-pont>div{padding:4px 0 8px}#fatiha-page .fo-pont a{padding:4px 8px}

@@ -343,3 +343,7 @@ Les subdivisions textuelles historiques sont rétablies : deux expressions pour 
 
 ### Architecture combinée — parcours thématique et rôles
 Le parcours thématique historique (étapes bilingues et ordre de lecture) redevient la structure principale des sept familles, avec deux expressions au verset 5 et trois au verset 7. Les rôles pilier, développement et charnière sont des métadonnées discrètes par sourate, non des groupes de lecture. Les liens secondaires et leurs références sont conservés. Cette règle prévaut sur les regroupements fonctionnels antérieurs.
+
+
+### Présentation éditoriale allégée
+Les 43 étapes thématiques restent visibles. Rôles par symboles et légende unique, connexions dépliables, lecture groupée par icône, séparateurs fins communs à Al-Fâtiha et au Fil d’or global. La Basmala est introduite par le lien entre révélation et miséricorde (41:2, 55:1–2) ; An-Naml est explicitée par 27:6, 27:30 et 27:92.
