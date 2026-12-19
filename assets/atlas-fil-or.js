@@ -66,6 +66,20 @@ function ligneSourate(s,j){
  const chev=create("span","›","fo-chev");chev.setAttribute("aria-hidden","true");
  a.append(pt,noms,chev);return a;
 }
+// « Pourquoi ici ? » : la phrase de liaison existante, sur une ligne, dépliable (texte complet, arabe, versets visés).
+function pourquoi(fr,aa,s){
+ const w=create("div",null,"fo-pq"),b=create("button",null,"fo-pq-btn");b.type="button";b.setAttribute("aria-expanded","false");
+ const txt=create("span",t(fr,aa),"fo-pq-txt");txt.lang=t("fr","ar");txt.dir=t("ltr","rtl");
+ const ic=create("span","▾","fo-pq-ic");ic.setAttribute("aria-hidden","true");b.append(txt,ic);
+ const plus=create("div",null,"fo-pq-plus");plus.hidden=true;
+ if(both&&aa){const a=create("p",aa,"fo-pq-ar");a.lang="ar";a.dir="rtl";plus.append(a)}
+ if(s&&!(s.a===1&&s.b===meta.get(s.n).versets)){
+  const r=s.a===s.b?String(s.a):s.a+"–"+s.b,l=button(null,()=>read(items(s),name(s.n)+" "+r,l),"fo-pq-lire");
+  l.innerHTML=BOOK;l.append(create("span",(s.a===s.b?t("Lire le verset ","قراءة الآية "):t("Lire les versets ","قراءة الآيات "))+r));plus.append(l);
+ }
+ b.onclick=()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));w.classList.toggle("ouvert",o);plus.hidden=!o};
+ w.append(b,plus);return w;
+}
 function detailAutonome(g,i,related){
  const list=create("ol",null,"fil-steps fo-fil");let membres=null;
  g.steps.forEach((s,j)=>{
@@ -76,9 +90,9 @@ function detailAutonome(g,i,related){
    titres(head,rel.fr,rel.ar);
    const act=create("small",null,"fo-ensemble");act.innerHTML=BOOK;act.append(create("span",t("Lire ensemble · ","قراءة معًا · ")+rel.refs.length+t(" sourates"," سور")));head.append(act);
    head.setAttribute("aria-label",t("Lire ensemble : ","قراءة المجموعة: ")+rel.fr+" · "+rel.ar);
-   membres=create("ol",null,"fo-membres");groupe.append(head,membres);list.append(groupe);
+   membres=create("ol",null,"fo-membres");groupe.append(head);if(rel.why)groupe.append(pourquoi(rel.why[0],rel.why[1]));groupe.append(membres);list.append(groupe);
   }
-  const e=create("li",null,"fil-step");e.append(ligneSourate(s,j));
+  const e=create("li",null,"fil-step");e.append(ligneSourate(s,j));if(s.fr||s.ar)e.append(pourquoi(s.fr,s.ar,s));
   if(rel&&membres){membres.append(e);if(rel.refs[rel.refs.length-1].n===s.n)membres=null;}
   else list.append(e);
  });
