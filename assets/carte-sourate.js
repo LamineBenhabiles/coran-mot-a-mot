@@ -39,4 +39,16 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
     return `<a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
   };
+  // Cellules de sourate hors de l’accueil : même carte, étoile favorite partagée (clé sourates-fav).
+  const favoris=()=>{try{return (JSON.parse(localStorage.getItem("sourates-fav"))||[]).map(Number)}catch(e){return[]}};
+  self.celluleSourate=n=>{
+    const d=(self.SOURATES||[]).find(s=>s.n===n);
+    return carteSourate(n,d,{favori:favoris().includes(n)}).replace(' aria-expanded="false"',"");
+  };
+  self.basculerFavoriSourate=el=>{
+    const n=Number(el.dataset.fs);let L=favoris();const on=!L.includes(n);
+    L=on?[...L,n]:L.filter(x=>x!==n);
+    try{localStorage.setItem("sourates-fav",JSON.stringify(L))}catch(_){}
+    document.querySelectorAll('[data-fs="'+n+'"]').forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});
+  };
 })();

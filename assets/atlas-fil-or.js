@@ -57,7 +57,7 @@ function showFamily(i,focus=true){
  family=i;setUrl(i+1);view.replaceChildren();
  const back=button(t("‹ Tous les parcours","‹ جميع المسارات"),()=>{catalog();view.querySelectorAll(".fil-row")[i]?.focus()},"fil-back");
  view.append(back);
- bilingual(view,g.fr,g.ar,"h2");bilingual(view,g.desc[0],g.desc[1]);
+ const entete=create("div",null,"fil-entete");bilingual(entete,g.fr,g.ar,"h2");bilingual(entete,g.desc[0],g.desc[1]);view.append(entete);
  const start=button(t("Lire le parcours intégral","قراءة المسار كاملًا"),()=>read(g.steps.flatMap(all),t(g.fr,g.ar),start),"outil fil-start");
  view.append(start);
  const related=together(g);
@@ -69,12 +69,25 @@ function showFamily(i,focus=true){
   const refs=prev?[prev,s]:[s];
   const reference=button(t("Lire le passage : ","قراءة المقطع: ")+refs.map(ref).join(" · "),()=>read(refs.flatMap(items),refs.map(ref).join(" · "),reference),"fil-ref");
   reference.dir=ar?"rtl":"ltr";transition.append(reference);e.append(transition);
-  const card=create("div",null,"surface fil-sourate");
-  const title=create("h3",null,"fil-title");
-  title.append(create("span",String(j+1)+" / "+g.steps.length,"mut"),create("strong",name(s.n)));
-  if(both){const a=create("span",meta.get(s.n).ar,"fil-ar");a.lang="ar";a.dir="rtl";title.append(a);}
-  card.append(title);
-  const axis=self.axeTransitions[s.n];bilingual(card,axis[0],axis[1]);
+  const card=create("div",null,"fil-sourate");
+  card.append(create("p",t("Étape ","المرحلة ")+(j+1)+" / "+g.steps.length,"fil-etape"));
+  if(self.celluleSourate){
+   const ul=create("ul",null,"cellules");ul.innerHTML="<li>"+celluleSourate(s.n)+"</li>";
+   const cell=ul.querySelector("a.s");
+   if(cell)cell.addEventListener("click",ev=>{
+    const st=ev.target.closest("[data-fs]");
+    ev.preventDefault();
+    if(st){basculerFavoriSourate(st);return}
+    read(all(s),name(s.n),cell);
+   });
+   card.append(ul);
+  }else{
+   const title=create("h3",null,"fil-title");
+   title.append(create("strong",name(s.n)));
+   if(both){const a=create("span",meta.get(s.n).ar,"fil-ar");a.lang="ar";a.dir="rtl";title.append(a);}
+   card.append(title);
+  }
+  const axis=self.axeTransitions[s.n];bilingual(card,axis[0],axis[1],"p","fil-axe");
   const rel=related.get(s.n);
   if(rel){
    const peers=rel.refs.filter(r=>r.n!==s.n).map(r=>name(r.n)).join(" · ");
@@ -82,9 +95,17 @@ function showFamily(i,focus=true){
    marker.setAttribute("aria-label",marker.textContent+t(" — lire le groupe"," — قراءة المجموعة"));
    card.append(marker);
   }
-  const lire=button(t("Lire la sourate","قراءة السورة"),()=>read(all(s),name(s.n),lire),"outil");
-  card.append(lire);e.append(card);list.append(e);
+  if(!self.celluleSourate){const lire=button(t("Lire la sourate","قراءة السورة"),()=>read(all(s),name(s.n),lire),"outil");card.append(lire);}
+  e.append(card);list.append(e);
  });view.append(list);
+ const suite=create("nav",null,"fil-suite");suite.setAttribute("aria-label",t("Passer d’un parcours à l’autre","التنقل بين المسارات"));
+ [[i-1,"prec"],[i+1,"suiv"]].forEach(([k,cls])=>{
+  const h=self.filOrGlobal[k];if(!h)return;
+  const b=button(null,()=>showFamily(k),"fil-voisin "+cls);
+  b.append(create("small",cls==="prec"?(ar?"› ":"‹ ")+t("Parcours précédent","المسار السابق"):t("Parcours suivant","المسار التالي")+(ar?" ‹":" ›")),create("span",t(h.fr,h.ar)));
+  suite.append(b);
+ });
+ view.append(suite);
  if(focus){back.focus({preventScroll:true});nav.scrollIntoView({block:"start",behavior:"instant"});}
 }
 async function show(n=0){

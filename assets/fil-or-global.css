@@ -34,3 +34,24 @@
 #atlas-fil .fil-together-marker{background:none;border:0;border-inline-start:2px solid var(--or,var(--red));padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:start;width:100%;min-height:44px;color:var(--red);font-size:13px;overflow-wrap:anywhere;margin:8px 0}
 #atlas-fil .fil-together-marker::after{content:"›";margin-inline-start:auto;font-size:18px;flex:none}
 html[data-langue=ar] #atlas-fil .fil-together-marker::after{content:"‹"}
+
+/* Navigation repensée (2026-12-19) : cellules de sourate communes, retour en pastille, parcours voisins. */
+#atlas-fil .fil-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;margin:2px 0 12px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--red);text-decoration:none;font-size:14px}
+#atlas-fil .fil-sourate{margin:0;padding:0;border:0;background:none}
+#atlas-fil .fil-etape{margin:0 2px 6px;color:var(--mut);font-size:12.5px;letter-spacing:.02em}
+#atlas-fil .fil-sourate .cellules{margin:0 0 6px}
+#atlas-fil .fil-axe{margin:6px 4px 0;color:var(--mut);font-size:14px;line-height:1.55}
+#atlas-fil .fil-axe.fil-ar{font:17px/1.6 Amiri,serif}
+#atlas-fil .fil-step{margin:0 0 22px}
+#atlas-fil .fil-suite{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+#atlas-fil .fil-voisin{display:grid;align-content:center;gap:2px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:start;min-width:0}
+#atlas-fil .fil-voisin small{color:var(--red);font-size:12.5px}
+#atlas-fil .fil-voisin span{font-weight:600;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+#atlas-fil .fil-voisin.suiv{grid-column:2;text-align:end}
+#atlas-fil .fil-notice .arx{display:block;margin:4px 0 0}
+#atlas-fil .fil-entete{margin:0 0 12px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--or,var(--red)) 45%,var(--line));border-radius:var(--ui-radius,18px);background:linear-gradient(160deg,color-mix(in srgb,var(--or,var(--red)) 14%,var(--card)),var(--card))}
+#atlas-fil .fil-entete h2{margin:0;font-size:20px}
+#atlas-fil .fil-entete h2.fil-ar{margin:2px 0 0;font:22px/1.4 Amiri,serif;color:var(--red);text-align:start}
+#atlas-fil .fil-entete p{margin:6px 0 0;color:var(--mut);font-size:14px}
+#atlas-fil .fil-entete p.fil-ar{margin:2px 0 0;font:17px/1.5 Amiri,serif;text-align:start}
+html[data-langue=ar] #atlas-fil .fil-entete h2{font:24px/1.4 Amiri,serif}
