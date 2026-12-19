@@ -1,6 +1,6 @@
 // Permet au site de marcher sans internet une fois ouvert une première fois.
 // Changer ce numéro à chaque mise à jour du site.
-const VERSION = "2026-12-19-fil-standalone2";
+const VERSION = "2026-12-19-fil-clean3";
 importScripts("sourates.js?v=" + VERSION);
 const CACHE = "mot-a-mot-" + VERSION;
 const FILES = [

@@ -74,3 +74,10 @@ html[data-langue=ar] #atlas-fil .fil-points{padding:0 32px 12px 14px}
 html[data-langue=ar] #atlas-fil .fil-point{font:17px/1.7 Amiri,serif}
 #atlas-fil .fil-steps .fil-step{margin:0 0 6px}
 #atlas-fil .fil-steps .fil-together-marker{margin:4px 0 8px}
+
+/* Titres et lecture intégrale sans encadré, dans toutes les vues du fil. */
+#atlas-fil #atlas-fil-view .fil-entete{background:none;border:0;border-radius:0;box-shadow:none;padding:8px 0;margin:0 0 4px}
+#atlas-fil #atlas-fil-view .fil-back{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+#atlas-fil #atlas-fil-view .fil-read-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 12px;padding:4px 0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--red);font-size:13px;font-weight:400}
+#atlas-fil .fil-read-label{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px}
+#atlas-fil .fil-read-label [lang=ar]{font:17px/1.4 Amiri,serif}

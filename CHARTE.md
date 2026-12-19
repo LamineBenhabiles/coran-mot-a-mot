@@ -308,3 +308,5 @@ Le catalogue du Fil d’or global reprend le style léger Al-Fâtiha : entrées 
 Fil d’or global : page autonome fil-or.html accessible depuis l’accueil, détails en listes légères bilingues comme Al-Fâtiha. Conserver les transitions dans un volet replié, les groupes de lecture et l’ordre des parcours.
 
 Fil d’or autonome : titres bilingues alignés, listes de sourates prioritaires, groupes contigus indiqués par un intertitre discret cliquable pour lire ensemble, transitions et lecture intégrale en fin de liste. La page autonome est incluse dans le cache hors ligne.
+
+Fil d’or : titres sans encadré, suppression du volet « Ce que disent les versets » dans toutes les vues ; lecture intégrale sous le titre via une action textuelle bilingue avec icône de livre, sans carte. Données des transitions conservées.
