@@ -339,3 +339,7 @@ Les 113 sourates hors Al-Fâtiha conservent leur famille principale et sont ordo
 
 ### Correction — subdivisions des versets 5 et 7
 Les subdivisions textuelles historiques sont rétablies : deux expressions pour le verset 5 et trois pour le verset 7. Dans chaque expression, les sourates gardent leur rôle (pilier, développement, charnière), leur appartenance et leurs liens secondaires. Les groupes vides ne sont pas affichés. Cette règle remplace la suppression des sous-parties indiquée précédemment.
+
+
+### Architecture combinée — parcours thématique et rôles
+Le parcours thématique historique (étapes bilingues et ordre de lecture) redevient la structure principale des sept familles, avec deux expressions au verset 5 et trois au verset 7. Les rôles pilier, développement et charnière sont des métadonnées discrètes par sourate, non des groupes de lecture. Les liens secondaires et leurs références sont conservés. Cette règle prévaut sur les regroupements fonctionnels antérieurs.
