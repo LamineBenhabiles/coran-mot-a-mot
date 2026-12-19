@@ -48,7 +48,11 @@
   const d=document.createElement("dialog");d.className="carte-plein";if(options.libelle)d.setAttribute("aria-label",options.libelle);
   document.body.append(d);
   const c=monter(d,{...options,fermer:()=>d.close()});
-  d.addEventListener("close",()=>{c.detruire();d.remove();options.apres&&options.apres()});
+  // Retour arrière du navigateur (ou balayage iOS) pendant la lecture : on referme le lecteur,
+  // sinon il resterait ouvert par-dessus la page et bloquerait les touchers.
+  const surNavigation=()=>{if(d.open)d.close()};
+  addEventListener("popstate",surNavigation);addEventListener("hashchange",surNavigation);
+  d.addEventListener("close",()=>{removeEventListener("popstate",surNavigation);removeEventListener("hashchange",surNavigation);c.detruire();d.remove();options.apres&&options.apres()});
   d.showModal();
   return c;
  }
