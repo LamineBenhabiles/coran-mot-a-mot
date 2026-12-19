@@ -192,3 +192,26 @@ html[data-fil-vue=parcours] :is(#fil-standalone,#fatiha-page)>a:is(.retour-unive
 #fatiha-page .fo-ptr{font-style:italic;font-size:15px;color:var(--ink)}
 #fatiha-page .fo-pnb{color:var(--mut);font-size:12px}
 html[data-langue=ar] #fatiha-page .fo-ptr{display:none}
+
+/* « Pourquoi ici ? » : phrase de liaison sur une ligne, dépliable */
+#fil-standalone .fo-fil>.fil-step>.fo-pq{margin-left:44px}
+#fil-standalone .fo-pq{margin:-6px 0 6px;padding-right:8px}
+#atlas-fil #atlas-fil-view .fo-pq-btn{display:flex;align-items:flex-start;gap:6px;width:100%;min-height:30px;margin:0;padding:2px 0 6px;border:0;background:none;color:var(--mut);font:italic 13.5px/1.45 Literata,Georgia,serif;text-align:start;cursor:pointer;touch-action:manipulation}
+#fil-standalone .fo-pq-txt{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#fil-standalone .fo-pq-txt[lang=ar]{font:16px/1.6 Amiri,serif;font-style:normal}
+#fil-standalone .fo-pq.ouvert .fo-pq-txt{-webkit-line-clamp:unset;display:block;color:var(--ink)}
+#fil-standalone .fo-pq-ic{flex:none;color:var(--or,#c9a24a);font-style:normal;transition:transform .2s}
+#fil-standalone .fo-pq.ouvert .fo-pq-ic{transform:rotate(180deg)}
+#fil-standalone .fo-pq-plus{display:grid;gap:6px;padding:0 0 8px}
+#fil-standalone .fo-pq-ar{margin:0;font:17px/1.6 Amiri,serif;color:var(--ink);text-align:right}
+#atlas-fil #atlas-fil-view .fo-pq-lire{display:inline-flex;align-items:center;gap:6px;justify-self:start;min-height:36px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:none;color:var(--red);font-size:13px;cursor:pointer}
+#fil-standalone .fo-pq-lire svg{width:15px;height:15px}
+/* Groupe « Lire ensemble » : un cadre qui englobe seulement ses sourates */
+#fil-standalone .fo-groupe{margin:10px 0 16px 44px;border-radius:10px;background:color-mix(in srgb,var(--or,#c9a24a) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--or,#c9a24a) 30%,transparent)}
+#fil-standalone .fo-groupe>.fo-pq{margin:0;padding:0 10px;background:color-mix(in srgb,var(--or,#c9a24a) 10%,transparent)}
+#fil-standalone .fo-membres{border-left:0;padding-bottom:4px}
+/* Chevron : marge fixe à droite, détaché de l’arabe */
+:is(#fil-standalone,#fatiha-page) .fo-sourate{grid-template-columns:32px minmax(0,1fr) 22px;padding-right:6px;column-gap:14px}
+:is(#fil-standalone,#fatiha-page) .fo-sourate>.fo-chev{justify-self:center;align-self:center}
+#fil-standalone .fo-pq-plus[hidden]{display:none}
+#fil-standalone .fo-membres .fo-pq{padding-left:8px}
