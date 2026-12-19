@@ -347,3 +347,7 @@ Le parcours thématique historique (étapes bilingues et ordre de lecture) redev
 
 ### Présentation éditoriale allégée
 Les 43 étapes thématiques restent visibles. Rôles par symboles et légende unique, connexions dépliables, lecture groupée par icône, séparateurs fins communs à Al-Fâtiha et au Fil d’or global. La Basmala est introduite par le lien entre révélation et miséricorde (41:2, 55:1–2) ; An-Naml est explicitée par 27:6, 27:30 et 27:92.
+
+
+### Export Spotify personnel
+Outil autonome `spotify.html`, réservé à l’usage personnel du propriétaire (Spotify Web API Personal), accessible par lien direct et retour vers Lire → Al-Fâtiha ; il ne figure pas dans le catalogue public. Interface de travail en français, sans menu concurrent. Les sept familles sont lues directement dans le HTML de `fatiha.html` ; Al-Fâtiha est ajoutée en ouverture du parcours intégral uniquement. Album complet de Saad Al Ghamidi proposé par défaut ; aperçu et confirmation explicite avant la création de playlists privées, contrôle des URI dans l’ordre après écriture. OAuth PKCE, aucun Client Secret, jeton en mémoire, retour OAuth exclu du cache du service worker. L’outil ne modifie ni le corpus, ni les données de lecture, ni les favoris ; il requiert Internet et les permissions Spotify. Tests : syntaxe, 114 sourates distinctes, flux simulé avec pagination, huit playlists privées et vérification de l’ordre ; authentification réelle, disponibilité du catalogue et rendu iOS à valider sur le compte du propriétaire.
