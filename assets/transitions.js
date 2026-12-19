@@ -3383,8 +3383,8 @@ self.transitionsLecture = {
  },
  "41": {
   "1": [
-   "Fermer ses oreilles au rappel ne fait pas taire les signes présents dans le monde et jusque dans notre propre corps. Certains parlent d’un voile entre eux et le Messager. L’image décrit leur refus de laisser le message les atteindre.",
-   "من أعرض عن سماع الذكر لا يستطيع محو آيات الله في الآفاق ولا في نفسه. يقول المعرضون إن في آذانهم وقرًا وبينهم وبين الرسول حجاب، فيصفون امتناعهم عن السماع.",
+   "Fermer ses oreilles au rappel ne fait pas taire les signes présents dans le monde et jusque dans notre propre corps (41:53). Certains parlent d’un voile entre eux et le Messager (41:5). L’image décrit leur refus de laisser le message les atteindre (41:4–5).",
+   "من أعرض عن سماع الذكر لا يستطيع محو آيات الله في الآفاق ولا في نفسه (41:53). يقول المعرضون إن في آذانهم وقرًا وبينهم وبين الرسول حجاب (41:5)، فيصفون امتناعهم عن السماع (41:4–5).",
    "Un Livre aux versets détaillés",
    "كتاب فصلت آياته",
    8,
@@ -3393,8 +3393,8 @@ self.transitionsLecture = {
    2
   ],
   "9": [
-   "Ce qu’ils refusent d’entendre, ils peuvent pourtant le voir dans la terre qui les nourrit.",
-   "ويُذكّرون بما يشاهدونه في الأرض وأقواتها، مما يدل على قدرة خالقها.",
+   "Ce qu’ils refusent d’entendre, ils peuvent pourtant le voir dans la terre qui les nourrit (41:10).",
+   "ويُذكّرون بما يشاهدونه في الأرض وأقواتها (41:10)، مما يدل على قدرة خالقها.",
    "La création de la terre et des cieux",
    "خلق الأرض والسماوات",
    12,
@@ -3403,8 +3403,8 @@ self.transitionsLecture = {
    9
   ],
   "13": [
-   "Les ‘Ad se croyaient les plus forts. Ils oubliaient que Celui qui leur avait donné cette force les dépassait.",
-   "ظن عاد أنهم أشد قوة؛ فيرد عليهم السؤال أَوَلم يروا أن الله الذي خلقهم أشد منهم قوة؟",
+   "Les ‘Ad se croyaient les plus forts. Ils oubliaient que Celui qui leur avait donné cette force les dépassait (41:15).",
+   "ظن عاد أنهم أشد قوة؛ فيرد عليهم السؤال أَوَلم يروا أن الله الذي خلقهم أشد منهم قوة (41:15)؟",
    "ʿÂd et Thamûd",
    "عاد وثمود",
    18,
@@ -3413,8 +3413,8 @@ self.transitionsLecture = {
    13
   ],
   "19": [
-   "Les oreilles fermées au début deviennent témoins. Même le corps que chacun croyait maîtriser révèle sa conduite.",
-   "وتشهد في الحساب الأسماع والأبصار والجلود على أصحابها؛ فما كان وسيلة الإعراض يصير شاهدًا.",
+   "Les oreilles fermées au début deviennent témoins (41:20). Même le corps que chacun croyait maîtriser révèle sa conduite (41:21–22).",
+   "وتشهد في الحساب الأسماع والأبصار والجلود على أصحابها (41:20)؛ فما كان وسيلة الإعراض يصير شاهدًا (41:21–22).",
    "Les oreilles, les yeux et les peaux témoignent",
    "شهادة السمع والأبصار والجلود",
    29,
@@ -3423,8 +3423,8 @@ self.transitionsLecture = {
    19
   ],
   "30": [
-   "À ceux qui ont tenu bon, les anges annoncent la paix. Répondre au mal par le bien peut déjà transformer une inimitié.",
-   "ويُبشّر من استقاموا بنزول الملائكة ألا يخافوا ولا يحزنوا؛ ودفع السيئة بالحسنة قد يحوّل العداوة إلى ولاية.",
+   "À ceux qui ont tenu bon, les anges annoncent la paix (41:30). Répondre au mal par le bien peut déjà transformer une inimitié (41:34).",
+   "ويُبشّر من استقاموا بنزول الملائكة ألا يخافوا ولا يحزنوا (41:30)؛ ودفع السيئة بالحسنة قد يحوّل العداوة إلى ولاية (41:34).",
    "Ceux qui disent « Notre Seigneur est Allah »",
    "الذين قالوا «ربنا الله»",
    36,
@@ -3433,8 +3433,8 @@ self.transitionsLecture = {
    30
   ],
   "37": [
-   "Choisir le bien demande de reconnaître la source de ce qui impressionne. Le soleil se couche, son Créateur demeure.",
-   "ومن آيات الله الليل والنهار والشمس والقمر؛ فلا يكون السجود لها بل لخالقها.",
+   "Choisir le bien demande de reconnaître la source de ce qui impressionne. Le soleil se couche, son Créateur demeure (41:37).",
+   "ومن آيات الله الليل والنهار والشمس والقمر؛ فلا يكون السجود لها بل لخالقها (41:37).",
    "La nuit, le jour, le soleil, la lune · le Coran",
    "الليل والنهار والشمس والقمر · القرآن",
    44,
@@ -3443,8 +3443,8 @@ self.transitionsLecture = {
    37
   ],
   "45": [
-   "Les signes extérieurs rejoignent finalement ceux qui sont en nous. Observer son propre comportement dans l’épreuve en fait partie.",
-   "وتنتهي السورة بوعد إراءة الآيات في الآفاق والأنفس حتى يتبين الحق، مع الإحاطة الإلهية بكل شيء.",
+   "Les signes extérieurs rejoignent finalement ceux qui sont en nous (41:53). Observer son propre comportement dans l’épreuve en fait partie (41:49–51).",
+   "وتنتهي السورة بوعد إراءة الآيات في الآفاق والأنفس حتى يتبين الحق (41:53)، مع الإحاطة الإلهية بكل شيء (41:54).",
    "Moïse · Nous leur montrerons Nos signes",
    "موسى · سنريهم آياتنا",
    54,
@@ -3455,8 +3455,8 @@ self.transitionsLecture = {
  },
  "42": {
   "1": [
-   "Le même Seigneur révèle une voie commune aux prophètes et apprend aux croyants à régler leurs différends sans se déchirer. La diversité des destinataires ne change pas la source du message. Rien ne ressemble à Celui qui le révèle.",
-   "مصدر الوحي واحد عبر الرسل، وتظهر الاستجابة له في الشورى والعدل والعفو بدل التفرق. اختلاف المخاطبين لا يغير مصدر الوحي؛ ليس كمثل الله شيء.",
+   "Le même Seigneur révèle une voie commune aux prophètes (42:13) et apprend aux croyants à régler leurs différends sans se déchirer (42:38–40). La diversité des destinataires ne change pas la source du message (42:3, 7). Rien ne ressemble à Celui qui le révèle (42:11).",
+   "مصدر الوحي واحد عبر الرسل (42:13)، وتظهر الاستجابة له في الشورى والعدل والعفو بدل التفرق (42:38–40). اختلاف المخاطبين لا يغير مصدر الوحي (42:3، 7)؛ ليس كمثل الله شيء (42:11).",
    "Ḥâ Mîm ʿAyn Sîn Qâf · Rien ne Lui ressemble",
    "حم عسق · ليس كمثله شيء",
    12,
@@ -3465,8 +3465,8 @@ self.transitionsLecture = {
    3
   ],
   "13": [
-   "De Nouh à Issa, le commandement d’établir la religion rend plus grave la division par rivalité.",
-   "من نوح إلى عيسى وُصّي الرسل بإقامة الدين وعدم التفرق فيه، فيُنكَر التفرق بغيًا.",
+   "De Nouh à Issa, le commandement d’établir la religion rend plus grave la division par rivalité (42:13–14).",
+   "من نوح إلى عيسى وُصّي الرسل بإقامة الدين وعدم التفرق فيه، فيُنكَر التفرق بغيًا (42:13–14).",
    "La même religion pour Noé, Abraham, Moïse, Jésus",
    "الدين الواحد لنوح وإبراهيم وموسى وعيسى",
    19,
@@ -3475,8 +3475,8 @@ self.transitionsLecture = {
    14
   ],
   "20": [
-   "Choisir sa récolte, c’est orienter ses efforts vers un gain immédiat ou durable. Même les immenses navires dépendent du vent.",
-   "ويُضرب مثل الحرث لما يُراد من عمل الإنسان في الدنيا أو الآخرة، وتذكّر السفن بأن الأسباب في قدرة الله.",
+   "Choisir sa récolte, c’est orienter ses efforts vers un gain immédiat ou durable (42:20). Même les immenses navires dépendent du vent (42:32–33).",
+   "ويُضرب مثل الحرث لما يُراد من عمل الإنسان في الدنيا أو الآخرة (42:20)، وتذكّر السفن بأن الأسباب في قدرة الله (42:32–33).",
    "La récolte recherchée, la grâce et les signes",
    "حرث الدنيا والآخرة وفضل الله وآياته",
    35,
@@ -3485,8 +3485,8 @@ self.transitionsLecture = {
    20
   ],
   "36": [
-   "Cette dépendance invite à écouter les autres. Face à une injustice, se défendre est permis et le pardon qui répare est valorisé.",
-   "تظهر الاستجابة في إقامة الصلاة والشورى والإنفاق، ويُذكر حق الانتصار من الظلم وفضل العفو والإصلاح.",
+   "Cette dépendance invite à écouter les autres (42:38). Face à une injustice, se défendre est permis et le pardon qui répare est valorisé (42:39–43).",
+   "تظهر الاستجابة في إقامة الصلاة والشورى والإنفاق (42:38)، ويُذكر حق الانتصار من الظلم وفضل العفو والإصلاح (42:39–43).",
    "Les qualités des croyants",
    "صفات المؤمنين",
    43,
@@ -3495,8 +3495,8 @@ self.transitionsLecture = {
    36
   ],
   "44": [
-   "Décider ensemble reste possible maintenant. Au retour, personne ne pourra annuler la décision d’Allah.",
-   "يبقى إمكان الرجوع والعمل الآن؛ أما يوم يردّه الله فلا مردّ له.",
+   "Décider ensemble reste possible maintenant. Au retour, personne ne pourra annuler la décision d’Allah (42:47).",
+   "يبقى إمكان الرجوع والعمل الآن؛ أما يوم يردّه الله فلا مردّ له (42:47).",
    "Répondez à l'appel de votre Seigneur",
    "استجيبوا لربكم",
    50,
@@ -3505,8 +3505,8 @@ self.transitionsLecture = {
    44
   ],
   "51": [
-   "La fin revient à la révélation. Inspiration, parole derrière un voile et envoyé sont trois manières de recevoir une direction d’Allah.",
-   "وتعود الخاتمة إلى الوحي وطرقه: وحي أو كلام من وراء حجاب أو رسول بإذن الله؛ فالكتاب نور يهدى به.",
+   "La fin revient à la révélation. Inspiration, parole derrière un voile et envoyé sont trois manières de recevoir une direction d’Allah (42:51).",
+   "وتعود الخاتمة إلى الوحي وطرقه: وحي أو كلام من وراء حجاب أو رسول بإذن الله (42:51)؛ فالكتاب نور يهدى به (42:52).",
    "Comment Allah parle à un humain",
    "كيف يكلم الله البشر",
    53,
@@ -3517,8 +3517,8 @@ self.transitionsLecture = {
  },
  "43": {
   "1": [
-   "L’éclat de l’or peut fausser notre jugement sur un messager, un chef et même un ami. Le serment par le Livre clair invite à comprendre. Monter sur un animal rappelle déjà qu’un jour nous retournerons vers Allah.",
-   "قد يحجب بريق الزخرف الحق عند الحكم على الرسول والسلطان والصديق. يقسم الله بالكتاب المبين لتُعقل معانيه؛ وركوب الأنعام والسفن يذكّر بالرجوع إلى الرب.",
+   "L’éclat de l’or peut fausser notre jugement sur un messager, un chef et même un ami (43:31–35, 51–53, 67). Le serment par le Livre clair invite à comprendre (43:2–3). Monter sur un animal rappelle déjà qu’un jour nous retournerons vers Allah (43:12–14).",
+   "قد يحجب بريق الزخرف الحق عند الحكم على الرسول والسلطان والصديق (43:31–35، 51–53، 67). يقسم الله بالكتاب المبين لتُعقل معانيه (43:2–3)؛ وركوب الأنعام والسفن يذكّر بالرجوع إلى الرب (43:12–14).",
    "Le Livre explicite · les montures",
    "الكتاب المبين · الأنعام المركوبة",
    14,
@@ -3527,8 +3527,8 @@ self.transitionsLecture = {
    2
   ],
   "15": [
-   "Ce rappel demande de penser par soi-même. Une coutume ancienne ne prouve pas qu’elle soit vraie.",
-   "ولا يكفي قدمُ العادة لإثبات صحتها، حين يحتج المقلدون بما وجدوا عليه آباءهم.",
+   "Ce rappel demande de penser par soi-même. Une coutume ancienne ne prouve pas qu’elle soit vraie (43:22–24).",
+   "ولا يكفي قدمُ العادة لإثبات صحتها، حين يحتج المقلدون بما وجدوا عليه آباءهم (43:22–24).",
    "Les anges ne sont pas Ses filles · nos ancêtres",
    "ليست الملائكة بناته · آباؤنا",
    25,
@@ -3537,8 +3537,8 @@ self.transitionsLecture = {
    15
   ],
   "26": [
-   "Ibrahim rompt avec l’héritage de son père. Même un toit en argent ne confère aucune valeur spirituelle à son propriétaire.",
-   "يتبرّأ إبراهيم من عبادة قومه إلا الذي فطره؛ وتبيّن السورة أن سقف الفضة لا يثبت لصاحبه قيمة عند الله.",
+   "Ibrahim rompt avec l’héritage de son père (43:26–27). Même un toit en argent ne confère aucune valeur spirituelle à son propriétaire (43:33–35).",
+   "يتبرّأ إبراهيم من عبادة قومه إلا الذي فطره (43:26–27)؛ وتبيّن السورة أن سقف الفضة لا يثبت لصاحبه قيمة عند الله (43:33–35).",
    "Abraham · les ornements de la vie",
    "إبراهيم · زخرف الحياة",
    45,
@@ -3547,8 +3547,8 @@ self.transitionsLecture = {
    26
   ],
   "46": [
-   "Pharaon commet précisément cette erreur. Il oppose son royaume et ses fleuves à Moussa pour discréditer le message.",
-   "ويقع فرعون في هذا الخطأ حين يحتج بملك مصر والأنهار التي تجري من تحته على ضعف موسى في زعمه.",
+   "Pharaon commet précisément cette erreur. Il oppose son royaume et ses fleuves à Moussa pour discréditer le message (43:51–53).",
+   "ويقع فرعون في هذا الخطأ حين يحتج بملك مصر والأنهار التي تجري من تحته على ضعف موسى في زعمه (43:51–53).",
    "Moïse et Pharaon",
    "موسى وفرعون",
    56,
@@ -3557,8 +3557,8 @@ self.transitionsLecture = {
    46
   ],
   "57": [
-   "Issa aussi est jugé à travers de fausses comparaisons. Il invite à adorer Celui qui est son Seigneur et le nôtre.",
-   "وفي شأن عيسى يُذكر الجدل بالمثل، ويقول عيسى إن الله ربه وربهم فاعبدوه.",
+   "Issa aussi est jugé à travers de fausses comparaisons (43:57–58). Il invite à adorer Celui qui est son Seigneur et le nôtre (43:64).",
+   "وفي شأن عيسى يُذكر الجدل بالمثل (43:57–58)، ويقول عيسى إن الله ربه وربهم فاعبدوه (43:64).",
    "Jésus, fils de Marie",
    "عيسى ابن مريم",
    66,
@@ -3568,7 +3568,7 @@ self.transitionsLecture = {
   ],
   "67": [
    "Au moment du Jugement, les amis deviennent ennemis les uns des autres, à l’exception des pieux (43:67). Ce contraste révèle la fragilité des liens fondés sur ce qui détourne de la vérité.",
-   "وحين تتبين الحقيقة يصير الأخلاء يومئذ بعضهم لبعض عدوًّا إلا المتقين.",
+   "وحين تتبين الحقيقة يصير الأخلاء يومئذ بعضهم لبعض عدوًّا إلا المتقين (43:67).",
    "Les amis ce jour-là · Ô Mâlik",
    "الأخلاء يومئذ · يا مالك",
    80,
@@ -3577,8 +3577,8 @@ self.transitionsLecture = {
    67
   ],
   "81": [
-   "La fin revient au Seigneur des cieux. Ceux qui Le reconnaissent comme Créateur sont appelés à tirer les conséquences de leur réponse.",
-   "يعود الختام إلى تنزيه رب السماوات والأرض، ويُلزم إقرارهم بخلقه أن ينظروا في استجابتهم له.",
+   "La fin revient au Seigneur des cieux (43:82). Ceux qui Le reconnaissent comme Créateur sont appelés à tirer les conséquences de leur réponse (43:87).",
+   "يعود الختام إلى تنزيه رب السماوات والأرض (43:82)، ويُلزم إقرارهم بخلقه أن ينظروا في استجابتهم له (43:87).",
    "Gloire au Seigneur des cieux",
    "سبحان رب السماوات",
    89,
