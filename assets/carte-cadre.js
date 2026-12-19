@@ -28,7 +28,12 @@
    if(cle)sauver("position-"+cle,identifiant(x));
    const w=vue.contentWindow;
    if(vueS===x.s&&w&&w.CADRE&&typeof w.go==="function"){w.CADRE.v=x.v;w.go(x.v-1,undefined,recul?99:0);w.CADRE.bornes&&w.CADRE.bornes()}
-   else{vueS=x.s;vue.src=page(x.s)+"?cadre=1&v="+x.v+query+(recul?"&fin=1":"")+(x.s===1?"#lire":"")}
+   else{
+    vueS=x.s;const url=page(x.s)+"?cadre=1&v="+x.v+query+(recul?"&fin=1":"")+(x.s===1?"#lire":"");
+    // Changer de sourate sans ajouter d’entrée à l’historique : le retour arrière quitte le lecteur.
+    try{if(w&&w.location&&w.location.href!=="about:blank"){w.location.replace(url);return}}catch{}
+    vue.src=url;
+   }
   }
   const moi=actif={
    fermer,
