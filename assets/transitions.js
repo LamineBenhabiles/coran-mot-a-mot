@@ -5193,8 +5193,8 @@ self.transitionsLecture = {
  },
  "81": {
   "1": [
-   "Le bouleversement du monde dévoile les actes cachés et donne toute son urgence au message transmis fidèlement. Au milieu des astres bouleversés, la question adressée à la fillette enterrée vivante révèle son innocence et met en cause ses meurtriers.",
-   "يكشف انقلاب الكون الأعمال الخفية ويُبرز ضرورة الاستجابة للذكر المبلّغ بأمانة. وسط تكوير الشمس وانتثار النجوم يأتي سؤال الموؤودة بأي ذنب قتلت؛ وعندئذ تعلم نفس ما أحضرت.",
+   "Le bouleversement du monde dévoile les actes cachés (81:10, 14) et donne toute son urgence au message transmis fidèlement (81:19–21). Au milieu des astres bouleversés, la question adressée à la fillette enterrée vivante révèle son innocence et met en cause ses meurtriers (81:8–9).",
+   "يكشف انقلاب الكون الأعمال الخفية (81:10، 14) ويُبرز ضرورة الاستجابة للذكر المبلّغ بأمانة (81:19–21). وسط تكوير الشمس وانتثار النجوم يأتي سؤال الموؤودة بأي ذنب قتلت (81:8–9)؛ وعندئذ تعلم نفس ما أحضرت (81:14).",
    "Quand le soleil sera obscurci…",
    "إذا الشمس كورت…",
    14,
@@ -5203,8 +5203,8 @@ self.transitionsLecture = {
    1
   ],
   "15": [
-   "Les serments par les astres, la nuit et l’aube qui respire soulignent la fiabilité de la transmission. Comme le jour qui se lève, le message rend la route visible.",
-   "ويؤكد القسم بالخنس والليل والصبح صدق البلاغ وقوة الرسول الكريم وأمانته، ويُسأل الناس فأين تذهبون؟",
+   "Les serments par les astres, la nuit et l’aube qui respire soulignent la fiabilité de la transmission (81:15–21). Comme le jour qui se lève, le message rend la route visible (81:26–28).",
+   "ويؤكد القسم بالخنس والليل والصبح صدق البلاغ وقوة الرسول الكريم وأمانته (81:15–21)، ويُسأل الناس فأين تذهبون (81:26)؟",
    "Les serments et la parole du noble messager",
    "الأقسام وقول الرسول الكريم",
    29,
@@ -5215,8 +5215,8 @@ self.transitionsLecture = {
  },
  "82": {
   "1": [
-   "Le Créateur qui nous a façonnés avec soin nous invite à ne pas prendre Sa générosité pour une absence de jugement. Le ciel s’ouvre et les tombes se retournent. Ce qui était enfoui ressort, y compris les conséquences laissées derrière soi.",
-   "من خلق الإنسان فسواه يدعوه ألا يغتر بكرمه وينسى يوم الدين. ينفطر السماء وتنتثر الكواكب وتبعثر القبور؛ فتعلم النفس ما قدمت وأخرت.",
+   "Le Créateur qui nous a façonnés avec soin (82:7) nous invite à ne pas prendre Sa générosité pour une absence de jugement (82:6, 9). Le ciel s’ouvre et les tombes se retournent (82:1–4). Ce qui était enfoui ressort, y compris les conséquences laissées derrière soi (82:5).",
+   "من خلق الإنسان فسواه (82:7) يدعوه ألا يغتر بكرمه وينسى يوم الدين (82:6، 9). ينفطر السماء وتنتثر الكواكب وتبعثر القبور (82:1–4)؛ فتعلم النفس ما قدمت وأخرت (82:5).",
    "Quand le ciel se rompra…",
    "إذا السماء انفطرت…",
    5,
@@ -5225,8 +5225,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Le regard revient du ciel au corps harmonieusement formé. La générosité du Créateur n’empêche pas les témoins de consigner nos choix.",
-   "ويرجع النظر من السماء إلى الإنسان الذي خلقه ربه فسواه وعدله، مع وجود حفظة يكتبون أعماله.",
+   "Le regard revient du ciel au corps harmonieusement formé (82:7–8). La générosité du Créateur n’empêche pas les témoins de consigner nos choix (82:10–12).",
+   "ويرجع النظر من السماء إلى الإنسان الذي خلقه ربه فسواه وعدله (82:7–8)، مع وجود حفظة يكتبون أعماله (82:10–12).",
    "Ô homme, qu'est-ce qui t'a trompé ?",
    "يا أيها الإنسان ما غرك؟",
    12,
@@ -5235,8 +5235,8 @@ self.transitionsLecture = {
    6
   ],
   "13": [
-   "Les registres conduisent à des issues différentes. Même la personne la plus proche ne pourra décider du sort d’une autre.",
-   "وتؤول الأعمال إلى نعيم الأبرار وجحيم الفجار، يوم لا تملك نفس لنفس شيئًا والأمر لله.",
+   "Les registres conduisent à des issues différentes (82:13–14). Même la personne la plus proche ne pourra décider du sort d’une autre (82:19).",
+   "وتؤول الأعمال إلى نعيم الأبرار وجحيم الفجار (82:13–14)، يوم لا تملك نفس لنفس شيئًا والأمر لله (82:19).",
    "Les bons, les libertins, le jour de la Rétribution",
    "الأبرار والفجار ويوم الدين",
    19,
@@ -5247,8 +5247,8 @@ self.transitionsLecture = {
  },
  "83": {
   "1": [
-   "Le commerçant qui veut tout recevoir et donne moins oublie qu’il devra lui aussi rendre des comptes. Le même homme change de mesure selon son intérêt. La question du réveil après la mort révèle pourquoi ce détail compte.",
-   "من يستوفي حقه وينقص حق غيره يغفل عن يوم سيحاسب فيه على الميزان نفسه. يختلف ميزان المطفف حين يأخذ أو يعطي؛ فيُسأل أَلَا يظن أنه مبعوث ليوم عظيم؟",
+   "Le commerçant qui veut tout recevoir et donne moins oublie qu’il devra lui aussi rendre des comptes (83:4–6). Le même homme change de mesure selon son intérêt (83:2–3). La question du réveil après la mort révèle pourquoi ce détail compte (83:4–5).",
+   "من يستوفي حقه وينقص حق غيره يغفل عن يوم سيحاسب فيه على الميزان نفسه (83:4–6). يختلف ميزان المطفف حين يأخذ أو يعطي (83:2–3)؛ فيُسأل أَلَا يظن أنه مبعوث ليوم عظيم (83:4–5)؟",
    "Malheur aux fraudeurs",
    "ويل للمطففين",
    6,
@@ -5257,8 +5257,8 @@ self.transitionsLecture = {
    1
   ],
   "7": [
-   "La rouille ne couvre pas le métal en un instant. À force de répéter une faute, le cœur peine à reconnaître le vrai.",
-   "ويبين ران القلوب بسبب ما كانوا يكسبون كيف يحجب تكرار الذنب عن إدراك الحق.",
+   "La rouille ne couvre pas le métal en un instant. À force de répéter une faute, le cœur peine à reconnaître le vrai (83:14).",
+   "ويبين ران القلوب بسبب ما كانوا يكسبون كيف يحجب تكرار الذنب عن إدراك الحق (83:14).",
    "Le livre des libertins (Sijjîn)",
    "كتاب الفجار (سجين)",
    17,
@@ -5267,8 +5267,8 @@ self.transitionsLecture = {
    7
   ],
   "18": [
-   "Au registre des actes injustes répond celui des justes. Leurs visages expriment déjà le bonheur de l’accueil reçu.",
-   "ويقابل كتاب الفجار كتاب الأبرار في عليين، ويظهر النعيم في وجوههم.",
+   "Au registre des actes injustes répond celui des justes (83:18–21). Leurs visages expriment déjà le bonheur de l’accueil reçu (83:24).",
+   "ويقابل كتاب الفجار كتاب الأبرار في عليين (83:18–21)، ويظهر النعيم في وجوههم (83:24).",
    "Le livre des bons (ʿIlliyyûn)",
    "كتاب الأبرار (عليون)",
    28,
@@ -5277,8 +5277,8 @@ self.transitionsLecture = {
    18
   ],
   "29": [
-   "Le renversement final rappelle la balance du début. Ceux qui se croyaient en position de juger les croyants découvrent leur propre résultat.",
-   "وينقلب استهزاء المجرمين بالذين آمنوا؛ ويختم النص بسؤال هل ثُوّب الكفار ما كانوا يفعلون؟",
+   "Le renversement final rappelle la balance du début (83:1–3). Ceux qui se croyaient en position de juger les croyants découvrent leur propre résultat (83:34–36).",
+   "وينقلب استهزاء المجرمين بالذين آمنوا (83:29–34)؛ ويختم النص بسؤال هل ثُوّب الكفار ما كانوا يفعلون (83:36)؟",
    "Ceux qui riaient des croyants",
    "الذين كانوا يضحكون من المؤمنين",
    36,
@@ -5289,8 +5289,8 @@ self.transitionsLecture = {
  },
  "84": {
   "1": [
-   "Chaque effort nous rapproche d’une rencontre avec Allah, même quand nous pensons avancer sans destination. Ciel et terre répondent à leur Seigneur. L’homme suit lui aussi une trajectoire dont il ne choisit pas le terme.",
-   "الإنسان في كدحه يسير إلى لقاء ربه وإن ظن أن لا رجوع. تأذن السماء والأرض لربهما، ويُذكّر الإنسان بأنه كادح إلى ربه كدحًا فملاقيه.",
+   "Chaque effort nous rapproche d’une rencontre avec Allah (84:6), même quand nous pensons avancer sans destination (84:14). Ciel et terre répondent à leur Seigneur (84:1–5). L’homme suit lui aussi une trajectoire dont il ne choisit pas le terme (84:6).",
+   "الإنسان في كدحه يسير إلى لقاء ربه (84:6) وإن ظن أن لا رجوع (84:14). تأذن السماء والأرض لربهما (84:1–5)، ويُذكّر الإنسان بأنه كادح إلى ربه كدحًا فملاقيه (84:6).",
    "Quand le ciel se déchirera…",
    "إذا السماء انشقت…",
    5,
@@ -5299,8 +5299,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Recevoir le registre derrière le dos rend visible l’échec de celui qui pensait ne jamais revenir. L’autre rejoint les siens dans la joie.",
-   "يعود من أُوتي كتابه بيمينه إلى أهله مسرورًا، ويهلك من أُوتيه وراء ظهره وكان يظن أنه لن يحور.",
+   "Recevoir le registre derrière le dos rend visible l’échec de celui qui pensait ne jamais revenir (84:10–14). L’autre rejoint les siens dans la joie (84:7–9).",
+   "يعود من أُوتي كتابه بيمينه إلى أهله مسرورًا (84:7–9)، ويهلك من أُوتيه وراء ظهره وكان يظن أنه لن يحور (84:10–14).",
    "Le livre dans la main droite, le livre derrière le dos",
    "الكتاب باليمين والكتاب وراء الظهر",
    15,
@@ -5309,8 +5309,8 @@ self.transitionsLecture = {
    6
   ],
   "16": [
-   "Crépuscule, nuit et pleine lune sont pris à témoin du passage d’un état à l’autre. Refuser de se prosterner ne suspend pas cette progression.",
-   "يُقسم بالشفق والليل والقمر على تغير الأحوال طبَقًا عن طبق؛ فالإعراض عن السجود لا يوقف المسير.",
+   "Crépuscule, nuit et pleine lune sont pris à témoin du passage d’un état à l’autre (84:16–19). Refuser de se prosterner ne suspend pas cette progression (84:20–21).",
+   "يُقسم بالشفق والليل والقمر على تغير الأحوال طبَقًا عن طبق (84:16–19)؛ فالإعراض عن السجود لا يوقف المسير (84:20–21).",
    "Les serments et le refus de croire",
    "الأقسام وعدم الإيمان",
    25,
@@ -5321,8 +5321,8 @@ self.transitionsLecture = {
  },
  "85": {
   "1": [
-   "Les persécuteurs qui regardent les croyants souffrir oublient qu’ils sont eux-mêmes vus par Allah. Le serment par le témoin et ce dont il témoigne éclaire la scène. Les persécuteurs sont assis devant les fosses mais Allah voit aussi ce qu’ils font.",
-   "من يشاهد اضطهاد المؤمنين ينسى أن الله على كل شيء شهيد. يهيئ القسم بالشاهد والمشهود لمشهد أصحاب الأخدود القاعدين على النار، والله شاهد على فعلهم.",
+   "Les persécuteurs qui regardent les croyants souffrir oublient qu’ils sont eux-mêmes vus par Allah (85:9). Le serment par le témoin et ce dont il témoigne éclaire la scène (85:3). Les persécuteurs sont assis devant les fosses mais Allah voit aussi ce qu’ils font (85:6–7, 9).",
+   "من يشاهد اضطهاد المؤمنين ينسى أن الله على كل شيء شهيد (85:9). يهيئ القسم بالشاهد والمشهود (85:3) لمشهد أصحاب الأخدود القاعدين على النار، والله شاهد على فعلهم (85:6–7، 9).",
    "Les gens de la fosse et la persécution des croyants",
    "أصحاب الأخدود وفتنة المؤمنين",
    11,
@@ -5331,8 +5331,8 @@ self.transitionsLecture = {
    1
   ],
   "12": [
-   "Celui qui peut recommencer la création peut rendre justice aux victimes. La porte du repentir est encore mentionnée pour les coupables.",
-   "القادر على البدء والإعادة قادر على الجزاء، ويذكر النص وعيد الذين فتنوا المؤمنين ثم لم يتوبوا.",
+   "Celui qui peut recommencer la création (85:13) peut rendre justice aux victimes. La porte du repentir est encore mentionnée pour les coupables (85:10).",
+   "القادر على البدء والإعادة (85:13) قادر على الجزاء، ويذكر النص وعيد الذين فتنوا المؤمنين ثم لم يتوبوا (85:10).",
    "Les noms et l'action d'Allah",
    "أسماء الله وفعله",
    16,
@@ -5341,8 +5341,8 @@ self.transitionsLecture = {
    12
   ],
   "17": [
-   "Pharaon et les Thamoud rappellent les limites de la puissance. Le Coran demeure préservé malgré ceux qui le démentent.",
-   "يذكّر جنود فرعون وثمود بحدود سلطان المكذبين؛ ويبقى القرآن في لوح محفوظ.",
+   "Pharaon et les Thamoud rappellent les limites de la puissance (85:17–18). Le Coran demeure préservé malgré ceux qui le démentent (85:19–22).",
+   "يذكّر جنود فرعون وثمود بحدود سلطان المكذبين (85:17–18)؛ ويبقى القرآن في لوح محفوظ (85:21–22).",
    "Les armées de Pharaon et de Thamûd, le Coran préservé",
    "جنود فرعون وثمود، والقرآن المحفوظ",
    22,
@@ -5353,8 +5353,8 @@ self.transitionsLecture = {
  },
  "86": {
   "1": [
-   "Comme l’étoile perce la nuit, le Jour du retour révélera les secrets que nous pensions invisibles. Le serment par l’astre visible dans le noir rappelle que chaque âme est gardée. Celui qui nous a créés d’un liquide peut nous rendre à la vie.",
-   "كما يطرق النجم الظلام، يكشف يوم الرجوع السرائر التي ظن الإنسان أنها مستورة. يقسم الله بالطارق ليذكّر بأن كل نفس عليها حافظ، وأن من خلق الإنسان من ماء دافق قادر على رجعه.",
+   "Comme l’étoile perce la nuit, le Jour du retour révélera les secrets que nous pensions invisibles (86:9). Le serment par l’astre visible dans le noir rappelle que chaque âme est gardée (86:1–4). Celui qui nous a créés d’un liquide peut nous rendre à la vie (86:6–8).",
+   "كما يطرق النجم الظلام، يكشف يوم الرجوع السرائر التي ظن الإنسان أنها مستورة (86:9). يقسم الله بالطارق ليذكّر بأن كل نفس عليها حافظ (86:1–4)، وأن من خلق الإنسان من ماء دافق قادر على رجعه (86:6–8).",
    "L'astre nocturne et la création de l'homme",
    "الطارق وخلق الإنسان",
    10,
@@ -5363,8 +5363,8 @@ self.transitionsLecture = {
    1
   ],
   "11": [
-   "La pluie revient et la terre se fend pour laisser sortir les pousses. Ce second serment souligne qu’une parole qui tranche mérite d’être prise au sérieux.",
-   "ويؤكد قسم السماء ذات الرجع والأرض ذات الصدع أن القرآن قول فصل، لا هزل.",
+   "La pluie revient et la terre se fend pour laisser sortir les pousses (86:11–12). Ce second serment souligne qu’une parole qui tranche mérite d’être prise au sérieux (86:13–14).",
+   "ويؤكد قسم السماء ذات الرجع والأرض ذات الصدع (86:11–12) أن القرآن قول فصل، لا هزل (86:13–14).",
    "Le Coran, parole décisive",
    "القرآن قول فصل",
    17,
@@ -5375,8 +5375,8 @@ self.transitionsLecture = {
  },
  "87": {
   "1": [
-   "Le Créateur qui oriente chaque être donne aussi à l’homme un rappel pour choisir ce qui demeure. Le pâturage verdoyant devient un amas sombre. Cette transformation prépare la distinction finale entre ce qui passe et ce qui demeure.",
-   "من قدّر فهدى الخلق يذكّر الإنسان بالطريق إلى ما يبقى. يخرج المرعى ثم يجعله غثاء أحوى؛ فتتهيأ صورة الفرق بين ما يزول وما يبقى.",
+   "Le Créateur qui oriente chaque être (87:2–3) donne aussi à l’homme un rappel pour choisir ce qui demeure (87:9, 17). Le pâturage verdoyant devient un amas sombre (87:4–5). Cette transformation prépare la distinction finale entre ce qui passe et ce qui demeure.",
+   "من قدّر فهدى الخلق (87:2–3) يذكّر الإنسان بالطريق إلى ما يبقى (87:9، 17). يخرج المرعى ثم يجعله غثاء أحوى (87:4–5)؛ فتتهيأ صورة الفرق بين ما يزول وما يبقى.",
    "Glorifie le nom de ton Seigneur",
    "سبح اسم ربك",
    5,
@@ -5385,8 +5385,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Après la croissance guidée des plantes, Allah rassure le Prophète sur la récitation et le charge de rappeler.",
-   "بعد ذكر الهداية في الخلق يطمئن الله نبيه على الإقراء والتيسير ويأمره بالتذكير.",
+   "Après la croissance guidée des plantes, Allah rassure le Prophète sur la récitation (87:6–8) et le charge de rappeler (87:9).",
+   "بعد ذكر الهداية في الخلق يطمئن الله نبيه على الإقراء والتيسير (87:6–8) ويأمره بالتذكير (87:9).",
    "Nous te ferons réciter · le rappel",
    "سنقرئك · التذكير",
    13,
@@ -5395,8 +5395,8 @@ self.transitionsLecture = {
    6
   ],
   "14": [
-   "Recevoir le rappel conduit à se purifier et à prier. Les feuillets d’Ibrahim et de Moussa portaient déjà cet appel à préférer le durable.",
-   "ينتفع بالذكر من تزكى وذكر اسم ربه فصلى، ويذكّر الختام أن الآخرة خير وأبقى وأن ذلك في صحف إبراهيم وموسى.",
+   "Recevoir le rappel conduit à se purifier et à prier (87:14–15). Les feuillets d’Ibrahim et de Moussa portaient déjà cet appel à préférer le durable (87:16–19).",
+   "ينتفع بالذكر من تزكى وذكر اسم ربه فصلى (87:14–15)، ويذكّر الختام أن الآخرة خير وأبقى وأن ذلك في صحف إبراهيم وموسى (87:16–19).",
    "Réussit celui qui se purifie",
    "قد أفلح من تزكى",
    19,
@@ -5407,8 +5407,8 @@ self.transitionsLecture = {
  },
  "88": {
   "1": [
-   "Le Prophète attire l’attention sur des signes accessibles à tous et laisse à Allah le jugement des réponses. Le Jour qui enveloppe tout apparaît d’abord à travers des visages épuisés. L’eau brûlante et la nourriture sans force prolongent cette détresse.",
-   "يلفت الرسول النظر إلى آيات قريبة من الناس، ويفوض حساب استجابتهم لله. يبدأ حديث الغاشية بوجوه خاشعة عاملة ناصبة، وما لا يسمن ولا يغني من جوع.",
+   "Le Prophète attire l’attention sur des signes accessibles à tous (88:17–20) et laisse à Allah le jugement des réponses (88:21–26). Le Jour qui enveloppe tout apparaît d’abord à travers des visages épuisés (88:1–3). L’eau brûlante et la nourriture sans force prolongent cette détresse (88:4–7).",
+   "يلفت الرسول النظر إلى آيات قريبة من الناس (88:17–20)، ويفوض حساب استجابتهم لله (88:21–26). يبدأ حديث الغاشية بوجوه خاشعة عاملة ناصبة (88:1–3)، وما لا يسمن ولا يغني من جوع (88:4–7).",
    "L'Enveloppante : les visages humiliés",
    "الغاشية: الوجوه الخاشعة",
    7,
@@ -5417,8 +5417,8 @@ self.transitionsLecture = {
    1
   ],
   "8": [
-   "D’autres visages sont heureux de l’effort accompli. À la soif répond une source et à l’épuisement le repos.",
-   "وفي مقابلها وجوه ناعمة لسعيها راضية، في جنة فيها عين جارية وراحة.",
+   "D’autres visages sont heureux de l’effort accompli (88:8–9). À la soif répond une source et à l’épuisement le repos (88:10–16).",
+   "وفي مقابلها وجوه ناعمة لسعيها راضية (88:8–9)، في جنة فيها عين جارية وراحة (88:10–16).",
    "Les visages épanouis au Jardin",
    "الوجوه الناعمة في الجنة",
    16,
@@ -5427,8 +5427,8 @@ self.transitionsLecture = {
    8
   ],
   "17": [
-   "Pour envisager ces deux issues, le regard revient à ce qui est proche, l’animal familier, le ciel et le relief.",
-   "ولقرب إدراك القدرة على هذين المآلين يدعو النص إلى النظر في خلق الإبل والسماء والجبال والأرض.",
+   "Pour envisager ces deux issues, le regard revient à ce qui est proche, l’animal familier, le ciel et le relief (88:17–20).",
+   "ولقرب إدراك القدرة على هذين المآلين يدعو النص إلى النظر في خلق الإبل والسماء والجبال والأرض (88:17–20).",
    "Les chameaux, le ciel, les montagnes, la terre",
    "الإبل والسماء والجبال والأرض",
    20,
@@ -5437,8 +5437,8 @@ self.transitionsLecture = {
    17
   ],
   "21": [
-   "Montrer ces signes donne au Messager sa tâche. Rappeler lui appartient, contraindre les consciences ne lui appartient pas.",
-   "وبعد عرض الآيات يتحدد دور الرسول: فذكّر إنما أنت مذكّر لست عليهم بمصيطر؛ وإياب الناس وحسابهم إلى الله.",
+   "Montrer ces signes donne au Messager sa tâche. Rappeler lui appartient, contraindre les consciences ne lui appartient pas (88:21–22).",
+   "وبعد عرض الآيات يتحدد دور الرسول: فذكّر إنما أنت مذكّر لست عليهم بمصيطر (88:21–22)؛ وإياب الناس وحسابهم إلى الله (88:25–26).",
    "Rappelle, tu n'es qu'un rappel",
    "فذكر إنما أنت مذكر",
    26,
@@ -5449,8 +5449,8 @@ self.transitionsLecture = {
  },
  "89": {
   "1": [
-   "L’abondance et la privation sont deux épreuves dont la réponse se lit dans le sort réservé au pauvre et à l’orphelin. Le serment par l’aube et la nuit qui passe invite à réfléchir au temps qui emporte même les grandeurs apparemment durables.",
-   "الغنى والحرمان كلاهما ابتلاء، وتظهر الاستجابة في إكرام اليتيم وإطعام المسكين. تدعو أقسام الفجر والليالي والشفع والوتر والليل إذا يسر إلى الاعتبار.",
+   "L’abondance et la privation sont deux épreuves (89:15–16) dont la réponse se lit dans le sort réservé au pauvre et à l’orphelin (89:17–18). Le serment par l’aube et la nuit qui passe invite à réfléchir au temps qui emporte même les grandeurs apparemment durables (89:1–4).",
+   "الغنى والحرمان كلاهما ابتلاء (89:15–16)، وتظهر الاستجابة في إكرام اليتيم وإطعام المسكين (89:17–18). تدعو أقسام الفجر والليالي والشفع والوتر والليل إذا يسر إلى الاعتبار (89:1–5).",
    "Les serments de l'aube",
    "أقسام الفجر",
    5,
@@ -5459,8 +5459,8 @@ self.transitionsLecture = {
    2
   ],
   "6": [
-   "Ni les colonnes ni les édifices taillés dans le roc n’ont protégé ceux qui ont abusé de leur puissance.",
-   "لم تغن الأعمدة ولا الصخور المنحوتة عن عاد وثمود، ولا أمدّ فرعونَ طغيانه.",
+   "Ni les colonnes ni les édifices taillés dans le roc n’ont protégé ceux qui ont abusé de leur puissance (89:6–13).",
+   "لم تغن الأعمدة ولا الصخور المنحوتة عن عاد وثمود، ولا أمدّ فرعونَ طغيانه (89:6–13).",
    "ʿÂd, Thamûd et Pharaon",
    "عاد وثمود وفرعون",
    14,
@@ -5469,8 +5469,8 @@ self.transitionsLecture = {
    6
   ],
   "15": [
-   "L’erreur des puissants se répète à petite échelle quand on confond richesse et honneur. L’orphelin négligé révèle cette erreur.",
-   "يتكرر الخطأ حين يظن الإنسان أن وفرة الرزق إكرام مطلق وضيقه إهانة؛ ويكشف ترك إكرام اليتيم حقيقة ذلك.",
+   "L’erreur des puissants se répète à petite échelle quand on confond richesse et honneur (89:15–16). L’orphelin négligé révèle cette erreur (89:17).",
+   "يتكرر الخطأ حين يظن الإنسان أن وفرة الرزق إكرام مطلق وضيقه إهانة (89:15–16)؛ ويكشف ترك إكرام اليتيم حقيقة ذلك (89:17).",
    "L'homme dans l'aisance et dans l'épreuve",
    "الإنسان في النعمة والابتلاء",
    20,
@@ -5479,8 +5479,8 @@ self.transitionsLecture = {
    15
   ],
   "21": [
-   "Quand la terre est broyée, celui qui accumulait voudrait avoir préparé quelque chose pour sa vie véritable.",
-   "عند دك الأرض يتمنى من انشغل بالمال لو قدّم لحياته.",
+   "Quand la terre est broyée, celui qui accumulait voudrait avoir préparé quelque chose pour sa vie véritable (89:21–24).",
+   "عند دك الأرض يتمنى من انشغل بالمال لو قدّم لحياته (89:21–24).",
    "Le jour où la terre sera pulvérisée",
    "يوم تدك الأرض",
    26,
@@ -5489,8 +5489,8 @@ self.transitionsLecture = {
    21
   ],
   "27": [
-   "Au regret d’avoir tout gardé répond un tout autre retour. L’âme apaisée est invitée à rejoindre les serviteurs d’Allah.",
-   "وفي مقابل الندم تُدعى النفس المطمئنة أن ترجع إلى ربها راضية مرضية وتدخل في عباده وجنته.",
+   "Au regret d’avoir tout gardé répond un tout autre retour. L’âme apaisée est invitée à rejoindre les serviteurs d’Allah (89:27–30).",
+   "وفي مقابل الندم تُدعى النفس المطمئنة أن ترجع إلى ربها راضية مرضية وتدخل في عباده وجنته (89:27–30).",
    "Retour de l’âme apaisée",
    "رجوع النفس المطمئنة",
    30,
@@ -5501,8 +5501,8 @@ self.transitionsLecture = {
  },
  "90": {
   "1": [
-   "La montée difficile consiste à employer ses moyens pour rendre la liberté à quelqu’un ou nourrir une personne quand la nourriture manque. Le serment par la cité et la filiation situe l’effort dans une vie partagée. Deux yeux et une langue donnent des moyens de choisir sa route.",
-   "اقتحام العقبة هو توظيف ما نملك لتحرير إنسان أو إطعام محتاج في يوم الجوع. يقسم الله بالبلد ووالد وما ولد على خلق الإنسان في كبد، ويذكر ما أعطاه من عينين ولسان وشفتين وهداية النجدين.",
+   "La montée difficile consiste à employer ses moyens pour rendre la liberté à quelqu’un ou nourrir une personne quand la nourriture manque (90:11–16). Le serment par la cité et la filiation situe l’effort dans une vie partagée (90:1–4). Deux yeux et une langue donnent des moyens de choisir sa route (90:8–10).",
+   "اقتحام العقبة هو توظيف ما نملك لتحرير إنسان أو إطعام محتاج في يوم الجوع (90:11–16). يقسم الله بالبلد ووالد وما ولد على خلق الإنسان في كبد (90:1–4)، ويذكر ما أعطاه من عينين ولسان وشفتين وهداية النجدين (90:8–10).",
    "La cité et l'homme créé pour la peine",
    "البلد والإنسان المخلوق في كبد",
    10,
@@ -5511,8 +5511,8 @@ self.transitionsLecture = {
    1
   ],
   "11": [
-   "La pente devient un geste concret. Libérer ou nourrir coûte à celui qui donne et soulage celui qui reçoit. La patience et la compassion se soutiennent mutuellement.",
-   "تصير العقبة عملًا: فك رقبة أو إطعام يتيم أو مسكين في يوم ذي مسغبة، ثم تواصٍ بالصبر والمرحمة.",
+   "La pente devient un geste concret (90:11–13). Libérer ou nourrir coûte à celui qui donne et soulage celui qui reçoit (90:14–16). La patience et la compassion se soutiennent mutuellement (90:17).",
+   "تصير العقبة عملًا: فك رقبة أو إطعام يتيم أو مسكين في يوم ذي مسغبة (90:13–16)، ثم تواصٍ بالصبر والمرحمة (90:17).",
    "La voie difficile",
    "العقبة",
    20,
