@@ -857,8 +857,8 @@ self.transitionsLecture = {
  },
  "8": {
   "1": [
-   "À la question du partage du butin, Allah répond d’abord par la crainte révérencielle, la réconciliation et l’obéissance (8:1). Le récit de Badr éclairera cette priorité : la victoire ne justifie pas la division.",
-   "قبل بيان نصيب كل أحد من الأنفال، يُؤمر المؤمنون بتقوى الله وإصلاح ذات بينهم.",
+   "À la question du partage du butin, Allah répond d’abord par la crainte révérencielle, la réconciliation et l’obéissance (8:1). Le récit de la rencontre des deux troupes (8:41) éclairera cette priorité : la victoire ne justifie pas la division.",
+   "قبل بيان نصيب كل أحد من الأنفال، يُؤمر المؤمنون بتقوى الله وإصلاح ذات بينهم (8:1).",
    "Le butin et les qualités des croyants",
    "الأنفال وصفات المؤمنين",
    4,
@@ -887,8 +887,8 @@ self.transitionsLecture = {
    24
   ],
   "30": [
-   "La protection à Badr rappelle une délivrance antérieure. Les adversaires voulaient retenir, tuer ou expulser le Messager. Leur projet a échoué.",
-   "ويذكّر الله رسوله بتدبير المشركين السابق لإثباته أو قتله أو إخراجه، وأن الله أبطل كيدهم.",
+   "La protection reçue lors de cette rencontre rappelle une délivrance antérieure (8:30). Les adversaires voulaient retenir, tuer ou expulser le Messager. Leur projet a échoué.",
+   "ويذكّر الله رسوله بتدبير المشركين السابق لإثباته أو قتله أو إخراجه، وأن الله أبطل كيدهم (8:30).",
    "Complots et opposition au message",
    "المكر والصد عن سبيل الله",
    40,
@@ -1401,8 +1401,8 @@ self.transitionsLecture = {
    16
   ],
   "26": [
-   "Après les ressources offertes à l’homme vient son origine. Iblis réduit Adam à sa matière et refuse l’ordre d’Allah.",
-   "من الأرزاق في الأرض ينتقل الحديث إلى أصل الإنسان؛ ويختزل إبليس آدم في مادته فيرفض السجود.",
+   "Après les ressources offertes à l’homme vient son origine. Iblis réduit l’homme créé d’argile à sa matière et refuse l’ordre d’Allah (15:33).",
+   "من الأرزاق في الأرض ينتقل الحديث إلى أصل الإنسان؛ ويختزل إبليس البشر المخلوق من صلصال في مادته فيرفض السجود (15:33).",
    "Adam et Iblîs",
    "آدم وإبليس",
    44,
@@ -3599,8 +3599,8 @@ self.transitionsLecture = {
    2
   ],
   "17": [
-   "Une autre nuit, Moussa part avec les siens. Les poursuivants laissent derrière eux jardins et richesses.",
-   "وفي ليلة أخرى يسري موسى بعباد الله، ويترك المطاردون جناتهم وعيونهم ومقامهم.",
+   "Une autre nuit, le noble Messager part avec les serviteurs d’Allah (44:17, 23). Les poursuivants laissent derrière eux jardins et richesses.",
+   "وفي ليلة أخرى يسري الرسول الكريم بعباد الله (44:17، 23)، ويترك المطاردون جناتهم وعيونهم ومقامهم.",
    "Moïse et Pharaon",
    "موسى وفرعون",
    33,
@@ -3693,8 +3693,8 @@ self.transitionsLecture = {
    16
   ],
   "21": [
-   "Les ‘Ad aussi interprètent tout selon leurs attentes. Le nuage espéré comme pluie apporte le vent annoncé par Houd.",
-   "كذلك ظن عاد أن العارض الذي رأوه ممطرهم، فإذا هو الريح التي فيها عذاب أليم.",
+   "Les ‘Ad aussi interprètent tout selon leurs attentes. Le nuage espéré comme pluie apporte le vent annoncé par le frère des ‘Ad (46:21–24).",
+   "كذلك ظن عاد أن العارض الذي رأوه ممطرهم، فإذا هو الريح التي فيها عذاب أليم (46:21–24).",
    "Le frère des ʿÂd",
    "أخو عاد",
    28,
@@ -3923,8 +3923,8 @@ self.transitionsLecture = {
    15
   ],
   "24": [
-   "Le partage prend un visage quand Ibrahim sert spontanément ses visiteurs. Ceux-ci annoncent une naissance et une mission auprès du peuple de Lout.",
-   "في ضيافة إبراهيم يتجسد العطاء حين يقرب العجل لضيفه، ثم يحملون بشارة الولد وخبر إرسالهم إلى قوم مجرمين.",
+   "Le partage prend un visage quand Ibrahim sert spontanément ses visiteurs. Ceux-ci annoncent une naissance et une mission auprès d’un peuple criminel (51:28, 32).",
+   "في ضيافة إبراهيم يتجسد العطاء حين يقرب العجل لضيفه، ثم يحملون بشارة الولد وخبر إرسالهم إلى قوم مجرمين (51:28، 32).",
    "Les hôtes d'Abraham",
    "ضيف إبراهيم",
    37,
@@ -4455,8 +4455,8 @@ self.transitionsLecture = {
    5
   ],
   "9": [
-   "La caravane qui attire les auditeurs met cette leçon à l’épreuve. Le commerce peut reprendre après la prière.",
-   "وتضع تجارة تُرى أو لهوٌ هذا المعنى موضع اختبار في الجمعة؛ ويُسمح بالانتشار وابتغاء الرزق بعد الصلاة.",
+   "Un commerce ou un divertissement qui attire les auditeurs met cette leçon à l’épreuve (62:11). Le commerce peut reprendre après la prière.",
+   "وتضع تجارة تُرى أو لهوٌ هذا المعنى موضع اختبار في الجمعة (62:11)؛ ويُسمح بالانتشار وابتغاء الرزق بعد الصلاة.",
    "La prière du vendredi",
    "صلاة الجمعة",
    11,
