@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 3.6 · 18 décembre 2026
+Version 3.7 · 18 décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -26,7 +26,7 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 
 | Univers | Destination | Contenus |
 |---|---|---|
-| Lire | index.html | Reprise, progression, sourates → catégories → Ḥizb |
+| Lire | index.html | Reprise, progression, sourates → catégories → Ḥizb → Fil d’or global |
 | Explorer | explorer.html | Atlas coranique, personnages et prophètes, thèmes, questions, paraboles, annonces, Sîra |
 | Apprendre | vocabulaire.html | Mots, racines, familles de sens, révision, progression |
 | Pratiquer | pratiquer.html | Tesbih, noms d’Allah, invocations, situations quotidiennes |
@@ -36,7 +36,7 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 - Un contenu a une destination principale ; les autres rubriques peuvent y renvoyer, sans le dupliquer.
 - Les racines Explorer, Apprendre, Pratiquer et Mon espace ont exactement le même modèle de catalogue que Pratiquer : titre bilingue commun, groupes de destinations, une surface par groupe, lignes avec icône, intitulé, description et chevron. Utiliser `main.univers`, `.group-label`, `.univers-grid` et `.tile` avec `assets/univers.css` et `assets/design-system.css`, sans réintroduire de bandeau de sous-onglets, de grille parallèle ou de variante décorative propre à un univers. Lire conserve son catalogue de sourates, sa reprise et ses filtres, mais partage la même enveloppe et le même traitement du titre. Les écrans de travail spécialisés conservent leurs gestes et contenus.
 - Apprendre s’ouvre sur les destinations Mots, Familles de sens, Réviser mes mots et Progression. Les liens directs `#apprendre`, `#familles`, `#familles/<id>`, `#revision`, `#progression` et les anciens liens de niveau restent fonctionnels. Un seul sous-écran s’affiche à la fois, avec un titre et un retour contextuel ; le menu principal reste apparent. Aucune modification des mots, des familles, de la progression ni des cartes de révision.
-- Accueil = lecture : pas d’empilement de raccourcis éditoriaux. L’action de reprise ou de début de lecture précède les indicateurs personnels. Ceux-ci restent consultables sans concurrencer le catalogue des sourates ; l’ordre Sourates → Catégories → Ḥizb est maintenu.
+- Accueil = lecture : pas d’empilement de raccourcis éditoriaux. L’action de reprise ou de début de lecture précède les indicateurs personnels. Ceux-ci restent consultables sans concurrencer le catalogue des sourates ; l’ordre Sourates → Catégories → Ḥizb → Fil d’or global est maintenu.
 - Deux niveaux de navigation autant que possible. Un seul retour contextuel visible, avec une flèche et le nom de sa destination ; pas de retour redondant sur les pages racines des cinq univers.
 - Revenir à la page ou à la fiche d’origine, avec son ancre et ses paramètres, lorsque le parcours interne est identifié ; préserver son état et sa position autant que possible. En accès direct, revenir au parent explicite de la rubrique, sans dépendre d’un historique externe.
 - Centraliser cette convention dans assets/lecture.js. Précédent / Suivant dans le lecteur désignent uniquement les cartes ou versets ; fermer un panneau reste une action distincte.
@@ -182,10 +182,10 @@ Les valeurs communes sont définies dans `assets/design-system.css`. Ne pas red�
 
 ### Fil d’or global
 
-- Destination : Explorer → Atlas coranique → Fil d’or global, uniquement dans l’Atlas autonome. Conserver l’accès aux versets liés par défaut (et les liens profonds existants). Aucun changement du menu principal, des catégories de Lire ou du tiroir des versets liés.
+- Entrée directe : Lire (accueil) → Fil d’or global, quatrième vue du catalogue après Sourates, Catégories et Ḥizb. Afficher le même catalogue et les mêmes parcours dans l’accueil et dans l’Atlas autonome (Explorer → Atlas coranique → Fil d’or global), avec un seul composant et une seule source de données. Conserver le retour à la liste, le filtre de lecture précédent, les liens profonds `?fil=0` à `?fil=7` et les versets liés par défaut dans l’Atlas. Masquer le tri et la recherche de sourates dans la vue Fil d’or. Aucun changement du menu principal, des catégories de Lire ou du tiroir des versets liés.
 - Sept parcours pédagogiques : Connaître Allah, Accueillir la guidance, Comprendre les résistances humaines, Traverser les épreuves, Purifier son âme, Vivre avec justice et Revenir vers Allah. Chaque sourate figure une fois dans la classification principale. Ce classement non canonique n’est ni une chronologie de révélation, ni un tafsir, ni une prétention à l’équivalence ou à un ordre divin alternatif.
 - Réutiliser directement les 114 axes bilingues de `self.axeTransitions` dans transitions.js. Données nouvelles dans assets/fil-or-global.js : sept familles ordonnées, une introduction par famille, 107 liaisons entre sourates et un passage repère par sourate. Chaque liaison cite les passages des deux sourates et indique leur complémentarité ou contraste sans imposer de causalité ni d’intention divine. Distinction explicite entre ce parcours et les échos verset à verset, dont la source reste extras.js.
-- Catalogue sobre et liste ordonnée à défilement naturel, dans l’enveloppe Atlas existante ; aucune nouvelle gestuelle. Les références, la lecture d’une sourate et la lecture intégrale du parcours utilisent CarteCadre.plein avec atlas=1, sans modifier le suivi personnel. Toute série de versets garde l’ordre interne, sans saut de verset ou de fragment. Retour à l’élément d’origine. Les données et scripts sont préchargés par le service worker. L’index transversal renvoie directement au catalogue.
+- Catalogue sobre et liste ordonnée à défilement naturel, dans l’enveloppe du catalogue de Lire ou de l’Atlas existante ; aucune nouvelle gestuelle. Les références, la lecture d’une sourate et la lecture intégrale du parcours utilisent CarteCadre.plein avec atlas=1, sans modifier le suivi personnel. Toute série de versets garde l’ordre interne, sans saut de verset ou de fragment. Retour à l’élément d’origine. Les données et scripts sont préchargés par le service worker. L’index transversal renvoie directement au catalogue.
 - Contrôler la couverture exacte des 114 sourates, les bornes et le texte des passages dans le corpus, la cohérence avec les axes et transitions internes, les deux langues et la navigation. Ne pas présenter ce classement éditorial comme définitif.
 
 ### Expressions coraniques récurrentes

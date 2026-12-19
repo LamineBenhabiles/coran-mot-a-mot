@@ -5,6 +5,7 @@
 <meta name="description" content="Lire le Coran verset par verset et toucher chaque mot pour le comprendre.">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/carte-sourate.css">
+<link rel="stylesheet" href="assets/fil-or-global.css">
 <script src="assets/carte-sourate.js"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
@@ -312,7 +313,10 @@ main{padding-top:24px}
 #vie-accueil .arx,#personnages-accueil .arx{display:block;font:17px/1.4 Amiri,serif}
 .hliste{margin:0 0 10px}.hliste h2{font-size:19px}.hliste .act button{width:44px;height:44px}
 #vues{border:0;background:color-mix(in srgb,var(--line) 40%,transparent);padding:4px;border-radius:13px;margin-bottom:14px}
-#vues button{font:600 13px system-ui,sans-serif;min-height:42px}
+#vues button{font:600 13px system-ui,sans-serif;min-height:44px;min-width:0;padding:4px 2px;line-height:1.25;overflow-wrap:anywhere}
+#vues button[data-vue=fil]{flex:1.3} #home-fil-tab .arx{display:block;font-family:Amiri,serif}
+#surahSearch[hidden],.hliste .act[hidden],#parts[hidden]{display:none!important}
+@media(max-width:360px){#vues button{font-size:12px}}
 #vues button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0001}
 #surahSearch{border-radius:14px;box-shadow:none}
 #parts .part{box-shadow:none;border-radius:16px;margin-bottom:9px}
@@ -393,10 +397,11 @@ html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
 <div class="bloc-reprise"><button type="button" id="reprise"></button></div>
 <div id="tableau"><a id="khatm" href="khatm.html"></a><div id="bilan"></div></div>
 <div class="hliste"><h2><span class="frx">Toutes les sourates</span> <span class="arx">كل السور</span></h2><span class="act"><button type="button" id="loupe" aria-label="Rechercher une sourate" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></span></div>
-<div id="vues" role="group" aria-label="Afficher les sourates">
+<div id="vues" role="group" aria-label="Parcours de lecture">
 <button type="button" data-vue="sourates" aria-pressed="true">Sourates</button>
 <button type="button" data-vue="categories" aria-pressed="false">Catégories</button>
 <button type="button" data-vue="juz" aria-pressed="false">Ḥizb</button>
+<button type="button" id="home-fil-tab" data-vue="fil" aria-pressed="false" aria-controls="atlas-fil"><span class="frx">Fil d’or global</span><span class="arx" lang="ar">الخيط الناظم للقرآن</span></button>
 </div>
 <div id="surahSearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="surahQuery" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nom ou numéro de sourate" aria-label="Rechercher une sourate"><button id="surahClear" type="button" aria-label="Effacer la recherche" hidden>×</button><button id="triOuvrir" type="button" aria-label="Trier les sourates" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M3 11h9M3 17h5M18 4v16m-4-4 4 4 4-4"/></svg></button></div>
 <dialog id="triChoix" aria-labelledby="triTitre">
@@ -410,12 +415,14 @@ html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
 <button data-tri="alpha">Ordre alphabétique</button>
 </dialog>
 <p id="surahSearchMeta" aria-live="polite">114 sourates</p><p id="surahEmpty" role="status">Aucune sourate trouvée. Essayez un autre nom ou numéro.</p><div id="parts"></div>
+<section id="atlas-fil" hidden><p class="fil-notice mut"><span class="frx" lang="fr">Parcours éditoriaux de compréhension, non un ordre canonique ni un tafsir. La consultation ne valide pas la lecture personnelle.</span><span class="arx" lang="ar" dir="rtl">مسارات تعليمية للفهم، وليست ترتيبًا توقيفيًا أو تفسيرًا. الاطلاع لا يُحتسب في سجل القراءة الشخصي.</span></p><div id="atlas-fil-view"></div></section>
 <button id="inst">Installer sur l'écran d'accueil</button>
 <details id="infos"><summary>Sources et méthode</summary><p class="note">La traduction française des versets est celle de Muhammad Hamidullah, accessible sur <a href="https://quranenc.com/fr/browse/french_hameedullah">QuranEnc</a>.</p>
 <p class="note">La traduction mot à mot est en cours de relecture. Les racines et les explications grammaticales aident à comprendre le sens des mots dans leur contexte.</p>
 <p class="note">Les sourates sont réparties en quatre groupes pour faciliter la lecture. Cette répartition s’inspire des catégories traditionnelles et adapte leurs limites à la structure du site.</p>
 </details></main>
 <script src="sourates.js"></script>
+<script src="assets/carte-cadre.js"></script><script src="assets/atlas-fil-or.js?v=2"></script>
 <script>
 document.getElementById("repere-hizb").innerHTML=lecture.rubHizb;
 const DISPO=Object.fromEntries(SOURATES.map(s=>[s.n,s]));
@@ -492,7 +499,8 @@ const categories=()=>
  let vue="sourates";
  const boutons=[...document.querySelectorAll("#vues button")];
  try{const v=localStorage.getItem("accueil-vue");if(boutons.some(b=>b.dataset.vue===v))vue=v}catch{}
- if(new URLSearchParams(location.search).has("sourate"))vue="categories";
+ const params=new URLSearchParams(location.search);
+ if(params.has("sourate"))vue="categories";else if(params.has("fil"))vue="fil";
  const ouvrirTri=document.getElementById("triOuvrir"),dialogue=document.getElementById("triChoix");
  const options=[...dialogue.querySelectorAll("[data-tri]")];
  let tri="coran";
@@ -542,6 +550,11 @@ const categories=()=>
    boutons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vue===vue)));
    meta.textContent="";
    empty.classList.remove("on");
+   const fil=vue==="fil";
+   root.hidden=fil;document.getElementById("surahSearch").hidden=fil;document.querySelector(".hliste .act").hidden=fil;
+   const titre=document.querySelector(".hliste h2");titre.querySelector(".frx").textContent=fil?"Fil d’or global":"Toutes les sourates";titre.querySelector(".arx").textContent=fil?"الخيط الناظم للقرآن":"كل السور";
+   if(fil){self.FilOrGlobalUI.ouvrir();return}
+   self.FilOrGlobalUI.fermer();
    if(q){
      const nums=idx.filter(e=>/^\d+$/.test(q)?e.n===Number(q):e.terms.some(t=>t.includes(q))).map(e=>e.n);
      root.innerHTML=liste(nums);
@@ -563,7 +576,7 @@ const categories=()=>
  });
  const mem=lecture.reprisePage;
  lecture.memoriserPage(()=>({recherche:input.value,vue,sections:[...root.querySelectorAll("details.part")].flatMap((d,i)=>d.open?[i]:[]),fiche:root.querySelector("li.ouv")?.dataset.n}));
- if(mem){input.value=mem.recherche||"";vue=mem.vue||vue}
+ if(mem){input.value=mem.recherche||"";if(!params.has("fil")&&!params.has("sourate"))vue=mem.vue||vue}
  run();
  if(mem)queueMicrotask(()=>{
   root.querySelectorAll("details.part").forEach((d,i)=>d.open=mem.sections?.includes(i));

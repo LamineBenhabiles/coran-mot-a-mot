@@ -2,7 +2,7 @@
 (()=>{
 "use strict";
 if(window!==top&&new URLSearchParams(location.search).get("embed")==="1")return;
-const $=id=>document.getElementById(id), nav=$("atlas-fil-nav"), panel=$("atlas-fil"), echoes=$("atlas-echoes");
+const $=id=>document.getElementById(id), home=!!$("home-fil-tab"), nav=$(home?"vues":"atlas-fil-nav"), panel=$("atlas-fil"), echoes=$("atlas-echoes");
 const lang=document.documentElement.dataset.langue, ar=lang==="ar", both=lang!=="fr"&&!ar;
 const t=(fr,aa)=>ar?aa:fr, meta=new Map(SOURATES.map(s=>[s.n,s]));
 const create=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
@@ -17,11 +17,11 @@ function bilingual(parent,fr,aa,tag="p",cls=""){
 }
 let loaded=null, active=false, family=null, serial=0, scrollEcho=0;
 const view=$("atlas-fil-view"), tab=$("atlas-fil-tab"), origin=$("atlas-echo-tab");
-origin.textContent=t("Versets liés","الآيات المترابطة");tab.textContent=t("Fil d’or global","الخيط الناظم للقرآن");
-nav.setAttribute("aria-label",t("Explorer l’Atlas","استكشاف الأطلس"));nav.hidden=false;
+if(!home){origin.textContent=t("Versets liés","الآيات المترابطة");tab.textContent=t("Fil d’or global","الخيط الناظم للقرآن");
+nav.setAttribute("aria-label",t("Explorer l’Atlas","استكشاف الأطلس"));nav.hidden=false;}
 function scripts(){
  if(loaded)return loaded;
- loaded=Promise.all(["assets/transitions.js","assets/fil-or-global.js"].map(src=>new Promise((resolve,reject)=>{
+ loaded=Promise.all([...(!self.axeTransitions?["assets/transitions.js"]:[]),...(!self.filOrGlobal?["assets/fil-or-global.js"]:[])].map(src=>new Promise((resolve,reject)=>{
   const script=document.createElement("script");script.src=src;script.onload=resolve;script.onerror=()=>{script.remove();reject(Error(src))};document.head.append(script);
  }))).catch(e=>{loaded=null;throw e});
  return loaded;
@@ -74,15 +74,15 @@ function showFamily(i,focus=true){
  if(focus){back.focus({preventScroll:true});nav.scrollIntoView({block:"start",behavior:"instant"});}
 }
 async function show(n=0){
- active=true;const seq=++serial;scrollEcho=window.scrollY;echoes.hidden=true;panel.hidden=false;tab.setAttribute("aria-pressed","true");origin.setAttribute("aria-pressed","false");setUrl(n);
+ active=true;const seq=++serial;scrollEcho=window.scrollY;if(!home){echoes.hidden=true;tab.setAttribute("aria-pressed","true");origin.setAttribute("aria-pressed","false");}panel.hidden=false;setUrl(n);
  view.replaceChildren(create("p",t("Chargement des parcours…","تحميل المسارات…"),"mut"));
  try{await scripts();if(!active||seq!==serial)return;n>0?showFamily(n-1,false):catalog();}
  catch{if(!active||seq!==serial)return;view.replaceChildren(create("p",t("Impossible de charger les parcours.","تعذر تحميل المسارات.")),button(t("Réessayer","إعادة المحاولة"),()=>show(n)));}
 }
 function close(){
- active=false;++serial;panel.hidden=true;echoes.hidden=false;origin.setAttribute("aria-pressed","true");tab.setAttribute("aria-pressed","false");setUrl(null);window.scrollTo(0,scrollEcho);
+ active=false;++serial;panel.hidden=true;if(!home){echoes.hidden=false;origin.setAttribute("aria-pressed","true");tab.setAttribute("aria-pressed","false");}setUrl(null);if(!home)window.scrollTo(0,scrollEcho);
 }
-origin.onclick=()=>{if(active)close()};tab.onclick=()=>{if(!active)show(0)};
-const q=new URLSearchParams(location.search);
-if(q.has("fil")){const n=Number(q.get("fil"));show(Number.isInteger(n)&&n>=1&&n<=7?n:0);}
+const requested=()=>{const n=Number(new URLSearchParams(location.search).get("fil"));return Number.isInteger(n)&&n>=1&&n<=7?n:0};
+if(home){self.FilOrGlobalUI={ouvrir:()=>{if(!active)show(requested())},fermer:()=>{if(active)close();else if(new URLSearchParams(location.search).has("fil"))setUrl(null)}};}
+else{origin.onclick=()=>{if(active)close()};tab.onclick=()=>{if(!active)show(0)};if(new URLSearchParams(location.search).has("fil"))show(requested());}
 })();
