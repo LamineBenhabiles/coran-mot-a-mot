@@ -243,3 +243,9 @@ html[data-langue=fr] #atlas-fil .fo-lire-txt .arx,html[data-langue=ar] #atlas-fi
 html[data-langue=ar] #atlas-fil #atlas-fil-view .fo-lire{direction:rtl;padding:12px 12px 12px 18px}
 html[data-langue=ar] #atlas-fil .fo-lire-fl{transform:scaleX(-1)}
 html[data-langue=ar] #atlas-fil .fo-lire-ic svg{margin:0 2px 0 0}
+/* Progression discrète : barre fine au bas du bouton, pastille remplie quand la sourate est lue */
+#atlas-fil #atlas-fil-view .fo-lire{position:relative;overflow:hidden}
+#atlas-fil .fo-lire-barre{position:absolute;left:0;right:0;bottom:0;height:4px;background:color-mix(in srgb,var(--bg) 25%,transparent)}
+#atlas-fil .fo-lire-barre[hidden]{display:none}
+#atlas-fil .fo-lire-barre i{display:block;height:100%;background:var(--bg);opacity:.85;border-radius:0 2px 2px 0}
+:is(#fil-standalone,#fatiha-page) .fo-point.lu{background:var(--pc,var(--or,#c9a24a));border-color:var(--pc,var(--or,#c9a24a));color:var(--bg)}
