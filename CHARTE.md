@@ -286,6 +286,12 @@ Cette section consolide les décisions de Lamine du 2026-12-19 (PR 82 à 106). E
 - Les mêmes règles s’appliquent à toutes les pages : lignes des catalogues (Explorer, Pratiquer, Mon espace, Apprendre) et groupes de Thèmes avec le français à gauche et le titre arabe seul à droite ; destination principale (`.tile.feature`) traitée comme la carte « Reprendre » ; engrenage à 16 px du bord. Variables dans la dernière section de assets/design-system.css. Toute nouvelle page les reprend ; aucune couleur propre à une page.
 - Aucun cadre de focus visible (« carrés bleus ») sur tout le site : règle globale #sans-focus injectée par assets/couleurs.js. Ne pas remettre d’outline ni d’anneau de focus.
 
+### Carte unique (Lamine, 2026-12-19)
+- « Les cartes doivent être toutes pareilles dans le site. » Le modèle est la carte du Tesbih, c’est-à-dire la carte de verset de la sourate ouverte en plein écran (CarteCadre.plein), avec sa barre Précédent / n / Suivant et l’effet de paquet.
+- Les cartes de versets (sourate, Thèmes, Favoris, Annonces, parcours…) sont bien faites : ne pas les modifier.
+- Noms d’Allah : la page liste les 81 noms (français à gauche, arabe à droite, sourate et verset) et un bouton « Lire en cartes / Reprendre » ; chaque nom s’ouvre dans la carte du Tesbih (`?nom=1`, `parent.NOMS_CARTE`, carteNom dans lecture.js) : nom arabe au recto, sens et référence au verso, position « position-noms ». Le verset support n’est pas modifié, seulement remplacé à l’affichage comme pour une formule de Tesbih.
+- Toute nouvelle série de cartes non coranique (nom, formule, mot) utilise ce même mécanisme ; à défaut (cartes de mots de la page Mots : révision et familles de sens), elle reprend exactement son aspect via la section « Carte unique » de assets/design-system.css (bord, lueur, paquet, arabe Amiri Quran au centre).
+
 ### Parcours Al-Fâtiha et Fil d’or
 Design commun (fil doré), styles `.fo-*` dans assets/fil-or-global.css (`:is(#fil-standalone,#fatiha-page)`) ; pas de cartes dorées, pas de texte libre entre les sourates.
 

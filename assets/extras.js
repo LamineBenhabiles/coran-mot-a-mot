@@ -4,6 +4,8 @@
   if (!/[?&]cadre=1(&|$)/.test(location.search) || parent === self) return;
   var hote = parent, v0 = +new URLSearchParams(location.search).get("v") || 1;
   var tesbih = new URLSearchParams(location.search).get("tesbih") === "1" && !!hote.TESBIH;
+  // Tesbih et noms d'Allah : une carte = une formule / un nom, même si le verset support est fragmenté.
+  var entiere = tesbih || (new URLSearchParams(location.search).get("nom") === "1" && !!hote.NOMS_CARTE);
   self.CADRE = { v: v0 };
   document.documentElement.classList.add("cadre");
   // la position (sNNN-v) et les versets vus de la sourate restent ceux de la vraie lecture
@@ -54,25 +56,25 @@
     var vn = document.getElementById("vn"), p = vn && vn.textContent.match(/partie (\d+)\/(\d+)/);
     var k = p ? +p[1] : 1, n = p ? +p[2] : 1, suivant = t.id === "next";
     // Une formule de tesbih est une carte entière, même si son verset support est fragmenté.
-    if (!tesbih && (suivant ? k < n : k > 1)) return;
+    if (!entiere && (suivant ? k < n : k > 1)) return;
     e.preventDefault(); e.stopImmediatePropagation();
     hote.cadreAller && hote.cadreAller(suivant ? 1 : -1);
   }, true);
   // fin de sourate ≠ fin du parcours : « Suivant » reste actif tant que la page hôte a une carte après
   function bornes() {
     var nx = document.getElementById("next"), pv = document.getElementById("prev"), e = etat();
-    var p = vnPartie(), finVerset = tesbih || p[0] >= p[1];
+    var p = vnPartie(), finVerset = entiere || p[0] >= p[1];
     // Dans le Tesbih, la dernière formule n'est pas la fin tant qu'il reste des répétitions.
     var T = tesbih && hote.TESBIH, i = T ? (T.ordre ? T.ordre[e.index] : e.index) : null;
     var reste = !!(T && T.liste[i] && T.compte(i) < T.objectif(i));
     if (nx && finVerset) {
       var fin = !!(e.dernier && e.fermer && !reste);
-      var txt = tesbih && document.documentElement.dataset.langue === "ar" ? (fin ? "إنهاء" : "التالي ›") : (fin ? "Terminer" : "Suivant ›");
+      var txt = entiere && document.documentElement.dataset.langue === "ar" ? (fin ? "إنهاء" : "التالي ›") : (fin ? "Terminer" : "Suivant ›");
       if (nx.classList.contains("fin") !== fin) nx.classList.toggle("fin", fin);
       if (nx.textContent !== txt) nx.textContent = txt;
       var off = !!(e.dernier && !e.fermer && !reste); if (nx.disabled !== off) nx.disabled = off;
     }
-    if (pv && tesbih) { if (pv.disabled !== !!e.premier) pv.disabled = !!e.premier; }
+    if (pv && entiere) { if (pv.disabled !== !!e.premier) pv.disabled = !!e.premier; }
     else if (pv && pv.disabled && !e.premier) pv.disabled = false;
     var go = document.getElementById("go"); if (go && e.pos && go.textContent !== e.pos) go.textContent = e.pos;
   }

@@ -181,7 +181,7 @@
  };
  window.CoranUI={routes,univers,favoris,page,lib:(fr,ar)=>root.dataset.langue==="ar"?ar:fr};
  // Un seul chargement y compris sur les 114 pages et dans les cartes intégrées.
- const href=new URL("design-system.css?v=relief2",source).href;
+ const href=new URL("design-system.css?v=cartes1",source).href;
  if(!document.querySelector('link[data-design-system]')){
   const lien=document.createElement("link");lien.rel="stylesheet";lien.href=href;lien.dataset.designSystem="";document.head.append(lien);
  }
@@ -1573,6 +1573,47 @@
   // Tesbih (tesbih.html) : même carte, même principe que la répétition des sourates.
   // Bouton rond en bas à gauche = combien de fois (toucher = +1 à l'objectif, mémorisé ; appui long = recommencer).
   // « Suivant » (ou balayer) = une fois dite : le nombre restant baisse ; à 0, la formule suivante arrive.
+  // Noms d'Allah (Lamine, 2026-12-19 : « comme les cartes de tesbih ») : même carte que Tesbih,
+  // le nom à la place du verset, le sens au verso ; le texte du verset n'est pas modifié, seulement remplacé à l'affichage.
+  function carteNom(carte) {
+    const N = parent.NOMS_CARTE;
+    const st = document.createElement("style");
+    st.textContent = "#ar.tesbih-ar{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}" +
+      "#ar.tesbih-ar .tesbih-f{display:block;font-size:1.35em;line-height:1.9}#ar.tesbih-ar .w{cursor:inherit}" +
+      "html.tesbih #ligne :is(.so,.vs,#infos-verset),html.tesbih #jz,html.tesbih #vn{display:none!important}" +
+      "html.tesbih #mam{display:none!important}html.tesbih #tr{text-align:center;font-size:1.25em}html.tesbih #tr i{display:block;color:var(--mut);font-size:.8em;margin-top:6px;font-style:normal}" +
+      "html.tesbih main{padding-bottom:30px}html.tesbih #page{--fantome:color-mix(in srgb,var(--red) 55%,var(--line));box-shadow:0 12px 0 -5px var(--card),0 12px 0 -3px var(--fantome),0 24px 0 -11px var(--card),0 24px 0 -9px color-mix(in srgb,var(--fantome) 70%,transparent),0 26px 34px -16px rgba(0,0,0,.35)}";
+    document.head.appendChild(st);
+    document.documentElement.classList.add("tesbih", "carte-nom");
+    const index = () => { const e = parent.cadreEtat && parent.cadreEtat(); return e && typeof e.index === "number" ? e.index : 0; };
+    const echap = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    let pose = false, dernier = -1;
+    function poser() {
+      const i = index(), f = N.liste[i], ar = document.getElementById("ar"), tr = document.getElementById("tr");
+      if (!f || !ar) return;
+      if (i === dernier && ar.querySelector(".tesbih-f")) return;
+      dernier = i;
+      pose = true;
+      ar.classList.add("tesbih-ar");
+      ar.innerHTML = `<span class="tesbih-f" dir="rtl" lang="ar">${f.ar.split(" ").map(m => `<span class="w">${echap(m)}</span>`).join(" ")}</span>`;
+      if (tr) tr.innerHTML = `${echap(f.fr)}<i>${echap(f.ref || "")}</i>`;
+      const h = document.querySelector("#fAr .hint");
+      if (h) h.textContent = document.documentElement.dataset.langue === "ar" ? "« التالي » أو السحب = الاسم التالي · ↻ الفرنسية" : "« Suivant » ou balayage = nom suivant · ↻ Français";
+      const cr = document.querySelector("#fFr .trv > small"); if (cr) cr.hidden = true;
+      pose = false;
+    }
+    addEventListener("click", e => {
+      if (!e.target.closest || !e.target.closest("#ar.tesbih-ar")) return;
+      e.stopImmediatePropagation();
+      if (typeof window.retourner === "function") window.retourner();
+    }, true);
+    poser();
+    // même verset support pour plusieurs noms (59:22–24) : la page hôte appelle bornes() à chaque changement
+    if (self.CADRE) { const b0 = self.CADRE.bornes; self.CADRE.bornes = function () { if (b0) b0.apply(this, arguments); poser(); }; }
+    const vn = document.getElementById("vn"), arEl = document.getElementById("ar");
+    if (vn) new MutationObserver(() => { if (!pose) poser(); }).observe(vn, { childList: true, characterData: true, subtree: true });
+    if (arEl) new MutationObserver(() => { if (!pose && !arEl.querySelector(".tesbih-f")) poser(); }).observe(arEl, { childList: true });
+  }
   function boutonTesbih(carte) {
     const T = parent.TESBIH, b = document.createElement("button");
     b.type = "button"; b.id = "compteur-tesbih";
@@ -1716,6 +1757,7 @@
     if (!carte || !flip || typeof window.retourner !== "function") return;
     if (!self.CADRE && typeof self.go === "function") { boutonRepeter(carte); return; }
     if (self.CADRE && /[?&]tesbih=1(&|$)/.test(location.search) && parent.TESBIH) { boutonTesbih(carte); return; }
+    if (self.CADRE && /[?&]nom=1(&|$)/.test(location.search) && parent.NOMS_CARTE) carteNom(carte);
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.id = "retourner-verset";

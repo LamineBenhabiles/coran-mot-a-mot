@@ -11,7 +11,8 @@
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
 <script src="assets/parties.js"></script>
-<link rel="stylesheet" href="assets/design-system.css?v=relief2" data-design-system><script src="assets/lecture.js?v=homogeneite1"></script>
+<script src="assets/carte-cadre.js"></script>
+<link rel="stylesheet" href="assets/design-system.css?v=cartes1" data-design-system><script src="assets/lecture.js?v=cartes1"></script>
 <style>
 /* Palette et dimensions fondamentales : assets/design-system.css. */
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -36,54 +37,26 @@ h1 span{display:block;text-align:left;font-weight:400;font-family:Amiri,serif;co
 .onglets .plus-links a small{font-size:17px;color:var(--mut)}
 .onglets .plus-links a:focus-visible,.onglets .plus-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 *{box-sizing:border-box}
-#revision{border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0 22px;background:var(--card)}
-#revision h2{font-size:21px;margin:0 0 8px}
-#revision .rev-note{font-size:14px;color:var(--mut);line-height:1.5}
-#revision .rev-carte{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:22px 12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}
-#revision .rev-ar{font:36px/1.6 "Amiri Quran",Amiri,serif}
-#revision .rev-fr{font-size:18px;font-weight:600}
-#revision button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:11px 13px;font:600 14px Literata,serif;cursor:pointer}
-#revision .rev-ref{font-size:12px;color:var(--mut)}
-#revision h2 span{display:block;color:var(--or);font:28px/1.4 Amiri,serif}
-#revision .rev-carte{width:100%;color:var(--ink);touch-action:pan-y}
-#revision .rev-ar{color:var(--or)}
-#revision .rev-navigation{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#revision button:disabled{opacity:.45;cursor:default}
-#revision a{color:var(--mut)}
-.source{margin:16px 0 0;font-size:13px;color:var(--mut)}
-.source a{color:inherit}
-main{padding-block:clamp(12px,3dvh,28px) 4px}
-#revision{padding:clamp(10px,2dvh,16px);margin:12px 0 0}
-#revision h2{margin:0;text-align:center;font-size:20px;line-height:1.3}
-#revision h2 span{font-size:25px}
-#revision p{margin:6px 0;text-align:center}
-#revision .rev-carte{min-height:clamp(160px,calc(100dvh - 405px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),310px);gap:4px;margin:0;padding:12px 8px}
-#revision .rev-ar{font:clamp(36px,11vw,50px)/1.6 Amiri,serif;max-width:100%;white-space:normal}
-#revision .rev-ar[data-allah]{font-size:clamp(52px,16vw,74px);line-height:1.55}
-#revision .rev-fr{font-size:16px;line-height:1.4}
-#revision .rev-ref{display:inline-block;padding:4px;font-size:13px}
-#revision .rev-navigation button{min-height:44px;padding:7px 3px}
-.source{margin:8px 0 0}.source summary{cursor:pointer}
-@media(max-height:680px){main{padding-top:8px}h1{font-size:22px}h1 span{font-size:26px}#revision{margin-top:6px}#revision .rev-ar[data-allah]{font-size:48px}}
+#lire-noms{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:14px 0;border:1px solid var(--red);border-radius:12px;background:var(--red);color:var(--card);font:600 16px Literata,serif;cursor:pointer}
+#lire-noms .arx{color:inherit;font:19px Amiri,serif}
+.intro{color:var(--mut);font-size:14px;margin:4px 0 0}
+#liste-noms{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--ui-radius,18px);background:var(--card)}
+#liste-noms li+li{border-top:1px solid var(--line)}
+#liste-noms button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+#liste-noms .n{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+#liste-noms .fr{font-size:15px;line-height:1.35}
+#liste-noms .fr small{display:block;color:var(--mut);font-size:12px}
+#liste-noms .ar{font:24px/1.5 Amiri,serif;color:var(--or)}
+.source{margin:12px 0 0;font-size:13px;color:var(--mut)}.source a{color:inherit}.source summary{cursor:pointer}
 </style>
 </head>
 <body>
 <main>
 <h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Noms d’Allah</b><span class="ui-title-ar arx" lang="ar" dir="rtl">أسماء الله الحسنى</span></h1>
 
-<section id="revision" aria-labelledby="noms-titre">
-<h2 id="noms-titre">Les noms d’Allah <span lang="ar" dir="rtl">أسماء الله الحسنى</span></h2>
-<p id="position-nom" class="rev-note" aria-live="polite"></p>
-<button type="button" id="carte-nom" class="rev-carte" aria-pressed="false">
-<span id="nom-arabe" class="rev-ar" lang="ar" dir="rtl"></span>
-<span id="nom-sens" class="rev-fr"></span>
-</button>
-<p><a id="nom-verset" class="rev-ref" href="./"></a></p>
-<div class="rev-navigation">
-<button type="button" id="nom-precedent">‹ Précédent</button>
-<button type="button" id="nom-suivant">Suivant ›</button>
-</div>
-</section>
+<p class="intro">Chaque nom sur la même carte que le Tesbih : le nom en arabe, son sens au verso, et le verset où il se trouve.</p>
+<button type="button" id="lire-noms"></button>
+<ul id="liste-noms"></ul>
 <details class="source"><summary>Source</summary><p>Sélection coranique fondée sur le relevé d’Ibn ʿUthaymīn. <a href="https://www.islamweb.net/en/fatwa/94453/Names-of-Allaah-mentioned-in-the-Quran">Référence du relevé</a></p></details>
 </main>
 <script src="sourates.js"></script>
@@ -91,42 +64,35 @@ main{padding-block:clamp(12px,3dvh,28px) 4px}
 (() => {
   const noms = [["اللّٰه","Allah","1:1"],["الرَّحْمَٰن","Le Tout Miséricordieux","59:22"],["الرَّحِيم","Le Très Miséricordieux","59:22"],["الْمَلِك","Le Souverain","59:23"],["الْقُدُّوس","Le Très Saint","59:23"],["السَّلَام","La Source de paix","59:23"],["الْمُؤْمِن","Celui qui accorde la sécurité","59:23"],["الْمُهَيْمِن","Le Gardien vigilant","59:23"],["الْعَزِيز","Le Tout-Puissant","59:23"],["الْجَبَّار","Celui qui impose Sa volonté","59:23"],["الْمُتَكَبِّر","Celui à qui appartient la grandeur","59:23"],["الْخَالِق","Le Créateur","59:24"],["الْبَارِئ","Celui qui donne l’existence","59:24"],["الْمُصَوِّر","Celui qui donne forme","59:24"],["الْحَكِيم","Le Parfaitement Sage","59:24"],["الْأَحَد","L’Unique","112:1"],["الصَّمَد","Celui dont tous dépendent","112:2"],["الْأَعْلَى","Le Très-Haut","87:1"],["الْأَكْرَم","Le Plus Généreux","96:3"],["الْإِلَٰه","La Divinité","2:163"],["الْأَوَّل","Le Premier","57:3"],["الْآخِر","Le Dernier","57:3"],["الظَّاهِر","L’Apparent","57:3"],["الْبَاطِن","Le Caché","57:3"],["الْبَرّ","Celui dont la bonté est immense","52:28"],["الْبَصِير","Celui qui voit tout","42:11"],["التَّوَّاب","Celui qui accueille le repentir","2:37"],["الْحَافِظ","Le Gardien","12:64"],["الْحَسِيب","Celui qui tient compte de tout","4:86"],["الْحَفِيظ","Le Préservateur","11:57"],["الْحَفِيّ","Celui qui fait preuve de sollicitude","19:47"],["الْحَقّ","La Vérité","24:25"],["الْمُبِين","Le Manifeste","24:25"],["الْحَلِيم","Le Longanime","2:225"],["الْحَمِيد","Le Digne de toute louange","31:26"],["الْحَيّ","Le Vivant","2:255"],["الْقَيُّوم","Celui qui subsiste par Lui-même et soutient toute chose","2:255"],["الْخَبِير","Celui qui connaît toute chose en profondeur","6:18"],["الْخَلَّاق","Le Créateur par excellence","15:86"],["الرَّؤُوف","Le Très Compatissant","2:143"],["الرَّزَّاق","Celui qui pourvoit à la subsistance","51:58"],["الرَّقِيب","L’Observateur vigilant","4:1"],["السَّمِيع","Celui qui entend tout","42:11"],["الشَّاكِر","Celui qui reconnaît et récompense le bien","2:158"],["الشَّكُور","Celui qui récompense avec largesse","35:30"],["الشَّهِيد","Le Témoin de toute chose","22:17"],["الْعَالِم","Celui qui connaît l’invisible","72:26"],["الْعَظِيم","L’Immense","2:255"],["الْعَفُوّ","Celui qui efface les fautes","4:99"],["الْعَلِيم","Celui qui sait tout","2:32"],["الْعَلِيّ","Le Très Élevé","2:255"],["الْغَفَّار","Celui qui pardonne sans cesse","20:82"],["الْغَفُور","Le Très Pardonneur","39:53"],["الْغَنِيّ","Celui qui Se suffit à Lui-même","35:15"],["الْفَتَّاح","Celui qui ouvre et tranche","34:26"],["الْقَادِر","Celui qui a pouvoir sur toute chose","6:65"],["الْقَاهِر","Celui qui domine toute chose","6:18"],["الْقَدِير","Celui dont la puissance est entière","67:1"],["الْقَرِيب","Le Proche","2:186"],["الْقَوِيّ","Le Très Fort","22:40"],["الْقَهَّار","Le Dominateur suprême","13:16"],["الْكَبِير","Le Très-Grand","13:9"],["الْكَرِيم","Le Très Généreux","82:6"],["اللَّطِيف","Le Subtil et Bienveillant","6:103"],["الْمُتَعَالِي","Celui qui est au-dessus de toute chose","13:9"],["الْمَتِين","L’Inébranlable","51:58"],["الْمُجِيب","Celui qui répond aux invocations","11:61"],["الْمَجِيد","Le Très Glorieux","11:73"],["الْمُحِيط","Celui qui embrasse toute chose","4:126"],["الْمُقْتَدِر","Celui dont le pouvoir est absolu","54:55"],["الْمُقِيت","Celui qui nourrit et soutient","4:85"],["الْمَلِيك","Le Roi souverain","54:55"],["الْمَوْلَى","Le Maître protecteur","8:40"],["النَّصِير","Celui qui porte secours","8:40"],["الْوَاحِد","L’Un","13:16"],["الْوَارِث","Celui à qui tout revient","15:23"],["الْوَاسِع","Celui dont la générosité et le savoir embrassent tout","2:115"],["الْوَدُود","Le Très Aimant","85:14"],["الْوَكِيل","Celui à qui l’on se confie","39:62"],["الْوَلِيّ","Le Protecteur","42:28"],["الْوَهَّاب","Le Grand Donateur","3:8"]];
   const pages = new Map(SOURATES.map(s => [s.n, s]));
-  const $ = id => document.getElementById(id);
-  const carte = $("carte-nom"), sens = $("nom-sens"), lien = $("nom-verset");
-  const precedent = $("nom-precedent"), suivant = $("nom-suivant");
-  let index = lecture.reprisePage?.index||0;
-  lecture.memoriserPage(()=>({index,face:carte.getAttribute("aria-pressed")==="true"}));
-  const arabeNom = $("nom-arabe");
-  const presenter = carteRevision(carte,avancer);
-  function afficher() {
-    const [arabe, francais, reference] = noms[index];
-    const [sourate, verset] = reference.split(":").map(Number);
-    const chapitre = pages.get(sourate);
-    $("position-nom").textContent = (index + 1) + " / " + noms.length;
-    $("nom-arabe").textContent = arabe;
-    $("nom-arabe").toggleAttribute("data-allah", index === 0);
-    sens.textContent = francais;
-    presenter(arabeNom,sens);
-    lien.textContent = (chapitre?.fr || "Sourate " + sourate) + " · " + reference;
-    lien.href = chapitre ? chapitre.page + (sourate === 1 ? "#lire" : "") : "https://quranenc.com/fr/browse/french_hameedullah/" + sourate + "#" + verset;
-    lien.onclick = chapitre ? event => {
-      event.preventDefault();
-      lecture.ouvrir(sourate, verset, lien.href);
-    } : null;
-    precedent.disabled = index === 0;
-    suivant.disabled = index === noms.length - 1;
-  }
-  function avancer(delta) {
-    const prochain = index + delta;
-    if (prochain < 0 || prochain >= noms.length) return;
-    index = prochain;
-    afficher();
-  }
-  precedent.onclick = () => avancer(-1);
-  suivant.onclick = () => avancer(1);
-  afficher();
-  if(lecture.reprisePage?.face)carte.click();
-  lecture.replacer();
+  // Carte commune (Lamine, 2026-12-19) : la carte du Tesbih, le nom à la place de la formule.
+  const liste = noms.map(([ar, fr, ref], i) => {
+    const [s, v] = ref.split(":").map(Number);
+    return { i, s, v, ar, fr, ref: (pages.get(s)?.fr || "Sourate " + s) + " · " + ref };
+  });
+  window.NOMS_CARTE = { liste };
+  const id = x => "nom-" + x.i;
+  const ouvrir = i => {
+    if (i != null) try { localStorage.setItem("position-noms", JSON.stringify(id(liste[i]))); } catch {}
+    CarteCadre.plein({ items: liste, cle: "noms", identifiant: id, query: "&nom=1", libelle: "Noms d’Allah", apres: majBouton });
+  };
+  const bouton = document.getElementById("lire-noms");
+  const reprise = () => { try { return JSON.parse(localStorage.getItem("position-noms")); } catch { return null; } };
+  const majBouton = () => {
+    const r = reprise(), k = liste.findIndex(x => id(x) === r);
+    bouton.innerHTML = (k > 0 ? "Reprendre au nom " + (k + 1) : "Lire en cartes") + ' <span class="arx" lang="ar" dir="rtl">' + (k > 0 ? "متابعة" : "قراءة بالبطاقات") + "</span>";
+  };
+  bouton.onclick = () => ouvrir(null);
+  const ul = document.getElementById("liste-noms");
+  liste.forEach(x => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="n">' + (x.i + 1) + '</span><span class="fr">' + x.fr + "<small>" + x.ref + '</small></span><span class="ar" lang="ar" dir="rtl">' + x.ar + "</span>";
+    b.onclick = () => ouvrir(x.i);
+    li.append(b); ul.append(li);
+  });
+  majBouton();
+  addEventListener("focus", majBouton);
+  document.addEventListener("visibilitychange", majBouton);
 })();
 </script>
 </body>
