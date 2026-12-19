@@ -37,3 +37,7 @@
 .s .etf svg{width:23px;height:23px}
 .s .etf.on svg{filter:none}
 @media(max-width:350px){.s .tgi{gap:3px}.s .tgi .tg.avance{padding-inline:5px}.s .num{min-width:20px}}
+
+/* Liste de cellules de sourate réutilisable hors de l’accueil (Al-Fâtiha, Fil d’or global). */
+.cellules{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cellules>li{margin:0}
