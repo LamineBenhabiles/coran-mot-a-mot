@@ -232,7 +232,15 @@
       texte(bloc,"small",label);
       if(ref){const b=texte(bloc,"bdi",ref,"ref-avant");b.dir="ltr"}
       if(titre)texte(bloc,"h2",titre);
-      if(contenu)texte(bloc,options.citation?"blockquote":"p",contenu,options.citation?"citation-transition":undefined);
+      if(contenu){
+        // Les références (s:v–w) restent lisibles de gauche à droite, même dans un texte arabe.
+        const para=texte(bloc,options.citation?"blockquote":"p","",options.citation?"citation-transition":undefined);
+        for(const morceau of String(contenu).split(/(\(\d+:[^)]*\))/)){
+          if(!morceau)continue;
+          if(/^\(\d+:/.test(morceau)){const b=document.createElement("bdi");b.dir="ltr";b.textContent=morceau;para.append(b);}
+          else para.append(morceau);
+        }
+      }
       if(options.repere)texte(bloc,"small",options.repere,"repere-transition");
       const i=rubriques.length;
       const btn=options.sansOnglet?null:texte(onglets,"button",court);
