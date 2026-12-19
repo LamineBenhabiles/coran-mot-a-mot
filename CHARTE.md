@@ -328,3 +328,4 @@ Al-Fâtiha, page d’un verset (Lamine, 2026-12-19) : bouton « Commencer la lec
 Lecteur plein écran (CarteCadre.plein) : un retour arrière du navigateur (ou balayage iOS) referme le lecteur (Lamine, 2026-12-19 : il restait ouvert par-dessus la page et bloquait les touchers).
 
 Al-Fâtiha : au retour à la liste des 7 versets (bouton ou retour arrière), on revient à la position de défilement quittée ; position gardée par vue dans sessionStorage « fatiha-positions » (Lamine, 2026-12-19).
+- Versets 5 et 7 d'Al-Fâtiha : chaque partie du verset a son en-tête (badge Partie k/n, expression arabe, traduction, nombre de sourates) et sa couleur sur le fil et les pastilles (5 = 2 parties, 7 = 3 parties). Le texte du Coran n'est pas modifié.
