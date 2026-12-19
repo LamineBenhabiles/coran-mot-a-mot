@@ -72,5 +72,18 @@ function show(){
  }
  if(precedent){const v=precedent.split("-").slice(0,2).join("-"),r=catalogue.querySelector('a[href="#'+v+'"]');if(r){r.scrollIntoView({block:"center"});r.focus({preventScroll:true})}}
 }
-window.addEventListener("hashchange",show);show();
+// Navigation locale : réafficher même si le fragment est déjà sélectionné.
+window.addEventListener("click",e=>{
+ const a=e.target.closest?.("#atlas-fil a[href^='#']");
+ if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const hash=a.getAttribute("href");
+ if(hash!=="#familles"&&!panels.some(p=>hash==="#"+p.id))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(location.hash!==hash)history.pushState(null,"",hash);
+ show();
+},true);
+window.addEventListener("hashchange",show);
+window.addEventListener("popstate",show);
+window.addEventListener("pageshow",show);
+show();
 })();</script></body></html>
