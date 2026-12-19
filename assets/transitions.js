@@ -2703,8 +2703,8 @@ self.transitionsLecture = {
  },
  "31": {
   "1": [
-   "Louqman apprend à son fils à relier la reconnaissance envers Allah aux gestes les plus discrets, jusqu’au volume de sa voix. Le Livre guide ceux qui font le bien. Un père va montrer comment transmettre ce bien dans une conversation.",
-   "يربط لقمان في وصاياه شكر الله بالتوحيد والأفعال الدقيقة حتى طريقة المشي وخفض الصوت. الكتاب هدى للمحسنين؛ وتأتي وصايا لقمان لتبيّن كيف يُنقل هذا الخير في خطاب الأب لابنه.",
+   "Louqman apprend à son fils à relier la reconnaissance envers Allah aux gestes les plus discrets, jusqu’au volume de sa voix (31:12–19). Le Livre guide ceux qui font le bien (31:2–3). Un père va montrer comment transmettre ce bien dans une conversation (31:13).",
+   "يربط لقمان في وصاياه شكر الله بالتوحيد والأفعال الدقيقة حتى طريقة المشي وخفض الصوت (31:12–19). الكتاب هدى للمحسنين (31:2–3)؛ وتأتي وصايا لقمان لتبيّن كيف يُنقل هذا الخير في خطاب الأب لابنه (31:13).",
    "Le Livre plein de sagesse",
    "الكتاب الحكيم",
    11,
@@ -2713,8 +2713,8 @@ self.transitionsLecture = {
    2
   ],
   "12": [
-   "Même enfoui dans une roche, un grain infime reste connu d’Allah. Aucun geste n’est trop petit pour compter, même la manière de marcher ou de parler.",
-   "لا تخفى على الله حبة خردل في صخرة، فلا يصغر عمل عن علمه؛ حتى المشي والقول لهما أدب.",
+   "Même enfoui dans une roche, un grain infime reste connu d’Allah (31:16). Aucun geste n’est trop petit pour compter, même la manière de marcher ou de parler (31:18–19).",
+   "لا تخفى على الله حبة خردل في صخرة، فلا يصغر عمل عن علمه (31:16)؛ حتى المشي والقول لهما أدب (31:18–19).",
    "Les conseils de Luqmân à son fils",
    "وصايا لقمان لابنه",
    19,
@@ -2723,8 +2723,8 @@ self.transitionsLecture = {
    12
   ],
   "20": [
-   "Du grain minuscule aux océans changés en encre, l’échelle s’inverse. Toutes les plumes du monde n’épuiseraient pas les paroles d’Allah.",
-   "من الحبة الصغيرة إلى البحار مدادًا والأشجار أقلامًا، لا تنفد كلمات الله.",
+   "Du grain minuscule aux océans changés en encre, l’échelle s’inverse. Toutes les plumes du monde n’épuiseraient pas les paroles d’Allah (31:27).",
+   "من الحبة الصغيرة إلى البحار مدادًا والأشجار أقلامًا، لا تنفد كلمات الله (31:27).",
    "Les bienfaits d'Allah · les arbres et la mer",
    "نعم الله · الشجر والبحر",
    32,
@@ -2733,8 +2733,8 @@ self.transitionsLecture = {
    20
   ],
   "33": [
-   "À cette immensité répond une limite familière. Même un père avisé ignore ce qu’il gagnera demain et ne pourra répondre à la place de son enfant.",
-   "وفي مقابل هذا الاتساع لا يدري الإنسان ماذا يكسب غدًا، ولا يجزي والد عن ولده يوم القيامة.",
+   "À cette immensité répond une limite familière. Même un père avisé ignore ce qu’il gagnera demain (31:34) et ne pourra répondre à la place de son enfant (31:33).",
+   "وفي مقابل هذا الاتساع لا يدري الإنسان ماذا يكسب غدًا (31:34)، ولا يجزي والد عن ولده يوم القيامة (31:33).",
    "Craignez le Jour · l'Heure",
    "اخشوا يوما · الساعة",
    34,
@@ -2745,8 +2745,8 @@ self.transitionsLecture = {
  },
  "32": {
   "1": [
-   "Celui qui reconnaît dès aujourd’hui son Créateur se prosterne librement avant le jour où l’évidence ne laissera plus de temps pour agir. L’argile évoque notre commencement. Le retour du corps à la terre ne peut donc empêcher une nouvelle création.",
-   "من سجد لله مختارًا في الدنيا يختلف عمن لا يعترف بالبعث إلا حين لا يستطيع الرجوع للعمل. تبدأ نشأة الإنسان من طين؛ فلا يمنع رجوع جسده إلى الأرض أن يعيد الله خلقه.",
+   "Celui qui reconnaît dès aujourd’hui son Créateur se prosterne librement (32:15) avant le jour où l’évidence ne laissera plus de temps pour agir (32:12). L’argile évoque notre commencement (32:7). Le retour du corps à la terre ne peut donc empêcher une nouvelle création (32:10–11).",
+   "من سجد لله مختارًا في الدنيا (32:15) يختلف عمن لا يعترف بالبعث إلا حين لا يستطيع الرجوع للعمل (32:12). تبدأ نشأة الإنسان من طين (32:7)؛ فلا يمنع رجوع جسده إلى الأرض أن يعيد الله خلقه (32:10–11).",
    "Le Livre et la création de l'homme",
    "الكتاب وخلق الإنسان",
    9,
@@ -2755,8 +2755,8 @@ self.transitionsLecture = {
    2
   ],
   "10": [
-   "Ceux qui doutaient voudraient retourner agir une fois convaincus. Le récit déplace l’attention vers ce qui reste possible aujourd’hui.",
-   "حين يعاين المجرمون الحق يطلبون الرجوع ليعملوا صالحًا، فيوجّهنا المشهد إلى ما يمكن فعله قبل ذلك.",
+   "Ceux qui doutaient voudraient retourner agir une fois convaincus (32:12). Le récit déplace l’attention vers ce qui reste possible aujourd’hui.",
+   "حين يعاين المجرمون الحق يطلبون الرجوع ليعملوا صالحًا (32:12)، فيوجّهنا المشهد إلى ما يمكن فعله قبل ذلك.",
    "L'Ange de la mort · les criminels",
    "ملك الموت · المجرمون",
    14,
@@ -2765,8 +2765,8 @@ self.transitionsLecture = {
    10
   ],
   "15": [
-   "Ceux qui se lèvent la nuit renoncent librement au repos. À leur œuvre discrète répond une joie encore cachée.",
-   "في مقابل الندم، يسجد المؤمنون عند التذكير وتتجافى جنوبهم عن المضاجع؛ ويُوعدون بقرة أعين لم يحيطوا بها.",
+   "Ceux qui se lèvent la nuit renoncent librement au repos (32:16). À leur œuvre discrète répond une joie encore cachée (32:17).",
+   "في مقابل الندم، يسجد المؤمنون عند التذكير وتتجافى جنوبهم عن المضاجع (32:15–16)؛ ويُوعدون بقرة أعين لم يحيطوا بها (32:17).",
    "Ceux qui se prosternent · croyant et pervers",
    "الذين يخرون سجدا · المؤمن والفاسق",
    22,
@@ -2775,8 +2775,8 @@ self.transitionsLecture = {
    15
   ],
   "23": [
-   "La patience des guides d’autrefois et l’eau qui rejoint un sol aride invitent à attendre sans exiger de voir déjà le résultat.",
-   "وتذكّر إمامة الصابرين وإحياء الأرض الجرز بأن الثبات لا يشترط رؤية النتيجة الآن.",
+   "La patience des guides d’autrefois (32:24) et l’eau qui rejoint un sol aride (32:27) invitent à attendre sans exiger de voir déjà le résultat (32:28–30).",
+   "وتذكّر إمامة الصابرين (32:24) وإحياء الأرض الجرز (32:27) بأن الثبات لا يشترط رؤية النتيجة الآن (32:28–30).",
    "Moïse · le jour de la Victoire",
    "موسى · يوم الفتح",
    30,
@@ -2787,8 +2787,8 @@ self.transitionsLecture = {
  },
  "33": {
   "1": [
-   "Dans la famille comme au cœur du siège, la parole donnée oblige à préférer la vérité aux apparences et à la peur du regard des autres. Appeler quelqu’un son fils ne modifie pas sa filiation. Préserver son origine n’empêche pas de le traiter en frère.",
-   "في الأسرة كما في الشدة تحمّلنا الأمانة على تقديم الحق على الظاهر وخوف الناس. لا يجعل استلحاق الإنسان ولدًا دعيّه ابنًا في النسب؛ فيُدعى لأبيه أو يُراعى حقه في الأخوة.",
+   "Dans la famille (33:4–6) comme au cœur du siège (33:9–11), la parole donnée oblige à préférer la vérité aux apparences et à la peur du regard des autres. Appeler quelqu’un son fils ne modifie pas sa filiation (33:4–5). Préserver son origine n’empêche pas de le traiter en frère (33:5).",
+   "في الأسرة (33:4–6) كما في الشدة (33:9–11) تحمّلنا الأمانة على تقديم الحق على الظاهر وخوف الناس. لا يجعل استلحاق الإنسان ولدًا دعيّه ابنًا في النسب (33:4–5)؛ فيُدعى لأبيه أو يُراعى حقه في الأخوة (33:5).",
    "Ô Prophète · les fils adoptifs",
    "يا أيها النبي · الأدعياء",
    8,
@@ -2797,8 +2797,8 @@ self.transitionsLecture = {
    1
   ],
   "9": [
-   "Au siège, les cœurs montent à la gorge. L’image rend la panique sensible et les promesses sont mises à l’épreuve.",
-   "عند الأحزاب تبلغ القلوب الحناجر، فتظهر من الشدة حقيقة الوعود والمواقف.",
+   "Au siège, les cœurs montent à la gorge (33:10). L’image rend la panique sensible et les promesses sont mises à l’épreuve (33:11–15, 23).",
+   "عند الأحزاب تبلغ القلوب الحناجر (33:10)، فتظهر من الشدة حقيقة الوعود والمواقف (33:11–15، 23).",
    "Les coalisés",
    "الأحزاب",
    27,
@@ -2807,8 +2807,8 @@ self.transitionsLecture = {
    9
   ],
   "28": [
-   "Après la pression extérieure, le choix entre le confort et la vie auprès du Prophète se pose dans son foyer.",
-   "بعد الضغط خارج البيوت يأتي تخيير أزواج النبي بين متاع الحياة الدنيا وبين الله ورسوله والدار الآخرة.",
+   "Après la pression extérieure, le choix entre le confort et la vie auprès du Prophète se pose dans son foyer (33:28–29).",
+   "بعد الضغط خارج البيوت يأتي تخيير أزواج النبي بين متاع الحياة الدنيا وبين الله ورسوله والدار الآخرة (33:28–29).",
    "Les épouses du Prophète",
    "أزواج النبي",
    35,
@@ -2817,8 +2817,8 @@ self.transitionsLecture = {
    28
   ],
   "36": [
-   "Le mariage après le divorce de Zayd applique la distinction initiale entre fils adoptif et fils biologique.",
-   "ويظهر الفرق بين النسب والتبنّي في الزواج بعد زيد، وينص القرآن على رفع الحرج في أزواج الأدعياء.",
+   "Le mariage après le divorce de Zayd applique la distinction initiale entre fils adoptif et fils biologique (33:37, 40).",
+   "ويظهر الفرق بين النسب والتبنّي في الزواج بعد زيد (33:37)، وينص القرآن على رفع الحرج في أزواج الأدعياء (33:37، 40).",
    "Il n'appartient pas à un croyant · Zayd",
    "وما كان لمؤمن · زيد",
    40,
@@ -2827,8 +2827,8 @@ self.transitionsLecture = {
    36
   ],
   "41": [
-   "Le Prophète est comparé à une lampe. Par son exemple, la direction à prendre devient visible.",
-   "يُوصف النبي بأنه سراج منير وداع إلى الله بإذنه، فتوضّح رسالته وجهة السير.",
+   "Le Prophète est comparé à une lampe (33:46). Par son exemple, la direction à prendre devient visible (33:45–46).",
+   "يُوصف النبي بأنه سراج منير وداع إلى الله بإذنه (33:46)، فتوضّح رسالته وجهة السير (33:45).",
    "Évoquez Allah · le Prophète envoyé",
    "اذكروا الله · النبي المرسل",
    48,
@@ -2837,8 +2837,8 @@ self.transitionsLecture = {
    41
   ],
   "49": [
-   "Honorer ce guide implique aussi de respecter son intimité. La fin du repas marque le moment de partir.",
-   "ويقتضي أدب التعامل مع الرسول احترام بيته ووقت انصراف الضيوف، بعد بيان حقوق النساء.",
+   "Honorer ce guide implique aussi de respecter son intimité. La fin du repas marque le moment de partir (33:53).",
+   "ويقتضي أدب التعامل مع الرسول احترام بيته ووقت انصراف الضيوف (33:53)، بعد بيان حقوق النساء (33:49–52).",
    "Mariage et règles de la maison",
    "النكاح وآداب البيت",
    55,
@@ -2847,8 +2847,8 @@ self.transitionsLecture = {
    49
   ],
   "56": [
-   "Le respect de sa maison s’élargit à l’interdiction de nuire aux croyants et aux croyantes.",
-   "يتسع أدب التعامل مع النبي إلى النهي عن إيذاء المؤمنين والمؤمنات بغير ما اكتسبوا.",
+   "Le respect de sa maison s’élargit à l’interdiction de nuire aux croyants et aux croyantes (33:58).",
+   "يتسع أدب التعامل مع النبي إلى النهي عن إيذاء المؤمنين والمؤمنات بغير ما اكتسبوا (33:58).",
    "Allah et Ses anges prient sur le Prophète · le voile",
    "إن الله وملائكته يصلون على النبي · الحجاب",
    62,
@@ -2857,8 +2857,8 @@ self.transitionsLecture = {
    56
   ],
   "63": [
-   "Le dépôt accepté par l’homme donne tout son poids à cette responsabilité. Chacun répondra de ses paroles.",
-   "وتنتهي السورة بذكر الساعة والأمانة التي حملها الإنسان، لتعود إلى ثقل المسؤولية عن أعماله.",
+   "Le dépôt accepté par l’homme donne tout son poids à cette responsabilité (33:72). Chacun répondra de ses paroles (33:70–71).",
+   "وتنتهي السورة بذكر الساعة والأمانة التي حملها الإنسان (33:63، 72)، لتعود إلى ثقل المسؤولية عن أعماله (33:70–71).",
    "L'Heure · le dépôt confié",
    "الساعة · الأمانة",
    73,
@@ -2869,8 +2869,8 @@ self.transitionsLecture = {
  },
  "34": {
   "1": [
-   "La gratitude se mesure à ce que l’on fait de son pouvoir et de ses ressources avant de les perdre. Rien, même le poids d’une poussière, n’échappe à Allah. Il connaît donc l’usage de chaque bienfait.",
-   "يتبيّن الشكر بما يُعمل بالسلطان والرزق قبل زوالهما. لا يغيب عن الله مثقال ذرة في السماوات ولا في الأرض؛ فلا يغيب عنه استعمال النعم.",
+   "La gratitude se mesure à ce que l’on fait de son pouvoir et de ses ressources avant de les perdre (34:13, 15–17). Rien, même le poids d’une poussière, n’échappe à Allah (34:3). Il connaît donc l’usage de chaque bienfait.",
+   "يتبيّن الشكر بما يُعمل بالسلطان والرزق قبل زوالهما (34:13، 15–17). لا يغيب عن الله مثقال ذرة في السماوات ولا في الأرض (34:3)؛ فلا يغيب عنه استعمال النعم.",
    "La louange et l'Heure",
    "الحمد والساعة",
    9,
@@ -2879,8 +2879,8 @@ self.transitionsLecture = {
    1
   ],
   "10": [
-   "Les djinns continuent à travailler après la mort de Soulayman. La chute de son bâton révèle les limites de leur savoir.",
-   "تستمر الجن في العمل بعد موت سليمان، وتكشف دابة الأرض التي تأكل منسأته حدود علمهم بالغيب.",
+   "Les djinns continuent à travailler après la mort de Soulayman. La chute de son bâton révèle les limites de leur savoir (34:14).",
+   "تستمر الجن في العمل بعد موت سليمان، وتكشف دابة الأرض التي تأكل منسأته حدود علمهم بالغيب (34:14).",
    "David et Salomon",
    "داود وسليمان",
    14,
@@ -2889,8 +2889,8 @@ self.transitionsLecture = {
    10
   ],
   "15": [
-   "La famille de Daoud devait remercier en agissant. À Saba, l’ingratitude transforme l’abondance des jardins en pénurie.",
-   "أُمر آل داود أن يعملوا شكرًا، بينما يبرز في نبأ سبأ تبدل الجنتين بعد الإعراض.",
+   "La famille de Daoud devait remercier en agissant (34:13). À Saba, l’ingratitude transforme l’abondance des jardins en pénurie (34:15–17).",
+   "أُمر آل داود أن يعملوا شكرًا (34:13)، بينما يبرز في نبأ سبأ تبدل الجنتين بعد الإعراض (34:15–17).",
    "Saba et ses deux jardins",
    "سبأ وجنتاه",
    21,
@@ -2899,8 +2899,8 @@ self.transitionsLecture = {
    15
   ],
   "22": [
-   "Si même les puissants dépendent d’Allah, les associés invoqués ne possèdent pas de quoi garantir leur secours.",
-   "إذا كان أهل السلطان أنفسهم مفتقرين إلى الله فلا يملك المدعوون من دونه ما يضمن نصرتهم.",
+   "Si même les puissants dépendent d’Allah, les associés invoqués ne possèdent pas de quoi garantir leur secours (34:22–23).",
+   "إذا كان أهل السلطان أنفسهم مفتقرين إلى الله فلا يملك المدعوون من دونه ما يضمن نصرتهم (34:22–23).",
    "Dis : « Invoquez ceux que vous prétendez »",
    "قل: «ادعوا الذين زعمتم»",
    30,
@@ -2909,8 +2909,8 @@ self.transitionsLecture = {
    22
   ],
   "31": [
-   "Les suiveurs découvrent cette impuissance quand leurs chefs refusent de porter leur responsabilité.",
-   "ويتبين ذلك حين يتبرأ المستكبرون ممن استضعفوهم يوم الحساب.",
+   "Les suiveurs découvrent cette impuissance quand leurs chefs refusent de porter leur responsabilité (34:31–33).",
+   "ويتبين ذلك حين يتبرأ المستكبرون ممن استضعفوهم يوم الحساب (34:31–33).",
    "Le dialogue des suiveurs et des orgueilleux",
    "حوار المستضعفين والمستكبرين",
    42,
@@ -2919,8 +2919,8 @@ self.transitionsLecture = {
    31
   ],
   "43": [
-   "Pour échapper à cet entraînement collectif, la fin invite à examiner calmement le message, seul ou à deux.",
-   "حتى لا يتبع الإنسان الجماعة بلا نظر، يدعوه الختام إلى القيام لله مثنى وفرادى ثم التفكر.",
+   "Pour échapper à cet entraînement collectif, la fin invite à examiner calmement le message, seul ou à deux (34:46).",
+   "حتى لا يتبع الإنسان الجماعة بلا نظر، يدعوه الختام إلى القيام لله مثنى وفرادى ثم التفكر (34:46).",
    "Dis : « Je vous exhorte à une seule chose »",
    "قل: «إنما أعظكم بواحدة»",
    54,
