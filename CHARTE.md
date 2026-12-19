@@ -302,3 +302,5 @@ Validation exégétique approfondie distincte de cette proposition éditoriale.
 Les douze listes Al-Fâtiha sont ponctuées de repères pédagogiques bilingues discrets, sans cartes, numérotation ni clic supplémentaire. Les repères décrivent des angles de lecture proposés, non des catégories exégétiques exclusives.
 
 Compteurs Al-Fâtiha : icône de livre et nombre unique à gauche du verset, sans libellé bilingue visible ; libellé accessible conservé. Le verset entier reste cliquable et son numéro reste distinct.
+
+Le catalogue du Fil d’or global reprend le style léger Al-Fâtiha : entrées centrées sans bordures ni flèches répétées, compteur unique avec icône de livre à gauche, descriptions secondaires discrètes. Les parcours et leurs contenus restent inchangés.

@@ -34,16 +34,19 @@ function read(list,label,b){
  if(!list.length)return;
  CarteCadre.plein({items:list,query:home?"&atlas=1&fil-accueil=1":"&atlas=1",libelle:label,apres:()=>b.focus({preventScroll:true})});
 }
+const style=create("style");style.textContent="#atlas-fil .fil-global-menu{display:grid;gap:2px;max-width:640px;margin:auto}#atlas-fil .fil-global-menu .fil-row{display:grid;grid-template-columns:34px minmax(0,1fr);direction:ltr;align-items:center;gap:8px;width:100%;min-height:44px;padding:10px 4px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--ink);text-align:center}#atlas-fil .fil-global-menu .fil-row:hover,#atlas-fil .fil-global-menu .fil-row:active{background:var(--card)}#atlas-fil .fil-global-menu .fil-label{display:grid;gap:3px;text-align:center;min-width:0}#atlas-fil .fil-global-menu .fil-label strong{font-size:18px;font-weight:500;text-align:center}#atlas-fil .fil-global-menu .fil-label strong.fil-ar{font:clamp(23px,5.6vw,32px)/1.5 Amiri,serif}#atlas-fil .fil-global-menu .fil-label small{font-size:12px;color:var(--mut);text-align:center}#atlas-fil .fil-global-count{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--red);font-size:12px;font-variant-numeric:tabular-nums}";document.head.append(style);
 function catalog(){
  family=null;setUrl(0);view.replaceChildren();
  bilingual(view,"Sept parcours de compréhension, à partir des fils d’or des 114 sourates.","سبعة مسارات للفهم، انطلاقًا من الخيط الناظم لكل سورة من السور الـ114.");
- const list=create("div",null,"fil-list surface");
+ const list=create("div",null,"fil-global-menu");
  self.filOrGlobal.forEach((g,i)=>{
   const btn=button(null,()=>showFamily(i),"fil-row");
   const label=create("span",null,"fil-label");
   bilingual(label,g.fr,g.ar,"strong");bilingual(label,g.desc[0],g.desc[1],"small");
-  const count=create("span",g.steps.length+" "+t("sourates","سورة"),"mut");
-  label.append(count);btn.append(label,create("span",ar?"‹":"›","fil-chevron"));list.append(btn);
+  const count=create("span",null,"fil-global-count");
+  count.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 5v15c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 1zm0 0v14"/></svg>';
+  count.append(create("span",String(g.steps.length)));count.setAttribute("aria-label",g.steps.length+" "+t("sourates","سورة"));
+  btn.append(count,label);list.append(btn);
  });view.append(list);
 }
 // Les groupes apparaissent uniquement dans les cartes des sourates contiguës.
