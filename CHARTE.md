@@ -326,3 +326,4 @@ Validation exégétique approfondie distincte de cette proposition éditoriale.
 
 Les douze listes Al-Fâtiha sont ponctuées de repères pédagogiques bilingues discrets. Les repères décrivent des angles de lecture proposés, non des catégories exégétiques exclusives.
 - Lecture en cartes d'un parcours (query « compter=1 ») : les versets lus comptent (extras.js ne neutralise plus lecture.vu) ; ailleurs (Thèmes…), une carte regardée ne compte toujours pas.
+- Parcours (Al-Fâtiha, Fil d'or) : lignes de sourate compactes (« pourquoi ici » replié derrière ▾ sur la ligne) et groupes repliables (.fo-gbar : titre, nombre de sourates, « k/n lues ») ; seul le groupe de la première sourate non lue est ouvert au chargement (ProgParcours.groupes).

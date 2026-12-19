@@ -117,7 +117,7 @@ function showFamily(i,focus=true){
  if(standalone){entete.append(create("small",t("Parcours "+(i+1)+" sur "+self.filOrGlobal.length,"المسار "+(i+1)+" من "+self.filOrGlobal.length),"fo-sur"));titres(entete,g.fr,g.ar,"h2","fo-titres fo-h");entete.append(create("p",t(g.desc[0],g.desc[1]),"fo-desc"));const o=ORIENT[i];if(o){const po=create("p",null,"fo-orient"),f=create("span",o[0],"frx"),a=create("span",o[1],"arx");f.lang="fr";a.lang="ar";a.dir="rtl";po.append(f,a);entete.append(po)}}
  else{bilingual(entete,g.fr,g.ar,"h2");bilingual(entete,g.desc[0],g.desc[1]);}
  view.append(entete);
- const cleP="fil-or-"+(i+1),majP=()=>{if(standalone&&self.ProgParcours&&start.querySelector){ProgParcours.bouton(start,g.steps.map(s=>s.n));ProgParcours.points(view)}};
+ const cleP="fil-or-"+(i+1),majP=()=>{if(standalone&&self.ProgParcours&&start.querySelector){ProgParcours.bouton(start,g.steps.map(s=>s.n));ProgParcours.points(view);ProgParcours.groupes(view.querySelector(".fo-fil"))}};
  const start=button(null,()=>{if(standalone&&self.ProgParcours&&start.dataset)ProgParcours.ouvrir(cleP,start,g.steps.map(s=>s.n));read(g.steps.flatMap(all),t(g.fr,g.ar),start,standalone?cleP:undefined,majP)},standalone?"fil-start fo-lire":"fil-start fil-read-link");
  if(standalone){const nbV=g.steps.reduce((n,s)=>n+meta.get(s.n).versets,0);
   const ic=create("span",null,"fo-lire-ic");ic.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
