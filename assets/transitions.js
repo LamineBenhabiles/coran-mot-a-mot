@@ -4,7 +4,7 @@ self.transitionsLecture = {
  "1": {
   "1": [
    "La louange ouvre le parcours : miséricorde et Jour du jugement (1:2–4) nous font reconnaître Celui à qui nous allons demander de nous guider.",
-   "تفتتح الصلاة بالثناء على الله ورحمته وملك يوم الدين؛ فمعرفة الرب تسبق دعاءه.",
+   "تفتتح الصلاة بالثناء على الله ورحمته وملك يوم الدين (1:2–4)؛ فمعرفة الرب تسبق دعاءه.",
    "Louange et attributs d’Allah",
    "الثناء على الله وصفاته",
    4,
@@ -14,7 +14,7 @@ self.transitionsLecture = {
   ],
   "5": [
    "Après avoir parlé d’Allah, nous nous adressons directement à Lui. L’adoration et la demande d’aide (1:5) préparent la demande essentielle : celle d’être guidés.",
-   "بعد الحديث عن الله نخاطبه مباشرة. وتكرار «إياك» يجمع إفراد الله بالعبادة والاستعانة.",
+   "بعد الحديث عن الله نخاطبه مباشرة. وتكرار «إياك» يجمع إفراد الله بالعبادة والاستعانة (1:5).",
    "Adoration et demande de secours",
    "العبادة والاستعانة",
    5,
@@ -24,7 +24,7 @@ self.transitionsLecture = {
   ],
   "6": [
    "L’aide demandée devient une demande de guidance (1:6–7). La sourate s’achève sur le choix d’un chemin, celui des personnes comblées de bienfaits, et la crainte de s’en écarter.",
-   "تأخذ الاستعانة صورة طلب الهداية إلى الصراط المستقيم، صراط المنعم عليهم، مع تمييزه عن سبل الغضب والضلال.",
+   "تأخذ الاستعانة صورة طلب الهداية إلى الصراط المستقيم، صراط المنعم عليهم، مع تمييزه عن سبل الغضب والضلال (1:6–7).",
    "La demande de guidée",
    "طلب الهداية",
    7,
@@ -288,7 +288,7 @@ self.transitionsLecture = {
   ],
   "10": [
    "La fermeté du cœur ne repose pas sur les biens ni les enfants. Allah donne et retire la royauté (3:26) ; L’aimer implique de suivre Son Messager (3:31). Le pouvoir et le savoir ne dispensent donc pas de Lui obéir.",
-   "وإذا كان العلم لا يغني عن الافتقار إلى الله، فكذلك الملك والمال. فالله يؤتي الملك وينزعه، ودليل المحبة اتباع الرسول.",
+   "وإذا كان العلم لا يغني عن الافتقار إلى الله، فكذلك الملك والمال. فالله يؤتي الملك وينزعه (3:26)، ودليل المحبة اتباع الرسول (3:31).",
    "La vraie assurance, la souveraineté et l’obéissance",
    "الأمان الحق والملك والطاعة",
    32,
@@ -298,7 +298,7 @@ self.transitionsLecture = {
   ],
   "33": [
    "La confiance évoquée au début prend une forme concrète : en découvrant la subsistance de Maryam, Zakariya demande à Allah une descendance malgré son âge (3:37–40).",
-   "في المحراب يرى زكريا رزق مريم، فيدعو ربّه أن يهبه ذرية رغم كبره.",
+   "في المحراب يرى زكريا رزق مريم (3:37)، فيدعو ربّه أن يهبه ذرية رغم كبره (3:38–40).",
    "La famille d’Imran, Maryam et Zakariya",
    "آل عمران ومريم وزكريا",
    41,
@@ -308,7 +308,7 @@ self.transitionsLecture = {
   ],
   "42": [
    "Après Yahya, la naissance d’Issa montre encore la puissance du Créateur. Le rapprochement avec Adam (3:59) éclaire la discussion sur la nature d’Issa : tous deux dépendent de la volonté d’Allah.",
-   "بعد بشارة يحيى تأتي بشارة عيسى دون أب، ويذكّر القرآن بخلق آدم دون أبوين.",
+   "بعد بشارة يحيى تأتي بشارة عيسى دون أب (3:45–47)، ويذكّر القرآن بخلق آدم دون أبوين (3:59).",
    "Maryam, Issa et ses signes",
    "مريم وعيسى وآياته",
    63,
@@ -318,7 +318,7 @@ self.transitionsLecture = {
   ],
   "64": [
    "Le débat sur Issa débouche sur l’appel à une parole commune : adorer Allah seul (3:64). Ibrahim, antérieur à la Torah et à l’Évangile, donne un repère face aux divisions (3:65–67).",
-   "بعد بيان شأن عيسى، تُدعى أهل الكتاب إلى كلمة سواء، ويُذكر أن إبراهيم كان قبل نزول التوراة والإنجيل.",
+   "بعد بيان شأن عيسى، تُدعى أهل الكتاب إلى كلمة سواء (3:64)، ويُذكر أن إبراهيم كان قبل نزول التوراة والإنجيل (3:65–67).",
    "Les gens du Livre et la voie d’Ibrahim",
    "أهل الكتاب وملة إبراهيم",
    101,
@@ -328,7 +328,7 @@ self.transitionsLecture = {
   ],
   "102": [
    "Après l’appel à l’unité dans la foi d’Ibrahim, les croyants sont eux-mêmes invités à tenir ensemble à la corde d’Allah. Leur ancienne inimitié devenue fraternité (3:103) annonce ce qu’ils devront préserver dans l’épreuve.",
-   "يُدعى المؤمنون إلى الاعتصام بحبل الله جميعًا وتذكّر نعمته إذ ألّف بين قلوبهم بعد العداوة.",
+   "يُدعى المؤمنون إلى الاعتصام بحبل الله جميعًا (3:103) وتذكّر نعمته إذ ألّف بين قلوبهم بعد العداوة (3:103).",
    "L’unité, la fraternité et la vigilance",
    "الوحدة والأخوة والتقوى",
    120,
@@ -338,7 +338,7 @@ self.transitionsLecture = {
   ],
   "121": [
    "Cette unité va être éprouvée. Le souvenir de Badr (3:123) rappelle aux croyants que leur faiblesse ne les avait pas privés du secours d’Allah, et que l’issue Lui appartient.",
-   "ستُختبر هذه الوحدة، ويذكّر الله المؤمنين بنصر بدر حين لم تمنعهم قلتهم وضعفهم من نصره.",
+   "ستُختبر هذه الوحدة، ويذكّر الله المؤمنين بنصر بدر (3:123) حين لم تمنعهم قلتهم وضعفهم من نصره.",
    "Le rappel du secours à Badr",
    "التذكير بنصر بدر",
    129,
@@ -348,7 +348,7 @@ self.transitionsLecture = {
   ],
   "130": [
    "Après le rappel du secours divin, Allah décrit la conduite attendue des croyants : donner, maîtriser sa colère, pardonner et revenir à Lui (3:133–135). Les blessures ne doivent pas leur faire perdre courage (3:139–140).",
-   "من كظم الغيظ والعفو إلى الثبات بعد الجراح، تُبيّن الآيات أن التقوى لا تتوقف في ساعة الشدة.",
+   "من كظم الغيظ والعفو (3:133–135) إلى الثبات بعد الجراح (3:139–140)، تُبيّن الآيات أن التقوى لا تتوقف في ساعة الشدة.",
    "Piété, pardon et épreuve des croyants",
    "التقوى والمغفرة وابتلاء المؤمنين",
    151,
@@ -358,7 +358,7 @@ self.transitionsLecture = {
   ],
   "152": [
    "L’épreuve révèle le désaccord et la désobéissance. Pourtant, Allah demande au Prophète de pardonner aux croyants et de les consulter (3:159) : leur faute ne met pas fin à la fraternité ni à leur responsabilité.",
-   "بعد التنازع والعصيان يأتي العفو، ويُؤمر النبي بأن يعفو عنهم ويشاورهم. ثم يُذكّر المؤمنون بالثقة بالله.",
+   "بعد التنازع والعصيان (3:152) يأتي العفو، ويُؤمر النبي بأن يعفو عنهم ويشاورهم (3:159). ثم يُذكّر المؤمنون بالثقة بالله (3:173–175).",
    "Après le revers : leçon, pardon et confiance",
    "بعد النكسة: العبرة والعفو والتوكل",
    175,
@@ -390,7 +390,7 @@ self.transitionsLecture = {
  "4": {
   "1": [
    "La sourate part de l’origine commune de l’humanité (4:1) pour donner un contenu concret à la justice : préserver les biens de l’orphelin, le droit des femmes et les parts d’héritage. La vulnérabilité n’autorise pas l’appropriation.",
-   "تسبق وحدة الأصل الإنساني أحكامَ الحقوق. فلا تبيح حاجة اليتيم لوليّه الاستيلاء على ماله.",
+   "تسبق وحدة الأصل الإنساني (4:1) أحكامَ الحقوق. فلا تبيح حاجة اليتيم لوليّه الاستيلاء على ماله (4:2، 6، 10).",
    "Origine commune, orphelins et héritage",
    "أصل الناس واليتامى والميراث",
    14,
@@ -400,7 +400,7 @@ self.transitionsLecture = {
   ],
   "15": [
    "La protection des droits s’étend à la vie du couple : la faute, le repentir et le mariage sont abordés ; la contrainte envers les femmes et la reprise injuste de leurs biens sont interdites (4:19–21).",
-   "كما يُحفظ مال اليتيم، لا يجوز استرجاع ما أُعطي للزوجة بالإكراه والإضرار.",
+   "كما يُحفظ مال اليتيم، لا يجوز استرجاع ما أُعطي للزوجة بالإكراه والإضرار (4:19–21).",
    "Conduite, repentir et unions",
    "السلوك والتوبة وأحكام النكاح",
    28,
@@ -410,7 +410,7 @@ self.transitionsLecture = {
   ],
   "29": [
    "Du foyer, la responsabilité s’élargit : les biens ne doivent pas être acquis injustement (4:29), et le culte d’Allah s’accompagne de bonté envers proches, orphelins, voisins et voyageurs (4:36).",
-   "يتّسع نطاق الإحسان من الأسرة إلى الأقارب والجيران وابن السبيل، مع النهي عن أكل الأموال بالباطل.",
+   "يتّسع نطاق الإحسان من الأسرة إلى الأقارب والجيران وابن السبيل (4:36)، مع النهي عن أكل الأموال بالباطل (4:29).",
    "Les biens, les relations familiales et le bien",
    "الأموال والأسرة والإحسان",
    42,
@@ -420,7 +420,7 @@ self.transitionsLecture = {
   ],
   "43": [
    "Ces obligations envers les autres ne se séparent pas du culte. Même lorsque l’eau manque, la purification en vue de la prière reste possible (4:43) ; le passage rappelle aussi les égarements face à la révélation.",
-   "تجتمع حقوق العباد مع حقّ الله في الصلاة؛ وتُذكر رخصة التيمم عند تعذّر الماء.",
+   "تجتمع حقوق العباد مع حقّ الله في الصلاة؛ وتُذكر رخصة التيمم عند تعذّر الماء (4:43).",
    "Purification, déformation du Livre et responsabilité",
    "الطهارة وتحريف الكلام والجزاء",
    57,
@@ -430,7 +430,7 @@ self.transitionsLecture = {
   ],
   "58": [
    "La justice prend la forme de devoirs publics : rendre les dépôts à leurs destinataires et juger équitablement (4:58), puis rapporter les désaccords à Allah et au Messager (4:59).",
-   "وتقابل طهارةَ البدن أمانةٌ في أداء الحقوق والحكم بين الناس بالعدل.",
+   "وتقابل طهارةَ البدن أمانةٌ في أداء الحقوق والحكم بين الناس بالعدل (4:58).",
    "Les dépôts, la justice et l’obéissance",
    "الأمانات والعدل والطاعة",
    70,
@@ -440,7 +440,7 @@ self.transitionsLecture = {
   ],
   "71": [
    "La responsabilité s’étend à ceux qui demandent secours, hommes, femmes et enfants opprimés (4:75). Au milieu des dangers, la sourate maintient aussi la responsabilité personnelle et la prière (4:103–104).",
-   "يمتد العدل إلى المستضعفين الذين يدعون ربهم أن يخرجهم من الظلم. وتستمر الصلاة حتى في الخوف وفق ما بيّن النص.",
+   "يمتد العدل إلى المستضعفين الذين يدعون ربهم أن يخرجهم من الظلم (4:75). وتستمر الصلاة حتى في الخوف وفق ما بيّن النص (4:101–103).",
    "L’épreuve collective, les opprimés et la prière",
    "الابتلاء والمستضعفون والصلاة",
    104,
@@ -450,7 +450,7 @@ self.transitionsLecture = {
   ],
   "105": [
    "Défendre quelqu’un ne justifie pas de couvrir une trahison (4:105–107). Les échanges secrets peuvent au contraire servir le bien et la réconciliation (4:114).",
-   "نصرة الضعيف لا تبرّر الدفاع عن الخائن. وقد تكون النجوى وسيلة مشروعة للصدقة والمعروف والإصلاح.",
+   "نصرة الضعيف لا تبرّر الدفاع عن الخائن (4:105–107). وقد تكون النجوى وسيلة مشروعة للصدقة والمعروف والإصلاح (4:114).",
    "Juger avec vérité et réconcilier",
    "الحكم بالحق والإصلاح",
    126,
@@ -460,7 +460,7 @@ self.transitionsLecture = {
   ],
   "127": [
    "La justice envers les personnes vulnérables revient au foyer : l’orpheline ne doit pas être privée de son droit et un accord est possible dans un couple menacé de rupture (4:127–128), sans abandonner une épouse à l’incertitude (4:129).",
-   "يعود الاهتمام إلى الأسرة؛ فحين تخشى المرأة النشوز أو الإعراض، يُفتح باب الصلح ولا تُترك معلّقة.",
+   "يعود الاهتمام إلى الأسرة؛ فحين تخشى المرأة النشوز أو الإعراض، يُفتح باب الصلح (4:128) ولا تُترك معلّقة (4:129).",
    "Droits des femmes et conciliation",
    "حقوق النساء والصلح",
    134,
@@ -470,7 +470,7 @@ self.transitionsLecture = {
   ],
   "135": [
    "Le principe devient explicite : témoigner avec équité, même contre soi-même ou ses proches (4:135). La foi ne peut pas varier selon l’intérêt du moment.",
-   "لا تحابي الشهادة قريبًا ولا غنيًا ولا فقيرًا؛ فالقيام بالقسط مقدم على الهوى.",
+   "لا تحابي الشهادة قريبًا ولا غنيًا ولا فقيرًا؛ فالقيام بالقسط مقدم على الهوى (4:135).",
    "Justice, sincérité et foi",
    "القسط والإخلاص والإيمان",
    152,
@@ -480,7 +480,7 @@ self.transitionsLecture = {
   ],
   "153": [
    "Après l’exigence du témoignage juste, le texte revient aux attitudes envers les messagers et les engagements reçus. À propos d’Issa, il distingue les affirmations de ceux qui disputent et ce dont ils ont connaissance (4:157).",
-   "يضيء واجب الشهادة ما يلي: ففي شأن عيسى يفرّق النص بين دعوى القتل والصلب وما لدى أصحابها من يقين.",
+   "يضيء واجب الشهادة ما يلي: ففي شأن عيسى يفرّق النص بين دعوى القتل والصلب وما لدى أصحابها من يقين (4:157).",
    "Les gens du Livre et ce qui est dit d’Issa",
    "أهل الكتاب وما قيل في عيسى",
    162,
@@ -490,7 +490,7 @@ self.transitionsLecture = {
   ],
   "163": [
    "Issa s’inscrit parmi les messagers auxquels Allah a révélé Son message. La dernière question (4:176) ramène cette fidélité à une obligation concrète : les droits de l’héritage, comme au début.",
-   "يضع ذكر الرسل عيسى في سياق الوحي الواحد، ثم تعود الآية الأخيرة إلى حقوق الأسرة في ميراث الكلالة.",
+   "يضع ذكر الرسل عيسى في سياق الوحي الواحد (4:163)، ثم تعود الآية الأخيرة إلى حقوق الأسرة في ميراث الكلالة (4:176).",
    "La révélation, Issa et la succession",
    "الوحي وعيسى والميراث",
    176,
@@ -502,7 +502,7 @@ self.transitionsLecture = {
  "5": {
   "1": [
    "La sourate s’ouvre sur l’ordre de respecter les engagements (5:1). Première mise à l’épreuve : même l’hostilité envers ceux qui ont empêché l’accès au sanctuaire ne doit pas conduire à transgresser (5:2).",
-   "من أول صور الوفاء ألا يحملنا صدّ الآخرين عن المسجد الحرام على الاعتداء عليهم.",
+   "من أول صور الوفاء ألا يحملنا صدّ الآخرين عن المسجد الحرام على الاعتداء عليهم (5:2).",
    "Engagements, rites et aliments",
    "العقود والشعائر والمطاعم",
    5,
@@ -512,7 +512,7 @@ self.transitionsLecture = {
   ],
   "6": [
    "Les règles de purification conduisent au rappel de l’engagement : « Nous avons entendu et obéi » (5:7). La fidélité se mesure aussi à une justice préservée malgré la haine (5:8).",
-   "بعد أحكام الطهارة يذكّر الله المؤمنين بميثاقهم حين قالوا «سمعنا وأطعنا»، ويأمرهم بالعدل ولو مع من يبغضون.",
+   "بعد أحكام الطهارة يذكّر الله المؤمنين بميثاقهم حين قالوا «سمعنا وأطعنا» (5:7)، ويأمرهم بالعدل ولو مع من يبغضون (5:8).",
    "Purification, fidélité et justice",
    "الطهارة والوفاء والعدل",
    11,
@@ -522,7 +522,7 @@ self.transitionsLecture = {
   ],
   "12": [
    "Le pacte est maintenant éclairé par le récit de Moussa. Devant l’ordre d’entrer en Terre sainte, certains refusent et disent qu’ils resteront là (5:24). Cette réponse contraste avec l’obéissance rappelée aux croyants.",
-   "يدعو موسى قومه إلى الأرض المقدسة، فيغلب الخوف على من رفض وقال «إنا ها هنا قاعدون»، ويتبع ذلك التيه أربعين سنة.",
+   "يدعو موسى قومه إلى الأرض المقدسة (5:21)، فيغلب الخوف على من رفض وقال «إنا ها هنا قاعدون» (5:24)، ويتبع ذلك التيه أربعين سنة (5:26).",
    "Les alliances et la Terre sainte",
    "المواثيق والأرض المقدسة",
    26,
@@ -532,7 +532,7 @@ self.transitionsLecture = {
   ],
   "27": [
    "Le récit des deux fils d’Adam montre un autre refus : après l’acceptation de l’offrande de l’un, l’autre menace son frère et le tue. Le rappel de la gravité d’une vie ôtée ou sauvée (5:32) prolonge l’exigence de justice.",
-   "بعد رفض الأمر عند الخوف يأتي نبأ ابني آدم: تهديد ثم قتل، ويعلّم غراب القاتل كيف يواري جثة أخيه؛ فيُذكَر عظم حرمة النفس.",
+   "بعد رفض الأمر عند الخوف يأتي نبأ ابني آدم: تهديد ثم قتل، ويعلّم غراب القاتل كيف يواري جثة أخيه (5:27–31)؛ فيُذكَر عظم حرمة النفس (5:32).",
    "Les fils d’Adam, la vie et la responsabilité",
    "ابنا آدم وحرمة الحياة والجزاء",
    40,
@@ -542,7 +542,7 @@ self.transitionsLecture = {
   ],
   "41": [
    "Après la gravité de la violence, vient la question du jugement. Les révélations reçues obligent à juger avec justice, sans suivre les passions (5:48–49).",
-   "بعد الاعتداء على النفس تأتي أمانة الحكم؛ فالكتب المنزلة تدعو إلى الحكم بما أنزل الله دون اتباع الأهواء.",
+   "بعد الاعتداء على النفس تأتي أمانة الحكم؛ فالكتب المنزلة تدعو إلى الحكم بما أنزل الله دون اتباع الأهواء (5:48–49).",
    "Révélation et jugement",
    "الوحي والحكم",
    50,
@@ -552,7 +552,7 @@ self.transitionsLecture = {
   ],
   "51": [
    "La fidélité à l’engagement se poursuit dans les alliances et face aux moqueries du culte (5:57–58). Le passage appelle à ne pas abandonner la foi pour des appuis qui la mettent en cause.",
-   "كيف يبقى المؤمن وفيًا لدينه إذا اتّخذه بعض الناس هزوًا؟ يدعوه النص إلى التمييز فيمن يتولاهم.",
+   "كيف يبقى المؤمن وفيًا لدينه إذا اتّخذه بعض الناس هزوًا (5:57–58)؟ يدعوه النص إلى التمييز فيمن يتولاهم (5:51، 55).",
    "Alliances, foi et dérision",
    "الولاية والإيمان والاستهزاء",
    66,
@@ -562,7 +562,7 @@ self.transitionsLecture = {
   ],
   "67": [
    "Le Messager doit transmettre ce qui lui a été révélé (5:67). Le texte appelle les gens du Livre à la fidélité et rappelle la condition humaine d’Issa et de Maryam par la nourriture dont ils avaient besoin (5:75).",
-   "في مواجهة الإعراض يُؤمر الرسول بالبلاغ. ويُذكّر بأن عيسى ومريم كانا يأكلان الطعام.",
+   "في مواجهة الإعراض يُؤمر الرسول بالبلاغ (5:67). ويُذكّر بأن عيسى ومريم كانا يأكلان الطعام (5:75).",
    "Transmission et statut du Messie",
    "التبليغ ومكانة المسيح",
    86,
@@ -572,7 +572,7 @@ self.transitionsLecture = {
   ],
   "87": [
    "L’engagement envers Allah se vit jusque dans les habitudes : ne pas déclarer illicite ce qu’Il a permis, réparer un serment délibérément rompu (5:89), éviter les causes de haine et de détournement du rappel.",
-   "ويظهر الوفاء في الطعام والأيمان: لا نحرّم ما أحل الله لنا، ولليمين المعقودة كفّارة إذا حنثنا.",
+   "ويظهر الوفاء في الطعام والأيمان: لا نحرّم ما أحل الله لنا (5:87)، ولليمين المعقودة كفّارة إذا حنثنا (5:89).",
    "Le licite, les interdits et le témoignage",
    "الحلال والمحرمات والشهادة",
    108,
@@ -582,7 +582,7 @@ self.transitionsLecture = {
   ],
   "109": [
    "La sourate s’achève sur le rassemblement des messagers. Le signe de la table engage la responsabilité des disciples (5:112–115), puis Issa témoigne de ce qu’il a transmis. La question du début — tenir ses engagements — trouve son horizon dans le Jugement (5:119).",
-   "يترتّب على طلب المائدة مسؤولية الشهادة؛ يحذّر الله من الكفر بعدها، ثم يشهد عيسى أنه دعا إلى عبادة الله ربّه وربّ الناس.",
+   "يترتّب على طلب المائدة مسؤولية الشهادة (5:112–115)؛ يحذّر الله من الكفر بعدها، ثم يشهد عيسى أنه دعا إلى عبادة الله ربّه وربّ الناس (5:116–117).",
    "Les messagers, Issa et la table servie",
    "الرسل وعيسى والمائدة",
    120,
@@ -5523,8 +5523,8 @@ self.transitionsLecture = {
  },
  "91": {
   "1": [
-   "Comme le jour révèle et la nuit recouvre, nos choix peuvent faire grandir ce qu’il y a de bon en nous ou l’enfouir. Les serments passent du soleil à la lune, du jour à la nuit, puis à l’âme. Les contrastes visibles préparent à reconnaître en soi le bien et le mal.",
-   "تدل تقابلات الشمس والليل ونحوها على أن النفس تستطيع أن تتزكى أو تُدسّى. تنتقل الأقسام من الشمس والقمر والنهار والليل إلى النفس وإلهامها فجورها وتقواها.",
+   "Comme le jour révèle et la nuit recouvre, nos choix peuvent faire grandir ce qu’il y a de bon en nous ou l’enfouir (91:9–10). Les serments passent du soleil à la lune, du jour à la nuit, puis à l’âme (91:1–7). Les contrastes visibles préparent à reconnaître en soi le bien et le mal (91:8).",
+   "تدل تقابلات الشمس والليل ونحوها على أن النفس تستطيع أن تتزكى أو تُدسّى (91:9–10). تنتقل الأقسام من الشمس والقمر والنهار والليل إلى النفس وإلهامها فجورها وتقواها (91:1–8).",
    "Les serments et l'âme",
    "الأقسام والنفس",
    10,
@@ -5533,8 +5533,8 @@ self.transitionsLecture = {
    1
   ],
   "11": [
-   "Les Thamoud connaissaient la part d’eau de la chamelle. En la tuant, ils montrent comment une limite connue peut être volontairement franchie.",
-   "وتبين ثمود عاقبة تدسية النفس، إذ كذّبت بطغواها وعقرت الناقة بعد تحذير رسول الله.",
+   "Les Thamoud connaissaient la part d’eau de la chamelle (91:13). En la tuant, ils montrent comment une limite connue peut être volontairement franchie (91:14).",
+   "وتبين ثمود عاقبة تدسية النفس، إذ كذّبت بطغواها (91:11) وعقرت الناقة بعد تحذير رسول الله (91:13–14).",
    "Thamûd et la chamelle",
    "ثمود والناقة",
    15,
@@ -5545,8 +5545,8 @@ self.transitionsLecture = {
  },
  "92": {
   "1": [
-   "Deux personnes peuvent employer leurs forces dans des directions opposées selon qu’elles donnent ou se croient à l’abri du besoin. Le serment oppose nuit et jour, masculin et féminin. Ces contrastes préparent celui des conduites. L’un donne avec confiance, l’autre retient en se croyant indépendant.",
-   "يتجه سعي الناس إلى غايات مختلفة: البذل مع التقوى أو البخل مع توهم الاستغناء. تمهّد تقابلات الليل والنهار والذكر والأنثى لاختلاف السعي، بين من أعطى واتقى ومن بخل واستغنى.",
+   "Deux personnes peuvent employer leurs forces dans des directions opposées selon qu’elles donnent ou se croient à l’abri du besoin (92:4–10). Le serment oppose nuit et jour, masculin et féminin (92:1–3). Ces contrastes préparent celui des conduites. L’un donne avec confiance, l’autre retient en se croyant indépendant (92:5–8).",
+   "يتجه سعي الناس إلى غايات مختلفة: البذل مع التقوى أو البخل مع توهم الاستغناء (92:4–10). تمهّد تقابلات الليل والنهار والذكر والأنثى (92:1–3) لاختلاف السعي، بين من أعطى واتقى ومن بخل واستغنى (92:5–8).",
    "La nuit, le jour, et les deux voies",
    "الليل والنهار والسبيلان",
    11,
@@ -5555,8 +5555,8 @@ self.transitionsLecture = {
    1
   ],
   "12": [
-   "Le dernier donateur ne rembourse aucun service. Il donne pour plaire à Allah, ce qui explique comment il peut agir sans attendre de contrepartie.",
-   "ويختم وصف الأتقى بأنه يؤتي ماله يتزكى لا لرد نعمة أحد، بل ابتغاء وجه ربه الأعلى.",
+   "Le dernier donateur ne rembourse aucun service (92:18–19). Il donne pour plaire à Allah, ce qui explique comment il peut agir sans attendre de contrepartie (92:20).",
+   "ويختم وصف الأتقى بأنه يؤتي ماله يتزكى لا لرد نعمة أحد (92:18–19)، بل ابتغاء وجه ربه الأعلى (92:20).",
    "Le Feu, et celui qui donne ses biens",
    "النار، والذي يؤتي ماله",
    21,
@@ -5567,8 +5567,8 @@ self.transitionsLecture = {
  },
  "93": {
   "1": [
-   "Pour rassurer le Prophète sur son avenir, Allah lui rappelle les secours déjà reçus et l’invite à les prolonger envers autrui. Le serment rapproche l’éclat du matin et le calme de la nuit. Le silence de la nuit n’est pas un abandon. Le Seigneur n’a pas délaissé Son Prophète.",
-   "يطمئن الله نبيه بوعد الخير وتذكيره بما سبق من العون، ثم يوجهه إلى الإحسان للآخرين. يقسم الله بالضحى والليل إذا سجى على أنه ما ودع نبيه وما قلى؛ فسكينة الليل ليست تركًا له.",
+   "Pour rassurer le Prophète sur son avenir (93:4–5), Allah lui rappelle les secours déjà reçus et l’invite à les prolonger envers autrui (93:6–11). Le serment rapproche l’éclat du matin et le calme de la nuit (93:1–2). Le silence de la nuit n’est pas un abandon. Le Seigneur n’a pas délaissé Son Prophète (93:3).",
+   "يطمئن الله نبيه بوعد الخير (93:4–5) وتذكيره بما سبق من العون، ثم يوجهه إلى الإحسان للآخرين (93:6–11). يقسم الله بالضحى والليل إذا سجى على أنه ما ودع نبيه وما قلى (93:1–3)؛ فسكينة الليل ليست تركًا له.",
    "Ton Seigneur ne t'a pas abandonné",
    "ما ودعك ربك",
    5,
@@ -5577,8 +5577,8 @@ self.transitionsLecture = {
    2
   ],
   "6": [
-   "À la promesse d’un avenir meilleur répondent trois souvenirs. Orphelin, il a trouvé refuge. En quête de direction, il a été guidé. Dans le besoin, il a reçu de quoi vivre.",
-   "تؤكد النعم السابقة الوعد بالعطاء: آواه يتيمًا، وهداه، وأغناه بعد العيلة.",
+   "À la promesse d’un avenir meilleur répondent trois souvenirs (93:6–8). Orphelin, il a trouvé refuge. En quête de direction, il a été guidé. Dans le besoin, il a reçu de quoi vivre.",
+   "تؤكد النعم السابقة الوعد بالعطاء: آواه يتيمًا، وهداه، وأغناه بعد العيلة (93:6–8).",
    "Orphelin, égaré, pauvre",
    "يتيم وضال وعائل",
    8,
@@ -5587,8 +5587,8 @@ self.transitionsLecture = {
    6
   ],
   "9": [
-   "À son tour, il peut protéger l’orphelin, accueillir celui qui demande et parler du bienfait reçu. La mémoire du secours devient une façon de traiter les autres.",
-   "وتتحول ذاكرة العون إلى السلوك: ألا يقهر اليتيم ولا ينهر السائل وأن يحدث بنعمة ربه.",
+   "À son tour, il peut protéger l’orphelin, accueillir celui qui demande et parler du bienfait reçu (93:9–11). La mémoire du secours devient une façon de traiter les autres.",
+   "وتتحول ذاكرة العون إلى السلوك: ألا يقهر اليتيم ولا ينهر السائل وأن يحدث بنعمة ربه (93:9–11).",
    "L'orphelin, le demandeur, le bienfait",
    "اليتيم والسائل والنعمة",
    11,
@@ -5599,8 +5599,8 @@ self.transitionsLecture = {
  },
  "94": {
   "1": [
-   "Quand la charge paraît écrasante, la sourate invite à reconnaître le soutien déjà présent dans la difficulté et à se tourner vers Allah. La poitrine ouverte et le dos libéré rendent sensible le soulagement du Prophète. Une mission demeure, mais son poids devient supportable.",
-   "حين يثقل الحمل يذكّر الله بالشرح والتيسير، ويدعو إلى مواصلة السعي إليه. يصور شرح الصدر ووضع الوزر ورفع الذكر التخفيف الذي آتاه الله نبيه.",
+   "Quand la charge paraît écrasante, la sourate invite à reconnaître le soutien déjà présent dans la difficulté (94:5–6) et à se tourner vers Allah (94:7–8). La poitrine ouverte et le dos libéré rendent sensible le soulagement du Prophète (94:1–4). Une mission demeure, mais son poids devient supportable.",
+   "حين يثقل الحمل يذكّر الله بالشرح والتيسير (94:1–6)، ويدعو إلى مواصلة السعي إليه (94:7–8). يصور شرح الصدر ووضع الوزر ورفع الذكر التخفيف الذي آتاه الله نبيه (94:1–4).",
    "N'avons-Nous pas ouvert ta poitrine ?",
    "ألم نشرح لك صدرك؟",
    4,
@@ -5609,8 +5609,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "La formule répétée dit « avec » la difficulté. Elle invite à repérer une aide qui peut déjà coexister avec l’épreuve.",
-   "تتكرر كلمة «مع» في وعد اليسر؛ فاليسر مصاحب للعسر في الوعد الإلهي.",
+   "La formule répétée dit « avec » la difficulté (94:5–6). Elle invite à repérer une aide qui peut déjà coexister avec l’épreuve.",
+   "تتكرر كلمة «مع» في وعد اليسر (94:5–6)؛ فاليسر مصاحب للعسر في الوعد الإلهي.",
    "Avec la difficulté, une facilité",
    "مع العسر يسرا",
    6,
@@ -5619,8 +5619,8 @@ self.transitionsLecture = {
    5
   ],
   "7": [
-   "Le soulagement retrouvé permet de reprendre l’effort. La dernière phrase indique vers qui diriger son désir au terme de chaque tâche.",
-   "ويختتم التخفيف بدعوة إلى مواصلة العمل بعد الفراغ، وتوجيه الرغبة إلى الله.",
+   "Le soulagement retrouvé permet de reprendre l’effort (94:7). La dernière phrase indique vers qui diriger son désir au terme de chaque tâche (94:8).",
+   "ويختتم التخفيف بدعوة إلى مواصلة العمل بعد الفراغ (94:7)، وتوجيه الرغبة إلى الله (94:8).",
    "Lève-toi et aspire à ton Seigneur",
    "فانصب وإلى ربك فارغب",
    8,
@@ -5631,8 +5631,8 @@ self.transitionsLecture = {
  },
  "95": {
   "1": [
-   "La dignité reçue à la création donne tout son sens à la responsabilité de croire et de bien agir. Le serment fait passer de fruits familiers au Sinaï et à la cité sûre. Ces repères de nourriture, de révélation et de sécurité préparent une affirmation sur l’être humain.",
-   "أحسن تقويم الإنسان نعمة تستدعي الإيمان والعمل الصالح ولا تغني وحدها. يقسم الله بالتين والزيتون وطور سينين وهذا البلد الأمين تمهيدًا للقول في خلق الإنسان.",
+   "La dignité reçue à la création donne tout son sens à la responsabilité de croire et de bien agir (95:4–6). Le serment fait passer de fruits familiers au Sinaï et à la cité sûre (95:1–3). Ces repères de nourriture, de révélation et de sécurité préparent une affirmation sur l’être humain (95:4).",
+   "أحسن تقويم الإنسان نعمة تستدعي الإيمان والعمل الصالح ولا تغني وحدها (95:4–6). يقسم الله بالتين والزيتون وطور سينين وهذا البلد الأمين (95:1–3) تمهيدًا للقول في خلق الإنسان (95:4).",
    "Les serments et leurs images",
    "الأقسام",
    3,
@@ -5641,8 +5641,8 @@ self.transitionsLecture = {
    1
   ],
   "4": [
-   "La belle constitution reçue n’est pas à elle seule une garantie. La foi et les bonnes œuvres conduisent à une récompense durable, auprès du plus juste des juges.",
-   "لا يضمن أحسن تقويم وحده حسن المآب؛ فالذين آمنوا وعملوا الصالحات لهم أجر غير ممنون، والله أحكم الحاكمين.",
+   "La belle constitution reçue n’est pas à elle seule une garantie (95:4–5). La foi et les bonnes œuvres conduisent à une récompense durable, auprès du plus juste des juges (95:6–8).",
+   "لا يضمن أحسن تقويم وحده حسن المآب (95:4–5)؛ فالذين آمنوا وعملوا الصالحات لهم أجر غير ممنون، والله أحكم الحاكمين (95:6–8).",
    "L'homme créé dans la plus belle forme",
    "الإنسان في أحسن تقويم",
    8,
@@ -5653,8 +5653,8 @@ self.transitionsLecture = {
  },
  "96": {
   "1": [
-   "Le savoir rapproche d’Allah quand on se souvient de Qui nous l’enseigne, mais l’illusion de se suffire à soi-même conduit à dominer autrui. L’ordre de lire est donné au nom du Créateur. Entre l’origine fragile de l’homme et sa capacité d’écrire se mesure le don reçu.",
-   "يتصل العلم بالرب الذي علّم الإنسان، أما توهم الاستغناء فقد يقوده إلى الطغيان. يبدأ الأمر بالقراءة باسم الخالق، من خلق الإنسان من علق إلى تعليمه بالقلم ما لم يعلم.",
+   "Le savoir rapproche d’Allah quand on se souvient de Qui nous l’enseigne (96:4–5), mais l’illusion de se suffire à soi-même conduit à dominer autrui (96:6–10). L’ordre de lire est donné au nom du Créateur (96:1). Entre l’origine fragile de l’homme et sa capacité d’écrire se mesure le don reçu (96:2–5).",
+   "يتصل العلم بالرب الذي علّم الإنسان (96:4–5)، أما توهم الاستغناء فقد يقوده إلى الطغيان (96:6–10). يبدأ الأمر بالقراءة باسم الخالق (96:1)، من خلق الإنسان من علق إلى تعليمه بالقلم ما لم يعلم (96:2–5).",
    "Lire au nom du Créateur",
    "القراءة باسم الخالق",
    5,
@@ -5663,8 +5663,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Celui qui oublie avoir appris ce qu’il ignorait peut se croire indépendant. Le rappel du retour corrige cette illusion.",
-   "قد يطغى الإنسان إذا رآه استغنى؛ فيأتي التذكير بأن إلى ربه الرجعى.",
+   "Celui qui oublie avoir appris ce qu’il ignorait peut se croire indépendant (96:6–7). Le rappel du retour corrige cette illusion (96:8).",
+   "قد يطغى الإنسان إذا رآه استغنى (96:6–7)؛ فيأتي التذكير بأن إلى ربه الرجعى (96:8).",
    "L'homme qui se croit suffisant",
    "الإنسان الذي يستغني",
    8,
@@ -5673,8 +5673,8 @@ self.transitionsLecture = {
    6
   ],
   "9": [
-   "L’orgueil conduit à empêcher un autre de prier. Face à la menace, la réponse est de se prosterner. En s’abaissant devant Allah, le serviteur se rapproche de Lui.",
-   "ويظهر الطغيان في النهي عن الصلاة؛ وفي مقابل ذلك يُؤمر الرسول ألا يطيع الناهي وأن يسجد ويقترب.",
+   "L’orgueil conduit à empêcher un autre de prier (96:9–10). Face à la menace, la réponse est de se prosterner. En s’abaissant devant Allah, le serviteur se rapproche de Lui (96:19).",
+   "ويظهر الطغيان في النهي عن الصلاة (96:9–10)؛ وفي مقابل ذلك يُؤمر الرسول ألا يطيع الناهي وأن يسجد ويقترب (96:19).",
    "Celui qui interdit la prière · prosterne-toi",
    "الذي ينهى عن الصلاة · واسجد",
    19,
@@ -5685,8 +5685,8 @@ self.transitionsLecture = {
  },
  "97": {
   "1": [
-   "La valeur d’une nuit ne tient pas à sa durée mais à ce qu’Allah y fait descendre. La révélation du Coran donne à cette nuit son importance. La comparaison avec mille mois bouleverse notre manière habituelle de mesurer le temps.",
-   "تتحدد فضيلة ليلة القدر بما أنزل الله فيها لا بطول ساعاتها. إنزال القرآن في ليلة القدر يبيّن قدرها؛ وهي خير من ألف شهر.",
+   "La valeur d’une nuit ne tient pas à sa durée mais à ce qu’Allah y fait descendre (97:1). La révélation du Coran donne à cette nuit son importance. La comparaison avec mille mois bouleverse notre manière habituelle de mesurer le temps (97:3).",
+   "تتحدد فضيلة ليلة القدر بما أنزل الله فيها لا بطول ساعاتها (97:1). إنزال القرآن في ليلة القدر يبيّن قدرها؛ وهي خير من ألف شهر (97:3).",
    "La nuit du décret et la descente du Coran",
    "ليلة القدر ونزول القرآن",
    3,
@@ -5695,8 +5695,8 @@ self.transitionsLecture = {
    1
   ],
   "4": [
-   "La descente des anges et de l’Esprit répond à celle du Coran au début. La paix dure jusqu’à la première lumière du matin.",
-   "يقابل النزول الأول تنزل الملائكة والروح بإذن ربهم من كل أمر؛ سلام هي حتى مطلع الفجر.",
+   "La descente des anges et de l’Esprit répond à celle du Coran au début (97:1, 4). La paix dure jusqu’à la première lumière du matin (97:5).",
+   "يقابل النزول الأول تنزل الملائكة والروح بإذن ربهم من كل أمر (97:4)؛ سلام هي حتى مطلع الفجر (97:5).",
    "Les anges et l'Esprit descendent · paix",
    "تنزل الملائكة والروح · سلام",
    5,
@@ -5707,8 +5707,8 @@ self.transitionsLecture = {
  },
  "98": {
   "1": [
-   "La preuve apportée par le Messager appelle une réponse concrète, adorer Allah sincèrement, prier et partager. La preuve est précisée dès le deuxième verset. Un messager récite des feuillets purifiés. Pourtant, même après cet éclaircissement, des lecteurs se divisent.",
-   "تقتضي البينة التي جاء بها الرسول إخلاص العبادة وإقامة الصلاة وإيتاء الزكاة. توضح الآية الثانية البينة: رسول من الله يتلو صحفًا مطهرة؛ ومع ذلك تفرّق من أوتوا الكتاب بعد مجيئها.",
+   "La preuve apportée par le Messager appelle une réponse concrète, adorer Allah sincèrement, prier et partager (98:5). La preuve est précisée dès le deuxième verset (98:2). Un messager récite des feuillets purifiés. Pourtant, même après cet éclaircissement, des lecteurs se divisent (98:4).",
+   "تقتضي البينة التي جاء بها الرسول إخلاص العبادة وإقامة الصلاة وإيتاء الزكاة (98:5). توضح الآية الثانية البينة: رسول من الله يتلو صحفًا مطهرة (98:2)؛ ومع ذلك تفرّق من أوتوا الكتاب بعد مجيئها (98:4).",
    "La preuve claire et ce qui a été commandé",
    "البينة وما أمروا به",
    5,
@@ -5717,8 +5717,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Ce qui départage les réponses est la foi jointe aux actes. La récompense culmine dans un agrément réciproque entre Allah et Ses serviteurs.",
-   "وتتباين العاقبتان بحسب الإيمان والعمل؛ وتختم السورة برضا الله عن المؤمنين ورضاهم عنه.",
+   "Ce qui départage les réponses est la foi jointe aux actes (98:6–7). La récompense culmine dans un agrément réciproque entre Allah et Ses serviteurs (98:8).",
+   "وتتباين العاقبتان بحسب الإيمان والعمل (98:6–7)؛ وتختم السورة برضا الله عن المؤمنين ورضاهم عنه (98:8).",
    "Les pires et les meilleures des créatures",
    "شر البرية وخير البرية",
    8,
@@ -5729,8 +5729,8 @@ self.transitionsLecture = {
  },
  "99": {
   "1": [
-   "Aucun geste n’est trop petit pour être retrouvé le jour où la terre racontera ce qu’elle a porté. Le sol habituellement silencieux devient témoin. Si la terre parle, précise le texte, c’est parce que son Seigneur le lui a ordonné.",
-   "لا يصغر عمل عن الحساب حين تحدث الأرض أخبارها وتُعرض الأعمال. الأرض التي كانت ساكنة تحدث أخبارها بعد الزلزلة؛ ويوضح النص أن ربها أوحى لها.",
+   "Aucun geste n’est trop petit pour être retrouvé le jour où la terre racontera ce qu’elle a porté (99:4). Le sol habituellement silencieux devient témoin (99:1–4). Si la terre parle, précise le texte, c’est parce que son Seigneur le lui a ordonné (99:5).",
+   "لا يصغر عمل عن الحساب حين تحدث الأرض أخبارها وتُعرض الأعمال (99:4، 6). الأرض التي كانت ساكنة تحدث أخبارها بعد الزلزلة (99:1–4)؛ ويوضح النص أن ربها أوحى لها (99:5).",
    "Quand la terre tremblera",
    "إذا زلزلت الأرض",
    5,
@@ -5739,8 +5739,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "Du bouleversement de la terre entière, on passe au poids d’une particule. Le même critère vaut pour le bien discret et pour le mal que l’on minimise.",
-   "ومن اضطراب الأرض كلها ينتقل النظر إلى مثقال الذرة؛ فمن يعمل خيرًا أو شرًا يره.",
+   "Du bouleversement de la terre entière, on passe au poids d’une particule. Le même critère vaut pour le bien discret et pour le mal que l’on minimise (99:7–8).",
+   "ومن اضطراب الأرض كلها ينتقل النظر إلى مثقال الذرة؛ فمن يعمل خيرًا أو شرًا يره (99:7–8).",
    "Le poids d'un atome",
    "مثقال ذرة",
    8,
@@ -5751,8 +5751,8 @@ self.transitionsLecture = {
  },
  "100": {
   "1": [
-   "L’énergie que nous consacrons à nos biens peut nous faire oublier Celui à qui nous les devons. Les serments évoquent une course, des étincelles et de la poussière (100:1–5). Cette scène saisissante prépare l’affirmation qui suit : l’ingratitude de l’être humain envers son Seigneur.",
-   "قد يشغل حب الخير والمال الإنسان عن شكر من أنعم عليه. تبدأ السورة بمشهد العاديات وضبحها وقدحها وإغارتها؛ ثم تتوجه إلى كنود الإنسان لربه.",
+   "L’énergie que nous consacrons à nos biens peut nous faire oublier Celui à qui nous les devons (100:6–8). Les serments évoquent une course, des étincelles et de la poussière (100:1–5). Cette scène saisissante prépare l’affirmation qui suit : l’ingratitude de l’être humain envers son Seigneur (100:6).",
+   "قد يشغل حب الخير والمال الإنسان عن شكر من أنعم عليه (100:6–8). تبدأ السورة بمشهد العاديات وضبحها وقدحها وإغارتها (100:1–5)؛ ثم تتوجه إلى كنود الإنسان لربه (100:6).",
    "Les serments par les coursiers",
    "القسم بالعاديات",
    5,
@@ -5761,8 +5761,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "L’attachement aux biens donne la réponse. Quand les tombes et les cœurs livreront leur contenu, les motivations cachées compteront autant que les apparences.",
-   "يظهر شدة حب الخير عند الإنسان، ويُذكّر بأنه إذا بعثر ما في القبور وحصل ما في الصدور فإن ربه به خبير.",
+   "L’attachement aux biens donne la réponse (100:8). Quand les tombes et les cœurs livreront leur contenu, les motivations cachées compteront autant que les apparences (100:9–11).",
+   "يظهر شدة حب الخير عند الإنسان (100:8)، ويُذكّر بأنه إذا بعثر ما في القبور وحصل ما في الصدور فإن ربه به خبير (100:9–11).",
    "L'homme ingrat et le jour où tout est dévoilé",
    "الإنسان الكنود ويوم يبعثر ما في القبور",
    11,
@@ -5773,8 +5773,8 @@ self.transitionsLecture = {
  },
  "101": {
   "1": [
-   "Quand les montagnes elles-mêmes n’auront plus de poids apparent, c’est le poids de nos actes qui comptera. Les hommes se dispersent comme des papillons sans direction. Les montagnes deviennent comme de la laine démêlée. Ce qui guidait et stabilisait le monde ne joue plus ce rôle.",
-   "حين تصبح الجبال كالعهن المنفوش، يبقى وزن العمل هو الفيصل. يكون الناس كالفراش المبثوث، وتكون الجبال كالعهن المنفوش؛ فتزول معالم الثبات التي نعرفها.",
+   "Quand les montagnes elles-mêmes n’auront plus de poids apparent, c’est le poids de nos actes qui comptera (101:6–9). Les hommes se dispersent comme des papillons sans direction (101:4). Les montagnes deviennent comme de la laine démêlée (101:5). Ce qui guidait et stabilisait le monde ne joue plus ce rôle.",
+   "حين تصبح الجبال كالعهن المنفوش، يبقى وزن العمل هو الفيصل (101:6–9). يكون الناس كالفراش المبثوث (101:4)، وتكون الجبال كالعهن المنفوش (101:5)؛ فتزول معالم الثبات التي نعرفها.",
    "Le Fracas et son bouleversement",
    "القارعة وأهوالها",
    5,
@@ -5783,8 +5783,8 @@ self.transitionsLecture = {
    1
   ],
   "6": [
-   "À cette légèreté générale s’oppose le poids qui sauve. La balance lourde annonce une vie heureuse, la légère une chute dans l’abîme.",
-   "وفي مقابل خفة الجبال يأتي ثقل الميزان أو خفته؛ فصاحبه إما في عيشة راضية وإما مأواه الهاوية.",
+   "À cette légèreté générale s’oppose le poids qui sauve. La balance lourde annonce une vie heureuse (101:6–7), la légère une chute dans l’abîme (101:8–11).",
+   "وفي مقابل خفة الجبال يأتي ثقل الميزان أو خفته؛ فصاحبه إما في عيشة راضية (101:6–7) وإما مأواه الهاوية (101:8–11).",
    "La balance lourde, la balance légère",
    "الميزان الثقيل والميزان الخفيف",
    11,
@@ -5795,8 +5795,8 @@ self.transitionsLecture = {
  },
  "102": {
   "1": [
-   "À force de compter ce que nous avons de plus que les autres, nous oublions que nous devrons répondre de ce que nous avons reçu. La course au nombre n’a pas de ligne d’arrivée. Ce sont les tombes qui interrompent ceux qui ne parviennent pas à s’arrêter.",
-   "التفاخر بالكثرة قد ينسينا أننا مسؤولون عن النعيم الذي أوتيناه. يشغل التكاثر الناس حتى زيارة المقابر، فتقطع الموتُ سباقَهم.",
+   "À force de compter ce que nous avons de plus que les autres, nous oublions que nous devrons répondre de ce que nous avons reçu (102:8). La course au nombre n’a pas de ligne d’arrivée (102:1). Ce sont les tombes qui interrompent ceux qui ne parviennent pas à s’arrêter (102:2).",
+   "التفاخر بالكثرة قد ينسينا أننا مسؤولون عن النعيم الذي أوتيناه (102:8). يشغل التكاثر الناس حتى زيارة المقابر (102:1–2)، فتقطع الموتُ سباقَهم.",
    "La course aux richesses",
    "التكاثر",
    4,
@@ -5805,8 +5805,8 @@ self.transitionsLecture = {
    1
   ],
   "5": [
-   "Ce que l’on pouvait savoir sera vu. La question finale change alors de sens. À la comparaison des fortunes succède la responsabilité envers les bienfaits reçus.",
-   "ما حذّر منه النص سيُرى عين اليقين؛ وتنتقل المقارنة بما عند الآخرين إلى السؤال يومئذ عن النعيم.",
+   "Ce que l’on pouvait savoir sera vu (102:5–7). La question finale change alors de sens. À la comparaison des fortunes succède la responsabilité envers les bienfaits reçus (102:8).",
+   "ما حذّر منه النص سيُرى عين اليقين (102:5–7)؛ وتنتقل المقارنة بما عند الآخرين إلى السؤال يومئذ عن النعيم (102:8).",
    "Vous verrez la Fournaise",
    "لترون الجحيم",
    8,
@@ -5817,8 +5817,8 @@ self.transitionsLecture = {
  },
  "103": {
   "1": [
-   "Le serment par le Temps introduit un constat de perdition. L’exception (103:3) donne le chemin : croire, agir justement, se recommander mutuellement la vérité et la patience.",
-   "يقسم الله بالعصر على خسر الإنسان، ثم يبين طريق النجاة باستثناء المؤمنين العاملين المتواصين بالحق والصبر؛ فالإيمان عمل وتعاون.",
+   "Le serment par le Temps introduit un constat de perdition (103:1–2). L’exception (103:3) donne le chemin : croire, agir justement, se recommander mutuellement la vérité et la patience.",
+   "يقسم الله بالعصر على خسر الإنسان (103:1–2)، ثم يبين طريق النجاة باستثناء المؤمنين العاملين المتواصين بالحق والصبر (103:3)؛ فالإيمان عمل وتعاون.",
    "Le Temps et l'homme en perdition, sauf…",
    "العصر والإنسان في خسر، إلا…",
    3,
@@ -5829,8 +5829,8 @@ self.transitionsLecture = {
  },
  "104": {
   "1": [
-   "La fortune qu’on recompte ne protège pas des conséquences du mépris qu’on affiche envers autrui. Celui qui rabaisse les gens se rassure en recomptant ses biens. Il finit par attendre de l’argent ce qu’il ne peut donner, une vie sans fin.",
-   "لا تحمي الثروة التي يعدّها الإنسان من عاقبة احتقار الآخرين. يجمع الهمّاز اللمّاز المال ويعدده ويحسب أنه أخلده؛ فيجمع النص بين الازدراء والاغترار بالمال.",
+   "La fortune qu’on recompte ne protège pas des conséquences du mépris qu’on affiche envers autrui (104:1). Celui qui rabaisse les gens se rassure en recomptant ses biens (104:2). Il finit par attendre de l’argent ce qu’il ne peut donner, une vie sans fin (104:3).",
+   "لا تحمي الثروة التي يعدّها الإنسان من عاقبة احتقار الآخرين (104:1). يجمع الهمّاز اللمّاز المال ويعدده ويحسب أنه أخلده (104:2–3)؛ فيجمع النص بين الازدراء والاغترار بالمال.",
    "Le calomniateur qui amasse",
    "الهمزة الذي جمع مالا",
    3,
@@ -5839,8 +5839,8 @@ self.transitionsLecture = {
    1
   ],
   "4": [
-   "Ce qu’il croyait solide est broyé. Le feu atteint les cœurs, jusque dans le lieu où s’étaient installés le mépris et la fausse assurance.",
-   "ويقابل هذا الوهم الحطمة؛ نار الله الموقدة التي تطلع على الأفئدة.",
+   "Ce qu’il croyait solide est broyé (104:4–5). Le feu atteint les cœurs, jusque dans le lieu où s’étaient installés le mépris et la fausse assurance (104:6–7).",
+   "ويقابل هذا الوهم الحطمة (104:4–5)؛ نار الله الموقدة التي تطلع على الأفئدة (104:6–7).",
    "La Fournaise qui broie",
    "الحطمة",
    9,
@@ -5851,8 +5851,8 @@ self.transitionsLecture = {
  },
  "105": {
   "1": [
-   "La question d’ouverture invite à considérer le sort des gens de l’éléphant : leur stratagème est voué à l’échec ; la dernière image, celle de la paille mâchée (105:5), souligne le contraste avec leur entreprise.",
-   "يفتح السؤال «ألم تر كيف» باب الاعتبار بالعاقبة، ثم يذكر إبطال كيد أصحاب الفيل حتى صاروا كعصف مأكول.",
+   "La question d’ouverture invite à considérer le sort des gens de l’éléphant (105:1) : leur stratagème est voué à l’échec (105:2) (105:2) ; la dernière image, celle de la paille mâchée (105:5), souligne le contraste avec leur entreprise.",
+   "يفتح السؤال «ألم تر كيف» باب الاعتبار بالعاقبة (105:1)، ثم يذكر إبطال كيد أصحاب الفيل حتى صاروا كعصف مأكول (105:2–5).",
    "Les gens de l’éléphant : le dessein déjoué",
    "أصحاب الفيل وإبطال كيدهم",
    5,
@@ -5863,8 +5863,8 @@ self.transitionsLecture = {
  },
  "106": {
   "1": [
-   "Les voyages de Quraysh rappellent deux bienfaits : la nourriture et la sécurité. La sourate relie ce rappel à son appel central : adorer le Seigneur de cette Maison (106:3–4).",
-   "يذكّر النص بإيلاف قريش رحلة الشتاء والصيف، ويجمع بين النعمتين والأمر بالعبادة: أطعمهم من جوع وآمنهم من خوف.",
+   "Les voyages de Quraysh rappellent deux bienfaits : la nourriture et la sécurité (106:4). La sourate relie ce rappel à son appel central : adorer le Seigneur de cette Maison (106:3–4).",
+   "يذكّر النص بإيلاف قريش رحلة الشتاء والصيف (106:1–2)، ويجمع بين النعمتين والأمر بالعبادة: أطعمهم من جوع وآمنهم من خوف (106:3–4).",
    "Quraysh et ses voyages",
    "قريش ورحلتها",
    4,
@@ -5875,8 +5875,8 @@ self.transitionsLecture = {
  },
  "107": {
   "1": [
-   "Le sort réservé à un orphelin et le refus d’un petit service révèlent ce que vaut une piété affichée. Pour reconnaître celui qui nie le compte final, le texte dirige le regard vers sa porte. Un orphelin s’y présente et se fait repousser.",
-   "يكشف دفع اليتيم ومنع الماعون ما وراء ظاهر العبادة. يدلنا النص على المكذب بالدين من خلال فعله: يدعّ اليتيم ولا يحض على طعام المسكين.",
+   "Le sort réservé à un orphelin et le refus d’un petit service (107:7) révèlent ce que vaut une piété affichée. Pour reconnaître celui qui nie le compte final, le texte dirige le regard vers sa porte (107:1). Un orphelin s’y présente et se fait repousser (107:2).",
+   "يكشف دفع اليتيم ومنع الماعون (107:7) ما وراء ظاهر العبادة. يدلنا النص على المكذب بالدين من خلال فعله (107:1): يدعّ اليتيم ولا يحض على طعام المسكين (107:2–3).",
    "Celui qui repousse l'orphelin",
    "الذي يدع اليتيم",
    3,
@@ -5885,8 +5885,8 @@ self.transitionsLecture = {
    1
   ],
   "4": [
-   "Puis le regard entre dans la prière. Chercher à être vu tout en refusant une aide ordinaire révèle la même indifférence sous une apparence religieuse.",
-   "ثم ينتقل إلى المصلين الساهين عن صلاتهم الذين يراؤون ويمنعون الماعون؛ فيظهر التناقض بين ظاهر العبادة والسلوك.",
+   "Puis le regard entre dans la prière (107:4–5). Chercher à être vu tout en refusant une aide ordinaire révèle la même indifférence sous une apparence religieuse (107:6–7).",
+   "ثم ينتقل إلى المصلين الساهين عن صلاتهم (107:4–5) الذين يراؤون ويمنعون الماعون؛ فيظهر التناقض بين ظاهر العبادة والسلوك (107:6–7).",
    "Malheur à ceux qui prient en négligeant",
    "ويل للمصلين الساهين",
    7,
@@ -5897,8 +5897,8 @@ self.transitionsLecture = {
  },
  "108": {
   "1": [
-   "La première et la dernière phrase se répondent. Au Prophète est donnée l’abondance. Celui qui le hait est privé de suite. Entre les deux, la reconnaissance remplace la riposte.",
-   "يُعطى النبي الكوثر، فيأتي الأمر بالصلاة والنحر للرب، ثم بيان أن شانئه هو الأبتر؛ فيحل التوجه لله محل الانشغال بالمبغض.",
+   "La première et la dernière phrase se répondent. Au Prophète est donnée l’abondance (108:1). Celui qui le hait est privé de suite (108:3). Entre les deux, la reconnaissance remplace la riposte (108:2).",
+   "يُعطى النبي الكوثر (108:1)، فيأتي الأمر بالصلاة والنحر للرب (108:2)، ثم بيان أن شانئه هو الأبتر (108:3)؛ فيحل التوجه لله محل الانشغال بالمبغض.",
    "Le don d’Al-Kawthar et la gratitude dans l’adoration",
    "الكوثر وإخلاص العبادة",
    3,
@@ -5909,8 +5909,8 @@ self.transitionsLecture = {
  },
  "109": {
   "1": [
-   "Les répétitions font entendre tour à tour « je » et « vous ». Elles écartent toute confusion sur l’objet de l’adoration avant de reconnaître la séparation des deux voies.",
-   "يفصل التكرار بين عبادة الرسول وعبادة المخاطبين، وينتهي بتأكيد التمايز: لكم دينكم ولي دين.",
+   "Les répétitions font entendre tour à tour « je » et « vous » (109:2–5). Elles écartent toute confusion sur l’objet de l’adoration avant de reconnaître la séparation des deux voies (109:6).",
+   "يفصل التكرار بين عبادة الرسول وعبادة المخاطبين (109:2–5)، وينتهي بتأكيد التمايز: لكم دينكم ولي دين (109:6).",
    "Dis : « Je n'adore pas ce que vous adorez »",
    "قل: «لا أعبد ما تعبدون»",
    6,
@@ -5921,8 +5921,8 @@ self.transitionsLecture = {
  },
  "110": {
   "1": [
-   "Le mouvement va de la foule vers une prière personnelle. Le succès attire les regards vers le Prophète, mais lui est invité à tourner son regard vers Allah.",
-   "ينتقل النص من مشهد النصر والفتح ودخول الناس أفواجًا إلى فعل النبي نفسه: سبح بحمد ربك واستغفره إنه كان توابًا.",
+   "Le mouvement va de la foule vers une prière personnelle (110:2–3). Le succès attire les regards vers le Prophète, mais lui est invité à tourner son regard vers Allah (110:3).",
+   "ينتقل النص من مشهد النصر والفتح ودخول الناس أفواجًا (110:1–2) إلى فعل النبي نفسه: سبح بحمد ربك واستغفره إنه كان توابًا (110:3).",
    "La victoire, la louange et le pardon",
    "النصر والتسبيح والاستغفار",
    3,
@@ -5934,7 +5934,7 @@ self.transitionsLecture = {
  "111": {
   "1": [
    "La sourate annonce la perte d’Abou Lahab : ni ses biens ni ce qu’il a acquis ne lui profitent (111:1–2). Elle évoque ensuite le sort de son épouse (111:4–5).",
-   "تبدأ السورة بتباب يدي أبي لهب وعدم غنى ماله، ثم تعرض عاقبته وعاقبة امرأته في صور النار وحمل الحطب والحبل.",
+   "تبدأ السورة بتباب يدي أبي لهب وعدم غنى ماله (111:1–2)، ثم تعرض عاقبته وعاقبة امرأته في صور النار وحمل الحطب والحبل (111:3–5).",
    "Abû-Lahab et sa femme",
    "أبو لهب وامرأته",
    5,
@@ -5946,7 +5946,7 @@ self.transitionsLecture = {
  "112": {
   "1": [
    "La première affirmation est précisée par les suivantes : Allah est unique, As-Samad, Celui auquel on s’adresse ; Il n’engendre pas, n’est pas engendré et n’a aucun équivalent (112:1–4).",
-   "يتضح معنى التفرد عبر آيات السورة: الله أحد، الصمد، لم يلد ولم يولد ولم يكن له كفوًا أحد.",
+   "يتضح معنى التفرد عبر آيات السورة: الله أحد، الصمد، لم يلد ولم يولد ولم يكن له كفوًا أحد (112:1–4).",
    "Dis : « Il est Allah, Unique »",
    "قل: «هو الله أحد»",
    4,
@@ -5957,8 +5957,8 @@ self.transitionsLecture = {
  },
  "113": {
   "1": [
-   "La première image donne sens à la suite. Celui qui ouvre le jour au cœur de l’obscurité peut protéger contre ce que la nuit dérobe aux yeux et contre une malveillance cachée.",
-   "يبدأ الدعاء برب الفلق، ثم يطلب الحماية من شر ما خلق، ويخصّ بالذكر الغاسق إذا وقب والنفاثات في العقد والحاسد إذا حسد.",
+   "La première image donne sens à la suite. Celui qui ouvre le jour au cœur de l’obscurité (113:1) peut protéger contre ce que la nuit dérobe aux yeux et contre une malveillance cachée (113:3–5).",
+   "يبدأ الدعاء برب الفلق (113:1)، ثم يطلب الحماية من شر ما خلق (113:2)، ويخصّ بالذكر الغاسق إذا وقب والنفاثات في العقد والحاسد إذا حسد (113:3–5).",
    "Le Seigneur de l'aube, contre le mal",
    "رب الفلق، من الشر",
    5,
@@ -5969,8 +5969,8 @@ self.transitionsLecture = {
  },
  "114": {
   "1": [
-   "Quand une suggestion mauvaise s’insinue en nous, la sourate nous apprend à demander protection à Celui qui connaît et gouverne les hommes. Avant de nommer le danger, trois titres désignent un seul refuge. Celui qui prend soin des humains règne sur eux et Lui seul mérite leur adoration.",
-   "حين يتسلل الوسواس إلى النفس، نتعلم الالتجاء إلى رب الناس وملكهم وإلههم. قبل بيان الشر الذي نستعيذ منه، تُذكر ثلاثة أوصاف جامعة: رب الناس وملك الناس وإله الناس.",
+   "Quand une suggestion mauvaise s’insinue en nous (114:4–5), la sourate nous apprend à demander protection à Celui qui connaît et gouverne les hommes. Avant de nommer le danger, trois titres désignent un seul refuge (114:1–3). Celui qui prend soin des humains règne sur eux et Lui seul mérite leur adoration.",
+   "حين يتسلل الوسواس إلى النفس (114:4–5)، نتعلم الالتجاء إلى رب الناس وملكهم وإلههم. قبل بيان الشر الذي نستعيذ منه، تُذكر ثلاثة أوصاف جامعة: رب الناس وملك الناس وإله الناس (114:1–3).",
    "Le Seigneur, le Souverain, le Dieu des hommes",
    "رب الناس ملك الناس إله الناس",
    3,
@@ -5979,8 +5979,8 @@ self.transitionsLecture = {
    1
   ],
   "4": [
-   "Le danger agit par une suggestion discrète. Les poitrines désignent ici le lieu intérieur où naît l’hésitation. Une influence humaine peut aussi y introduire le mal.",
-   "ثم يُسمّى الخطر المستتر، الوسواس الخناس الذي يوسوس في صدور الناس من الجنة والناس؛ فيعود آخر السورة إلى لفظ الناس في مطلعها.",
+   "Le danger agit par une suggestion discrète (114:4). Les poitrines désignent ici le lieu intérieur où naît l’hésitation (114:5). Une influence humaine peut aussi y introduire le mal (114:6).",
+   "ثم يُسمّى الخطر المستتر، الوسواس الخناس الذي يوسوس في صدور الناس (114:4–5) من الجنة والناس (114:6)؛ فيعود آخر السورة إلى لفظ الناس في مطلعها.",
    "Le mal du tentateur qui se dérobe",
    "شر الوسواس الخناس",
    6,

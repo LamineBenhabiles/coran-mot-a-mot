@@ -6094,7 +6094,7 @@ self.filSourate = function(n){
    const etape=etapes.find(e=>a>=e[0]&&a<=e[1]);
    const plage=a===b?"الآية "+a:"الآيات <bdi>"+a+"–"+b+"</bdi>";
    const repere=ici?" · موضع قراءتك في الآية "+pos:"";
-   return '<details'+(ici||(!pos&&i===0)||lignes.length===1?' open':'')+'><summary><small>'+esc(etape?.[3]||'')+' · '+plage+repere+'</small>'+esc(r[3])+'</summary><p>'+esc(r[1])+'</p><button type="button" class="fa-review" data-fa-read="'+cible+'">'+(ici?'العودة إلى الآية ':'اقرأ من الآية ')+cible+'</button></details>';
+   return '<details'+(ici||(!pos&&i===0)||lignes.length===1?' open':'')+'><summary><small>'+esc(etape?.[3]||'')+' · '+plage+repere+'</small>'+esc(r[3])+'</summary><p>'+esc(r[1]).replace(/\(\d+:[^)]*\)/g,m=>'<bdi dir="ltr">'+m+'</bdi>')+'</p><button type="button" class="fa-review" data-fa-read="'+cible+'">'+(ici?'العودة إلى الآية ':'اقرأ من الآية ')+cible+'</button></details>';
   }).join("");
   return '<div dir="rtl" lang="ar"><strong>الخيط الناظم للسورة</strong><p>'+esc(self.axeTransitions[n][1])+'</p>'+blocs+(syntheses[n]?introductionFil(n,true):'')+'</div>';
  }
