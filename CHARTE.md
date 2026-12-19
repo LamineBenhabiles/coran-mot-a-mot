@@ -324,3 +324,5 @@ Focus (Lamine, 2026-12-19) : aucun cadre de focus visible (« carrés bleus ») 
 Un seul bouton retour (Lamine, 2026-12-19) : dans un verset d’Al-Fâtiha ou un parcours du Fil d’or, seul « ‹ Les 7 versets » / « ‹ Les 7 parcours » est affiché, le retour général du haut est masqué. Les liens internes à la page (attribut data-sans-retour) ne créent pas de retour contextuel. Pas de lien « Lire Al-Fâtiha » sur la page Al-Fâtiha.
 
 Al-Fâtiha, page d’un verset (Lamine, 2026-12-19) : bouton « Commencer la lecture / ابدأ القراءة » sous la traduction, avec le nombre de sourates ; il ouvre la lecture en cartes (CarteCadre.plein) de toutes les sourates du verset, dans l’ordre de la page.
+
+Lecteur plein écran (CarteCadre.plein) : un retour arrière du navigateur (ou balayage iOS) referme le lecteur (Lamine, 2026-12-19 : il restait ouvert par-dessus la page et bloquait les touchers).
