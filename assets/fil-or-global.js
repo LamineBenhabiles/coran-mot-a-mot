@@ -16,11 +16,18 @@ self.filOrGlobal = [
     "ar": "توحيد الله هو نقطة الانطلاق."
    },
    {
+    "n": 109,
+    "a": 1,
+    "b": 6,
+    "fr": "L’unicité affirmée dans Al-Ikhlâṣ se traduit ici par le refus de confondre les cultes.",
+    "ar": "ينتقل المعنى من توحيد الله في الإخلاص إلى رفض الخلط بين العبادات في الكافرون."
+   },
+   {
     "n": 6,
     "a": 74,
     "b": 79,
-    "fr": "L’unicité affirmée devient discernement dans le récit d’Ibrahim, qui refuse de prendre les astres pour seigneurs.",
-    "ar": "يتجلى التوحيد في تمييز إبراهيم ورفضه اتخاذ الأجرام أربابًا."
+    "fr": "Le refus de mêler les cultes trouve un éclairage dans le discernement d’Ibrahim, qui se tourne vers le Créateur plutôt que vers les astres.",
+    "ar": "يتضح رفض الخلط بين العبادات في تمييز إبراهيم وتوجهه إلى الخالق بدل الأجرام السماوية."
    },
    {
     "n": 52,
@@ -84,13 +91,6 @@ self.filOrGlobal = [
     "b": 37,
     "fr": "L’adoration se manifeste dans un rite où la piété, plutôt que la chair ou le sang, importe.",
     "ar": "تظهر العبادة في شعيرة العبرة فيها بالتقوى لا باللحم والدم."
-   },
-   {
-    "n": 109,
-    "a": 1,
-    "b": 6,
-    "fr": "La sincérité du rite rejoint le refus de confondre les cultes.",
-    "ar": "يلتقي إخلاص الشعيرة برفض الخلط بين العبادات."
    }
   ],
   "together": [
@@ -187,11 +187,25 @@ self.filOrGlobal = [
     "ar": "يبدأ المسار بطلب الصراط المستقيم."
    },
    {
+    "n": 2,
+    "a": 1,
+    "b": 5,
+    "fr": "À la demande du chemin droit dans Al-Fâtiha fait écho le Livre présenté comme guidance pour les pieux.",
+    "ar": "يقابل طلب الصراط المستقيم في الفاتحة تقديم الكتاب هدى للمتقين."
+   },
+   {
+    "n": 3,
+    "a": 7,
+    "b": 9,
+    "fr": "Le Livre qui guide invite aussi à demander la fermeté du cœur après avoir reçu la guidance.",
+    "ar": "يدعو الكتاب الهادي أيضًا إلى طلب ثبات القلب بعد الهداية."
+   },
+   {
     "n": 97,
     "a": 1,
     "b": 5,
-    "fr": "À la demande de guidance répond la contemplation de la descente du Coran.",
-    "ar": "يقابل طلب الهداية تأمل نزول القرآن."
+    "fr": "Le Livre évoqué dans Âl ʿImrân invite à méditer le moment béni de sa descente.",
+    "ar": "يدعو ذكر الكتاب في آل عمران إلى تأمل ليلة نزوله المباركة."
    },
    {
     "n": 53,
@@ -208,25 +222,25 @@ self.filOrGlobal = [
     "ar": "يقتضي تلقي الرسالة أيضًا التعلم باسم الخالق."
    },
    {
-    "n": 2,
-    "a": 1,
-    "b": 5,
-    "fr": "Le don du savoir rejoint le Livre qui se présente comme guidance pour les pieux.",
-    "ar": "يلتقي نعمة العلم بالكتاب الذي يعرّف نفسه بأنه هدى للمتقين."
-   },
-   {
     "n": 72,
     "a": 1,
     "b": 2,
-    "fr": "Les attitudes envers le Livre trouvent un exemple d’écoute réceptive chez les djinns.",
-    "ar": "تجد المواقف تجاه الكتاب مثالًا على حسن الاستماع عند الجن."
+    "fr": "À l’appel à lire au nom du Créateur fait écho l’écoute des djinns, qui reconnaissent dans le Coran une guidance vers la droiture.",
+    "ar": "يقابل الأمر بالقراءة باسم الخالق إنصات الجن وإقرارهم بأن القرآن يهدي إلى الرشد."
+   },
+   {
+    "n": 80,
+    "a": 1,
+    "b": 10,
+    "fr": "L’écoute réceptive des djinns éclaire la valeur de celui qui vient sincèrement chercher le rappel, malgré sa condition sociale ou physique.",
+    "ar": "يضيء إنصات الجن قيمة من يسعى صادقًا إلى الذكر مهما كانت حاله الاجتماعية أو الجسدية."
    },
    {
     "n": 98,
     "a": 1,
     "b": 5,
-    "fr": "L’écoute qui guide conduit à examiner la réponse concrète attendue après la preuve claire.",
-    "ar": "يقود الاستماع الهادي إلى تأمل الاستجابة العملية للبينة."
+    "fr": "L’attention à celui qui cherche le rappel rejoint la question de la réponse concrète à la preuve claire : sincérité du culte, prière et aumône.",
+    "ar": "يلتقي الاهتمام بمن يسعى إلى الذكر بمسألة الاستجابة العملية للبينة: إخلاص العبادة والصلاة والزكاة."
    },
    {
     "n": 13,
@@ -250,25 +264,11 @@ self.filOrGlobal = [
     "ar": "تدعو هذه الصفات إلى قبول الذكر والتزكي وتفضيل ما يبقى."
    },
    {
-    "n": 3,
-    "a": 7,
-    "b": 9,
-    "fr": "La réception du rappel s’accompagne d’une demande de fermeté du cœur après la guidance.",
-    "ar": "يصاحب قبول الذكر دعاء بثبات القلب بعد الهداية."
-   },
-   {
     "n": 15,
     "a": 9,
     "b": 15,
-    "fr": "La fermeté face aux ambiguïtés rejoint la confiance dans la préservation du rappel malgré les moqueries.",
-    "ar": "يلتقي الثبات أمام المتشابه بالثقة بحفظ الذكر رغم الاستهزاء."
-   },
-   {
-    "n": 80,
-    "a": 1,
-    "b": 10,
-    "fr": "La transmission du rappel conduit enfin à privilégier celui qui vient sincèrement le chercher.",
-    "ar": "ينتهي المسار بأولوية من يسعى مخلصًا إلى تلقي الذكر."
+    "fr": "L’invitation à transmettre le rappel rejoint l’annonce de sa préservation, malgré les moqueries adressées aux messagers.",
+    "ar": "تلتقي الدعوة إلى التذكير بإعلان حفظ الذكر رغم استهزاء الناس بالرسل."
    }
   ],
   "together": [
@@ -579,11 +579,18 @@ self.filOrGlobal = [
     "ar": "دعوى الإيمان لا تعفي من الابتلاء."
    },
    {
+    "n": 85,
+    "a": 4,
+    "b": 11,
+    "fr": "L’épreuve annoncée dans Al-ʿAnkabût prend un visage concret dans le récit des croyants persécutés pour leur foi.",
+    "ar": "يتجسد الابتلاء المذكور في العنكبوت في قصة المؤمنين الذين تعرضوا للاضطهاد بسبب إيمانهم."
+   },
+   {
     "n": 18,
     "a": 32,
     "b": 44,
-    "fr": "L’épreuve de la foi se précise à travers les illusions du propriétaire des jardins.",
-    "ar": "يتضح ابتلاء الإيمان في أوهام صاحب الجنتين."
+    "fr": "À la persécution des croyants s’ajoute une autre forme d’épreuve : l’abondance qui nourrit l’illusion du propriétaire des jardins.",
+    "ar": "إلى جانب اضطهاد المؤمنين تبرز صورة أخرى من الابتلاء: الوفرة التي تغذي وهم صاحب الجنتين."
    },
    {
     "n": 10,
@@ -656,18 +663,11 @@ self.filOrGlobal = [
     "ar": "يدعو تحقق رؤيا يوسف إلى تأمل الرؤيا الصادقة والوعد بدخول المسجد الحرام المذكورين في الفتح."
    },
    {
-    "n": 85,
-    "a": 4,
-    "b": 11,
-    "fr": "La confiance dans l’issue ne signifie pas absence de souffrance : les croyants de la fosse subissent la persécution.",
-    "ar": "لا تعني الثقة بالمآل انتفاء الألم، فقد تعرض المؤمنون في الأخدود للاضطهاد."
-   },
-   {
     "n": 93,
     "a": 1,
     "b": 8,
-    "fr": "Face à la détresse, le rappel des secours reçus offre une autre forme de consolation.",
-    "ar": "في مواجهة الشدة يقدم تذكير النبي بالنعم السابقة وجهًا آخر للتسلية."
+    "fr": "À la promesse d’une entrée en sécurité dans Al-Fatḥ répond un autre registre de réconfort : le rappel des bienfaits déjà reçus et l’espérance.",
+    "ar": "يقابل وعد الدخول آمنين في الفتح وجه آخر من التسلية: التذكير بالنعم السابقة والرجاء."
    },
    {
     "n": 94,
@@ -1033,11 +1033,18 @@ self.filOrGlobal = [
     "ar": "تقتضي حماية الحقوق عدلًا يصمد حتى أمام البغض."
    },
    {
+    "n": 60,
+    "a": 8,
+    "b": 9,
+    "fr": "La justice qui ne doit pas céder à la haine se précise ici par la distinction entre hostilité et absence d’hostilité religieuse.",
+    "ar": "يتضح العدل الذي لا ينبغي أن يضعف أمام البغض في التمييز بين من اعتدى على المؤمنين بسبب دينهم ومن لم يعتد عليهم."
+   },
+   {
     "n": 24,
     "a": 11,
     "b": 20,
-    "fr": "La justice s’étend aux paroles : l’accusation sans preuve menace la dignité d’autrui.",
-    "ar": "يمتد العدل إلى الأقوال، فالاتهام بغير بينة يهدد كرامة الآخرين."
+    "fr": "De l’équité envers autrui, on passe à la responsabilité de la parole : l’accusation sans preuve porte atteinte à sa dignité.",
+    "ar": "من القسط مع الآخرين ننتقل إلى مسؤولية القول، فالاتهام بغير بينة يمس كرامتهم."
    },
    {
     "n": 49,
@@ -1061,18 +1068,11 @@ self.filOrGlobal = [
     "ar": "تبقى المعاملة العادلة لازمة حتى عند انفصال الزوجين."
    },
    {
-    "n": 60,
-    "a": 8,
-    "b": 9,
-    "fr": "La séparation n’autorise pas l’injustice ; une distinction analogue vaut entre hostilité et différence de croyance.",
-    "ar": "لا يبيح الانفصال الظلم، ويظهر تمييز مماثل بين العداوة واختلاف المعتقد."
-   },
-   {
     "n": 42,
     "a": 36,
     "b": 43,
-    "fr": "La distinction entre hostilité et différence ouvre sur la consultation, la défense et le pardon.",
-    "ar": "يفتح التمييز بين العداوة والاختلاف باب الشورى والدفاع والعفو."
+    "fr": "La concertation convenable exigée dans la séparation rejoint une éthique plus large de consultation, de défense face à l’injustice et de pardon.",
+    "ar": "يلتقي التشاور بالمعروف عند الانفصال بأخلاق أوسع تشمل الشورى والدفاع أمام الظلم والعفو."
    },
    {
     "n": 33,
@@ -1145,11 +1145,18 @@ self.filOrGlobal = [
     "ar": "يكشف منع الفقراء خطأ مساواة الغنى بالإكرام عند الله."
    },
    {
+    "n": 107,
+    "a": 1,
+    "b": 7,
+    "fr": "Le reproche de négliger l’orphelin et le pauvre réapparaît ici, associé au déni de la rétribution et à l’ostentation.",
+    "ar": "يتكرر هنا ذم إهمال اليتيم والمسكين مقترنًا بالتكذيب بالدين والرياء."
+   },
+   {
     "n": 90,
     "a": 11,
     "b": 18,
-    "fr": "Au lieu de négliger le pauvre, la voie difficile appelle à libérer et nourrir les personnes vulnérables.",
-    "ar": "بدل إهمال المسكين تدعو العقبة إلى فك الرقبة وإطعام المحتاجين."
+    "fr": "Au refus de secourir l’orphelin et le pauvre s’oppose la voie difficile : libérer, nourrir et s’encourager à la miséricorde.",
+    "ar": "يقابل الامتناع عن إعانة اليتيم والمسكين اقتحام العقبة: التحرير والإطعام والتواصي بالمرحمة."
    },
    {
     "n": 76,
@@ -1159,18 +1166,11 @@ self.filOrGlobal = [
     "ar": "يبلغ الإحسان إلى الضعيف صورة خالصة حين يُطعم دون انتظار جزاء من الناس."
    },
    {
-    "n": 107,
-    "a": 1,
-    "b": 7,
-    "fr": "Le don désintéressé contraste avec la piété affichée qui néglige l’orphelin et refuse l’aide.",
-    "ar": "يقابل العطاء الخالص تدينًا ظاهريًا يرد اليتيم ويمنع الماعون."
-   },
-   {
     "n": 83,
     "a": 1,
     "b": 6,
-    "fr": "Le refus d’un petit secours rejoint l’injustice commerciale : prendre pleinement et donner moins, malgré le compte à venir.",
-    "ar": "يلتقي منع المعونة بظلم المعاملة: استيفاء الحق وبخس حق الغير رغم الحساب."
+    "fr": "Le don qui ne cherche aucune récompense humaine contraste avec la fraude qui consiste à exiger la pleine mesure pour soi et à donner moins aux autres.",
+    "ar": "يقابل العطاء دون طلب جزاء من الناس التطفيف الذي يستوفي فيه المرء حقه وينقص حقوق الآخرين."
    }
   ],
   "together": [
@@ -1329,25 +1329,32 @@ self.filOrGlobal = [
     "ar": "يتعمق تذكير الخلق الأول بالجواب عن إحياء العظام وهي رميم."
    },
    {
-    "n": 78,
-    "a": 6,
-    "b": 17,
-    "fr": "L’argument du Créateur s’élargit aux rythmes du monde qui précèdent l’annonce du Jour de la décision.",
-    "ar": "تتسع حجة الخالق إلى نظام العالم قبل إعلان يوم الفصل."
-   },
-   {
     "n": 75,
     "a": 1,
     "b": 4,
-    "fr": "L’annonce du Jour rejoint une réponse précise à l’objection de la reconstitution du corps.",
-    "ar": "يلتقي إعلان اليوم بجواب دقيق عن جمع عظام الإنسان وتسوية بنانه."
+    "fr": "À l’objection des os desséchés dans Yâ-Sîn fait écho la capacité de réunir les os et de reconstituer jusqu’aux extrémités des doigts.",
+    "ar": "يقابل اعتراض العظام الرميم في يس بيان القدرة على جمع العظام وتسوية البنان."
+   },
+   {
+    "n": 78,
+    "a": 6,
+    "b": 17,
+    "fr": "La capacité de reconstituer le corps s’inscrit dans l’évocation des signes de la création, qui précède l’annonce du Jour de la décision.",
+    "ar": "تندرج القدرة على إعادة خلق الجسد ضمن تأمل آيات الخلق التي تسبق إعلان يوم الفصل."
+   },
+   {
+    "n": 77,
+    "a": 41,
+    "b": 50,
+    "fr": "Le Jour de la décision annoncé dans An-Nabaʾ se précise par le contraste entre les bienfaits promis aux pieux et l’avertissement aux négateurs.",
+    "ar": "يتضح يوم الفصل المذكور في النبأ بالمقابلة بين النعيم الموعود للمتقين والوعيد للمكذبين."
    },
    {
     "n": 32,
     "a": 10,
     "b": 15,
-    "fr": "La résurrection du corps invite à distinguer le regret tardif de l’humilité volontaire aujourd’hui.",
-    "ar": "يدعو بعث الجسد إلى التمييز بين الندم المتأخر والخضوع الطوعي اليوم."
+    "fr": "Le contraste des issues invite à distinguer le regret tardif lors de la rencontre avec Allah de l’humilité volontaire devant Ses signes dès maintenant.",
+    "ar": "يدعو اختلاف المصائر إلى التمييز بين الندم المتأخر عند لقاء الله والخضوع الطوعي لآياته من الآن."
    },
    {
     "n": 56,
@@ -1392,18 +1399,11 @@ self.filOrGlobal = [
     "ar": "يأخذ ظهور الأعمال بعدًا فرديًا عند اللقاء وتلقي الكتاب."
    },
    {
-    "n": 77,
-    "a": 41,
-    "b": 50,
-    "fr": "La distinction entre les issues personnelles rejoint le contraste des pieux et des négateurs au Jour de la décision.",
-    "ar": "يلتقي اختلاف المآلات الفردية بتقابل المتقين والمكذبين يوم الفصل."
-   },
-   {
     "n": 79,
     "a": 34,
     "b": 41,
-    "fr": "Ce contraste conduit à examiner les choix qui opposent la préférence pour la vie présente à la maîtrise du désir.",
-    "ar": "يقود هذا التقابل إلى تأمل اختيار الدنيا في مقابل نهي النفس عن الهوى."
+    "fr": "La rencontre avec Allah et la réception du livre individuel invitent à examiner les choix qui distinguent la préférence pour la vie présente de la maîtrise du désir.",
+    "ar": "يدعو لقاء الله وتسلم الكتاب إلى النظر في الاختيارات التي تميز إيثار الحياة الدنيا عن نهي النفس عن الهوى."
    },
    {
     "n": 88,

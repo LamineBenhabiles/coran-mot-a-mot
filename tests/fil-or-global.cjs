@@ -21,7 +21,7 @@ async function test(lang,embedded=false,query='',home=false){
  const view=ids['atlas-fil-view'];
  if(home)ctx.FilOrGlobalUI.ouvrir();else if(!query)ids['atlas-fil-tab'].onclick();
  await new Promise(r=>setImmediate(r));
- if(query){assert.equal(view.querySelectorAll('.fil-step').length,24);assert.equal(view.querySelectorAll('.fil-together-group').length,6);return}
+ if(query){assert.equal(view.querySelectorAll('.fil-step').length,24);assert.equal(view.querySelectorAll('.fil-together').length,0);assert.equal(view.querySelectorAll('.fil-together-marker').length,14);return}
  let rows=view.querySelectorAll('.fil-row');assert.equal(rows.length,7);
  let seen=[]; let liaisonCount=0, groupCount=0, memberCount=0;
  for(let i=0;i<7;i++){
@@ -29,29 +29,34 @@ async function test(lang,embedded=false,query='',home=false){
  let steps=view.querySelectorAll('.fil-step');assert.equal(steps.length,[12,13,16,16,16,24,17][i]);
  liaisonCount+=steps.length-1; let refs=steps.flatMap(s=>s.querySelectorAll('.fil-ref'));assert.equal(refs.length,steps.length);
  const g=ctx.filOrGlobal[i];seen.push(...g.steps.map(s=>s.n));
- const groups=g.together, markers=view.querySelectorAll('.fil-together-marker'), panel=view.querySelectorAll('.fil-together')[0];
- const reads=view.querySelectorAll('.fil-together-read'), excerpts=view.querySelectorAll('.fil-together-ref');
- assert.equal(reads.length,groups.length);assert.equal(excerpts.length,groups.length);
+ const groups=g.together, markers=view.querySelectorAll('.fil-together-marker');
+ assert.equal(view.querySelectorAll('.fil-together').length,0);
  groupCount+=groups.length;
  const members=groups.flatMap(p=>p.refs.map(r=>r.n));
  memberCount+=members.length;assert.equal(new Set(members).size,members.length);assert.equal(markers.length,members.length);
  for(let k=0;k<groups.length;k++){
   const p=groups[k];assert(p.refs.length>=2&&p.refs.length<=4);assert(p.fr&&p.ar&&p.why.every(Boolean));
   for(const r of p.refs){assert(g.steps.some(s=>s.n===r.n&&s.a===r.a&&s.b===r.b));assert(r.a>=1&&r.b<=ctx.SOURATES.find(s=>s.n===r.n).versets&&r.a<=r.b)}
-  excerpts[k].onclick(); const exp=p.refs.flatMap(r=>Array.from({length:r.b-r.a+1},(_,v)=>r.n+':'+(r.a+v)));
-  assert.equal(called.items.map(x=>x.s+':'+x.v).join(),exp.join());assert.equal(called.query,home?'&atlas=1&fil-accueil=1':'&atlas=1');called.apres();assert.equal(focus,excerpts[k]);
-  reads[k].onclick();const full=p.refs.flatMap(r=>Array.from({length:ctx.SOURATES.find(s=>s.n===r.n).versets},(_,v)=>r.n+':'+(v+1)));
-  assert.equal(called.items.map(x=>x.s+':'+x.v).join(),full.join());called.apres();assert.equal(focus,reads[k]);
+  const start=g.steps.findIndex(s=>s.n===p.refs[0].n);
+  assert.deepEqual(g.steps.slice(start,start+p.refs.length).map(s=>s.n).join(),p.refs.map(r=>r.n).join());
  }
- const marked=g.steps.filter(s=>members.includes(s.n));for(let k=0;k<marked.length;k++){markers[k].onclick();assert.equal(panel.open,true);assert.equal(focus,reads[groups.findIndex(x=>x.refs.some(r=>r.n===marked[k].n))]);}
+ const marked=g.steps.filter(s=>members.includes(s.n));
+ for(let k=0;k<marked.length;k++){
+  const p=groups.find(x=>x.refs.some(r=>r.n===marked[k].n));markers[k].onclick();
+  const full=p.refs.flatMap(r=>Array.from({length:ctx.SOURATES.find(s=>s.n===r.n).versets},(_,v)=>r.n+':'+(v+1)));
+  assert.equal(called.items.map(x=>x.s+':'+x.v).join(),full.join());
+  assert.equal(called.query,home?'&atlas=1&fil-accueil=1':'&atlas=1');
+  called.apres();assert.equal(focus,markers[k]);
+ }
+ assert.equal(steps.filter(s=>s.querySelectorAll('.fil-together-marker').length).length,members.length);
 
  for(let j=0;j<refs.length;j++){
  refs[j].onclick();const exp=(j?[g.steps[j-1],g.steps[j]]:[g.steps[j]]).flatMap(s=>Array.from({length:s.b-s.a+1},(_,v)=>s.n+':'+(s.a+v)));
  assert.equal(called.items.map(x=>x.s+':'+x.v).join(),exp.join());assert.equal(called.query,home?'&atlas=1&fil-accueil=1':'&atlas=1');called.apres();assert.equal(focus,refs[j]);
  }
- view.querySelectorAll('.fil-start')[0].onclick();assert.equal(called.items.length,g.steps.reduce((n,s)=>n+ctx.SOURATES.find(x=>x.n===s.n).versets,0));
+ view.querySelectorAll('.fil-start')[0].onclick();assert.equal(called.items.map(x=>x.s+':'+x.v).join(),g.steps.flatMap(r=>Array.from({length:ctx.SOURATES.find(s=>s.n===r.n).versets},(_,v)=>r.n+':'+(v+1))).join());
  view.querySelectorAll('.fil-back')[0].onclick();rows=view.querySelectorAll('.fil-row');
  }
- assert.equal(groupCount,29);assert.equal(memberCount,71);assert.equal(liaisonCount,107);assert.equal(seen.length,114);assert.equal(new Set(seen).size,114);if(home){ctx.FilOrGlobalUI.fermer();assert.equal(loc.search,'');ctx.FilOrGlobalUI.ouvrir();await new Promise(r=>setImmediate(r));assert.equal(view.querySelectorAll('.fil-row').length,7);ctx.FilOrGlobalUI.fermer()}else ids['atlas-echo-tab'].onclick();assert.equal(ids['atlas-fil'].hidden,true);assert.equal(ids['atlas-echoes'].hidden,false);console.log(lang,'7 familles, 114 sourates, 114 références, 7 lectures intégrales, 29 lectures conjointes et 71 repères OK')
+ assert.equal(groupCount,29);assert.equal(memberCount,71);assert.equal(liaisonCount,107);assert.equal(seen.length,114);assert.equal(new Set(seen).size,114);if(home){ctx.FilOrGlobalUI.fermer();assert.equal(loc.search,'');ctx.FilOrGlobalUI.ouvrir();await new Promise(r=>setImmediate(r));assert.equal(view.querySelectorAll('.fil-row').length,7);ctx.FilOrGlobalUI.fermer()}else ids['atlas-echo-tab'].onclick();assert.equal(ids['atlas-fil'].hidden,true);assert.equal(ids['atlas-echoes'].hidden,false);console.log(lang,'7 familles, 114 sourates, 114 références, 7 lectures intégrales, 29 groupes contigus et 71 repères OK')
 }
 (async()=>{for(let l of ['fr','ar','deux']){await test(l);await test(l,false,'',true)}await test('fr',false,'?fil=6',true);await test('fr',true,'?embed=1');await test('ar',false,'?fil=6');console.log('Accès embarqué et lien direct OK')})().catch(e=>{console.error(e);process.exit(1)})
