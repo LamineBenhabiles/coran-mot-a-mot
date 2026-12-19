@@ -306,3 +306,5 @@ Compteurs Al-Fâtiha : icône de livre et nombre unique à gauche du verset, san
 Le catalogue du Fil d’or global reprend le style léger Al-Fâtiha : entrées centrées sans bordures ni flèches répétées, compteur unique avec icône de livre à gauche, descriptions secondaires discrètes. Les parcours et leurs contenus restent inchangés.
 
 Fil d’or global : page autonome fil-or.html accessible depuis l’accueil, détails en listes légères bilingues comme Al-Fâtiha. Conserver les transitions dans un volet replié, les groupes de lecture et l’ordre des parcours.
+
+Fil d’or autonome : titres bilingues alignés, listes de sourates prioritaires, groupes contigus indiqués par un intertitre discret cliquable pour lire ensemble, transitions et lecture intégrale en fin de liste. La page autonome est incluse dans le cache hors ligne.
