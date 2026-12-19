@@ -265,3 +265,7 @@ Consigner les contrôles réellement réalisés, leurs résultats et les limites
 - [ ] Vérifier les contrastes : extraits exacts, références individuelles, présentation neutre bilingue, absence de surcharge et de modification de la lecture.
 - [ ] Vérifier les erreurs JavaScript, l’affichage mobile et bureau, les états hors ligne et la conservation des données.
 - [ ] Vérifier le rendu final publié ; ne pas confondre un commit GitHub avec un test en production.
+
+### Parcours pédagogique de l’accueil
+
+Sous la reprise, une surface unique bilingue présente quatre accès : Al-Fâtiha (sens), Fil d’or global (direction), Comprendre (cohérence, choix de sourate puis lecteur d’étude existant), Lire mot à mot (précision, catalogue Sourates). Conserver les cinq univers, les filtres et le suivi existants.
