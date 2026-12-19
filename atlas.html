@@ -101,11 +101,39 @@ html.atlas-embarque .atlas .listview{margin:0}
 .atlas .linked-chevron{color:var(--atlas-accent);font-size:22px;flex:none}
 html.atlas-embarque .atlas #atlas-note{line-height:1.5}
 @media(prefers-reduced-motion:reduce){.atlas *{scroll-behavior:auto!important}}
+
+/* Fil d’or global : catalogue et liste ordonnée, sans nouveau geste. */
+.atlas .fil-nav{margin:0 0 12px;display:flex;gap:4px}
+.atlas .fil-nav button{flex:1;min-width:0}
+.atlas .fil-notice{margin:0 0 12px;line-height:1.5}
+.atlas #atlas-fil-view p{margin:8px 0;overflow-wrap:anywhere;line-height:1.6}
+.atlas #atlas-fil-view h2{font-size:20px;margin:12px 0 4px}
+.atlas .fil-list{padding:0 12px}
+.atlas .fil-row{display:flex;align-items:center;gap:12px;text-align:start;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 0;min-height:44px}
+.atlas .fil-row:last-child{border-bottom:0}
+.atlas .fil-label{display:grid;gap:4px;flex:1;min-width:0}
+.atlas .fil-label small{color:var(--mut);font-size:13px}
+.atlas .fil-chevron{color:var(--mut);font-size:24px}
+.atlas .fil-ar{font-family:Amiri,serif;font-size:1.2em}
+.atlas .fil-start{width:100%;margin:8px 0;color:var(--red);font-weight:600}
+.atlas .fil-back,.atlas .fil-ref{background:none;border:0;min-height:44px;text-align:start;color:var(--red);padding:4px 0;overflow-wrap:anywhere}
+.atlas .fil-ref{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.atlas .fil-steps{list-style:none;padding:0;margin:12px 0}
+.atlas .fil-step{margin:0 0 16px}
+.atlas .fil-transition{border-inline-start:2px solid var(--atlas-accent);padding-inline-start:12px;margin:0 4px 8px}
+.atlas .fil-transition p{font-size:14px}
+.atlas .fil-sourate{margin:0}
+.atlas .fil-title{margin:0;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.atlas .fil-title strong{flex:1}
+.atlas .fil-sourate .outil{width:100%}
+html.atlas-embarque #atlas-fil-nav,html.atlas-embarque #atlas-fil{display:none!important}
 </style></head><body>
 <main class="univers atlas">
 <a class="back" href="explorer.html">‹ Explorer</a>
 <h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Atlas coranique</b><span class="ui-title-ar arx" lang="ar" dir="rtl">أطلس القرآن</span></h1>
-<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="atlas-search" type="search" autocomplete="off" placeholder="Verset (3:113) ou thème" aria-label="Rechercher un verset ou un thème"></div>
+<div id="atlas-fil-nav" class="seg fil-nav" role="group" hidden><button id="atlas-echo-tab" type="button" aria-pressed="true" aria-controls="atlas-echoes">Versets liés</button><button id="atlas-fil-tab" type="button" aria-pressed="false" aria-controls="atlas-fil">Fil d’or global</button></div>
+<section id="atlas-fil" hidden><p class="fil-notice mut"><span class="frx" lang="fr">Parcours éditoriaux de compréhension, non un ordre canonique ni un tafsir. La consultation ne valide pas la lecture personnelle.</span><span class="arx" lang="ar" dir="rtl">مسارات تعليمية للفهم، وليست ترتيبًا توقيفيًا أو تفسيرًا. الاطلاع لا يُحتسب في سجل القراءة الشخصي.</span></p><div id="atlas-fil-view"></div></section>
+<div id="atlas-echoes"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="atlas-search" type="search" autocomplete="off" placeholder="Verset (3:113) ou thème" aria-label="Rechercher un verset ou un thème"></div>
 <button id="atlas-expressions" class="expressions-toggle" type="button" hidden aria-expanded="false" aria-controls="atlas-results">Expressions récurrentes</button>
 <div id="atlas-results" class="results" hidden aria-label="Résultats de recherche"></div>
 <p id="atlas-status" class="status" role="status">Chargement des connexions…</p>
@@ -122,5 +150,5 @@ html.atlas-embarque .atlas #atlas-note{line-height:1.5}
 <div id="atlas-trail" class="trail"></div>
 <section id="atlas-detail" class="detail" aria-label="Verset sélectionné"></section>
 <p class="mut" id="atlas-note" style="margin:12px 2px">Liens éditoriaux vérifiés, non exhaustifs. Un rapprochement ne signifie pas une équivalence entre les versets.</p>
-</div></main>
-<script src="sourates.js"></script><script src="assets/carte-cadre.js"></script><script src="assets/atlas.js"></script></body></html>
+</div></div></main>
+<script src="sourates.js"></script><script src="assets/carte-cadre.js"></script><script src="assets/atlas.js"></script><script src="assets/atlas-fil-or.js?v=1"></script></body></html>

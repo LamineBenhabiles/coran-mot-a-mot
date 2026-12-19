@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 3.5 · 18 décembre 2026
+Version 3.6 · 18 décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -179,6 +179,14 @@ Les valeurs communes sont définies dans `assets/design-system.css`. Ne pas red�
 - Dans l’Atlas autonome, liste accessible équivalente, recherche par thème, sourate ou référence, historique de recentrage distinct du retour contextuel. Le graphe est un contrôle de sélection et non une série de cartes : pas de swipe dédié. Scroll naturel et cibles tactiles de 44 px.
 - Réutiliser exclusivement la ligne JSON `echosCoraniques` de assets/extras.js (source commune au lecteur et à l'Atlas). L'Atlas la lit sans exécuter le code du lecteur ; les textes de versets sont chargés depuis les pages coraniques existantes. Toute nouvelle relation doit être vérifiée dans son contexte et bilingue. L'absence de lien indique seulement une sélection éditoriale non exhaustive.
 - Contrôler les bornes, l'origine de lecture, les états sans connexions, le recentrage, le retour, les thèmes, les deux langues, l'accès clavier et le rendu à 320 px.
+
+### Fil d’or global
+
+- Destination : Explorer → Atlas coranique → Fil d’or global, uniquement dans l’Atlas autonome. Conserver l’accès aux versets liés par défaut (et les liens profonds existants). Aucun changement du menu principal, des catégories de Lire ou du tiroir des versets liés.
+- Sept parcours pédagogiques : Connaître Allah, Accueillir la guidance, Comprendre les résistances humaines, Traverser les épreuves, Purifier son âme, Vivre avec justice et Revenir vers Allah. Chaque sourate figure une fois dans la classification principale. Ce classement non canonique n’est ni une chronologie de révélation, ni un tafsir, ni une prétention à l’équivalence ou à un ordre divin alternatif.
+- Réutiliser directement les 114 axes bilingues de `self.axeTransitions` dans transitions.js. Données nouvelles dans assets/fil-or-global.js : sept familles ordonnées, une introduction par famille, 107 liaisons entre sourates et un passage repère par sourate. Chaque liaison cite les passages des deux sourates et indique leur complémentarité ou contraste sans imposer de causalité ni d’intention divine. Distinction explicite entre ce parcours et les échos verset à verset, dont la source reste extras.js.
+- Catalogue sobre et liste ordonnée à défilement naturel, dans l’enveloppe Atlas existante ; aucune nouvelle gestuelle. Les références, la lecture d’une sourate et la lecture intégrale du parcours utilisent CarteCadre.plein avec atlas=1, sans modifier le suivi personnel. Toute série de versets garde l’ordre interne, sans saut de verset ou de fragment. Retour à l’élément d’origine. Les données et scripts sont préchargés par le service worker. L’index transversal renvoie directement au catalogue.
+- Contrôler la couverture exacte des 114 sourates, les bornes et le texte des passages dans le corpus, la cohérence avec les axes et transitions internes, les deux langues et la navigation. Ne pas présenter ce classement éditorial comme définitif.
 
 ### Expressions coraniques récurrentes
 
