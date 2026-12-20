@@ -38,6 +38,10 @@ Boutons Précédent/Suivant pour les cartes de niveau Mots, distincts de l’év
 
 PR 141 : fermeture et nettoyage uniques du lecteur plein écran, dégel, position de défilement et focus initial restaurés ; callbacks préservés. Le premier test navigateur de Questions a révélé une dépendance manquante (juz.js), susceptible d’écraser le suivi lus ; correction sur Questions et Vie, contrôle du chargement des 24 pages racines. Les sept workflows ont réussi sur 0ce1c746 : six scénarios de fermeture, deux ouvertures avec progression préexistante, gestes, 300 contrôles d’en-têtes, 6 236 versets comparés et navigation hors ligne des 114 lecteurs. Fusion b19604e confirmée. Service worker v14 servi publiquement ; vérification HTTPS à l’octet de carte-cadre.js, questions.html, vie.html, sw.js et CHARTE.md réussie. Aucun run Pages n’était retourné par le connecteur pour le commit de fusion au moment de la vérification. Aucun changement des textes, données des sourates, transitions ni clés historiques. Tests Safari iOS encore requis. Prochaine étape : audit des fiches de mots, repères et réglages, et retours contextuels entre pages.
 
+## Harmonisation ergonomique — quatrième lot
+
+PR 142 : tiroir natif inerte lorsqu’il est fermé, contenu consultable sans fermeture accidentelle, flèches réservées à la navigation des mots, tabulation et retour au mot ou au déclencheur. Le premier test de Saba a révélé un chevauchement du bouton d’explication et de lecture automatique ; disposition dédiée corrigée sans modifier les trois explications. Les sept workflows ont réussi sur efbe7f0 : huit scénarios itinérants (mots, grille, repère, perspective, Atlas, Saba, carte intégrée, réglages) et 12 contrôles géométriques sur quatre largeurs ; 114 lecteurs et 6 236 versets comparés, fonctionnement hors ligne et gestes préservés. L’inversion exacte du delta d’extras.js est vérifiée. Fusion 4f0c348 confirmée ; service worker v15 prêt, publication à confirmer. Safari iOS réel à vérifier. Prochain lot proposé : audit des retours entre pages et reprise de lecture depuis les liens profonds.
+
 ## Suivi
 
 - [Pull requests](https://github.com/LamineBenhabiles/coran-mot-a-mot/pulls)
