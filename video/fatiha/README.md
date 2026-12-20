@@ -4,7 +4,7 @@ Vidéo indépendante du site publié. Une lecture guidée en sept familles, avec
 
 ## Installation et rendu
 
-Node.js récent :
+Node.js récent et FFmpeg/FFprobe disponibles dans le PATH :
 
 ```bash
 npm ci
@@ -13,7 +13,7 @@ npm run studio
 npm run render
 ```
 
-Composition `FatihaPartition` : 1920 × 1080, 30 i/s, environ 2 min 28 s. Le rendu est créé dans `out/fatiha-partition.mp4`. `npm run still` crée une affiche.
+Composition `FatihaPartition` : 1920 × 1080, 30 i/s, environ 2 min 28 s. Le rendu exporte d’abord les images Remotion, puis mixe les 22 extraits aux positions exactes de la timeline avec FFmpeg. Le fichier final est créé dans `out/fatiha-partition.mp4`. `npm run still` crée une affiche.
 
 ## Narration
 

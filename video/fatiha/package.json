@@ -4,10 +4,11 @@
   "version": "1.0.0",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts FatihaPartition out/fatiha-partition.mp4",
+    "render": "remotion render src/index.ts FatihaPartition out/fatiha-partition-visual.mp4 --muted && node scripts/mix.mjs",
     "still": "remotion still src/index.ts FatihaPartition out/affiche.png --frame=100",
     "narration": "node scripts/narration.mjs",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "mix": "node scripts/mix.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
