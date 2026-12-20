@@ -20,7 +20,7 @@ Dernière mise à jour : 20 décembre 2026.
 | Simplification ergonomique | En-têtes, langue, navigation des mots, familles et parcours validés ; retours contextuels à auditer | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139), [PR 140](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/140) |
 | Sources et licences | À vérifier | — |
 | Essais sur appareils réels | 3 pilotes confirmés par le propriétaire ; autres à vérifier | — |
-| Déploiement public | v12 publiée ; styles, langue des trois pages, cache et charte vérifiés à l’octet | [Déploiement 907](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50684792215) |
+| Déploiement public | v13 publiée ; vocabulaire, composants de parcours et de familles, cache et charte vérifiés à l’octet | [Déploiement 910](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50685901410) |
 
 ## Prochaine intervention
 
@@ -32,7 +32,7 @@ Correction de la réserve logique des titres (RTL / LTR), suppression d’une an
 
 ## Harmonisation ergonomique — deuxième lot
 
-Boutons Précédent/Suivant pour les cartes de niveau Mots, distincts de l’évaluation ; aucune animation aux bornes dans les révisions, familles de sens et parcours. Le contenu, les routes et les clés personnelles sont conservés. PR 140 : les six workflows ont réussi sur 1b3432d, dont les 300 contrôles d’en-têtes, la parité des 6 236 versets, la navigation hors ligne des 114 lecteurs, et huit scénarios Chromium (TouchEvent synthétiques) : Mots, Familles, Parcours dans les deux sens ; Tesbih vertical à une formule et horizontal à deux formules, comptes exacts et fin explicite. Fusion 9184f54 ; publication v13 à vérifier. Les gestes réels sur iPhone restent à confirmer, notamment avec une formule longue. Prochaine étape : audit des retours contextuels et des panneaux.
+Boutons Précédent/Suivant pour les cartes de niveau Mots, distincts de l’évaluation ; aucune animation aux bornes dans les révisions, familles de sens et parcours. Le contenu, les routes et les clés personnelles sont conservés. PR 140 : les six workflows ont réussi sur 1b3432d, dont les 300 contrôles d’en-têtes, la parité des 6 236 versets, la navigation hors ligne des 114 lecteurs, et huit scénarios Chromium (TouchEvent synthétiques) : Mots, Familles, Parcours dans les deux sens ; Tesbih vertical à une formule et horizontal à deux formules, comptes exacts et fin explicite. Fusion 9184f54 ; déploiement [910](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50685901410) réussi. Vérification HTTPS à l’octet de parcours.js, familles-sens.js, vocabulaire.html, sw.js v13 et CHARTE.md. Les gestes réels sur iPhone restent à confirmer, notamment avec une formule longue. Prochaine étape : audit des retours contextuels et des panneaux.
 
 ## Suivi
 
