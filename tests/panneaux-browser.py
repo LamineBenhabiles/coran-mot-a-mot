@@ -46,8 +46,12 @@ with sync_playwright() as p:
     premier.click()
     panneau(page, True)
     page.wait_for_function("document.activeElement.id==='sx'")
+    # Toucher le contenu ferme la fiche (choix de Lamine) et rend le focus au mot.
     page.locator("#sheet .big").click()
+    verifier_retour(page, f'#ar .w[data-i="{i}"]', initial, stock)
+    premier.click()
     panneau(page, True)
+    page.wait_for_function("document.activeElement.id==='sx'")
     # Les flèches changent toujours de mot, jamais de verset.
     page.keyboard.press("ArrowLeft")
     page.wait_for_function("i=>+document.querySelector('#ar .w.on').dataset.i===i", arg=i+1)
@@ -57,7 +61,7 @@ with sync_playwright() as p:
     page.wait_for_function("document.activeElement.id==='sx'")
     page.keyboard.press("Escape")
     verifier_retour(page, f'#ar .w[data-i="{i+1}"]', initial, stock)
-    print("Fiche de mot : lecture du contenu, navigation, tabulation, retour au mot et suivi OK", flush=True)
+    print("Fiche de mot : fermeture au toucher du contenu, navigation, tabulation, retour au mot et suivi OK", flush=True)
 
     page.locator("#go").click()
     panneau(page, True)
@@ -74,12 +78,14 @@ with sync_playwright() as p:
     page.locator("#repere-passage").click()
     panneau(page, True)
     page.locator("#repere-detail h2").click()
+    verifier_retour(page, "#repere-passage", initial, stock)
+    page.locator("#repere-passage").click()
     panneau(page, True)
     page.keyboard.press("ArrowLeft")
     page.keyboard.press("Escape")
     verifier_retour(page, "#repere-passage", initial, stock)
     assert page.locator("#repere-passage").get_attribute("aria-expanded") == "false"
-    print("Repère : lecture sans fermeture, retour au déclencheur et suivi OK", flush=True)
+    print("Repère : fermeture au toucher, retour au déclencheur et suivi OK", flush=True)
 
     page.locator("#lampe").click()
     panneau(page, True)
