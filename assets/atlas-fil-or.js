@@ -8,14 +8,13 @@ const t=(fr,aa)=>ar?aa:fr, meta=new Map(SOURATES.map(s=>[s.n,s]));
 const create=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 const button=(txt,fn,cls="outil")=>{const b=create("button",txt,cls);b.type="button";b.onclick=fn;return b};
 const ref=s=>s.n+":"+s.a+(s.b===s.a?"":"–"+s.b);
-const items=s=>Array.from({length:s.b-s.a+1},(_,i)=>({s:s.n,v:s.a+i}));
-const all=s=>Array.from({length:meta.get(s.n).versets},(_,i)=>({s:s.n,v:i+1}));
+const sourateHref=n=>meta.get(n).page+(n===1?"#lire":"");
 const name=n=>t(meta.get(n).fr,meta.get(n).ar);
 function bilingual(parent,fr,aa,tag="p",cls=""){
  const p=create(tag,t(fr,aa),cls);p.lang=t("fr","ar");p.dir=t("ltr","rtl");parent.append(p);
  if(both){const a=create(tag,aa,cls+" fil-ar");a.lang="ar";a.dir="rtl";parent.append(a);}
 }
-let MAJ=null;window.addEventListener("pageshow",()=>MAJ&&MAJ());window.addEventListener("storage",e=>{if(e.key==="lus"&&MAJ)MAJ()});
+let MAJ=null;window.addEventListener("pageshow",()=>MAJ&&MAJ());window.addEventListener("storage",e=>{if((e.key==="lus"||e.key===null)&&MAJ)MAJ()});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&MAJ)MAJ()});
 let loaded=null, active=false, family=null, serial=0, scrollEcho=0;
 const view=$("atlas-fil-view"), tab=$("atlas-fil-tab"), origin=$("atlas-echo-tab");
 if(!home){origin.textContent=t("Versets liés","الآيات المترابطة");tab.textContent=t("Fil d’or global","الخيط الناظم للقرآن");
@@ -30,10 +29,6 @@ function scripts(){
 function setUrl(n){
  const u=new URL(location.href);if(n===null)u.searchParams.delete("fil");else u.searchParams.set("fil",String(n));
  history.replaceState(history.state,"",u);
-}
-function read(list,label,b,cle,apres){
- if(!list.length)return;
- CarteCadre.plein({items:list,cle,query:(home?"&atlas=1&fil-accueil=1":"&atlas=1")+(standalone?"&compter=1":""),libelle:label,apres:()=>{apres&&apres();b.focus({preventScroll:true})}});
 }
 // Phrase d’orientation de chaque parcours (angle choisi), sous la description.
 const ORIENT=[["Ce parcours commence par l’unicité d’Allah, puis passe à la création qui dépend de Lui et aux bienfaits qui appellent la gratitude.", "يبدأ هذا المسار بتوحيد الله، ثم ينتقل إلى الخلق المفتقر إليه، وإلى النعم التي تدعو إلى الشكر."], ["Ce parcours suit la guidance, de la demande du droit chemin à la descente de la révélation, jusqu’à ceux qui l’écoutent sincèrement.", "يتتبّع هذا المسار الهداية، من سؤال الصراط المستقيم إلى نزول الوحي، وصولًا إلى من يستمعون إليه بصدق."], ["Ce parcours rassemble les obstacles qui détournent de la vérité : l’orgueil, le refus des messagers, l’oreille fermée et l’illusion de la richesse.", "يجمع هذا المسار العوائق التي تصرف عن الحق: الكِبر، وردّ الرسل، وإغلاق السمع، ووهم الغنى."], ["Ce parcours traverse l’épreuve de la foi, les détresses des prophètes et leur secours, jusqu’à la consolation et l’espérance.", "يمرّ هذا المسار بابتلاء الإيمان وشدائد الأنبياء ونجاتهم، وصولًا إلى المواساة والرجاء."], ["Ce parcours va de la dignité de l’être humain à la purification de l’âme, au retour vers Allah et à la sincérité des actes.", "يمضي هذا المسار من كرامة الإنسان إلى تزكية النفس، والرجوع إلى الله، وصدق الأعمال."], ["Ce parcours fait de la foi une responsabilité envers les autres : parents, parole donnée, justice, et partage avec le pauvre.", "يجعل هذا المسار الإيمان مسؤولية تجاه الآخرين: الوالدين، والكلمة المعطاة، والعدل، ومواساة الفقير."], ["Ce parcours mène de la possibilité de la résurrection au Jour de la décision, où chaque acte, même infime, est pesé.", "يقود هذا المسار من إمكان البعث إلى يوم الفصل، حيث يُوزن كل عمل ولو كان مثقال ذرّة."]];
@@ -61,8 +56,7 @@ function catalog(){
 }
 // Ligne de sourate de la page autonome : rang dans le parcours sur le fil, noms FR/AR, versets.
 function ligneSourate(s,j){
- const m=meta.get(s.n),a=create("a",null,"fo-sourate");a.href=m.page;if(a.dataset)a.dataset.n=s.n;
- a.addEventListener("click",ev=>{ev.preventDefault();read(all(s),name(s.n),a)});
+ const m=meta.get(s.n),a=create("a",null,"fo-sourate");a.href=sourateHref(s.n);a.dataset.n=s.n;
  const pt=create("span",String(j+1),"fo-point");pt.setAttribute("aria-hidden","true");
  const noms=create("span",null,"fo-noms");titres(noms,m.fr,m.ar);
  noms.append(create("small",t("Sourate ","سورة ")+s.n+" · "+m.versets+t(" versets"," آية"),"fo-info"));
@@ -77,7 +71,8 @@ function pourquoi(fr,aa,s){
  const plus=create("div",null,"fo-pq-plus");plus.hidden=true;
  if(both&&aa){const a=create("p",aa,"fo-pq-ar");a.lang="ar";a.dir="rtl";plus.append(a)}
  if(s&&!(s.a===1&&s.b===meta.get(s.n).versets)){
-  const r=s.a===s.b?String(s.a):s.a+"–"+s.b,l=button(null,()=>read(items(s),name(s.n)+" "+r,l),"fo-pq-lire");
+  const r=s.a===s.b?String(s.a):s.a+"–"+s.b,l=create("a",null,"fo-pq-lire");l.href=sourateHref(s.n);
+  l.addEventListener("click",ev=>{if(ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||!self.lecture)return;ev.preventDefault();lecture.ouvrir(s.n,s.a,l.href)});
   l.innerHTML=BOOK;l.append(create("span",(s.a===s.b?t("Lire le verset ","قراءة الآية "):t("Lire les versets ","قراءة الآيات "))+r));plus.append(l);
  }
  b.onclick=()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));w.classList.toggle("ouvert",o);plus.hidden=!o};
@@ -89,10 +84,8 @@ function detailAutonome(g,i,related){
   const rel=related.get(s.n);
   if(rel&&rel.refs[0].n===s.n){
    const groupe=create("li",null,"fo-groupe");
-   const head=button(null,()=>read(rel.refs.flatMap(all),t(rel.fr,rel.ar),head),"fil-group-heading fo-groupe-tete");
+   const head=create("div",null,"fil-group-heading fo-groupe-tete");
    titres(head,rel.fr,rel.ar);
-   const act=create("small",null,"fo-ensemble");act.innerHTML=BOOK;act.append(create("span",t("Lire ensemble · ","قراءة معًا · ")+rel.refs.length+t(" sourates"," سور")));head.append(act);
-   head.setAttribute("aria-label",t("Lire ensemble : ","قراءة المجموعة: ")+rel.fr+" · "+rel.ar);
    membres=create("ol",null,"fo-membres");groupe.append(head);if(rel.why)groupe.append(pourquoi(rel.why[0],rel.why[1]));groupe.append(membres);list.append(groupe);
   }
   const e=create("li",null,"fil-step");e.append(ligneSourate(s,j));if(s.fr||s.ar)e.append(pourquoi(s.fr,s.ar,s));
@@ -117,17 +110,9 @@ function showFamily(i,focus=true){
  if(standalone){entete.append(create("small",t("Parcours "+(i+1)+" sur "+self.filOrGlobal.length,"المسار "+(i+1)+" من "+self.filOrGlobal.length),"fo-sur"));titres(entete,g.fr,g.ar,"h2","fo-titres fo-h");entete.append(create("p",t(g.desc[0],g.desc[1]),"fo-desc"));const o=ORIENT[i];if(o){const po=create("p",null,"fo-orient"),f=create("span",o[0],"frx"),a=create("span",o[1],"arx");f.lang="fr";a.lang="ar";a.dir="rtl";po.append(f,a);entete.append(po)}}
  else{bilingual(entete,g.fr,g.ar,"h2");bilingual(entete,g.desc[0],g.desc[1]);}
  view.append(entete);
- const cleP="fil-or-"+(i+1),majP=()=>{if(standalone&&self.ProgParcours&&start.querySelector){ProgParcours.bouton(start,g.steps.map(s=>s.n));ProgParcours.points(view);ProgParcours.groupes(view.querySelector(".fo-fil"))}};
- const start=button(null,()=>{if(standalone&&self.ProgParcours&&start.dataset)ProgParcours.ouvrir(cleP,start,g.steps.map(s=>s.n));read(g.steps.flatMap(all),t(g.fr,g.ar),start,standalone?cleP:undefined,majP)},standalone?"fil-start fo-lire":"fil-start fil-read-link");
- if(standalone){const nbV=g.steps.reduce((n,s)=>n+meta.get(s.n).versets,0);
-  const ic=create("span",null,"fo-lire-ic");ic.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
-  const tx=create("span",null,"fo-lire-txt"),f=create("b","Lire le parcours","frx"),r=create("b","قراءة المسار","arx");r.lang="ar";r.dir="rtl";
-  tx.append(f,r,create("small",g.steps.length+t(" sourates"," سورة")+" · "+nbV+t(" versets"," آية")));
-  const fl=create("span","→","fo-lire-fl");fl.setAttribute("aria-hidden","true");start.append(ic,tx,fl);
- }else{
- start.innerHTML=BOOK;
- const label=create("span",null,"fil-read-label");bilingual(label,"Lire tout le parcours","قراءة المسار كاملًا","span");start.append(label);}
- view.append(start);
+ const suivi=standalone?create("div",null,"fo-suivi"):null;
+ if(suivi){suivi.setAttribute("role","status");suivi.setAttribute("aria-live","polite");view.append(suivi)}
+ const majP=()=>{if(standalone&&self.ProgParcours){ProgParcours.suivi(suivi,g.steps.map(s=>s.n));ProgParcours.points(view);ProgParcours.groupes(view.querySelector(".fo-fil"))}};
  const related=together(g);
  if(standalone)view.append(detailAutonome(g,i,related));else{
  // Les sourates du parcours, sans texte entre les cellules.
@@ -137,24 +122,20 @@ function showFamily(i,focus=true){
   if(self.celluleSourate){
    const ul=create("ul",null,"cellules");ul.innerHTML="<li>"+celluleSourate(s.n)+"</li>";
    const cell=ul.querySelector("a.s");
-   if(cell)cell.addEventListener("click",ev=>{
-    const st=ev.target.closest("[data-fs]");
-    ev.preventDefault();
-    if(st){basculerFavoriSourate(st);return}
-    read(all(s),name(s.n),cell);
-   });
+   if(cell){cell.href=sourateHref(s.n);cell.addEventListener("click",ev=>{
+    const st=ev.target.closest("[data-fs]");if(st){ev.preventDefault();basculerFavoriSourate(st)}
+   });}
    e.append(ul);
   }else{
    const title=create("h3",null,"fil-title");
    title.append(create("span",String(j+1)+" / "+g.steps.length,"mut"),create("strong",name(s.n)));
-   const lire=button(t("Lire la sourate","قراءة السورة"),()=>read(all(s),name(s.n),lire),"outil");
+   const lire=create("a",t("Lire la sourate","قراءة السورة"),"outil");lire.href=sourateHref(s.n);
    e.append(title,lire);
   }
   const rel=related.get(s.n);
   if(rel){
    const peers=rel.refs.filter(r=>r.n!==s.n).map(r=>name(r.n)).join(" · ");
-   const marker=button(t("À lire avec : ","تُقرأ مع: ")+peers,()=>read(rel.refs.flatMap(all),t(rel.fr,rel.ar),marker),"fil-together-marker");
-   marker.setAttribute("aria-label",marker.textContent+t(" — lire le groupe"," — قراءة المجموعة"));
+   const marker=create("p",t("À lire avec : ","تُقرأ مع: ")+peers,"fil-together-marker fo-rapprochement");
    e.append(marker);
   }
   list.append(e);

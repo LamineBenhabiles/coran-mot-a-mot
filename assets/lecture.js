@@ -578,6 +578,20 @@
       if (k>=0 && k<OFF[n]) return {fiche:dispo[n], verset:k-OFF[n-1]+1};
     }
   }
+  // Arrivée depuis un fil pédagogique : finir une sourate, puis revenir au même fil.
+  function origineFilSourate(){
+    if(self!==top)return null;
+    try {
+      const o=history.state?.retourContextuel,base=new URL("../",location.href);
+      if(!o||o.cible!==location.href)return null;
+      const u=new URL(o.source,base);
+      if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return null;
+      const page=u.pathname.slice(base.pathname.length);
+      if(page==="fatiha.html"&&/^#famille-[1-7](?:-|$)/.test(u.hash))return {url:u.href,historique:o.historique};
+      if(["fil-or.html","atlas.html","index.html",""].includes(page)&&/^[1-7]$/.test(u.searchParams.get("fil")||""))return {url:u.href,historique:o.historique};
+    }catch{}
+    return null;
+  }
   function feliciteSourate(s) {
     if (document.getElementById("felic")) return;
     const c = coeurs(s), nom = nomS(s), total = totalCoeurs();
@@ -602,9 +616,14 @@
       <div class="liens-fin"><button type="button" class="relire-fin"><span class="frx">↻ Relire depuis le début</span><span class="arn">إعادة القراءة من البداية</span></button><button type="button" class="retour-sourates"><span class="frx">Toutes les sourates</span><span class="arn">جميع السور</span></button><button type="button" class="vers-favoris"><span class="frx">Favoris</span><span class="arn">المفضلة</span></button>
       ${self.attestationSourate && c.fini ? '<button type="button" data-att="'+s+'"><span class="frx">Voir l’attestation</span><span class="arn">عرض الشهادة</span></button>' : ""}</div>
     </div>`;
-    const carte=d.querySelector(".fc"), suite=d.querySelector(".suite-fin");
+    const carte=d.querySelector(".fc"), suite=d.querySelector(".suite-fin"), fil=origineFilSourate();
     function continuer() {
       if (!d.isConnected) return;
+      if(fil){
+        suite.innerHTML='<span class="frx">Retour au fil de lecture</span><span class="arn" dir="rtl">العودة إلى مسار القراءة</span>';suite.hidden=false;
+        suite.onclick=()=>{const retour=document.querySelector("#ligne .maison[data-retour-contextuel]");if(retour?.href===fil.url)retour.click();else if(fil.historique&&history.length>1)history.back();else location.href=fil.url};
+        return;
+      }
       const cible=prochaine(s);
       if (!cible) return;
       const f=cible.fiche;
@@ -618,7 +637,8 @@
       set(cle(s)+"-v",1); location.reload();
     };
     d.querySelector(".vers-favoris").onclick=()=>{ location.href="../favoris.html"; };
-    d.querySelector(".retour-sourates").onclick=()=>{
+    if(fil)d.querySelector(".retour-sourates").remove();
+    else d.querySelector(".retour-sourates").onclick=()=>{
       set("accueil-vue","sourates");
       location.href="../";
     };
@@ -633,7 +653,7 @@
       debut=null;
     },{passive:true});
     document.body.appendChild(d);
-    if (self.SOURATES) continuer();
+    if (fil||self.SOURATES) continuer();
     else {
       const script=document.createElement("script");
       script.src="../sourates.js";
