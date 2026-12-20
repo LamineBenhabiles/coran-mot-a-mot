@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 50</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/077-al-mursalat.js"></script>
 <script>
 {
 const RM={"أجل": "terme fixé", "أخر": "dernier, après", "أذن": "permission ; oreille", "أرض": "terre", "أكل": "manger", "أمن": "sécurité, foi", "أول": "premier", "بعد": "être loin", "تبع": "suivre", "ثلث": "trois", "جبل": "montagne", "جرم": "commettre un crime", "جزي": "récompense", "جعل": "faire, placer", "جمع": "rassembler", "جمل": "chameau, beauté", "حدث": "raconter, nouveau", "حسن": "beauté, bien", "حيي": "vivre", "خلق": "créer", "دري": "savoir", "ذكر": "se souvenir, rappeler", "رسل": "envoyer", "رسو": "être ancré", "ركع": "s'incliner", "رمي": "lancer", "سقي": "abreuver", "سمو": "être haut, ciel", "شرب": "boire", "شرر": "mal", "شعب": "branche", "شمخ": "altier", "شهو": "désir", "صفر": "jaune", "طلق": "libérer, partir", "طمس": "effacer", "ظلل": "ombre", "عذر": "excuse", "عرف": "connaître", "عصف": "tempête ; paille", "علم": "savoir", "عمل": "agir", "عين": "œil ; source", "غني": "richesse, suffire", "فرت": "eau douce", "فرج": "fente, ouverture", "فرق": "séparer, groupe", "فصل": "séparer", "فعل": "faire", "فكه": "plaisanter, fruit", "قدر": "mesure, pouvoir", "قرر": "stabilité, fraîcheur", "قصر": "palais, raccourcir", "قلل": "peu", "قول": "dire", "كذب": "mentir, démentir", "كفت": "contenir, rassembler", "كون": "être, devenir, lieu", "كيد": "ruse", "لقي": "rencontrer, jeter, recevoir", "لهب": "flamme", "متع": "jouissance", "مكن": "position forte", "مهن": "faible, servir", "موت": "mourir", "موه": "eau", "نجم": "étoile", "نذر": "avertir", "نسف": "pulvériser", "نشر": "déployer", "نطق": "parler", "هلك": "périr", "هنأ": "agréable", "وعد": "promettre, menacer", "وقت": "temps fixé", "وقع": "tomber, arriver", "وقي": "se protéger", "ويل": "malheur", "يوم": "jour"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s77-v");if(s>=1&&s<=50)cur=s-1;JSON.parse(localStorage.getItem("s77-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

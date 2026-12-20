@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 19</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/082-al-infitar.js"></script>
 <script>
 {
 const RM={"أخر": "dernier, après", "أمر": "affaire, ordre", "أنس": "être familier, humain", "بحر": "mer", "برر": "bonté, piété", "بعثر": "bouleverser", "جحم": "feu ardent", "حفظ": "garder", "خلق": "créer", "دري": "savoir", "دين": "religion, rétribution", "ربب": "Seigneur, élever", "ركب": "monter", "سمو": "être haut, ciel", "سوي": "égal, bien formé", "شيأ": "chose, vouloir", "صلي": "brûler", "صور": "forme", "عدل": "équilibre, justice", "علم": "savoir", "غرر": "tromper", "غيب": "invisible", "فجر": "aube ; fendre", "فطر": "fendre ; créer", "فعل": "faire", "قبر": "tombe", "قدم": "avancer", "كتب": "écrire", "كذب": "mentir, démentir", "كرم": "générosité", "كوكب": "astre", "ملك": "posséder, régner", "نثر": "éparpiller", "نعم": "bienfait", "نفس": "âme", "يوم": "jour"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s82-v");if(s>=1&&s<=19)cur=s-1;JSON.parse(localStorage.getItem("s82-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

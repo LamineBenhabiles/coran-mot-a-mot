@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 36</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/083-al-mutaffifin.js"></script>
 <script>
 {
 const RM={"أثم": "péché", "أرك": "divan", "أمن": "sécurité, foi", "أهل": "famille, gens", "أول": "premier", "أيي": "signe", "برر": "bonté, piété", "بعث": "envoyer, ressusciter", "تلو": "suivre, réciter", "ثوب": "revenir ; récompense", "جحم": "feu ardent", "جرم": "commettre un crime", "حجب": "cacher, voiler", "حفظ": "garder", "ختم": "sceau", "خسر": "perte", "دري": "savoir", "دين": "religion, rétribution", "رأي": "voir", "ربب": "Seigneur, élever", "رحق": "nectar", "رسل": "envoyer", "رقم": "écrire, marquer", "رين": "rouille", "سجن": "prison", "سطر": "ligne ; dominer", "سقي": "abreuver", "سنم": "élévation", "شرب": "boire", "شهد": "témoigner", "صلي": "brûler", "ضحك": "rire", "ضلل": "s'égarer", "طفف": "tricher sur la mesure", "ظنن": "penser", "عدو": "courir", "عرف": "connaître", "عظم": "os ; grandeur", "علم": "savoir", "علو": "hauteur", "عين": "œil ; source", "غمز": "cligner", "فجر": "aube ; fendre", "فعل": "faire", "فكه": "plaisanter, fruit", "قرب": "être proche", "قلب": "retourner, cœur", "قول": "dire", "قوم": "se lever ; peuple", "كتب": "écrire", "كذب": "mentir, démentir", "كسب": "gagner", "كفر": "couvrir, nier", "كلل": "tout, chaque", "كون": "être, devenir, lieu", "كيل": "mesure", "مرر": "passer", "مزج": "mélanger", "مسك": "musc ; tenir", "نضر": "éclat", "نظر": "regarder", "نعم": "bienfait", "نفس": "âme", "نوس": "gens", "وجه": "visage", "وزن": "peser", "وفي": "accomplir, fidélité", "ويل": "malheur", "يوم": "jour"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s83-v");if(s>=1&&s<=36)cur=s-1;JSON.parse(localStorage.getItem("s83-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

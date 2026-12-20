@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 25</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/084-al-inshiqaq.js"></script>
 <script>
 {
 const RM={"أتي": "venir, donner", "أجر": "salaire", "أذن": "permission ; oreille", "أرض": "terre", "ألم": "douleur", "أمن": "sécurité, foi", "أنس": "être familier, humain", "أهل": "famille, gens", "بشر": "peau ; homme ; bonne nouvelle", "بصر": "voir", "ثبر": "perdition", "حسب": "compter, penser", "حقق": "vérité, être dû", "حور": "revenir", "خلو": "vide", "دعو": "appeler, prier", "ربب": "Seigneur, élever", "ركب": "monter", "سجد": "se prosterner", "سرر": "lit ; secret ; joie", "سعر": "feu ardent", "سمو": "être haut, ciel", "شفق": "crépuscule", "شقق": "fendre", "صلح": "être bon", "صلي": "brûler", "طبق": "étape, couche", "ظنن": "penser", "ظهر": "dos, apparaître", "عذب": "châtiment", "علم": "savoir", "عمل": "agir", "قرأ": "lire, réciter", "قسم": "jurer ; partager", "قلب": "retourner, cœur", "قمر": "lune", "كتب": "écrire", "كدح": "effort", "كذب": "mentir, démentir", "كفر": "couvrir, nier", "كون": "être, devenir, lieu", "لقي": "rencontrer, jeter, recevoir", "ليل": "nuit", "مدد": "étendre", "منن": "bienfait ; couper", "وري": "derrière", "وسق": "rassembler", "وعي": "retenir", "يسر": "facilité", "يمن": "droite, bénédiction"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s84-v");if(s>=1&&s<=25)cur=s-1;JSON.parse(localStorage.getItem("s84-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

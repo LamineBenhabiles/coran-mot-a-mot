@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 29</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/081-at-takwir.js"></script>
 <script>
 {
 const RM={"أفق": "horizon", "أمن": "sécurité, foi", "بحر": "mer", "بين": "entre", "جبل": "montagne", "جحم": "feu ardent", "جري": "couler", "جنن": "couvrir, jardin", "حشر": "rassembler", "حضر": "être présent", "خنس": "reculer", "ذكر": "se souvenir, rappeler", "ذنب": "péché", "ذهب": "aller", "رأي": "voir", "ربب": "Seigneur, élever", "رجم": "lapider", "رسل": "envoyer", "زلف": "rapprocher", "زوج": "couple", "سأل": "demander", "سجر": "embraser", "سعر": "feu ardent", "سمو": "être haut, ciel", "سير": "marcher", "شطن": "s'éloigner (diable)", "شمس": "soleil", "شيأ": "chose, vouloir", "صبح": "matin", "صحب": "accompagner", "صحف": "feuille", "ضنن": "avarice", "طوع": "obéir", "عرش": "trône", "عسعس": "s'en aller (nuit)", "عشر": "dix", "عطل": "délaisser", "علم": "savoir", "غيب": "invisible", "قتل": "tuer", "قسم": "jurer ; partager", "قول": "dire", "قوم": "se lever ; peuple", "قوي": "force", "كدر": "ternir", "كرم": "générosité", "كشط": "arracher", "كنس": "se cacher", "كور": "enrouler", "ليل": "nuit", "مكن": "position forte", "نجم": "étoile", "نشر": "déployer", "نفس": "âme", "وأد": "enterrer vivant", "وحش": "sauvage"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s81-v");if(s>=1&&s<=29)cur=s-1;JSON.parse(localStorage.getItem("s81-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

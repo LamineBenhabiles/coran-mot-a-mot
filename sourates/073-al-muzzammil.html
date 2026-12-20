@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 20</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/073-al-muzzammil.js"></script>
 <script>
 {
 const RM={"أتي": "venir, donner", "أجر": "salaire", "أخذ": "prendre", "أخر": "dernier, après", "أرض": "terre", "ألم": "douleur", "أله": "divinité", "أول": "premier", "بتل": "se consacrer", "بغي": "chercher ; dépasser les limites", "توب": "revenir (repentir)", "ثقل": "lourd", "ثلث": "trois", "جبل": "montagne", "جحم": "feu ardent", "جعل": "faire, placer", "جمل": "chameau, beauté", "حسن": "beauté, bien", "حصي": "compter", "خير": "bien", "دنو": "proche", "ذكر": "se souvenir, rappeler", "ربب": "Seigneur, élever", "رتل": "ordonner, réciter posément", "رجف": "trembler", "رحم": "miséricorde", "رسل": "envoyer", "زكو": "pureté, croissance", "زمل": "s'envelopper", "زيد": "augmenter", "سبح": "glorifier", "سبل": "chemin", "سمو": "être haut, ciel", "شدد": "force", "شرق": "est, lever du soleil", "شهد": "témoigner", "شيأ": "chose, vouloir", "شيب": "cheveux blancs", "صبر": "patienter", "صلو": "prière, lien", "ضرب": "frapper, parcourir", "طعم": "nourrir", "طوف": "tourner autour", "طول": "longueur", "عذب": "châtiment", "عصي": "désobéir", "عظم": "os ; grandeur", "علم": "savoir", "غرب": "se coucher", "غصص": "s'étrangler", "غفر": "couvrir, pardonner", "فضل": "surplus, faveur", "فطر": "fendre ; créer", "فعل": "faire", "قتل": "tuer", "قدر": "mesure, pouvoir", "قدم": "avancer", "قرأ": "lire, réciter", "قرض": "prêter", "قلل": "peu", "قول": "dire", "قوم": "se lever ; peuple", "كثب": "amas, proximité", "كذب": "mentir, démentir", "كفر": "couvrir, nier", "كون": "être, devenir, lieu", "لقي": "rencontrer, jeter, recevoir", "ليل": "nuit", "مرض": "maladie", "مهل": "délai", "نشأ": "naître, se lever", "نصف": "moitié", "نعم": "bienfait", "نفس": "âme", "نقص": "diminuer", "نكل": "punition exemplaire", "نهر": "rivière", "هجر": "quitter", "هيل": "verser, s'écrouler", "وبل": "lourd, averse", "وجد": "trouver", "وذر": "laisser", "وطأ": "fouler, accord", "وعد": "promettre, menacer", "وقي": "se protéger", "وكل": "confier", "ولد": "naître, enfant", "يسر": "facilité", "يوم": "jour"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s73-v");if(s>=1&&s<=20)cur=s-1;JSON.parse(localStorage.getItem("s73-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

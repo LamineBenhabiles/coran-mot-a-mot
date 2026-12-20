@@ -24,7 +24,14 @@ jobs:
               old = subprocess.check_output(['git','show','698940e7f7b336a39490565c67e285348f58b12e:'+p])
               marker = ('<script src="../donnees/'+name+'.js"></script>\n<script>').encode()
               assert new.count(marker)==1
-              assert new.replace(marker,b'<script>\n'+data,1)==old, name
+              restored = new.replace(marker,b'<script>\n'+data,1)
+              link = b'<script src="../assets/lecteur-utilitaires.js"></script>\n'
+              local = b'const {$,esc,AD}=self.CoranLecteurUtilitaires;\n'
+              if link in restored:
+                  common = pathlib.Path('assets/lecteur-utilitaires.js').read_bytes().split(b'\n',1)[1].split(b'return Object.freeze',1)[0]
+                  assert restored.count(link)==1 and restored.count(local)==1, name
+                  restored = restored.replace(link,b'',1).replace(local,common,1)
+              assert restored==old, name
               assert ('donnees/'+name+'.js') in pathlib.Path('sw.js').read_text() or '...self.SOURATES.map(s => s.page.replace(' in pathlib.Path('sw.js').read_text()
           print('Intégrité exacte et précache : 3/3')
           PY

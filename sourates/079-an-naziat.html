@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 46</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/079-an-naziat.js"></script>
 <script>
 {
 const RM={"أتي": "venir, donner", "أثر": "trace, préférer", "أخذ": "prendre", "أخر": "dernier, après", "أرض": "terre", "أمر": "affaire, ordre", "أنس": "être familier, humain", "أول": "premier", "أوي": "abri", "أيي": "signe", "برز": "apparaître", "بصر": "voir", "بعد": "être loin", "بني": "construire", "تبع": "suivre", "جبل": "montagne", "جحم": "feu ardent", "جنن": "couvrir, jardin", "جيأ": "venir", "حدث": "raconter, nouveau", "حشر": "rassembler", "حفر": "creuser, premier état", "حيي": "vivre", "خرج": "sortir", "خسر": "perte", "خشع": "humilité", "خشي": "craindre", "خلق": "créer", "خوف": "craindre", "دبر": "dos, arrière", "دحو": "étendre", "دنو": "proche", "ذكر": "se souvenir, rappeler", "ذهب": "aller", "رأي": "voir", "ربب": "Seigneur, élever", "رجف": "trembler", "ردد": "retourner", "ردف": "suivre derrière", "رسو": "être ancré", "رعي": "paître", "رفع": "élever", "زجر": "crier, repousser", "زكو": "pureté, croissance", "سأل": "demander", "سبح": "glorifier", "سبق": "devancer", "سعي": "effort", "سمك": "hauteur", "سمو": "être haut, ciel", "سهر": "veiller, plaine", "سوع": "heure", "سوي": "égal, bien formé", "شدد": "force", "ضحو": "matin", "طغي": "dépasser les limites", "طمم": "recouvrir, déborder", "عبر": "traverser, leçon", "عشو": "soir", "عصي": "désobéir", "عظم": "os ; grandeur", "علو": "hauteur", "غرق": "plonger, se noyer", "غطش": "obscurité", "قدس": "pureté, sainteté", "قلب": "retourner, cœur", "قول": "dire", "قوم": "se lever ; peuple", "كبر": "grandeur, âge", "كذب": "mentir, démentir", "كرر": "revenir", "كون": "être, devenir, lieu", "لبث": "demeurer", "ليل": "nuit", "متع": "jouissance", "موه": "eau", "نخر": "pourrir", "ندو": "assemblée ; appel", "نذر": "avertir", "نزع": "arracher", "نشط": "détacher, entrain", "نعم": "bienfait", "نفس": "âme", "نكل": "punition exemplaire", "نهي": "interdire, cesser", "هدي": "guider", "هوي": "tomber", "وجف": "palpiter", "وحد": "un, unique", "ودي": "vallée", "يوم": "jour"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s79-v");if(s>=1&&s<=46)cur=s-1;JSON.parse(localStorage.getItem("s79-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));
