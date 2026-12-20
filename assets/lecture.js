@@ -1333,7 +1333,6 @@
       body > #tesbih-haut{position:absolute;top:calc(env(safe-area-inset-top,0px) + 48px);right:12px;z-index:7;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--mut);text-decoration:none}
       body > #tesbih-haut svg{width:22px;height:22px}
       body > #tesbih-haut:focus-visible{outline:2px solid currentColor}
-      body:has(#tesbih-haut) .entete-accueil h1{padding-inline:56px}
       body > .raccourcis-accueil > #raccourci-favoris{position:relative}
       body > .raccourcis-accueil .badge-fav{position:absolute;top:3px;left:calc(50% + 5px);min-width:17px;height:17px;box-sizing:border-box;padding:0 4px;border-radius:9px;background:var(--red);color:var(--bg);border:1.5px solid var(--card,var(--bg));font:700 10px/14px system-ui,-apple-system,sans-serif;text-align:center;letter-spacing:0;pointer-events:none;font-variant-numeric:tabular-nums}
       body > .raccourcis-accueil .badge-fav[hidden]{display:none}

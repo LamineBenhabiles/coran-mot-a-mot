@@ -35,17 +35,17 @@ html[data-ui-shell=page] body>main > header > .ui-title{
  letter-spacing:-.025em;margin:0 0 var(--ui-space-4)!important;
  padding-inline:0 52px;text-align:start;overflow-wrap:break-word;
 }
-html[data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-fr{
+html[data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-fr{
  display:block!important;font:inherit!important;color:inherit;margin:0!important;text-align:start!important
 }
-html[data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-ar{
+html[data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-ar{
  display:block!important;font:400 clamp(20px,5.2vw,25px)/1.4 var(--ui-ar)!important;
  color:var(--red);margin:0!important;text-align:start!important;
 }
-html[data-langue=fr][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-ar,
-html[data-langue=ar][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-fr{display:none!important}
-html[data-langue=ar][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-ar{font-size:clamp(28px,7vw,34px)!important;margin-top:0!important}
-html[data-langue=ar][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title){direction:rtl}
+html[data-langue=fr][data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-ar,
+html[data-langue=ar][data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-fr{display:none!important}
+html[data-langue=ar][data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-ar{font-size:clamp(28px,7vw,34px)!important;margin-top:0!important}
+html[data-langue=ar][data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title){direction:rtl}
 html[data-ui-shell=page] :is(.retour-univers,a[data-retour-contextuel]):not(.maison){
  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:flex-start;
  min-height:var(--ui-touch);max-width:100%;gap:var(--ui-space-2);color:var(--red);font-size:.875rem;

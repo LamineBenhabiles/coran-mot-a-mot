@@ -12,15 +12,16 @@ MESURE = """() => {
  const bounds=e=>{const {left,right,top,bottom,width,height}=e.getBoundingClientRect();return {left,right,top,bottom,width,height}};
  const textes=[...titre.querySelectorAll('.ui-title-fr,.ui-title-ar')].filter(e=>e.getClientRects().length).flatMap(e=>{const r=document.createRange();r.selectNodeContents(e);return [...r.getClientRects()].map(({left,right,top,bottom})=>({left,right,top,bottom}))});
  const css=getComputedStyle(titre);
- return {titre:bounds(titre),direction:css.direction,reserve:parseFloat(css.paddingInlineEnd),debut:parseFloat(css.paddingInlineStart),boutons:boutons.map(bounds),textes,barres:document.querySelectorAll('body > .raccourcis-accueil').length,largeur:document.documentElement.clientWidth};
+ return {langue:document.documentElement.dataset.langue,theme:document.documentElement.dataset.theme,titre:bounds(titre),direction:css.direction,reserve:parseFloat(css.paddingInlineEnd),debut:parseFloat(css.paddingInlineStart),boutons:boutons.map(bounds),textes,barres:document.querySelectorAll('body > .raccourcis-accueil').length,largeur:document.documentElement.clientWidth};
 }"""
 
-def verifier(page, url, langue, taille):
+def verifier(page, url, langue, taille, theme):
     page.goto(BASE+url, wait_until="load")
     page.locator("body > #reglages.reglages-haut").wait_for(state="visible")
     page.evaluate("document.fonts.ready")
     m=page.evaluate(MESURE)
     cas=(url, langue, taille)
+    assert m["langue"] == langue and m["theme"] == theme, (cas,m)
     assert m["direction"] == ("rtl" if langue == "ar" else "ltr"), (cas,m)
     assert m["barres"] == 1, (cas,m)
     assert len(m["boutons"]) == (2 if url == "index.html" else 1), (cas,m)
@@ -45,10 +46,10 @@ with sync_playwright() as p:
         for j,taille in enumerate(TAILLES):
             langue=LANGUES[(i+j)%len(LANGUES)]
             contexte=browser.new_context(viewport={"width":taille[0],"height":taille[1]},is_mobile=taille[0]<1000,has_touch=taille[0]<1000,service_workers="block")
-            contexte.add_init_script("""() => { if(!sessionStorage.getItem('test-entete')) {localStorage.setItem('theme',%r);localStorage.setItem('langue',%r);localStorage.setItem('navigation-cartes-v1','vertical');localStorage.setItem('sourates-fav','[1,74]');sessionStorage.setItem('test-entete','oui')} }""" % (theme,langue))
+            contexte.add_init_script("""(() => { if(!sessionStorage.getItem('test-entete')) {localStorage.setItem('theme',%r);localStorage.setItem('langue',%r);localStorage.setItem('navigation-cartes-v1','vertical');localStorage.setItem('sourates-fav','[1,74]');sessionStorage.setItem('test-entete','oui')} })()""" % (theme,langue))
             page=contexte.new_page()
             for url in PAGES:
-                verifier(page,url,langue,taille)
+                verifier(page,url,langue,taille,theme)
                 compte+=1
             contexte.close()
             print(theme,langue,taille,": 9 en-têtes validés",flush=True)
