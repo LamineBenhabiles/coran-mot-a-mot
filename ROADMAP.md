@@ -17,10 +17,10 @@ Dernière mise à jour : 20 décembre 2026.
 | Utilitaires JavaScript communs | 114/114 | PR 134 |
 | Navigation commune | 114/114 validés et fusionnés | [PR 135](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/135), [PR 136](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/136) |
 | Moteur de lecture unique | 114/114 validés et fusionnés | [PR 137](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/137), [PR 138](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/138) |
-| Simplification ergonomique | En-têtes, langue, navigation des mots, familles et parcours validés ; retours contextuels à auditer | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139), [PR 140](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/140) |
+| Simplification ergonomique | En-têtes, langue, gestes, retours des lecteurs intégrés et protection du suivi validés | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139), [PR 140](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/140), [PR 141](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/141) |
 | Sources et licences | À vérifier | — |
 | Essais sur appareils réels | 3 pilotes confirmés par le propriétaire ; autres à vérifier | — |
-| Déploiement public | v13 publiée ; vocabulaire, composants de parcours et de familles, cache et charte vérifiés à l’octet | [Déploiement 910](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50685901410) |
+| Déploiement public | v14 publiée ; lecteur intégré, Questions, Vie, cache et charte vérifiés à l’octet | [PR 141](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/141) |
 
 ## Prochaine intervention
 
@@ -36,7 +36,7 @@ Boutons Précédent/Suivant pour les cartes de niveau Mots, distincts de l’év
 
 ## Harmonisation ergonomique — troisième lot
 
-PR 141 : fermeture et nettoyage uniques du lecteur plein écran, dégel, position de défilement et focus initial restaurés ; callbacks préservés. Le premier test navigateur de Questions a révélé une dépendance manquante (juz.js), susceptible d’écraser le suivi lus ; correction sur Questions et Vie, contrôle du chargement des 24 pages racines. Les sept workflows ont réussi sur 0ce1c746 : six scénarios de fermeture, deux ouvertures avec progression préexistante, gestes, 300 contrôles d’en-têtes, 6 236 versets comparés et navigation hors ligne des 114 lecteurs. Fusion b19604e confirmée. Service worker v14 prêt ; déploiement public à confirmer. Aucun changement des textes, données des sourates, transitions ni clés historiques. Tests Safari iOS encore requis. Prochaine étape : audit des fiches de mots, repères et réglages, et retours contextuels entre pages.
+PR 141 : fermeture et nettoyage uniques du lecteur plein écran, dégel, position de défilement et focus initial restaurés ; callbacks préservés. Le premier test navigateur de Questions a révélé une dépendance manquante (juz.js), susceptible d’écraser le suivi lus ; correction sur Questions et Vie, contrôle du chargement des 24 pages racines. Les sept workflows ont réussi sur 0ce1c746 : six scénarios de fermeture, deux ouvertures avec progression préexistante, gestes, 300 contrôles d’en-têtes, 6 236 versets comparés et navigation hors ligne des 114 lecteurs. Fusion b19604e confirmée. Service worker v14 servi publiquement ; vérification HTTPS à l’octet de carte-cadre.js, questions.html, vie.html, sw.js et CHARTE.md réussie. Aucun run Pages n’était retourné par le connecteur pour le commit de fusion au moment de la vérification. Aucun changement des textes, données des sourates, transitions ni clés historiques. Tests Safari iOS encore requis. Prochaine étape : audit des fiches de mots, repères et réglages, et retours contextuels entre pages.
 
 ## Suivi
 
