@@ -1,0 +1,27 @@
+name: Gestes des cartes et révision
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/lecture.js'
+      - 'assets/parcours.js'
+      - 'assets/familles-sens.js'
+      - 'assets/carte-cadre.js'
+      - 'assets/extras.js'
+      - 'vocabulaire.html'
+      - 'tesbih.html'
+      - 'tests/gestes-cartes-browser.py'
+      - '.github/workflows/gestes-cartes.yml'
+permissions:
+  contents: read
+jobs:
+  gestes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 > /tmp/coran-http.log 2>&1 &
+          python tests/gestes-cartes-browser.py
