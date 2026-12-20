@@ -24,6 +24,23 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
     const page=badge.closest("a.s")?.getAttribute("href") || SOURATES.find(s=>s.n===n).page+(n===1?"#lire":"");
     lecture.guide({sourate:n,ouvrir:v=>lecture.ouvrir(n,v,page)});
   },true);
+  // Interaction commune : un toucher bascule la fiche, deux touchers rapides commencent au verset 1.
+  self.gesteApercuSourate=()=>{
+    let timer=null,cible=null;
+    const annuler=()=>{clearTimeout(timer);timer=null;cible=null};
+    const toucher=(el,detail,simple,double)=>{
+      if(detail===0){annuler();simple();return}
+      if(timer!==null&&cible===el){annuler();double();return}
+      annuler();cible=el;timer=setTimeout(()=>{annuler();if(el.isConnected)simple()},280);
+    };
+    return {toucher,annuler};
+  };
+  self.actionsLectureSourate=(n,nb,{ar=false}={})=>{
+    let premier=0;for(let v=1;v<=nb;v++){if(!lecture.lu(n,v)){premier=v;break}}
+    const dernier=lecture.verset(n);
+    const r=premier&&dernier>=1&&dernier<nb?dernier:premier;
+    return `<div class="acts"><button type="button" class="lire" data-v="1">${ar?(premier?"القراءة من الآية ١":"إعادة قراءة السورة"):(premier?"Lire depuis le verset 1":"Relire la sourate")} ›</button>${r>1?`<button type="button" class="lire alt" data-v="${r}">${ar?"متابعة القراءة من الآية ":"Reprendre au verset "}${r} ›</button>`:""}</div>`;
+  };
   self.carteSourate=(n,d,{parMots=false,favori=false,direct=false}={})=>{
     const [num,nom,ar,v]=CHAPITRES[n-1],mk=LIEU[n-1]==="M";
     const c=lecture.coeurs(n);

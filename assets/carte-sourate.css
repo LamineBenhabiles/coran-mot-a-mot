@@ -41,3 +41,12 @@
 /* Liste de cellules de sourate réutilisable hors de l’accueil (Al-Fâtiha, Fil d’or global). */
 .cellules{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .cellules>li{margin:0}
+
+/* Fiche de lecture commune aux catalogues de sourates. */
+:is(#parts,#fatiha-page) .fs{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;margin:-6px 2px 4px;padding:14px 14px 10px;background:var(--card);font-size:15px}
+:is(#parts,#fatiha-page) .fs .fiche{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}:is(#parts,#fatiha-page) .fs .fiche span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--mut)}
+:is(#parts,#fatiha-page) .fs p{margin:0 0 10px}:is(#parts,#fatiha-page) .fs h3{font-size:14px;margin:14px 0 6px;color:var(--mut);font-weight:600}
+:is(#parts,#fatiha-page) .fs .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}:is(#parts,#fatiha-page) .fs .lire{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--red);background:var(--red);color:var(--card);font:600 15px Literata,serif;cursor:pointer}:is(#parts,#fatiha-page) .fs .lire.alt{background:none;color:var(--red)}
+:is(#parts,#fatiha-page) .fs{cursor:pointer}:is(#parts,#fatiha-page) .fs button{cursor:pointer}
+:is(#parts,#fatiha-page) .fs .astuce{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}
+:is(#parts,#fatiha-page) .fs[hidden]{display:none!important}
