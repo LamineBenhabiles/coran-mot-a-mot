@@ -1,0 +1,12 @@
+:is(#triOuvrir,.fa-tri-open){display:grid;place-items:center;background:none;border:0;border-inline-start:1px solid var(--line);color:var(--mut);min-width:44px;min-height:44px;cursor:pointer;padding:0;margin-inline-end:-8px}
+:is(#triOuvrir,.fa-tri-open)[hidden]{display:none}
+:is(#triOuvrir,.fa-tri-open).actif{color:var(--red)}
+:is(#triChoix,#faTriChoix){width:100%;max-width:620px;max-height:85dvh;overflow:auto;inset:auto 0 0;margin:0 auto;border:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);padding:10px 20px calc(20px + env(safe-area-inset-bottom))}
+:is(#triChoix,#faTriChoix)::backdrop{background:rgba(20,10,5,.45)}
+:is(#triChoix,#faTriChoix)::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+:is(#triChoix,#faTriChoix) h2{font-size:18px;margin:12px 0 18px}
+:is(#triChoix,#faTriChoix) button{background:none;color:inherit;border:0;font:inherit;cursor:pointer;min-height:46px}
+:is(#triChoix,#faTriChoix) button[data-tri]{display:flex;align-items:center;width:100%;text-align:start;border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+:is(#triChoix,#faTriChoix) button[aria-pressed=true]{color:var(--red);font-weight:600}
+:is(#triChoix,#faTriChoix) button[aria-pressed=true]::after{content:"✓";margin-inline-start:auto}
+:is(#triFermer,#faTriFermer){float:right;width:44px;font-size:24px!important}
