@@ -104,6 +104,6 @@ document.addEventListener("click",e=>{const b=e.target.closest(".choix button");
  if(e.target.closest("#prec")){if(I>0){I--;montrer()}}
  else if(e.target.closest("#suiv")){if(I<n-1){I++;montrer()}}
  else if(e.target.closest("#hasard")){I=Math.floor(Math.random()*n);montrer()}
- else if(e.target.closest("#ouv")){const x=L[K][I];lecture.ouvrir(x[0],x[1],P[x[0]].page+(x[0]===1?"#lire":""))}});
+ else if(e.target.closest("#ouv")){const x=L[K][I];lecture.consulter(x[0],x[1],P[x[0]].page+(x[0]===1?"#lire":""))}});
 </script>
 </body></html>

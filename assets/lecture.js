@@ -1032,7 +1032,8 @@
         var ss = String(s), verses = Array.isArray(entry[ss]) ? entry[ss] : [];
         if (!verses.includes(v)) { verses.push(v); entry[ss] = verses; hist[jour] = entry; set("activite-versets", JSON.stringify(hist)); }
       } catch (e) {}
-      set("dernier", s + ":" + v);
+      // Un verset consulté par lien direct ne remplace pas la position « Reprendre ».
+      if (!(self.lecture && self.lecture.consultation)) set("dernier", s + ":" + v);
       compterVerset(s, v);
       var el = document.getElementById("jz");
       if (!el) { var pg = document.getElementById("page"), vn = document.querySelector(".vnum"); el = document.createElement("div"); el.id = "jz"; el.className = "jz"; if (pg) { el.classList.add("haut"); pg.appendChild(el); } else if (vn) vn.after(el); else el = null; }
@@ -1067,7 +1068,13 @@
     // ouvrir une sourate à un verset précis
     partiesDe: partsDe,
     verset: function (s) { return +get(cle(s) + "-v") || 0; },
-    ouvrir: function (s, v, page) { set(cle(s) + "-v", v); location.href = page; },
+    ouvrir: function (s, v, page) { set(cle(s) + "-v", v); if (lecture.noterRetour) lecture.noterRetour(new URL(page, location.href).href); location.href = page; },
+    // consulter un verset sans déplacer la position de lecture de la sourate (lien direct ?v=N)
+    consulter: function (s, v, page) {
+      var u = new URL(page, location.href); u.searchParams.set("v", v);
+      if (lecture.noterRetour) lecture.noterRetour(u.href);
+      location.href = u.href;
+    },
     // écouter un verset (récitation de Mishary Alafasy, fichiers de quran.com)
     ecouter: function (s, v, btn) {
       if (audio && !audio.paused) { lecture.stop(); return; }
@@ -1956,6 +1963,8 @@
   }
   garderRetour(cleRetour,{source:location.href,cible:cible.href,nom:nomEcran(),date:Date.now()});
  },true);
+ // Navigation déclenchée par un bouton (et non un lien) : même mémoire du point de départ.
+ lecture.noterRetour=cible=>garderRetour(cleRetour,{source:location.href,cible,nom:nomEcran(),date:Date.now()});
  window.addEventListener("pagehide",()=>garderRetour(derniers,{source:location.href,nom:nomEcran(),date:Date.now()}));
  window.addEventListener("hashchange",()=>{prendreOrigine();programmerRetour()});
  window.addEventListener("pageshow",()=>{prendreOrigine();programmerRetour()});

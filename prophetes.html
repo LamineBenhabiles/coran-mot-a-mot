@@ -2104,7 +2104,7 @@ document.getElementById("liste").addEventListener("click",e=>{
  CarteCadre.plein({items,cle:"resume",apres:()=>{b.focus({preventScroll:true});marquerLus(b.closest(".resume"))}});
 });
 document.addEventListener("click",e=>{
- const v=e.target.closest(".vs");if(v&&!e.target.closest(".ouvrir-extrait")){v.querySelector(".tourner-extrait").click();return}if(v){const s=+v.dataset.s;lecture.ouvrir(s,+v.dataset.v,P[s].page+(s===1?"#lire":""))}
+ const v=e.target.closest(".vs");if(v&&!e.target.closest(".ouvrir-extrait")){v.querySelector(".tourner-extrait").click();return}if(v){const s=+v.dataset.s;lecture.consulter(s,+v.dataset.v,P[s].page+(s===1?"#lire":""))}
 });
 </script>
 </body></html>

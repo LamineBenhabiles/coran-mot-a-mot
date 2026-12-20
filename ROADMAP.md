@@ -20,7 +20,7 @@ Dernière mise à jour : 20 décembre 2026.
 | Simplification ergonomique | En-têtes, langue, gestes, retours, protection du suivi et tiroirs contextuels validés | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139), [PR 140](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/140), [PR 141](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/141), [PR 142](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/142) |
 | Sources et licences | À vérifier | — |
 | Essais sur appareils réels | 3 pilotes confirmés par le propriétaire ; autres à vérifier | — |
-| Déploiement public | v15 publiée ; extras.js, cache et charte vérifiés à l’octet | [PR 142](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/142) |
+| Déploiement public | v16 (liens directs et retours) en préparation ; v15 publiée et vérifiée à l’octet | [PR 142](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/142) |
 
 ## Prochaine intervention
 
@@ -48,3 +48,7 @@ PR 142 : tiroir natif inerte lorsqu’il est fermé, contenu consultable sans fe
 - [Tests GitHub Actions](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions)
 
 Mettre à jour ce fichier à chaque étape validée. Distinguer les changements préparés, les tests réussis, les fusions et les déploiements effectivement vérifiés. Aucun test Chromium ne remplace une validation sur appareil réel.
+
+## Version 16 — liens directs, retours et hors ligne
+
+Audit Chromium (iPhone 390 px) : 56 allers-retours par lien entre 22 pages, tous revenus à l’origine annoncée. Deux défauts trouvés et corrigés. 1) Ouvrir un verset depuis une autre page (Racines, Thèmes, Prophètes, Sîra, Favoris, Annonces, Apprendre, cartes intégrées) déplaçait la position de lecture de la sourate et « Reprendre » : ces consultations passent par `lecture.consulter` et le lien direct `?v=N`, qui n’écrit plus la position tant que le lecteur ne change pas de verset (le verset reste compté comme lu). 2) Une ouverture déclenchée par un bouton (et non un lien) ne mémorisait pas son point de départ : le retour rechargeait la page d’origine en haut, sections refermées, et allongeait l’historique ; `lecture.ouvrir` et `lecture.consulter` mémorisent désormais l’origine, le retour retrouve défilement et sections. Hors ligne : lecteurs, liens directs et retours fonctionnent ; une racine jamais ouverte avec internet affiche maintenant un message clair au lieu de « Racine introuvable » (les 1 659 racines ne sont pas préchargées, 7,7 Mo). Nouveau test `tests/liens-directs-browser.py` (38 contrôles, en ligne et hors ligne) ; non-régression locale des retours des cartes, panneaux, gestes, consolidation, navigation des 114 lecteurs et moteur. Service worker v16. Safari iOS réel à vérifier.

@@ -1,0 +1,26 @@
+name: Liens directs et retours entre pages
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/carte-cadre.js'
+      - 'assets/extras.js'
+      - 'assets/lecture.js'
+      - 'assets/lecteur-moteur.js'
+      - 'sw.js'
+      - '*.html'
+      - 'tests/liens-directs-browser.py'
+      - '.github/workflows/liens-directs.yml'
+permissions:
+  contents: read
+jobs:
+  liens-directs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 > /tmp/coran-http.log 2>&1 &
+          python tests/liens-directs-browser.py
