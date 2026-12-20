@@ -1,7 +1,7 @@
 name: Lecture pilote navigateur
 on:
   push:
-    branches: [consolidation-donnees-pilote]
+    branches: [consolidation-validation-globale]
   pull_request:
     branches: [main]
 permissions:
@@ -68,6 +68,16 @@ jobs:
                   }""",{"fn":fn,"code":function})
                   assert all(result), (asset,result)
                   print(asset,'compatibilité données pilotes et données intégrées OK')
+              page.goto('http://localhost:8765/index.html',wait_until='load')
+              catalogue=page.evaluate('SOURATES.map(s=>({page:s.page,count:s.versets}))')
+              assert len(catalogue)==114
+              context.set_offline(True)
+              for item in catalogue:
+                  page.goto('http://localhost:8765/'+item['page'],wait_until='load')
+                  assert page.evaluate('D.length')==item['count'],item
+                  assert page.locator('#ar').text_content().strip(),item
+              context.set_offline(False)
+              print('114 sourates : chargement et affichage hors ligne OK')
               assert not errors,errors
               browser.close()
           PY
