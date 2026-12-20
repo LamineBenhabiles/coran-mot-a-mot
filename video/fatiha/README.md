@@ -1,40 +1,39 @@
 # Vidéo Remotion — Le Coran à travers Al-Fâtiha
 
-Projet vidéo indépendant du site GitHub Pages : il ne change aucun fichier du site publié.
+Vidéo indépendante du site publié. Une lecture guidée en sept familles, avec texte arabe, voix off française, sous-titres synchronisés, deux échos coraniques par famille et une vue globale de la partition.
 
-## Installation et aperçu
+## Installation et rendu
 
-Depuis `video/fatiha` (Node.js récent requis) :
+Node.js récent :
 
 ```bash
-npm install
+npm ci
+npm run check
 npm run studio
-```
-
-## Export MP4 (1920×1080, 30 fps, 70 secondes)
-
-```bash
 npm run render
 ```
 
-Le fichier se crée dans `out/fatiha-partition.mp4`. Lancer `npm run still` pour générer une affiche PNG. Les fichiers exportés ne sont pas versionnés. La vidéo est **muette** avec cartouches servant de narration visuelle; une voix off pourra être ajoutée après validation du texte.
+Composition `FatihaPartition` : 1920 × 1080, 30 i/s, environ 2 min 28 s. Le rendu est créé dans `out/fatiha-partition.mp4`. `npm run still` crée une affiche.
 
-## Contenu
+## Narration
 
-- Al-Fâtiha : clé de lecture des 114 sourates.
-- 7 versets comme 7 portes d'entrée thématiques.
-- 113 autres sourates réparties sans doublon dans les 7 familles : 14, 11, 13, 18, 19, 21, 17.
-- Sous-groupes présents sur le site : adoration / soutien (famille 5), fondements / conduite (famille 6), voie droite / refus et égarement (famille 7).
-- Cette partition est **un parcours pédagogique et éditorial**, et non un ordre canonique du Coran ni une correspondance exclusive des thèmes.
+Les 22 extraits MP3 sont générés hors ligne avec eSpeak NG (voix synthétique française, non humaine), et normalisés avec FFmpeg. Aucune musique ni récitation enregistrée n'est utilisée. Le texte est dans `src/narration.json`, les durées calculées à partir de chaque fichier audio dans `src/timeline.json`. Les sous-titres reprennent la narration et chaque séquence est construite selon ces durées mesurées.
 
-Les intitulés et les listes proviennent de `fatiha.html` sur `main`, consulté le 19 décembre 2026. Avant diffusion, comparer les familles avec la version publiée si le classement a été révisé.
+Pour réenregistrer ou corriger la narration, modifier le texte, installer FFmpeg/FFprobe localement et exécuter `npm run narration`. Une voix humaine peut remplacer chaque extrait ; dans ce cas mesurer à nouveau ses durées et mettre à jour `src/timeline.json`.
+
+## Contenu et prudence éditoriale
+
+- Al-Fâtiha (1) est la clé commune. Les 113 autres sourates sont réparties une fois, dans l'ordre éditorial du site : 14, 11, 13, 18, 19, 21, 17.
+- Les listes de sourates et intitulés proviennent de `fatiha.html` sur `main` consulté le 19 décembre 2026. Les exemples mentionnent des références coraniques et les angles résument des thèmes, sans constituer une nouvelle traduction.
+- Famille 5 : adoration et soutien divin ; famille 6 : fondements, vie sociale et choix moraux ; famille 7 : fidélité, refus et égarement.
+- Cette classification est une **proposition thématique et pédagogique**, non canonique et non exhaustive. Les rattachements et la subdivision du septième verset restent à valider sur le plan exégétique. Relire le texte arabe et les exemples avant diffusion publique.
+
+La police Noto Naskh Arabic est fournie avec les mentions de licence dans `public/fonts`.
 
 ## Références
 
-- [Classification Al-Fâtiha du site](../../fatiha.html)
-- [Charte du projet](../../CHARTE.md)
+- [Le Coran à travers Al-Fâtiha](../../fatiha.html)
+- [Charte éditoriale](../../CHARTE.md)
 - [API Remotion](https://www.remotion.dev/docs/api)
 
-## Direction artistique
-
-Fond crème, typographie serif, doré discret, arabe à droite, blanc respirant et transitions douces, conformément à la charte. Aucun texte coranique n'est modifié dans le site. Les versets affichés ici sont saisis pour la présentation et doivent être relus avant diffusion publique.
+Aucune modification du texte coranique, du site publié, ni de sa charte.
