@@ -38,6 +38,17 @@ jobs:
                   finally:
                       context.set_offline(False)
                   print(name,'online/offline OK')
+              page.goto('http://localhost:8765/sourates/001-al-fatiha.html',wait_until='load')
+              page.evaluate("localStorage.setItem('s1-v','3');localStorage.setItem('s1-seen','[1,2]')")
+              page.reload(wait_until='load')
+              assert page.evaluate("localStorage.getItem('s1-v')")=='3'
+              assert page.evaluate("JSON.parse(localStorage.getItem('s1-seen')).includes(2)")
+              context.set_offline(True)
+              page.reload(wait_until='load')
+              assert page.evaluate("localStorage.getItem('s1-v')")=='3'
+              assert page.evaluate("JSON.parse(localStorage.getItem('s1-seen')).includes(2)")
+              context.set_offline(False)
+              print('Progression Al-Fatiha conservée après rechargement en ligne et hors ligne')
               assert not errors,errors
               browser.close()
           PY
