@@ -3,23 +3,11 @@ const {numeroSourate,nombre,prefixe,RM}=CoranLecteurConfig;
 const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem(prefixe+"-v");if(s>=1&&s<=nombre)cur=s-1;JSON.parse(localStorage.getItem(prefixe+"-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
-// Lien direct vers un verset (?v=N) : le verset s'ouvre sans déplacer la position de lecture
-// enregistrée. Dès que le lecteur passe à un autre verset, la lecture reprend son suivi normal.
-let consultation=-1;
-try{const q=new URLSearchParams(location.search),d=+q.get("v");if(!q.has("cadre")&&Number.isInteger(d)&&d>=1&&d<=nombre){cur=d-1;consultation=cur}}catch(e){}
-if(self.lecture)lecture.consultation=consultation>=0;
-function finConsultation(){
- if(consultation<0||cur===consultation)return;
- consultation=-1;if(self.lecture)lecture.consultation=false;
- try{const u=new URL(location.href),st={...history.state};u.searchParams.delete("v");
-  if(st.retourContextuel?.cible===location.href)st.retourContextuel={...st.retourContextuel,cible:u.href};
-  history.replaceState(st,"",u.href)}catch(e){}
-}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));
 function save(){self.CoranLecteurNavigation.sauvegarder(prefixe,cur,seen)}
 const EXPLICATIONS=CoranLecteurConfig.EXPLICATIONS;
 function render(){
- const v=D[cur],M=self.morceaux?morceaux(v.w):[[0,v.w.length]];if(sel>=0)part=Math.max(0,M.findIndex(m=>sel>=m[0]&&sel<m[1]));part=Math.max(0,Math.min(M.length-1,part));NM=M.length;const [m0,m1]=M[part],last=part===M.length-1,pt=M.length>1?` · partie ${part+1}/${M.length}`:"";finConsultation();if(consultation<0){seen.add(cur+1);save()}self.lecture&&lecture.vu(numeroSourate,v.n);
+ const v=D[cur],M=self.morceaux?morceaux(v.w):[[0,v.w.length]];if(sel>=0)part=Math.max(0,M.findIndex(m=>sel>=m[0]&&sel<m[1]));part=Math.max(0,Math.min(M.length-1,part));NM=M.length;const [m0,m1]=M[part],last=part===M.length-1,pt=M.length>1?` · partie ${part+1}/${M.length}`:"";seen.add(cur+1);save();self.lecture&&lecture.vu(numeroSourate,v.n);
  if(numeroSourate===34){$("infoVerset").hidden=!EXPLICATIONS[v.n];}
  $("vn").textContent="Verset "+v.n+pt;$("go").textContent=v.n+" / "+nombre;
  $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${self.signesTexte?signesTexte(esc(w.a)):esc(w.a)}</button>`).slice(m0,m1).join(" ")+(last?` <span class="end">﴿${AD(v.n)}﴾</span>`:` <span class="suite">…</span>`);

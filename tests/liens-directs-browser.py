@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 BASE = "http://localhost:8765/"
 RACINE = "racine.html?r=%D8%B1%D8%AD%D9%85"  # ر ح م
 POSITION = """() => Object.fromEntries(['s2-v','s2-seen','maryam-v','qaf-v','s114-v','dernier','favoris']
-  .map(k => [k, localStorage.getItem(k)]))"""
+  .map(k => [k, localStorage[k] ?? null]))"""
 INITIAL = """() => {
   localStorage.setItem('s2-v','120'); localStorage.setItem('s2-seen','[1,2,3,120]');
   localStorage.setItem('maryam-v','7'); localStorage.setItem('qaf-v','3'); localStorage.setItem('s114-v','2');
@@ -63,7 +63,7 @@ def scenario_en_ligne(context):
     # 1. Consultation : le verset s'affiche, la position « Reprendre » ne bouge pas.
     y, v = ouvrir_depuis_racine(page)
     ok(page.locator("#vn").inner_text().startswith("Verset " + v), page.locator("#vn").inner_text())
-    ok(page.evaluate(POSITION) == avant, "position de lecture modifiée par une consultation")
+    ok(page.evaluate(POSITION) == avant, ("position de lecture modifiée par une consultation", avant, page.evaluate(POSITION)))
     page.reload(wait_until="load")
     page.wait_for_timeout(300)
     ok(page.locator("#vn").inner_text().startswith("Verset " + v), "verset perdu au rechargement")
