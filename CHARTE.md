@@ -1,6 +1,6 @@
 # Charte de conception — Coran mot à mot
 
-Version 3.9 · 18 décembre 2026
+Version 4.0 · 20 décembre 2026
 
 Cette charte fixe les règles communes du site. Elle s’applique à toute nouvelle rubrique, mise à jour, carte, illustration, interaction et modification de navigation. Toute exception doit être justifiée par le fonctionnement de l’écran et documentée.
 
@@ -13,6 +13,15 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 3. **Une carte tient dans l'écran.** La carte plein écran, son en-tête, ses commandes et la navigation restent entièrement visibles et stables ; seul le contenu s'adapte. Pour un texte éditorial de transition, réduire la taille de police au besoin avant d'envisager un défilement interne ; respecter la lisibilité et l'agrandissement demandé. Le texte coranique arabe garde sa taille de lecture choisie et son intégrité.
 4. **Une action, un sens, un symbole.** Un cœur valide une partie lue, une étoile enregistre un favori. Un même geste a le même résultat partout. Un écran secondaire ne modifie pas implicitement la progression.
 5. **Aucune régression silencieuse.** Conserver les textes, sources, routes, favoris, historiques, réglages et thèmes. Ne déclarer une vérification réussie que si elle a été effectivement effectuée ; documenter les limites et les exceptions.
+
+## Architecture commune du lecteur — règles techniques
+
+- Les 114 routes historiques `sourates/*.html` restent stables. Les données de chaque sourate résident dans `donnees/<identifiant>.js`, sous la déclaration classique `const D=`. Ne pas convertir en module sans vérifier la portée des consommateurs.
+- Les styles communs résident dans `assets/lecteur-base.css` ; l'inscription du service worker dans `assets/lecteur-hors-ligne.js`. Privilégier ces composants aux duplications locales.
+- Le service worker précache les pages et leurs données dérivées du catalogue SOURATES. Toute modification doit préserver le fonctionnement hors ligne et les caches étrangers au site.
+- Atlas et Parcours doivent conserver la compatibilité avec les données intégrées et externalisées. Préserver les clés de progression et les favoris.
+- Toute migration de contenu exige une reconstruction exacte avant/après, une validation de syntaxe et des tests de non-régression. Les tests Chromium vérifient le chargement, le nombre de versets et l'affichage arabe hors ligne des 114 sourates ; ils ne remplacent pas les essais sur appareils réels ni la validation éditoriale.
+- Conserver un focus clavier visible, des cibles tactiles principales de 44 px et un contraste de texte d'au moins 4,5:1 pour les palettes contrôlées. Ne pas modifier les dimensions des cartes de lecture sans validation.
 
 ## 1. Intention
 
