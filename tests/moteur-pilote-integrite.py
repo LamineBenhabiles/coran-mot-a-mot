@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from lecteur_invariants import verifier_lecture
+from lecteur_invariants import verifier_lecture, verifier_extras
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
@@ -21,6 +21,7 @@ for path,n,count in catalogue():
         assert path.stem not in PILOTES and actual==old,path
 subprocess.run(["node","--check",str(ASSET)],check=True,cwd=ROOT)
 verifier_lecture(ROOT, BASE)
-subprocess.run(["git","diff","--exit-code",BASE,"--","donnees/","assets/lecteur-navigation.js","assets/decoupe.js","assets/extras.js","assets/transitions.js","assets/lecteur-base.css"],check=True,cwd=ROOT)
+verifier_extras(ROOT, BASE)
+subprocess.run(["git","diff","--exit-code",BASE,"--","donnees/","assets/lecteur-navigation.js","assets/decoupe.js","assets/transitions.js","assets/lecteur-base.css"],check=True,cwd=ROOT)
 assert '"assets/lecteur-moteur.js"' in (ROOT/'sw.js').read_text()
 print("Tous les moteurs reconstruits à l’octet depuis la version précédant les pilotes ; données inchangées, moteur valide et précaché.")

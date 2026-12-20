@@ -3,7 +3,7 @@ import sys
 import subprocess
 from pathlib import Path
 
-from lecteur_invariants import verifier_lecture
+from lecteur_invariants import verifier_lecture, verifier_extras
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
@@ -21,5 +21,6 @@ for path,n,count in catalogue():
         assert modifier(actual.decode("utf-8"),n,count,True).encode("utf-8")==old,path
 subprocess.run(["node","--check",str(ASSET)],check=True,cwd=ROOT)
 verifier_lecture(ROOT, BASE)
-subprocess.run(["git","diff","--exit-code",BASE,"--","donnees/","assets/lecteur-navigation.js","assets/extras.js","assets/transitions.js","assets/lecteur-base.css","sourates.js"],check=True,cwd=ROOT)
+verifier_extras(ROOT, BASE)
+subprocess.run(["git","diff","--exit-code",BASE,"--","donnees/","assets/lecteur-navigation.js","assets/transitions.js","assets/lecteur-base.css","sourates.js"],check=True,cwd=ROOT)
 print("114 moteurs partagés : 111 inversions exactes, 3 pages pilotes inchangées, données et styles préservés.")
