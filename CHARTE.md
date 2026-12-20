@@ -310,7 +310,7 @@ Design commun (fil doré), styles `.fo-*` dans assets/fil-or-global.css (`:is(#f
 
 ### Progression pédagogique Al-Fâtiha
 Ordre de lecture proposé, distinct de l’ordre canonique ; classement des 114 sourates conservé. Justifications des douze listes :
-- 1 : Révélation initiale → valeur et transmission → réception → responsabilité de transmettre.
+- 1 : Réception de la révélation et mission prophétique (Al-ʿAlaq 96:1–5 → Al-Muddaththir 74:1–7 → Al-Muzzammil 73:1–10) → origine du message → authenticité et préservation → fonction → récitation et transmission → réception par les destinataires.
 - 2 : Unicité → création et souveraineté → signes et bienfaits → gratitude → finalité de la création.
 - 3 : Miséricorde et pardon → consolation → récits de secours et de repentir → victoire et pardon.
 - 4 : Annonce → arguments de résurrection → bouleversements → jugement et destinées → responsabilité individuelle.
