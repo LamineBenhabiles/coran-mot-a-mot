@@ -257,14 +257,15 @@
    ajouter();decouper(versFin);programmer();
   }
   function avancer(n){
-   if(!unique)return;
+   if(!unique)return false;
    if(page+n>=0&&page+n<pages.length){
     const face=zone.querySelector(".contenu-biface").dataset.face;
-    parties[face]=page+n;decouper();return;
+    parties[face]=page+n;decouper();return true;
    }
-   if(index+n<0||index+n>=items.length)return;
+   if(index+n<0||index+n>=items.length)return false;
    index+=n;sauver(cle,identifiant(items[index]));afficher(n<0);
    if(!modeFixe&&bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"center",behavior:"instant"});
+   return true;
   }
   if(modeFixe){
    bar.querySelector(".modes").remove();

@@ -62,6 +62,9 @@
 .cf .rc2{font:400 22px Amiri,serif;color:var(--red)}
 .cb{display:flex;gap:10px}.cb button{flex:1;min-height:52px;border-radius:14px;font:600 15px Literata,serif;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .cb .oui{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.cb .c-nav{flex:0 0 var(--ui-touch);font:24px/1 Georgia,serif;color:var(--red);padding:0;min-width:var(--ui-touch)}
+.cb button:disabled{opacity:.45;cursor:default}
+@media(max-width:360px){.cb{gap:6px}.cb button:not(.c-nav){min-width:0;font-size:13px;padding:4px}}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
 #revision .rev-note{font-size:14px;color:var(--mut);line-height:1.5}#revision .rev-carte{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:22px 12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}#revision .rev-ar{font:36px/1.6 "Amiri Quran",Amiri,serif}#revision .rev-fr{font-size:18px;font-weight:600}#revision .rev-actions{display:flex;gap:8px;flex-wrap:wrap}#rev-contenu button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:11px 13px;font:600 14px Literata,serif;cursor:pointer}#revision button.principal{background:var(--red);color:var(--card);border-color:var(--red)}#revision .rev-ref{font-size:12px;color:var(--mut)}
 
@@ -204,7 +207,7 @@ html:has(#fs-dialog[open]){overflow:hidden}
 </section>
 </main>
 <dialog id="fs-dialog" aria-labelledby="fs-titre"><div class="fs-session"><header class="fs-session-head"><button type="button" id="fs-fermer">Retour</button><h2 id="fs-titre"></h2></header><div id="fs-pos"></div><button type="button" id="fs-carte" aria-label="Retourner la carte"></button><div id="fs-etat" aria-live="polite"></div><div class="fs-actions"><button type="button" class="fs-nav" id="fs-prev" aria-label="Précédent">‹</button><button type="button" class="fs-eval" id="fs-non" aria-pressed="false"><span class="frx">À revoir</span><span class="arx">للمراجعة</span></button><button type="button" class="fs-eval" id="fs-oui" aria-pressed="false"><span class="frx">Je connais</span><span class="arx">أعرفها</span></button><button type="button" class="fs-nav" id="fs-next" aria-label="Suivant">›</button></div></div></dialog>
-<div id="cartes" hidden><div class="ch entete-retour"><button id="cfin">Retour</button><b id="cn"></b><span id="cpos"></span></div><button type="button" class="cf" id="cf"></button><div class="cb"><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button></div></div>
+<div id="cartes" hidden><div class="ch entete-retour"><button id="cfin">Retour</button><b id="cn"></b><span id="cpos"></span></div><button type="button" class="cf" id="cf"></button><div class="cb"><button type="button" class="c-nav" id="cprev" aria-label="Précédent">‹</button><button id="non">Je ne savais pas</button><button id="oui" class="oui">Je savais ✓</button><button type="button" class="c-nav" id="cnext" aria-label="Suivant">›</button></div></div>
 <script src="sourates.js"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -310,8 +313,8 @@ function actualiser(){
    suivant.disabled=i===liste.length-1;
  }
  function avancer(delta){
-   if(i+delta<0 || i+delta>=liste.length)return;
-   i+=delta;dessiner();
+   if(i+delta<0 || i+delta>=liste.length)return false;
+   i+=delta;dessiner();return true;
  }
  precedent.onclick=()=>avancer(-1);
  suivant.onclick=()=>avancer(1);
@@ -421,12 +424,17 @@ function marquer(x,oui){const k=cle(x);if(oui){C[k]=x.n;delete aRevoir[k]}else{d
 // cartes
 let Q=[],qi=0,QK=null;
 function cartes(k,tout){memoriserDepart();charger(k).then(L=>{QK=k;Q=L.filter(x=>tout||!C[cle(x)]);if(!Q.length){Q=L.slice()}qi=0;document.getElementById("cn").textContent=IDX.niveaux.find(n=>n.k===k).nom;document.getElementById("cartes").hidden=false;document.body.style.overflow="hidden";montre()})}
-const ficheMot=document.getElementById("cf");
-const presenterMot=carteRevision(ficheMot,delta=>{
- if(qi+delta>=0 && qi+delta<Q.length){qi+=delta;montre()}
-});
+const ficheMot=document.getElementById("cf"), cprev=document.getElementById("cprev"),cnext=document.getElementById("cnext");
+const presenterMot=carteRevision(ficheMot,avancerMot);
+function avancerMot(delta){
+ if(document.getElementById("cartes").hidden||qi+delta<0||qi+delta>=Q.length)return false;
+ qi+=delta;montre();return true;
+}
+cprev.setAttribute("aria-label",CoranUI.lib("Précédent","السابق"));cnext.setAttribute("aria-label",CoranUI.lib("Suivant","التالي"));
+cprev.onclick=()=>avancerMot(-1);cnext.onclick=()=>avancerMot(1);
 function montre(){
  const x=Q[qi];
+ cprev.disabled=qi===0||!Q.length;cnext.disabled=qi>=Q.length-1;
  document.getElementById("cpos").textContent=Math.min(qi+1,Q.length)+" / "+Q.length;
  for(const id of ["oui","non"])document.getElementById(id).disabled=!x;
  ficheMot.disabled=!x;

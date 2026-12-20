@@ -60,7 +60,7 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 
 Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur de versets dans assets/extras.js, parcours dans assets/parcours.js, lecteur intégré dans assets/carte-cadre.js.
 
-- Toute série de cartes utilise navigationCarte(surface, avancer, active, options), avec +1 = suivante et -1 = précédente. Ne pas créer de gestionnaire tactile séparé.
+- Toute série de cartes utilise navigationCarte(surface, avancer, active, options), avec +1 = suivante et -1 = précédente. Ne pas créer de gestionnaire tactile séparé. Le callback `avancer` renvoie `true` si une carte ou un fragment a effectivement changé, `false` aux bornes ou si la série est inactive ; aucune animation ne doit simuler un changement. Les séries de mots, les familles de sens et les parcours partagent ce contrat. Les cartes de niveau Mots disposent de boutons Précédent/Suivant distincts des évaluations : naviguer ne valide aucun acquis.
 - Le réglage unique « Sens des cartes » (Réglages → Lecture), mémorisé sur l’appareil par la clé navigation-cartes-v1, s’applique aux cartes de lecture, aux parcours de versets, aux révisions, aux noms d’Allah, aux annonces, aux personnages, aux paraboles, aux récits comparés et aux miroirs.
 - Horizontal (par défaut, sens existant de lecture du muṣḥaf) : glisser à droite = suivante, glisser à gauche = précédente.
 - Vertical : glisser vers le haut = suivante, glisser vers le bas = précédente. Un déplacement = une seule carte, transition courte et discrète (180 ms, réduite à zéro si le système demande moins d’animations).

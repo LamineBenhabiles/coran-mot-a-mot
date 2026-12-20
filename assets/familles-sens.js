@@ -64,7 +64,8 @@ function detail(g){
 }
 function dessiner(){if(!estVue())return;const g=selection();document.getElementById("vocab-retour").hidden=!!g||depuisLecture;if(g)detail(g);else liste()}
 const carte=document.getElementById("fs-carte"),posEl=document.getElementById("fs-pos"),title=document.getElementById("fs-titre"),prev=document.getElementById("fs-prev"),next=document.getElementById("fs-next"),oui=document.getElementById("fs-oui"),non=document.getElementById("fs-non"),statut=document.getElementById("fs-etat");
-const presenter=carteRevision(carte,delta=>{if(pos+delta>=0&&pos+delta<quiz.length){pos+=delta;face()}});
+const presenter=carteRevision(carte,avancer);
+function avancer(delta){if(!dialogue.open||pos+delta<0||pos+delta>=quiz.length)return false;pos+=delta;face();return true}
 function face(){const w=quiz[pos];if(!w)return;posEl.textContent=(pos+1)+" / "+quiz.length;
  const ar=el("span",w.context||w.ar,"fs-carte-ar"+(w.arFunc&&!w.prefix?" fs-connecteur":"")),fr=el("span",frAr(w.fr,w.arFunc||w.fr),"fs-carte-fr");
  presenter(ar,fr);prev.disabled=pos===0;next.textContent=pos===quiz.length-1?frAr("Terminer","إنهاء"):"›";next.setAttribute("aria-label",pos===quiz.length-1?frAr("Terminer la révision","إنهاء المراجعة"):frAr("Suivant","التالي"));
@@ -74,8 +75,8 @@ function face(){const w=quiz[pos];if(!w)return;posEl.textContent=(pos+1)+" / "+q
 function entrainer(g){depart=document.activeElement;quiz=g.words.slice();pos=0;title.textContent=frAr(g.fr,g.ar);face();dialogue.showModal()}
 function evaluer(st){const w=quiz[pos];if(!w)return;sauver(w,st);if(pos+1<quiz.length){pos++;face()}else face()}
 oui.onclick=()=>evaluer("ok");non.onclick=()=>evaluer("revoir");
-prev.onclick=()=>{if(pos>0){pos--;face()}};
-next.onclick=()=>{if(pos+1<quiz.length){pos++;face()}else dialogue.close()};
+prev.onclick=()=>avancer(-1);
+next.onclick=()=>{if(pos+1<quiz.length)avancer(1);else dialogue.close()};
 lecture.retour(document.getElementById("fs-fermer"),frAr("Retour à la famille","العودة إلى الحقل"),"رجوع").onclick=()=>dialogue.close();
 dialogue.addEventListener("close",()=>{if(courante){const p=vue.querySelector("progress");p.value=nb(courante);vue.querySelector(".fs-progression").textContent=progression(courante);vue.querySelectorAll(".fs-mot").forEach(d=>{const st=etat[d.dataset.mot];d.querySelector(".fs-statut").textContent=st==="ok"?frAr("Reconnu","معروفة"):st==="revoir"?frAr("À revoir","للمراجعة"):""})}if(depart?.isConnected)depart.focus({preventScroll:true})});
 addEventListener("hashchange",dessiner);
