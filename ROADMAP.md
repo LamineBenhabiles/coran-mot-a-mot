@@ -17,7 +17,7 @@ Dernière mise à jour : 20 décembre 2026.
 | Utilitaires JavaScript communs | 114/114 | PR 134 |
 | Navigation commune | 114/114 validés et fusionnés | [PR 135](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/135), [PR 136](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/136) |
 | Moteur de lecture unique | 114/114 validés et fusionnés | [PR 137](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/137), [PR 138](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/138) |
-| Simplification ergonomique | En-têtes et langue commune validés ; gestes spécialisés à auditer | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139) |
+| Simplification ergonomique | En-têtes, langue, navigation des mots, familles et parcours validés ; retours contextuels à auditer | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139), [PR 140](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/140) |
 | Sources et licences | À vérifier | — |
 | Essais sur appareils réels | 3 pilotes confirmés par le propriétaire ; autres à vérifier | — |
 | Déploiement public | v12 publiée ; styles, langue des trois pages, cache et charte vérifiés à l’octet | [Déploiement 907](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50684792215) |
@@ -29,6 +29,10 @@ L’audit des 114 lecteurs confirme les fonctions de navigation similaires, avec
 ## Harmonisation ergonomique — premier lot
 
 Correction de la réserve logique des titres (RTL / LTR), suppression d’une ancienne règle CSS concurrente et activation de la préférence linguistique commune pour Activité, Personnages et Noms d’Allah. Aucun changement des données, textes, traductions ni clés personnelles. PR 139 : cinq workflows réussis sur 0cdeba7, dont 300 contrôles géométriques d’en-têtes sur dix destinations, six thèmes, trois langues et cinq fenêtres, comparaison des 6 236 versets et navigation hors ligne. Fusion 3e06036 ; déploiement [907](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50684792215) réussi. Vérification HTTPS à l’octet du design system, de lecture.js, du service worker v12, des trois pages et de la charte. Contrôle réel Safari iOS encore requis. Prochaine étape : audit des composants de cartes, gestes et retours spécialisés.
+
+## Harmonisation ergonomique — deuxième lot
+
+Boutons Précédent/Suivant pour les cartes de niveau Mots, distincts de l’évaluation ; aucune animation aux bornes dans les révisions, familles de sens et parcours. Le contenu, les routes et les clés personnelles sont conservés. PR 140 : les six workflows ont réussi sur 1b3432d, dont les 300 contrôles d’en-têtes, la parité des 6 236 versets, la navigation hors ligne des 114 lecteurs, et huit scénarios Chromium (TouchEvent synthétiques) : Mots, Familles, Parcours dans les deux sens ; Tesbih vertical à une formule et horizontal à deux formules, comptes exacts et fin explicite. Fusion 9184f54 ; publication v13 à vérifier. Les gestes réels sur iPhone restent à confirmer, notamment avec une formule longue. Prochaine étape : audit des retours contextuels et des panneaux.
 
 ## Suivi
 
