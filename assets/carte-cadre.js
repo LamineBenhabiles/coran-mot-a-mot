@@ -20,20 +20,21 @@
   // iOS annulait alors le geste (touchcancel) et le balayage vers le haut ne changeait plus de carte.
   "body.carte-plein-fige{position:fixed;left:0;right:0;width:100%;overflow:hidden}";
  document.head.append(css);
- function monter(hote,{items,identifiant=x=>x.s+":"+x.v,cle,fermer,query=""}){
+ function monter(hote,{items,identifiant=x=>x.s+":"+x.v,cle,debut,fermer,query="",progression}){
   actif?.detruire();
   const vue=document.createElement("iframe");
   vue.className="carte-cadre";vue.allow="web-share; autoplay; clipboard-write";vue.title="Verset";
   hote.append(vue);
-  const sauvee=cle?lire("position-"+cle):null;
-  let index=Math.max(0,items.findIndex(x=>identifiant(x)===sauvee)),vueS=0;
+  const sauvee=debut??(cle?lire("position-"+cle):null);
+  let index=Math.max(0,items.findIndex(x=>identifiant(x)===sauvee)),vueS=0,attente=false;
+  vue.addEventListener("load",()=>{attente=false;progression?.()});
   function montrer(recul){
    const x=items[index];if(!x)return;
    if(cle)sauver("position-"+cle,identifiant(x));
    const w=vue.contentWindow;
-   if(vueS===x.s&&w&&w.CADRE&&typeof w.go==="function"){w.CADRE.v=x.v;w.go(x.v-1,undefined,recul?99:0);w.CADRE.bornes&&w.CADRE.bornes()}
+   if(vueS===x.s&&w&&w.CADRE&&typeof w.go==="function"){w.CADRE.v=x.v;w.go(x.v-1,undefined,recul?99:0);w.CADRE.bornes&&w.CADRE.bornes();progression?.()}
    else{
-    vueS=x.s;const url=page(x.s)+"?cadre=1&v="+x.v+query+(recul?"&fin=1":"")+(x.s===1?"#lire":"");
+    attente=true;vueS=x.s;const url=page(x.s)+"?cadre=1&v="+x.v+query+(recul?"&fin=1":"")+(x.s===1?"#lire":"");
     // Changer de sourate sans ajouter d’entrée à l’historique : le retour arrière quitte le lecteur.
     try{if(w&&w.location&&w.location.href!=="about:blank"){w.location.replace(url);return}}catch{}
     vue.src=url;
@@ -43,7 +44,8 @@
    fermer,
    etat:()=>({index,premier:index===0,dernier:index===items.length-1,pos:(index+1)+" / "+items.length,fermer:!!fermer}),
    aller(n){
-    if(index+n>=items.length){fermer&&fermer();return}
+    if(attente)return;
+    if(index+n>=items.length){progression?.();fermer&&fermer();return}
     if(index+n<0)return;
     index+=n;montrer(n<0);
    },

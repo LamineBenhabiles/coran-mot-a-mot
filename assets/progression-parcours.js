@@ -5,28 +5,31 @@ self.ProgParcours=(()=>{
  const L=()=>{try{return localStorage.getItem("lus")||""}catch{return""}};
  const lus=(l,n)=>{const a=OFF[n],b=a+(V[n]||0);let c=0;for(let i=a;i<b&&i<l.length;i++)if(l.charCodeAt(i)===49)c++;return c};
  const ar=()=>document.documentElement.dataset.langue==="ar";
+ const compteS=(l,ns)=>ns.filter(n=>V[n]&&lus(l,n)===V[n]).length;
+ const premierNonLu=ns=>{const l=L();for(const n of ns)for(let v=1;v<=(V[n]||0);v++)if(l.charCodeAt(OFF[n]+v-1)!==49)return n+":"+v;return null};
+ const depart=ns=>premierNonLu(ns)||(ns.length?ns[0]+":1":null);
+ const items=ns=>ns.flatMap(n=>Array.from({length:V[n]||0},(_,i)=>({s:n,v:i+1})));
  // Met à jour le bouton « Lire le parcours » : libellé, pourcentage, barre fine. Renvoie le pourcentage.
  function bouton(btn,ns){
   const l=L();let tot=0,lu=0;for(const n of ns){tot+=V[n]||0;lu+=lus(l,n)}
   let p=tot?Math.floor(lu*100/tot):0;if(lu&&!p)p=1;
+  const finies=compteS(l,ns);
   const fr=btn.querySelector(".fo-lire-txt .frx"),a=btn.querySelector(".fo-lire-txt .arx"),sm=btn.querySelector(".fo-lire-txt small");
   if(fr)fr.textContent=p>=100?"Relire le parcours":p?"Reprendre le parcours":"Lire le parcours";
   if(a)a.textContent=p>=100?"إعادة قراءة المسار":p?"متابعة المسار":"قراءة المسار";
-  if(sm){if(!btn.dataset.base)btn.dataset.base=sm.textContent;sm.textContent=btn.dataset.base+(p?" · "+(p>=100?"✓":p+" %"):"")}
+  if(sm){if(!btn.dataset.base)btn.dataset.base=sm.textContent;sm.textContent=btn.dataset.base+(p?" · "+finies+"/"+ns.length+(ar()?" مقروءة":" lues")+" · "+(p>=100?"100 %":p+" %"):"")}
   let barre=btn.querySelector(".fo-lire-barre");
   if(!barre){barre=document.createElement("span");barre.className="fo-lire-barre";barre.setAttribute("aria-hidden","true");barre.append(document.createElement("i"));btn.append(barre)}
   barre.hidden=!p;barre.firstChild.style.width=p+"%";
   btn.dataset.progression=p;return p;
  }
  // Pastille de la sourate remplie quand tous ses versets sont lus.
- function points(racine){const l=L();racine.querySelectorAll(".fo-sourate").forEach(a=>{const n=Number(a.dataset.n||a.querySelector(".fo-info")?.textContent.match(/\d+/)?.[0]);const pt=a.querySelector(".fo-point");if(pt&&V[n])pt.classList.toggle("lu",lus(l,n)>=V[n])})}
- // Avant d’ouvrir : un parcours lu en entier repart du début ; sinon, sans position gardée, on reprend au premier verset non lu.
+ function points(racine){const l=L();racine.querySelectorAll(".fo-sourate").forEach(a=>{const n=Number(a.dataset.n||a.querySelector(".fo-info")?.textContent.match(/\d+/)?.[0]);const pt=a.querySelector(".fo-point");if(!pt||!V[n])return;const c=lus(l,n),fini=c===V[n];pt.classList.toggle("lu",fini);pt.classList.toggle("en-cours",c>0&&!fini);a.dataset.lecture=fini?"lue":c?"en-cours":"non-lue";const statut=ar()?(fini?"مقروءة":c?c+"/"+V[n]+" آية":"غير مقروءة"):(fini?"Sourate lue":c?c+"/"+V[n]+" versets lus":"Sourate non lue");let sr=a.querySelector(".fo-statut");if(!sr){sr=document.createElement("span");sr.className="fo-statut";a.append(sr)}sr.textContent=statut;pt.title=statut;})}
+ // La reprise respecte toujours l'ordre affiché, même après un ancien parcours ou une lecture isolée.
  function ouvrir(cle,btn,ns){
-  try{
-   if(Number(btn.dataset.progression)>=100){localStorage.removeItem("position-"+cle);return}
-   if(localStorage.getItem("position-"+cle))return;
-   const l=L();for(const n of ns||[])for(let v=1;v<=(V[n]||0);v++)if(l.charCodeAt(OFF[n]+v-1)!==49){if(n!==ns[0]||v>1)localStorage.setItem("position-"+cle,JSON.stringify(n+":"+v));return}
-  }catch{}
+  const pos=depart(ns);
+  try{if(pos)localStorage.setItem("position-"+cle,JSON.stringify(pos));else localStorage.removeItem("position-"+cle)}catch{}
+  return pos;
  }
  // Groupes repliables : seul le groupe en cours (première sourate non lue) est ouvert au chargement.
  function ouvrirG(g,o){g.classList.toggle("ouvert",o);const b=g.querySelector(":scope>.fo-gbar");if(b)b.setAttribute("aria-expanded",String(o));const c=g.querySelector(":scope>.fo-gcorps");if(c)c.hidden=!o}
@@ -49,7 +52,12 @@ self.ProgParcours=(()=>{
    if(info)info.textContent=(ar()?n+" سورة":n+(n>1?" sourates":" sourate"))+(l?" · "+(l>=n?"✓":ar()?l+"/"+n+" مقروءة":l+"/"+n+(l>1?" lues":" lue")):"");
    g.classList.toggle("fini",n>0&&l>=n);
   });
-  if(!liste.dataset.pliInit){liste.dataset.pliInit="1";const cible=gs.find(g=>g.querySelector(".fo-point:not(.lu)"))||gs[0];gs.forEach(g=>ouvrirG(g,g===cible))}
+  const cible=gs.find(g=>g.querySelector(".fo-point:not(.lu)"))||gs[0];
+  const precedente=liste.dataset.groupeCourant;
+  const courante=String(gs.indexOf(cible));
+  if(!liste.dataset.pliInit){liste.dataset.pliInit="1";gs.forEach(g=>ouvrirG(g,g===cible))}
+  else if(precedente!==courante){const ancien=gs[Number(precedente)];if(ancien&&ancien.classList.contains("fini"))ouvrirG(ancien,false);ouvrirG(cible,true)}
+  liste.dataset.groupeCourant=courante;
  }
- return {bouton,points,ouvrir,groupes};
+ return {bouton,points,ouvrir,groupes,depart,items};
 })();

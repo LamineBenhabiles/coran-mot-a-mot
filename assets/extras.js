@@ -9,7 +9,7 @@
   self.CADRE = { v: v0 };
   document.documentElement.classList.add("cadre");
   // la position (sNNN-v) et les versets vus de la sourate restent ceux de la vraie lecture
-  var SP = Storage.prototype, lireCle = SP.getItem, ecrireCle = SP.setItem, cle = /^s\d+-(v|seen)$/;
+  var SP = Storage.prototype, lireCle = SP.getItem, ecrireCle = SP.setItem, cle = /^(?:s\d+|maryam|qaf)-(v|seen)$/;
   SP.getItem = function (k) { if (this === localStorage && cle.test(k)) return /-v$/.test(k) ? String(CADRE.v) : null; return lireCle.apply(this, arguments); };
   SP.setItem = function (k) { if (this === localStorage && cle.test(k)) return; return ecrireCle.apply(this, arguments); };
   // comme avant dans les thèmes : regarder une carte ne compte pas comme une lecture de la sourate
@@ -54,8 +54,8 @@
     if (!t) return;
     if (t.classList.contains("maison")) { if (etat().fermer) { e.preventDefault(); e.stopImmediatePropagation(); hote.cadreFermer(); } return; }
     if (t.id === "go") { e.preventDefault(); e.stopImmediatePropagation(); return; }
-    var vn = document.getElementById("vn"), p = vn && vn.textContent.match(/partie (\d+)\/(\d+)/);
-    var k = p ? +p[1] : 1, n = p ? +p[2] : 1, suivant = t.id === "next";
+    var p = vnPartie();
+    var k = p[0], n = p[1], suivant = t.id === "next";
     // Une formule de tesbih est une carte entière, même si son verset support est fragmenté.
     if (!entiere && (suivant ? k < n : k > 1)) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -70,7 +70,7 @@
     var reste = !!(T && T.liste[i] && T.compte(i) < T.objectif(i));
     if (nx && finVerset) {
       var fin = !!(e.dernier && e.fermer && !reste);
-      var txt = entiere && document.documentElement.dataset.langue === "ar" ? (fin ? "إنهاء" : "التالي ›") : (fin ? "Terminer" : "Suivant ›");
+      var txt = document.documentElement.dataset.langue === "ar" ? (fin ? "إنهاء" : "التالي ›") : (fin ? "Terminer" : "Suivant ›");
       if (nx.classList.contains("fin") !== fin) nx.classList.toggle("fin", fin);
       if (nx.textContent !== txt) nx.textContent = txt;
       var off = !!(e.dernier && !e.fermer && !reste); if (nx.disabled !== off) nx.disabled = off;
@@ -79,7 +79,7 @@
     else if (pv && pv.disabled && !e.premier) pv.disabled = false;
     var go = document.getElementById("go"); if (go && e.pos && go.textContent !== e.pos) go.textContent = e.pos;
   }
-  function vnPartie() { var vn = document.getElementById("vn"), p = vn && vn.textContent.match(/partie (\d+)\/(\d+)/); return p ? [+p[1], +p[2]] : [1, 1]; }
+  function vnPartie() { var vn = document.getElementById("vn"), p = vn && vn.textContent.match(/(?:partie|الجزء)\s+(\d+)\/(\d+)/); return p ? [+p[1], +p[2]] : [1, 1]; }
   self.CADRE.bornes = bornes;
   document.addEventListener("DOMContentLoaded", function () {
     ["next", "prev", "go"].forEach(function (id) { var b = document.getElementById(id); if (b) new MutationObserver(bornes).observe(b, { attributes: true, childList: true, attributeFilter: ["class", "disabled"] }); });
