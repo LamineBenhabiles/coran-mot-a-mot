@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 40</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/078-an-naba.js"></script>
 <script>
 {
 const RM={"أتي": "venir, donner", "أخذ": "prendre", "أذن": "permission ; oreille", "أرض": "terre", "أوب": "retour", "أيي": "signe", "برد": "froid, fraîcheur", "بني": "construire", "بوب": "porte", "بين": "entre", "ترب": "poussière", "ثجج": "couler à flots", "جبل": "montagne", "جزي": "récompense", "جعل": "faire, placer", "جنن": "couvrir, jardin", "حبب": "aimer", "حدق": "entourer", "حسب": "compter, penser", "حصي": "compter", "حقب": "longue période", "حقق": "vérité, être dû", "حمم": "chaleur intense", "خرج": "sortir", "خطب": "parole adressée", "خلف": "derrière, succéder", "خلق": "créer", "دهق": "remplir", "ذوق": "goûter", "ربب": "Seigneur, élever", "رجو": "espérer", "رحم": "miséricorde", "رصد": "guetter", "روح": "esprit, souffle", "زوج": "couple", "زيد": "augmenter", "سأل": "demander", "سبت": "couper, repos", "سبع": "sept", "سرب": "s'écouler, mirage", "سرج": "lampe", "سمع": "entendre", "سمو": "être haut, ciel", "سير": "marcher", "شدد": "force", "شرب": "boire", "شيأ": "chose, vouloir", "صفف": "rang", "صوب": "juste, atteindre", "صور": "forme", "طغي": "dépasser les limites", "عذب": "châtiment", "عصر": "époque, presser", "عطو": "donner", "عظم": "os ; grandeur", "علم": "savoir", "عنب": "raisin", "عيش": "vivre", "غسق": "obscurité", "فتح": "ouvrir", "فصل": "séparer", "فوج": "foule", "فوز": "réussite", "فوق": "au-dessus", "قدم": "avancer", "قرب": "être proche", "قول": "dire", "قوم": "se lever ; peuple", "كأس": "coupe", "كتب": "écrire", "كذب": "mentir, démentir", "كعب": "saillie, cheville", "كفر": "couvrir, nier", "كلل": "tout, chaque", "كلم": "parole", "كون": "être, devenir, lieu", "لبث": "demeurer", "لبس": "vêtir, confondre", "لغو": "parole vaine", "لفف": "envelopper", "ليل": "nuit", "مرأ": "homme, femme", "ملك": "posséder, régner", "مهد": "berceau, aplanir", "موه": "eau", "نبأ": "nouvelle importante", "نبت": "pousser", "نذر": "avertir", "نزل": "descendre", "نظر": "regarder", "نفخ": "souffler", "نهر": "rivière", "نوم": "sommeil", "وتد": "pieu", "وفق": "correspondre", "وقت": "temps fixé", "وقي": "se protéger", "وهج": "ardeur", "يدي": "main", "يوم": "jour"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s78-v");if(s>=1&&s<=40)cur=s-1;JSON.parse(localStorage.getItem("s78-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 14</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/061-as-saff.js"></script>
 <script>
 {
 const RM={"أتي": "venir, donner", "أخر": "dernier, après", "أذي": "nuire", "أرض": "terre", "ألم": "douleur", "أمن": "sécurité, foi", "أيد": "force, appuyer", "بشر": "peau ; homme ; bonne nouvelle", "بعد": "être loin", "بني": "construire", "بين": "entre", "تجر": "commerce", "تحت": "dessous", "تمم": "compléter", "جري": "couler", "جنن": "couvrir, jardin", "جهد": "effort", "جيأ": "venir", "حبب": "aimer", "حقق": "vérité, être dû", "حكم": "juger, sagesse", "حور": "revenir", "خير": "bien", "دخل": "entrer", "دعو": "appeler, prier", "دلل": "indiquer", "دين": "religion, rétribution", "ذنب": "péché", "رسل": "envoyer", "رصص": "serrer, souder", "رود": "douceur", "زيغ": "dévier", "سبح": "glorifier", "سبل": "chemin", "سحر": "magie, aube", "سكن": "repos, immobilité", "سلم": "paix", "سمو": "être haut, ciel", "شرك": "associer", "صبح": "matin", "صدق": "vérité, sincérité", "صفف": "rang", "طفأ": "éteindre", "طوف": "tourner autour", "طيب": "bon, pur", "ظلم": "injustice", "ظهر": "dos, apparaître", "عدن": "demeurer", "عدو": "courir", "عذب": "châtiment", "عزز": "force, honneur", "عظم": "os ; grandeur", "علم": "savoir", "غفر": "couvrir, pardonner", "فتح": "ouvrir", "فري": "inventer", "فسق": "sortir (de l'obéissance)", "فعل": "faire", "فوز": "réussite", "فوه": "bouche", "قتل": "tuer", "قرب": "être proche", "قلب": "retourner, cœur", "قول": "dire", "قوم": "se lever ; peuple", "كبر": "grandeur, âge", "كذب": "mentir, démentir", "كره": "détester", "كفر": "couvrir, nier", "كلل": "tout, chaque", "كون": "être, devenir, lieu", "مقت": "haine", "مول": "richesse", "نجو": "sauver ; confidence", "نصر": "secours", "نفس": "âme", "نهر": "rivière", "نور": "lumière ; feu", "هدي": "guider", "ورى": "cacher, Torah", "يدي": "main"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s61-v");if(s>=1&&s<=14)cur=s-1;JSON.parse(localStorage.getItem("s61-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

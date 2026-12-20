@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 11</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/062-al-jumua.js"></script>
 <script>
 {
 const RM={"أبد": "éternité", "أتي": "venir, donner", "أخر": "dernier, après", "أرض": "terre", "أمم": "mère, origine", "أمن": "sécurité, foi", "أيي": "signe", "بعث": "envoyer, ressusciter", "بغي": "chercher ; dépasser les limites", "بيع": "vendre", "بين": "entre", "تجر": "commerce", "ترك": "laisser", "تلو": "suivre, réciter", "جمع": "rassembler", "حكم": "juger, sagesse", "حمر": "âne, rouge", "حمل": "porter", "خير": "bien", "دون": "en deçà, à part", "ذكر": "se souvenir, rappeler", "رأي": "voir", "ردد": "retourner", "رزق": "pourvoir", "رسل": "envoyer", "زعم": "prétendre, garantir", "زكو": "pureté, croissance", "سبح": "glorifier", "سعي": "effort", "سفر": "découvrir, écrire, voyager", "سمو": "être haut, ciel", "شهد": "témoigner", "شيأ": "chose, vouloir", "صدق": "vérité, sincérité", "صلو": "prière, lien", "ضلل": "s'égarer", "ظلم": "injustice", "عزز": "force, honneur", "عظم": "os ; grandeur", "علم": "savoir", "عمل": "agir", "غيب": "invisible", "فرر": "fuir", "فضض": "argent (métal)", "فضل": "surplus, faveur", "فلح": "réussir", "قبل": "avant, face", "قدس": "pureté, sainteté", "قدم": "avancer", "قضي": "décider, accomplir", "قول": "dire", "قوم": "se lever ; peuple", "كتب": "écrire", "كثر": "beaucoup", "كذب": "mentir, démentir", "كون": "être, devenir, lieu", "لحق": "rejoindre", "لقي": "rencontrer, jeter, recevoir", "لهو": "distraction", "مثل": "ressembler", "ملك": "posséder, régner", "مني": "semence, souhait", "موت": "mourir", "نبأ": "nouvelle importante", "ندو": "assemblée ; appel", "نشر": "déployer", "نوس": "gens", "هدي": "guider", "هود": "revenir, Juifs", "وذر": "laisser", "ورى": "cacher, Torah", "ولي": "proximité, allié", "يدي": "main", "يوم": "jour"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s62-v");if(s>=1&&s<=11)cur=s-1;JSON.parse(localStorage.getItem("s62-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

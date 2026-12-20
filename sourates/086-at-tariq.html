@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 17</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/086-at-tariq.js"></script>
 <script>
 {
 const RM={"أرض": "terre", "أنس": "être familier, humain", "بلو": "éprouver", "بين": "entre", "ترب": "poussière", "ثقب": "percer", "حفظ": "garder", "خرج": "sortir", "خلق": "créer", "دري": "savoir", "دفق": "jaillir", "رجع": "revenir", "رود": "douceur", "سرر": "lit ; secret ; joie", "سمو": "être haut, ciel", "صدع": "fendre", "صلب": "dos, dur", "طرق": "frapper, chemin", "فصل": "séparer", "قدر": "mesure, pouvoir", "قول": "dire", "قوي": "force", "كفر": "couvrir, nier", "كلل": "tout, chaque", "كيد": "ruse", "مهل": "délai", "موه": "eau", "نجم": "étoile", "نصر": "secours", "نظر": "regarder", "نفس": "âme", "هزل": "plaisanter", "يوم": "jour"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s86-v");if(s>=1&&s<=17)cur=s-1;JSON.parse(localStorage.getItem("s86-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));

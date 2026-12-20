@@ -57,13 +57,12 @@
 <nav class="bar"><button class="pn" id="prev">‹ Précédent</button><button class="go" id="go">1 / 40</button><button class="pn" id="next">Suivant ›</button></nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
+<script src="../assets/lecteur-utilitaires.js"></script>
 <script src="../donnees/075-al-qiyama.js"></script>
 <script>
 {
 const RM={"أخر": "dernier, après", "أمم": "mère, origine", "أنث": "féminin", "أنس": "être familier, humain", "أهل": "famille, gens", "برق": "briller", "بسر": "visage renfrogné", "بصر": "voir", "بلغ": "atteindre", "بنن": "bout des doigts", "بين": "entre", "تبع": "suivre", "ترق": "clavicule", "ترك": "laisser", "جعل": "faire, placer", "جمع": "rassembler", "حبب": "aimer", "حرك": "bouger", "حسب": "compter, penser", "حيي": "vivre", "خسف": "éclipse, engloutir", "خلق": "créer", "ذكر": "se souvenir, rappeler", "ذهب": "aller", "ربب": "Seigneur, élever", "رقي": "monter, guérir par la récitation", "رود": "douceur", "زوج": "couple", "سأل": "demander", "سدي": "laisser à l'abandon", "سوق": "conduire", "سوي": "égal, bien formé", "شمس": "soleil", "صدق": "vérité, sincérité", "صلو": "prière, lien", "ظنن": "penser", "عجل": "se hâter", "عذر": "excuse", "عظم": "os ; grandeur", "علق": "s'accrocher", "فجر": "aube ; fendre", "فرر": "fuir", "فرق": "séparer, groupe", "فعل": "faire", "فقر": "vertèbre, pauvreté", "قدر": "mesure, pouvoir", "قدم": "avancer", "قرأ": "lire, réciter", "قرر": "stabilité, fraîcheur", "قسم": "jurer ; partager", "قمر": "lune", "قول": "dire", "قوم": "se lever ; peuple", "كذب": "mentir, démentir", "كون": "être, devenir, lieu", "لسن": "langue", "لفف": "envelopper", "لقي": "rencontrer, jeter, recevoir", "لوم": "blâme", "مطو": "s'étirer, se pavaner", "مني": "semence, souhait", "موت": "mourir", "نبأ": "nouvelle importante", "نضر": "éclat", "نطف": "goutte", "نظر": "regarder", "نفس": "âme", "وجه": "visage", "وذر": "laisser", "وزر": "fardeau", "ولي": "proximité, allié", "يوم": "jour"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s75-v");if(s>=1&&s<=40)cur=s-1;JSON.parse(localStorage.getItem("s75-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));
