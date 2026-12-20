@@ -58,5 +58,16 @@ class ConsolidationTests(unittest.TestCase):
                 self.assertEqual(source.count('href="../assets/lecteur-base.css"'), 1)
                 self.assertLess(source.index('href="../assets/lecteur-base.css"'), source.index("<style>"))
 
+    def test_all_reader_shared_assets(self):
+        pages = [p for p in (ROOT / "sourates").glob("*.html") if re.match(r"\d{3}-", p.name)]
+        self.assertEqual(len(pages), 114)
+        cache = (ROOT / "sw.js").read_text(encoding="utf-8")
+        for asset in ("lecteur-base.css", "lecteur-hors-ligne.js"):
+            self.assertTrue((ROOT / "assets" / asset).is_file())
+            self.assertIn('"assets/' + asset + '"', cache)
+            for page in pages:
+                with self.subTest(page=page.name, asset=asset):
+                    self.assertEqual(page.read_text(encoding="utf-8").count('"../assets/' + asset + '"'), 1)
+
 if __name__ == "__main__":
     unittest.main()
