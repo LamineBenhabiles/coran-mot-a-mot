@@ -17,3 +17,5 @@ jobs:
         run: node tests/navigation-pilote.cjs
       - name: Intégrité réversible des 114 lecteurs
         run: python tests/navigation-globale-integrite.py
+      - name: Intégrité du moteur pilote
+        run: python tests/moteur-pilote-integrite.py

@@ -19,10 +19,14 @@ jobs:
           import pathlib, subprocess, sys
           sys.path.insert(0, "scripts")
           from mutualiser_navigation_pilote import PILOTES, modifier
+          from mutualiser_moteur_pilote import modifier as inverser_moteur, LINK as LIEN_MOTEUR
           for name in ['001-al-fatiha','002-al-baqara','074-al-muddaththir']:
               p = 'sourates/'+name+'.html'
               data = pathlib.Path('donnees/'+name+'.js').read_bytes()
               new = pathlib.Path(p).read_bytes()
+              if LIEN_MOTEUR.encode() in new:
+                  n,count = PILOTES[name]
+                  new = inverser_moteur(new.decode("utf-8"),n,count,True).encode("utf-8")
               if b'assets/lecteur-navigation.js' in new:
                   n,count = PILOTES[name]
                   new = modifier(new.decode('utf-8'),n,count,True).encode('utf-8')

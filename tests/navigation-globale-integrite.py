@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from mutualiser_navigation_globale import catalogue, modifier, PILOTES, LINK
+from mutualiser_moteur_pilote import modifier as inverser_moteur, LINK as LIEN_MOTEUR
 
 BASE = "296a7ddae3c1a8a2be1d13888f45871ded5505e3"
 for page, n, count in catalogue():
@@ -14,7 +15,8 @@ for page, n, count in catalogue():
     original = subprocess.check_output(["git", "show", BASE + ":" + rel], cwd=ROOT)
     source = page.read_bytes().decode("utf-8")
     assert source.count(LINK) == 1, page
-    restored = source if page.stem in PILOTES else modifier(source, n, count, inverse=True)
+    avant_moteur = inverser_moteur(source,n,count,inverse=True) if LIEN_MOTEUR in source else source
+    restored = avant_moteur if page.stem in PILOTES else modifier(avant_moteur, n, count, inverse=True)
     assert restored.encode("utf-8") == original, page
     # Vérifier chaque script local réellement présent, pas seulement le composant.
     for code in re.findall(r"<script>(.*?)</script>", source, flags=re.S):
@@ -24,4 +26,4 @@ subprocess.run(["git", "diff", "--exit-code", BASE, "--", "donnees/", "assets/tr
                 "assets/lecteur-navigation.js", "assets/lecture.js", "assets/extras.js",
                 "assets/lecteur-base.css", "fatiha.html", "sourates.js"],
                check=True, cwd=ROOT)
-print("114/114 lecteurs : 111 inversions exactes, 3 pilotes inchangés, syntaxe valide ; données, transitions, styles et moteur commun identiques.")
+print("114/114 lecteurs : inversion exacte des migrations de navigation et de moteur, syntaxe valide ; données, transitions et styles identiques.")

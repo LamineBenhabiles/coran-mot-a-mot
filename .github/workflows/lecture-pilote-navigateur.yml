@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: |
@@ -83,3 +85,9 @@ jobs:
           PY
           python tests/navigation-pilote-browser.py
           python tests/navigation-globale-browser.py
+      - name: Comparer le rendu des moteurs avant et après
+        run: |
+          git worktree add --detach /tmp/coran-moteur-reference 284d51e34c7bf14ee3a98671985bda0261bd1b7e
+          python -m http.server 8767 > /tmp/coran-moteur-http.log 2>&1 &
+          python -m http.server 8766 --directory /tmp/coran-moteur-reference > /tmp/coran-moteur-ref.log 2>&1 &
+          python tests/moteur-pilote-browser.py
