@@ -80,7 +80,10 @@
   const r=await fetch(SOURATES.find(a=>a.n===s).page);
   if(!r.ok)throw Error();
   // Ne lire que les données JSON de la sourate sans exécuter son lecteur.
-  const json=(await r.text()).match(/\bconst\s+D\s*=\s*(\[[^\n]*\])\s*;/);
+  let source=await r.text();
+  const external=source.match(/<script src="\.\.\/(donnees\/\d{3}-[a-z0-9-]+\.js)"><\/script>/);
+  if(external){const response=await fetch(external[1]);if(!response.ok)throw Error();source=await response.text()}
+  const json=source.match(/\bconst\s+D\s*=\s*(\[[^\n]*\])\s*;/);
   if(!json)throw Error();
   const donnees=JSON.parse(json[1]);
   if(cache.size>=3)cache.delete(cache.keys().next().value);
