@@ -20,7 +20,7 @@ Dernière mise à jour : 20 décembre 2026.
 | Simplification ergonomique | En-têtes et langue commune validés ; gestes spécialisés à auditer | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139) |
 | Sources et licences | À vérifier | — |
 | Essais sur appareils réels | 3 pilotes confirmés par le propriétaire ; autres à vérifier | — |
-| Déploiement public | Moteur global v11 publié ; cinq pages, moteur et service worker vérifiés à l’octet | [Déploiement 904](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50683474394) |
+| Déploiement public | v12 publiée ; styles, langue des trois pages, cache et charte vérifiés à l’octet | [Déploiement 907](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50684792215) |
 
 ## Prochaine intervention
 
@@ -28,7 +28,7 @@ L’audit des 114 lecteurs confirme les fonctions de navigation similaires, avec
 
 ## Harmonisation ergonomique — premier lot
 
-Correction de la réserve logique des titres (RTL / LTR), suppression d’une ancienne règle CSS concurrente et activation de la préférence linguistique commune pour Activité, Personnages et Noms d’Allah. Aucun changement des données, textes, traductions ni clés personnelles. PR 139 : cinq workflows réussis sur 0cdeba7, dont 300 contrôles géométriques d’en-têtes sur dix destinations, six thèmes, trois langues et cinq fenêtres, comparaison des 6 236 versets et navigation hors ligne. Fusion 3e06036 ; publication v12 à vérifier. Contrôle réel Safari iOS encore requis. Prochaine étape : audit des composants de cartes, gestes et retours spécialisés.
+Correction de la réserve logique des titres (RTL / LTR), suppression d’une ancienne règle CSS concurrente et activation de la préférence linguistique commune pour Activité, Personnages et Noms d’Allah. Aucun changement des données, textes, traductions ni clés personnelles. PR 139 : cinq workflows réussis sur 0cdeba7, dont 300 contrôles géométriques d’en-têtes sur dix destinations, six thèmes, trois langues et cinq fenêtres, comparaison des 6 236 versets et navigation hors ligne. Fusion 3e06036 ; déploiement [907](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50684792215) réussi. Vérification HTTPS à l’octet du design system, de lecture.js, du service worker v12, des trois pages et de la charte. Contrôle réel Safari iOS encore requis. Prochaine étape : audit des composants de cartes, gestes et retours spécialisés.
 
 ## Suivi
 
