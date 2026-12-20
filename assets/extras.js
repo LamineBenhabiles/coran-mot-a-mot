@@ -1933,6 +1933,31 @@
   document.addEventListener("DOMContentLoaded",()=>{
     const sh=document.getElementById("sheet"),sx=document.getElementById("sx");
     if(!sh||!sx)return;
+    // Saba comporte un bouton d’explication supplémentaire : le sortir de la
+    // face retournable et lui réserver son propre emplacement dans la rangée.
+    const info=document.getElementById("infoVerset"),carte=document.getElementById("page");
+    if(info&&carte){
+      carte.append(info);
+      const style=document.createElement("style");
+      const r="#page:has(> #infoVerset:not([hidden]))";
+      style.textContent=`
+        ${r}{--saba-n:6;--saba-pas:calc((100% - 16px) / var(--saba-n))}
+        ${r}:has(#lampe:not([hidden])),${r}:has(#atlas-verset:not([hidden])){--saba-n:7}
+        ${r}:has(#lampe:not([hidden])):has(#atlas-verset:not([hidden])){--saba-n:8}
+        ${r} :is(#retourner-verset,#repeter-sourate,#infoVerset,#lampe,#atlas-verset,#auto-lecture,#son,#partage,#coeur){
+          width:min(42px,calc(var(--saba-pas) - 4px))!important;height:auto!important;aspect-ratio:1;bottom:12px!important
+        }
+        ${r} :is(#retourner-verset,#repeter-sourate){left:8px!important}
+        ${r} #infoVerset{left:calc(8px + var(--saba-pas))!important;right:auto!important}
+        ${r} #atlas-verset,${r} #lampe{left:calc(8px + 2 * var(--saba-pas))!important}
+        ${r}:has(#atlas-verset:not([hidden])) #lampe{left:calc(8px + 3 * var(--saba-pas))!important}
+        ${r} #coeur{right:8px!important}
+        ${r} #partage{right:calc(8px + var(--saba-pas))!important}
+        ${r} #son{right:calc(8px + 2 * var(--saba-pas))!important}
+        ${r} #auto-lecture{right:calc(8px + 3 * var(--saba-pas))!important}
+      `;
+      document.head.append(style);
+    }
     let ouvert=false,retour=null;
     const estOuvert=()=>sh.classList.contains("open");
     const mot=()=>!!sh.querySelector(".mov button[data-m]");
@@ -1985,7 +2010,7 @@
         if(!c.length)return;
         const premier=c[0],dernier=c[c.length-1],a=document.activeElement;
         if(!sh.contains(a)||(e.shiftKey?a===premier:a===dernier)){
-          e.preventDefault();(e.shiftKey?dernier:premier).focus({preventScroll:true});
+          e.preventDefault();(e.shiftKey?dernier:premier).focus();
         }
       }
     },true);

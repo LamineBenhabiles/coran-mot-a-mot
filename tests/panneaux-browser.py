@@ -97,7 +97,27 @@ with sync_playwright() as p:
     print("Atlas : retour et suivi OK", flush=True)
 
     charger(page, "034-saba")
-    v = page.evaluate("Number(Object.keys(CoranLecteurConfig.EXPLICATIONS)[0])")
+    versets = page.evaluate("Object.keys(CoranLecteurConfig.EXPLICATIONS).map(Number)")
+    for largeur in (320, 390, 430, 768):
+        page.set_viewport_size({"width":largeur,"height":844})
+        for v in versets:
+            page.evaluate("v=>go(v-1)", v)
+            page.locator("#infoVerset").scroll_into_view_if_needed()
+            page.wait_for_function("""() => {
+              const b=document.getElementById('infoVerset'),r=b.getBoundingClientRect();
+              return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+            }""")
+            collisions = page.evaluate("""() => {
+              const boutons=[...document.querySelectorAll('#page :is(#infoVerset,#retourner-verset,#repeter-sourate,#lampe,#atlas-verset,#auto-lecture,#son,#partage,#coeur)')]
+              .filter(b=>b.checkVisibility()).map(b=>[b.id,b.getBoundingClientRect()]);
+              return boutons.flatMap(([id,r],i)=>boutons.slice(i+1).filter(([_,q])=>
+                Math.min(r.right,q.right)-Math.max(r.left,q.left)>1&&Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)>1
+              ).map(([nom])=>[id,nom]));
+            }""")
+            assert not collisions, (largeur,v,collisions)
+    print("Saba :",len(versets)*4,"contrôles géométriques sans collision",flush=True)
+    page.set_viewport_size({"width":390,"height":844})
+    v=versets[0]
     page.evaluate("v=>go(v-1)",v)
     initial, stock = position(page), page.evaluate(STOCK)
     page.locator("#infoVerset").click()
