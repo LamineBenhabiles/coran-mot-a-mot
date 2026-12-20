@@ -57,7 +57,7 @@ html[data-langue=ar] body>.raccourcis-accueil{direction:rtl}
 html[data-ui-page] body>.raccourcis-accueil{max-width:var(--ui-width);padding-block-start:4px;border-top:var(--ui-divider)}
 html[data-ui-page] body>.raccourcis-accueil>:is(a,button){height:54px;border-radius:var(--ui-control-radius)}
 html[data-ui-page] body>.raccourcis-accueil>a[aria-current=page]{background:var(--ui-selected);color:var(--red);box-shadow:none}
-html[data-ui-page] body>.raccourcis-accueil .lib{font-size:clamp(10px,2.7vw,12px);letter-spacing:0}
+html[data-ui-page] body>.raccourcis-accueil .lib{font-size:13px;letter-spacing:0}
 html[data-ui-page] body>.raccourcis-accueil>a{position:relative}
 /* Catalogues : une surface par groupe, une ligne par destination. */
 html[data-ui-shell=page] main.univers .univers-grid{
@@ -343,31 +343,31 @@ html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .
 html:root[data-ui-page=index]:not([data-langue=ar]) body .method-label>small>.arx{display:none!important}
 
 /* Phrase d'accroche plus douce. */
-html:root[data-ui-page=index] body .home-method>p{font-size:12.5px;line-height:1.45;opacity:var(--ui-accroche,1);margin-bottom:10px}
+html:root[data-ui-page=index] body .home-method>p{font-size:13px;line-height:1.45;opacity:var(--ui-accroche,1);margin-bottom:10px}
 html:root[data-ui-page=index] body .home-method>p .arx{font-size:14px}
 
 /* 4. En-tête : réglages et chapelet sur une même ligne en haut à droite. */
 html:root[data-ui-page=index] body>#reglages.reglages-haut,
 html:root[data-ui-page=index] body>#tesbih-haut{
- top:calc(env(safe-area-inset-top,0px) + 10px);width:40px;height:40px;
+ top:calc(env(safe-area-inset-top,0px) + 10px);width:44px;height:44px;
  display:grid;place-items:center;border-radius:12px;color:var(--mut)
 }
 html:root[data-ui-page=index]:not([data-langue=ar]) body>#reglages.reglages-haut{
  right:max(calc(16px + env(safe-area-inset-right,0px)),calc((100% - var(--ui-width))/2 + 16px));left:auto
 }
 html:root[data-ui-page=index]:not([data-langue=ar]) body>#tesbih-haut{
- right:max(calc(60px + env(safe-area-inset-right,0px)),calc((100% - var(--ui-width))/2 + 60px));left:auto
+ right:max(calc(64px + env(safe-area-inset-right,0px)),calc((100% - var(--ui-width))/2 + 64px));left:auto
 }
 html:root[data-ui-page=index][data-langue=ar] body>#reglages.reglages-haut{
  left:max(calc(16px + env(safe-area-inset-left,0px)),calc((100% - var(--ui-width))/2 + 16px));right:auto
 }
 html:root[data-ui-page=index][data-langue=ar] body>#tesbih-haut{
- left:max(calc(60px + env(safe-area-inset-left,0px)),calc((100% - var(--ui-width))/2 + 60px));right:auto
+ left:max(calc(64px + env(safe-area-inset-left,0px)),calc((100% - var(--ui-width))/2 + 64px));right:auto
 }
 /* Le titre s'aligne sur le bord des cartes et laisse la place aux deux icônes. */
-html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:0 96px}
-html:root[data-ui-page=index][data-langue=ar] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:96px 0}
-@media(min-width:620px){html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:96px}}
+html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:0 104px}
+html:root[data-ui-page=index][data-langue=ar] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:104px 0}
+@media(min-width:620px){html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:104px}}
 @media(prefers-reduced-transparency:reduce){html:root[data-ui-page] body>.raccourcis-accueil{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(max-width:360px){
  html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}
@@ -437,7 +437,7 @@ html:root[data-ui-shell=page][data-langue=ar] body>#reglages.reglages-haut{
  top:calc(env(safe-area-inset-top,0px) + 10px);
  left:max(calc(16px + env(safe-area-inset-left,0px)),calc((100% - var(--ui-width))/2 + 16px));right:auto
 }
-html:root[data-ui-shell=page] body>#reglages.reglages-haut{width:40px;height:40px;border-radius:12px}
+html:root[data-ui-shell=page] body>#reglages.reglages-haut{width:44px;height:44px;border-radius:12px}
 /* Groupes de l'onglet Thèmes : même disposition (français à gauche, arabe à droite). */
 html:root[data-ui-page=themes]:not([data-langue=ar]):not([data-langue=fr]) body main .part>summary{
  display:grid!important;grid-template-columns:minmax(0,1fr) fit-content(45%) auto;column-gap:12px;row-gap:2px;align-items:center
