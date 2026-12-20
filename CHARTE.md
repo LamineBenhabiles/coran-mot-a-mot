@@ -376,3 +376,6 @@ Version 4 : sélection d’une seule famille à la fois, famille 1 par défaut �
 ### Al-Fâtiha — quatrième ordre de lecture : rôles (20 décembre 2026)
 - Le filtre propose une quatrième option bilingue « Pilier → Développement → Charnière » (clé `roles` dans `fatiha-ordre-v1`). Les trois parcours pédagogiques existants restent disponibles, sans modification ; le parcours textuel demeure la valeur par défaut.
 - Trier les 113 sourates selon les rôles existants, au sein de chaque famille et de chaque subdivision des versets 5, 6 et 7. À rôle égal, conserver l’ordre textuel du verset ; l’étape textuelle bilingue reste visible dans l’aperçu de chaque sourate. Le choix de tri ne modifie ni la partition, ni les rôles, ni les connexions, ni les données de lecture. L’information du filtre explique cet ordre. Le classement par rôle est une proposition pédagogique, non un ordre canonique.
+
+### Al-Fâtiha — logiques visibles dans le filtre
+- Le panneau de tri affiche pour chacun des quatre ordres son intitulé et un sous-titre bilingue concis décrivant sa logique, adapté à la famille. L’expérience vécue est une progression pédagogique, pas une chronologie établie de révélation des sourates. Le bouton d’information conserve l’explication détaillée ; aucun changement des ordres, de la partition ou des données personnelles.
