@@ -1929,7 +1929,8 @@
   }, true);
   // BEGIN PANNEAUX CONTEXTUELS COMMUNS
   // Un tiroir fermé ne doit être ni focalisable ni annoncé comme une fenêtre active.
-  // Le contenu reste consultable ; seuls la croix, le fond extérieur et Échap ferment.
+  // Toucher le contenu ferme la fiche, comme avant (choix de Lamine, 2026-12-20),
+  // sauf sur un lien, un bouton ou un champ ; la croix, le fond extérieur et Échap ferment aussi.
   document.addEventListener("DOMContentLoaded",()=>{
     const sh=document.getElementById("sheet"),sx=document.getElementById("sx");
     if(!sh||!sx)return;
@@ -2014,6 +2015,11 @@
         }
       }
     },true);
+    sh.addEventListener("click",e=>{
+      if(!estOuvert()||e.target.closest("a,button,summary,input,select,textarea,label,.echos-coraniques,.contrastes-coraniques,#atlas-tiroir"))return;
+      if(getSelection&&String(getSelection()).trim())return;
+      actualiserMot();sx.click();
+    });
   });
   // END PANNEAUX CONTEXTUELS COMMUNS
 
