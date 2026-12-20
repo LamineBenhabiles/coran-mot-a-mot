@@ -17,10 +17,10 @@ Dernière mise à jour : 20 décembre 2026.
 | Utilitaires JavaScript communs | 114/114 | PR 134 |
 | Navigation commune | 114/114 validés et fusionnés | [PR 135](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/135), [PR 136](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/136) |
 | Moteur de lecture unique | 114/114 validés et fusionnés | [PR 137](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/137), [PR 138](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/138) |
-| Simplification ergonomique | En-têtes, langue, gestes, retours, protection du suivi et tiroirs contextuels validés | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139), [PR 140](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/140), [PR 141](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/141), [PR 143](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/143) |
+| Simplification ergonomique | En-têtes, langue, gestes, retours, protection du suivi et tiroirs contextuels, liens directs validés | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139), [PR 140](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/140), [PR 141](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/141), [PR 142](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/142), [PR 143](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/143) |
 | Sources et licences | À vérifier | — |
 | Essais sur appareils réels | 3 pilotes confirmés par le propriétaire ; autres à vérifier | — |
-| Déploiement public | v16 publiée (liens directs, retours) ; vérifiée à l’octet | [PR 142](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/142) |
+| Déploiement public | v16 publiée (liens directs, retours) ; vérifiée à l’octet | [PR 143](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/143) |
 
 ## Prochaine intervention
 
