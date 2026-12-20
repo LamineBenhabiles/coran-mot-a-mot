@@ -34,6 +34,10 @@ Correction de la réserve logique des titres (RTL / LTR), suppression d’une an
 
 Boutons Précédent/Suivant pour les cartes de niveau Mots, distincts de l’évaluation ; aucune animation aux bornes dans les révisions, familles de sens et parcours. Le contenu, les routes et les clés personnelles sont conservés. PR 140 : les six workflows ont réussi sur 1b3432d, dont les 300 contrôles d’en-têtes, la parité des 6 236 versets, la navigation hors ligne des 114 lecteurs, et huit scénarios Chromium (TouchEvent synthétiques) : Mots, Familles, Parcours dans les deux sens ; Tesbih vertical à une formule et horizontal à deux formules, comptes exacts et fin explicite. Fusion 9184f54 ; déploiement [910](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50685901410) réussi. Vérification HTTPS à l’octet de parcours.js, familles-sens.js, vocabulaire.html, sw.js v13 et CHARTE.md. Les gestes réels sur iPhone restent à confirmer, notamment avec une formule longue. Prochaine étape : audit des retours contextuels et des panneaux.
 
+## Harmonisation ergonomique — troisième lot
+
+PR 141 : fermeture et nettoyage uniques du lecteur plein écran, dégel, position de défilement et focus initial restaurés ; callbacks préservés. Le premier test navigateur de Questions a révélé une dépendance manquante (juz.js), susceptible d’écraser le suivi lus ; correction sur Questions et Vie, contrôle du chargement des 24 pages racines. Les sept workflows ont réussi sur 0ce1c746 : six scénarios de fermeture, deux ouvertures avec progression préexistante, gestes, 300 contrôles d’en-têtes, 6 236 versets comparés et navigation hors ligne des 114 lecteurs. Fusion b19604e confirmée. Service worker v14 prêt ; déploiement public à confirmer. Aucun changement des textes, données des sourates, transitions ni clés historiques. Tests Safari iOS encore requis. Prochaine étape : audit des fiches de mots, repères et réglages, et retours contextuels entre pages.
+
 ## Suivi
 
 - [Pull requests](https://github.com/LamineBenhabiles/coran-mot-a-mot/pulls)
