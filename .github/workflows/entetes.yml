@@ -1,0 +1,28 @@
+name: Ergonomie des en-têtes
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/design-system.css'
+      - 'assets/lecture.js'
+      - 'assets/langue.js'
+      - '*.html'
+      - 'tests/entetes-browser.py'
+      - '.github/workflows/entetes.yml'
+permissions:
+  contents: read
+jobs:
+  entetes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [light, dark, soir, kenzy, djohra, kaaba]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 > /tmp/coran-http.log 2>&1 &
+          python tests/entetes-browser.py --theme ${{ matrix.theme }}

@@ -35,17 +35,17 @@ html[data-ui-shell=page] body>main > header > .ui-title{
  letter-spacing:-.025em;margin:0 0 var(--ui-space-4)!important;
  padding-inline:0 52px;text-align:start;overflow-wrap:break-word;
 }
-html[data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-fr{
+html[data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-fr{
  display:block!important;font:inherit!important;color:inherit;margin:0!important;text-align:start!important
 }
-html[data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-ar{
+html[data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-ar{
  display:block!important;font:400 clamp(20px,5.2vw,25px)/1.4 var(--ui-ar)!important;
  color:var(--red);margin:0!important;text-align:start!important;
 }
-html[data-langue=fr][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-ar,
-html[data-langue=ar][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-fr{display:none!important}
-html[data-langue=ar][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title) > .ui-title-ar{font-size:clamp(28px,7vw,34px)!important;margin-top:0!important}
-html[data-langue=ar][data-ui-shell=page] body>main > :is(.ui-title,header .ui-title){direction:rtl}
+html[data-langue=fr][data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-ar,
+html[data-langue=ar][data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-fr{display:none!important}
+html[data-langue=ar][data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title) > .ui-title-ar{font-size:clamp(28px,7vw,34px)!important;margin-top:0!important}
+html[data-langue=ar][data-ui-shell=page] :is(body>main > .ui-title,body>main > header > .ui-title){direction:rtl}
 html[data-ui-shell=page] :is(.retour-univers,a[data-retour-contextuel]):not(.maison){
  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:flex-start;
  min-height:var(--ui-touch);max-width:100%;gap:var(--ui-space-2);color:var(--red);font-size:.875rem;
@@ -364,10 +364,19 @@ html:root[data-ui-page=index][data-langue=ar] body>#reglages.reglages-haut{
 html:root[data-ui-page=index][data-langue=ar] body>#tesbih-haut{
  left:max(calc(64px + env(safe-area-inset-left,0px)),calc((100% - var(--ui-width))/2 + 64px));right:auto
 }
-/* Le titre s'aligne sur le bord des cartes et laisse la place aux deux icônes. */
-html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:0 104px}
-html:root[data-ui-page=index][data-langue=ar] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:104px 0}
-@media(min-width:620px){html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:104px}}
+/* Les commandes de l'en-tête occupent toujours la fin logique de la ligne :
+   à droite en français/bilingue, à gauche en arabe. Le titre suit sa propre
+   direction RTL et réserve la même place à ces commandes, sans inverser
+   à nouveau les marges. */
+html[data-ui-shell=page]{--ui-header-reserve:calc(var(--ui-touch) + var(--ui-space-2));--ui-header-safe:env(safe-area-inset-right,0px)}
+html[data-ui-shell=page][data-langue=ar]{--ui-header-safe:env(safe-area-inset-left,0px)}
+html[data-ui-shell=page][data-ui-page=index] body:has(> #tesbih-haut){--ui-header-reserve:calc(2 * var(--ui-touch) + var(--ui-space-4))}
+html:root[data-ui-shell=page] :is(body > main > h1.ui-title,body > main > header > h1.ui-title){
+ padding-inline:0 calc(var(--ui-header-reserve) + var(--ui-header-safe));
+}
+html:root[data-ui-shell=page] :is(body > main > h1.ui-title,body > main > header > h1.ui-title) > :is(.ui-title-fr,.ui-title-ar){
+ min-width:0;max-width:100%;overflow-wrap:break-word;
+}
 @media(prefers-reduced-transparency:reduce){html:root[data-ui-page] body>.raccourcis-accueil{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(max-width:360px){
  html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}
