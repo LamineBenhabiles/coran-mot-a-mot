@@ -1,6 +1,6 @@
 // Permet au site de marcher sans internet une fois ouvert une première fois.
 // Changer ce numéro à chaque mise à jour du site.
-const VERSION = "fatiha-echos-verset-2026-12-20";
+const VERSION = "consolidation-2026-12-20-v1";
 importScripts("sourates.js?v=" + VERSION);
 const CACHE = "mot-a-mot-" + VERSION;
 const FILES = [
@@ -30,7 +30,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("mot-a-mot-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Pages et listes : on prend d'abord la version en ligne (toujours à jour),
 // et la copie gardée seulement sans internet. Polices et icônes : la copie gardée d'abord.
@@ -47,5 +47,5 @@ self.addEventListener("fetch", e => {
   const garde = () => caches.match(e.request, { ignoreSearch: true });
   e.respondWith(fixe
     ? garde().then(r => r || enLigne())
-    : enLigne().catch(() => garde().then(r => r || caches.match("index.html"))));
+    : enLigne().catch(() => garde().then(r => r || (e.request.mode === "navigate" ? caches.match("index.html") : Response.error()))));
 });
