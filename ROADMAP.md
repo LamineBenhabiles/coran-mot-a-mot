@@ -20,11 +20,11 @@ Dernière mise à jour : 20 décembre 2026.
 | Simplification ergonomique | À poursuivre | — |
 | Sources et licences | À vérifier | — |
 | Essais sur appareils réels | À faire | — |
-| Déploiement public | À confirmer après fusion PR 135 | — |
+| Déploiement public | Confirmé pour PR 135 ; 3 pages et asset commun vérifiés | [Déploiement 895](https://github.com/LamineBenhabiles/coran-mot-a-mot/actions/runs/50679446240) |
 
 ## Prochaine intervention
 
-L’audit des 114 lecteurs confirme les fonctions de navigation similaires, avec deux préfixes de stockage historiques (Maryam et Qâf) et un traitement de fin particulier pour An-Nâs. Les trois pilotes disposent d’un composant de navigation commun et d’un script inverse. Tests unitaires Node, 7 tests statiques Python et reconstruction exacte des trois pages d’origine réussis localement. Chromium local indisponible, mais les trois workflows GitHub Actions ont réussi sur 76ae876 : intégrité exacte, consolidation, navigation des trois pilotes en ligne et hors ligne et chargement hors ligne des 114 sourates. Fusion confirmée le 20 décembre (7d59e65). Déploiement public à confirmer. Prochaine étape : généraliser par lots en conservant les exceptions et en poursuivant les tests. Aucun changement des données, transitions ou styles.
+L’audit des 114 lecteurs confirme les fonctions de navigation similaires, avec deux préfixes de stockage historiques (Maryam et Qâf) et un traitement de fin particulier pour An-Nâs. Les trois pilotes disposent d’un composant de navigation commun et d’un script inverse. Tests unitaires Node, 7 tests statiques Python et reconstruction exacte des trois pages d’origine réussis localement. Chromium local indisponible, mais les trois workflows GitHub Actions ont réussi sur 76ae876 : intégrité exacte, consolidation, navigation des trois pilotes en ligne et hors ligne et chargement hors ligne des 114 sourates. Fusion confirmée le 20 décembre (7d59e65). Déploiement 895 réussi sur 72f0d60 ; les trois pages publiques chargent le composant et son SHA-256 correspond exactement au fichier validé. Essai réel sur mobile encore nécessaire. Prochaine étape : généraliser par lots en conservant les exceptions et en poursuivant les tests. Aucun changement des données, transitions ou styles.
 
 ## Suivi
 
