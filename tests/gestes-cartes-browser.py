@@ -12,6 +12,8 @@ SWIPE = """(el, [dx,dy]) => {
 }"""
 COMPTE_ANIM = """() => {
  window.__navAnimations=0;
+ if(window.__navAnimateInstrumente)return;
+ window.__navAnimateInstrumente=true;
  const original=Element.prototype.animate;
  Element.prototype.animate=function(...args){window.__navAnimations++;return original.apply(this,args)};
 }"""
@@ -61,7 +63,7 @@ with sync_playwright() as p:
         dialogue.wait_for(state="visible");page.evaluate(COMPTE_ANIM);initial=stock(page)
         assert pos(position)==1
         geste(carte,mode,-1);assert pos(position)==1 and animations(page)==0,mode
-        geste(carte,mode,1);assert pos(position)==2 and animations(page)==1,mode
+        geste(carte,mode,1);assert pos(position)==2 and animations(page)==1,(mode,pos(position),animations(page))
         total=int(position.text_content().split('/')[1])
         for _ in range(2,total):page.locator("#fs-next").click()
         assert pos(position)==total
@@ -69,7 +71,7 @@ with sync_playwright() as p:
         assert dialogue.is_visible() and pos(position)==total and animations(page)==a,mode
         assert stock(page)==initial,(mode,"famille : progression modifiée par navigation")
         page.locator("#fs-next").click();dialogue.wait_for(state="hidden")
-        assert bouton.evaluate("e=>document.activeElement===e"),mode
+        page.wait_for_function("document.activeElement===document.querySelector('.fs-prime')")
         print(mode,"Familles : bornes, Terminer explicite, focus et progression OK",flush=True)
 
         # Exercer le composant Parcours réel sur une zone de test isolée, sans faux contenu coranique.
