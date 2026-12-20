@@ -23,5 +23,23 @@ class ConsolidationTests(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertTrue((ROOT / name).is_file())
 
+    def test_theme_text_contrast(self):
+        source = (ROOT / "assets/lecture.js").read_text(encoding="utf-8")
+        def luminance(color):
+            value = color.lstrip("#")
+            if len(value) == 3:
+                value = "".join(c * 2 for c in value)
+            rgb = [int(value[i:i+2], 16) / 255 for i in (0, 2, 4)]
+            rgb = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in rgb]
+            return sum(x * w for x, w in zip(rgb, (.2126, .7152, .0722)))
+        palettes = re.findall(r"--bg:(#[0-9a-fA-F]+);--card:(#[0-9a-fA-F]+);--ink:(#[0-9a-fA-F]+);--mut:(#[0-9a-fA-F]+);--red:(#[0-9a-fA-F]+)", source)
+        self.assertGreaterEqual(len(palettes), 6)
+        for bg, card, ink, muted, accent in palettes:
+            for surface in (bg, card):
+                for foreground in (ink, muted, accent):
+                    with self.subTest(surface=surface, foreground=foreground):
+                        a, b = sorted((luminance(surface), luminance(foreground)))
+                        self.assertGreaterEqual((b + .05) / (a + .05), 4.5)
+
 if __name__ == "__main__":
     unittest.main()
