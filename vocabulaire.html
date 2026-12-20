@@ -451,7 +451,7 @@ document.addEventListener("click",e=>{
  if(e.target.closest("#cfin")){document.getElementById("cartes").hidden=true;document.body.style.overflow="";retourMots();document.querySelectorAll(`details.part[data-k="${QK}"] .mots`).forEach(m=>m.innerHTML=NV[QK].map((x,i)=>ligne(x,QK,i)).join(""));return}
  const o=e.target.closest("#oui,#non");if(o){const x=Q[qi];if(x){marquer(x,o.id==="oui");qi++;montre()}return}
  const b=e.target.closest(".conn");if(b){const d=b.closest("details.mot"),x=NV[d.dataset.k][+d.dataset.i];marquer(x,!C[cle(x)]);return}
- const ex=e.target.closest(".ex");if(ex){const s=+ex.dataset.s;lecture.ouvrir(s,+ex.dataset.v,P[s].page+(s===1?"#lire":""))}
+ const ex=e.target.closest(".ex");if(ex){const s=+ex.dataset.s;lecture.consulter(s,+ex.dataset.v,P[s].page+(s===1?"#lire":""))}
 });
 </script>
 <script src="assets/familles-sens.js"></script>

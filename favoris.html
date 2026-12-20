@@ -355,7 +355,7 @@ document.addEventListener("click",e=>{
   if(fv.classList.contains("jour"))localStorage.setItem("position-favoris-versets",JSON.stringify("jour"));
   aff();return;
  }
- if(e.target.closest("[data-lire]"))lecture.ouvrir(s,v,P[s].page+(s===1?"#lire":""));
+ if(e.target.closest("[data-lire]"))lecture.consulter(s,v,P[s].page+(s===1?"#lire":""));
 });
 </script>
 </body></html>

@@ -3,11 +3,19 @@ from pathlib import Path
 import subprocess
 
 REGLE_ENTETE = b"      body:has(#tesbih-haut) .entete-accueil h1{padding-inline:56px}\n"
+DEBUT_LIENS = b"// BEGIN LIENS DIRECTS V16\n"
+FIN_LIENS = b"// END LIENS DIRECTS V16"
 
 def verifier_lecture(racine: Path, base: str):
     original = subprocess.check_output(["git", "show", base + ":assets/lecture.js"], cwd=racine)
     assert original.count(REGLE_ENTETE) == 1, base
     actuel = (racine / "assets/lecture.js").read_bytes()
+    # Version 16 : bloc autonome et délimité des liens directs, ajouté en fin de fichier.
+    assert actuel.count(DEBUT_LIENS) == actuel.count(FIN_LIENS) == 1
+    a = actuel.index(DEBUT_LIENS)
+    z = actuel.index(FIN_LIENS, a) + len(FIN_LIENS) + 1
+    assert z == len(actuel), "Le bloc des liens directs doit terminer lecture.js"
+    actuel = actuel[:a]
     assert actuel == original.replace(REGLE_ENTETE, b"", 1), "Delta inattendu dans lecture.js"
     subprocess.run(["node", "--check", "assets/lecture.js"], cwd=racine, check=True)
 

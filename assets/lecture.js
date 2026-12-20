@@ -2182,3 +2182,43 @@
     if(actif)d.scrollTop=Math.max(0,actif.offsetTop-tete.offsetHeight-10);
   };
 })();
+// BEGIN LIENS DIRECTS V16
+// Lien direct vers un verset (sourates/<page>.html?v=N) : le verset s'ouvre sans déplacer
+// la position enregistrée de la sourate ni « Reprendre » ; le verset compte comme lu.
+// Dès que le lecteur passe à un autre verset, le paramètre disparaît et le suivi reprend.
+// Les ouvertures par bouton mémorisent aussi la page de départ pour le retour contextuel.
+;(()=>{
+ if(!self.lecture)return;
+ const cle=s=>s===19?"maryam":s===50?"qaf":"s"+s;
+ function nomEcran(){
+  const u=new URL(location.href),f=u.pathname.split("/").pop()||"index.html";
+  if(u.hash&&["personnages.html","prophetes.html"].includes(f)){const h=[...document.querySelectorAll("main h2")].find(x=>x.offsetParent);if(h&&h.textContent.trim())return h.textContent.trim().slice(0,38)}
+  return u.pathname.includes("/sourates/")?"Lecture":self.CoranUI?.routes?.[f]?.[0]||"Accueil";
+ }
+ function noter(cible){try{sessionStorage.setItem("navigation-retour-v2",JSON.stringify({source:location.href,cible,nom:nomEcran(),date:Date.now()}))}catch{}}
+ const ouvrir0=lecture.ouvrir;
+ lecture.ouvrir=function(s,v,page){noter(new URL(page,location.href).href);return ouvrir0.apply(this,arguments)};
+ lecture.consulter=function(s,v,page){const u=new URL(page,location.href);u.searchParams.set("v",v);noter(u.href);location.href=u.href};
+ lecture.consultation=false;
+ const q=new URLSearchParams(location.search),m=location.pathname.match(/\/sourates\/(\d{3})-[^/]*$/);
+ if(!m||self!==top||q.has("cadre"))return;
+ const s=+m[1],v=Number(q.get("v")),n=self.VC?.[s-1];
+ if(!Number.isInteger(v)||v<1||(n&&v>n))return;
+ const kv=cle(s)+"-v",ks=cle(s)+"-seen",SP=Storage.prototype,lire=SP.getItem,ecrire=SP.setItem;
+ let actif=true;lecture.consultation=true;
+ function finir(){
+  actif=false;lecture.consultation=false;
+  try{const u=new URL(location.href),st={...history.state};u.searchParams.delete("v");
+   if(st.retourContextuel?.cible===location.href)st.retourContextuel={...st.retourContextuel,cible:u.href};
+   history.replaceState(st,"",u.href)}catch{}
+ }
+ SP.getItem=function(k){if(actif&&this===localStorage&&k===kv)return String(v);return lire.apply(this,arguments)};
+ SP.setItem=function(k,val){
+  if(actif&&this===localStorage){
+   if(k===kv){if(String(val)===String(v))return;finir()}
+   else if(k===ks||k==="dernier")return;
+  }
+  return ecrire.apply(this,arguments);
+ };
+})();
+// END LIENS DIRECTS V16

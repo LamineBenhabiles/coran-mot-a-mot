@@ -10,7 +10,7 @@
  window.cadreEtat=()=>actif&&actif.etat();
  window.cadreAller=n=>actif&&actif.aller(n);
  window.cadreFermer=()=>actif&&actif.fermer&&actif.fermer();
- window.cadreOuvrir=(s,v)=>lecture.ouvrir(s,v,page(s)+(s===1?"#lire":""));
+ window.cadreOuvrir=(s,v)=>lecture.consulter(s,v,page(s)+(s===1?"#lire":""));
  const css=document.createElement("style");
  css.textContent=".carte-cadre{display:block;width:100%;height:100%;border:0;background:var(--bg)}"+
   "dialog.carte-plein{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:var(--bg)}"+

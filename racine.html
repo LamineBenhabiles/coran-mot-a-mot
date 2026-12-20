@@ -61,7 +61,7 @@ fetch("racines/"+encodeURIComponent(r)+".json").then(x=>{if(!x.ok)throw 0;return
  if(etat?.sections)details.forEach((d,i)=>d.open=etat.sections.includes(i));
  lecture.memoriserPage(()=>({sections:details.flatMap((d,i)=>d.open?[i]:[])}));
  lecture.replacer();
-}).catch(()=>{document.getElementById("c").innerHTML='<p class="idee">Racine introuvable.</p>'});
-document.addEventListener("click",e=>{const b=e.target.closest(".oc");if(b){const s=+b.dataset.s;lecture.ouvrir(s,+b.dataset.v,P[s].page+(s===1?"#lire":""))}});
+}).catch(e=>{document.getElementById("c").innerHTML=e===0?'<p class="idee">Racine introuvable.</p>':'<p class="idee">Cette racine n’est pas encore disponible hors ligne : ouvre-la une fois avec internet pour la garder sur cet appareil. <span class="arx" lang="ar" dir="rtl">هذا الجذر غير متاح دون اتصال بعد.</span></p>'});
+document.addEventListener("click",e=>{const b=e.target.closest(".oc");if(b){const s=+b.dataset.s;lecture.consulter(s,+b.dataset.v,P[s].page+(s===1?"#lire":""))}});
 </script>
 </body></html>
