@@ -17,10 +17,10 @@ Dernière mise à jour : 20 décembre 2026.
 | Utilitaires JavaScript communs | 114/114 | PR 134 |
 | Navigation commune | 114/114 validés et fusionnés | [PR 135](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/135), [PR 136](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/136) |
 | Moteur de lecture unique | 114/114 validés et fusionnés | [PR 137](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/137), [PR 138](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/138) |
-| Simplification ergonomique | En-têtes, langue, gestes, retours des lecteurs intégrés et protection du suivi validés | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139), [PR 140](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/140), [PR 141](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/141) |
+| Simplification ergonomique | En-têtes, langue, gestes, retours, protection du suivi et tiroirs contextuels validés | [PR 139](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/139), [PR 140](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/140), [PR 141](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/141), [PR 142](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/142) |
 | Sources et licences | À vérifier | — |
 | Essais sur appareils réels | 3 pilotes confirmés par le propriétaire ; autres à vérifier | — |
-| Déploiement public | v14 publiée ; lecteur intégré, Questions, Vie, cache et charte vérifiés à l’octet | [PR 141](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/141) |
+| Déploiement public | v15 publiée ; extras.js, cache et charte vérifiés à l’octet | [PR 142](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/142) |
 
 ## Prochaine intervention
 
@@ -40,7 +40,7 @@ PR 141 : fermeture et nettoyage uniques du lecteur plein écran, dégel, positio
 
 ## Harmonisation ergonomique — quatrième lot
 
-PR 142 : tiroir natif inerte lorsqu’il est fermé, contenu consultable sans fermeture accidentelle, flèches réservées à la navigation des mots, tabulation et retour au mot ou au déclencheur. Le premier test de Saba a révélé un chevauchement du bouton d’explication et de lecture automatique ; disposition dédiée corrigée sans modifier les trois explications. Les sept workflows ont réussi sur efbe7f0 : huit scénarios itinérants (mots, grille, repère, perspective, Atlas, Saba, carte intégrée, réglages) et 12 contrôles géométriques sur quatre largeurs ; 114 lecteurs et 6 236 versets comparés, fonctionnement hors ligne et gestes préservés. L’inversion exacte du delta d’extras.js est vérifiée. Fusion 4f0c348 confirmée ; service worker v15 prêt, publication à confirmer. Safari iOS réel à vérifier. Prochain lot proposé : audit des retours entre pages et reprise de lecture depuis les liens profonds.
+PR 142 : tiroir natif inerte lorsqu’il est fermé, contenu consultable sans fermeture accidentelle, flèches réservées à la navigation des mots, tabulation et retour au mot ou au déclencheur. Le premier test de Saba a révélé un chevauchement du bouton d’explication et de lecture automatique ; disposition dédiée corrigée sans modifier les trois explications. Les sept workflows ont réussi sur efbe7f0 : huit scénarios interactifs (mots, grille, repère, perspective, Atlas, Saba, carte intégrée, réglages) et 12 contrôles géométriques sur quatre largeurs ; 114 lecteurs et 6 236 versets comparés, fonctionnement hors ligne et gestes préservés. L’inversion exacte du delta d’extras.js est vérifiée. Fusion 4f0c348 confirmée ; service worker v15 publiquement servi ; vérification HTTPS à l’octet de extras.js, sw.js et CHARTE.md réussie. Le connecteur ne retournait pas de run Pages au moment de la vérification. Safari iOS réel à vérifier. Prochain lot proposé : audit des retours entre pages et reprise de lecture depuis les liens profonds.
 
 ## Suivi
 
