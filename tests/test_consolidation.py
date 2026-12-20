@@ -48,5 +48,15 @@ class ConsolidationTests(unittest.TestCase):
         self.assertIn('k.startsWith("mot-a-mot-")', source)
         self.assertIn('e.request.mode === "navigate"', source)
 
+    def test_shared_reader_styles(self):
+        css = ROOT / "assets/lecteur-base.css"
+        self.assertTrue(css.is_file())
+        self.assertIn('"assets/lecteur-base.css"', (ROOT / "sw.js").read_text(encoding="utf-8"))
+        for name in ("001-al-fatiha.html", "002-al-baqara.html", "074-al-muddaththir.html"):
+            with self.subTest(page=name):
+                source = (ROOT / "sourates" / name).read_text(encoding="utf-8")
+                self.assertEqual(source.count('href="../assets/lecteur-base.css"'), 1)
+                self.assertLess(source.index('href="../assets/lecteur-base.css"'), source.index("<style>"))
+
 if __name__ == "__main__":
     unittest.main()
