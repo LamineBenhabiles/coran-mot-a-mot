@@ -25,7 +25,7 @@ jobs:
               marker = ('<script src="../donnees/'+name+'.js"></script>\n<script>').encode()
               assert new.count(marker)==1
               assert new.replace(marker,b'<script>\n'+data,1)==old, name
-              assert ('donnees/'+name+'.js') in pathlib.Path('sw.js').read_text()
+              assert ('donnees/'+name+'.js') in pathlib.Path('sw.js').read_text() or '...self.SOURATES.map(s => s.page.replace(' in pathlib.Path('sw.js').read_text()
           print('Intégrité exacte et précache : 3/3')
           PY
       - run: |

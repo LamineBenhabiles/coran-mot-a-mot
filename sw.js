@@ -1,6 +1,6 @@
 // Permet au site de marcher sans internet une fois ouvert une première fois.
 // Changer ce numéro à chaque mise à jour du site.
-const VERSION = "consolidation-2026-12-20-v5";
+const VERSION = "consolidation-2026-12-20-v6";
 importScripts("sourates.js?v=" + VERSION);
 const CACHE = "mot-a-mot-" + VERSION;
 const FILES = [
@@ -24,7 +24,7 @@ const FILES = [
   "assets/fonts/literata-5357d061.woff2",
   "assets/fonts/literata-60302421.woff2",
   "assets/fonts/literata-7bd786dd.woff2",
-  "donnees/001-al-fatiha.js", "donnees/002-al-baqara.js", "donnees/074-al-muddaththir.js",
+  ...self.SOURATES.map(s => s.page.replace(/^sourates\//, "donnees/").replace(/\.html$/, ".js")),
   ...self.SOURATES.map(s => s.page),
 ];
 self.addEventListener("install", e => {

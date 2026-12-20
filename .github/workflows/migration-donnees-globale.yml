@@ -1,0 +1,37 @@
+name: Migration données globale
+on:
+  push:
+    branches: [consolidation-donnees-global]
+    paths: ['.github/workflows/migration-donnees-globale.yml']
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/migrer_donnees_global.py
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          pages=sorted(Path('sourates').glob('[0-9][0-9][0-9]-*.html'))
+          assert len(pages)==114
+          for p in pages:
+              data=Path('donnees')/(p.stem+'.js')
+              marker=('<script src="../donnees/'+data.name+'"></script>\n<script>').encode()
+              new=p.read_bytes()
+              assert new.count(marker)==1,p
+              old=subprocess.check_output(['git','show','698940e7f7b336a39490565c67e285348f58b12e:'+str(p)])
+              assert new.replace(marker,b'<script>\n'+data.read_bytes(),1)==old,p
+          print('114 sourates : reconstruction exacte validée')
+          PY
+          for f in donnees/*.js; do node --check "$f" || exit 1; done
+          python3 -m unittest discover -s tests -p 'test_consolidation.py'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sourates/ donnees/
+          git commit -m "Séparer les données des 111 sourates restantes"
+          git push origin HEAD:consolidation-donnees-global
