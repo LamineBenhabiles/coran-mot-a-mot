@@ -1192,7 +1192,7 @@
       try { const L = JSON.parse(localStorage.getItem("sourates-fav")); if (Array.isArray(L)) n = new Set(L).size; } catch {}
       badgeFav.hidden = !n;
       badgeFav.textContent = n > 99 ? "99+" : String(n);
-      favLien.setAttribute("aria-label", n ? "Favoris, " + n + " sourate" + (n > 1 ? "s" : "") + " favorite" + (n > 1 ? "s" : "") : "Favoris");
+      favLien.setAttribute("aria-label", CoranUI.lib(n ? "Favoris, " + n + " sourate" + (n > 1 ? "s" : "") + " favorite" + (n > 1 ? "s" : "") : "Favoris", n ? "المفضلة، عدد السور: " + n : "المفضلة"));
     }
     majBadgeFav();
     window.addEventListener("pageshow", majBadgeFav);
@@ -1294,6 +1294,8 @@
     window.addEventListener("pageshow", e => { if (e.persisted) chargerMenu(); });
     window.addEventListener("storage", e => { if (e.key === cle || e.key === cleMode || e.key === null) chargerMenu(); });
     barre.className = "raccourcis-accueil";
+    barre.setAttribute("role", "navigation");
+    barre.setAttribute("aria-label", CoranUI.lib("Navigation principale", "التنقل الرئيسي"));
     if (document.querySelector("nav.bar") && document.getElementById("page")) barre.classList.add("dans-lecteur");
     barre.setAttribute("role", "navigation");
     barre.setAttribute("aria-label", "Navigation principale");
