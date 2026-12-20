@@ -396,6 +396,7 @@ html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
 <button id="triFermer" type="button" aria-label="Fermer">×</button>
 <h2 id="triTitre">Trier les sourates</h2>
 <button data-tri="coran">Ordre du Coran</button>
+<button data-tri="messager"><span class="fa-tri-opt"><b>Messager · ordre chronologique</b><small>Début de révélation des sourates (ordre traditionnel indicatif).</small></span></button>
 <button data-tri="v-asc">Versets · ordre croissant</button>
 <button data-tri="v-desc">Versets · ordre décroissant</button>
 <button data-tri="m-asc">Mots · ordre croissant</button>
@@ -408,6 +409,7 @@ html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
 <details id="infos"><summary>Sources et méthode</summary><p class="note">La traduction française des versets est celle de Muhammad Hamidullah, accessible sur <a href="https://quranenc.com/fr/browse/french_hameedullah">QuranEnc</a>.</p>
 <p class="note">La traduction mot à mot est en cours de relecture. Les racines et les explications grammaticales aident à comprendre le sens des mots dans leur contexte.</p>
 <p class="note">Les sourates sont réparties en quatre groupes pour faciliter la lecture. Cette répartition s’inspire des catégories traditionnelles et adapte leurs limites à la structure du site.</p>
+<p class="note"><span class="frx">Tri Messager : ordre traditionnel indicatif du début de révélation de chaque sourate, d’après <a href="https://tanzil.net/docs/revelation_ordeR" target="_blank" rel="noopener noreferrer">Tanzil</a>. Il existe des divergences de datation ; il ne s’agit pas d’une chronologie certaine de tous les versets.</span><span class="arn" lang="ar" dir="rtl">ترتيب الرسول: ترتيب النزول التقليدي بحسب بداية نزول كل سورة، استنادًا إلى <a href="https://tanzil.net/docs/revelation_ordeR" target="_blank" rel="noopener noreferrer">تنزيل</a>. توجد اختلافات في التأريخ، ولا يمثل ترتيبًا قطعيًا لنزول جميع الآيات.</span></p>
 </details></main>
 <script src="sourates.js"></script>
 <script src="assets/carte-cadre.js"></script><script src="assets/atlas-fil-or.js?v=20"></script>
@@ -437,9 +439,14 @@ function cibleLecture(){
  const dernier=lecture.dernier();
  const valide=dernier && DISPO[dernier.s] && Number.isInteger(dernier.v) &&
    dernier.v>=1 && dernier.v<=DISPO[dernier.s].versets;
- const depart=valide?dernier.s:1;
- for(let i=0;i<SOURATES.length;i++){
-   const etat=etatLecture((depart-1+i)%SOURATES.length+1);
+ // Le tri chronologique ne change jamais la position de reprise dans une sourate.
+ // En l’absence de lecture en cours, il détermine la prochaine sourate non lue.
+ let messager=false;try{messager=localStorage.getItem("tri-sourates")==="messager"}catch{}
+ const ordre=SOURATES.map(s=>s.n);
+ if(messager)ordre.sort(lecture.classement("messager",DISPO));
+ const depart=valide?ordre.indexOf(dernier.s):0;
+ for(let i=0;i<ordre.length;i++){
+   const etat=etatLecture(ordre[(depart+i)%ordre.length]);
    if(!etat.premier)continue;
    const reprendre=valide && i===0 && dernier.v<etat.nb;
    return {...etat,v:reprendre?dernier.v:etat.premier,
@@ -491,6 +498,17 @@ const categories=()=>
  if(params.has("sourate"))vue="categories";else if(params.has("fil"))vue="fil";
  const ouvrirTri=document.getElementById("triOuvrir"),dialogue=document.getElementById("triChoix");
  const options=[...dialogue.querySelectorAll("[data-tri]")];
+ const arTri=document.documentElement.dataset.langue==="ar";
+ const labelTri=b=>b.querySelector("b")?.textContent||b.textContent;
+ if(arTri){
+   dialogue.dir="rtl";
+   dialogue.querySelector("#triTitre").textContent="ترتيب السور";
+   dialogue.querySelector("#triFermer").setAttribute("aria-label","إغلاق");
+   ouvrirTri.setAttribute("aria-label","ترتيب السور");
+   const libelles={coran:"ترتيب المصحف",messager:"الرسول · ترتيب النزول","v-asc":"عدد الآيات · تصاعدي","v-desc":"عدد الآيات · تنازلي","m-asc":"عدد الكلمات · تصاعدي","m-desc":"عدد الكلمات · تنازلي",alpha:"الترتيب الأبجدي"};
+   options.forEach(b=>{(b.querySelector("b")||b).textContent=libelles[b.dataset.tri]});
+   dialogue.querySelector('[data-tri="messager"] small').textContent="ترتيب تقليدي تقريبي بحسب بداية نزول كل سورة.";
+ }
  let tri="coran";
  try{const valeur=localStorage.getItem("tri-sourates");if(options.some(b=>b.dataset.tri===valeur))tri=valeur}catch{}
  const parMots=()=>tri.startsWith("m-");
@@ -505,7 +523,7 @@ const categories=()=>
    if(b){
      tri=b.dataset.tri;
      try{localStorage.setItem("tri-sourates",tri)}catch{}
-     dialogue.close();run();
+     dialogue.close();run();accueil();
    }else if(e.target===dialogue){
      const r=dialogue.getBoundingClientRect();
      if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)dialogue.close();
@@ -550,7 +568,7 @@ const categories=()=>
      empty.classList.toggle("on",!nums.length);
    }else root.innerHTML=vue==="categories"?categories():vue==="sourates"?liste(range(1,114)):juz();
    if(vue==="sourates"&&tri!=="coran"){
-     meta.textContent+=(meta.textContent?" · ":"")+options.find(b=>b.dataset.tri===tri).textContent;
+     meta.textContent+=(meta.textContent?" · ":"")+labelTri(options.find(b=>b.dataset.tri===tri));
    }
  }
  boutons.forEach(b=>b.onclick=()=>{

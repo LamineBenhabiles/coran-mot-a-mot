@@ -11,9 +11,9 @@
 :is(#triChoix,#faTriChoix) button[aria-pressed=true]::after{content:"✓";margin-inline-start:auto}
 :is(#triFermer,#faTriFermer){float:right;width:44px;font-size:24px!important}
 
-/* Al-Fâtiha : chaque ordre s’explique directement dans le panneau de tri. */
-#faTriChoix button[data-tri]{gap:12px;padding-block:12px}
-#faTriChoix .fa-tri-opt{display:grid;flex:1 1 auto;min-width:0;gap:3px}
-#faTriChoix .fa-tri-opt b{font-weight:600;line-height:1.35}
-#faTriChoix .fa-tri-opt small{color:var(--mut);font-size:12px;font-weight:400;line-height:1.45;overflow-wrap:anywhere}
-#faTriChoix button[aria-pressed=true]::after{flex:none}
+/* Libellé et explication des ordres pédagogiques dans le panneau de tri commun. */
+#faTriChoix button[data-tri],#triChoix button[data-tri="messager"]{gap:12px;padding-block:12px}
+:is(#triChoix,#faTriChoix) .fa-tri-opt{display:grid;flex:1 1 auto;min-width:0;gap:3px}
+:is(#triChoix,#faTriChoix) .fa-tri-opt b{font-weight:600;line-height:1.35}
+:is(#triChoix,#faTriChoix) .fa-tri-opt small{color:var(--mut);font-size:12px;font-weight:400;line-height:1.45;overflow-wrap:anywhere}
+:is(#triChoix,#faTriChoix) button[aria-pressed=true]::after{flex:none}

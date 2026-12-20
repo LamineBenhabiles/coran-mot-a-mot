@@ -560,9 +560,14 @@
   var coeurEnAttente = null;
   // Même classement sur l'accueil et à la fin d'une sourate.
   const motsParSourate = [29,6116,3481,3747,2804,3050,3320,1233,2498,1833,1917,1777,853,830,655,1844,1556,1579,961,1335,1169,1274,1050,1316,893,1318,1151,1430,976,817,546,372,1287,883,775,725,860,733,1172,1219,794,860,830,346,488,643,539,560,347,373,360,312,360,342,351,379,574,472,445,348,221,175,180,241,287,249,333,300,258,217,226,285,199,255,164,243,181,173,179,133,104,80,169,107,109,61,72,92,137,82,54,71,40,27,34,72,30,94,36,40,36,28,14,33,23,17,25,10,26,19,23,15,23,20];
+  // Ordre traditionnel du début de révélation (Tanzil — Revelation Order).
+  // Ce rang indicatif ne date pas tous les versets d'une sourate.
+  const ORDRE_REVELATION = [96,68,73,74,1,111,81,87,92,89,93,94,103,100,108,102,107,109,105,113,114,112,53,80,97,91,85,95,106,101,75,104,77,50,90,86,54,38,7,72,36,25,35,19,20,56,26,27,28,17,10,11,12,15,6,37,31,34,39,40,41,42,43,44,45,46,51,88,18,16,71,14,21,23,32,52,67,69,70,78,79,82,84,30,29,83,2,8,3,33,60,4,99,57,47,13,55,76,65,98,59,24,22,63,58,49,66,64,61,62,48,5,9,110];
+  const RANG_REVELATION = new Map(ORDRE_REVELATION.map((n,i)=>[n,i]));
   function classement(tri, dispo) {
     const taille = n => tri.startsWith("m-") ? motsParSourate[n-1] : dispo[n].versets;
     return (a,b) => {
+      if (tri === "messager") return (RANG_REVELATION.get(a)??Infinity)-(RANG_REVELATION.get(b)??Infinity) || a-b;
       if (tri === "alpha") return dispo[a].fr.localeCompare(dispo[b].fr,"fr",{sensitivity:"base"}) || a-b;
       if (!/^[mv]-(asc|desc)$/.test(tri)) return a-b;
       return (taille(a)-taille(b)) * (tri.endsWith("desc") ? -1 : 1) || a-b;
