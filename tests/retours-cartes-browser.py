@@ -1,4 +1,5 @@
 """Fermetures réelles et remplacement de lecteur intégré dans Chromium."""
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = "http://localhost:8765/"
@@ -35,6 +36,13 @@ def ferme(page, bouton, y, initial):
     assert page.evaluate(STOCK) == initial, "progression de lecture modifiée"
 
 
+# Une page sans juz.js peut écraser l’état de lecture avant même d’ouvrir une carte.
+for fichier in Path(".").glob("*.html"):
+    contenu = fichier.read_text(encoding="utf-8")
+    if 'assets/lecture.js' in contenu:
+        assert 'assets/juz.js' in contenu and contenu.index('assets/juz.js') < contenu.index('assets/lecture.js'), fichier
+print("Dépendance du suivi : toutes les pages racines vérifiées", flush=True)
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     context = browser.new_context(viewport={"width": 390, "height": 844},
@@ -45,6 +53,10 @@ with sync_playwright() as p:
     page.evaluate("""() => {
         localStorage.setItem('s112-v','2');
         localStorage.setItem('s112-seen','[1]');
+        const lus=Array(6236).fill('0');
+        lus[0]=lus[VC.slice(0,111).reduce((a,b)=>a+b,0)]='1';
+        localStorage.setItem('lus',lus.join(''));
+        localStorage.setItem('dernier','112:1');
         document.body.style.top='7px';
     }""")
     initial = page.evaluate(STOCK)
@@ -96,7 +108,12 @@ with sync_playwright() as p:
     print("Changement de fragment : lecteur fermé sans progression", flush=True)
 
     # Un autre vrai module, avec commandes personnalisées et fermeture native.
-    page.goto(BASE + "questions.html", wait_until="load")
+    initial = page.evaluate(STOCK)
+    for nom in ("vie.html", "questions.html"):
+        page.goto(BASE + nom, wait_until="load")
+        assert page.evaluate(STOCK) == initial, (nom, "progression écrasée au chargement")
+        assert page.evaluate("VC.length===114&&VC.reduce((a,b)=>a+b,0)===6236")
+        print(nom, ": ouverture sans perte de progression", flush=True)
     bouton = page.locator("[data-parcours=saqar-pourquoi]")
     bouton.evaluate("b=>b.closest('details').open=true")
     initial = page.evaluate(STOCK)

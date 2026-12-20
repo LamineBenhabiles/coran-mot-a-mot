@@ -6,8 +6,7 @@ on:
       - 'assets/carte-cadre.js'
       - 'assets/extras.js'
       - 'assets/lecture.js'
-      - 'noms-allah.html'
-      - 'questions.html'
+      - '*.html'
       - 'tests/retours-cartes-browser.py'
       - '.github/workflows/retours-cartes.yml'
 permissions:
