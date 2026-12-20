@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from lecteur_invariants import verifier_lecture
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from mutualiser_navigation_globale import catalogue, modifier, PILOTES, LINK
@@ -22,8 +24,9 @@ for page, n, count in catalogue():
     for code in re.findall(r"<script>(.*?)</script>", source, flags=re.S):
         subprocess.run(["node", "--check"], input=code, text=True, check=True,
                        stdout=subprocess.DEVNULL, cwd=ROOT)
+verifier_lecture(ROOT, BASE)
 subprocess.run(["git", "diff", "--exit-code", BASE, "--", "donnees/", "assets/transitions.js",
-                "assets/lecteur-navigation.js", "assets/lecture.js", "assets/extras.js",
+                "assets/lecteur-navigation.js", "assets/extras.js",
                 "assets/lecteur-base.css", "fatiha.html", "sourates.js"],
                check=True, cwd=ROOT)
 print("114/114 lecteurs : inversion exacte des migrations de navigation et de moteur, syntaxe valide ; données, transitions et styles identiques.")

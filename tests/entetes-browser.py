@@ -26,7 +26,10 @@ def verifier(page, url, langue, taille, theme):
     assert m["barres"] == 1, (cas,m)
     assert len(m["boutons"]) == (2 if url == "index.html" else 1), (cas,m)
     assert m["textes"], (cas,m)
-    assert m["debut"] <= 1 and m["reserve"] >= (104 if url == "index.html" else 52), (cas,m)
+    # Certains écrans ont un retour au-dessus du titre : aucune réserve
+    # horizontale n’est nécessaire lorsque le titre commence sous les commandes.
+    if m["titre"]["top"] < max(c["bottom"] for c in m["boutons"]):
+        assert m["debut"] <= 1 and m["reserve"] >= (104 if url == "index.html" else 52), (cas,m)
     for c in m["boutons"]:
         assert c["width"] >= 43.9 and c["height"] >= 43.9, (cas,c)
         assert c["left"] >= -1 and c["right"] <= m["largeur"]+1, (cas,c)
