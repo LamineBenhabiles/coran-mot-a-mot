@@ -9,7 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Tests statiques
         run: python3 -m unittest discover -s tests -p 'test_consolidation.py'
       - name: Navigation commune (tests unitaires)
         run: node tests/navigation-pilote.cjs
+      - name: Intégrité réversible des 114 lecteurs
+        run: python tests/navigation-globale-integrite.py
