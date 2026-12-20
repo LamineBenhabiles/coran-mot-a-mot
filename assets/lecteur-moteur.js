@@ -5,18 +5,20 @@ let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem(prefixe+"-v");if(s>=1&&s<=nombre)cur=s-1;JSON.parse(localStorage.getItem(prefixe+"-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));
 function save(){self.CoranLecteurNavigation.sauvegarder(prefixe,cur,seen)}
+const EXPLICATIONS=CoranLecteurConfig.EXPLICATIONS;
 function render(){
  const v=D[cur],M=self.morceaux?morceaux(v.w):[[0,v.w.length]];if(sel>=0)part=Math.max(0,M.findIndex(m=>sel>=m[0]&&sel<m[1]));part=Math.max(0,Math.min(M.length-1,part));NM=M.length;const [m0,m1]=M[part],last=part===M.length-1,pt=M.length>1?` · partie ${part+1}/${M.length}`:"";seen.add(cur+1);save();self.lecture&&lecture.vu(numeroSourate,v.n);
+ if(numeroSourate===34){$("infoVerset").hidden=!EXPLICATIONS[v.n];}
  $("vn").textContent="Verset "+v.n+pt;$("go").textContent=v.n+" / "+nombre;
  $("ar").innerHTML=v.w.map((w,i)=>`<button class="w${i===sel?" on":""}${w.c?" c-"+w.c:""}" data-i="${i}">${self.signesTexte?signesTexte(esc(w.a)):esc(w.a)}</button>`).slice(m0,m1).join(" ")+(last?` <span class="end">﴿${AD(v.n)}﴾</span>`:` <span class="suite">…</span>`);
- $("tr").innerHTML=self.lierFr?lierFr(v,esc):esc(v.fr);$("vn2").textContent="Verset "+v.n+pt+" · Français";$("mam").innerHTML=v.w.map(w=>`<span class="mw"><b>${esc(w.a)}</b><i>${esc(w.f)}</i></span>`).slice(m0,m1).join("");$("trl").href="https://quranenc.com/fr/browse/french_hameedullah";
+ $("tr").innerHTML=self.lierFr?lierFr(v,esc):esc(v.fr);$("vn2").textContent="Verset "+v.n+pt+" · Français";$("mam").innerHTML=v.w.map(w=>`<span class="mw"><b>${esc(w.a)}</b><i>${esc(w.f)}</i></span>`).slice(m0,m1).join("");$("trl").href=[7,9,10,11,12].includes(numeroSourate)?"https://quran.com/"+numeroSourate+"/"+v.n:"https://quranenc.com/fr/browse/french_hameedullah";
  $("prev").disabled=cur===0&&part===0;{const fin=cur===nombre-1&&last,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":last?"Suivant ›":"Suite ›";b.classList.toggle("fin",fin);}
 }
 function retourner(x){self.CoranLecteurNavigation.retourner(x)}
 const navigation=self.CoranLecteurNavigation.creer({
  etat:{get part(){return part},set part(v){part=v},get NM(){return NM},
        get cur(){return cur},set cur(v){cur=v},set sel(v){sel=v}},
- max:nombre-1,render,word,grid,terminer:()=>{location.href="../"}
+ max:nombre-1,render,word,grid,terminer:()=>{if(numeroSourate===114&&self.lecture&&lecture.lus()>=lecture.total){lecture.khatm()}else{location.href="../"}}
 });
 function go(i,w,p){navigation.go(i,w,p)}
 function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").scrollTop=0;$("sx").focus({preventScroll:true})}
@@ -41,6 +43,7 @@ function grid(){
  open(`<h2>Aller au verset <span class="arx">الذهاب إلى آية</span></h2><div class="grid">${D.map((v,i)=>`<button data-g="${i}" class="${i===cur?"cur":(seen.has(i+1)||(self.LU&&LU(i+1)))?"seen":""}${v.w.some(w=>w.a.includes("۩"))?" sj":""}"${v.w.some(w=>w.a.includes("۩"))?' title="Verset de prosternation"':""}>${i+1}${v.w.some(w=>w.a.includes("۩"))?'<i class="mihrab"></i>':""}</button>`).join("")}</div>`);;requestAnimationFrame(()=>{const c=document.querySelector("#sb .grid .cur");if(c)c.scrollIntoView({block:"center"})})
 }
 $("ecoute").onclick=()=>self.lecture&&lecture.ecouter(numeroSourate,D[cur].n,$("ecoute"));
+if(numeroSourate===34){$("infoVerset").onclick=()=>{const x=EXPLICATIONS[D[cur].n];if(!x)return;open(`<div class="fiche-info"><div class="lab">${esc(x.type)} · Sourate Saba, verset ${D[cur].n}</div><h2>${esc(x.question)}</h2><p>${esc(x.texte)}</p>${x.interpretation?`<div class="row"><div class="lab">Interprétation personnelle — sans appui explicite dans les tafsirs consultés</div><p>${esc(x.interpretation)}</p></div>`:""}<div class="source">Source : ${esc(x.source)} sur Quran.com<br><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Consulter le commentaire original ↗</a>${x.url2?`<br><a href="${esc(x.url2)}" target="_blank" rel="noopener noreferrer">Consulter le tafsir d’Al-Tabari ↗</a>`:""}</div></div>`)};}
 {const f=$("flip");f.style.transition="none";retourner(!!(self.frDabord&&frDabord()));requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.transition=""))}
 $("flip").addEventListener("click",e=>{const fw=e.target.closest(".fw");if(fw){word(+fw.dataset.i);return}if(e.target.closest(".w,a,button"))return;retourner()});
 $("ar").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)word(+b.dataset.i)});

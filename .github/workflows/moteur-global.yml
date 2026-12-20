@@ -1,0 +1,25 @@
+name: Parité du moteur global
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  parite:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Comparer les lecteurs avant et après
+        run: |
+          git worktree add --detach /tmp/coran-reference 3be5641901967c3565237a278cdfba6ea2331357
+          python -m http.server 8766 --directory /tmp/coran-reference > /tmp/coran-ref.log 2>&1 &
+          python -m http.server 8767 > /tmp/coran-current.log 2>&1 &
+          python tests/moteur-global-browser.py --lot ${{ matrix.lot }}
