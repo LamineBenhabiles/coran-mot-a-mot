@@ -487,3 +487,48 @@ html:root body #surahSearch:focus-within { border-color: var(--red); }
 @media (forced-colors: active) {
  html:root body :is(a[href],button,input,select,textarea,summary,[tabindex],[role="button"],[role="switch"]):focus-visible { outline-color: Highlight !important; }
 }
+
+/* ===== Lisibilité et cibles tactiles (version 17) =====
+   Plancher de 13 px pour les textes d’information et de 44 px pour les commandes,
+   sans toucher au texte coranique, aux traductions ni aux dimensions des cartes de versets. */
+html:root body .s .num,
+html:root body .tgi .tg.ay i,
+html:root body .method-label small .frx,
+html[data-ui-page="themes"] body .refs button,
+html[data-ui-page="themes"] body summary small,
+html[data-ui-page="noms-allah"] body #liste-noms span.n,
+html[data-ui-page="noms-allah"] body #liste-noms .fr small,
+html:root body .part .bt button small,
+html[data-ui-page="vie"] body .choix button small.nb,
+html[data-ui-page="paraboles"] body button.ligne .libelle small,
+html[data-ui-page="personnages"] body .subtle,
+html[data-ui-page="personnages"] body details.note :is(summary,p),
+html[data-ui-page="prophetes"] body .kicker,
+html[data-ui-page="tesbih"] body :is(.tb-journey button small,.tb-hero > small,.tb-summary),
+html[data-ui-page="atlas"] body :is(.listview .desc small,#atlas-legend span,#atlas-count,#atlas-note,#atlas-detail .meta > *),
+html:root body .fo-compte small,
+html[data-ui-page="fatiha"] body .fil-notice :is(.frx,.arx),
+html[data-ui-page="khatm"] body :is(.kt > .frx,.attk small),
+html:root body #ligne .maison[data-retour-contextuel] small { font-size: 13px !important; }
+html:root body #ligne .maison[data-retour-contextuel] { max-width: 96px; }
+html:root body #ligne .maison[data-retour-contextuel] small { max-width: 84px; text-decoration: none; }
+
+/* Commandes : 44 px minimum. Les petites références (pastilles 1:6, 93:7-8) gardent
+   leur dessin mais reçoivent une zone de toucher étendue et un peu plus d’espace. */
+html:root body :is(a.retour-acc,a.retour-univers,a.back,a[data-retour-contextuel]:not(.maison)),
+html[data-ui-page="index"] body #bilan > a,
+html[data-ui-page="index"] body details#infos > summary,
+html[data-ui-page="questions"] body button.lire,
+html[data-ui-page="sira"] body :is(.part ul.dl > li > button,button.lien),
+html[data-ui-page="fil-or"] body #reglages { min-height: 44px !important; box-sizing: border-box; }
+html[data-ui-page="index"] body #bilan > a,
+html[data-ui-page="fil-or"] body #reglages,
+html[data-ui-page="activite"] body :is(#precedent,#suivant) { min-width: 44px; box-sizing: border-box; }
+html[data-ui-page="fil-or"] body #reglages { min-height: 44px; width: 44px; height: 44px; }
+html[data-ui-page="sira"] body button.tourner-extrait { width: 44px !important; height: 44px !important; }
+html[data-ui-page="themes"] body .refs { row-gap: 10px; }
+html[data-ui-page="themes"] body .refs button,
+html[data-ui-page="sira"] body button.ref { position: relative; min-height: 30px; min-width: 44px; }
+html[data-ui-page="themes"] body .refs button::after,
+html[data-ui-page="sira"] body button.ref::after { content: ""; position: absolute; inset: -7px -2px; }
+html[data-ui-page="vie"] body #accueil-vie > a.retour-acc { min-height: 44px !important; }
