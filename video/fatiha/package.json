@@ -1,0 +1,25 @@
+{
+  "name": "coran-fatiha-video",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts FatihaPartition out/fatiha-partition-visual.mp4 --muted && node scripts/mix.mjs",
+    "still": "remotion still src/index.ts FatihaPartition out/affiche.png --frame=100",
+    "narration": "node scripts/narration.mjs",
+    "check": "tsc --noEmit",
+    "mix": "node scripts/mix.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "espeak-ng": "^1.0.2",
+    "typescript": "^5.0.0"
+  }
+}

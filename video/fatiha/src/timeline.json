@@ -1,0 +1,167 @@
+[
+  {
+    "id": "intro",
+    "lines": [
+      {
+        "text": "Et si les sept versets d’Al-Fâtiha devenaient sept portes pour explorer le Coran ?",
+        "file": "narration/intro-0.mp3",
+        "frames": 156
+      },
+      {
+        "text": "C’est la proposition du projet Coran mot à mot : relier les sourates par leurs thèmes.",
+        "file": "narration/intro-1.mp3",
+        "frames": 170
+      }
+    ]
+  },
+  {
+    "id": "key",
+    "lines": [
+      {
+        "text": "Al-Fâtiha est notre point de départ. Chaque verset ouvre une famille thématique.",
+        "file": "narration/key-0.mp3",
+        "frames": 161
+      },
+      {
+        "text": "Les cent treize autres sourates sont réparties entre ces sept familles, sans doublon.",
+        "file": "narration/key-1.mp3",
+        "frames": 160
+      }
+    ]
+  },
+  {
+    "id": "family1",
+    "lines": [
+      {
+        "text": "Première porte : le Nom et la révélation. Au nom d’Allah nous rappelle la source du message.",
+        "file": "narration/family1-0.mp3",
+        "frames": 187
+      },
+      {
+        "text": "Al-Alaq invite à lire au nom du Seigneur. Al-Qadr évoque la descente du Coran. Quatorze sourates explorent ce fil.",
+        "file": "narration/family1-1.mp3",
+        "frames": 242
+      }
+    ]
+  },
+  {
+    "id": "family2",
+    "lines": [
+      {
+        "text": "Deuxième porte : la souveraineté et la création. La louange nous invite à reconnaître le Seigneur des mondes.",
+        "file": "narration/family2-0.mp3",
+        "frames": 213
+      },
+      {
+        "text": "Al-Ikhlas affirme l’unicité divine ; Al-Mulk évoque la royauté et la création. Onze sourates prolongent ce thème.",
+        "file": "narration/family2-1.mp3",
+        "frames": 237
+      }
+    ]
+  },
+  {
+    "id": "family3",
+    "lines": [
+      {
+        "text": "Troisième porte : la miséricorde et le pardon. La Fatiha rappelle les deux noms liés à la miséricorde.",
+        "file": "narration/family3-0.mp3",
+        "frames": 213
+      },
+      {
+        "text": "Ar-Rahman rappelle les bienfaits d’Allah, tandis qu’Az-Zumar invite à ne pas désespérer de Sa miséricorde. Treize sourates.",
+        "file": "narration/family3-1.mp3",
+        "frames": 236
+      }
+    ]
+  },
+  {
+    "id": "family4",
+    "lines": [
+      {
+        "text": "Quatrième porte : la résurrection et le jugement. Le Jour de la Rétribution nous rappelle notre responsabilité.",
+        "file": "narration/family4-0.mp3",
+        "frames": 233
+      },
+      {
+        "text": "An-Naba annonce le grand événement ; Az-Zalzala rappelle que chaque acte compte. Dix-huit sourates explorent cette perspective.",
+        "file": "narration/family4-1.mp3",
+        "frames": 247
+      }
+    ]
+  },
+  {
+    "id": "family5",
+    "lines": [
+      {
+        "text": "Cinquième porte : adorer Allah seul et Lui demander secours. Dix-neuf sourates suivent ces deux dimensions.",
+        "file": "narration/family5-0.mp3",
+        "frames": 213
+      },
+      {
+        "text": "Al-Kafiroun affirme l’exclusivité de l’adoration ; Al-Falaq et An-Nas enseignent la recherche de refuge.",
+        "file": "narration/family5-1.mp3",
+        "frames": 215
+      }
+    ]
+  },
+  {
+    "id": "family6",
+    "lines": [
+      {
+        "text": "Sixième porte : la guidance et la conduite juste. Que signifie suivre le droit chemin ?",
+        "file": "narration/family6-0.mp3",
+        "frames": 189
+      },
+      {
+        "text": "Al-Baqara présente le Livre comme guidance ; Al-Houjourat enseigne la conduite envers autrui. Vingt et une sourates.",
+        "file": "narration/family6-1.mp3",
+        "frames": 228
+      }
+    ]
+  },
+  {
+    "id": "family7",
+    "lines": [
+      {
+        "text": "Septième porte : les chemins humains. Dix-sept sourates confrontent la fidélité, le refus et l’égarement.",
+        "file": "narration/family7-0.mp3",
+        "frames": 214
+      },
+      {
+        "text": "Al-Araf raconte les réactions aux messages des prophètes ; At-Takathour met en garde contre la rivalité et l’accumulation.",
+        "file": "narration/family7-1.mp3",
+        "frames": 233
+      }
+    ]
+  },
+  {
+    "id": "overview",
+    "lines": [
+      {
+        "text": "Du Nom d’Allah aux chemins humains, les familles suivent l’ordre des versets d’Al-Fâtiha.",
+        "file": "narration/overview-0.mp3",
+        "frames": 153
+      },
+      {
+        "text": "Sept familles, cent treize sourates, et une clé commune. Voilà notre parcours de lecture.",
+        "file": "narration/overview-1.mp3",
+        "frames": 199
+      }
+    ]
+  },
+  {
+    "id": "closing",
+    "lines": [
+      {
+        "text": "Ce classement est une proposition pédagogique, non un ordre canonique ni une interprétation exclusive.",
+        "file": "narration/closing-0.mp3",
+        "frames": 206
+      },
+      {
+        "text": "Explorez le Coran à travers Al-Fâtiha sur le site Coran mot à mot.",
+        "file": "narration/closing-1.mp3",
+        "frames": 145
+      }
+    ]
+  }
+]

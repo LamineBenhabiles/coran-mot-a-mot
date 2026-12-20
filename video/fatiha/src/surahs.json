@@ -1,0 +1,581 @@
+[
+  [
+    {
+      "number": 96,
+      "name": "Al-ʿAlaq",
+      "ar": "العلق"
+    },
+    {
+      "number": 97,
+      "name": "Al-Qadr",
+      "ar": "القدر"
+    },
+    {
+      "number": 53,
+      "name": "An-Najm",
+      "ar": "النجم"
+    },
+    {
+      "number": 42,
+      "name": "Ash-Shûrâ",
+      "ar": "الشورى"
+    },
+    {
+      "number": 73,
+      "name": "Al-Muzzammil",
+      "ar": "المزمل"
+    },
+    {
+      "number": 74,
+      "name": "Al-Muddaththir",
+      "ar": "المدثر"
+    },
+    {
+      "number": 15,
+      "name": "Al-Ḥijr",
+      "ar": "الحجر"
+    },
+    {
+      "number": 41,
+      "name": "Fuṣṣilat",
+      "ar": "فصلت"
+    },
+    {
+      "number": 98,
+      "name": "Al-Bayyina",
+      "ar": "البينة"
+    },
+    {
+      "number": 25,
+      "name": "Al-Furqân",
+      "ar": "الفرقان"
+    },
+    {
+      "number": 87,
+      "name": "Al-Aʿlâ",
+      "ar": "الأعلى"
+    },
+    {
+      "number": 27,
+      "name": "An-Naml",
+      "ar": "النمل"
+    },
+    {
+      "number": 72,
+      "name": "Al-Jinn",
+      "ar": "الجن"
+    },
+    {
+      "number": 80,
+      "name": "ʿAbasa",
+      "ar": "عبس"
+    }
+  ],
+  [
+    {
+      "number": 112,
+      "name": "Al-Ikhlâṣ",
+      "ar": "الإخلاص"
+    },
+    {
+      "number": 6,
+      "name": "Al-Anʿâm",
+      "ar": "الأنعام"
+    },
+    {
+      "number": 35,
+      "name": "Fâṭir",
+      "ar": "فاطر"
+    },
+    {
+      "number": 67,
+      "name": "Al-Mulk",
+      "ar": "الملك"
+    },
+    {
+      "number": 30,
+      "name": "Ar-Rûm",
+      "ar": "الروم"
+    },
+    {
+      "number": 16,
+      "name": "An-Naḥl",
+      "ar": "النحل"
+    },
+    {
+      "number": 34,
+      "name": "Sabaʾ",
+      "ar": "سبأ"
+    },
+    {
+      "number": 106,
+      "name": "Quraych",
+      "ar": "قريش"
+    },
+    {
+      "number": 105,
+      "name": "Al-Fîl",
+      "ar": "الفيل"
+    },
+    {
+      "number": 14,
+      "name": "Ibrâhîm",
+      "ar": "إبراهيم"
+    },
+    {
+      "number": 51,
+      "name": "Adh-Dhâriyât",
+      "ar": "الذاريات"
+    }
+  ],
+  [
+    {
+      "number": 55,
+      "name": "Ar-Raḥmân",
+      "ar": "الرحمن"
+    },
+    {
+      "number": 39,
+      "name": "Az-Zumar",
+      "ar": "الزمر"
+    },
+    {
+      "number": 93,
+      "name": "Aḍ-Ḍuḥâ",
+      "ar": "الضحى"
+    },
+    {
+      "number": 94,
+      "name": "Ash-Sharḥ",
+      "ar": "الشرح"
+    },
+    {
+      "number": 19,
+      "name": "Maryam",
+      "ar": "مَرْيَم"
+    },
+    {
+      "number": 20,
+      "name": "Ṭâ-Hâ",
+      "ar": "طه"
+    },
+    {
+      "number": 21,
+      "name": "Al-Anbiyâʾ",
+      "ar": "الأنبياء"
+    },
+    {
+      "number": 12,
+      "name": "Yûsuf",
+      "ar": "يوسف"
+    },
+    {
+      "number": 28,
+      "name": "Al-Qaṣaṣ",
+      "ar": "القصص"
+    },
+    {
+      "number": 38,
+      "name": "Ṣâd",
+      "ar": "ص"
+    },
+    {
+      "number": 10,
+      "name": "Yûnus",
+      "ar": "يونس"
+    },
+    {
+      "number": 48,
+      "name": "Al-Fatḥ",
+      "ar": "الفتح"
+    },
+    {
+      "number": 110,
+      "name": "An-Naṣr",
+      "ar": "النصر"
+    }
+  ],
+  [
+    {
+      "number": 78,
+      "name": "An-Nabaʾ",
+      "ar": "النبأ"
+    },
+    {
+      "number": 50,
+      "name": "Qâf",
+      "ar": "قٓ"
+    },
+    {
+      "number": 36,
+      "name": "Yâ-Sîn",
+      "ar": "يس"
+    },
+    {
+      "number": 75,
+      "name": "Al-Qiyâma",
+      "ar": "القيامة"
+    },
+    {
+      "number": 86,
+      "name": "Aṭ-Ṭâriq",
+      "ar": "الطارق"
+    },
+    {
+      "number": 79,
+      "name": "An-Nâziʿât",
+      "ar": "النازعات"
+    },
+    {
+      "number": 81,
+      "name": "At-Takwîr",
+      "ar": "التكوير"
+    },
+    {
+      "number": 82,
+      "name": "Al-Infiṭâr",
+      "ar": "الانفطار"
+    },
+    {
+      "number": 84,
+      "name": "Al-Inshiqâq",
+      "ar": "الانشقاق"
+    },
+    {
+      "number": 69,
+      "name": "Al-Ḥâqqa",
+      "ar": "الحاقة"
+    },
+    {
+      "number": 56,
+      "name": "Al-Wâqiʿa",
+      "ar": "الواقعة"
+    },
+    {
+      "number": 77,
+      "name": "Al-Mursalât",
+      "ar": "المرسلات"
+    },
+    {
+      "number": 52,
+      "name": "Aṭ-Ṭûr",
+      "ar": "الطور"
+    },
+    {
+      "number": 88,
+      "name": "Al-Ghâshiya",
+      "ar": "الغاشية"
+    },
+    {
+      "number": 32,
+      "name": "As-Sajda",
+      "ar": "السجدة"
+    },
+    {
+      "number": 101,
+      "name": "Al-Qâriʿa",
+      "ar": "القارعة"
+    },
+    {
+      "number": 99,
+      "name": "Az-Zalzala",
+      "ar": "الزلزلة"
+    },
+    {
+      "number": 89,
+      "name": "Al-Fajr",
+      "ar": "الفجر"
+    }
+  ],
+  [
+    {
+      "number": 109,
+      "name": "Al-Kâfirûn",
+      "ar": "الكافرون"
+    },
+    {
+      "number": 91,
+      "name": "Ash-Shams",
+      "ar": "الشمس"
+    },
+    {
+      "number": 95,
+      "name": "At-Tîn",
+      "ar": "التين"
+    },
+    {
+      "number": 92,
+      "name": "Al-Layl",
+      "ar": "الليل"
+    },
+    {
+      "number": 23,
+      "name": "Al-Muʾminûn",
+      "ar": "المؤمنون"
+    },
+    {
+      "number": 70,
+      "name": "Al-Maʿârij",
+      "ar": "المعارج"
+    },
+    {
+      "number": 108,
+      "name": "Al-Kawthar",
+      "ar": "الكوثر"
+    },
+    {
+      "number": 22,
+      "name": "Al-Ḥajj",
+      "ar": "الحج"
+    },
+    {
+      "number": 62,
+      "name": "Al-Jumuʿa",
+      "ar": "الجمعة"
+    },
+    {
+      "number": 66,
+      "name": "At-Taḥrîm",
+      "ar": "التحريم"
+    },
+    {
+      "number": 103,
+      "name": "Al-ʿAsr",
+      "ar": "العصر"
+    },
+    {
+      "number": 29,
+      "name": "Al-ʿAnkabût",
+      "ar": "العنكبوت"
+    },
+    {
+      "number": 85,
+      "name": "Al-Burûj",
+      "ar": "البروج"
+    },
+    {
+      "number": 18,
+      "name": "Al-Kahf",
+      "ar": "الكهف"
+    },
+    {
+      "number": 11,
+      "name": "Hûd",
+      "ar": "هود"
+    },
+    {
+      "number": 37,
+      "name": "Aṣ-Ṣâffât",
+      "ar": "الصافات"
+    },
+    {
+      "number": 64,
+      "name": "At-Taghâbun",
+      "ar": "التغابن"
+    },
+    {
+      "number": 113,
+      "name": "Al-Falaq",
+      "ar": "الفلق"
+    },
+    {
+      "number": 114,
+      "name": "An-Nâs",
+      "ar": "الناس"
+    }
+  ],
+  [
+    {
+      "number": 2,
+      "name": "Al-Baqara",
+      "ar": "البقرة"
+    },
+    {
+      "number": 3,
+      "name": "Âl ʿImrân",
+      "ar": "آل عمران"
+    },
+    {
+      "number": 13,
+      "name": "Ar-Raʿd",
+      "ar": "الرعد"
+    },
+    {
+      "number": 57,
+      "name": "Al-Ḥadîd",
+      "ar": "الحديد"
+    },
+    {
+      "number": 49,
+      "name": "Al-Ḥujurât",
+      "ar": "الحجرات"
+    },
+    {
+      "number": 24,
+      "name": "An-Nûr",
+      "ar": "النور"
+    },
+    {
+      "number": 4,
+      "name": "An-Nisâʾ",
+      "ar": "النساء"
+    },
+    {
+      "number": 65,
+      "name": "Aṭ-Ṭalâq",
+      "ar": "الطلاق"
+    },
+    {
+      "number": 58,
+      "name": "Al-Mujâdila",
+      "ar": "المجادلة"
+    },
+    {
+      "number": 60,
+      "name": "Al-Mumtaḥana",
+      "ar": "الممتحنة"
+    },
+    {
+      "number": 33,
+      "name": "Al-Aḥzâb",
+      "ar": "الأحزاب"
+    },
+    {
+      "number": 8,
+      "name": "Al-Anfâl",
+      "ar": "الأنفال"
+    },
+    {
+      "number": 9,
+      "name": "At-Tawba",
+      "ar": "التوبة"
+    },
+    {
+      "number": 5,
+      "name": "Al-Mâʾida",
+      "ar": "المائدة"
+    },
+    {
+      "number": 31,
+      "name": "Luqmân",
+      "ar": "لقمان"
+    },
+    {
+      "number": 17,
+      "name": "Al-Isrâʾ",
+      "ar": "الإسراء"
+    },
+    {
+      "number": 90,
+      "name": "Al-Balad",
+      "ar": "البلد"
+    },
+    {
+      "number": 76,
+      "name": "Al-Insân",
+      "ar": "الإنسان"
+    },
+    {
+      "number": 83,
+      "name": "Al-Muṭaffifîn",
+      "ar": "المطففين"
+    },
+    {
+      "number": 61,
+      "name": "Aṣ-Ṣaff",
+      "ar": "الصف"
+    },
+    {
+      "number": 59,
+      "name": "Al-Ḥashr",
+      "ar": "الحشر"
+    }
+  ],
+  [
+    {
+      "number": 46,
+      "name": "Al-Aḥqâf",
+      "ar": "الأحقاف"
+    },
+    {
+      "number": 7,
+      "name": "Al-Aʿrâf",
+      "ar": "الأعراف"
+    },
+    {
+      "number": 71,
+      "name": "Nûḥ",
+      "ar": "نوح"
+    },
+    {
+      "number": 26,
+      "name": "Ash-Shuʿarâʾ",
+      "ar": "الشعراء"
+    },
+    {
+      "number": 40,
+      "name": "Ghâfir",
+      "ar": "غافر"
+    },
+    {
+      "number": 47,
+      "name": "Muḥammad",
+      "ar": "محمد"
+    },
+    {
+      "number": 68,
+      "name": "Al-Qalam",
+      "ar": "القلم"
+    },
+    {
+      "number": 54,
+      "name": "Al-Qamar",
+      "ar": "القمر"
+    },
+    {
+      "number": 44,
+      "name": "Ad-Dukhân",
+      "ar": "الدخان"
+    },
+    {
+      "number": 63,
+      "name": "Al-Munâfiqûn",
+      "ar": "المنافقون"
+    },
+    {
+      "number": 111,
+      "name": "Al-Masad",
+      "ar": "المسد"
+    },
+    {
+      "number": 43,
+      "name": "Az-Zukhruf",
+      "ar": "الزخرف"
+    },
+    {
+      "number": 45,
+      "name": "Al-Jâthiya",
+      "ar": "الجاثية"
+    },
+    {
+      "number": 100,
+      "name": "Al-ʿÂdiyât",
+      "ar": "العاديات"
+    },
+    {
+      "number": 102,
+      "name": "At-Takâthur",
+      "ar": "التكاثر"
+    },
+    {
+      "number": 104,
+      "name": "Al-Humaza",
+      "ar": "الهمزة"
+    },
+    {
+      "number": 107,
+      "name": "Al-Mâʿûn",
+      "ar": "الماعون"
+    }
+  ]
+]
