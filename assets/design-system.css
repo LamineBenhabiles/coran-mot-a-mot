@@ -508,10 +508,9 @@ html[data-ui-page="tesbih"] body :is(.tb-journey button small,.tb-hero > small,.
 html[data-ui-page="atlas"] body :is(.listview .desc small,#atlas-legend span,#atlas-count,#atlas-note,#atlas-detail .meta > *),
 html:root body .fo-compte small,
 html[data-ui-page="fatiha"] body .fil-notice :is(.frx,.arx),
-html[data-ui-page="khatm"] body :is(.kt > .frx,.attk small),
-html:root body #ligne .maison[data-retour-contextuel] small { font-size: 13px !important; }
-html:root body #ligne .maison[data-retour-contextuel] { max-width: 96px; }
-html:root body #ligne .maison[data-retour-contextuel] small { max-width: 84px; text-decoration: none; }
+html[data-ui-page="khatm"] body :is(.kt > .frx,.attk small) { font-size: 13px !important; }
+/* Retour de la carte de verset : flèche seule (demande de Lamine, 2026-12-20) ; la destination reste annoncée (aria-label, title). */
+html:root body #ligne .maison[data-retour-contextuel] small { display: none !important; }
 
 /* Commandes : 44 px minimum. Les petites références (pastilles 1:6, 93:7-8) gardent
    leur dessin mais reçoivent une zone de toucher étendue et un peu plus d’espace. */
