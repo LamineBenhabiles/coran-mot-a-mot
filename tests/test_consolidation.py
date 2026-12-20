@@ -41,5 +41,12 @@ class ConsolidationTests(unittest.TestCase):
                         a, b = sorted((luminance(surface), luminance(foreground)))
                         self.assertGreaterEqual((b + .05) / (a + .05), 4.5)
 
+    def test_offline_cache_guards(self):
+        source = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn('new Request(u, { cache: "no-cache" })', source)
+        self.assertIn('...self.SOURATES.map(s => s.page)', source)
+        self.assertIn('k.startsWith("mot-a-mot-")', source)
+        self.assertIn('e.request.mode === "navigate"', source)
+
 if __name__ == "__main__":
     unittest.main()
