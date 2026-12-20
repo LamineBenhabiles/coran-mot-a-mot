@@ -2189,6 +2189,50 @@
 // Les ouvertures par bouton mémorisent aussi la page de départ pour le retour contextuel.
 ;(()=>{
  if(!self.lecture)return;
+ // Mémoire de page de secours : Safari peut ignorer l’état d’historique écrit à la sortie
+ // de page. La même mémoire (défilement, sections, aperçu ouvert) est donc aussi gardée
+ // dans la session, par adresse, et relue lors d’un retour arrière.
+ const CLE_MEM="navigation-lecture-souvenirs-v1",memoires=[],memoriser0=lecture.memoriserPage;
+ if(memoriser0){
+  lecture.memoriserPage=fn=>{memoires.push(fn);return memoriser0(fn)};
+  addEventListener("pagehide",()=>{try{
+   const souvenir={url:location.href,y:scrollY};for(const fn of memoires)Object.assign(souvenir,fn());
+   const o=JSON.parse(sessionStorage.getItem(CLE_MEM)||"{}");delete o[location.href];o[location.href]=souvenir;
+   const k=Object.keys(o);if(k.length>30)delete o[k[0]];sessionStorage.setItem(CLE_MEM,JSON.stringify(o));
+  }catch{}});
+  if(!lecture.reprisePage&&performance.getEntriesByType("navigation")[0]?.type==="back_forward"){
+   try{const m=JSON.parse(sessionStorage.getItem(CLE_MEM)||"{}")[location.href];if(m&&m.url===location.href)lecture.reprisePage=m}catch{}
+  }
+ }
+ // Al-Fâtiha et ses parcours : au retour d’une sourate, rouvrir l’aperçu d’où l’on est parti
+ // et retrouver exactement le défilement (y compris après le saut automatique vers l’ancre #famille-N).
+ if(/\/fatiha\.html$/.test(location.pathname)&&self===top){
+  const CLE_FA="fatiha-retour-apercu";
+  addEventListener("pagehide",()=>{try{
+   const b=document.querySelector("#fatiha-page .fil-step.ouv .fo-sourate");
+   sessionStorage.setItem(CLE_FA,JSON.stringify({url:location.href,y:Math.round(scrollY),n:b?+b.dataset.n:0}));
+  }catch{}});
+  const retrouver=()=>{
+   let o=null;try{o=JSON.parse(sessionStorage.getItem(CLE_FA)||"null");sessionStorage.removeItem(CLE_FA)}catch{}
+   if(!o||o.url!==location.href)return;
+   const b=o.n&&document.querySelector(`#fatiha-page .fil-step .fo-sourate[data-n="${o.n}"]`);
+   if(b&&!b.closest("[hidden]")&&b.getAttribute("aria-expanded")!=="true"&&self.actionsLectureSourate){
+    const li=b.parentElement,zone=li.querySelector(".fs"),actions=li.querySelector(".fa-lecture-actions");
+    if(zone){
+     document.querySelectorAll("#fatiha-page .fil-step.ouv").forEach(x=>{x.classList.remove("ouv");x.querySelector(".fs").hidden=true;x.querySelector(".fo-sourate").setAttribute("aria-expanded","false")});
+     const f=self.SOURATES?.find(x=>x.n===o.n);
+     if(actions&&f)actions.innerHTML=actionsLectureSourate(o.n,f.versets,{ar:document.documentElement.dataset.langue==="ar"});
+     zone.hidden=false;li.classList.add("ouv");b.setAttribute("aria-expanded","true");
+    }
+   }
+   const y=o.y;scrollTo({top:y,behavior:"instant"});requestAnimationFrame(()=>scrollTo({top:y,behavior:"instant"}));
+  };
+  addEventListener("pageshow",e=>{
+   if(e.persisted){retrouver();return}
+   if(document.readyState==="complete")requestAnimationFrame(retrouver);
+   else addEventListener("load",()=>requestAnimationFrame(retrouver),{once:true});
+  });
+ }
  const cle=s=>s===19?"maryam":s===50?"qaf":"s"+s;
  function nomEcran(){
   const u=new URL(location.href),f=u.pathname.split("/").pop()||"index.html";
@@ -2200,6 +2244,27 @@
  lecture.ouvrir=function(s,v,page){noter(new URL(page,location.href).href);return ouvrir0.apply(this,arguments)};
  lecture.consulter=function(s,v,page){const u=new URL(page,location.href);u.searchParams.set("v",v);noter(u.href);location.href=u.href};
  lecture.consultation=false;
+ // Carte du lecteur : sa hauteur suit la place réellement visible jusqu’à la barre
+ // Précédent / Suivant (sur iPhone, les barres de Safari peuvent fausser la mesure initiale).
+ if(/\/sourates\//.test(location.pathname)&&self===top){
+  const ajuster=()=>{
+   const pg=document.getElementById("page"),nav=document.querySelector("nav.bar");
+   if(!pg||!nav||!pg.style.getPropertyValue("--hc"))return;
+   const h=Math.floor(nav.getBoundingClientRect().top-(pg.getBoundingClientRect().top+scrollY)-14);
+   const actuel=parseFloat(pg.style.getPropertyValue("--hc"));
+   if(h>=260&&Math.abs(h-actuel)>2)pg.style.setProperty("--hc",h+"px");
+  };
+  const plusTard=()=>{setTimeout(ajuster,60);setTimeout(ajuster,400)};
+  ["resize","pageshow","orientationchange","load"].forEach(t=>addEventListener(t,plusTard));
+  window.visualViewport?.addEventListener("resize",plusTard);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)plusTard()});
+  document.addEventListener("DOMContentLoaded",()=>{
+   plusTard();
+   // Toute nouvelle mesure de la carte (polices, barre, transitions) est revérifiée.
+   const pg=document.getElementById("page");
+   if(pg)new MutationObserver(()=>setTimeout(ajuster,0)).observe(pg,{attributes:true,attributeFilter:["style"]});
+  });
+ }
  const q=new URLSearchParams(location.search),m=location.pathname.match(/\/sourates\/(\d{3})-[^/]*$/);
  if(!m||self!==top||q.has("cadre"))return;
  const s=+m[1],v=Number(q.get("v")),n=self.VC?.[s-1];
