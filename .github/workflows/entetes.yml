@@ -15,10 +15,14 @@ jobs:
   entetes:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [light, dark, soir, kenzy, djohra, kaaba]
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: |
           python -m http.server 8765 > /tmp/coran-http.log 2>&1 &
-          python tests/entetes-browser.py
+          python tests/entetes-browser.py --theme ${{ matrix.theme }}

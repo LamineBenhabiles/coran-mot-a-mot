@@ -1,8 +1,9 @@
 """Contrôler le titre et les commandes sans modifier les données personnelles."""
+import argparse
 from playwright.sync_api import sync_playwright
 
 BASE = "http://localhost:8765/"
-PAGES = ("index.html", "explorer.html", "vocabulaire.html", "pratiquer.html", "espace.html", "fatiha.html", "noms-allah.html", "activite.html", "atlas.html")
+PAGES = ("index.html", "explorer.html", "vocabulaire.html", "pratiquer.html", "espace.html", "fatiha.html", "noms-allah.html", "activite.html", "atlas.html", "personnages.html")
 THEMES = ("light", "dark", "soir", "kenzy", "djohra", "kaaba")
 LANGUES = ("fr", "ar", "deux")
 TAILLES = ((320, 640), (390, 844), (430, 932), (844, 390), (1280, 800))
@@ -42,10 +43,16 @@ def verifier(page, url, langue, taille, theme):
     # Contrôle de la cible, sans ouvrir les réglages ni modifier le suivi.
     assert page.locator("body > #reglages").get_attribute("aria-label"),cas
 
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--theme",choices=THEMES)
+args=parser.parse_args()
+
 with sync_playwright() as p:
     browser=p.chromium.launch()
     compte=0
     for i,theme in enumerate(THEMES):
+        if args.theme and args.theme != theme:
+            continue
         for j,taille in enumerate(TAILLES):
             langue=LANGUES[(i+j)%len(LANGUES)]
             contexte=browser.new_context(viewport={"width":taille[0],"height":taille[1]},is_mobile=taille[0]<1000,has_touch=taille[0]<1000,service_workers="block")
@@ -55,6 +62,6 @@ with sync_playwright() as p:
                 verifier(page,url,langue,taille,theme)
                 compte+=1
             contexte.close()
-            print(theme,langue,taille,": 9 en-têtes validés",flush=True)
+            print(theme,langue,taille,": 10 en-têtes validés",flush=True)
     browser.close()
-print(f"{compte} contrôles d'en-têtes sur 6 thèmes, 3 langues et 5 fenêtres.",flush=True)
+print(f"{compte} contrôles d'en-têtes sur les thèmes sélectionnés, 3 langues et 5 fenêtres.",flush=True)
