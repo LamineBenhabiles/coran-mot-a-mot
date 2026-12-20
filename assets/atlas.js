@@ -114,7 +114,7 @@ function paint(){
 }
 const cache=new Map();
 async function verse(s,v){
- if(!cache.has(s)){const p=fetch(meta.get(s).page).then(r=>{if(!r.ok)throw Error("Verset");return r.text()}).then(h=>{const start=h.indexOf("const D=");if(start<0)throw Error("Corpus");const raw=h.slice(start+8).split("\n",1)[0].trim().replace(/;$/,"");const rows=JSON.parse(raw);if(!Array.isArray(rows)||rows.length!==meta.get(s).versets)throw Error("Corpus");return rows});cache.set(s,p);p.catch(()=>cache.delete(s))}
+ if(!cache.has(s)){const p=fetch(meta.get(s).page).then(r=>{if(!r.ok)throw Error("Verset");return r.text()}).then(async h=>{const external=h.match(/<script src="\.\.\/(donnees\/\d{3}-[a-z0-9-]+\.js)"><\/script>/);if(external){const r=await fetch(external[1]);if(!r.ok)throw Error("Corpus");h=await r.text()}const start=h.indexOf("const D=");if(start<0)throw Error("Corpus");const raw=h.slice(start+8).split("\n",1)[0].trim().replace(/;$/,"");const rows=JSON.parse(raw);if(!Array.isArray(rows)||rows.length!==meta.get(s).versets)throw Error("Corpus");return rows});cache.set(s,p);p.catch(()=>cache.delete(s))}
  const d=(await cache.get(s))[v-1];if(d?.n!==v||!Array.isArray(d.w))throw Error("Référence");return d;
 }
 // Comparaison lexicale : les extraits affichés gardent exactement leur graphie et leurs espaces.
