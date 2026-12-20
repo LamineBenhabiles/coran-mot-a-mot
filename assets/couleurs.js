@@ -96,6 +96,6 @@ self.CONNECTEURS = (()=>{
 // Pas de cadre de focus (« carrés bleus ») sur le site : demande de Lamine, 2026-12-19.
 (function(){
   var s=document.createElement("style");s.id="sans-focus";
-  s.textContent="*:focus,*:focus-visible{outline:none!important;box-shadow:none}*{-webkit-tap-highlight-color:transparent}";
+  s.textContent="*:focus:not(:focus-visible){outline:none!important;box-shadow:none}*{-webkit-tap-highlight-color:transparent}";
   (document.head||document.documentElement).appendChild(s);
 })();

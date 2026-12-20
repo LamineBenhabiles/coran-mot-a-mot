@@ -468,3 +468,13 @@ html:root[data-ui-page][data-theme=kaaba] :is(#revision .rev-carte,#rev-contenu 
  background:linear-gradient(165deg,#151515,#030303)!important;border-color:#6e5520!important;--fantome:#6e5520
 }
 html:root[data-ui-page] :is(#revision .rev-carte,#rev-contenu .rev-carte,#fs-carte,#cartes .cf) :is([lang=ar],.rev-ar,.ar){font-family:"Amiri Quran",Amiri,serif}
+
+/* Consolidation : focus clavier visible, sans modifier les dimensions des cartes. */
+html:root body :is(a[href],button,input,select,textarea,summary,[tabindex],[role="button"],[role="switch"]):focus-visible {
+ outline: 2px solid var(--red, currentColor) !important;
+ outline-offset: 3px !important;
+}
+html:root body #surahSearch:focus-within { border-color: var(--red); }
+@media (forced-colors: active) {
+ html:root body :is(a[href],button,input,select,textarea,summary,[tabindex],[role="button"],[role="switch"]):focus-visible { outline-color: Highlight !important; }
+}
