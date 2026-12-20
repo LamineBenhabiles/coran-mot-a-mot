@@ -364,10 +364,19 @@ html:root[data-ui-page=index][data-langue=ar] body>#reglages.reglages-haut{
 html:root[data-ui-page=index][data-langue=ar] body>#tesbih-haut{
  left:max(calc(64px + env(safe-area-inset-left,0px)),calc((100% - var(--ui-width))/2 + 64px));right:auto
 }
-/* Le titre s'aligne sur le bord des cartes et laisse la place aux deux icônes. */
-html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:0 104px}
-html:root[data-ui-page=index][data-langue=ar] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:104px 0}
-@media(min-width:620px){html:root[data-ui-page=index] body:has(#tesbih-haut) .entete-accueil h1{padding-inline:104px}}
+/* Les commandes de l'en-tête occupent toujours la fin logique de la ligne :
+   à droite en français/bilingue, à gauche en arabe. Le titre suit sa propre
+   direction RTL et réserve la même place à ces commandes, sans inverser
+   à nouveau les marges. */
+html[data-ui-shell=page]{--ui-header-reserve:calc(var(--ui-touch) + var(--ui-space-2));--ui-header-safe:env(safe-area-inset-right,0px)}
+html[data-ui-shell=page][data-langue=ar]{--ui-header-safe:env(safe-area-inset-left,0px)}
+html[data-ui-shell=page][data-ui-page=index] body:has(> #tesbih-haut){--ui-header-reserve:calc(2 * var(--ui-touch) + var(--ui-space-4))}
+html:root[data-ui-shell=page] :is(body > main > h1.ui-title,body > main > header > h1.ui-title){
+ padding-inline:0 calc(var(--ui-header-reserve) + var(--ui-header-safe));
+}
+html:root[data-ui-shell=page] :is(body > main > h1.ui-title,body > main > header > h1.ui-title) > :is(.ui-title-fr,.ui-title-ar){
+ min-width:0;max-width:100%;overflow-wrap:break-word;
+}
 @media(prefers-reduced-transparency:reduce){html:root[data-ui-page] body>.raccourcis-accueil{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(max-width:360px){
  html:root[data-ui-page=index]:not([data-langue=ar]):not([data-langue=fr]) body .method-label{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}
