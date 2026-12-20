@@ -17,6 +17,7 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 ## Architecture commune du lecteur — règles techniques
 
 - Les 114 routes historiques `sourates/*.html` restent stables. Les données de chaque sourate résident dans `donnees/<identifiant>.js`, sous la déclaration classique `const D=`. Ne pas convertir en module sans vérifier la portée des consommateurs.
+- Navigation native pilote : `assets/lecteur-navigation.js` mutualise la sauvegarde, le retournement et les commandes de navigation d’Al-Fâtiha, Al-Baqara et Al-Muddaththir. Les fonctions locales restent accessibles à extras.js ; conserver les clés de stockage, les fragments, les transitions et le gestionnaire commun navigationCarte. Ne généraliser qu’après validation navigateur en ligne et hors ligne.
 - Les styles communs résident dans `assets/lecteur-base.css` ; l'inscription du service worker dans `assets/lecteur-hors-ligne.js`. Privilégier ces composants aux duplications locales.
 - Le service worker précache les pages et leurs données dérivées du catalogue SOURATES. Toute modification doit préserver le fonctionnement hors ligne et les caches étrangers au site.
 - Atlas et Parcours doivent conserver la compatibilité avec les données intégrées et externalisées. Préserver les clés de progression et les favoris.

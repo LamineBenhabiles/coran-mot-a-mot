@@ -15,7 +15,7 @@ Dernière mise à jour : 20 décembre 2026.
 | Lecture hors ligne Chromium | 114/114 validées | PR 132 |
 | Charte 4.0 | Intégrée | PR 133 |
 | Utilitaires JavaScript communs | 114/114 | PR 134 |
-| Navigation commune | À commencer | — |
+| Navigation commune | 3 pilotes préparés ; validation navigateur requise | Branche consolidation-navigation-pilote |
 | Moteur de lecture unique | À faire | — |
 | Simplification ergonomique | À poursuivre | — |
 | Sources et licences | À vérifier | — |
@@ -24,7 +24,7 @@ Dernière mise à jour : 20 décembre 2026.
 
 ## Prochaine intervention
 
-Auditer les différences de navigation entre les lecteurs avant mutualisation réversible. Préserver les cartes, transitions, gestes, favoris, progression et URL.
+L’audit des 114 lecteurs confirme les fonctions de navigation similaires, avec deux préfixes de stockage historiques (Maryam et Qâf) et un traitement de fin particulier pour An-Nâs. Les trois pilotes disposent d’un composant de navigation commun et d’un script inverse. Tests unitaires Node, 7 tests statiques Python et reconstruction exacte des trois pages d’origine réussis localement. Chromium local indisponible, téléchargement bloqué (403) : attendre les tests GitHub Actions en ligne et hors ligne avant fusion, puis généraliser par lots en conservant les exceptions. Aucun changement des données, transitions ou styles.
 
 ## Suivi
 

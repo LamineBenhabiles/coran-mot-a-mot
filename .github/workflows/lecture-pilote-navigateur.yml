@@ -81,3 +81,4 @@ jobs:
               assert not errors,errors
               browser.close()
           PY
+          python tests/navigation-pilote-browser.py
