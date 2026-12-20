@@ -1927,12 +1927,70 @@
     var cible = e.target;
     minuteur = setTimeout(function () { minuteur = null; laisse = true; cible.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); laisse = false; }, 260);
   }, true);
-  // toucher n'importe où sur la fiche d'un mot la ferme (sauf liens et boutons)
-  document.addEventListener("click", function (e) {
-    var sh = e.target.closest && e.target.closest("#sheet");
-    if (!sh || e.target.closest("a,button,summary,input,select,.echos-coraniques,.contrastes-coraniques,#atlas-tiroir")) return;
-    var x = document.getElementById("sx"); if (x) x.click();
+  // BEGIN PANNEAUX CONTEXTUELS COMMUNS
+  // Un tiroir fermé ne doit être ni focalisable ni annoncé comme une fenêtre active.
+  // Le contenu reste consultable ; seuls la croix, le fond extérieur et Échap ferment.
+  document.addEventListener("DOMContentLoaded",()=>{
+    const sh=document.getElementById("sheet"),sx=document.getElementById("sx");
+    if(!sh||!sx)return;
+    let ouvert=false,retour=null;
+    const estOuvert=()=>sh.classList.contains("open");
+    const mot=()=>!!sh.querySelector(".mov button[data-m]");
+    const utilisable=b=>!!(b?.isConnected&&!b.disabled&&b.getClientRects().length&&!b.closest('[hidden],[inert],[aria-hidden="true"]'));
+    function actualiserMot(){
+      if(retour?.i!=null&&mot()){
+        const b=document.querySelector("#ar .w.on");
+        if(b)retour.i=b.dataset.i;
+      }
+    }
+    function origine(){
+      if(!retour)return null;
+      if(retour.i!=null){
+        const ar=document.querySelector('#ar .w[data-i="'+retour.i+'"]');
+        const fr=document.querySelector('#fFr .fw[data-i="'+retour.i+'"]');
+        return [retour.fr?fr:ar,retour.fr?ar:fr].find(utilisable);
+      }
+      return retour.id?document.getElementById(retour.id):retour.el;
+    }
+    function synchroniser(){
+      const prochain=estOuvert();
+      sh.inert=!prochain;
+      sh.setAttribute("aria-hidden",String(!prochain));
+      if(prochain&&!ouvert&&!sh.contains(document.activeElement))sx.focus({preventScroll:true});
+      if(!prochain&&ouvert){
+        const actif=document.activeElement,cible=origine();
+        // Les retours explicites de l’Atlas et des repères ont priorité.
+        if(utilisable(cible)&&(!actif||actif===document.body||sh.contains(actif)))cible.focus({preventScroll:true});
+        retour=null;
+      }
+      ouvert=prochain;
+    }
+    synchroniser();
+    new MutationObserver(synchroniser).observe(sh,{attributes:true,attributeFilter:["class"]});
+    document.addEventListener("click",e=>{
+      if(estOuvert()){actualiserMot();return}
+      const b=e.target.closest?.("#ar .w,#fFr .fw,#go,#lampe,#repere-passage,#atlas-verset,#infoVerset,.expression-marker");
+      if(!b){retour=null;return}
+      retour=b.matches(".w,.fw")?{i:b.dataset.i,fr:b.matches(".fw")}:{id:b.id,el:b};
+    },true);
+    document.addEventListener("keydown",e=>{
+      if(!estOuvert()||document.querySelector("dialog[open]"))return;
+      if(e.key==="Escape"){actualiserMot();return}
+      // Les flèches restent utiles aux mots, mais ne changent jamais de verset depuis une autre fiche.
+      if(["ArrowLeft","ArrowRight"].includes(e.key)&&(!mot()||e.target.closest?.("input,textarea,select,[contenteditable=true]"))){
+        e.stopImmediatePropagation();return;
+      }
+      if(e.key==="Tab"){
+        const c=[...sh.querySelectorAll('button,a[href],input,select,textarea,summary,iframe,[tabindex]')].filter(b=>b.tabIndex>=0&&utilisable(b));
+        if(!c.length)return;
+        const premier=c[0],dernier=c[c.length-1],a=document.activeElement;
+        if(!sh.contains(a)||(e.shiftKey?a===premier:a===dernier)){
+          e.preventDefault();(e.shiftKey?dernier:premier).focus({preventScroll:true});
+        }
+      }
+    },true);
   });
+  // END PANNEAUX CONTEXTUELS COMMUNS
 
   // ---- fête
   function fete() {

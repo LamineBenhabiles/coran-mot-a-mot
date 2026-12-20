@@ -1,0 +1,25 @@
+name: Fiches et panneaux contextuels
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/extras.js'
+      - 'assets/lecture.js'
+      - 'assets/lecteur-moteur.js'
+      - 'assets/carte-cadre.js'
+      - 'index.html'
+      - 'tests/panneaux-browser.py'
+      - '.github/workflows/panneaux.yml'
+permissions:
+  contents: read
+jobs:
+  panneaux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 > /tmp/coran-http.log 2>&1 &
+          python tests/panneaux-browser.py
