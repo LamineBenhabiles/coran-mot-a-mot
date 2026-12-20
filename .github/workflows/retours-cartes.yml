@@ -1,0 +1,25 @@
+name: Retours des cartes intégrées
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/carte-cadre.js'
+      - 'assets/extras.js'
+      - 'assets/lecture.js'
+      - 'noms-allah.html'
+      - 'questions.html'
+      - 'tests/retours-cartes-browser.py'
+      - '.github/workflows/retours-cartes.yml'
+permissions:
+  contents: read
+jobs:
+  retours:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 > /tmp/coran-http.log 2>&1 &
+          python tests/retours-cartes-browser.py

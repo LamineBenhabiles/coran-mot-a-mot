@@ -6,7 +6,7 @@
  const sauver=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
  const racine=new URL("../",document.currentScript.src);
  const page=s=>{const x=SOURATES.find(a=>a.n===s);return x?new URL(x.page,racine).href:null};
- let actif=null;
+ let actif=null,pleinActif=null;
  window.cadreEtat=()=>actif&&actif.etat();
  window.cadreAller=n=>actif&&actif.aller(n);
  window.cadreFermer=()=>actif&&actif.fermer&&actif.fermer();
@@ -21,6 +21,8 @@
   "body.carte-plein-fige{position:fixed;left:0;right:0;width:100%;overflow:hidden}";
  document.head.append(css);
  function monter(hote,{items,identifiant=x=>x.s+":"+x.v,cle,debut,fermer,query="",progression}){
+  // Un lecteur plein écran précédent doit être fermé, pas seulement vidé.
+  if(pleinActif&&pleinActif.hote!==hote)pleinActif.fermer();
   actif?.detruire();
   const vue=document.createElement("iframe");
   vue.className="carte-cadre";vue.allow="web-share; autoplay; clipboard-write";vue.title="Verset";
@@ -56,19 +58,39 @@
  }
  // Plein écran, comme la page de la sourate ; la maison de la carte le referme.
  function plein(options){
+  // Fermer et nettoyer l’ancien lecteur avant de saisir le nouveau contexte.
+  // L’événement natif close est asynchrone : la fermeture et le nettoyage doivent être idempotents.
+  pleinActif?.fermer();
+  const origine=document.activeElement;
   const d=document.createElement("dialog");d.className="carte-plein";if(options.libelle)d.setAttribute("aria-label",options.libelle);
   document.body.append(d);
-  // Figer la page dessous pendant la lecture (comme le Tesbih, dont la page ne défile pas), position rendue à la fermeture.
-  const b=document.body,y=scrollY,fige=!b.classList.contains("carte-plein-fige");
+  // Figer la page dessous pendant la lecture (y compris sur iOS), sans perdre son style initial.
+  const b=document.body,y=scrollY,top=b.style.top,fige=!b.classList.contains("carte-plein-fige");
   if(fige){b.style.top=-y+"px";b.classList.add("carte-plein-fige")}
-  const defiger=()=>{if(!fige)return;b.classList.remove("carte-plein-fige");b.style.top="";scrollTo(0,y)};
-  const c=monter(d,{...options,fermer:()=>d.close()});
-  // Retour arrière du navigateur (ou balayage iOS) pendant la lecture : on referme le lecteur,
-  // sinon il resterait ouvert par-dessus la page et bloquerait les touchers.
-  const surNavigation=()=>{if(d.open)d.close()};
-  addEventListener("popstate",surNavigation);addEventListener("hashchange",surNavigation);
-  d.addEventListener("close",()=>{defiger();removeEventListener("popstate",surNavigation);removeEventListener("hashchange",surNavigation);c.detruire();d.remove();options.apres&&options.apres()});
-  d.showModal();
+  const defiger=()=>{if(!fige)return;b.classList.remove("carte-plein-fige");b.style.top=top;scrollTo({top:y,behavior:"instant"})};
+  let c,termine=false;
+  const moi={hote:d,fermer};
+  function fin(notifier=true){
+   if(termine)return;termine=true;
+   if(pleinActif===moi)pleinActif=null;
+   removeEventListener("popstate",surNavigation);removeEventListener("hashchange",surNavigation);
+   d.removeEventListener("close",surFermeture);
+   c?.detruire();d.remove();defiger();
+   if(origine?.isConnected&&origine!==b)origine.focus({preventScroll:true});
+   // Les callbacks des modules restent prioritaires (mise à jour de la reprise, focus explicite…).
+   if(notifier)options.apres?.();
+  }
+  function fermer(){if(d.open)d.close();fin()}
+  const surFermeture=()=>fin();
+  // Le retour navigateur ou une modification du fragment ferme le lecteur courant.
+  const surNavigation=()=>fermer();
+  try{
+   c=monter(d,{...options,fermer});
+   pleinActif=moi;
+   addEventListener("popstate",surNavigation);addEventListener("hashchange",surNavigation);
+   d.addEventListener("close",surFermeture);
+   d.showModal();
+  }catch(e){fin(false);throw e}
   return c;
  }
  window.CarteCadre={monter,plein};
