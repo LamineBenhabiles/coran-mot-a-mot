@@ -58,6 +58,7 @@
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail"><div class="grab"></div><button class="sx" id="sx" aria-label="Fermer">×</button><div id="sb"></div></section>
 <script src="../assets/lecteur-utilitaires.js"></script>
+<script src="../assets/lecteur-navigation.js"></script>
 <script src="../donnees/071-nuh.js"></script>
 <script>
 {
@@ -66,7 +67,7 @@ const {$,esc,AD}=self.CoranLecteurUtilitaires;
 let part=0,NM=1,cur=0,sel=-1,seen=new Set();
 try{const s=+localStorage.getItem("s71-v");if(s>=1&&s<=28)cur=s-1;JSON.parse(localStorage.getItem("s71-seen")||"[]").forEach(x=>seen.add(x))}catch(e){}
 const occ={};D.forEach((v,vi)=>v.w.forEach((w,wi)=>{if(w.r){(occ[w.r]=occ[w.r]||[]).push([vi,wi])}}));
-function save(){try{localStorage.setItem("s71-v",cur+1);localStorage.setItem("s71-seen",JSON.stringify([...seen]))}catch(e){}}
+function save(){self.CoranLecteurNavigation.sauvegarder("s71",cur,seen)}
 function render(){
  const v=D[cur],M=self.morceaux?morceaux(v.w):[[0,v.w.length]];if(sel>=0)part=Math.max(0,M.findIndex(m=>sel>=m[0]&&sel<m[1]));part=Math.max(0,Math.min(M.length-1,part));NM=M.length;const [m0,m1]=M[part],last=part===M.length-1,pt=M.length>1?` · partie ${part+1}/${M.length}`:"";seen.add(cur+1);save();self.lecture&&lecture.vu(71,v.n);
  $("vn").textContent="Verset "+v.n+pt;$("go").textContent=v.n+" / 28";
@@ -74,8 +75,13 @@ function render(){
  $("tr").innerHTML=self.lierFr?lierFr(v,esc):esc(v.fr);$("vn2").textContent="Verset "+v.n+pt+" · Français";$("mam").innerHTML=v.w.map(w=>`<span class="mw"><b>${esc(w.a)}</b><i>${esc(w.f)}</i></span>`).slice(m0,m1).join("");$("trl").href="https://quranenc.com/fr/browse/french_hameedullah";
  $("prev").disabled=cur===0&&part===0;{const fin=cur===27&&last,b=$("next");b.disabled=false;b.textContent=fin?"Terminer":last?"Suivant ›":"Suite ›";b.classList.toggle("fin",fin);}
 }
-function retourner(x){const f=$("flip"),inv=x??!f.classList.contains("inv");f.classList.toggle("inv",inv);$("fFr").setAttribute("aria-hidden",!inv);$("fAr").setAttribute("aria-hidden",inv);if(x==null){const r=$("page").getBoundingClientRect();if(r.top<0)window.scrollTo({top:scrollY+r.top-12,behavior:"smooth"})}}
-function go(i,w,p){part=p??0;self.lecture&&lecture.stop();retourner(!!(self.frDabord&&frDabord()));cur=Math.max(0,Math.min(27,i));sel=w??-1;render();window.scrollTo({top:0});if(w!=null)word(w);}
+function retourner(x){self.CoranLecteurNavigation.retourner(x)}
+const navigation=self.CoranLecteurNavigation.creer({
+ etat:{get part(){return part},set part(v){part=v},get NM(){return NM},
+       get cur(){return cur},set cur(v){cur=v},set sel(v){sel=v}},
+ max:27,render,word,grid,terminer:()=>{location.href="../"}
+});
+function go(i,w,p){navigation.go(i,w,p)}
 function open(html){$("sb").innerHTML=html;$("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").scrollTop=0;$("sx").focus({preventScroll:true})}
 function close(){$("sheet").classList.remove("open");$("scrim").classList.remove("open");sel=-1;render()}
 function word(i){
@@ -105,7 +111,7 @@ $("sb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
  if(b.dataset.g!=null){close();go(+b.dataset.g)}
  else if(b.dataset.v!=null){go(+b.dataset.v,+b.dataset.w)}
  else if(b.dataset.m){word(sel+ +b.dataset.m)}});
-$("prev").onclick=()=>{if(part>0){part--;sel=-1;retourner(!!(self.frDabord&&frDabord()));render();window.scrollTo({top:0})}else go(cur-1,undefined,99)};$("next").onclick=()=>{if($("next").classList.contains("fin"))location.href="../";else if(part<NM-1){part++;sel=-1;retourner(!!(self.frDabord&&frDabord()));render();window.scrollTo({top:0})}else go(cur+1)};$("go").onclick=grid;
+navigation.installer();
 $("scrim").onclick=close;$("sx").onclick=close;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close();
  const o=$("sheet").classList.contains("open");

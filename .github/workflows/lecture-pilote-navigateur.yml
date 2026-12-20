@@ -82,3 +82,4 @@ jobs:
               browser.close()
           PY
           python tests/navigation-pilote-browser.py
+          python tests/navigation-globale-browser.py
