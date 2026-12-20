@@ -49,6 +49,25 @@ jobs:
               assert page.evaluate("JSON.parse(localStorage.getItem('s1-seen')).includes(2)")
               context.set_offline(False)
               print('Progression Al-Fatiha conservée après rechargement en ligne et hors ligne')
+              # Exécuter les fonctions réelles des deux modules, isolées de leur interface.
+              for asset,fn in [('atlas.js','verse'),('parcours.js','dictionnaire')]:
+                  page.goto('http://localhost:8765/index.html',wait_until='load')
+                  source=page.evaluate("async a => await (await fetch('assets/'+a)).text()",asset)
+                  start=source.index('async function '+fn+'(')
+                  end=source.index('\n}',start)+2 if fn=='verse' else source.index('\n }',start)+3
+                  function=source[start:end]
+                  result=page.evaluate("""async ({fn,code}) => {
+                    const cache=new Map(),meta=new Map(SOURATES.map(s=>[s.n,s]));
+                    const read=eval('('+code+')');
+                    const out=[];
+                    for(const s of [1,2,74,3]){
+                      const d=fn==='verse'?await read(s,1):(await read(s))[0];
+                      out.push(d.n===1 && Array.isArray(d.w) && d.w.length>0);
+                    }
+                    return out;
+                  }""",{"fn":fn,"code":function})
+                  assert all(result), (asset,result)
+                  print(asset,'compatibilité données pilotes et données intégrées OK')
               assert not errors,errors
               browser.close()
           PY
