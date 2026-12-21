@@ -50,7 +50,17 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
   self.rangRoleSourate=n=>n===1?-1:(({p:0,d:1,c:2})[ROLES[n]]??3);
   self.iconeRole=(r,{texte=false}={})=>{const ar=document.documentElement.dataset.langue==="ar",l=ROLE_NOM[r][ar?1:0];return `<span class="tg fo-role fo-role-${r}" role="img" title="${l}" aria-label="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${ROLE_SVG[r]}</svg></span>`+(texte?`<b>${l}</b>`:"")};
   // Légende des trois symboles (Al-Fâtiha, Fil d’or, tri par rôle de l’accueil).
-  self.legendeRoles=()=>`<p class="legende-roles">${["p","d","c"].map(r=>`<span>${iconeRole(r,{texte:true})}</span>`).join("")}</p>`;
+  // V31 : chaque symbole de la légende est un bouton-filtre (un toucher = ce rôle seulement, 2e toucher = tout).
+  self.legendeRoles=()=>{const ar=document.documentElement.dataset.langue==="ar";return `<p class="legende-roles" role="group" aria-label="${ar?"تصفية حسب الدور":"Filtrer par rôle"}">${["p","d","c"].map(r=>`<button type="button" class="leg-role" data-role-filtre="${r}" aria-pressed="false">${iconeRole(r,{texte:true})}</button>`).join("")}</p>`};
+  document.addEventListener("click",e=>{
+    const b=e.target.closest?.("[data-role-filtre]");if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    const leg=b.closest(".legende-roles"),zone=leg.closest('#parts,section.f-panel,[id^="fo-parcours-"]')||leg.parentElement;
+    const on=b.getAttribute("aria-pressed")!=="true",r=b.dataset.roleFiltre;
+    leg.querySelectorAll("[data-role-filtre]").forEach(x=>x.setAttribute("aria-pressed",String(on&&x===b)));
+    zone.querySelectorAll("a.s").forEach(a=>{const li=a.closest("li");if(!li)return;li.hidden=on&&!a.querySelector(".fo-role-"+r)});
+    zone.classList.toggle("filtre-role",on);
+  },true);
   self.carteSourate=(n,d,{parMots=false,favori=false,direct=false}={})=>{
     const [num,nom,ar,v]=CHAPITRES[n-1],mk=LIEU[n-1]==="M";
     const c=lecture.coeurs(n);
@@ -59,13 +69,13 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
     const arL=document.documentElement.dataset.langue==="ar",libF=arL?"عدد القراءات الكاملة: "+fois:fois+(fois>1?" lectures complètes":" lecture complète");
     const nombre=parMots?lecture.motsParSourate[n-1].toLocaleString("fr-CA"):v;
     const inner=`<span class="num">${num}</span><span class="t">
-      <span class="l1"><b>${d?d.fr:nom}</b><span class="ar nom-sourate-ar" dir="rtl" lang="ar">${ar}</span></span>
+      <span class="l1"><b>${d?d.fr:nom}</b><span class="ar nom-sourate-ar" dir="rtl" lang="ar">${ar}</span>${etoile(n,favori,direct)}</span>
       <small><span class="tgi">
         <span class="tg ay"><i>${parMots?"كلمة":"آية"}</i><b>${nombre}</b></span>
         <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
         ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}
         <span class="tg avance" ${attributsParties(n,c.k,c.t)} title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>${ROLES[n]?iconeRole(ROLES[n]):""}
-      </span>${fois?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}${etoile(n,favori,direct)}</small></span>`;
+      </span>${fois?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}</small></span>`;
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
     return `<a class="s ${mk?"mk":"md"}${fois?" luj":""}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
   };

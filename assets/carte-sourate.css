@@ -67,3 +67,12 @@
 .legende-roles{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:2px 0 8px;font-size:13px;color:var(--mut)}
 .legende-roles>span{display:inline-flex;align-items:center;gap:5px}.legende-roles .fo-role{display:inline-flex;padding:0;border:0;background:none;font-size:0}.legende-roles .fo-role::before{display:none!important}
 .legende-roles b{font-weight:500;color:inherit}
+/* V31 — Étoile en haut à droite, à côté du nom arabe ; légende des rôles = filtre. */
+.s .l1>.etf{order:3;width:40px;height:40px;margin:-6px -8px -6px 0}
+.s .l1>.etf svg{width:22px;height:22px}
+.legende-roles{gap:6px}
+.legende-roles .leg-role{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--mut);font:500 13px Literata,serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.legende-roles .leg-role[aria-pressed=true]{border-color:var(--red);color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.legende-roles .leg-role:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.filtre-role li.fo-groupe-tete,.filtre-role li.fo-partie{display:none}
+.cellules>li[hidden],#parts li[hidden]{display:none!important}
