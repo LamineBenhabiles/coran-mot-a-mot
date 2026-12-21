@@ -1,0 +1,34 @@
+name: Lecture directe — pilote
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lecture-directe.html'
+      - 'assets/lecture-directe.*'
+      - 'assets/lecteur-moteur.js'
+      - 'sw.js'
+      - 'tests/lecture-directe-browser.py'
+      - '.github/workflows/lecture-directe.yml'
+permissions:
+  contents: read
+jobs:
+  pilote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python -m http.server 8765 > /tmp/coran-pilote.log 2>&1 &
+          python tests/lecture-directe-browser.py --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lecture-directe-${{ matrix.browser }}
+          path: captures-lecture-directe/
+          if-no-files-found: ignore
