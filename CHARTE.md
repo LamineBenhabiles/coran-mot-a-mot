@@ -539,3 +539,9 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 - Choix de Lamine « suivre toute la synthèse » : halo « lue » adouci (bord doré 45 %, ombre 8 px à 15 %), « × N » seulement à partir de 2, plus de livre/ampoule dans les cellules.
 - Comprendre (livre) et Enseignements (ampoule) sont dans la page de lecture, en haut à gauche de la carte du verset (`#ligne .etudes-lect`, bloc V36 en fin de lecture.js). Le lecteur pas à pas est dans `assets/etude.js` (partagé avec l’accueil) ; transitions.js et fiches-etude.js sont chargés au premier toucher.
+
+## Cellule compacte (V37)
+
+- Demande de Lamine : plus de boutons-filtres Pilier / Développement / Charnière nulle part (`legendeRoles()` renvoie vide), plus de symbole de rôle ni de pastille de progression dans la cellule.
+- Ligne du bas, alignée à gauche : nombre de versets, lieu (Kaaba / coupole), sajda, « × N » (dès 2). Le (i) reste à droite dans Al-Fâtiha et le Fil d’or. Cellule plus basse (≈ 75 px).
+- Le tri « Par rôle » reste disponible.
