@@ -492,6 +492,7 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 ### Accueil : favoris et activité (V28)
 
 - Une étoile ronde (même bouton que le tri et la loupe) filtre la liste « Toutes les sourates » sur les favorites (clé `sourates-fav`, choix gardé dans `filtre-favoris`) ; elle est pleine et dorée quand le filtre est actif, masquée hors de la vue Sourates.
+- En fin de sourate (V42), « Favoris » ramène à l’accueil avec ce filtre allumé, sans passer par favoris.html ; « Toutes les sourates » ramène à l’accueil avec le filtre éteint.
 - La ligne « Aujourd’hui » porte une icône d’activité (courbe) et reste le lien vers Activité. Pas de rangée de raccourcis supplémentaire : Al-Fâtiha et le Fil d’or restent dans Découvrir.
 
 ## Lectures complètes dans les cellules de sourate (V29)

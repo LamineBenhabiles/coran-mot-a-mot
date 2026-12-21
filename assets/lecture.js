@@ -648,10 +648,15 @@
       if (typeof self.go==="function") { self.go(0); return; }
       set(cle(s)+"-v",1); location.reload();
     };
-    d.querySelector(".vers-favoris").onclick=()=>{ location.href="../favoris.html"; };
+    // Retour à l’accueil avec le filtre étoile (sourates favorites) allumé.
+    d.querySelector(".vers-favoris").onclick=()=>{
+      set("filtre-favoris",1);
+      location.href="../";
+    };
     if(fil)d.querySelector(".retour-sourates").remove();
     else d.querySelector(".retour-sourates").onclick=()=>{
       set("accueil-vue","sourates");
+      set("filtre-favoris",0);
       location.href="../";
     };
     d.addEventListener("close",()=>d.remove());
