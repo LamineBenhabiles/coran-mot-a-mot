@@ -6,7 +6,7 @@ const KAABA=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un verset de prosternation (signe ۩ dans le texte)
   const etoile=(n,on,direct)=>`<span class="etf${on?" on":""}" data-fs="${n}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${direct?"Retirer des sourates favorites":"Sourate favorite"}" title="Sourate favorite · سورة مفضلة">${ETF}</span>`;
   document.addEventListener("keydown",e=>{
-    if(e.target.matches?.("[data-fs],[data-parties],[data-info]") && (e.key==="Enter" || e.key===" ")){
+    if(e.target.matches?.("[data-fs],[data-parties],[data-info],[data-study]") && (e.key==="Enter" || e.key===" ")){
       e.preventDefault();
       if(!e.repeat)e.target.click();
     }
@@ -64,6 +64,9 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
     zone.querySelectorAll("a.s").forEach(a=>{const li=a.closest("li");if(!li)return;li.hidden=on&&!a.querySelector(".fo-role-"+r)});
     zone.classList.toggle("filtre-role",on);
   },true);
+  // V34 (Lamine) : sur l’accueil, plus de fiche ; Comprendre (livre) et Enseignements (ampoule) directement dans la cellule.
+  const ICO_ETUDE=["M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"];
+  const etudesCellule=ar=>{const l=ar?["افهم","الدروس المستفادة"]:["Comprendre","Enseignements"];return `<span class="etudes">${ICO_ETUDE.map((d,i)=>`<span class="etu" data-study="${i}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${l[i]}" title="${l[i]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></span>`).join("")}</span>`};
   self.carteSourate=(n,d,{parMots=false,favori=false,direct=false}={})=>{
     const [num,nom,ar,v]=CHAPITRES[n-1],mk=LIEU[n-1]==="M";
     const c=lecture.coeurs(n);
@@ -78,7 +81,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
         <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
         ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}
         <span class="tg avance" ${attributsParties(n,c.k,c.t)} title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>${ROLES[n]?iconeRole(ROLES[n]):""}
-      </span>${fois?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}${direct?"":`<span class="ifs" data-info role="button" tabindex="0" aria-label="${arL?"عن السورة":"À propos de la sourate"}" title="${arL?"عن السورة":"À propos de la sourate"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg></span>`}</small></span>`;
+      </span>${fois?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}${direct?"":(typeof self.ouvrirEtude==="function"?etudesCellule(arL):`<span class="ifs" data-info role="button" tabindex="0" aria-label="${arL?"عن السورة":"À propos de la sourate"}" title="${arL?"عن السورة":"À propos de la sourate"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg></span>`)}</small></span>`;
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
     return `<a class="s ${mk?"mk":"md"}${fois?" luj":""}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
   };

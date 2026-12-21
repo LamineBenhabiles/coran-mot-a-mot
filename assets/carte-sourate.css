@@ -82,3 +82,10 @@
 .s .ifs svg{width:22px;height:22px}
 .s[aria-expanded=true] .ifs{color:var(--red)}
 .s .ifs:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:50%}
+/* V34 — Livre (Comprendre) et ampoule (Enseignements) dans la cellule de l’accueil ; lueur plus intense. */
+.s .etudes{flex:none;display:inline-flex;margin:-6px -8px -6px auto}
+.s .tg.cumul+.etudes{margin-inline-start:2px}
+.s .etu{display:grid;place-items:center;width:42px;height:44px;color:var(--red);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.s .etu svg{width:22px;height:22px}
+.s .etu:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:50%}
+.s.luj{border-width:1.5px!important;border-color:#e2bd4a!important;background-image:linear-gradient(135deg,rgba(226,189,74,.24),rgba(226,189,74,.08))!important;box-shadow:0 0 0 1px #e2bd4a inset,0 0 14px 2px rgba(226,189,74,.75),0 0 40px 4px rgba(226,189,74,.45)!important}

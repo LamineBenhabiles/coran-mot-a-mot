@@ -524,3 +524,8 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 - Choix de Lamine (piste 1) : un toucher sur une cellule de sourate ouvre la lecture, là où on s’était arrêté (`versetReprise(n)` : dernier verset ouvert, sinon 1er non lu, sinon verset 1). Plus de double toucher.
 - Le bouton (i) en bas à droite de la cellule (`.ifs`, `data-info`) ouvre ou referme la fiche : accueil = position, lecture, Comprendre / Enseignements ; Al-Fâtiha et Fil d’or = « pourquoi ici » et lecture. Vaut partout via `gesteApercuSourate()` (carte-sourate.js). Pas de (i) sur les cartes `direct` (Favoris).
+
+## Comprendre et Enseignements dans la cellule (V34)
+
+- Accueil : plus de fiche sous la sourate (Lamine « je ne veux plus voir ça »). Un toucher = lecture là où on s’est arrêté ; livre = Comprendre, ampoule = Enseignements, directement dans la cellule (`.etudes`, `data-study`), seulement là où `ouvrirEtude` existe (accueil). Al-Fâtiha et Fil d’or gardent le (i) pour « pourquoi ici ».
+- Lueur des sourates lues plus intense (`.s.luj`).
