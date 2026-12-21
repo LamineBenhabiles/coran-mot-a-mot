@@ -296,7 +296,7 @@ Cette section consolide les décisions de Lamine du 2026-12-19 (PR 82 à 106). E
 
 ### Barre du bas (version 19)
 - Quatre onglets par défaut : Lire · Découvrir · Pratiquer · Moi (اقرأ · اكتشف · طبّق · أنا), puis Réglages dans le lecteur. Même sens en français et en arabe.
-- « Apprendre » devient « Mots et racines / الكلمات والجذور », rangé dans Découvrir (groupe « Chercher et relier ») ; ses retours mènent à Découvrir.
+- Règle (Lamine, version 19-1) : Découvrir = « je cherche ou je veux comprendre » ; Pratiquer = « je m’entraîne, je révise, je progresse ». « Apprendre » devient « Apprendre les mots / تعلّم الكلمات », dans Pratiquer (groupe « S’entraîner »), à côté du rappel et du quotidien.
 - Code : bloc délimité en fin de assets/lecture.js (routes renommées avant l’installation de la barre ; libellés de retour traduits par `lecture.retour`).
 
 ### Accueil
