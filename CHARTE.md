@@ -506,3 +506,7 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Le symbole du rôle (disque doré = Pilier, cercle = Développement, losange vert = Charnière) est posé par `carteSourate` : il apparaît sur toutes les cellules de sourate (accueil, Al-Fâtiha, Fil d’or, favoris), comme le compteur « × N ». Al-Fâtiha, point de départ, n’a pas de rôle.
 - La correspondance est dans `assets/carte-sourate.js` (copie de `ROLES` de fatiha.html). `legendeRoles()` affiche les 3 symboles avec leur nom : sous les outils de chaque famille d’Al-Fâtiha et de chaque parcours du Fil d’or, dans l’option du tri, et au-dessus de la liste triée par rôle.
 - Accueil : tri « Par rôle · Pilier, Développement, Charnière » (Al-Fâtiha en tête, puis Piliers, Développements, Charnières, chaque groupe dans l’ordre du Coran).
+
+## Accueil sans Sourates / Catégories (V30)
+
+- Le sélecteur Sourates / Catégories (#vues) est masqué : l’accueil montre toujours la liste des 114 sourates. `?sourate=N` fait défiler jusqu’à la sourate dans cette liste.
