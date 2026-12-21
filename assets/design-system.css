@@ -531,3 +531,19 @@ html[data-ui-page="sira"] body button.ref { position: relative; min-height: 30px
 html[data-ui-page="themes"] body .refs button::after,
 html[data-ui-page="sira"] body button.ref::after { content: ""; position: absolute; inset: -7px -2px; }
 html[data-ui-page="vie"] body #accueil-vie > a.retour-acc { min-height: 44px !important; }
+
+/* Version 20 : un seul modèle d’en-tête pour toutes les pages (Lamine, 21 décembre 2026).
+   Retour en pastille en haut à gauche, réglages en haut à droite, puis le titre français et arabe,
+   y compris quand le titre est placé dans une section (Dans ma vie, Paraboles). */
+html[data-ui-shell=page] body main :is(#accueil-vie,#galerie>header)>h1.ui-title{
+ box-sizing:border-box;min-height:44px;display:flex!important;align-items:baseline;flex-wrap:wrap;gap:2px var(--ui-space-3);color:var(--ink);
+ font:600 clamp(23px,5.8vw,28px)/1.3 var(--ui-font)!important;letter-spacing:-.025em;margin:0 0 var(--ui-space-4)!important;
+ padding-inline:0 52px;text-align:start;overflow-wrap:break-word;max-width:none
+}
+html[data-ui-shell=page] body main :is(#accueil-vie,#galerie>header)>h1.ui-title>:is(.ui-title-fr,b.frx){display:block!important;font:inherit!important;color:inherit;margin:0!important}
+html[data-ui-shell=page] body main :is(#accueil-vie,#galerie>header)>h1.ui-title>:is(.ui-title-ar,span.arx){display:block!important;font:400 clamp(20px,5.2vw,25px)/1.4 var(--ui-ar)!important;color:var(--red);margin:0!important;text-align:start!important}
+html[data-langue=fr][data-ui-shell=page] body main :is(#accueil-vie,#galerie>header)>h1.ui-title>:is(.ui-title-ar,span.arx),html[data-langue=ar][data-ui-shell=page] body main :is(#accueil-vie,#galerie>header)>h1.ui-title>:is(.ui-title-fr,b.frx){display:none!important}
+html[data-ui-page=paraboles] body #galerie>header{margin-top:0!important;padding-top:0!important}
+/* Retours internes du Fil d’or et d’Al-Fâtiha (« ‹ Les 7 parcours », « ‹ Les 7 versets ») : même pastille que les autres retours. */
+html body :is(#fil-standalone,#fatiha-page) :is(a,button).fil-back{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:44px;margin:0 0 6px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--red);text-decoration:none;font:600 15px/1.45 Literata,Georgia,serif;white-space:nowrap;cursor:pointer}
+html body :is(#fil-standalone,#fatiha-page) .fil-back .arx{font:400 17px/1.45 Amiri,serif;color:inherit}

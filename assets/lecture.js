@@ -2294,6 +2294,9 @@
  for(const [p,[fr,ar]] of Object.entries(noms))if(R[p]){R[p][0]=fr;R[p][1]=ar}
  if(R["vocabulaire.html"]){R["vocabulaire.html"][2]="pratiquer.html";R["vocabulaire.html"][3]="pratiquer.html"}
  if(R["racine.html"])R["racine.html"][3]="pratiquer.html";
+ // Fil d’or global : même enveloppe que les autres pages (titre, retour « ‹ Lire »).
+ if(!R["fil-or.html"])R["fil-or.html"]=["Fil d’or global","الخيط الناظم للقرآن","index.html","index.html","catalogue"];
+ if(ui.page==="fil-or.html"&&window.top===window.self){const h=document.documentElement;h.dataset.uiShell="page";h.dataset.uiLayout="catalogue"}
  const ar=()=>document.documentElement.dataset.langue==="ar";
  function renommer(){
   for(const [p,[fr,a]] of Object.entries(noms)){
