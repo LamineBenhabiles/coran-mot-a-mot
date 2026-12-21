@@ -493,3 +493,15 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 - Une étoile ronde (même bouton que le tri et la loupe) filtre la liste « Toutes les sourates » sur les favorites (clé `sourates-fav`, choix gardé dans `filtre-favoris`) ; elle est pleine et dorée quand le filtre est actif, masquée hors de la vue Sourates.
 - La ligne « Aujourd’hui » porte une icône d’activité (courbe) et reste le lien vers Activité. Pas de rangée de raccourcis supplémentaire : Al-Fâtiha et le Fil d’or restent dans Découvrir.
+
+## Lectures complètes dans les cellules de sourate (V29)
+
+- `carteSourate` lit `lecture.lectures()` (clé `lectures-sourates`) : dès qu’une sourate a été lue en entier au moins une fois, la cellule affiche une pastille dorée « × N » devant l’étoile et la cellule est « allumée » (classe `.luj` : bord doré et lueur).
+- Rien n’est affiché tant que la sourate n’a jamais été lue en entier (pas de « × 0 »).
+- Vaut partout où la cellule commune est utilisée (accueil, Al-Fâtiha, Fil d’or). La page Favoris garde son propre compteur (cartes `direct`).
+
+## Rôle des sourates sur toutes les cellules (V29)
+
+- Le symbole du rôle (disque doré = Pilier, cercle = Développement, losange vert = Charnière) est posé par `carteSourate` : il apparaît sur toutes les cellules de sourate (accueil, Al-Fâtiha, Fil d’or, favoris), comme le compteur « × N ». Al-Fâtiha, point de départ, n’a pas de rôle.
+- La correspondance est dans `assets/carte-sourate.js` (copie de `ROLES` de fatiha.html). `legendeRoles()` affiche les 3 symboles avec leur nom : sous les outils de chaque famille d’Al-Fâtiha et de chaque parcours du Fil d’or, dans l’option du tri, et au-dessus de la liste triée par rôle.
+- Accueil : tri « Par rôle · Pilier, Développement, Charnière » (Al-Fâtiha en tête, puis Piliers, Développements, Charnières, chaque groupe dans l’ordre du Coran).

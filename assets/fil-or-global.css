@@ -295,7 +295,7 @@ html[data-langue=ar] #atlas-fil .fo-lire-ic svg{margin:0 2px 0 0}
 /* V26 — Titre tout en haut (Al-Fâtiha, Fil d’or) : retour réduit à sa flèche, titre sur la même ligne que le retour et les réglages. */
 html body>main:is(#fil-standalone,#fatiha-page)>a.retour-acc{width:44px!important;min-width:44px!important;height:44px;padding:0!important;justify-content:center;border-radius:50%;gap:0}
 html body>main:is(#fil-standalone,#fatiha-page)>a.retour-acc>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-html body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title{font-size:21px!important;line-height:1.25!important;margin:-44px 0 10px!important;min-height:44px;padding-inline:56px 50px!important;align-content:center;align-items:baseline;column-gap:10px;row-gap:0}
+html body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title{font-size:21px!important;line-height:1.25!important;margin:-44px 0 10px!important;min-height:44px;padding-inline:56px 52px!important;align-content:center;align-items:baseline;column-gap:10px;row-gap:0}
 html body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title .ui-title-fr{font-size:21px!important;line-height:1.25!important}
 html body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title .ui-title-ar{font-size:21px!important;line-height:1.4!important;margin:0!important}
 html[dir=rtl] body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title{padding-inline:50px 56px!important}

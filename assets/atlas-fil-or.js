@@ -205,7 +205,7 @@ function accordeon(n){
     if(st.fr||st.ar){const pq=pourquoi(st.fr,st.ar,st);pq.classList.add("ouvert");pq.querySelector(".fo-pq-btn").replaceWith(pq.querySelector(".fo-pq-txt"));pq.querySelector(".fo-pq-plus").hidden=false;fs.append(pq)}
     fs.append(create("div",null,"fa-lecture-actions"));li.append(fs);ol.append(li);
    });
-   p.replaceChildren(outils,aide,ol);
+   p.replaceChildren(outils,aide,ol);outils.insertAdjacentHTML("afterend",self.legendeRoles?legendeRoles():"");
    maj[i]=()=>{if(self.ProgParcours)ProgParcours.suivi(suivi,g.steps.map(x=>x.n));
     ol.querySelectorAll(".fil-step>a.s").forEach(a=>{const b=cellule(+a.dataset.n,celluleSourate(+a.dataset.n));b.setAttribute("aria-expanded",a.getAttribute("aria-expanded"));a.replaceWith(b)});
     ol.querySelectorAll(".fil-step.ouv>a.s").forEach(actions)};
