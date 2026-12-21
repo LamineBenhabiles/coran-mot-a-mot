@@ -58,9 +58,21 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
   };
   // Cellules de sourate hors de l’accueil : même carte, étoile favorite partagée (clé sourates-fav).
   const favoris=()=>{try{return (JSON.parse(localStorage.getItem("sourates-fav"))||[]).map(Number)}catch(e){return[]}};
+  // Sourate lue en entier (clé « lus », lue à chaque appel pour rester juste au retour sur la page).
+  self.sourateLue=n=>{
+    let l="";try{l=localStorage.getItem("lus")||""}catch(_){}
+    let a=0;for(let k=0;k<n-1;k++)a+=Number(CHAPITRES[k][3]);
+    const v=Number(CHAPITRES[n-1][3]);if(l.length<a+v)return false;
+    for(let i=a;i<a+v;i++)if(l.charCodeAt(i)!==49)return false;
+    return true;
+  };
+  // Cellules de parcours : un repère « Lue » devant l’étoile quand tous les versets sont lus.
+  const marqueLue=()=>{const ar=document.documentElement.dataset.langue==="ar";return `<span class="tg lue" title="${ar?"سورة مقروءة":"Sourate lue"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${ar?"مقروءة":"Lue"}</b></span>`};
   self.celluleSourate=n=>{
     const d=(self.SOURATES||[]).find(s=>s.n===n);
-    return carteSourate(n,d,{favori:favoris().includes(n)}).replace(' aria-expanded="false"',"");
+    let h=carteSourate(n,d,{favori:favoris().includes(n)}).replace(' aria-expanded="false"',"");
+    if(sourateLue(n))h=h.replace('</span><span class="etf','</span>'+marqueLue()+'<span class="etf');
+    return h;
   };
   self.basculerFavoriSourate=el=>{
     const n=Number(el.dataset.fs);let L=favoris();const on=!L.includes(n);
