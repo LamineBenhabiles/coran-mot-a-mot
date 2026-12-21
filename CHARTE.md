@@ -561,5 +561,6 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Demande de Lamine (2026-12-21). En haut, « Sourate » s'ouvre comme « Verset » : il contient Enseignements (icône « i », plus d'ampoule) et Comprendre (livre). Un seul panneau ouvert à la fois ; un toucher ailleurs ou Échap le referme.
 - La barre Précédent / N / Suivant n'est plus affichée sur les versets : on change de verset en balayant (ou avec les flèches du clavier). `#prev` et `#next` restent dans la page, hors écran, pour les lecteurs d'écran et le code existant. C'est l'exception à la règle des boutons Précédent / Suivant visibles.
 - « 30 / 135 » rejoint les outils en bas de la carte (`#outils-verset`) et ouvre toujours la grille des versets. Sur une transition, il indique la partie.
-- Au dernier verset, un bouton « Terminer » apparaît dans la carte, au-dessus des outils : le balayage ne valide jamais la fin.
+- « 30 / 135 » est au centre exact de la carte, avec autant de place pour les outils de chaque côté.
+- Pas de bouton « Terminer » sur les versets (Lamine, V44) : au dernier verset, un balayage de plus ouvre l'écran de fin (ou referme la liste de cartes). C'est l'exception à la règle « ne jamais terminer une lecture par un swipe » ; les contrôles de lecture complète restent les mêmes.
 - Les cartes du Tesbih et des noms d'Allah gardent leur barre.

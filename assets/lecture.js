@@ -2373,19 +2373,19 @@
   body:not(.dec) nav.bar{display:block;height:env(safe-area-inset-bottom,0px);padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
   nav.bar :is(#prev,#next){position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   body:not(.dec){padding-bottom:0}
-  #page>#outils-verset{position:absolute;left:10px;right:10px;bottom:12px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:4px;direction:ltr;pointer-events:none}
-  #page>#outils-verset>button:is(#go,#repeter-sourate,#retourner-verset,#infoVerset,#atlas-verset,#lampe,#auto-lecture,#son,#partage,#coeur){position:static!important;inset:auto!important;transform:none!important;margin:0;flex:0 1 42px;width:42px!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:1;pointer-events:auto}
+  #page>#outils-verset{position:absolute;left:10px;right:10px;bottom:12px;height:42px;z-index:3;display:flex;align-items:center;gap:3px;direction:ltr;pointer-events:none;container-type:inline-size;--n:3}
+  /* Compteur au centre exact de la carte : chaque côté dispose de la même largeur, tous les outils ont la même taille. */
+  #page>#outils-verset:has(#atlas-verset:not([hidden])):has(#lampe:not([hidden])),#page>#outils-verset:has(#infoVerset:not([hidden])){--n:4}
+  #page>#outils-verset>button:is(#go,#repeter-sourate,#retourner-verset,#infoVerset,#atlas-verset,#lampe,#auto-lecture,#son,#partage,#coeur){position:static!important;inset:auto!important;transform:none!important;margin:0;flex:none;width:min(42px,calc((50cqw - 34px - var(--n) * 3px) / var(--n)))!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:1;pointer-events:auto}
   #page>#outils-verset>button[hidden]{display:none!important}
-  #page>#outils-verset>button#go{flex:0 0 auto;width:auto!important;min-width:46px!important;height:42px!important;aspect-ratio:auto;margin-inline:auto;padding:0 9px;border:1px solid var(--line);border-radius:99px;background:var(--ui-selected,var(--bg));color:var(--red);font:600 14px/1 Literata,serif;font-variant-numeric:tabular-nums;word-spacing:-.12em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
-  #outils-verset :is(#repeter-sourate,#retourner-verset){order:1}#outils-verset #infoVerset{order:2}#outils-verset #atlas-verset{order:3}#outils-verset #lampe{order:4}
-  #outils-verset #go{order:5}#outils-verset #auto-lecture{order:6}#outils-verset #son{order:7}#outils-verset #partage{order:8}#outils-verset #coeur{order:9}
+  #page>#outils-verset>button#go{flex:0 0 auto;width:auto!important;min-width:46px!important;height:42px!important;aspect-ratio:auto;position:absolute!important;left:50%!important;top:0!important;transform:translateX(-50%)!important;padding:0 9px;border:1px solid var(--line);border-radius:99px;background:var(--ui-selected,var(--bg));color:var(--red);font:600 14px/1 Literata,serif;font-variant-numeric:tabular-nums;word-spacing:-.12em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+  #page>#outils-verset>button#infoVerset,#page>#outils-verset:not(:has(#infoVerset:not([hidden])))>button#son{margin-left:auto}
+  #outils-verset :is(#repeter-sourate,#retourner-verset){order:1}#outils-verset #atlas-verset{order:2}#outils-verset #lampe{order:3}#outils-verset #auto-lecture{order:4}
+  #outils-verset #go{order:5}#outils-verset #infoVerset{order:6}#outils-verset #son{order:7}#outils-verset #partage{order:8}#outils-verset #coeur{order:9}
   #page.avec-lien>#outils-verset.outils-verset{display:flex!important;justify-content:center;gap:12px}
   #page.avec-lien>#outils-verset.outils-verset>button:not(#go,#auto-lecture){display:none!important}
-  #page.avec-lien>#outils-verset.outils-verset>button#go{margin:0;font-size:0}
+  #page.avec-lien>#outils-verset.outils-verset>button#go{position:static!important;transform:none!important;font-size:0}
   #page.avec-lien>#outils-verset.outils-verset>button#go::after{content:attr(data-partie);font-size:14px}
-  #terminer{display:none;position:absolute;left:50%;bottom:62px;transform:translateX(-50%);z-index:3;min-height:44px;padding:0 26px;border:0;border-radius:99px;background:var(--red);color:var(--card);font:600 16px Literata,serif;cursor:pointer}
-  body:has(nav.bar #next.fin) #page:not(.avec-lien)>#terminer{display:block}
-  body:has(nav.bar #next.fin) #flip .hint{visibility:hidden}
   @media(max-width:400px){#page>#outils-verset{left:7px;right:7px;gap:3px}#page>#outils-verset>button#go{padding:0 6px;font-size:13px}}
  `;
  let ouvert=false;
@@ -2404,11 +2404,18 @@
   if(!o){
    o=document.createElement("div");o.id="outils-verset";o.className="outils-verset";pg.append(o);
    go.title=enAr()?"الذهاب إلى آية":"Aller à un verset";o.append(go);
-   const t=document.createElement("button");t.type="button";t.id="terminer";t.textContent=enAr()?"إنهاء":"Terminer";
-   t.addEventListener("click",e=>{e.stopPropagation();document.getElementById("next")?.click()});pg.append(t);
   }
   for(const b of pg.querySelectorAll(OUTILS))if(b.parentNode!==o)o.append(b);
  };
+ // Au dernier verset, un balayage de plus fait ce que faisait « Terminer » (#next.fin, hors écran).
+ if(!nom){
+  const naviguer=window.navigationCarte;
+  window.navigationCarte=(carte,avancer,...suite)=>naviguer(carte,carte?.id!=="page"?avancer:delta=>{
+   const n=document.getElementById("next");
+   if(delta>0&&n?.classList.contains("fin")&&!n.disabled&&!carte.classList.contains("avec-lien")){n.click();return true}
+   return avancer(delta);
+  },...suite);
+ }
  const poser=()=>{
   const l=document.getElementById("ligne");
   if(!css.isConnected&&(l||!nom))document.head.append(css);
