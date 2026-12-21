@@ -66,19 +66,20 @@ with sync_playwright() as p:
     assert page.evaluate("document.body.style.top") == "7px"
     print("Noms d’Allah : maison, position, focus et progression conservés", flush=True)
 
-    # Le bouton Terminer de la carte native doit fermer la liste d'un seul verset.
+    # Au dernier verset, balayer encore doit fermer la liste d'un seul verset.
     page.evaluate("""() => {
       window.__fermetures=0;
       window.__ouvrir=()=>CarteCadre.plein({items:[{s:112,v:1}],apres:()=>__fermetures++});
     }""")
     bouton.evaluate("b=>{b.focus({preventScroll:true});window.__ouvrir()}")
     carte = attendre_carte(page)
-    carte.locator("#terminer").wait_for(state="visible")
-    assert "Terminer" in carte.locator("#terminer").inner_text()
-    carte.locator("#terminer").click()
+    carte.locator("#next.fin").wait_for(state="attached")
+    carte.locator("#ar").evaluate("""e=>{const f=(n,x,z)=>{const t=new Touch({identifier:1,target:e,clientX:x,clientY:300});
+      e.dispatchEvent(new TouchEvent(n,{bubbles:true,cancelable:true,touches:z?[]:[t],changedTouches:[t]}))};
+      setTimeout(()=>{f("touchstart",80);f("touchmove",140);f("touchmove",220);f("touchend",220,1)},50)}""")
     ferme(page, bouton, y, initial)
     assert page.evaluate("__fermetures") == 1
-    print("Terminer : retour et callback unique", flush=True)
+    print("Balayage de fin : retour et callback unique", flush=True)
 
     # Deux appels dans le même tour JS : aucun panneau vide ni gel orphelin.
     bouton.evaluate("""b=>{b.focus({preventScroll:true});__ouvrir();
