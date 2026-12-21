@@ -1088,12 +1088,20 @@
       audio = new Audio("https://verses.quran.com/Alafasy/mp3/" + z(s) + z(v) + ".mp3");
       bouton = btn;
       var maj = function (on) { if (bouton) { bouton.setAttribute("aria-pressed", on); bouton.textContent = on ? "■ Arrêter" : "▶ Écouter"; } };
-      audio.onended = function () { maj(false); };
+      // Répétition de l'audio (V46) : le nombre de fois est relu à chaque fin, il peut donc changer pendant l'écoute.
+      var son = audio, dites = 0, rep = lecture.repetitionAudio;
+      var signaler = function (n) { if (rep) rep.enCours(n); };
+      audio.onended = function () {
+        if (son !== audio) return;
+        dites++; signaler(dites);
+        if (rep && dites < rep.fois()) { son.currentTime = 0; son.play().catch(function () { maj(false); signaler(0); }); return; }
+        maj(false); signaler(0);
+      };
       audio.onerror = function () { maj(false); toast("Écoute impossible : il faut une connexion internet."); };
       maj(true);
       audio.play().catch(function () { maj(false); });
     },
-    stop: function () { if (audio) { audio.pause(); audio = null; } if (bouton) { bouton.setAttribute("aria-pressed", "false"); bouton.textContent = "▶ Écouter"; } }
+    stop: function () { if (audio) { audio.pause(); audio = null; } if (bouton) { bouton.setAttribute("aria-pressed", "false"); bouton.textContent = "▶ Écouter"; } if (lecture.repetitionAudio) lecture.repetitionAudio.enCours(0); }
   };
   var audio = null, bouton = null;
   // Longs versets : coupés en cartes aux signes d'arrêt du muṣḥaf (ۖ ۗ ۚ ۛ ۘ ۙ), autant de mots que l'écran en affiche sans descendre.
@@ -2388,6 +2396,17 @@
   /* Écouter : action principale, pleine. Pendant l’écoute, un anneau l’entoure. */
   #page>#outils-verset>button#son{background:var(--red)!important;border-color:var(--red)!important;color:var(--card)!important}
   #page>#outils-verset>button#son[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--red)}
+  /* Nombre d’écoutes restantes, sur le bouton Écouter. */
+  #page>#outils-verset>button#son{position:relative!important}
+  #son[data-fois]::after{content:attr(data-fois);position:absolute;top:-9px;right:-9px;min-width:24px;height:22px;box-sizing:border-box;padding:0 5px;border:1px solid var(--red);border-radius:99px;background:var(--card);color:var(--red);font:700 13px/20px Literata,serif;text-align:center}
+  #infos-verset .audio-fois{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px}
+  #infos-verset .audio-fois>span{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:600 14px Literata,serif;color:var(--ink)}
+  #infos-verset .audio-fois .arx{font:700 17px/1.3 Amiri,serif;color:var(--mut)}
+  html[data-langue=ar] #infos-verset .audio-fois>span{font:700 19px/1.3 Amiri,serif}
+  #infos-verset .audio-fois{direction:ltr}
+  #infos-verset .audio-fois output{font:700 18px Literata,serif;color:var(--red);text-align:center}
+  #infos-verset .audio-fois button{min-height:44px;padding:0;font-size:20px}
+  #infos-verset .audio-fois button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--card)}
   /* Défilement : « ▶| » à l’arrêt, pause et « Auto » en marche, pour ne pas le confondre avec l’écoute. */
   #page>#outils-verset>button#auto-lecture{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:0!important}
   #outils-verset #auto-lecture::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4.5v15L16 12zM18 4.5h2.6v15H18z'/%3E%3C/svg%3E")}
@@ -2416,6 +2435,29 @@
   #page.avec-lien>#outils-verset.outils-verset>button#go::after{content:attr(data-partie);font-size:14px}
   @media(max-width:400px){#page>#outils-verset{left:7px;right:7px}}
  `;
+ // Répétition de l’audio du verset (Lamine, V46) : 1 à 99 fois, ou sans fin ; réglage gardé sur l’appareil.
+ let fois=1,dites=0;
+ try{const x=localStorage.getItem("audio-repeter");fois=x==="sans-fin"?Infinity:Math.min(99,Math.max(1,parseInt(x)||1))}catch{}
+ const texteFois=n=>n===Infinity?"∞":n+"×";
+ const majFois=()=>{
+  const b=document.getElementById("son"),reste=fois-dites;
+  if(b){
+   if(fois>1&&reste>0)b.dataset.fois=texteFois(reste);else delete b.dataset.fois;
+   const t=enAr()?"استمع إلى الآية":"Écouter le verset";
+   b.title=fois===1?t:t+(enAr()?" · "+(fois===Infinity?"بلا توقف":texteFois(fois)):fois===Infinity?", sans fin":", "+fois+" fois");b.setAttribute("aria-label",b.title);
+  }
+  const g=document.querySelector("#infos-verset .audio-fois");if(!g)return;
+  g.querySelector("output").textContent=texteFois(fois);
+  g.querySelector('[data-audio="-"]').disabled=fois===1;
+  g.querySelector('[data-audio="+"]').disabled=fois===Infinity||fois===99;
+  g.querySelector('[data-audio="inf"]').setAttribute("aria-pressed",String(fois===Infinity));
+ };
+ const reglerFois=a=>{
+  fois=a==="inf"?(fois===Infinity?1:Infinity):fois===Infinity?(a==="-"?1:fois):Math.min(99,Math.max(1,fois+(a==="+"?1:-1)));
+  try{localStorage.setItem("audio-repeter",fois===Infinity?"sans-fin":String(fois))}catch{}
+  majFois();
+ };
+ if(!nom&&self.lecture)lecture.repetitionAudio={fois:()=>fois,enCours(n){dites=n;majFois()}};
  const PANNEAU=[
   ["partage","Partager","مشاركة",'<path d="M12 3v13M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'],
   ["coeur","Favori","المفضلة",'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.300l-5.600 2.900 1.100-6.200L3 9.600l6.200-.9z"/>'],
@@ -2468,7 +2510,9 @@
   if(iv&&!iv.querySelector(".outils-panneau")){
    const g=document.createElement("div");g.className="outils-panneau";
    g.innerHTML=PANNEAU.map(([id,fr,ara,d])=>'<button type="button" data-outil="'+id+'"'+(id==="coeur"?" data-favori-verset":"")+'>'+svg(d)+'<span>'+(enAr()?ara:fr)+'</span></button>').join("");
-   iv.append(g);
+   const r=document.createElement("div");r.className="audio-fois";r.setAttribute("role","group");r.setAttribute("aria-label",enAr()?"تكرار التلاوة":"Répéter l’audio");
+   r.innerHTML=(enAr()?'<span lang="ar" dir="rtl">تكرار التلاوة</span>':'<span>Répéter l’audio<span class="arx" lang="ar">تكرار التلاوة</span></span>')+'<button type="button" data-audio="-" aria-label="'+(enAr()?"أقل":"Une fois de moins")+'">−</button><output></output><button type="button" data-audio="+" aria-label="'+(enAr()?"أكثر":"Une fois de plus")+'">+</button><button type="button" data-audio="inf" aria-label="'+(enAr()?"بلا توقف":"Sans fin")+'">∞</button>';
+   g.append(r);iv.append(g);majFois();
   }
   const so=l.querySelector(".so");
   if(!so||l.querySelector("#infos-sourate"))return;
@@ -2484,6 +2528,8 @@
   const b=c("[data-etude-lect]");
   if(b){e.preventDefault();e.stopPropagation();if(!nom){basculer(false);document.querySelector("#ligne .so")?.focus({preventScroll:true})}ouvrir(+b.dataset.etudeLect);return}
   if(nom)return;
+  const f=c("[data-audio]");
+  if(f){e.preventDefault();e.stopPropagation();if(!f.disabled)reglerFois(f.dataset.audio);return}
   const a=c("[data-outil]");
   if(a){
    e.preventDefault();e.stopPropagation();
