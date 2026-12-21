@@ -2286,4 +2286,39 @@
   return ecrire.apply(this,arguments);
  };
 })();
+// Version 19 : barre du bas à quatre onglets (Lire · Découvrir · Pratiquer · Moi).
+// « Apprendre » devient « Mots et racines » dans Découvrir ; noms français et arabes alignés.
+(() => {
+ const ui=window.CoranUI;if(!ui||!ui.routes)return;
+ const R=ui.routes,noms={"explorer.html":["Découvrir","اكتشف"],"pratiquer.html":["Pratiquer","طبّق"],"espace.html":["Moi","أنا"],"vocabulaire.html":["Mots et racines","الكلمات والجذور"]};
+ for(const [p,[fr,ar]] of Object.entries(noms))if(R[p]){R[p][0]=fr;R[p][1]=ar}
+ if(R["vocabulaire.html"]){R["vocabulaire.html"][2]="explorer.html";R["vocabulaire.html"][3]="explorer.html"}
+ if(R["racine.html"])R["racine.html"][3]="explorer.html";
+ const ar=()=>document.documentElement.dataset.langue==="ar";
+ function renommer(){
+  for(const [p,[fr,a]] of Object.entries(noms)){
+   for(const el of document.querySelectorAll('.raccourcis-accueil a[href$="/'+p+'"]')){
+    el.title=fr;el.setAttribute("aria-label",ar()?a:fr);
+    const lib=el.querySelector("small.lib");if(lib)lib.textContent=ar()?a:fr;
+   }
+   for(const el of document.querySelectorAll('#choix-menu-bas a[href$="/'+p+'"]')){
+    const s=el.querySelector("span");el.firstChild.textContent=fr;if(s)s.textContent=a;
+   }
+  }
+  for(const el of document.querySelectorAll("a.retour-univers"))if(el.textContent.trim()==="‹ Explorer")el.textContent="‹ Découvrir";
+ }
+ const anciens={"Explorer":"Découvrir","Apprendre":"Mots et racines","Mon espace":"Moi"};
+ if(window.lecture&&typeof lecture.retour==="function"){
+  const retour=lecture.retour;
+  lecture.retour=function(el,fr,arabe){
+   const neuf=anciens[fr];
+   const r=retour.call(this,el,neuf||fr,arabe);
+   if(neuf)queueMicrotask(()=>{for(const k of ["title","aria-label"]){const v=el.getAttribute(k);if(v&&v.includes(fr))el.setAttribute(k,v.replace(fr,neuf))}});
+   return r;
+  };
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",renommer,{once:true});else renommer();
+ window.addEventListener("pageshow",renommer);
+ new MutationObserver(()=>{if(document.documentElement.dataset.v19!==document.documentElement.dataset.langue){document.documentElement.dataset.v19=document.documentElement.dataset.langue||"";renommer()}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-langue"]});
+})();
 // END LIENS DIRECTS V16

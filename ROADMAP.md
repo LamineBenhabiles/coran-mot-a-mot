@@ -1,6 +1,6 @@
 # Feuille de route — Coran mot à mot
 
-Dernière mise à jour : 20 décembre 2026.
+Dernière mise à jour : 21 décembre 2026.
 
 ## Consolidation
 
@@ -21,6 +21,20 @@ Dernière mise à jour : 20 décembre 2026.
 | Sources et licences | À vérifier | — |
 | Essais sur appareils réels | 3 pilotes confirmés par le propriétaire ; autres à vérifier | — |
 | Déploiement public | v16 publiée (liens directs, retours) ; vérifiée à l’octet | [PR 143](https://github.com/LamineBenhabiles/coran-mot-a-mot/pull/143) |
+
+## Réorganisation du site — clair et facile (validée par Lamine le 21 décembre 2026)
+
+Objectif : qu’une personne qui découvre le site sache tout de suite où lire, où chercher et où retrouver sa progression. Rien ne touche le texte du Coran, les traductions ni les cartes de verset. Chaque étape est publiée seule, testée (Chromium, WebKit) et consignée ici.
+
+| Étape | Contenu | État |
+|---|---|---|
+| 0. Accueil en deux écrans | « Le Coran / القرآن الكريم » (114 sourates) en tête du groupe parcours, liste sur son propre écran | Fait, v18 (PR 148) |
+| 1. Barre du bas à 4 onglets | Lire · Découvrir · Pratiquer · Moi (اقرأ · اكتشف · طبّق · أنا) ; « Apprendre » rejoint Découvrir ; même sens en français et en arabe | Fait, v19 |
+| 2. Découvrir en groupes | Chercher (Recherche, Atlas, Mots et racines) · Comprendre les passages (Thèmes, Questions, Paraboles, Annonces) · Récits et personnages (Personnages, Sîra) ; retours « ‹ Découvrir » | Fait, v19 |
+| 3. Un seul modèle de page | Titre FR/AR, un seul retour « ‹ » en haut, puis des lignes ; même grammaire que l’accueil sur toutes les pages | À faire |
+| 4. Réglages en deux niveaux | Essentiel visible (thème, taille, couleurs, ordre arabe/français) ; le reste sous « Avancé » | À faire |
+| 5. Première visite guidée | 3 écrans, une seule fois : toucher un mot, toucher la carte pour le français, balayer pour changer de verset | À faire |
+| 6. Barre d’outils du lecteur | Nom sous chaque icône, outils rares dans « Plus » ; touche la carte : accord de Lamine requis avant | À proposer |
 
 ## Prochaine intervention
 

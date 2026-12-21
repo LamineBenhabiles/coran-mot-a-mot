@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Apprendre · Le Coran mot à mot</title>
+<title>Mots et racines · Le Coran mot à mot</title>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/couleurs.css">
 <script src="assets/juz.js"></script>
@@ -183,8 +183,8 @@ html:has(#fs-dialog[open]){overflow:hidden}
 #vues[hidden],#vocab-retour[hidden],#revision[hidden],#niv[hidden],#familles-sens[hidden],#progression[hidden]{display:none!important}
 #vocab-titre:focus{outline:none}
 </style></head><body><main class="univers">
-<a id="vocab-retour" class="back" href="#accueil" hidden>‹ Apprendre</a>
-<h1 id="vocab-titre" class="compact ui-title" tabindex="-1"><b class="ui-title-fr frx" lang="fr">Apprendre</b><span class="ui-title-ar arx" lang="ar" dir="rtl">تعلّم</span></h1>
+<a id="vocab-retour" class="back" href="#accueil" hidden>‹ Mots et racines</a>
+<h1 id="vocab-titre" class="compact ui-title" tabindex="-1"><b class="ui-title-fr frx" lang="fr">Mots et racines</b><span class="ui-title-ar arx" lang="ar" dir="rtl">الكلمات والجذور</span></h1>
 
 <div id="vues">
 <h2 class="group-label"><span class="frx">Découvrir le vocabulaire</span><span class="arx" lang="ar">اكتشاف المفردات</span></h2><div class="univers-grid"><a class="tile" href="#apprendre" data-vue="apprendre"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7M6.5 3v2M4 8q2 4 6 6M9 5q-1 6-6 9M13 20l4-10 4 10M15 16h4"/></svg></span><h2><span class="frx">Mots</span><span class="arx" lang="ar">الكلمات</span></h2><p><span class="frx">Apprendre les mots par niveau.</span><span class="arn" lang="ar" dir="rtl">تعلّم الكلمات حسب المستوى.</span></p><span class="arrow" aria-hidden="true">›</span></a><a class="tile" href="#familles" data-vue="familles"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h5v5H5zM14 4h5v5h-5zM9 15h6v5H9zM7.5 9v3h9V9M12 12v3"/></svg></span><h2><span class="frx">Familles de sens</span><span class="arx" lang="ar">الحقول الدلالية</span></h2><p><span class="frx">Regrouper les mots par sens et fonction.</span><span class="arn" lang="ar" dir="rtl">تعلّم الكلمات حسب المعنى والوظيفة.</span></p><span class="arrow" aria-hidden="true">›</span></a></div>
@@ -352,7 +352,7 @@ function jauge(){
 lecture.memoriserPage(()=>({niveaux:Object.fromEntries([...document.querySelectorAll("#niv details.part[open]")].map(d=>[d.dataset.k,{liste:!d.querySelector(".mots").hidden,mots:[...d.querySelectorAll(".mot")].flatMap((m,j)=>m.open?[j]:[])}]))}));
 const vuesMots=document.getElementById("vues");
 const anciens=new Map([["base","p"],["intermediaire","2"],["avance","3"]]);
-const titresMots={accueil:["Apprendre","تعلّم"],revision:["Réviser mes mots","مراجعة كلماتي"],apprendre:["Mots","الكلمات"],familles:["Familles de sens","الحقول الدلالية"],progression:["Progression","التقدّم"]};
+const titresMots={accueil:["Mots et racines","الكلمات والجذور"],revision:["Réviser mes mots","مراجعة كلماتي"],apprendre:["Mots","الكلمات"],familles:["Familles de sens","الحقول الدلالية"],progression:["Progression","التقدّم"]};
 const panneauxMots={revision:"revision",apprendre:"niv",familles:"familles-sens",progression:"progression"};
 const retourVocab=document.getElementById("vocab-retour"),titreVocab=document.getElementById("vocab-titre");
 const familleDepuisLecture=new URLSearchParams(location.search).has("lecture")&&document.referrer.startsWith(new URL("sourates/",location.href).href);
