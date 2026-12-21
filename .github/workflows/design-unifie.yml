@@ -17,17 +17,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        browser: [chromium]
         theme: [light, dark, soir, kenzy, djohra, kaaba]
+        include:
+          - browser: webkit
+            theme: light
+          - browser: webkit
+            theme: dark
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
       - run: |
           python -m http.server 8765 > /tmp/coran-http.log 2>&1 &
-          python tests/design-unifie-browser.py --theme ${{ matrix.theme }}
+          python tests/design-unifie-browser.py --theme ${{ matrix.theme }} --browser ${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: design-${{ matrix.theme }}
+          name: design-${{ matrix.browser }}-${{ matrix.theme }}
           path: captures-design/
           if-no-files-found: ignore

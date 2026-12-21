@@ -136,12 +136,13 @@ def interactions(page, dossier, suffix):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--theme", choices=THEMES, required=True)
+    parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
     args = parser.parse_args()
     theme = args.theme
     dossier = Path("captures-design") / theme
     dossier.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = getattr(p, args.browser).launch()
         langue = LANGUES[THEMES.index(theme) % len(LANGUES)]
         c = contexte(browser, theme, langue, 390, 844)
         page = c.new_page()
