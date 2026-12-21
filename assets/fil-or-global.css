@@ -291,3 +291,82 @@ html[data-langue=ar] #atlas-fil .fo-lire-ic svg{margin:0 2px 0 0}
 #atlas-fil .fo-rapprochement::after{content:none!important}
 #atlas-fil .fo-rapprochement{min-height:0!important;cursor:default}
 #atlas-fil .fo-pq-lire{text-decoration:none}
+
+/* V26 — Titre tout en haut (Al-Fâtiha, Fil d’or) : retour réduit à sa flèche, titre sur la même ligne que le retour et les réglages. */
+html body>main:is(#fil-standalone,#fatiha-page)>a.retour-acc{width:44px!important;min-width:44px!important;height:44px;padding:0!important;justify-content:center;border-radius:50%;gap:0}
+html body>main:is(#fil-standalone,#fatiha-page)>a.retour-acc>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title{font-size:21px!important;line-height:1.25!important;margin:-44px 0 10px!important;min-height:44px;padding-inline:56px 50px!important;align-content:center;align-items:baseline;column-gap:10px;row-gap:0}
+html body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title .ui-title-fr{font-size:21px!important;line-height:1.25!important}
+html body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title .ui-title-ar{font-size:21px!important;line-height:1.4!important;margin:0!important}
+html[dir=rtl] body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title{padding-inline:50px 56px!important}
+
+/* Accordéon commun (V25 Al-Fâtiha, V26 Fil d’or) : une seule page, une famille ou un parcours ouvert à la fois sous sa ligne. */
+:is(#fatiha-page,#fil-standalone) .fa-item{border-bottom:1px solid var(--line)}
+:is(#fatiha-page,#fil-standalone) .fa-item:last-child{border-bottom:0}
+#atlas-fil #atlas-fil-view .fo-sommaire .fa-item>.fo-entree{border-bottom:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#fatiha-page,#fil-standalone) .fa-item>.fo-entree .fo-chev{transition:transform .2s;display:inline-block}
+:is(#fatiha-page,#fil-standalone) .fa-item>.fo-entree[aria-expanded=true] .fo-chev{transform:rotate(90deg);color:var(--or,var(--red))}
+#atlas-fil #atlas-fil-view .fo-sommaire .fa-item>.fo-entree[aria-expanded=true]{background:color-mix(in srgb,var(--or,var(--red)) 8%,transparent)}
+:is(#fatiha-page,#fil-standalone) .fa-item>.fo-entree[aria-expanded=true] .fo-num{color:var(--or,var(--red))}
+:is(#fatiha-page,#fil-standalone) .fa-item>.f-panel{padding:2px 0 14px}
+:is(#fatiha-page,#fil-standalone) .fa-item>.f-panel[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){:is(#fatiha-page,#fil-standalone) .fa-item>.fo-entree .fo-chev{transition:none}}
+/* Outils de la famille : tri actif, progression, tri commun, informations. */
+:is(#fatiha-page,#fil-standalone) #atlas-fil .fa-compact-meta{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 44px 44px;align-items:center;gap:3px;margin:2px 0 8px;padding:0 0 7px}
+:is(#fatiha-page,#fil-standalone) .fa-compact-meta .fa-mode{margin:0;min-width:0;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#fatiha-page,#fil-standalone) #atlas-fil .fa-compact-meta .fo-suivi{display:flex;align-items:center;gap:3px;margin:0;font-size:13px;white-space:nowrap}
+:is(#fatiha-page,#fil-standalone) .fa-compact-meta .fo-suivi-pct::before{content:"·";margin-inline-end:4px;color:var(--mut)}
+:is(#fatiha-page,#fil-standalone) .fa-compact-meta .fo-suivi-barre{position:absolute;inset-inline:0;bottom:0;height:3px}
+:is(#fatiha-page,#fil-standalone) .fa-compact-meta :is(.fa-tri-open,.fa-tri-info){width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0}
+:is(#fatiha-page,#fil-standalone) .fa-compact-meta .fa-tri-info{border:none}
+:is(#fatiha-page,#fil-standalone) .fa-tri-exp[hidden]{display:none!important}
+:is(#fatiha-page,#fil-standalone) .fa-tri-exp{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px;line-height:1.5}
+:is(#fatiha-page,#fil-standalone) #atlas-fil .fa-tri-exp .fo-orient{padding:0 0 10px;margin:0 0 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+:is(#fatiha-page,#fil-standalone) .fa-count-short{display:none}
+/* Sourates : les cellules communes de « Toutes les sourates » (carteSourate) et leur fiche .fs. */
+:is(#fatiha-page,#fil-standalone) .fa-liste{gap:6px}
+#atlas-fil #atlas-fil-view .fa-liste>li.fil-step{margin:0;border-bottom:0}
+:is(#fatiha-page,#fil-standalone) .fa-liste>li.fil-step::before{display:none}
+:is(#fatiha-page,#fil-standalone) .fa-liste .fo-section{margin:12px 0 2px}
+:is(#fatiha-page,#fil-standalone) .fa-liste .fo-partie{margin:12px 0 2px;padding:10px 12px 10px 36px;position:relative}
+:is(#fatiha-page,#fil-standalone) .fa-liste .fo-partie:first-child{margin-top:2px}
+:is(#fatiha-page,#fil-standalone) .fa-liste .fo-partie::before{display:none}
+:is(#fatiha-page,#fil-standalone) .fa-liste :is(.fo-pbadge,.fo-pnb){font-size:13px}
+:is(#fatiha-page,#fil-standalone) .fa-liste .fo-partie::after{left:12px;top:15px;width:12px;height:12px}
+:is(#fatiha-page,#fil-standalone) .fa-liste.fo-parts>li.fil-step[data-p]>a.s{box-shadow:inset 4px 0 0 var(--pc)}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role{margin:0;padding:0 2px;font-size:13px;opacity:1;color:var(--mut);white-space:nowrap}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-p{color:#a68b52}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-c{color:#438875}
+:is(#fatiha-page,#fil-standalone) .fa-liste a.s[aria-expanded=true]{border-radius:12px 12px 0 0}
+:is(#fatiha-page,#fil-standalone) .fa-liste .fa-apercu{margin:-1px 0 4px;padding:12px 14px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
+@media(max-width:360px){
+ :is(#fatiha-page,#fil-standalone) .fa-count-full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ :is(#fatiha-page,#fil-standalone) .fa-count-short{display:inline}
+}
+/* Fiche et outils repris de la page Al-Fâtiha pour le Fil d’or. */
+#fil-standalone .fa-tri-info{display:grid;place-items:center;background:none;border:0;color:var(--mut);cursor:pointer;padding:0}
+#fil-standalone .fa-compact-meta svg{width:20px;height:20px}
+#fil-standalone .fa-tri-info[aria-expanded=true]{color:var(--red)}
+#fil-standalone .fa-tri-exp p{margin:6px 0}
+#fil-standalone .fa-compact-meta .fa-mode{color:var(--mut);font-weight:500}
+#fil-standalone .fa-lecture-actions{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+#fil-standalone .fa-apercu .acts{margin:0}
+#fil-standalone .fa-apercu .lire{padding:8px 12px;flex:1 1 160px}
+#fil-standalone .fa-apercu .fo-pq{margin:0;padding:0}
+#fil-standalone .fa-apercu .fo-pq-txt{display:block;font-size:14px;line-height:1.5;margin:0 0 6px;color:var(--ink);-webkit-line-clamp:unset}
+#fil-standalone .fa-apercu .fo-pq-ar{margin:0 0 6px}
+#fil-standalone .fa-apercu .fo-pq-lire{margin-top:4px}
+#fil-standalone .fa-liste .fo-groupe-tete{display:grid;gap:4px;margin:12px 0 2px;padding:8px 0 6px;border-bottom:1px solid color-mix(in srgb,var(--or,#c9a24a) 55%,transparent)}
+#fil-standalone .fa-liste .fo-groupe-tete small{color:var(--mut);font-size:13px;font-weight:600}
+#fil-standalone .fa-liste .fo-groupe-tete .fo-pourquoi{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+#fil-standalone .fa-liste>li.fo-groupe-tete .fo-fr{font-size:15px;font-weight:600;color:var(--ink)}
+#fil-standalone .fa-liste>li.fo-groupe-tete .fo-ar{font-size:20px;color:var(--red)}
+#fil-standalone .fa-item .fo-entree .fo-desc{display:block}
+
+/* Rôle en symbole seul (V26), même taille que les repères lieu et prosternation. */
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role{display:inline-flex;align-items:center;padding:0 2px!important;margin:0;font-size:0;border:0;background:none}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role::before{display:none}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role svg{width:18px;height:18px;display:block}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-p{color:light-dark(#b08a3e,#d9b45a)}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-d{color:light-dark(#6b7d8c,#9fb3c2)}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-c{color:light-dark(#2f8a6f,#6fcfae)}

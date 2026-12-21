@@ -153,10 +153,99 @@ function showFamily(i,focus=true){
  view.append(suite);
  if(focus){back.focus({preventScroll:true});nav.scrollIntoView({block:"start",behavior:"instant"});}
 }
+// V26 — Page autonome en accordéon (même logique que la page Al-Fâtiha) : un toucher sur un parcours
+// l’ouvre juste en dessous, un second le referme, un autre parcours le remplace. Pas de sous-page ;
+// l’adresse ?fil=N suit le parcours ouvert (replaceState). Sourates = cellules communes + fiche .fs.
+const INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
+let acc=null;
+function accordeon(n){
+ if(!acc){
+  const geste=self.gesteApercuSourate?gesteApercuSourate():{toucher:(el,d,simple)=>simple(),annuler:()=>{}};
+  view.replaceChildren();document.documentElement.dataset.filVue="sommaire";
+  view.append(create("p",t("Touchez un parcours pour découvrir ses sourates.","اضغط على مسار لاكتشاف سوره."),"fo-intro"));
+  const list=create("div",null,"fil-global-menu fo-sommaire");const lignes=[],panneaux=[],maj=[];
+  self.filOrGlobal.forEach((g,i)=>{
+   const item=create("div",null,"fa-item");
+   const btn=button(null,()=>basculer(i),"fil-row fo-entree");btn.id="fo-p"+(i+1);btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","fo-parcours-"+(i+1));
+   const num=create("span",String(i+1).padStart(2,"0"),"fo-num");num.setAttribute("aria-hidden","true");
+   const txt=create("span",null,"fo-txt");titres(txt,g.fr,g.ar);txt.append(create("small",t(g.desc[0],g.desc[1]),"fo-desc"));
+   const m=create("span",null,"fo-compte");m.append(create("b",String(g.steps.length)),create("small",t("sourates","سورة")));
+   const chev=create("span","›","fo-chev");chev.setAttribute("aria-hidden","true");
+   btn.setAttribute("aria-label",(i+1)+". "+g.fr+" · "+g.ar+" · "+g.steps.length+" "+t("sourates","سورة"));
+   btn.append(num,txt,m,chev);
+   const p=create("section",null,"f-panel");p.id="fo-parcours-"+(i+1);p.hidden=true;p.setAttribute("role","region");p.setAttribute("aria-labelledby",btn.id);
+   item.append(btn,p);list.append(item);lignes.push(btn);panneaux.push(p);
+  });
+  view.append(list);
+  const fermerFiches=()=>view.querySelectorAll(".fa-liste .fil-step.ouv").forEach(li=>{li.classList.remove("ouv");li.querySelector(".fs").hidden=true;li.querySelector("a.s").setAttribute("aria-expanded","false")});
+  const actions=a=>{const z=a.parentElement.querySelector(".fa-lecture-actions"),k=+a.dataset.n;if(z&&self.actionsLectureSourate)z.innerHTML=actionsLectureSourate(k,meta.get(k).versets,{ar})};
+  const ouvrirFiche=(a,defiler)=>{const li=a.parentElement;fermerFiches();actions(a);li.querySelector(".fs").hidden=false;li.classList.add("ouv");a.setAttribute("aria-expanded","true");if(defiler)li.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})};
+  const cellule=(k,html)=>{const box=create("div");box.innerHTML=html;const a=box.firstElementChild;a.dataset.n=k;a.href=sourateHref(k);a.setAttribute("aria-expanded","false");a.setAttribute("aria-controls","fo-fiche-"+k);return a};
+  const construire=i=>{
+   const g=self.filOrGlobal[i],p=panneaux[i],related=together(g);
+   const outils=create("div",null,"fa-tri-tools fa-compact-meta");outils.dir=ar?"rtl":"ltr";
+   outils.append(create("small",t("Parcours "+(i+1)+" / 7","المسار "+(i+1)+" / ٧"),"fa-mode"));
+   const suivi=create("div",null,"fo-suivi");suivi.setAttribute("role","status");suivi.setAttribute("aria-live","polite");outils.append(suivi);
+   outils.append(create("span"));
+   const info=button(null,null,"fa-tri-info");info.innerHTML=INFO;info.setAttribute("aria-expanded","false");info.setAttribute("aria-label",t("À propos du parcours","عن المسار"));outils.append(info);
+   const aide=create("div",null,"fa-tri-exp");aide.hidden=true;
+   const o=ORIENT[i];if(o){const po=create("p",null,"fo-orient"),f=create("span",o[0],"frx"),a=create("span",o[1],"arx");f.lang="fr";a.lang="ar";a.dir="rtl";po.append(f,a);aide.append(po)}
+   info.onclick=()=>{aide.hidden=!aide.hidden;info.setAttribute("aria-expanded",String(!aide.hidden))};
+   const ol=create("ol",null,"cellules fa-liste");
+   g.steps.forEach(st=>{
+    const rel=related.get(st.n);
+    if(rel&&rel.refs[0].n===st.n){
+     const h=create("li",null,"fo-groupe-tete");h.setAttribute("role","heading");h.setAttribute("aria-level","3");
+     h.append(create("small",t("Lire ensemble · "+rel.refs.length+" sourates","تُقرأ معًا · "+rel.refs.length+" سور")));titres(h,rel.fr,rel.ar);
+     if(rel.why)h.append(create("p",t(rel.why[0],rel.why[1]),"fo-pourquoi"));ol.append(h);
+    }
+    const li=create("li",null,"fil-step");li.dataset.n=st.n;
+    li.append(cellule(st.n,celluleSourate(st.n)));
+    const fs=create("div",null,"fs fa-apercu");fs.id="fo-fiche-"+st.n;fs.hidden=true;
+    if(st.fr||st.ar){const pq=pourquoi(st.fr,st.ar,st);pq.classList.add("ouvert");pq.querySelector(".fo-pq-btn").replaceWith(pq.querySelector(".fo-pq-txt"));pq.querySelector(".fo-pq-plus").hidden=false;fs.append(pq)}
+    fs.append(create("div",null,"fa-lecture-actions"));li.append(fs);ol.append(li);
+   });
+   p.replaceChildren(outils,aide,ol);
+   maj[i]=()=>{if(self.ProgParcours)ProgParcours.suivi(suivi,g.steps.map(x=>x.n));
+    ol.querySelectorAll(".fil-step>a.s").forEach(a=>{const b=cellule(+a.dataset.n,celluleSourate(+a.dataset.n));b.setAttribute("aria-expanded",a.getAttribute("aria-expanded"));a.replaceWith(b)});
+    ol.querySelectorAll(".fil-step.ouv>a.s").forEach(actions)};
+   maj[i]();
+  };
+  let ouvert=-1;
+  function basculer(i,{garder=true,montrer=false}={}){
+   const l=lignes[i],avant=l.getBoundingClientRect().top,ouvrir=ouvert!==i;
+   geste.annuler();fermerFiches();
+   if(ouvert>=0){panneaux[ouvert].hidden=true;lignes[ouvert].setAttribute("aria-expanded","false")}
+   ouvert=-1;
+   if(ouvrir){if(!panneaux[i].firstChild)construire(i);else maj[i]();panneaux[i].hidden=false;l.setAttribute("aria-expanded","true");ouvert=i}
+   setUrl(ouvert>=0?ouvert+1:0);
+   if(garder){const d=l.getBoundingClientRect().top-avant;if(Math.abs(d)>1)scrollBy({top:d,behavior:"instant"})}
+   if(ouvrir&&montrer)l.scrollIntoView({block:"start",behavior:"instant"});
+   else if(ouvrir){const r=l.getBoundingClientRect();if(r.top>innerHeight*.55)scrollBy({top:r.top-Math.max(8,innerHeight*.12),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}
+  }
+  view.addEventListener("click",e=>{
+   const st=e.target.closest("[data-fs]");if(st){e.preventDefault();e.stopPropagation();basculerFavoriSourate(st);return}
+   const lb=e.target.closest(".fa-lecture-actions [data-v]");if(lb){const a=lb.closest(".fil-step").querySelector("a.s");geste.annuler();lecture.ouvrir(+a.dataset.n,+lb.dataset.v,a.href);return}
+   if(e.target.closest(".fo-pq-lire"))return;
+   const fs=e.target.closest(".fs");if(fs&&!e.target.closest("button,a,summary,details")){geste.annuler();fermerFiches();return}
+   const a=e.target.closest(".fa-liste a.s");if(!a)return;e.preventDefault();
+   geste.toucher(a,e.detail,()=>{if(a.getAttribute("aria-expanded")==="true")fermerFiches();else ouvrirFiche(a,true)},()=>{geste.annuler();lecture.ouvrir(+a.dataset.n,1,a.href)});
+  });
+  const CLE="fil-or-accordeon";
+  addEventListener("pagehide",()=>{try{const a=view.querySelector(".fa-liste .fil-step.ouv a.s");sessionStorage.setItem(CLE,JSON.stringify({url:location.href,n:a?+a.dataset.n:0}))}catch{}});
+  MAJ=()=>{if(ouvert>=0)maj[ouvert]()};
+  acc={basculer,ouvert:()=>ouvert,fiche:()=>{let o=null;try{o=JSON.parse(sessionStorage.getItem(CLE)||"null");sessionStorage.removeItem(CLE)}catch{}
+   if(o&&o.url===location.href&&o.n&&ouvert>=0){const a=panneaux[ouvert].querySelector('a.s[data-n="'+o.n+'"]');if(a)ouvrirFiche(a,false)}}};
+  if(n>0){basculer(n-1,{garder:false,montrer:true});acc.fiche()}
+  return;
+ }
+ if(n>0&&acc.ouvert()!==n-1)acc.basculer(n-1,{garder:false,montrer:true});
+ else if(n===0&&acc.ouvert()>=0)acc.basculer(acc.ouvert());
+}
 async function show(n=0){
  active=true;const seq=++serial;scrollEcho=window.scrollY;if(!home){echoes.hidden=true;tab.setAttribute("aria-pressed","true");origin.setAttribute("aria-pressed","false");}panel.hidden=false;setUrl(n);
- view.replaceChildren(create("p",t("Chargement des parcours…","تحميل المسارات…"),"mut"));
- try{await scripts();if(!active||seq!==serial)return;n>0?showFamily(n-1,false):catalog();}
+ if(!(standalone&&acc))view.replaceChildren(create("p",t("Chargement des parcours…","تحميل المسارات…"),"mut"));
+ try{await scripts();if(!active||seq!==serial)return;if(standalone){accordeon(n);return}n>0?showFamily(n-1,false):catalog();}
  catch{if(!active||seq!==serial)return;view.replaceChildren(create("p",t("Impossible de charger les parcours.","تعذر تحميل المسارات.")),button(t("Réessayer","إعادة المحاولة"),()=>show(n)));}
 }
 function close(){

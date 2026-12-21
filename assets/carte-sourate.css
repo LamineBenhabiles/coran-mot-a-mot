@@ -43,10 +43,15 @@
 .cellules>li{margin:0}
 
 /* Fiche de lecture commune aux catalogues de sourates. */
-:is(#parts,#fatiha-page) .fs{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;margin:-6px 2px 4px;padding:14px 14px 10px;background:var(--card);font-size:15px}
-:is(#parts,#fatiha-page) .fs .fiche{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}:is(#parts,#fatiha-page) .fs .fiche span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--mut)}
-:is(#parts,#fatiha-page) .fs p{margin:0 0 10px}:is(#parts,#fatiha-page) .fs h3{font-size:14px;margin:14px 0 6px;color:var(--mut);font-weight:600}
-:is(#parts,#fatiha-page) .fs .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}:is(#parts,#fatiha-page) .fs .lire{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--red);background:var(--red);color:var(--card);font:600 15px Literata,serif;cursor:pointer}:is(#parts,#fatiha-page) .fs .lire.alt{background:none;color:var(--red)}
-:is(#parts,#fatiha-page) .fs{cursor:pointer}:is(#parts,#fatiha-page) .fs button{cursor:pointer}
-:is(#parts,#fatiha-page) .fs .astuce{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}
-:is(#parts,#fatiha-page) .fs[hidden]{display:none!important}
+:is(#parts,#fatiha-page,#fil-standalone) .fs{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;margin:-6px 2px 4px;padding:14px 14px 10px;background:var(--card);font-size:15px}
+:is(#parts,#fatiha-page,#fil-standalone) .fs .fiche{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}:is(#parts,#fatiha-page,#fil-standalone) .fs .fiche span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--mut)}
+:is(#parts,#fatiha-page,#fil-standalone) .fs p{margin:0 0 10px}:is(#parts,#fatiha-page,#fil-standalone) .fs h3{font-size:14px;margin:14px 0 6px;color:var(--mut);font-weight:600}
+:is(#parts,#fatiha-page,#fil-standalone) .fs .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}:is(#parts,#fatiha-page,#fil-standalone) .fs .lire{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--red);background:var(--red);color:var(--card);font:600 15px Literata,serif;cursor:pointer}:is(#parts,#fatiha-page,#fil-standalone) .fs .lire.alt{background:none;color:var(--red)}
+:is(#parts,#fatiha-page,#fil-standalone) .fs{cursor:pointer}:is(#parts,#fatiha-page,#fil-standalone) .fs button{cursor:pointer}
+:is(#parts,#fatiha-page,#fil-standalone) .fs .astuce{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}
+:is(#parts,#fatiha-page,#fil-standalone) .fs[hidden]{display:none!important}
+
+/* Repère « Lue » des cellules de parcours (Al-Fâtiha, Fil d’or) : juste avant l’étoile. */
+.s .tgi+.tg.lue,.s .tg.lue{display:inline-flex;align-items:center;gap:3px;margin-inline-start:auto;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,#2f8a5b 14%,transparent);color:light-dark(#1f6b44,#7fd3a0);font-size:13px;line-height:1;white-space:nowrap}
+.s .tg.lue svg{width:15px;height:15px}.s .tg.lue b{font:600 13px/1 Literata,serif;color:inherit}
+.s .tg.lue+.etf{margin-inline-start:4px}

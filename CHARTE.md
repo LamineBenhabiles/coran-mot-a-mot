@@ -476,3 +476,10 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - La fiche conserve l’étape, la phrase « pourquoi ici » ou l’écho au verset, les connexions avec Al-Fâtiha et les commandes Lire/Reprendre. Les intertitres de parties (v. 5 et 7, couleur de partie en liseré de cellule) et les sections du verset 6 restent dans la liste.
 - Outils de la famille ouverte, sur une ligne : libellé du tri actif, progression `ProgParcours.suivi` avec barre, bouton de tri (même composant que l’accueil : `.fa-tri-open` partage le style de `#triOuvrir`, feuille `#faTriChoix` partagée avec `#triChoix`), bouton info (orientation et explication des ordres, fermé par défaut). Les trois ordres Révélation, Échos au verset et Rôle (clé `fatiha-ordre-v1`) sont inchangés.
 - Aucun changement des 113 appartenances, des trois ordres, des données pédagogiques, du lecteur ou des clés de suivi. Tests : `tests/fatiha-accordeon-browser.py` (Chromium et WebKit, six palettes, trois langues, 320 px à bureau) et `tests/navigation-globale-integrite.py` (données des familles identiques à l’octet).
+
+### Fil d’or global et repères des parcours (V26)
+
+- `fil-or.html` suit la même logique d’accordéon que la page Al-Fâtiha : un toucher sur un parcours l’ouvre juste dessous, un second le referme, un autre parcours le remplace ; plus de sous-page, de « ‹ Les 7 parcours » ni de parcours précédent/suivant. `?fil=N` ouvre le parcours N (adresse tenue par replaceState). Sourates = cellules communes + fiche `.fs` (phrase « pourquoi ici », versets visés, Lire/Reprendre) ; groupes « Lire ensemble » en intertitres ; orientation sous le bouton info.
+- Sur ces deux pages, le titre est tout en haut, sur la ligne du retour (réduit à sa flèche, nom en `aria-label`) et des réglages.
+- Les cellules de parcours (`celluleSourate`) affichent un repère « Lue » (coche verte) devant l’étoile quand tous les versets de la sourate sont lus (clé `lus`).
+- Le rôle Pilier / Développement / Charnière s’affiche en symbole seul (disque plein doré, cercle, losange vert), à la taille des repères lieu et prosternation ; le nom reste en info-bulle et pour les lecteurs d’écran.
