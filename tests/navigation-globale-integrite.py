@@ -44,7 +44,7 @@ for ident in ("TR","TEXTES","ROLES","PONTS","ANCRAGES_ECHOS","ECHOS_VERSET","ORI
     avant=re.findall(pattern,old_fa,re.M)
     apres=re.findall(pattern,new_fa,re.M)
     assert len(avant)==1 and avant==apres,"Al-Fâtiha : donnée modifiée "+ident
-for debut,fin in ((" const gesteFamille=gesteApercuSourate();"," // Phrase d’orientation"),
-                  (" const rangRole="," function afficherFamille(")):
+for debut,fin in (("const gesteFamille=gesteApercuSourate();","// Phrase d’orientation"),
+                  ("const rangRole=","function afficherFamille(")):
     assert old_fa[old_fa.index(debut):old_fa.index(fin)]==new_fa[new_fa.index(debut):new_fa.index(fin)],"Al-Fâtiha : interaction ou tri modifié"
 print("114/114 lecteurs : inversion exacte des migrations de navigation et de moteur, syntaxe valide ; données, transitions et styles identiques.")

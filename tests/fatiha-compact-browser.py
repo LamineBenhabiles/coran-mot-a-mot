@@ -93,11 +93,11 @@ with sync_playwright() as p:
             meta:meta.height,top:tabs.top,versetVisible:verset.top>=tabs.bottom-1&&verset.bottom<=barre.top,
             traductionVisible:getComputedStyle(traduction).display==='none'||(tr.top>=tabs.bottom-1&&tr.bottom<=barre.top),barre:barre.top};
         }""")
+        photo(page,f"{width}-{theme}-{langue}-famille1")
         assert not geom["overflow"] and geom["tabs"]==7 and geom["fit"] and not geom["gearOverlap"],(width,theme,langue,geom)
         if height>=640:
             assert geom["versetVisible"] and geom["traductionVisible"],(width,theme,langue,geom)
             assert geom["rows"] >= (4 if width==320 else 5),(width,theme,langue,geom)
-        photo(page,f"{width}-{theme}-{langue}-famille1")
         # Le texte d'orientation est sous le bouton info, pas supprimé.
         info=panel.locator(".fa-tri-info")
         info.click()
