@@ -534,3 +534,8 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 - Ligne du haut : n° + nom français à gauche, nom arabe + étoile à droite. Ligne du bas : progression, rôle, « × N » à gauche ; versets, lieu, prosternation, livre/ampoule (ou (i)) à droite. Flèche › à droite de la carte (dorée si lue).
 - Le doré est réservé aux sourates lues : le symbole Pilier passe en bleu (`.fo-role-p`).
+
+## Synthèse appliquée (V36)
+
+- Choix de Lamine « suivre toute la synthèse » : halo « lue » adouci (bord doré 45 %, ombre 8 px à 15 %), « × N » seulement à partir de 2, plus de livre/ampoule dans les cellules.
+- Comprendre (livre) et Enseignements (ampoule) sont dans la page de lecture, en haut à gauche de la carte du verset (`#ligne .etudes-lect`, bloc V36 en fin de lecture.js). Le lecteur pas à pas est dans `assets/etude.js` (partagé avec l’accueil) ; transitions.js et fiches-etude.js sont chargés au premier toucher.

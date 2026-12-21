@@ -2326,4 +2326,27 @@
  window.addEventListener("pageshow",renommer);
  new MutationObserver(()=>{if(document.documentElement.dataset.v19!==document.documentElement.dataset.langue){document.documentElement.dataset.v19=document.documentElement.dataset.langue||"";renommer()}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-langue"]});
 })();
+// V36 (Lamine) : Comprendre (livre) et Enseignements (ampoule) dans la page de lecture, en haut de la carte du verset.
+(()=>{
+ if(!/\/sourates\/\d{3}-/.test(location.pathname))return;
+ const n=+location.pathname.match(/\/sourates\/(\d{3})-/)[1];
+ const src=(document.querySelector('script[src*="lecture.js"]')||{}).src||"";
+ const base=src.replace(/lecture\.js.*$/,"");
+ const charger=f=>new Promise((ok,ko)=>{if(document.querySelector('script[data-etude="'+f+'"]'))return ok();const sc=document.createElement("script");sc.src=base+f;sc.dataset.etude=f;sc.onload=ok;sc.onerror=ko;document.head.append(sc)});
+ let pret=null;
+ const ouvrir=async mode=>{try{pret=pret||charger("transitions.js?v=fil-or2").then(()=>charger("fiches-etude.js?v=fil-or2")).then(()=>charger("etude.js?v=36"));await pret;self.ouvrirEtude(n,mode)}catch(e){pret=null}};
+ const ICO=["M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"];
+ const css=document.createElement("style");css.textContent="#ligne .etudes-lect{display:inline-flex;gap:2px;margin-inline-start:auto;align-self:center}#ligne .etudes-lect button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--red);cursor:pointer;border-radius:50%}#ligne .etudes-lect button:focus-visible{outline:2px solid var(--red);outline-offset:-3px}#ligne .etudes-lect svg{width:23px;height:23px}";
+ const poser=()=>{
+  const l=document.getElementById("ligne");if(!l||l.querySelector(".etudes-lect"))return;
+  if(!css.isConnected)document.head.append(css);
+  const ar=document.documentElement.dataset.langue==="ar",lib=ar?["افهم","الدروس المستفادة"]:["Comprendre","Enseignements"];
+  const g=document.createElement("span");g.className="etudes-lect";
+  g.innerHTML=[1,0].map(i=>'<button type="button" data-etude-lect="'+i+'" aria-haspopup="dialog" aria-label="'+lib[i]+'" title="'+lib[i]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICO[i]+'"/></svg></button>').join("");
+  g.addEventListener("click",e=>{const b=e.target.closest("[data-etude-lect]");if(!b)return;e.preventDefault();e.stopPropagation();ouvrir(+b.dataset.etudeLect)});
+  l.append(g);
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",poser,{once:true});else poser();
+ new MutationObserver(poser).observe(document.documentElement,{childList:true,subtree:true});
+})();
 // END LIENS DIRECTS V16
