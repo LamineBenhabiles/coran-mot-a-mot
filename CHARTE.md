@@ -550,7 +550,7 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 - Demande de Lamine : plus de (i) dans les cellules d’Al-Fâtiha et du Fil d’or. Toutes les cellules de sourate (accueil, Al-Fâtiha, Fil d’or) ont la même taille et le même format (mesuré : 359 × 71 px sur iPhone 13). Un toucher = lecture.
 
-## Bouton « ? » Pourquoi ici (V39)
-- Dans les cellules des deux parcours (Al-Fâtiha, Fil d'or), un bouton « ? » en bas à droite ouvre une fenêtre du bas, comme la fiche d'un mot : nom FR/AR, phrase « pourquoi ici » FR + AR, ligne de contexte (« Verset N d'Al-Fâtiha » ou « Fil d'or · parcours N · nom »), bouton « Lire les versets a–b » ou « Lire la sourate ».
-- Source unique : `assets/fil-or-global.js` (même phrase dans les deux parcours). Les phrases décrivent la sourate elle-même, sans référence à la position (« commence », « aussi », « point de départ ») puisque l'ordre diffère d'un parcours à l'autre.
-- Pas de « ? » sur l'accueil (celluleSourate seulement).
+## Bouton « ? » Pourquoi ici (V39-1)
+- Un seul « ? » par famille d'Al-Fâtiha et par parcours du Fil d'or, dans la barre de progression, à droite du (i). Pas de « ? » dans les cellules.
+- Un toucher déplie, sous la barre, le « pourquoi ici » de chaque sourate de la famille, dans l'ordre affiché (suit le tri), en texte seul (nom FR/AR, phrase FR + AR), sans bouton Lire. Un toucher sur le bouton ou sur le texte referme.
+- Source unique : `assets/fil-or-global.js`, même phrase dans les deux parcours. Les phrases décrivent la sourate elle-même, sans référence à la position ni à une autre sourate, puisque l'ordre diffère d'un parcours à l'autre.

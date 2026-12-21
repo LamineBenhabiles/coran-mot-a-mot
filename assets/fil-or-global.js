@@ -190,8 +190,8 @@ self.filOrGlobal = [
     "n": 2,
     "a": 1,
     "b": 5,
-    "fr": "À la demande du chemin droit dans Al-Fâtiha fait écho le Livre présenté comme guidance pour les pieux.",
-    "ar": "يقابل طلب الصراط المستقيم في الفاتحة تقديم الكتاب هدى للمتقين."
+    "fr": "Le Livre est présenté comme guidance pour les pieux, sans aucun doute.",
+    "ar": "يُقدَّم الكتاب هدى للمتقين، لا ريب فيه."
    },
    {
     "n": 3,
@@ -211,8 +211,8 @@ self.filOrGlobal = [
     "n": 53,
     "a": 1,
     "b": 18,
-    "fr": "La révélation célébrée dans Al-Qadr est abordée ici sous l’angle de la fiabilité du message transmis.",
-    "ar": "نتأمل الوحي الذي عُظّم في القدر من جهة صدق الرسالة المبلغة."
+    "fr": "La révélation est abordée sous l’angle de la fiabilité du message transmis : le Prophète ne parle pas sous l’effet de la passion.",
+    "ar": "يُتناول الوحي من جهة صدق الرسالة المبلغة: ما ينطق النبي عن الهوى."
    },
    {
     "n": 96,
@@ -582,8 +582,8 @@ self.filOrGlobal = [
     "n": 85,
     "a": 4,
     "b": 11,
-    "fr": "L’épreuve annoncée dans Al-ʿAnkabût prend un visage concret dans le récit des croyants persécutés pour leur foi.",
-    "ar": "يتجسد الابتلاء المذكور في العنكبوت في قصة المؤمنين الذين تعرضوا للاضطهاد بسبب إيمانهم."
+    "fr": "L’épreuve prend un visage concret dans le récit des croyants persécutés pour leur foi.",
+    "ar": "يتجسد الابتلاء في قصة المؤمنين الذين تعرضوا للاضطهاد بسبب إيمانهم."
    },
    {
     "n": 18,
@@ -631,8 +631,8 @@ self.filOrGlobal = [
     "n": 28,
     "a": 7,
     "b": 13,
-    "fr": "Ce soutien est déjà perceptible dans l’histoire de Moussa enfant rendu à sa mère.",
-    "ar": "يظهر هذا العون من قبل في قصة موسى الطفل حين رُد إلى أمه."
+    "fr": "Le soutien d’Allah se voit dans l’histoire de Moussa enfant rendu à sa mère.",
+    "ar": "يظهر عون الله في قصة موسى الطفل حين رُد إلى أمه."
    },
    {
     "n": 30,
@@ -659,8 +659,8 @@ self.filOrGlobal = [
     "n": 48,
     "a": 27,
     "b": 28,
-    "fr": "Le rêve accompli de Youssouf invite à méditer la vision véridique et la promesse d’entrée dans le sanctuaire évoquées dans Al-Fath.",
-    "ar": "يدعو تحقق رؤيا يوسف إلى تأمل الرؤيا الصادقة والوعد بدخول المسجد الحرام المذكورين في الفتح."
+    "fr": "La vision véridique du Prophète et la promesse d’entrer dans la Mosquée sacrée.",
+    "ar": "الرؤيا الصادقة للنبي والوعد بدخول المسجد الحرام."
    },
    {
     "n": 93,
@@ -1346,8 +1346,8 @@ self.filOrGlobal = [
     "n": 77,
     "a": 41,
     "b": 50,
-    "fr": "Le Jour de la décision annoncé dans An-Nabaʾ se précise par le contraste entre les bienfaits promis aux pieux et l’avertissement aux négateurs.",
-    "ar": "يتضح يوم الفصل المذكور في النبأ بالمقابلة بين النعيم الموعود للمتقين والوعيد للمكذبين."
+    "fr": "Le Jour de la décision se précise par le contraste entre les bienfaits promis aux pieux et l’avertissement aux négateurs.",
+    "ar": "يتضح يوم الفصل بالمقابلة بين النعيم الموعود للمتقين والوعيد للمكذبين."
    },
    {
     "n": 32,

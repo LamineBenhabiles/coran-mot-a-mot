@@ -6,7 +6,7 @@ const KAABA=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un verset de prosternation (signe ۩ dans le texte)
   const etoile=(n,on,direct)=>`<span class="etf${on?" on":""}" data-fs="${n}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${direct?"Retirer des sourates favorites":"Sourate favorite"}" title="Sourate favorite · سورة مفضلة">${ETF}</span>`;
   document.addEventListener("keydown",e=>{
-    if(e.target.matches?.("[data-fs],[data-parties],[data-info],[data-study],[data-pq]") && (e.key==="Enter" || e.key===" ")){
+    if(e.target.matches?.("[data-fs],[data-parties],[data-info],[data-study]") && (e.key==="Enter" || e.key===" ")){
       e.preventDefault();
       if(!e.repeat)e.target.click();
     }
@@ -101,46 +101,58 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
   const marqueLue=()=>{const ar=document.documentElement.dataset.langue==="ar";return `<span class="tg lue" title="${ar?"سورة مقروءة":"Sourate lue"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${ar?"مقروءة":"Lue"}</b></span>`};
   // « Pourquoi ici ? » : source unique = la phrase de liaison du Fil d’or global (fil-or-global.js), chaque sourate y figure une fois.
   self.pourquoiIci=n=>{for(const g of self.filOrGlobal||[])for(const st of g.steps||[])if(+st.n===+n&&(st.fr||st.ar))return {...st,parcours:[g.fr,g.ar]};return null};
-  const ouvrirPourquoi=(n,btn)=>{
-    const p=pourquoiIci(n);if(!p)return;
-    const ar=document.documentElement.dataset.langue==="ar",deux=document.documentElement.dataset.langue==="deux";
-    const [num,nom0,nomAr,nb]=CHAPITRES[n-1],nom=((self.SOURATES||[]).find(x=>x.n===n)||{}).fr||nom0;
-    const esc=x=>String(x||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    // Contexte du parcours où l’on se trouve (les deux parcours sont différents ; le texte décrit le passage lui-même).
-    let contexte="";const fam=btn?.closest?.('[id^="fa-famille-"]'),fil=btn?.closest?.('[id^="fo-parcours-"]');
-    if(fam){const i=fam.id.split("-").pop();contexte=(ar?"الآية ":"Verset ")+i+(ar?" من الفاتحة":" d’Al-Fâtiha")}
-    else if(fil){const i=+fil.id.split("-").pop(),g=(self.filOrGlobal||[])[i-1];contexte=(ar?"المسار ":"Fil d’or · parcours ")+i+(g?" · "+(ar?g.ar:g.fr):"")}
-    const partiel=p.a&&p.b&&!(+p.a===1&&+p.b===+nb),plage=p.a===p.b?String(p.a):p.a+"–"+p.b;
-    const d=document.createElement("dialog");d.className="pq-sheet";d.setAttribute("aria-labelledby","pq-titre");d.dir=ar?"rtl":"ltr";
-    d.innerHTML=`<div class="pq-tete"><div id="pq-titre"><small>${ar?"لماذا هنا؟":"Pourquoi ici ?"}</small><b>${esc(ar?nomAr:nom)}</b>${ar?"":`<span class="pq-ar" lang="ar" dir="rtl">${esc(nomAr)}</span>`}</div><button type="button" class="pq-fermer" aria-label="${ar?"إغلاق":"Fermer"}">×</button></div>`+
-      (ar?"":`<p class="pq-fr" lang="fr">${esc(p.fr)}</p>`)+(p.ar&&(ar||deux||true)?`<p class="pq-arx" lang="ar" dir="rtl">${esc(p.ar)}</p>`:"")+
-      `<p class="pq-parcours">${esc(contexte)}</p>`+
-      `<button type="button" class="pq-lire">${partiel?(ar?"اقرأ الآيات ":"Lire les versets ")+plage:(ar?"اقرأ السورة":"Lire la sourate")} ›</button>`;
-    const fermer=()=>{d.close();d.remove()};
-    d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".pq-fermer"))fermer();else if(e.target.closest(".pq-lire")){fermer();const page=(self.SOURATES||[]).find(x=>x.n===n)?.page;lecture.ouvrir(n,partiel?+p.a:versetReprise(n),page?page+(n===1?"#lire":""):undefined)}});
-    d.addEventListener("cancel",e=>{e.preventDefault();fermer()});
-    document.body.append(d);d.showModal();
+  // V39-1 (Lamine) : un seul « ? » par famille / parcours, à droite du (i). Un toucher déplie le « pourquoi ici »
+  // de chaque sourate, dans l’ordre affiché, en texte seul ; un toucher sur le bouton ou sur le texte referme.
+  const escPq=x=>String(x||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const PQ_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17h.01"/></svg>';
+  let pqId=0;
+  const remplirPourquoi=(bar,box)=>{
+    let zone=bar.parentElement;while(zone&&zone!==document.body&&!zone.querySelector("a.s[data-n]"))zone=zone.parentElement;
+    const vus=new Set(),items=[];
+    (zone?[...zone.querySelectorAll("a.s[data-n]")]:[]).forEach(a=>{const n=+a.dataset.n;if(vus.has(n))return;vus.add(n);const p=pourquoiIci(n);if(p)items.push([n,p])});
+    box.innerHTML='<p class="pq-titre"><span class="frx" lang="fr">Pourquoi ici ?</span> <span class="arx" lang="ar" dir="rtl">لماذا هنا؟</span></p><ol class="pq-liste">'+items.map(([n,p])=>{
+      const c=(CHAPITRES||[])[n-1]||[],nom=((self.SOURATES||[]).find(x=>x.n===n)||{}).fr||c[1]||"";
+      return `<li><b><span class="pq-num">${n}</span> <span class="frx" lang="fr">${escPq(nom)}</span> <span class="arx pq-nomar" lang="ar" dir="rtl">${escPq(c[2])}</span></b>`+
+        (p.fr?`<span class="frx pq-fr" lang="fr">${escPq(p.fr)}</span>`:"")+(p.ar?`<span class="arx pq-arx" lang="ar" dir="rtl">${escPq(p.ar)}</span>`:"")+"</li>";
+    }).join("")+"</ol>";
   };
-  document.addEventListener("click",e=>{const b=e.target.closest?.("[data-pq]");if(!b)return;e.preventDefault();e.stopPropagation();ouvrirPourquoi(+b.dataset.pq,b)},true);
+  const equiperPourquoi=()=>{
+    document.querySelectorAll(".fa-compact-meta:not([data-pq-ok])").forEach(bar=>{
+      const info=bar.querySelector(".fa-tri-info");if(!info)return;bar.dataset.pqOk="1";
+      const ar=document.documentElement.dataset.langue==="ar",l=ar?"لماذا هنا؟":"Pourquoi ici ?",id="fa-pq-"+(++pqId);
+      const btn=document.createElement("button");btn.type="button";btn.className="fa-pq-open";btn.innerHTML=PQ_SVG;
+      btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",id);btn.setAttribute("aria-label",l);btn.title=l;
+      info.after(btn);
+      const box=document.createElement("div");box.className="fa-pq-exp";box.id=id;box.hidden=true;
+      const apres=bar.nextElementSibling?.classList.contains("fa-tri-exp")?bar.nextElementSibling:bar;apres.after(box);
+      const basculer=o=>{if(o){remplirPourquoi(bar,box);const aide=bar.nextElementSibling;if(aide?.classList.contains("fa-tri-exp")&&!aide.hidden){aide.hidden=true;info.setAttribute("aria-expanded","false")}}box.hidden=!o;btn.setAttribute("aria-expanded",String(o))};
+      btn.addEventListener("click",()=>basculer(box.hidden));
+      box.addEventListener("click",()=>basculer(false));
+      info.addEventListener("click",()=>{if(!box.hidden)basculer(false)});
+    });
+  };
+  let pqRaf=0;const pqPlan=()=>{if(!pqRaf)pqRaf=requestAnimationFrame(()=>{pqRaf=0;equiperPourquoi()})};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{equiperPourquoi();new MutationObserver(pqPlan).observe(document.body,{childList:true,subtree:true})});
+  else{equiperPourquoi();new MutationObserver(pqPlan).observe(document.body,{childList:true,subtree:true})}
   if(!document.getElementById("pq-css")){const st=document.createElement("style");st.id="pq-css";st.textContent=`
-.s .pq-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -8px -8px auto;color:var(--mut);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.s .pq-btn svg{width:21px;height:21px}.s .pq-btn:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:50%}
-html:has(.pq-sheet[open]){overflow:hidden}
-.pq-sheet{box-sizing:border-box;margin:auto auto 0;width:min(100%,560px);max-height:80vh;max-height:80dvh;overflow:auto;padding:16px 18px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);font:16px/1.55 Literata,serif}
-.pq-sheet::backdrop{background:#0008}
-.pq-sheet .pq-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
-.pq-sheet .pq-tete small{display:block;color:var(--red);font-weight:600;font-size:13px}.pq-sheet .pq-tete b{font-size:19px}
-.pq-sheet .pq-ar{display:block;font:24px/1.4 Amiri,serif;color:var(--red)}
-.pq-sheet .pq-fermer{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer}
-.pq-sheet .pq-fr{margin:6px 0}.pq-sheet .pq-arx{margin:6px 0;font:21px/1.7 Amiri,serif;text-align:right}
-.pq-sheet .pq-parcours{margin:10px 0 0;font-size:13px;color:var(--mut)}
-.pq-sheet .pq-lire{display:block;width:100%;min-height:46px;margin-top:14px;border:1px solid var(--red);border-radius:12px;background:var(--red);color:var(--card);font:600 15px Literata,serif;cursor:pointer}
+.fa-compact-meta:has(.fa-pq-open){grid-template-columns:minmax(0,1fr) auto!important;grid-auto-flow:column;grid-auto-columns:44px}
+.fa-compact-meta:has(.fa-pq-open)>span:empty{display:none}
+.fa-compact-meta .fa-pq-open{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--mut);cursor:pointer}
+.fa-compact-meta .fa-pq-open svg{width:20px;height:20px}.fa-compact-meta .fa-pq-open[aria-expanded=true]{color:var(--red)}
+.fa-compact-meta .fa-pq-open:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:50%}
+.fa-pq-exp{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-size:14px;line-height:1.5}
+.fa-pq-exp .pq-titre{margin:0 0 6px;font-weight:600;color:var(--red)}.fa-pq-exp .pq-titre .arx{font-family:Amiri,serif;font-size:17px}
+.fa-pq-exp .pq-liste{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fa-pq-exp li{display:grid;gap:2px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.fa-pq-exp li:first-child{border-top:0;padding-top:0}
+.fa-pq-exp li b{display:flex;align-items:baseline;gap:6px;font-size:15px}.fa-pq-exp .pq-num{color:var(--mut);font-weight:500;font-size:12px}
+.fa-pq-exp .pq-nomar{margin-inline-start:auto;font:18px/1.3 Amiri,serif;color:var(--red)}
+.fa-pq-exp .pq-fr{color:var(--ink)}.fa-pq-exp .pq-arx{display:block;font:18px/1.7 Amiri,serif;text-align:right;color:var(--mut)}
+html[data-langue=ar] .fa-pq-exp .frx,html[data-langue=fr] .fa-pq-exp .pq-arx,html[data-langue=fr] .fa-pq-exp .pq-titre .arx{display:none}
 `;document.head.append(st)}
   self.celluleSourate=n=>{
     const d=(self.SOURATES||[]).find(s=>s.n===n);
     let h=carteSourate(n,d,{favori:favoris().includes(n)}).replace(' aria-expanded="false"',"");
-    // V39 (Lamine) : bouton « ? » dans les cellules des parcours = « Pourquoi ici ? » dans une fenêtre (même texte dans les deux parcours).
-    if(pourquoiIci(n)){const ar=document.documentElement.dataset.langue==="ar",l=ar?"لماذا هنا؟":"Pourquoi ici ?";h=h.replace('</small></span><span class="chev"','<span class="pq-btn" data-pq="'+n+'" role="button" tabindex="0" aria-haspopup="dialog" aria-label="'+l+'" title="'+l+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></svg></span></small></span><span class="chev"')}
     // V29-1 : plus de repère « Lue », le compteur « × N » et la lueur le remplacent (Lamine).
     return h;
   };
