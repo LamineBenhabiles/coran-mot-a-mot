@@ -60,6 +60,8 @@
    const close=el("button");close.type="button";close.innerHTML=boutons.close;close.setAttribute("aria-label",t("Fermer","إغلاق"));
    h.append(titre,close);const c=el("div","direct-content");d.append(h,c);document.body.append(d);
    close.onclick=()=>d.close();
+   // Le clavier d’un panneau ne doit pas faire tourner la carte derrière.
+   d.addEventListener("keydown",e=>e.stopPropagation());
    d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
    return {d,c};
   }
@@ -75,6 +77,7 @@
   for(const [key,nom] of sections){const b=el("button","",nom);b.type="button";b.dataset.mode=key;b.onclick=()=>changer(key);modes.append(b)}
   function lienSimple(liste,chemin,fr,a,description){
    const an=el("a");an.href=href(chemin);const copy=el("span");copy.append(el("b","",t(fr,a)));
+   if(deux){const label=el("small","direct-ar",a);label.lang="ar";label.dir="rtl";copy.append(label)}
    if(description)copy.append(el("small","",description));an.append(copy);liste.append(an);return an;
   }
   function groupe(heading,rows){
@@ -161,12 +164,12 @@
   taille.append(commandes);settings.c.append(taille);
   const liens=el("div","direct-list simple");liens.style.marginTop="16px";
   lienSimple(liens,"index.html#reglages-rapides","Tous les réglages et les sources","كل الإعدادات والمصادر");
-  const sortie=lienSimple(liens,"","Quitter le mode pilote","الخروج من الوضع التجريبي");sortie.href=legacy();
+  const sortie=lienSimple(liens,"","Quitter le mode pilote","الخروج من الوضع التجريبي");sortie.href=legacy();sortie.dataset.directExit="1";sortie.addEventListener("click",()=>{sortie.href=legacy()});
   settings.c.append(liens);reg.onclick=()=>settings.d.showModal();
   // Les liens natifs de verset(s) gardent le contexte direct ; aucune interception des actions du moteur.
   document.addEventListener("click",e=>{
    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-   const a=e.target.closest("a[href]");if(!a||a.target==="_blank")return;
+   const a=e.target.closest("a[href]");if(!a||a.target==="_blank"||a.dataset.directExit==="1")return;
    const u=new URL(a.href,location.href);
    if(u.origin!==location.origin||!u.pathname.startsWith(root.pathname+"sourates/"))return;
    u.searchParams.set("direct","1");a.href=u.href;

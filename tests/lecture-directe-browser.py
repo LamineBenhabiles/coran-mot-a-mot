@@ -18,7 +18,7 @@ def ouvrir(ctx, path):
 
 def photo(page, name):
     page.evaluate("document.fonts.ready")
-    page.screenshot(path=str(captures / (name + ".png")))
+    page.screenshot(path=str(captures / (name + ".png")),animations="disabled")
 
 with sync_playwright() as p:
     browser = getattr(p,a.browser).launch()
@@ -59,6 +59,8 @@ with sync_playwright() as p:
         assert page.locator("#direct-drawer a[data-sourate]").count()==114
         photo(page,f"{theme}-{largeur}-catalogue")
         page.locator("#direct-search").fill("بقرة")
+        page.locator("#direct-search").press("ArrowLeft")
+        assert page.locator("#ligne .vs b").inner_text()=="2"
         assert page.locator("#direct-drawer a[data-sourate='2']").count()==1
         assert page.locator("#direct-drawer a[data-sourate]").count()==1
         page.locator("#direct-search").fill("114")
@@ -97,8 +99,10 @@ with sync_playwright() as p:
         page.locator("#direct-settings").click()
         page.locator("#direct-preferences a").last.click()
         page.wait_for_function("!new URLSearchParams(location.search).has('direct')")
+        page.wait_for_function("self.mesureLecturePrete")
         assert page.locator(".direct-top").count()==0
         assert page.locator("#page").is_visible()
+        assert page.locator("#ligne .vs b").inner_text()=="2"
         assert not errs,(largeur,errs)
         print(a.browser,largeur,theme,langue,"OK — reprise, 114 sourates, panneaux natifs, navigation, progression, sortie",flush=True)
         ctx.close()
