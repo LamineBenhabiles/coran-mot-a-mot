@@ -317,7 +317,19 @@ html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
 #reprise:focus-visible,.accueil-decouvrir a:focus-visible,#vues button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:360px){#tableau{justify-content:center}.accueil-decouvrir{grid-template-columns:1fr}}
 #personnages-accueil{grid-column:1/-1;min-height:48px;padding-block:9px}#personnages-accueil .arx{display:inline;margin-inline-start:5px}
-.home-method{margin:12px 0 20px}.home-method>p{color:var(--mut);font-size:13px;margin:0 0 8px}.home-method>p .arx,.home-method .method-label b .arx,.home-method .method-label small .arx{display:block;margin:2px 0 0}.method-list{border:1px solid var(--line);border-radius:var(--ui-radius,18px);background:var(--card);padding:0 12px}.method-row{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;text-decoration:none;cursor:pointer}.method-row:last-child{border-bottom:0}.method-row svg,.method-chevron{color:var(--or,var(--red));flex:none}.method-label{flex:1;min-width:0;display:grid;gap:3px}.method-label small{color:var(--mut);font-size:12px}.method-chevron{font-size:22px}html[data-langue=ar] .method-chevron{transform:scaleX(-1)}.method-row:focus-visible{outline:2px solid var(--red);outline-offset:2px}#vues[hidden]{display:none!important}</style><link rel="stylesheet" href="assets/tri-sourates.css?v=1"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
+.home-method{margin:12px 0 20px}.home-method>p{color:var(--mut);font-size:13px;margin:0 0 8px}.home-method>p .arx,.home-method .method-label b .arx,.home-method .method-label small .arx{display:block;margin:2px 0 0}.method-list{border:1px solid var(--line);border-radius:var(--ui-radius,18px);background:var(--card);padding:0 12px}.method-row{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;text-decoration:none;cursor:pointer}.method-row:last-child{border-bottom:0}.method-row svg,.method-chevron{color:var(--or,var(--red));flex:none}.method-label{flex:1;min-width:0;display:grid;gap:3px}.method-label small{color:var(--mut);font-size:12px}.method-chevron{font-size:22px}html[data-langue=ar] .method-chevron{transform:scaleX(-1)}.method-row:focus-visible{outline:2px solid var(--red);outline-offset:2px}#vues[hidden]{display:none!important}
+/* V32 — Fiche de sourate allégée : tête discrète + chevron, Comprendre / Enseignements côte à côte. */
+#parts .fs{padding:6px 12px 12px}
+#parts .fs .fs-tete{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0 -6px 0 0}
+#parts .fs .fs-tete small{font-size:13px;color:var(--mut)}
+#parts .fs .fs-fermer{display:grid;place-items:center;width:44px;height:44px;color:var(--mut);cursor:pointer;flex:none}
+#parts .fs .fs-fermer svg{width:22px;height:22px}
+#parts .fs .acts{margin-top:2px}
+#parts .fs .study-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#parts .fs .study-menu button{justify-content:center;gap:7px;min-height:44px;padding:6px 8px;font:500 14px/1.2 Literata,serif;color:var(--mut);border-radius:11px}
+#parts .fs .study-menu button::after{display:none}
+#parts .fs .study-menu svg{width:18px;height:18px}
+</style><link rel="stylesheet" href="assets/tri-sourates.css?v=1"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <a href="./" class="retour-univers" id="retour-coran">Lire</a>
 <header class="entete-accueil">
@@ -789,8 +801,10 @@ function ouvrirEtude(n,mode){
 }
 const ficheS=n=>{const d=DISPO[n];
  let pos="";try{const q=lecture.position(n,1);pos=`Commence dans le Juz’ ${q.j} · Ḥizb ${q.h}`}catch(e){}
- let h=pos?`<div class="fiche"><span>${pos}</span></div>`:"";
- h+=actionsLectureSourate(n,d.versets)+`${menuEtude()}<p class="astuce">Touche deux fois une sourate pour l'ouvrir directement · touche cette fiche pour la refermer.</p>`;
+ // V32 : fiche allégée (Lamine) : position en une ligne discrète + chevron pour refermer, études côte à côte, plus de phrase d’aide.
+ const arF=document.documentElement.dataset.langue==="ar";
+ let h=`<div class="fs-tete"><small>${pos}</small><span class="fs-fermer" role="button" tabindex="0" aria-label="${arF?"إغلاق":"Refermer"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>`;
+ h+=actionsLectureSourate(n,d.versets)+menuEtude();
  return h};
 const entrer=(n,v)=>{const d=DISPO[n];lecture.ouvrir(n,v,d.page+(n===1?"#lire":""))};
 const gesteS=gesteApercuSourate();
