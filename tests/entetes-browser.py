@@ -13,7 +13,7 @@ MESURE = """() => {
  const bounds=e=>{const {left,right,top,bottom,width,height}=e.getBoundingClientRect();return {left,right,top,bottom,width,height}};
  const textes=[...titre.querySelectorAll('.ui-title-fr,.ui-title-ar')].filter(e=>e.getClientRects().length).flatMap(e=>{const r=document.createRange();r.selectNodeContents(e);return [...r.getClientRects()].map(({left,right,top,bottom})=>({left,right,top,bottom}))});
  const css=getComputedStyle(titre);
- return {langue:document.documentElement.dataset.langue,theme:document.documentElement.dataset.theme,titre:bounds(titre),direction:css.direction,reserve:parseFloat(css.paddingInlineEnd),debut:parseFloat(css.paddingInlineStart),boutons:boutons.map(bounds),textes,barres:document.querySelectorAll('body > .raccourcis-accueil').length,largeur:document.documentElement.clientWidth};
+ return {langue:document.documentElement.dataset.langue,theme:document.documentElement.dataset.theme,titre:bounds(titre),direction:css.direction,reserve:parseFloat(css.paddingInlineEnd),debut:parseFloat(css.paddingInlineStart),boutons:boutons.map(bounds),textes,barres:document.querySelectorAll('body > .raccourcis-accueil').length,retour:(()=>{const a=[...document.querySelectorAll('a.retour-acc')].find(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');const r=a?.getBoundingClientRect(),t=titre.getBoundingClientRect();return a?(getComputedStyle(titre).direction==='rtl'?t.right-r.left:r.right-t.left):0})(),largeur:document.documentElement.clientWidth};
 }"""
 
 def verifier(page, url, langue, taille, theme):
@@ -30,7 +30,8 @@ def verifier(page, url, langue, taille, theme):
     # Certains écrans ont un retour au-dessus du titre : aucune réserve
     # horizontale n’est nécessaire lorsque le titre commence sous les commandes.
     if m["titre"]["top"] < max(c["bottom"] for c in m["boutons"]):
-        assert m["debut"] <= 1 and m["reserve"] >= (104 if url == "index.html" else 52), (cas,m)
+        # Exception : flèche de retour sur la ligne du titre (Al-Fâtiha, Fil d’or) → réserve à gauche.
+        assert (m["debut"] <= 1 or (m["retour"] > 0 and m["debut"] >= m["retour"])) and m["reserve"] >= (104 if url == "index.html" else 52), (cas,m)
     for c in m["boutons"]:
         assert c["width"] >= 43.9 and c["height"] >= 43.9, (cas,c)
         assert c["left"] >= -1 and c["right"] <= m["largeur"]+1, (cas,c)
