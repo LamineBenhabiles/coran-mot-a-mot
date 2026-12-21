@@ -335,7 +335,7 @@ html[dir=rtl] body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title{padding-inl
 :is(#fatiha-page,#fil-standalone) .fa-liste .fo-partie::after{left:12px;top:15px;width:12px;height:12px}
 :is(#fatiha-page,#fil-standalone) .fa-liste.fo-parts>li.fil-step[data-p]>a.s{box-shadow:inset 4px 0 0 var(--pc)}
 :is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role{margin:0;padding:0 2px;font-size:13px;opacity:1;color:var(--mut);white-space:nowrap}
-:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-p{color:#a68b52}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-p{color:light-dark(#2f5fa8,#8fb6ff)}
 :is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-c{color:#438875}
 :is(#fatiha-page,#fil-standalone) .fa-liste a.s[aria-expanded=true]{border-radius:12px 12px 0 0}
 :is(#fatiha-page,#fil-standalone) .fa-liste .fa-apercu{margin:-1px 0 4px;padding:12px 14px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
@@ -367,6 +367,6 @@ html[dir=rtl] body>main:is(#fil-standalone,#fatiha-page)>h1.ui-title{padding-inl
 :is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role{display:inline-flex;align-items:center;padding:0 2px!important;margin:0;font-size:0;border:0;background:none}
 :is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role::before{display:none}
 :is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role svg{width:18px;height:18px;display:block}
-:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-p{color:light-dark(#b08a3e,#d9b45a)}
+:is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-p{color:light-dark(#2f5fa8,#8fb6ff)}
 :is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-d{color:light-dark(#6b7d8c,#9fb3c2)}
 :is(#fatiha-page,#fil-standalone) .fa-liste .tgi .tg.fo-role-c{color:light-dark(#2f8a6f,#6fcfae)}

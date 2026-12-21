@@ -529,3 +529,8 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 - Accueil : plus de fiche sous la sourate (Lamine « je ne veux plus voir ça »). Un toucher = lecture là où on s’est arrêté ; livre = Comprendre, ampoule = Enseignements, directement dans la cellule (`.etudes`, `data-study`), seulement là où `ouvrirEtude` existe (accueil). Al-Fâtiha et Fil d’or gardent le (i) pour « pourquoi ici ».
 - Lueur des sourates lues plus intense (`.s.luj`).
+
+## Cellule en 2 colonnes, Pilier en bleu (V35)
+
+- Ligne du haut : n° + nom français à gauche, nom arabe + étoile à droite. Ligne du bas : progression, rôle, « × N » à gauche ; versets, lieu, prosternation, livre/ampoule (ou (i)) à droite. Flèche › à droite de la carte (dorée si lue).
+- Le doré est réservé aux sourates lues : le symbole Pilier passe en bleu (`.fo-role-p`).
