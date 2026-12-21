@@ -488,3 +488,8 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 - L’accueil montre « Reprendre », la ligne « Aujourd’hui · versets · mots lus · cœurs » (cœurs du jour = parties terminées contenant un verset lu aujourd’hui), puis directement la liste « Toutes les sourates » (recherche, tri, Sourates/Catégories). Plus de menu « Le Coran / Al-Fâtiha / Fil d’or » ni de ligne juz’ / % / cœurs / mots. `index.html#sourates` reste valide.
 - « Le Coran à travers Al-Fâtiha » et « Fil d’or global » sont rangés dans Découvrir, groupe « Chercher et relier », sous Recherche ; leur retour et leur onglet actif sont Découvrir.
+
+### Accueil : favoris et activité (V28)
+
+- Une étoile ronde (même bouton que le tri et la loupe) filtre la liste « Toutes les sourates » sur les favorites (clé `sourates-fav`, choix gardé dans `filtre-favoris`) ; elle est pleine et dorée quand le filtre est actif, masquée hors de la vue Sourates.
+- La ligne « Aujourd’hui » porte une icône d’activité (courbe) et reste le lien vers Activité. Pas de rangée de raccourcis supplémentaire : Al-Fâtiha et le Fil d’or restent dans Découvrir.
