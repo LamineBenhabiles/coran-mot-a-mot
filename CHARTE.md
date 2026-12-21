@@ -519,3 +519,8 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 ## Fiche de sourate allégée (V32)
 
 - Sous une sourate de l’accueil, la fiche commence par une ligne discrète « Commence dans le Juz’ · Ḥizb » et un chevron pour refermer ; puis le bouton de lecture ; puis Comprendre et Enseignements côte à côte, en petits boutons secondaires. Plus de phrase d’aide « Touche deux fois… ». Le geste ne change pas (1 toucher = fiche, 2 touchers = lecture).
+
+## Un toucher = lecture (V33)
+
+- Choix de Lamine (piste 1) : un toucher sur une cellule de sourate ouvre la lecture, là où on s’était arrêté (`versetReprise(n)` : dernier verset ouvert, sinon 1er non lu, sinon verset 1). Plus de double toucher.
+- Le bouton (i) en bas à droite de la cellule (`.ifs`, `data-info`) ouvre ou referme la fiche : accueil = position, lecture, Comprendre / Enseignements ; Al-Fâtiha et Fil d’or = « pourquoi ici » et lecture. Vaut partout via `gesteApercuSourate()` (carte-sourate.js). Pas de (i) sur les cartes `direct` (Favoris).
