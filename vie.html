@@ -127,7 +127,7 @@ h2 .arx{font:400 22px Amiri,serif;color:var(--red)}
   const s=tout.get(decodeURIComponent(location.hash.slice(1)));
   if(!s){vue.hidden=true;accueil.hidden=false;return}
   vue.innerHTML='<button type="button" class="retour" id="retour-vie">‹ Toutes les situations <span class="arx">كل المواقف</span></button>'+
-   '<div class="tete"><div class="em" aria-hidden="true">'+s.e+'</div><h1 class="ui-title"><span class="frx" lang="fr">'+esc(s.fr)+'</span> <span class="arx" lang="ar" dir="rtl">'+esc(s.ar)+'</span></h1><p>'+s.v.length+' versets · touche un verset pour le lire en carte</p></div>'+
+   '<div class="tete"><div class="em" aria-hidden="true">'+s.e+'</div><h1 class="ui-title"><b class="frx" lang="fr">'+esc(s.fr)+'</b> <span class="arx" lang="ar" dir="rtl">'+esc(s.ar)+'</span></h1><p>'+s.v.length+' versets · touche un verset pour le lire en carte</p></div>'+
    '<button type="button" class="lire-tout" id="lire-tout">▶ Lire les versets <span class="arx">اقرأ الآيات</span></button>'+
    s.v.map((x,i)=>{
     const n=nom(x.s);
