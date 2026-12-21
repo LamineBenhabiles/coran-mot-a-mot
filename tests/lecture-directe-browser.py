@@ -10,8 +10,9 @@ a = p.parse_args()
 captures = Path("captures-lecture-directe") / a.browser
 captures.mkdir(parents=True, exist_ok=True)
 
-def ouvrir(ctx, path):
+def ouvrir(ctx, path, errs):
     page = ctx.new_page()
+    page.on("pageerror",lambda e:errs.append(str(e)))
     page.goto(BASE + path, wait_until="load")
     page.wait_for_function("self.mesureLecturePrete")
     return page
@@ -37,9 +38,8 @@ with sync_playwright() as p:
           localStorage.setItem("theme",%r);
           localStorage.setItem("langue",%r);
         })()""" % (theme,langue))
-        page=ouvrir(ctx,"lecture-directe.html")
         errs=[]
-        page.on("pageerror",lambda e:errs.append(str(e)))
+        page=ouvrir(ctx,"lecture-directe.html",errs)
         page.locator("html[data-lecture-directe='1']").wait_for(state="attached")
         assert "074-al-muddaththir.html?direct=1" in page.url,page.url
         assert page.locator("#ligne .vs b").inner_text()=="2"
