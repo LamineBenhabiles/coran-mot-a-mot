@@ -140,15 +140,15 @@ with sync_playwright() as p:
             if mode=="textuel":
                 assert panel.locator(".fa-echo").count()>=1
         assert ids(panel)==initial
-        # 6. Aperçu : un toucher ouvre, un second referme ; commandes de lecture présentes.
+        # 6. Aperçu (V33) : le bouton (i) ouvre, un second toucher referme ; commandes de lecture présentes.
         premier=panel.locator(".fil-step > a.s").first
-        toucher(page,premier.locator(".l1 b"))
+        toucher(page,premier.locator(".ifs"))
         apercu=panel.locator(".fa-apercu").first
         apercu.wait_for(state="visible")
         assert premier.get_attribute("aria-expanded")=="true"
         assert apercu.locator(".fa-lecture-actions [data-v]").count()>=1
         photo(page,f"{width}-{theme}-{langue}-apercu")
-        toucher(page,premier.locator(".l1 b"))
+        toucher(page,premier.locator(".ifs"))
         apercu.wait_for(state="hidden")
         # 7. Partition : 7 familles, 113 sourates distinctes (2 à 114).
         partition=set()
@@ -179,7 +179,7 @@ with sync_playwright() as p:
         panel=ouverte(page,2)
         c=panel.locator(".fil-step > a.s").nth(1)
         n=int(c.get_attribute("data-n"))
-        toucher(page,c.locator(".l1 b"))
+        toucher(page,c.locator(".ifs"))
         panel.locator(f"#fa-apercu-{n} .fa-lecture-actions [data-v='1']").click()
         page.wait_for_url("**/sourates/**")
         page.go_back(wait_until="load")

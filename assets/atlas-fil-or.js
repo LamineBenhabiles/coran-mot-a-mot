@@ -229,7 +229,7 @@ function accordeon(n){
    if(e.target.closest(".fo-pq-lire"))return;
    const fs=e.target.closest(".fs");if(fs&&!e.target.closest("button,a,summary,details")){geste.annuler();fermerFiches();return}
    const a=e.target.closest(".fa-liste a.s");if(!a)return;e.preventDefault();
-   geste.toucher(a,e.detail,()=>{if(a.getAttribute("aria-expanded")==="true")fermerFiches();else ouvrirFiche(a,true)},()=>{geste.annuler();lecture.ouvrir(+a.dataset.n,1,a.href)});
+   geste.toucher(a,e.detail,()=>{if(a.getAttribute("aria-expanded")==="true")fermerFiches();else ouvrirFiche(a,true)},()=>{geste.annuler();lecture.ouvrir(+a.dataset.n,self.versetReprise?versetReprise(+a.dataset.n):1,a.href)});
   });
   const CLE="fil-or-accordeon";
   addEventListener("pagehide",()=>{try{const a=view.querySelector(".fa-liste .fil-step.ouv a.s");sessionStorage.setItem(CLE,JSON.stringify({url:location.href,n:a?+a.dataset.n:0}))}catch{}});

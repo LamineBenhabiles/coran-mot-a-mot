@@ -76,3 +76,9 @@
 .legende-roles .leg-role:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .filtre-role li.fo-groupe-tete,.filtre-role li.fo-partie{display:none}
 .cellules>li[hidden],#parts li[hidden]{display:none!important}
+/* V33 — Un toucher = lecture ; le bouton (i) ouvre la fiche de la sourate. */
+.s .ifs{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-6px -8px -6px auto;color:var(--mut);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.s .tg.cumul+.ifs{margin-inline-start:2px}
+.s .ifs svg{width:22px;height:22px}
+.s[aria-expanded=true] .ifs{color:var(--red)}
+.s .ifs:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:50%}

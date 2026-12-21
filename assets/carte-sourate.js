@@ -6,7 +6,7 @@ const KAABA=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un verset de prosternation (signe ۩ dans le texte)
   const etoile=(n,on,direct)=>`<span class="etf${on?" on":""}" data-fs="${n}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${direct?"Retirer des sourates favorites":"Sourate favorite"}" title="Sourate favorite · سورة مفضلة">${ETF}</span>`;
   document.addEventListener("keydown",e=>{
-    if(e.target.matches?.("[data-fs],[data-parties]") && (e.key==="Enter" || e.key===" ")){
+    if(e.target.matches?.("[data-fs],[data-parties],[data-info]") && (e.key==="Enter" || e.key===" ")){
       e.preventDefault();
       if(!e.repeat)e.target.click();
     }
@@ -25,15 +25,18 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
     lecture.guide({sourate:n,ouvrir:v=>lecture.ouvrir(n,v,page)});
   },true);
   // Interaction commune : un toucher bascule la fiche, deux touchers rapides commencent au verset 1.
+  // V33 (Lamine, piste 1) : un toucher sur la cellule ouvre la lecture (là où on s’était arrêté) ;
+  // seul le bouton (i) de la cellule ouvre la fiche (Comprendre, Enseignements, pourquoi ici…).
+  let infoTouche=false;
+  document.addEventListener("click",e=>{infoTouche=!!e.target.closest?.("[data-info]")},true);
   self.gesteApercuSourate=()=>{
-    let timer=null,cible=null;
-    const annuler=()=>{clearTimeout(timer);timer=null;cible=null};
-    const toucher=(el,detail,simple,double)=>{
-      if(detail===0){annuler();simple();return}
-      if(timer!==null&&cible===el){annuler();double();return}
-      annuler();cible=el;timer=setTimeout(()=>{annuler();if(el.isConnected)simple()},280);
-    };
+    const annuler=()=>{};
+    const toucher=(el,detail,simple,double)=>{const i=infoTouche;infoTouche=false;if(i)simple();else double()};
     return {toucher,annuler};
+  };
+  self.versetReprise=n=>{
+    const nb=Number(CHAPITRES[n-1][3]);let premier=0;for(let v=1;v<=nb;v++){if(!lecture.lu(n,v)){premier=v;break}}
+    if(!premier)return 1;const dernier=lecture.verset(n);return dernier>=1&&dernier<nb?dernier:premier;
   };
   self.actionsLectureSourate=(n,nb,{ar=false}={})=>{
     let premier=0;for(let v=1;v<=nb;v++){if(!lecture.lu(n,v)){premier=v;break}}
@@ -75,7 +78,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
         <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
         ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}
         <span class="tg avance" ${attributsParties(n,c.k,c.t)} title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>${ROLES[n]?iconeRole(ROLES[n]):""}
-      </span>${fois?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}</small></span>`;
+      </span>${fois?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}${direct?"":`<span class="ifs" data-info role="button" tabindex="0" aria-label="${arL?"عن السورة":"À propos de la sourate"}" title="${arL?"عن السورة":"À propos de la sourate"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg></span>`}</small></span>`;
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
     return `<a class="s ${mk?"mk":"md"}${fois?" luj":""}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
   };
