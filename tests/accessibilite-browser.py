@@ -15,7 +15,7 @@ PAGES = ["index.html", "index.html#sourates", "index.html#comprendre", "explorer
          "themes.html", "questions.html", "activite.html", "favoris.html", "khatm.html",
          "recherche.html", "personnages.html", "prophetes.html", "paraboles.html", "sira.html",
          "vie.html", "tesbih.html", "noms-allah.html", "annonces.html", "atlas.html",
-         "fatiha.html", "fil-or.html", "racine.html?r=%D8%B1%D8%AD%D9%85",
+         "fatiha.html", "fatiha.html#famille-5", "fil-or.html", "racine.html?r=%D8%B1%D8%AD%D9%85",
          "sourates/002-al-baqara.html", "sourates/001-al-fatiha.html#lire"]
 MESURE = """() => {
  const vis = e => { const r = e.getBoundingClientRect(); if (!r.width || !r.height) return false;
