@@ -4,9 +4,9 @@
 <title>Le Coran mot à mot</title>
 <meta name="description" content="Lire le Coran verset par verset et toucher chaque mot pour le comprendre.">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/carte-sourate.css?v=fois29">
+<link rel="stylesheet" href="assets/carte-sourate.css?v=roles29">
 <link rel="stylesheet" href="assets/fil-or-global.css?v=9">
-<script src="assets/carte-sourate.js?v=fois29"></script>
+<script src="assets/carte-sourate.js?v=roles29"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
 <link rel="stylesheet" href="assets/design-system.css?v=cartes1" data-design-system><script src="assets/lecture.js?v=fil-sourate1"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script><script src="assets/transitions.js?v=fil-or2"></script><script src="assets/fiches-etude.js?v=fil-or2"></script>
@@ -451,6 +451,7 @@ html body .bloc-reprise #tableau{margin:0 2px;padding:0;border-bottom:0}
 <button data-tri="m-asc">Mots · ordre croissant</button>
 <button data-tri="m-desc">Mots · ordre décroissant</button>
 <button data-tri="alpha">Ordre alphabétique</button>
+<button data-tri="roles"><span class="fa-tri-opt"><b>Par rôle · Pilier, Développement, Charnière</b><small class="tri-roles-leg"></small></span></button>
 </dialog>
 <p id="surahSearchMeta" aria-live="polite">114 sourates</p><p id="surahEmpty" role="status">Aucune sourate trouvée. Essayez un autre nom ou numéro.</p><div id="parts"></div>
 <section id="atlas-fil" hidden><p class="fil-notice mut"><span class="frx" lang="fr">Parcours éditoriaux de compréhension, non un ordre canonique ni un tafsir. La consultation ne valide pas la lecture personnelle.</span><span class="arx" lang="ar" dir="rtl">مسارات تعليمية للفهم، وليست ترتيبًا توقيفيًا أو تفسيرًا. الاطلاع لا يُحتسب في سجل القراءة الشخصي.</span></p><div id="atlas-fil-view"></div></section>
@@ -573,16 +574,17 @@ const categories=()=>
    dialogue.querySelector("#triTitre").textContent="ترتيب السور";
    dialogue.querySelector("#triFermer").setAttribute("aria-label","إغلاق");
    ouvrirTri.setAttribute("aria-label","ترتيب السور");
-   const libelles={coran:"ترتيب المصحف",messager:"الرسول · ترتيب النزول","v-asc":"عدد الآيات · تصاعدي","v-desc":"عدد الآيات · تنازلي","m-asc":"عدد الكلمات · تصاعدي","m-desc":"عدد الكلمات · تنازلي",alpha:"الترتيب الأبجدي"};
+   const libelles={coran:"ترتيب المصحف",messager:"الرسول · ترتيب النزول","v-asc":"عدد الآيات · تصاعدي","v-desc":"عدد الآيات · تنازلي","m-asc":"عدد الكلمات · تصاعدي","m-desc":"عدد الكلمات · تنازلي",roles:"حسب الدور · محورية، تفصيلية، رابطة",alpha:"الترتيب الأبجدي"};
    options.forEach(b=>{(b.querySelector("b")||b).textContent=libelles[b.dataset.tri]});
    dialogue.querySelector('[data-tri="messager"] small').textContent="ترتيب تقليدي تقريبي بحسب بداية نزول كل سورة.";
  }
+ dialogue.querySelector(".tri-roles-leg").innerHTML=legendeRoles().replace(/^<p/,"<span").replace(/p>$/,"span>");
  let tri="coran";
  try{const valeur=localStorage.getItem("tri-sourates");if(options.some(b=>b.dataset.tri===valeur))tri=valeur}catch{}
  const parMots=()=>tri.startsWith("m-");
  const liste=nums=>{
-   if(vue==="sourates")nums.sort(lecture.classement(tri,DISPO));
-   return "<ul>"+nums.map(n=>tile(n,vue==="sourates"&&parMots())).join("")+"</ul>";
+   if(vue==="sourates")nums.sort(tri==="roles"?(a,b)=>rangRoleSourate(a)-rangRoleSourate(b)||a-b:lecture.classement(tri,DISPO));
+   return (vue==="sourates"&&tri==="roles"?legendeRoles():"")+"<ul>"+nums.map(n=>tile(n,vue==="sourates"&&parMots())).join("")+"</ul>";
  };
  ouvrirTri.onclick=()=>{dialogue.showModal();options.find(b=>b.dataset.tri===tri).focus()};
  document.getElementById("triFermer").onclick=()=>dialogue.close();

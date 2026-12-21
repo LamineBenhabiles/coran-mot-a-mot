@@ -59,3 +59,11 @@
 .s .tg.cumul{flex:none;display:inline-flex;align-items:center;margin-inline-start:auto;padding:3px 9px;border:1px solid #d4af37;border-radius:99px;direction:ltr;font:600 13px/1 Literata,serif;white-space:nowrap;font-variant-numeric:tabular-nums;color:light-dark(#8a6610,#f0cf6a);background:rgba(212,175,55,.14)}
 .s .tg.lue+.tg.cumul,.s .tg.cumul+.etf{margin-inline-start:4px}
 .s.luj{border-color:#d4af37!important;background-image:linear-gradient(135deg,rgba(212,175,55,.16),rgba(212,175,55,.04))!important;box-shadow:0 0 0 1px #d4af37 inset,0 0 16px 1px rgba(212,175,55,.55),0 0 34px -6px rgba(212,175,55,.6)!important}
+/* V29 — Symbole du rôle (Pilier, Développement, Charnière) sur toutes les cellules, et sa légende. */
+.s .tgi .tg.fo-role{display:inline-flex;align-items:center;padding:0 2px!important;margin:0;font-size:0;border:0!important;background:none!important;opacity:1;color:var(--mut)}
+.s .tgi .tg.fo-role::before{display:none!important}
+.s .tgi .tg.fo-role svg,.legende-roles .fo-role svg{width:18px;height:18px;display:block}
+.fo-role-p{color:light-dark(#b08a3e,#d9b45a)!important}.fo-role-d{color:var(--mut)!important}.fo-role-c{color:light-dark(#2f7d68,#6cc3a8)!important}
+.legende-roles{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:2px 0 8px;font-size:13px;color:var(--mut)}
+.legende-roles>span{display:inline-flex;align-items:center;gap:5px}.legende-roles .fo-role{display:inline-flex;padding:0;border:0;background:none;font-size:0}.legende-roles .fo-role::before{display:none!important}
+.legende-roles b{font-weight:500;color:inherit}

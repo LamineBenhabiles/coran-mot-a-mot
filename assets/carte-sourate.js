@@ -41,6 +41,16 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
     const r=premier&&dernier>=1&&dernier<nb?dernier:premier;
     return `<div class="acts"><button type="button" class="lire" data-v="1">${ar?(premier?"القراءة من الآية ١":"إعادة قراءة السورة"):(premier?"Lire depuis le verset 1":"Relire la sourate")} ›</button>${r>1?`<button type="button" class="lire alt" data-v="${r}">${ar?"متابعة القراءة من الآية ":"Reprendre au verset "}${r} ›</button>`:""}</div>`;
   };
+  // Rôle de chaque sourate dans « Le Coran à travers Al-Fâtiha » (copie de ROLES de fatiha.html) :
+  // p = Pilier, d = Développement, c = Charnière. Symbole seul sur toutes les cellules de sourate.
+  const ROLES={"2":"p","3":"p","4":"p","5":"p","6":"c","7":"p","8":"d","9":"d","10":"d","11":"d","12":"d","13":"c","14":"c","15":"p","16":"c","17":"c","18":"d","19":"p","20":"d","21":"d","22":"d","23":"p","24":"d","25":"c","26":"c","27":"d","28":"c","29":"c","30":"d","31":"d","32":"c","33":"d","34":"d","35":"p","36":"c","37":"d","38":"d","39":"c","40":"c","41":"c","42":"c","43":"d","44":"c","45":"c","46":"c","47":"p","48":"d","49":"p","50":"d","51":"c","52":"d","53":"p","54":"d","55":"c","56":"p","57":"c","58":"d","59":"c","60":"d","61":"d","62":"c","63":"p","64":"d","65":"d","66":"d","67":"p","68":"d","69":"c","70":"c","71":"p","72":"d","73":"c","74":"d","75":"p","76":"c","77":"d","78":"p","79":"d","80":"d","81":"c","82":"d","83":"c","84":"d","85":"d","86":"c","87":"c","88":"c","89":"d","90":"d","91":"p","92":"d","93":"p","94":"p","95":"d","96":"p","97":"p","98":"d","99":"p","100":"d","101":"p","102":"d","103":"d","104":"d","105":"d","106":"d","107":"c","108":"c","109":"p","110":"d","111":"d","112":"p","113":"p","114":"p"};
+  const ROLE_SVG={p:'<circle cx="12" cy="12" r="6.5" fill="currentColor"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/>',d:'<circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/>',c:'<path d="M12 3.5 20.5 12 12 20.5 3.5 12z" fill="currentColor"/>'};
+  const ROLE_NOM={p:["Pilier","محورية"],d:["Développement","تفصيلية"],c:["Charnière","رابطة"]};
+  self.roleSourate=n=>ROLES[n]||"";
+  self.rangRoleSourate=n=>n===1?-1:(({p:0,d:1,c:2})[ROLES[n]]??3);
+  self.iconeRole=(r,{texte=false}={})=>{const ar=document.documentElement.dataset.langue==="ar",l=ROLE_NOM[r][ar?1:0];return `<span class="tg fo-role fo-role-${r}" role="img" title="${l}" aria-label="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${ROLE_SVG[r]}</svg></span>`+(texte?`<b>${l}</b>`:"")};
+  // Légende des trois symboles (Al-Fâtiha, Fil d’or, tri par rôle de l’accueil).
+  self.legendeRoles=()=>`<p class="legende-roles">${["p","d","c"].map(r=>`<span>${iconeRole(r,{texte:true})}</span>`).join("")}</p>`;
   self.carteSourate=(n,d,{parMots=false,favori=false,direct=false}={})=>{
     const [num,nom,ar,v]=CHAPITRES[n-1],mk=LIEU[n-1]==="M";
     const c=lecture.coeurs(n);
@@ -54,7 +64,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
         <span class="tg ay"><i>${parMots?"كلمة":"آية"}</i><b>${nombre}</b></span>
         <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
         ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}
-        <span class="tg avance" ${attributsParties(n,c.k,c.t)} title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>
+        <span class="tg avance" ${attributsParties(n,c.k,c.t)} title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>${ROLES[n]?iconeRole(ROLES[n]):""}
       </span>${fois?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}${etoile(n,favori,direct)}</small></span>`;
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
     return `<a class="s ${mk?"mk":"md"}${fois?" luj":""}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
