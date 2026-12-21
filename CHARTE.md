@@ -545,3 +545,7 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Demande de Lamine : plus de boutons-filtres Pilier / Développement / Charnière nulle part (`legendeRoles()` renvoie vide), plus de symbole de rôle ni de pastille de progression dans la cellule.
 - Ligne du bas, alignée à gauche : nombre de versets, lieu (Kaaba / coupole), sajda, « × N » (dès 2). Le (i) reste à droite dans Al-Fâtiha et le Fil d’or. Cellule plus basse (≈ 75 px).
 - Le tri « Par rôle » reste disponible.
+
+## Cellules identiques partout (V38)
+
+- Demande de Lamine : plus de (i) dans les cellules d’Al-Fâtiha et du Fil d’or. Toutes les cellules de sourate (accueil, Al-Fâtiha, Fil d’or) ont la même taille et le même format (mesuré : 359 × 71 px sur iPhone 13). Un toucher = lecture.
