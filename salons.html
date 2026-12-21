@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Salons · Le Coran mot à mot</title>
 <link rel="stylesheet" href="assets/fonts.css">
+<script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
+<link rel="stylesheet" href="assets/design-system.css" data-design-system>
+<script src="assets/lecture.js"></script>
+<script src="assets/langue.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#17130f);--card:light-dark(#fffdf8,#221c16);--ink:light-dark(#231c15,#efe6d6);--mut:light-dark(#76695a,#a99b88);--red:light-dark(#a3261c,#e0735f);--line:light-dark(#e3d8c6,#3a3027);--ok:light-dark(#2e7d4f,#6cc28f);--okbg:light-dark(#e6f3ea,#1b2e22);--wipbg:light-dark(#fbefec,#2a1916);--wipline:light-dark(#e9c3bb,#5a2c25)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -43,8 +47,7 @@ a{color:var(--red)}
 </style>
 </head>
 <body><main>
-<h1>Le Coran mot à mot <span>القرآن كلمة كلمة</span></h1>
-<nav class="onglets" aria-label="Navigation principale"><a href="./">Sourates<small>السور</small></a><a href="vocabulaire.html">Mots<small>الكلمات</small></a><a href="activite.html">Activité<small>النشاط</small></a><details class="plus-menu"><summary class="on">Plus<small>المزيد</small></summary><div class="plus-links"><a href="themes.html">Thèmes<small>المواضيع</small></a><a href="annonces.html">Annonces<small>بشارة ونذارة</small></a><a href="sira.html">Sîra<small>السيرة</small></a><a href="favoris.html">Favoris<small>المفضلة</small></a><a href="tesbih.html">Tesbih<small>التسبيح</small></a><a href="vie.html">Dans ma vie<small>في حياتي</small></a></div></details></nav>
+<h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Salons</b><span class="ui-title-ar arx" lang="ar" dir="rtl">المجالس</span></h1>
 <p id="etat" role="status">Connexion aux salons…</p>
 <section id="accueil-salons" hidden>
 <h2>Mes salons</h2>
@@ -80,5 +83,5 @@ a{color:var(--red)}
 <button disabled>Envoyer</button>
 </form>
 </section>
-</main><script type="module" src="assets/salons.js"></script></body>
+</main><script src="sourates.js"></script><script type="module" src="assets/salons.js"></script></body>
 </html>

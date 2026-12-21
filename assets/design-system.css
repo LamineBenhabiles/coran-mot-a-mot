@@ -547,3 +547,326 @@ html[data-ui-page=paraboles] body #galerie>header{margin-top:0!important;padding
 /* Retours internes du Fil d’or et d’Al-Fâtiha (« ‹ Les 7 parcours », « ‹ Les 7 versets ») : même pastille que les autres retours. */
 html body :is(#fil-standalone,#fatiha-page) :is(a,button).fil-back{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:44px;margin:0 0 6px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--red);text-decoration:none;font:600 15px/1.45 Literata,Georgia,serif;white-space:nowrap;cursor:pointer}
 html body :is(#fil-standalone,#fatiha-page) .fil-back .arx{font:400 17px/1.45 Amiri,serif;color:inherit}
+
+/* v21 — Grammaire de présentation commune.
+   La surface décrit un groupe d'informations ; la ligne ouvre ou déplie un
+   élément ; la carte de lecture reste le lecteur natif. Ce chapitre ne touche
+   ni aux lecteurs (data-ui-shell=lecteur), ni aux cadres imbriqués, ni aux
+   gestes, dimensions ou polices du corpus. */
+:root{
+ --ui-content-gap:var(--ui-space-4);
+ --ui-group-gap:var(--ui-space-6);
+ --ui-row-min:64px;
+ --ui-row-pad:12px 14px;
+ --ui-row-hover:color-mix(in srgb,var(--red) 6%,var(--card));
+ --ui-row-selected:color-mix(in srgb,var(--red) 13%,var(--card));
+ --ui-label-size:16px;
+ --ui-meta-size:13px;
+ --ui-reading-line:1.65;
+}
+/* Une seule enveloppe, y compris l'outil personnel autonome. La barre du bas
+   et son espace de sécurité restent de la responsabilité de lecture.js. */
+html:root:is([data-ui-shell=page],[data-ui-shell=outil]) body>main{
+ box-sizing:border-box;width:100%;max-width:var(--ui-width);
+ margin-inline:auto;padding-inline:clamp(12px,4vw,16px);
+}
+html:root[data-ui-shell=page] body>main{padding-block-end:var(--ui-space-6)}
+html:root:is([data-ui-shell=page],[data-ui-shell=outil]) body>main
+ :is(.ui-title,.ui-page-title){
+ font-family:var(--ui-font)!important;font-weight:600;
+ letter-spacing:-.025em;line-height:1.35!important;
+}
+html:root[data-ui-shell=page] body>main .ui-title{min-width:0}
+html:root[data-ui-shell=page] body>main :is(
+ .ui-section-title,.group-label,#situations>h2,#tb-home>h3,
+ #galerie .famille>h2,section[aria-labelledby]>h2
+){
+ font:600 var(--ui-label-size)/1.45 var(--ui-font);
+ color:var(--ink);margin:var(--ui-group-gap) 0 var(--ui-space-2);
+ letter-spacing:0;text-transform:none;
+}
+html:root[data-ui-shell=page] body>main :is(
+ .ui-section-title,.group-label,#situations>h2,#tb-home>h3,
+ #galerie .famille>h2,section[aria-labelledby]>h2
+) :is(.arx,.arn){font:400 18px/1.5 var(--ui-ar);color:var(--red)}
+html:root[data-ui-shell=page] body>main> :is(.intro,.note,.sub),
+html:root[data-ui-shell=page] body>main :is(
+ #accueil-vie>.intro,#situations>.intro,#tb-choice>.intro,#tb-custom>.intro,#galerie .entete>.mut
+){
+ font-size:14px;line-height:var(--ui-reading-line);color:var(--mut);
+ margin-block:0 var(--ui-content-gap);
+}
+/* Les retours internes sont des commandes de contexte, pas des titres ou
+   des boutons primaires. Les destinations existantes sont conservées. */
+html:root[data-ui-shell=page] body>main :is(
+ .ui-context-back,#tb-back,#retour-vie,#retour-annonce,#vocab-retour,
+ #fs-vue .fs-retour,#retourLecture,.fil-back
+):not([hidden]):not([data-retour-masque]){
+ display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;
+ min-height:var(--ui-touch);max-width:100%;box-sizing:border-box;
+ padding:8px 14px;margin:0 0 var(--ui-space-2);
+ border:1px solid var(--line);border-radius:99px;background:var(--card);
+ color:var(--red);font:600 14px/1.4 var(--ui-font);text-align:start;
+ text-decoration:none;white-space:normal;overflow-wrap:anywhere;
+}
+html:root[data-ui-shell=page] body>main :is(#retour-vie,#tb-back,#vocab-retour):not([hidden]){
+ margin-inline-end:calc(var(--ui-touch) + var(--ui-space-2));
+}
+/* Les groupes de choix sont des listes, pas une collection de cartes dorées.
+   Les indicateurs de progression et accents du fil d'or restent distincts. */
+html:root[data-ui-shell=page] body>main :is(
+ .ui-choice-list,.tb-journey,#situations .choix
+){
+ box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);
+ gap:0;padding:0;margin:0 0 var(--ui-content-gap);width:100%;
+ border:1px solid var(--line);border-radius:var(--ui-radius);
+ background:var(--card);box-shadow:var(--ui-reflet),var(--ui-ombre-carte);
+ overflow:hidden;
+}
+html:root[data-ui-shell=page] body>main :is(
+ .ui-choice-list,.tb-journey,#situations .choix
+)>button{
+ box-sizing:border-box;width:100%;min-width:0;min-height:var(--ui-row-min);
+ margin:0;padding:var(--ui-row-pad)!important;
+ border:0!important;border-top:1px solid var(--line)!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:var(--ink);font:600 var(--ui-label-size)/1.4 var(--ui-font)!important;
+ text-align:start;align-items:center;
+}
+html:root[data-ui-shell=page] body>main :is(
+ .ui-choice-list,.tb-journey,#situations .choix
+)>button:first-child{border-top:0!important}
+html:root[data-ui-shell=page] body>main :is(
+ .ui-choice-list,.tb-journey,#situations .choix
+)>button:is([aria-pressed=true],[aria-current=true]){
+ color:var(--red);background:var(--ui-row-selected)!important;
+ outline:none;box-shadow:inset 3px 0 var(--red)!important;
+}
+html:root[data-ui-shell=page] body>main :is(
+ .ui-choice-list,.tb-journey,#situations .choix
+)>button:focus-visible{outline-offset:-4px!important}
+@media(hover:hover){
+ html:root[data-ui-shell=page] body>main :is(
+ .ui-choice-list,.tb-journey,#situations .choix
+ )>button:not([aria-pressed=true]):hover{background:var(--ui-row-hover)!important}
+}
+html:root[data-ui-shell=page] body>main :is(
+ .ui-choice-list,.tb-journey,#situations .choix
+)>button :is(small,.nb){
+ color:var(--mut);font:400 var(--ui-meta-size)/1.45 var(--ui-font);
+ margin:2px 0 0;
+}
+html:root[data-ui-shell=page] body>main :is(.ui-choice-list,.tb-journey)>button
+ :is(.e,.tb-symbol){
+ display:grid;place-items:center;box-sizing:border-box;
+ width:40px;height:40px;min-width:40px;border-radius:var(--ui-control-radius);
+ background:var(--ui-accent-doux);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red) 20%,transparent);
+}
+html:root[data-ui-shell=page] body>main :is(.ui-choice-list,.tb-journey)>button
+ :is(.e,.tb-symbol)>svg{width:22px;height:22px}
+/* Annonces : icône, libellé, nombre, arabe ; une sélection reste visible. */
+html:root[data-ui-page=annonces][data-ui-shell=page] .ui-choice-list>button{
+ display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,36%);
+ gap:12px;
+}
+html:root[data-ui-page=annonces][data-ui-shell=page] .ui-choice-list>button b{
+ font:600 16px/1.4 var(--ui-font);
+}
+html:root[data-ui-page=annonces][data-ui-shell=page] .ui-choice-list>button .ar{
+ font:400 19px/1.4 var(--ui-ar)!important;white-space:normal;
+ text-align:right;overflow-wrap:anywhere;margin:0;
+}
+html:root[data-ui-page=annonces][data-langue=fr] .ui-choice-list>button{
+ grid-template-columns:40px minmax(0,1fr);
+}
+html:root[data-ui-page=annonces][data-langue=ar] .ui-choice-list>button{
+ direction:rtl;grid-template-columns:40px minmax(0,1fr);
+}
+html:root[data-ui-page=annonces][data-langue=ar] .ui-choice-list>button .ar{
+ grid-column:2;grid-row:1;justify-self:start;
+}
+html:root[data-ui-page=annonces][data-langue=ar] .ui-choice-list>button .ui-choice-copy{
+ grid-column:2;grid-row:2;margin-top:-8px;
+}
+html:root[data-ui-page=annonces][data-langue=ar] .ui-choice-list>button .e{
+ grid-row:1/3;
+}
+/* Dans ma vie : lecture de la situation avant le verset. Les anciens emoji
+   n'apportaient aucune information en plus du libellé ; ils sont décoratifs. */
+html:root[data-ui-page=vie][data-ui-shell=page] #situations .choix>button{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%) 12px;
+ grid-template-areas:"fr ar arrow" "meta ar arrow";gap:2px 12px;
+}
+html:root[data-ui-page=vie][data-ui-shell=page] #situations .choix>button .em,
+html:root[data-ui-page=vie][data-ui-shell=page] #situation .tete>.em{display:none}
+html:root[data-ui-page=vie][data-ui-shell=page] #situations .choix>button .fr{
+ grid-area:fr;font:600 16px/1.4 var(--ui-font);overflow-wrap:anywhere;
+}
+html:root[data-ui-page=vie][data-ui-shell=page] #situations .choix>button .arx{
+ grid-area:ar;font:400 19px/1.4 var(--ui-ar);text-align:right;margin:0;
+ overflow-wrap:anywhere;
+}
+html:root[data-ui-page=vie][data-ui-shell=page] #situations .choix>button .nb{grid-area:meta}
+html:root[data-ui-page=vie][data-ui-shell=page] #situations .choix>button::after{
+ content:"›" / "";grid-area:arrow;font:400 22px/1 var(--ui-font);
+ color:var(--mut);justify-self:end;
+}
+html:root[data-ui-page=vie][data-langue=fr] #situations .choix>button{
+ grid-template-columns:minmax(0,1fr) 12px;grid-template-areas:"fr arrow" "meta arrow";
+}
+html:root[data-ui-page=vie][data-langue=ar] #situations .choix>button{
+ direction:rtl;grid-template-columns:minmax(0,1fr) 12px;grid-template-areas:"ar arrow" "meta arrow";
+}
+html:root[data-ui-page=vie][data-langue=ar] #situations .choix>button::after{transform:rotate(180deg)}
+html:root[data-ui-page=vie][data-ui-shell=page] #situation .tete{
+ text-align:start;margin:0 0 var(--ui-content-gap);
+}
+html:root[data-ui-page=vie][data-ui-shell=page] #situation .tete h1.ui-title{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;
+ margin:0 0 8px;font:600 clamp(23px,5.8vw,28px)/1.3 var(--ui-font)!important;
+}
+html:root[data-ui-page=vie][data-ui-shell=page] #situation .tete h1.ui-title .arx{
+ font:400 clamp(20px,5.2vw,25px)/1.4 var(--ui-ar);margin:0;
+}
+/* Tesbih : le choix du moment adopte la même colonne de libellés bilingues
+   que Pratiquer. Une fois choisi, on voit le titre du moment et son retour. */
+html:root[data-ui-page=tesbih][data-ui-shell=page] .tb-journey>button{
+ display:grid;grid-template-columns:40px minmax(0,1fr) 12px;gap:12px;
+}
+html:root[data-ui-page=tesbih][data-ui-shell=page] .tb-journey>button .tb-label{
+ font:600 16px/1.4 var(--ui-font)
+}
+html:root[data-ui-page=tesbih][data-ui-shell=page] .tb-journey>button .tb-arlabel{
+ font:400 19px/1.4 var(--ui-ar);margin:0;
+}
+html:root[data-ui-page=tesbih][data-ui-shell=page]:not([data-langue=ar]):not([data-langue=fr]) .tb-journey>button{
+ grid-template-columns:40px minmax(0,1fr) minmax(0,36%) 12px;
+ grid-template-areas:"icon fr ar arrow" "icon meta ar arrow";row-gap:2px;
+}
+html:root[data-ui-page=tesbih]:not([data-langue=ar]):not([data-langue=fr]) .tb-journey>button>span:nth-child(2){display:contents}
+html:root[data-ui-page=tesbih]:not([data-langue=ar]):not([data-langue=fr]) .tb-journey>button>.tb-symbol{grid-area:icon}
+html:root[data-ui-page=tesbih]:not([data-langue=ar]):not([data-langue=fr]) .tb-journey>button .tb-label{grid-area:fr;align-self:end}
+html:root[data-ui-page=tesbih]:not([data-langue=ar]):not([data-langue=fr]) .tb-journey>button .tb-arlabel{grid-area:ar;text-align:right}
+html:root[data-ui-page=tesbih]:not([data-langue=ar]):not([data-langue=fr]) .tb-journey>button small{grid-area:meta;align-self:start}
+html:root[data-ui-page=tesbih]:not([data-langue=ar]):not([data-langue=fr]) .tb-journey>button>span:last-child{grid-area:arrow}
+html:root[data-ui-page=tesbih][data-langue=fr] .tb-journey .tb-arlabel{display:none}
+html:root[data-ui-page=tesbih][data-langue=ar] .tb-journey>button{direction:rtl;text-align:start}
+html:root[data-ui-page=tesbih][data-langue=ar] .tb-journey .tb-label{display:none}
+html:root[data-ui-page=tesbih][data-langue=ar] .tb-journey>button>span:last-child{transform:rotate(180deg)}
+html:root[data-ui-page=tesbih][data-ui-shell=page] main:has(#tb-choice:not([hidden]))>h1.ui-title,
+html:root[data-ui-page=tesbih][data-ui-shell=page] main:has(#tb-choice:not([hidden]))>p.intro{display:none!important}
+html:root[data-ui-page=tesbih][data-ui-shell=page] #tb-choice-title{
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;
+ font:600 clamp(23px,5.8vw,28px)/1.35 var(--ui-font)!important;
+ margin:0 0 var(--ui-space-2);
+}
+html:root[data-ui-page=tesbih][data-ui-shell=page] #tb-choice-title .arx{
+ font:400 clamp(20px,5.2vw,25px)/1.4 var(--ui-ar);margin:0;
+}
+/* Les filtres de vue répondent tous au même principe : neutre, actif teinté,
+   aucune confusion avec un bouton qui lance la lecture. */
+html:root[data-ui-shell=page] body>main :is(
+ #vues[role=group],#chemins,.seg,.tb-modes,.ui-segment
+){
+ border-radius:var(--ui-control-radius);
+}
+html:root[data-ui-shell=page] body>main :is(
+ #vues[role=group],#chemins,.seg,.tb-modes,.ui-segment
+) :is(button,a){min-height:44px;border-radius:var(--ui-control-radius)}
+html:root[data-ui-shell=page] body>main :is(
+ #vues[role=group],#chemins,.seg,.tb-modes,.ui-segment
+) :is(button,a):is([aria-pressed=true],[aria-current]:not([aria-current=false])){
+ background:var(--ui-row-selected)!important;color:var(--red)!important;
+ border-color:var(--red)!important;box-shadow:none!important;
+ font-weight:600;
+}
+/* Les anciennes commandes dorées avaient le même poids, quelle que soit
+   leur fonction. Neutraliser uniquement les commandes de catalogue. */
+html:root[data-ui-shell=page] body>main :is(.part .bt button,.choix button):not(.ui-choice-list>button):not(#situations .choix>button){
+ background:var(--card)!important;border:1px solid var(--line)!important;
+ box-shadow:none!important;
+}
+html:root[data-ui-shell=page] body>main :is(.part .bt button,.choix button):is([aria-pressed=true],[aria-current=true]){
+ background:var(--ui-row-selected)!important;border-color:var(--red)!important;color:var(--red)!important;
+}
+/* Choix d'étude : une surface par section de questions. Le passage arabe
+   et sa référence restent visibles ; le détail reste dans le details natif. */
+html:root[data-ui-page=questions][data-ui-shell=page] main>section>details[id^="question-"]{
+ margin:0;border-radius:0;border:1px solid var(--line);border-bottom:0;
+ background:var(--card);box-shadow:none;
+}
+html:root[data-ui-page=questions][data-ui-shell=page] main>section>details[id^="question-"]:first-of-type{
+ border-radius:var(--ui-radius) var(--ui-radius) 0 0;
+}
+html:root[data-ui-page=questions][data-ui-shell=page] main>section>details[id^="question-"]:last-of-type{
+ border-bottom:1px solid var(--line);border-radius:0 0 var(--ui-radius) var(--ui-radius);
+}
+html:root[data-ui-page=questions][data-ui-shell=page] main>section>details[id^="question-"]:only-of-type{border-radius:var(--ui-radius)}
+html:root[data-ui-page=questions][data-ui-shell=page] main>section>details[id^="question-"]>summary{
+ padding:var(--ui-row-pad);min-height:var(--ui-row-min);
+ font-size:16px;line-height:1.45;
+}
+html:root[data-ui-page=questions][data-ui-shell=page] main>section>details[id^="question-"]>summary>span{min-width:0}
+html:root[data-ui-page=questions][data-ui-shell=page] main>section>details[id^="question-"][open]>summary{
+ background:var(--ui-row-hover);border-bottom:1px solid var(--line);
+}
+html:root[data-ui-page=questions][data-ui-shell=page] main>section>details[id^="question-"] .reference{font-size:13px}
+html:root[data-ui-page=questions][data-ui-shell=page] main>section>details[id^="question-"] .contenu{
+ padding:12px 14px 14px;line-height:var(--ui-reading-line);
+}
+/* Les surfaces de suivi et d'étude suivent une hiérarchie sobre. Le graphe,
+   la carte coranique, l'étoile Khatm et le calendrier gardent leurs mesures. */
+html:root[data-ui-shell=page] body>main :is(
+ .jauge,.cal,.vue,.person-list,#liste-noms,.groupe,.fs-liste,.fs-mots,
+ .part,.sens,.fiche
+){
+ border-radius:var(--ui-radius);border-color:var(--line);
+}
+html:root[data-ui-shell=page] body>main :is(.jauge,.vue,.cal,.person-list,#liste-noms,.fs-liste,.fs-mots){
+ box-shadow:var(--ui-reflet),var(--ui-ombre-carte);
+}
+html:root[data-ui-shell=page] body>main :is(.part,.groupe,.fiche) :is(.part,.groupe,.fiche,.jauge,.result){
+ box-shadow:none;
+}
+html:root[data-ui-page=transfert][data-ui-shell=page] main>.tt{display:none}
+html:root[data-ui-page=transfert][data-ui-shell=page] main>.choix>button{
+ min-height:44px;font:600 16px/1.4 var(--ui-font)!important;
+}
+/* Le fil d'or reste une lecture ordonnée, pas un tableau de cartes imbriquées. */
+html:root[data-ui-shell=page] :is(#fatiha-page,#fil-standalone,#atlas-fil) .fo-groupe{
+ box-shadow:none!important;
+}
+html:root[data-ui-shell=page] :is(#fatiha-page,#fil-standalone,#atlas-fil) .fo-sommaire{
+ box-shadow:none!important;
+}
+html:root[data-ui-shell=page] :is(#fatiha-page,#fil-standalone,#atlas-fil) .fo-entree{
+ min-height:var(--ui-row-min);
+}
+/* Outil personnel : même identité, pas de menu public, aucun changement OAuth. */
+html:root[data-ui-shell=outil] body>main>.ui-context-back{
+ display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;
+ border:1px solid var(--line);border-radius:99px;background:var(--card);
+ text-decoration:none;font:600 14px/1.4 var(--ui-font);color:var(--red);
+}
+html:root[data-ui-shell=outil] body>main>h1.ui-title{
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;
+ margin:8px 0 12px;font:600 clamp(23px,5.8vw,28px)/1.35 var(--ui-font)!important;
+}
+html:root[data-ui-shell=outil] body>main>h1.ui-title .arabic{
+ font:400 22px/1.4 var(--ui-ar);color:var(--red);
+}
+html:root[data-ui-shell=outil] body>main>section{box-shadow:var(--ui-reflet),var(--ui-ombre-carte)}
+html:root[data-ui-page=salons][data-ui-shell=page] main>section{
+ border-radius:var(--ui-radius);background:var(--card);box-shadow:var(--ui-ombre-carte);
+}
+html:root[data-ui-page=salons][data-ui-shell=page] main form :is(input,button){
+ min-height:44px;border-radius:var(--ui-control-radius);
+}
+html:root[data-ui-page=salons][data-ui-shell=page] main form button:not(:disabled){
+ background:var(--red);color:var(--card);border-color:var(--red);font-weight:600;
+}
+@media(max-width:360px){
+ html:root[data-ui-shell=page] body>main :is(.ui-choice-list,.tb-journey,#situations .choix)>button{
+  column-gap:8px;padding-inline:12px!important;
+ }
+}
