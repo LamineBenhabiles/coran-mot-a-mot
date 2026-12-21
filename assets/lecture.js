@@ -2351,16 +2351,97 @@
  let pret=null;
  const ouvrir=async mode=>{try{pret=pret||charger("transitions.js?v=fil-or2").then(()=>charger("fiches-etude.js?v=fil-or2")).then(()=>charger("etude.js?v=36"));await pret;self.ouvrirEtude(n,mode)}catch(e){pret=null}};
  const ICO=["M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"];
- const css=document.createElement("style");css.textContent="#ligne .etudes-lect{display:inline-flex;gap:2px;margin-inline-start:auto;align-self:center}#ligne .etudes-lect button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--red);cursor:pointer;border-radius:50%}#ligne .etudes-lect button:focus-visible{outline:2px solid var(--red);outline-offset:-3px}#ligne .etudes-lect svg{width:23px;height:23px}";
- const poser=()=>{
-  const l=document.getElementById("ligne");if(!l||l.querySelector(".etudes-lect"))return;
-  if(!css.isConnected)document.head.append(css);
-  const ar=document.documentElement.dataset.langue==="ar",lib=ar?["افهم","الدروس المستفادة"]:["Comprendre","Enseignements"];
-  const g=document.createElement("span");g.className="etudes-lect";
-  g.innerHTML=[1,0].map(i=>'<button type="button" data-etude-lect="'+i+'" aria-haspopup="dialog" aria-label="'+lib[i]+'" title="'+lib[i]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICO[i]+'"/></svg></button>').join("");
-  g.addEventListener("click",e=>{const b=e.target.closest("[data-etude-lect]");if(!b)return;e.preventDefault();e.stopPropagation();ouvrir(+b.dataset.etudeLect)});
-  l.append(g);
+ // V43 (Lamine, 2026-12-21) : sur les versets, « Enseignements » (i) et « Comprendre » (livre) sont rangés dans « Sourate »,
+ // qui s’ouvre comme « Verset ». La barre Précédent / Suivant disparaît : on balaie ; « 30 / 135 » rejoint les outils de la carte.
+ // Les cartes de noms d’Allah (ni « Sourate » ni « Verset ») gardent leur présentation.
+ const nom=parent!==self&&new URLSearchParams(location.search).get("nom")==="1";
+ const INFO='<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7h.01"/>';
+ const svg=c=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+c+'</svg>';
+ const dessin=i=>svg(i===1&&!nom?INFO:'<path d="'+ICO[i]+'"/>');
+ const LIB=[["Comprendre","افهم"],["Enseignements","الدروس المستفادة"]];
+ const enAr=()=>document.documentElement.dataset.langue==="ar";
+ const css=document.createElement("style");
+ css.textContent=nom?"#ligne .etudes-lect{display:inline-flex;gap:2px;margin-inline-start:auto;align-self:center}#ligne .etudes-lect button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--red);cursor:pointer;border-radius:50%}#ligne .etudes-lect svg{width:23px;height:23px}":`
+  #ligne .tg.so{cursor:pointer;touch-action:manipulation}
+  #page:not(.avec-lien) #ligne .so i::after{content:"";display:inline-block;margin-inline-start:5px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+  #page:not(.avec-lien) #ligne .so[aria-expanded=true] i::after{transform:rotate(225deg)}
+  #infos-sourate:not([hidden]){position:absolute;top:calc(100% + 8px);right:0;display:flex;flex-direction:column;gap:8px;min-width:min(250px,calc(100vw - 28px));background:var(--card);padding:10px;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #0006;cursor:default}
+  #infos-sourate button{display:flex;align-items:center;gap:12px;direction:ltr;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 15px Literata,serif;cursor:pointer;text-align:start}
+  #infos-sourate svg{width:23px;height:23px;flex:none;color:var(--red)}
+  #infos-sourate .arx{margin-inline-start:auto;font:700 18px/1.3 Amiri,serif;color:var(--mut)}
+  html[data-langue=ar] #infos-sourate button{direction:rtl;font:700 19px/1.3 Amiri,serif}
+  body:not(.dec) nav.bar{display:block;height:env(safe-area-inset-bottom,0px);padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+  nav.bar :is(#prev,#next){position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  body:not(.dec){padding-bottom:0}
+  #page>#outils-verset{position:absolute;left:10px;right:10px;bottom:12px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:4px;direction:ltr;pointer-events:none}
+  #page>#outils-verset>button:is(#go,#repeter-sourate,#retourner-verset,#infoVerset,#atlas-verset,#lampe,#auto-lecture,#son,#partage,#coeur){position:static!important;inset:auto!important;transform:none!important;margin:0;flex:0 1 42px;width:42px!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:1;pointer-events:auto}
+  #page>#outils-verset>button[hidden]{display:none!important}
+  #page>#outils-verset>button#go{flex:0 0 auto;width:auto!important;min-width:46px!important;height:42px!important;aspect-ratio:auto;margin-inline:auto;padding:0 9px;border:1px solid var(--line);border-radius:99px;background:var(--ui-selected,var(--bg));color:var(--red);font:600 14px/1 Literata,serif;font-variant-numeric:tabular-nums;word-spacing:-.12em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+  #outils-verset :is(#repeter-sourate,#retourner-verset){order:1}#outils-verset #infoVerset{order:2}#outils-verset #atlas-verset{order:3}#outils-verset #lampe{order:4}
+  #outils-verset #go{order:5}#outils-verset #auto-lecture{order:6}#outils-verset #son{order:7}#outils-verset #partage{order:8}#outils-verset #coeur{order:9}
+  #page.avec-lien>#outils-verset.outils-verset{display:flex!important;justify-content:center;gap:12px}
+  #page.avec-lien>#outils-verset.outils-verset>button:not(#go,#auto-lecture){display:none!important}
+  #page.avec-lien>#outils-verset.outils-verset>button#go{margin:0;font-size:0}
+  #page.avec-lien>#outils-verset.outils-verset>button#go::after{content:attr(data-partie);font-size:14px}
+  #terminer{display:none;position:absolute;left:50%;bottom:62px;transform:translateX(-50%);z-index:3;min-height:44px;padding:0 26px;border:0;border-radius:99px;background:var(--red);color:var(--card);font:600 16px Literata,serif;cursor:pointer}
+  body:has(nav.bar #next.fin) #page:not(.avec-lien)>#terminer{display:block}
+  body:has(nav.bar #next.fin) #flip .hint{visibility:hidden}
+  @media(max-width:400px){#page>#outils-verset{left:7px;right:7px;gap:3px}#page>#outils-verset>button#go{padding:0 6px;font-size:13px}}
+ `;
+ let ouvert=false;
+ const basculer=o=>{
+  ouvert=o;
+  const p=document.getElementById("infos-sourate"),so=document.querySelector("#ligne .so");
+  if(p)p.hidden=!o;
+  so?.setAttribute("aria-expanded",String(o));
+  const v=document.querySelector("#infos-verset:not([hidden])");
+  if(o&&v){v.hidden=true;document.querySelector("#ligne .vs")?.setAttribute("aria-expanded","false");document.dispatchEvent(new Event("infos-verset-change"))}
  };
+ const OUTILS="#go,#repeter-sourate,#retourner-verset,#infoVerset,#atlas-verset,#lampe,#auto-lecture,#son,#partage,#coeur";
+ const ranger=()=>{
+  const pg=document.getElementById("page"),go=document.getElementById("go");if(!pg||!go)return;
+  let o=document.getElementById("outils-verset");
+  if(!o){
+   o=document.createElement("div");o.id="outils-verset";o.className="outils-verset";pg.append(o);
+   go.title=enAr()?"الذهاب إلى آية":"Aller à un verset";o.append(go);
+   const t=document.createElement("button");t.type="button";t.id="terminer";t.textContent=enAr()?"إنهاء":"Terminer";
+   t.addEventListener("click",e=>{e.stopPropagation();document.getElementById("next")?.click()});pg.append(t);
+  }
+  for(const b of pg.querySelectorAll(OUTILS))if(b.parentNode!==o)o.append(b);
+ };
+ const poser=()=>{
+  const l=document.getElementById("ligne");
+  if(!css.isConnected&&(l||!nom))document.head.append(css);
+  if(!nom)ranger();
+  if(!l)return;
+  if(nom){
+   if(l.querySelector(".etudes-lect"))return;
+   const g=document.createElement("span");g.className="etudes-lect";
+   g.innerHTML=[1,0].map(i=>{const t=LIB[i][+enAr()];return '<button type="button" data-etude-lect="'+i+'" aria-haspopup="dialog" aria-label="'+t+'" title="'+t+'">'+dessin(i)+'</button>'}).join("");
+   l.append(g);return;
+  }
+  const so=l.querySelector(".so");
+  if(!so||l.querySelector("#infos-sourate"))return;
+  so.setAttribute("role","button");so.tabIndex=0;so.setAttribute("aria-controls","infos-sourate");so.setAttribute("aria-expanded",String(ouvert));
+  so.title=enAr()?"الدروس المستفادة وفهم السورة":"Enseignements et Comprendre la sourate";
+  const p=document.createElement("div");p.id="infos-sourate";p.hidden=!ouvert;
+  p.innerHTML=[1,0].map(i=>'<button type="button" data-etude-lect="'+i+'" aria-haspopup="dialog">'+dessin(i)+(enAr()?'<span>'+LIB[i][1]+'</span>':'<span>'+LIB[i][0]+'</span><span class="arx" lang="ar">'+LIB[i][1]+'</span>')+'</button>').join("");
+  l.append(p);
+ };
+ // En capture : la ligne du haut arrête la propagation de ses propres touchers.
+ document.addEventListener("click",e=>{
+  const c=e.target.closest?.bind(e.target);if(!c)return;
+  const b=c("[data-etude-lect]");
+  if(b){e.preventDefault();e.stopPropagation();if(!nom){basculer(false);document.querySelector("#ligne .so")?.focus({preventScroll:true})}ouvrir(+b.dataset.etudeLect);return}
+  if(nom)return;
+  if(c("#ligne .so")&&!c(".avec-lien")){e.preventDefault();e.stopPropagation();basculer(!ouvert);return}
+  if(ouvert&&!c("#infos-sourate"))basculer(false);
+ },true);
+ document.addEventListener("keydown",e=>{
+  if(nom)return;
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("#ligne .so")){e.preventDefault();e.stopPropagation();e.target.click()}
+  else if(e.key==="Escape"&&ouvert){e.stopPropagation();basculer(false);document.querySelector("#ligne .so")?.focus({preventScroll:true})}
+ },true);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",poser,{once:true});else poser();
  new MutationObserver(poser).observe(document.documentElement,{childList:true,subtree:true});
 })();

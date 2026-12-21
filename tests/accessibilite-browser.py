@@ -31,7 +31,8 @@ MESURE = """() => {
    if (!vis(e)) continue;
    if (e.tagName === 'A') { const p = e.parentElement;
      if (getComputedStyle(e).display === 'inline' && p && [...p.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 2)) continue; }
-   if (e.matches('#ar .w, #page > button')) { const r = e.getBoundingClientRect(); if (e.matches('#page > button') && (r.width < 42 || r.height < 42)) cibles.push(nom(e)); continue; }
+   if (e.matches('nav.bar :is(#prev,#next)')) continue; // V43 : hors écran, pour les lecteurs d'écran
+   if (e.matches('#ar .w, #page > button, #outils-verset > button')) { const r = e.getBoundingClientRect(); if (e.matches('#page > button, #outils-verset > button') && (r.width < 42 || r.height < 42)) cibles.push(nom(e)); continue; }
    const r = e.getBoundingClientRect();
    let w = r.width, h = r.height;
    if (e.matches('#grille .jour')) { if (w < 40 || h < 44) cibles.push(nom(e)); continue; }
