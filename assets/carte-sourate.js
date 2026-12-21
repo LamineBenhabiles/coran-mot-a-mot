@@ -84,7 +84,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
   self.celluleSourate=n=>{
     const d=(self.SOURATES||[]).find(s=>s.n===n);
     let h=carteSourate(n,d,{favori:favoris().includes(n)}).replace(' aria-expanded="false"',"");
-    if(sourateLue(n)){const k=h.includes('<span class="tg cumul')?'<span class="tg cumul':'<span class="etf';h=h.replace(k,marqueLue()+k)}
+    // V29-1 : plus de repère « Lue », le compteur « × N » et la lueur le remplacent (Lamine).
     return h;
   };
   self.basculerFavoriSourate=el=>{

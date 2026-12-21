@@ -496,6 +496,7 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 ## Lectures complètes dans les cellules de sourate (V29)
 
+- Le repère « Lue » (coche) est retiré des cellules (V29-1) : le compteur suffit.
 - `carteSourate` lit `lecture.lectures()` (clé `lectures-sourates`) : dès qu’une sourate a été lue en entier au moins une fois, la cellule affiche une pastille dorée « × N » devant l’étoile et la cellule est « allumée » (classe `.luj` : bord doré et lueur).
 - Rien n’est affiché tant que la sourate n’a jamais été lue en entier (pas de « × 0 »).
 - Vaut partout où la cellule commune est utilisée (accueil, Al-Fâtiha, Fil d’or). La page Favoris garde son propre compteur (cartes `direct`).
