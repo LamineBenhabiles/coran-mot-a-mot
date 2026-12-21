@@ -510,3 +510,8 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 ## Accueil sans Sourates / Catégories (V30)
 
 - Le sélecteur Sourates / Catégories (#vues) est masqué : l’accueil montre toujours la liste des 114 sourates. `?sourate=N` fait défiler jusqu’à la sourate dans cette liste.
+
+## Étoile en haut et légende-filtre des rôles (V31)
+
+- L’étoile favorite est sur la ligne du nom, à droite du nom arabe (`.l1>.etf`), pour dégager la ligne du bas des cellules.
+- La légende des rôles (`legendeRoles()`) est faite de boutons-filtres : un toucher n’affiche que ce rôle dans la zone (liste de l’accueil triée par rôle, famille d’Al-Fâtiha, parcours du Fil d’or), un 2e toucher réaffiche tout. Les intertitres sont masqués pendant le filtre.
