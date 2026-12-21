@@ -1393,8 +1393,7 @@
     #repeter-sourate{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
     #repeter-sourate svg{pointer-events:none}
     #repeter-sourate[data-n]:not([data-n="0"]){background:var(--red);border-color:var(--red);color:var(--card)}
-    #repeter-sourate b{font:700 17px/1 Literata,serif;pointer-events:none}
-    #repeter-sourate b::before{content:"×";font-weight:400;font-size:13px;margin-inline-end:1px}
+    #repeter-sourate b{font:700 16px/1 Literata,serif;pointer-events:none}
     #info-repetition{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:70;width:max-content;max-width:90vw;box-sizing:border-box;padding:8px 15px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:600 14px/1.4 Literata,serif;text-align:center;box-shadow:0 8px 28px #0005;pointer-events:none}
     #info-repetition small{display:block;font-weight:400;color:var(--mut);font-size:12px}
     #info-repetition .arx{display:block;font:18px/1.4 Amiri,serif;color:var(--red)}
@@ -1570,26 +1569,29 @@
     boucler() {
       if (tours <= 0 || typeof self.go !== "function") return false;
       tours--; maj(); self.go(0);
+      if (tours === Infinity) { info("Depuis le début · sans fin", "من البداية · بلا توقف"); return true; }
       info(tours ? `Depuis le début · encore ${tours} fois` : "Depuis le début · dernier tour",
            tours ? `من البداية · بقي ${arN(tours)}` : "من البداية · المرة الأخيرة");
       return true;
     }
   };
   let maj = () => {};
+  // Icône « boucle » distincte du ↻ qui retourne la carte (Français / Arabe).
+  const iconeBoucle = '<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>';
   function boutonRepeter(carte) {
     const b = document.createElement("button");
     b.type = "button"; b.id = "repeter-sourate";
     maj = () => {
       b.dataset.n = tours;
-      b.innerHTML = tours ? `<b>${tours}</b>` : icone;
-      b.title = tours ? `Répéter la sourate encore ${tours} fois (appui long : remettre à zéro)` : "Répéter la sourate depuis le début";
+      b.innerHTML = tours ? `<b dir="ltr">${tours === Infinity ? "∞" : tours + "×"}</b>` : iconeBoucle;
+      b.title = tours === Infinity ? "Répéter la sourate sans fin (toucher : arrêter)" : tours ? `Répéter la sourate encore ${tours} fois (appui long : remettre à zéro)` : "Répéter la sourate depuis le début (appui long : sans fin)";
       b.setAttribute("aria-label", b.title);
       document.dispatchEvent(new Event("repetition-change"));
     };
-    // Appui long = remise à zéro. Sur iPhone, le toucher qui suit un appui long peut arriver comme un
+    // Appui long = sans fin si rien n'est réglé, sinon remise à zéro. Sur iPhone, le toucher qui suit un appui long peut arriver comme un
     // « click » (parfois précédé d'un second pointerdown) : on l'ignore s'il suit une remise à zéro ou s'il a duré.
     let appui, debut = 0, remiseA = 0;
-    const remettre = () => { remiseA = Date.now(); if (!tours) return; tours = 0; maj(); info("Répétition arrêtée", "أُلغي التكرار"); };
+    const remettre = () => { remiseA = Date.now(); if (!tours) { tours = Infinity; maj(); info("Répéter la sourate sans fin", "تكرار السورة بلا توقف", "Toucher pour arrêter"); return; } tours = 0; maj(); info("Répétition arrêtée", "أُلغي التكرار"); };
     b.addEventListener("pointerdown", () => { if (Date.now() - remiseA < 1000) return; debut = Date.now(); clearTimeout(appui); appui = setTimeout(remettre, 600); });
     for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => clearTimeout(appui));
     b.addEventListener("contextmenu", e => e.preventDefault());
@@ -1600,6 +1602,7 @@
       if (Date.now() - remiseA < 1000) return;
       if (debut && Date.now() - debut >= 500) { debut = 0; remettre(); return; }
       debut = 0;
+      if (tours === Infinity) { tours = 0; maj(); info("Répétition arrêtée", "أُلغي التكرار"); return; }
       tours = Math.min(99, tours + 1); maj();
       info(`Répéter la sourate : ${tours} fois`, `تكرار السورة ${arN(tours)} ${tours > 1 && tours < 11 ? "مرات" : "مرة"}`, "À la fin, elle reprend au verset 1 · appui long pour annuler");
     }
@@ -2373,39 +2376,73 @@
   body:not(.dec) nav.bar{display:block;height:env(safe-area-inset-bottom,0px);padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
   nav.bar :is(#prev,#next){position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   body:not(.dec){padding-bottom:0}
-  #page>#outils-verset{position:absolute;left:10px;right:10px;bottom:12px;height:42px;z-index:3;display:flex;align-items:center;gap:3px;direction:ltr;pointer-events:none;container-type:inline-size;--n:3}
-  /* Compteur au centre exact de la carte : chaque côté dispose de la même largeur, tous les outils ont la même taille. */
-  #page>#outils-verset:has(#atlas-verset:not([hidden])):has(#lampe:not([hidden])),#page>#outils-verset:has(#infoVerset:not([hidden])){--n:4}
-  #page>#outils-verset>button:is(#go,#repeter-sourate,#retourner-verset,#infoVerset,#atlas-verset,#lampe,#auto-lecture,#son,#partage,#coeur){position:static!important;inset:auto!important;transform:none!important;margin:0;flex:none;width:min(42px,calc((50cqw - 34px - var(--n) * 3px) / var(--n)))!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:1;pointer-events:auto}
-  #page>#outils-verset>button[hidden]{display:none!important}
-  #page>#outils-verset>button#go{flex:0 0 auto;width:auto!important;min-width:46px!important;height:42px!important;aspect-ratio:auto;position:absolute!important;left:50%!important;top:0!important;transform:translateX(-50%)!important;padding:0 9px;border:1px solid var(--line);border-radius:99px;background:var(--ui-selected,var(--bg));color:var(--red);font:600 14px/1 Literata,serif;font-variant-numeric:tabular-nums;word-spacing:-.12em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
-  #page>#outils-verset>button#infoVerset,#page>#outils-verset:not(:has(#infoVerset:not([hidden])))>button#son{margin-left:auto}
-  #outils-verset :is(#repeter-sourate,#retourner-verset){order:1}#outils-verset #atlas-verset{order:2}#outils-verset #lampe{order:3}#outils-verset #auto-lecture{order:4}
-  #outils-verset #go{order:5}#outils-verset #infoVerset{order:6}#outils-verset #son{order:7}#outils-verset #partage{order:8}#outils-verset #coeur{order:9}
+  /* V45 : cinq outils, Boucle · Écouter · compteur au centre exact · Auto · Comprendre. Partager, Favori, Versets liés et Explication sont dans « Verset ». */
+  #page>#outils-verset{position:absolute;left:10px;right:10px;bottom:12px;height:44px;z-index:3;display:flex;align-items:center;justify-content:space-between;direction:ltr;pointer-events:none}
+  #page>#outils-verset button:is(#go,#repeter-sourate,#retourner-verset,#lampe,#auto-lecture,#son){position:static!important;inset:auto!important;transform:none!important;margin:0;flex:none;width:44px!important;min-width:0!important;height:44px!important;min-height:0!important;aspect-ratio:auto;pointer-events:auto;touch-action:manipulation}
+  #page>#outils-verset button[hidden]{display:none!important}
+  #page>#outils-verset>button#go{width:auto!important;min-width:72px!important;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:var(--ui-selected,var(--bg));color:var(--red);font:600 15px/1 Literata,serif;font-variant-numeric:tabular-nums;word-spacing:-.12em;white-space:nowrap;cursor:pointer}
+  /* Deux colonnes d’outils de même largeur de chaque côté : le compteur tombe au centre. */
+  #outils-verset :is(#repeter-sourate,#retourner-verset){order:1}#outils-verset #son{order:2}#outils-verset #go{order:3}#outils-verset #auto-lecture{order:4}#outils-verset #lampe{order:5}
+  #page>#outils-verset>button#lampe[hidden]{display:block!important;visibility:hidden}
+  #outils-verset #repeter-sourate b{font-size:15px;white-space:nowrap}
+  /* Écouter : action principale, pleine. Pendant l’écoute, un anneau l’entoure. */
+  #page>#outils-verset>button#son{background:var(--red)!important;border-color:var(--red)!important;color:var(--card)!important}
+  #page>#outils-verset>button#son[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--red)}
+  /* Défilement : « ▶| » à l’arrêt, pause et « Auto » en marche, pour ne pas le confondre avec l’écoute. */
+  #page>#outils-verset>button#auto-lecture{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:0!important}
+  #outils-verset #auto-lecture::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4.5v15L16 12zM18 4.5h2.6v15H18z'/%3E%3C/svg%3E")}
+  #outils-verset #auto-lecture[data-etat=marche]{border:2px solid var(--red);background:var(--ui-selected,var(--bg))}
+  #outils-verset #auto-lecture[data-etat=marche]::before{width:12px;height:11px;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2h6v20H4zM14 2h6v20h-6z'/%3E%3C/svg%3E")}
+  #outils-verset #auto-lecture[data-etat=marche]::after{content:"Auto";font:700 13px/1 Literata,serif}
+  html[data-langue=ar] #outils-verset #auto-lecture[data-etat=marche]::after{content:"تلقائي";font:700 14px/1 Amiri,serif}
+  #outils-reserve{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+  #outils-reserve button{position:static!important;width:1px!important;height:1px!important}
+  #infos-verset .outils-panneau{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 0 100%;direction:ltr}
+  #infos-verset .outils-panneau button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 15px Literata,serif;cursor:pointer;touch-action:manipulation}
+  #infos-verset .outils-panneau svg{width:20px;height:20px;flex:none;color:var(--mut)}
+  #infos-verset .outils-panneau :is([data-outil=atlas-verset],[data-outil=infoVerset]){grid-column:1/-1}
+  #infos-verset .outils-panneau :is([data-outil=atlas-verset],[data-outil=infoVerset]) svg{color:#c99a1c}
+  #page:has(#atlas-verset[hidden]) [data-outil=atlas-verset],#page:has(#infoVerset[hidden]) [data-outil=infoVerset],#page:not(:has(#infoVerset)) [data-outil=infoVerset]{display:none!important}
+  #page:has(#coeur[aria-pressed=true]) [data-outil=coeur]{border-color:var(--ui-favorite,var(--or));color:var(--ui-favorite,var(--or))}
+  #page:has(#coeur[aria-pressed=true]) [data-outil=coeur] svg{color:inherit;fill:currentColor}
+  html[data-langue=ar] #infos-verset .outils-panneau{direction:rtl}html[data-langue=ar] #infos-verset .outils-panneau button{font:700 19px/1.3 Amiri,serif}
+  /* Repères sur « Verset » : étoile si le verset est en favori, point doré s’il a des versets liés ou une explication. */
+  #ligne .tg.vs{position:relative}
+  #page:has(#coeur[aria-pressed=true]) #ligne .vs::before{content:"★";position:absolute;top:-7px;left:-6px;width:20px;height:20px;border-radius:50%;background:var(--card);color:var(--ui-favorite,var(--or));font:15px/20px sans-serif;text-align:center}
+  #page:has(:is(#atlas-verset,#infoVerset):not([hidden])) #ligne .vs::after{content:"";position:absolute;bottom:5px;left:6px;width:7px;height:7px;border-radius:50%;background:#f0b93a}
   #page.avec-lien>#outils-verset.outils-verset{display:flex!important;justify-content:center;gap:12px}
-  #page.avec-lien>#outils-verset.outils-verset>button:not(#go,#auto-lecture){display:none!important}
-  #page.avec-lien>#outils-verset.outils-verset>button#go{position:static!important;transform:none!important;font-size:0}
+  #page.avec-lien>#outils-verset.outils-verset>:not(#go,#auto-lecture){display:none!important}
+  #page.avec-lien>#outils-verset.outils-verset>button#go{font-size:0}
   #page.avec-lien>#outils-verset.outils-verset>button#go::after{content:attr(data-partie);font-size:14px}
-  @media(max-width:400px){#page>#outils-verset{left:7px;right:7px;gap:3px}#page>#outils-verset>button#go{padding:0 6px;font-size:13px}}
+  @media(max-width:400px){#page>#outils-verset{left:7px;right:7px}}
  `;
+ const PANNEAU=[
+  ["partage","Partager","مشاركة",'<path d="M12 3v13M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'],
+  ["coeur","Favori","المفضلة",'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.300l-5.600 2.900 1.100-6.200L3 9.600l6.200-.9z"/>'],
+  ["atlas-verset","Versets liés","الآيات المرتبطة",'<path d="M12 12 5 5m7 7 7-7m-7 7-7 7m7-7 7 7"/><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.500"/><circle cx="5" cy="19" r="2.500"/><circle cx="19" cy="19" r="2.500"/>'],
+  ["infoVerset","Explication","شرح",INFO]];
  let ouvert=false;
  const basculer=o=>{
   ouvert=o;
   const p=document.getElementById("infos-sourate"),so=document.querySelector("#ligne .so");
   if(p)p.hidden=!o;
   so?.setAttribute("aria-expanded",String(o));
+  document.dispatchEvent(new Event("infos-verset-change"));
   const v=document.querySelector("#infos-verset:not([hidden])");
   if(o&&v){v.hidden=true;document.querySelector("#ligne .vs")?.setAttribute("aria-expanded","false");document.dispatchEvent(new Event("infos-verset-change"))}
  };
- const OUTILS="#go,#repeter-sourate,#retourner-verset,#infoVerset,#atlas-verset,#lampe,#auto-lecture,#son,#partage,#coeur";
+ const OUTILS="#go,#repeter-sourate,#retourner-verset,#infoVerset,#atlas-verset,#lampe,#auto-lecture,#son,#partage,#coeur",RESERVE="#infoVerset,#atlas-verset,#partage,#coeur";
  const ranger=()=>{
   const pg=document.getElementById("page"),go=document.getElementById("go");if(!pg||!go)return;
   let o=document.getElementById("outils-verset");
   if(!o){
    o=document.createElement("div");o.id="outils-verset";o.className="outils-verset";pg.append(o);
    go.title=enAr()?"الذهاب إلى آية":"Aller à un verset";o.append(go);
+   const r=document.createElement("div");r.id="outils-reserve";pg.append(r);
   }
-  for(const b of pg.querySelectorAll(OUTILS))if(b.parentNode!==o)o.append(b);
+  // Les vrais boutons Partager, Favori, Versets liés et Explication restent hors écran : « Verset » les actionne.
+  const r=document.getElementById("outils-reserve");
+  for(const b of pg.querySelectorAll(OUTILS)){const res=b.matches(RESERVE),c=res?r:o;if(b.parentNode!==c){if(res)b.tabIndex=-1;c.append(b)}}
  };
  // Au dernier verset, un balayage de plus fait ce que faisait « Terminer » (#next.fin, hors écran).
  if(!nom){
@@ -2427,6 +2464,12 @@
    g.innerHTML=[1,0].map(i=>{const t=LIB[i][+enAr()];return '<button type="button" data-etude-lect="'+i+'" aria-haspopup="dialog" aria-label="'+t+'" title="'+t+'">'+dessin(i)+'</button>'}).join("");
    l.append(g);return;
   }
+  const iv=l.querySelector("#infos-verset");
+  if(iv&&!iv.querySelector(".outils-panneau")){
+   const g=document.createElement("div");g.className="outils-panneau";
+   g.innerHTML=PANNEAU.map(([id,fr,ara,d])=>'<button type="button" data-outil="'+id+'"'+(id==="coeur"?" data-favori-verset":"")+'>'+svg(d)+'<span>'+(enAr()?ara:fr)+'</span></button>').join("");
+   iv.append(g);
+  }
   const so=l.querySelector(".so");
   if(!so||l.querySelector("#infos-sourate"))return;
   so.setAttribute("role","button");so.tabIndex=0;so.setAttribute("aria-controls","infos-sourate");so.setAttribute("aria-expanded",String(ouvert));
@@ -2441,6 +2484,15 @@
   const b=c("[data-etude-lect]");
   if(b){e.preventDefault();e.stopPropagation();if(!nom){basculer(false);document.querySelector("#ligne .so")?.focus({preventScroll:true})}ouvrir(+b.dataset.etudeLect);return}
   if(nom)return;
+  const a=c("[data-outil]");
+  if(a){
+   e.preventDefault();e.stopPropagation();
+   // Le favori laisse « Verset » ouvert, pour voir l’étoile s’allumer.
+   if(a.dataset.outil!=="coeur"){const v=document.querySelector("#ligne .vs");v?.click();v?.focus({preventScroll:true})}
+   document.getElementById(a.dataset.outil)?.click();
+   if(a.dataset.outil==="coeur"&&document.querySelector("#infos-verset[hidden]"))document.querySelector("#ligne .vs").click();
+   return;
+  }
   if(c("#ligne .so")&&!c(".avec-lien")){e.preventDefault();e.stopPropagation();basculer(!ouvert);return}
   if(ouvert&&!c("#infos-sourate"))basculer(false);
  },true);

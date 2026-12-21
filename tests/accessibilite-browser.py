@@ -25,14 +25,14 @@ MESURE = """() => {
  const textes = [], cibles = [];
  for (const e of document.querySelectorAll('body *')) {
    if (!vis(e) || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
-   const f = parseFloat(getComputedStyle(e).fontSize); if (f < 13) textes.push(nom(e) + ' ' + f + 'px');
+   const f = parseFloat(getComputedStyle(e).fontSize); if (f > 0 && f < 13) textes.push(nom(e) + ' ' + f + 'px');
  }
  for (const e of document.querySelectorAll('button,[role=button],summary,select,input:not([type=hidden]),a[href]')) {
    if (!vis(e)) continue;
    if (e.tagName === 'A') { const p = e.parentElement;
      if (getComputedStyle(e).display === 'inline' && p && [...p.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 2)) continue; }
-   if (e.matches('nav.bar :is(#prev,#next)')) continue; // V43 : hors écran, pour les lecteurs d'écran
-   if (e.matches('#ar .w, #page > button, #outils-verset > button')) { const r = e.getBoundingClientRect(); if (e.matches('#page > button, #outils-verset > button') && (r.width < 42 || r.height < 42)) cibles.push(nom(e)); continue; }
+   if (e.matches('nav.bar :is(#prev,#next), #outils-reserve button')) continue; // V43 : hors écran, pour les lecteurs d'écran
+   if (e.matches('#ar .w, #outils-verset > button')) { const r = e.getBoundingClientRect(); if (e.matches('#outils-verset > button') && (r.width < 42 || r.height < 42)) cibles.push(nom(e)); continue; }
    const r = e.getBoundingClientRect();
    let w = r.width, h = r.height;
    if (e.matches('#grille .jour')) { if (w < 40 || h < 44) cibles.push(nom(e)); continue; }

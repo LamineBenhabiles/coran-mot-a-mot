@@ -564,3 +564,10 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - « 30 / 135 » est au centre exact de la carte, avec autant de place pour les outils de chaque côté.
 - Pas de bouton « Terminer » sur les versets (Lamine, V44) : au dernier verset, un balayage de plus ouvre l'écran de fin (ou referme la liste de cartes). C'est l'exception à la règle « ne jamais terminer une lecture par un swipe » ; les contrôles de lecture complète restent les mêmes.
 - Les cartes du Tesbih et des noms d'Allah gardent leur barre.
+
+## Barre d'outils de la carte de verset (V45)
+
+- Choix de Lamine (2026-12-21) : cinq outils de 44 px, dans cet ordre : Boucle · Écouter · 87/88 · Auto · Comprendre. Le compteur est au centre exact ; « Écouter » est l'action principale (seule pleine à l'arrêt).
+- Boucle : icône de répétition distincte du ↻ qui retourne la carte ; active, elle affiche « 2× », « 3× »… ou « ∞ ». Toucher = un tour de plus ; appui long = sans fin si rien n'est réglé, sinon remise à zéro. Elle répète la sourate, pas l'audio du verset.
+- Auto : « ▶| » à l'arrêt, pause et « Auto » en marche, pour ne pas le confondre avec l'écoute. Le défilement est suspendu tant que « Verset » ou « Sourate » est ouvert.
+- Partager, Favori, Versets liés et Explication sont dans « Verset » en haut, avec leur nom. Une étoile sur « Verset » signale un favori, un point doré des versets liés ou une explication. Double toucher sur la carte = favori (inchangé).
