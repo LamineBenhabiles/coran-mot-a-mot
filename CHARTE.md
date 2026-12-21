@@ -515,3 +515,7 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 - L’étoile favorite est sur la ligne du nom, à droite du nom arabe (`.l1>.etf`), pour dégager la ligne du bas des cellules.
 - La légende des rôles (`legendeRoles()`) est faite de boutons-filtres : un toucher n’affiche que ce rôle dans la zone (liste de l’accueil triée par rôle, famille d’Al-Fâtiha, parcours du Fil d’or), un 2e toucher réaffiche tout. Les intertitres sont masqués pendant le filtre.
+
+## Fiche de sourate allégée (V32)
+
+- Sous une sourate de l’accueil, la fiche commence par une ligne discrète « Commence dans le Juz’ · Ḥizb » et un chevron pour refermer ; puis le bouton de lecture ; puis Comprendre et Enseignements côte à côte, en petits boutons secondaires. Plus de phrase d’aide « Touche deux fois… ». Le geste ne change pas (1 toucher = fiche, 2 touchers = lecture).
