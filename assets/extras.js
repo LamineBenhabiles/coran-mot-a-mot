@@ -1845,7 +1845,7 @@
     }, true);
     const flip = document.getElementById("flip");
     const traduction = () => !passerelle && flip?.classList.contains("inv") === true;
-    const bloque = () => traduction() || (!passerelle && document.querySelector("#infos-verset:not([hidden])")) || document.hidden || document.body.classList.contains("dec") ||
+    const bloque = () => traduction() || (!passerelle && document.querySelector("#infos-verset:not([hidden]),#infos-sourate:not([hidden])")) || document.hidden || document.body.classList.contains("dec") ||
       document.querySelector("#sheet.open,#felic,#sajda,#bravo,#guide-lecture[open],#classer,#son[aria-pressed=true]");
     function programmer() {
       clearTimeout(minuterie);
@@ -1860,6 +1860,7 @@
       const fin = auBout();
       bouton.disabled = fin || traduction();
       bouton.textContent = fin ? "■" : pause || traduction() ? "▶" : "Ⅱ";
+      bouton.dataset.etat = fin ? "fin" : pause || traduction() ? "pause" : "marche";
       bouton.title = fin ? "Dernière carte" : traduction() ? "Défilement en pause sur la traduction" : pause ? "Reprendre le défilement" : "Mettre le défilement en pause";
       bouton.setAttribute("aria-label", bouton.title);
       if (pause || fin || bloque()) return;

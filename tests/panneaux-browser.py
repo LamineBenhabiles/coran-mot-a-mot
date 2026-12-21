@@ -94,7 +94,7 @@ with sync_playwright() as p:
     verifier_retour(page, "#lampe", initial, stock)
     print("Perspective : flèches bloquées, retour et suivi OK", flush=True)
 
-    page.locator("#atlas-verset").click()
+    page.locator("#ligne .vs").click();page.locator("[data-outil=atlas-verset]").click()
     panneau(page, True)
     page.locator("#atlas-tiroir-vue").wait_for(state="visible")
     page.locator("#sx").click()
@@ -108,13 +108,13 @@ with sync_playwright() as p:
         page.set_viewport_size({"width":largeur,"height":844})
         for v in versets:
             page.evaluate("v=>go(v-1)", v)
-            page.locator("#infoVerset").scroll_into_view_if_needed()
+            page.locator("#ligne .vs").click()
             page.wait_for_function("""() => {
-              const b=document.getElementById('infoVerset'),r=b.getBoundingClientRect();
+              const b=document.querySelector('[data-outil=infoVerset]'),r=b.getBoundingClientRect();
               return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
             }""")
             collisions = page.evaluate("""() => {
-              const boutons=[...document.querySelectorAll('#page :is(#infoVerset,#retourner-verset,#repeter-sourate,#lampe,#atlas-verset,#auto-lecture,#son,#partage,#coeur)')]
+              const boutons=[...document.querySelectorAll('#outils-verset>button,#infos-verset button')]
               .filter(b=>b.checkVisibility()).map(b=>[b.id,b.getBoundingClientRect()]);
               return boutons.flatMap(([id,r],i)=>boutons.slice(i+1).filter(([_,q])=>
                 Math.min(r.right,q.right)-Math.max(r.left,q.left)>1&&Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)>1
@@ -126,7 +126,7 @@ with sync_playwright() as p:
     v=versets[0]
     page.evaluate("v=>go(v-1)",v)
     initial, stock = position(page), page.evaluate(STOCK)
-    page.locator("#infoVerset").click()
+    page.locator("#ligne .vs").click();page.locator("[data-outil=infoVerset]").click()
     panneau(page, True)
     assert page.locator("#sheet .fiche-info").is_visible()
     page.keyboard.press("ArrowLeft")

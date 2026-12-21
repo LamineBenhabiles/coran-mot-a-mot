@@ -11,7 +11,7 @@
  const nom=g=>langue(g.nom,g.ar||g.nom);
  const css=document.createElement("style");
  css.textContent=`
- #coeur,[data-coeur],.favori-extrait{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+ #coeur,[data-favori-verset],[data-coeur],.favori-extrait{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
  html:has(#classer[open]){overflow:hidden}
  #classer{box-sizing:border-box;position:fixed;inset:auto 0 0;margin:auto;width:min(100%,620px);max-width:100%;max-height:88dvh;padding:18px 18px calc(18px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px 22px 0 0;font:15px/1.45 Literata,serif}
  #classer::backdrop{background:#0009}
@@ -72,7 +72,7 @@
   const texte=sel=>c.querySelector(sel).dataset.complet||c.querySelector(sel).textContent;
   return {s:+c.dataset.s,v:+c.dataset.v,a:texte(".a"),fr:texte(".f")};
  }
- const cible="#coeur,[data-coeur],.favori-extrait";
+ const cible="#coeur,[data-favori-verset],[data-coeur],.favori-extrait";
  let timer,appui,bloque;
  function finir(){clearTimeout(timer);appui=null}
  window.addEventListener("pointerdown",e=>{
@@ -83,7 +83,7 @@
   timer=setTimeout(()=>{
    if(!b.isConnected)return;
    bloque=b;
-   if(b.id==="coeur")b.dispatchEvent(new Event("classer-verset"));
+   if(b.id==="coeur"||b.matches("[data-favori-verset]"))document.getElementById("coeur").dispatchEvent(new Event("classer-verset"));
    else ouvrir(extrait(b.closest(".fv,.vs")));
   },550);
  },true);
