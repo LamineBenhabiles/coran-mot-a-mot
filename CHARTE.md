@@ -296,12 +296,13 @@ Cette section consolide les décisions de Lamine du 2026-12-19 (PR 82 à 106). E
 
 ### Barre du bas (version 19)
 - Quatre onglets par défaut : Lire · Découvrir · Pratiquer · Moi (اقرأ · اكتشف · طبّق · أنا), puis Réglages dans le lecteur. Même sens en français et en arabe.
-- « Apprendre » devient « Mots et racines / الكلمات والجذور », rangé dans Découvrir (groupe « Chercher et relier ») ; ses retours mènent à Découvrir.
+- Règle (Lamine, version 19-1) : Découvrir = « je cherche ou je veux comprendre » ; Pratiquer = « je m’entraîne, je révise, je progresse ». « Apprendre » devient « Apprendre les mots / تعلّم الكلمات », dans Pratiquer (groupe « S’entraîner »), à côté du rappel et du quotidien.
 - Code : bloc délimité en fin de assets/lecture.js (routes renommées avant l’installation de la barre ; libellés de retour traduits par `lecture.retour`).
 
 ### Accueil
 - Sous la carte « Reprendre ma lecture », une surface unique « parcours » à trois entrées : Le Coran à travers Al-Fâtiha (sens), Fil d’or global (direction), Comprendre les sourates (cohérence, choix de sourate puis lecteur d’étude existant). « Lire mot à mot » est retiré.
 - Version 18 : l’accueil a deux écrans. Écran principal = Reprendre ma lecture + le groupe parcours, dont la première ligne est « Le Coran / القرآن الكريم » (les 114 sourates), juste au-dessus de « Le Coran à travers Al-Fâtiha ». Cette ligne ouvre `index.html#sourates` : écran de la liste seule (recherche, vues, catégories) avec un retour « ‹ Lire ». `?sourate=N` ouvre aussi cet écran. Le retour depuis une sourate retrouve l’écran, la position et l’aperçu ouvert.
+- Version 19-1 (Lamine) : le bilan (juz’, % lu, cœurs, mots) n’est plus en bas de l’accueil ; il est juste sous « Reprendre ma lecture », précédé d’une ligne « Aujourd’hui · N versets · N mots lus » (mêmes sources que la page Activité : `activite-versets` et `mots-lus` du jour), qui ouvre Activité.
 - Chaque entrée : icône en pastille d’accent, titre et sous-titre français groupés à gauche, titre arabe seul à droite (sur deux lignes équilibrées si la place manque). Le sous-titre arabe n’apparaît qu’en mode arabe seul. Phrase d’accroche (« Du sens global… ») plus petite et plus douce.
 - Le menu du catalogue ne contient que Sourates et Catégories ; le filtre Ḥizb est retiré du menu (données de repérage conservées).
 - En-tête : titre aligné sur le bord des cartes ; réglages et chapelet sur une même ligne en haut à droite (à gauche en mode arabe), à 16 px du bord.
