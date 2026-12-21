@@ -83,7 +83,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
         <span class="tg ay"><i>${parMots?"كلمة":"آية"}</i><b>${nombre}</b></span>
         <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
         ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}${fois>1?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}
-      </span>${direct?"":(typeof self.ouvrirEtude==="function"?"":`<span class="ifs" data-info role="button" tabindex="0" aria-label="${arL?"عن السورة":"À propos de la sourate"}" title="${arL?"عن السورة":"À propos de la sourate"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg></span>`)}</small></span><span class="chev" aria-hidden="true">›</span>`;
+      </span></small></span><span class="chev" aria-hidden="true">›</span>`;
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
     return `<a class="s ${mk?"mk":"md"}${fois?" luj":""}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
   };

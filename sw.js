@@ -1,6 +1,6 @@
 // Permet au site de marcher sans internet une fois ouvert une première fois.
 // Changer ce numéro à chaque mise à jour du site.
-const VERSION = "cellule-compacte-v37";
+const VERSION = "cellules-identiques-v38";
 importScripts("sourates.js?v=" + VERSION);
 const CACHE = "mot-a-mot-" + VERSION;
 const FILES = [

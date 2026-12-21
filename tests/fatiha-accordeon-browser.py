@@ -141,16 +141,8 @@ with sync_playwright() as p:
             if mode=="textuel":
                 assert panel.locator(".fa-echo").count()>=1
         assert ids(panel)==initial
-        # 6. Aperçu (V33) : le bouton (i) ouvre, un second toucher referme ; commandes de lecture présentes.
-        premier=panel.locator(".fil-step > a.s").first
-        toucher(page,premier.locator(".ifs"))
-        apercu=panel.locator(".fa-apercu").first
-        apercu.wait_for(state="visible")
-        assert premier.get_attribute("aria-expanded")=="true"
-        assert apercu.locator(".fa-lecture-actions [data-v]").count()>=1
-        photo(page,f"{width}-{theme}-{langue}-apercu")
-        toucher(page,premier.locator(".ifs"))
-        apercu.wait_for(state="hidden")
+        # 6. V38 : plus de (i) ni d’aperçu dans la cellule ; un toucher ouvre la lecture (voir 9).
+        assert panel.locator(".fil-step > a.s .ifs").count()==0
         # 7. Partition : 7 familles, 113 sourates distinctes (2 à 114).
         partition=set()
         for i in [2,3,4,5,6,7]:
@@ -175,17 +167,15 @@ with sync_playwright() as p:
         # Lien interne vers une autre famille (connexions) : même page.
         page.evaluate("location.hash='#famille-3'")
         ouverte(page,3)
-        # 9. Lecture d’une sourate puis retour : famille et fiche rouvertes.
+        # 9. Un toucher ouvre la lecture ; au retour, la famille est rouverte.
         page.goto(BASE+"fatiha.html#famille-2",wait_until="load")
         panel=ouverte(page,2)
         c=panel.locator(".fil-step > a.s").nth(1)
         n=int(c.get_attribute("data-n"))
-        toucher(page,c.locator(".ifs"))
-        panel.locator(f"#fa-apercu-{n} .fa-lecture-actions [data-v='1']").click()
+        c.locator(".l1 b").click()
         page.wait_for_url("**/sourates/**")
         page.go_back(wait_until="load")
         panel=ouverte(page,2)
-        page.locator(f"#fa-apercu-{n}").wait_for(state="visible")
         assert page.evaluate("() => "+CLES+".slice(1,4).map(k=>localStorage.getItem(k))")[0]==sauve[1]
         assert not errors,(width,theme,langue,errors)
         print(args.browser,width,height,theme,langue,"OK",flush=True)
