@@ -1279,6 +1279,149 @@
     [29,50,51,"signe","Le Livre comme réponse","الكتاب جوابًا لطلب الآيات","À la demande de signes, le passage rappelle que les signes relèvent d’Allah et invite à reconnaître la révélation du Livre comme miséricorde et rappel.","يجيب النص عن طلب الآيات بأنها عند الله، ويذكر إنزال الكتاب رحمة وذكرى."],
     [52,33,34,"signe","Le défi d’un discours semblable","التحدي بحديث مثله","La prétention que le message serait inventé reçoit le défi de produire un discours semblable.","يرد النص على دعوى التقول بالتحدي بالإتيان بحديث مثله."]
   ];
+  // Versets qui demandent de voir (Lamine, 2026-12-21) : signe à regarder, ou exemple dont tirer leçon (عبرة).
+  // Relevé des racines رأي / نظر / بصر puis classement à la main ; les formules sont copiées telles quelles du corpus.
+  const reperesRegard = [
+    [2,246,246,"exemple","Les notables qui demandèrent un roi","الملأ من بني إسرائيل","Ils réclament eux-mêmes le combat, puis la plupart se détournent quand il leur est prescrit.","طلبوا القتال بأنفسهم، فلما كُتب عليهم تولّوا إلا قليلًا منهم."],
+    [2,258,258,"exemple","Celui qui argumenta contre Ibrahim","الذي حاجّ إبراهيم","Un homme à qui Allah avait donné la royauté discute au sujet du Seigneur d’Ibrahim. L’argument du soleil le laisse sans réponse.","رجل آتاه الله الملك جادل إبراهيم في ربه، فبُهت أمام حجة الشمس."],
+    [3,23,23,"exemple","Ceux qui se détournent du Livre","المعرضون عن كتاب الله","Des gens qui ont reçu une part du Livre sont appelés à ce qu’il tranche entre eux ; un groupe se détourne.","قوم أوتوا نصيبًا من الكتاب يُدعون إليه ليحكم بينهم فيتولى فريق منهم."],
+    [4,44,44,"exemple","Ceux qui achètent l’égarement","الذين يشترون الضلالة","Ils ont reçu une part du Livre, choisissent l’égarement et voudraient y entraîner les autres.","أوتوا نصيبًا من الكتاب واشتروا الضلالة ويريدون إضلال غيرهم."],
+    [4,49,50,"exemple","Ceux qui se déclarent purs","الذين يزكّون أنفسهم","Le texte montre des gens qui vantent leur propre vertu, et rappelle que c’est Allah qui purifie qui Il veut.","يعرض النص قومًا يزكّون أنفسهم، ويذكّر بأن الله يزكّي من يشاء."],
+    [4,51,51,"exemple","Croire au Jibt et au Tâghût","الإيمان بالجبت والطاغوت","Des gens qui ont reçu une part du Livre donnent raison à ceux qui ne croient pas contre ceux qui croient.","قوم أوتوا نصيبًا من الكتاب يفضّلون سبيل الذين كفروا على سبيل المؤمنين."],
+    [4,60,60,"exemple","Dire croire et chercher un autre juge","زعم الإيمان والتحاكم إلى الطاغوت","Ils affirment croire à la révélation, mais veulent prendre pour juge ce qu’il leur a été ordonné de rejeter.","يزعمون الإيمان بما أُنزل ويريدون التحاكم إلى ما أُمروا أن يكفروا به."],
+    [4,77,77,"exemple","Ceux qui craignent les gens","الذين يخشون الناس","Quand le combat est prescrit, une partie d’entre eux craint les gens autant qu’Allah, ou davantage, et demande un délai.","لما كُتب عليهم القتال خشي فريق منهم الناس كخشية الله أو أشد، وطلبوا التأخير."],
+    [5,75,75,"signe","Les signes exposés sur Issa et sa mère","بيان الآيات في عيسى وأمه","Le Messie est un messager et sa mère une véridique ; tous deux mangeaient de la nourriture. Le verset dit de regarder comment les signes sont exposés, puis comment on s’en détourne.","المسيح رسول وأمه صدّيقة، كانا يأكلان الطعام. وتأمر الآية بالنظر كيف تُبيَّن الآيات ثم كيف يُصرف عنها."],
+    [6,6,6,"exemple","Les générations disparues","القرون المُهلَكة","Des peuples plus puissants, comblés de pluie et de rivières, ont été détruits pour leurs péchés et remplacés par d’autres.","أمم مُكّن لها وأُرسل عليها المطر وجرت من تحتها الأنهار، أُهلكت بذنوبها وأُنشئ بعدها غيرها."],
+    [6,11,11,"exemple","La fin de ceux qui ont démenti","عاقبة المكذبين","Le verset demande de parcourir la terre et de regarder comment ont fini ceux qui traitaient les messagers de menteurs.","تأمر الآية بالسير في الأرض والنظر في عاقبة المكذبين."],
+    [6,24,24,"exemple","Mentir contre soi-même","الكذب على النفس","Le verset montre ceux qui mentent sur eux-mêmes, au moment où ce qu’ils inventaient les abandonne.","تعرض الآية من كذبوا على أنفسهم وضلّ عنهم ما كانوا يفترون."],
+    [6,46,46,"signe","L’ouïe, la vue et le cœur","السمع والبصر والقلب","Si Allah les retirait, qui les rendrait ? Le verset demande de regarder comment les signes sont exposés sous plusieurs formes.","لو أخذها الله فمن يأتي بها؟ وتأمر الآية بالنظر كيف تُصرَّف الآيات."],
+    [6,65,65,"signe","Les signes exposés pour comprendre","تصريف الآيات للفهم","Le verset rappelle ce qu’Allah a le pouvoir d’envoyer, puis demande de regarder comment les signes sont exposés, afin que l’on comprenne.","تذكّر الآية بقدرة الله على العذاب، ثم تأمر بالنظر كيف تُصرَّف الآيات لعلهم يفقهون."],
+    [7,84,84,"exemple","La fin du peuple de Lout","عاقبة قوم لوط","Après la pluie qui s’abat sur eux, le verset demande de regarder la fin des criminels.","بعد المطر الذي أُمطر عليهم تأمر الآية بالنظر في عاقبة المجرمين."],
+    [7,86,86,"exemple","La fin des corrupteurs","عاقبة المفسدين","Chouʿayb rappelle à son peuple qu’il était peu nombreux, et lui dit de regarder la fin de ceux qui semaient le désordre.","يذكّر شعيب قومه بأنهم كانوا قليلًا، ويأمرهم بالنظر في عاقبة المفسدين."],
+    [7,148,148,"exemple","Le veau qui ne parle pas","العجل الذي لا يكلّمهم","Le peuple de Moussa adopte un veau. La question porte sur ce qu’il pouvait voir : il ne leur parle pas et ne les guide pas.","اتخذ قوم موسى عجلًا، والسؤال عما كان ظاهرًا لهم: لا يكلّمهم ولا يهديهم سبيلًا."],
+    [7,185,185,"signe","Le royaume des cieux et de la terre","ملكوت السماوات والأرض","Le verset invite à regarder le royaume des cieux et de la terre et chaque chose créée, et à penser que le terme peut être proche.","تدعو الآية إلى النظر في ملكوت السماوات والأرض وكل مخلوق، وفي احتمال اقتراب الأجل."],
+    [9,126,126,"exemple","L’épreuve qui revient chaque année","الفتنة كل عام","Ils sont éprouvés une ou deux fois par an, sans revenir ni se souvenir.","يُفتنون كل عام مرة أو مرتين ثم لا يتوبون ولا يذّكّرون."],
+    [10,39,39,"exemple","La fin des injustes","عاقبة الظالمين","Ils démentent ce qu’ils ne cernent pas. D’autres l’ont fait avant eux : le verset demande de regarder leur fin.","كذّبوا بما لم يحيطوا بعلمه كما فعل من قبلهم، وتأمر الآية بالنظر في عاقبتهم."],
+    [10,73,73,"exemple","Le peuple de Nouh averti","عاقبة المنذَرين من قوم نوح","Nouh et ceux de l’arche sont sauvés, les autres noyés. Le verset demande de regarder la fin de ceux qui avaient été avertis.","نُجّي نوح ومن معه في الفلك وأُغرق المكذبون، وتأمر الآية بالنظر في عاقبة المنذَرين."],
+    [10,101,101,"signe","Ce qui est dans les cieux et sur la terre","ما في السماوات والأرض","L’ordre est direct : regardez. Le verset ajoute que les signes ne suffisent pas à des gens qui ne croient pas.","الأمر صريح: انظروا. وتضيف الآية أن الآيات لا تغني عن قوم لا يؤمنون."],
+    [12,109,109,"exemple","La fin de ceux d’avant","عاقبة الذين من قبلهم","Parcourir la terre devrait faire voir comment ont fini ceux qui les ont précédés ; le verset se termine par un appel à raisonner.","السير في الأرض يُري عاقبة من سبقوا، وتُختم الآية بالدعوة إلى التعقل."],
+    [13,41,41,"signe","La terre réduite de tous côtés","نقص الأرض من أطرافها","Le verset demande s’ils ne voient pas la terre réduite par ses bords. Il ne précise pas de quelle manière ; plusieurs explications existent.","تسأل الآية: ألا يرون نقص الأرض من أطرافها؟ ولا تحدد كيفيته، وفي تفسيره أكثر من قول."],
+    [14,19,19,"signe","Les cieux et la terre créés en vérité","خلق السماوات والأرض بالحق","Le verset fait regarder la création, puis rappelle qu’Allah pourrait la remplacer par une création nouvelle.","تلفت الآية النظر إلى الخلق، ثم تذكّر بأن الله قادر على أن يأتي بخلق جديد."],
+    [14,28,29,"exemple","Échanger le bienfait contre l’ingratitude","تبديل نعمة الله كفرًا","Ils répondent au bienfait d’Allah par l’ingratitude et mènent leur peuple à la perte.","بدّلوا نعمة الله كفرًا وأحلّوا قومهم دار البوار."],
+    [16,36,36,"exemple","La fin de ceux qui ont démenti","عاقبة المكذبين","Chaque communauté a reçu un messager. Le verset demande de parcourir la terre et de regarder la fin de ceux qui l’ont démenti.","بُعث في كل أمة رسول، وتأمر الآية بالسير في الأرض والنظر في عاقبة المكذبين."],
+    [16,48,48,"signe","Les ombres qui se prosternent","سجود الظلال","Les ombres de ce qu’Allah a créé s’inclinent à droite et à gauche, prosternées devant Lui.","تتفيأ ظلال ما خلق الله عن اليمين والشمائل سجّدًا لله."],
+    [17,21,21,"signe","Les différences entre les gens","التفضيل بين الناس","Le verset demande de regarder comment certains sont favorisés ici-bas, puis rappelle que les rangs de l’au-delà sont plus grands.","تأمر الآية بالنظر في التفضيل بين الناس، ثم تذكّر بأن الآخرة أكبر درجات."],
+    [17,48,48,"exemple","Les comparaisons faites sur le Prophète","الأمثال التي ضربوها للنبي","Le verset fait voir à quoi ils comparent le Prophète, et comment ils s’égarent ainsi sans trouver de chemin.","تعرض الآية كيف ضربوا الأمثال للنبي فضلّوا فلا يستطيعون سبيلًا."],
+    [17,99,99,"signe","Créer une fois, créer encore","القادر على أن يخلق مثلهم","Celui qui a créé les cieux et la terre est capable de créer leurs semblables.","الذي خلق السماوات والأرض قادر على أن يخلق مثلهم."],
+    [19,77,78,"exemple","Celui qui se promet biens et enfants","الذي قال لأوتين مالًا وولدًا","Il ne croit pas aux versets, mais affirme qu’il recevra des biens et des enfants. Le verset 78 demande d’où il le saurait.","كفر بالآيات وزعم أنه سيؤتى مالًا وولدًا، وتسأل الآية 78 من أين له علم ذلك."],
+    [19,83,83,"exemple","Ceux que les diables excitent","الشياطين تؤزّ الكافرين","Le verset fait voir les diables envoyés contre les mécréants, qui les poussent avec force.","تلفت الآية النظر إلى الشياطين المرسلة على الكافرين تؤزّهم أزًّا."],
+    [20,89,89,"exemple","Le veau qui ne répond pas","العجل الذي لا يرجع إليهم قولًا","Ils pouvaient voir que le veau ne leur répondait pas et n’avait sur eux aucun pouvoir, ni en bien ni en mal.","كان ظاهرًا لهم أن العجل لا يرجع إليهم قولًا ولا يملك لهم ضرًّا ولا نفعًا."],
+    [21,30,30,"signe","Les cieux et la terre, et l’eau","الرتق والفتق والماء","Les cieux et la terre étaient réunis, puis séparés, et toute chose vivante vient de l’eau. Le verset appelle à croire, sans exposer de théorie scientifique.","كانت السماوات والأرض رتقًا ففُتقتا، وجُعل من الماء كل شيء حي. وتدعو الآية إلى الإيمان دون عرض نظرية علمية."],
+    [21,44,44,"signe","La terre réduite de tous côtés","نقص الأرض من أطرافها","Ils ont joui de la vie jusqu’à un âge avancé ; le verset demande s’ils ne voient pas la terre réduite par ses bords. Il ne précise pas de quelle manière ; plusieurs explications existent.","مُتّعوا حتى طال عليهم العمر، وتسأل الآية: ألا يرون نقص الأرض من أطرافها؟ ولا تحدد كيفيته، وفي تفسيره أكثر من قول."],
+    [22,18,18,"signe","Tout ce qui se prosterne","سجود المخلوقات لله","Le soleil, la lune, les étoiles, les montagnes, les arbres, les animaux et beaucoup de gens se prosternent devant Allah.","يسجد لله الشمس والقمر والنجوم والجبال والشجر والدواب وكثير من الناس."],
+    [22,46,46,"exemple","Les cœurs qui s’aveuglent","القلوب التي تعمى","Parcourir la terre devrait donner des cœurs qui comprennent et des oreilles qui entendent. Ce ne sont pas les yeux qui s’aveuglent, mais les cœurs.","السير في الأرض يورث قلوبًا تعقل وآذانًا تسمع، فالأبصار لا تعمى ولكن تعمى القلوب."],
+    [22,63,63,"signe","La terre qui devient verte","الأرض تصبح مخضرّة","L’eau descend du ciel et la terre devient verte.","ينزل الماء من السماء فتصبح الأرض مخضرّة."],
+    [22,65,65,"signe","Le ciel retenu et les navires","إمساك السماء وجريان الفلك","Ce qui est sur la terre est mis au service des gens, le navire vogue par ordre d’Allah, et le ciel est retenu de tomber.","سُخّر للناس ما في الأرض، والفلك تجري بأمر الله، والسماء ممسكة أن تقع على الأرض."],
+    [24,41,41,"signe","Les oiseaux, ailes déployées","تسبيح الطير صافّات","Tout ce qui est dans les cieux et sur la terre glorifie Allah, et chacun connaît sa prière et sa glorification.","يسبّح لله من في السماوات والأرض والطير صافّات، كلٌّ قد علم صلاته وتسبيحه."],
+    [24,43,44,"signe","Les nuages, la pluie et l’éclair","السحاب والودق والبرق","Les nuages sont poussés, réunis, amassés, et la pluie en sort. Le verset 44 ajoute la nuit et le jour, et dit qu’il y a là une leçon pour ceux qui voient.","يُزجى السحاب ويؤلَّف ويُجعل ركامًا فيخرج الودق، وتضيف الآية 44 تقليب الليل والنهار عبرة لأولي الأبصار."],
+    [25,9,9,"exemple","Les comparaisons faites sur le Prophète","الأمثال التي ضربوها للنبي","Le verset fait voir à quoi ils comparent le Prophète ; ils s’égarent et ne trouvent plus de chemin.","تعرض الآية كيف ضربوا الأمثال للنبي فضلّوا فلا يستطيعون سبيلًا."],
+    [25,40,40,"exemple","La cité devant laquelle ils passaient","القرية التي أتوا عليها","Ils sont passés par la cité frappée par une pluie de malheur. La voyaient-ils sans en tirer de leçon ?","مرّوا على القرية التي أُمطرت مطر السوء، أفلم يكونوا يرونها؟"],
+    [25,43,43,"exemple","Faire de sa passion sa divinité","من اتخذ إلهه هواه","Le verset montre celui qui prend sa passion pour divinité ; le Prophète n’en est pas le garant.","تعرض الآية من اتخذ إلهه هواه، والنبي ليس وكيلًا عليه."],
+    [25,45,46,"signe","L’ombre qui s’étend","مدّ الظل","L’ombre s’étend, le soleil en est l’indice, puis elle est ramenée doucement. Elle aurait pu rester immobile.","يُمدّ الظل وتُجعل الشمس عليه دليلًا ثم يُقبض قبضًا يسيرًا، ولو شاء الله لجعله ساكنًا."],
+    [26,205,207,"exemple","Des années de jouissance","متاع السنين","Même après des années de jouissance, si la menace arrive, rien de cela ne leur sert.","ولو مُتّعوا سنين ثم جاءهم ما يوعدون، ما أغنى عنهم ما كانوا يُمتَّعون."],
+    [26,225,226,"exemple","Errer dans chaque vallée","الهيام في كل واد","À propos des poètes suivis par les égarés : ils errent dans chaque vallée et disent ce qu’ils ne font pas. Le verset 227 fait exception pour ceux qui croient et font le bien.","في الشعراء الذين يتبعهم الغاوون: يهيمون في كل واد ويقولون ما لا يفعلون، وتستثني الآية 227 الذين آمنوا وعملوا الصالحات."],
+    [27,14,14,"exemple","Nier ce dont on est certain","الجحود مع اليقين","Ils ont nié les signes alors qu’en eux-mêmes ils en étaient certains. Le verset demande de regarder la fin des corrupteurs.","جحدوا بالآيات واستيقنتها أنفسهم، وتأمر الآية بالنظر في عاقبة المفسدين."],
+    [27,69,69,"exemple","La fin des criminels","عاقبة المجرمين","Le verset demande de parcourir la terre et de regarder quelle fut la fin des criminels.","تأمر الآية بالسير في الأرض والنظر في عاقبة المجرمين."],
+    [28,40,40,"exemple","La fin de Pharaon et de ses soldats","عاقبة فرعون وجنوده","Pharaon et ses soldats sont saisis et jetés dans les flots. Le verset demande de regarder la fin des injustes.","أُخذ فرعون وجنوده فنُبذوا في اليم، وتأمر الآية بالنظر في عاقبة الظالمين."],
+    [28,71,72,"signe","Et si la nuit ne finissait pas ?","لو دام الليل أو النهار","Qui apporterait la lumière si la nuit durait toujours, ou le repos de la nuit si le jour durait toujours ? Le passage finit par : ne voyez-vous donc pas ?","من يأتي بضياء لو دام الليل، أو بليل للسكون لو دام النهار؟ ويُختم المقطع بقوله: أفلا تبصرون."],
+    [29,19,19,"signe","Commencer puis refaire la création","بدء الخلق وإعادته","Le verset fait regarder comment Allah commence la création puis la refait, chose facile pour Lui.","تلفت الآية النظر إلى بدء الخلق ثم إعادته، وذلك على الله يسير."],
+    [29,20,20,"signe","Parcourir la terre pour voir la création","السير في الأرض والنظر في بدء الخلق","Ici, on parcourt la terre pour regarder comment la création a commencé, et comprendre qu’Allah peut la faire renaître.","السير هنا للنظر كيف بدأ الله الخلق، ثم الله ينشئ النشأة الآخرة."],
+    [29,67,67,"signe","Le sanctuaire sûr","الحرم الآمن","Un sanctuaire sûr leur est donné alors que, tout autour, les gens sont enlevés. Le verset parle de bienfait d’Allah.","جُعل لهم حرم آمن ويُتخطّف الناس من حولهم، وتذكّر الآية بنعمة الله."],
+    [30,9,9,"exemple","Des peuples plus forts","الأمم الأشد قوة","Ceux d’avant étaient plus forts et avaient davantage peuplé la terre. Le verset demande de voir leur fin, et rappelle qu’ils se sont fait tort à eux-mêmes.","كان من قبلهم أشد قوة وعمروا الأرض أكثر، وتدعو الآية إلى النظر في عاقبتهم، وأنفسَهم كانوا يظلمون."],
+    [30,42,42,"exemple","La fin de ceux d’avant","عاقبة الذين من قبل","Le verset demande de parcourir la terre et de regarder la fin de ceux d’avant, dont la plupart étaient associateurs.","تأمر الآية بالسير في الأرض والنظر في عاقبة الذين من قبل، وكان أكثرهم مشركين."],
+    [30,50,50,"signe","Les traces de la miséricorde","آثار رحمة الله","Après la pluie, regarde la terre qui revit : Celui qui la fait revivre fera revivre les morts.","انظر بعد المطر إلى الأرض تحيا بعد موتها، إن ذلك لمحيي الموتى."],
+    [31,20,20,"signe","Les bienfaits visibles et cachés","النعم الظاهرة والباطنة","Ce qui est dans les cieux et sur la terre est mis au service des gens, avec des bienfaits apparents et cachés.","سُخّر للناس ما في السماوات وما في الأرض، وأُسبغت عليهم النعم ظاهرة وباطنة."],
+    [31,29,29,"signe","La nuit, le jour, le soleil et la lune","الليل والنهار والشمس والقمر","La nuit entre dans le jour et le jour dans la nuit ; le soleil et la lune courent chacun vers un terme fixé.","يولج الليل في النهار والنهار في الليل، والشمس والقمر كلٌّ يجري إلى أجل مسمى."],
+    [32,27,27,"signe","L’eau vers la terre aride","الماء إلى الأرض الجرز","L’eau est conduite vers une terre aride ; il en sort des cultures pour les bêtes et pour les gens.","يُساق الماء إلى الأرض الجرز فيخرج به زرع تأكل منه الأنعام والناس."],
+    [35,27,28,"signe","Les couleurs de la création","اختلاف الألوان","Fruits, montagnes, gens et animaux ont des couleurs diverses. Le verset 28 poursuit avec les savants, qui craignent Allah.","اختلفت ألوان الثمرات والجبال والناس والدواب، وتذكر الآية 28 خشية العلماء لله."],
+    [35,44,44,"exemple","Des peuples plus puissants","الأمم الأشد قوة","Ceux qui vécurent avant eux étaient plus puissants, et rien ne réduit Allah à l’impuissance.","كان الذين من قبلهم أشد منهم قوة، وما كان الله ليعجزه من شيء."],
+    [36,31,31,"exemple","Les générations qui ne reviennent pas","القرون التي لا ترجع","Combien de générations ont été détruites avant eux, et aucune ne revient parmi eux.","كم أُهلك قبلهم من القرون، وهم إليهم لا يرجعون."],
+    [36,71,73,"signe","Le bétail mis à leur service","تسخير الأنعام","Les bêtes leur sont soumises : monture, nourriture, boisson et autres usages. Le passage finit sur la gratitude.","ذُلّلت لهم الأنعام ركوبًا وأكلًا ومشارب ومنافع، ويُختم المقطع بالدعوة إلى الشكر."],
+    [36,77,77,"signe","D’une goutte à un adversaire","من نطفة إلى خصيم","L’être humain a été créé d’une goutte, et le voilà qui conteste ouvertement.","خُلق الإنسان من نطفة فإذا هو خصيم مبين."],
+    [37,73,74,"exemple","La fin de ceux qui furent avertis","عاقبة المنذَرين","Le verset demande de regarder la fin de ceux qui avaient été avertis ; le suivant excepte les serviteurs élus d’Allah.","تأمر الآية بالنظر في عاقبة المنذَرين، وتستثني التالية عباد الله المخلَصين."],
+    [39,21,21,"signe","De la pluie à la moisson fanée","من المطر إلى الحطام","L’eau descend, devient sources, fait pousser des cultures de couleurs diverses, puis tout jaunit et se brise. Un rappel pour ceux qui sont doués d’intelligence.","ينزل الماء فيسلك ينابيع ويخرج زرعًا مختلفًا ألوانه ثم يصفرّ ويصير حطامًا، ذكرى لأولي الألباب."],
+    [40,21,21,"exemple","Plus forts, et pourtant saisis","أشد قوة فأخذهم الله","Ceux d’avant étaient plus forts et ont laissé plus de vestiges ; Allah les a saisis pour leurs péchés.","كان من قبلهم أشد قوة وآثارًا في الأرض فأخذهم الله بذنوبهم."],
+    [40,69,69,"exemple","Ceux qui disputent sur les versets","المجادلون في آيات الله","Le verset fait voir ceux qui disputent sur les signes d’Allah, et comment ils s’en laissent détourner.","تعرض الآية الذين يجادلون في آيات الله أنّى يُصرفون."],
+    [40,82,82,"exemple","Leur nombre ne leur a pas servi","ما أغنى عنهم ما كانوا يكسبون","Plus nombreux, plus forts, avec plus de vestiges : ce qu’ils avaient acquis ne leur a servi à rien.","كانوا أكثر وأشد قوة وآثارًا، فما أغنى عنهم ما كانوا يكسبون."],
+    [41,15,15,"exemple","Les ʿÂd et leur force","عاد واستكبارهم بالقوة","Les ʿÂd demandent qui est plus fort qu’eux. Le verset répond : Celui qui les a créés est plus fort qu’eux.","قالت عاد: من أشد منا قوة؟ والله الذي خلقهم هو أشد منهم قوة."],
+    [43,25,25,"exemple","La fin de ceux qui ont démenti","عاقبة المكذبين","Le verset demande de regarder la fin de ceux qui traitaient les avertisseurs de menteurs.","تأمر الآية بالنظر في عاقبة المكذبين."],
+    [45,23,23,"exemple","Faire de sa passion sa divinité","من اتخذ إلهه هواه","Le verset montre celui qui prend sa passion pour divinité : son ouïe, son cœur et sa vue sont fermés. Il finit par un appel à se rappeler.","تعرض الآية من اتخذ إلهه هواه وقد خُتم على سمعه وقلبه وجُعل على بصره غشاوة، وتُختم بالدعوة إلى التذكر."],
+    [46,33,33,"signe","Créer sans fatigue, rendre la vie","الخلق بلا عِيّ وإحياء الموتى","Allah a créé les cieux et la terre sans se fatiguer ; Il est capable de redonner la vie aux morts.","خلق الله السماوات والأرض ولم يعي بخلقهن، وهو قادر على أن يحيي الموتى."],
+    [47,10,10,"exemple","La fin de ceux d’avant","عاقبة الذين من قبلهم","Allah a détruit ceux d’avant ; le verset avertit que les mécréants s’exposent à des fins semblables.","دمّر الله على الذين من قبلهم، وللكافرين أمثالها."],
+    [50,6,8,"signe","Le ciel sans fissure et la terre","السماء بلا فروج والأرض","Le ciel bâti et embelli, la terre étendue, les montagnes, les plantes : le passage dit que c’est pour ouvrir les yeux et rappeler.","بناء السماء وزينتها ومدّ الأرض والرواسي والنبات، تبصرة وذكرى لكل عبد منيب."],
+    [53,33,35,"exemple","Celui qui se détourne et cesse de donner","الذي تولّى وأكدى","Il se détourne, donne peu, puis s’arrête. Le passage demande s’il possède la science de l’Invisible.","تولّى وأعطى قليلًا ثم أكدى، ويسأل المقطع: أعنده علم الغيب فهو يرى؟"],
+    [56,58,59,"signe","L’origine de la vie humaine","خلق الإنسان من المنيّ","Le passage fait regarder l’origine de l’être humain et demande : qui crée, vous ou Nous ?","يلفت المقطع النظر إلى أصل الإنسان ويسأل: أأنتم تخلقونه أم نحن الخالقون؟"],
+    [56,63,67,"signe","Ce que vous semez","ما تحرثون","Vous labourez, mais qui fait pousser ? La récolte pourrait devenir débris.","أنتم تحرثون، فمن الزارع؟ ولو شاء الله لجعله حطامًا."],
+    [56,68,70,"signe","L’eau que vous buvez","الماء الذي تشربون","Qui fait descendre l’eau du nuage ? Elle pourrait être salée. Le passage finit sur la gratitude.","من أنزل الماء من المزن؟ ولو شاء الله لجعله أجاجًا، فلولا تشكرون."],
+    [56,71,73,"signe","Le feu que vous allumez","النار التي تورون","Qui a créé l’arbre dont vient le feu ? Il est un rappel et une utilité.","من أنشأ شجرة النار؟ جعلها الله تذكرة ومتاعًا."],
+    [58,7,7,"signe","Aucun secret ne Lui échappe","ما يكون من نجوى","Allah sait ce qui est dans les cieux et sur la terre ; aucune conversation secrète ne Lui échappe, où que l’on soit.","يعلم الله ما في السماوات وما في الأرض، ولا تخفى عليه نجوى أينما كانوا."],
+    [58,8,8,"exemple","Ceux qui reprennent les conciliabules","الذين نُهوا عن النجوى","On leur a interdit les conversations secrètes ; ils y reviennent pour le péché, l’agression et la désobéissance au Messager.","نُهوا عن النجوى ثم عادوا إليها بالإثم والعدوان ومعصية الرسول."],
+    [58,14,14,"exemple","Ceux qui jurent en mentant","الذين يحلفون على الكذب","Ils s’allient à des gens contre qui Allah est en colère, et jurent un mensonge en le sachant.","تولّوا قومًا غضب الله عليهم ويحلفون على الكذب وهم يعلمون."],
+    [59,2,2,"exemple","Des forteresses qui n’ont pas protégé","الحصون التي لم تمنع","Ils pensaient que leurs forteresses les protégeraient. Le verset conclut : tirez-en une leçon, vous qui êtes clairvoyants.","ظنوا أن حصونهم مانعتهم من الله، وتُختم الآية: فاعتبروا يا أولي الأبصار."],
+    [59,11,12,"exemple","La promesse des hypocrites","وعد المنافقين","Ils promettent à leurs alliés de partir et de combattre avec eux. Le texte atteste qu’ils mentent et qu’ils ne le feront pas.","وعدوا إخوانهم بالخروج والنصرة، ويشهد النص أنهم لكاذبون."],
+    [67,3,4,"signe","Sept cieux sans défaut","سبع سماوات بلا تفاوت","Le passage demande de regarder, puis de regarder encore : y a-t-il une faille ? Le regard revient fatigué.","يأمر المقطع بإرجاع البصر مرة بعد مرة: هل ترى من فطور؟ فيرجع البصر حسيرًا."],
+    [67,19,19,"signe","Les oiseaux au-dessus d’eux","الطير فوقهم","Ils déploient et replient leurs ailes ; seul le Tout Miséricordieux les soutient.","صافّات ويقبضن، ما يمسكهن إلا الرحمن."],
+    [67,30,30,"signe","Et si l’eau disparaissait ?","إن أصبح ماؤكم غورًا","Si l’eau s’enfonçait dans la terre, qui apporterait une eau de source ?","إن غار الماء في الأرض فمن يأتي بماء معين؟"],
+    [69,6,8,"exemple","Les ʿÂd emportés par le vent","عاد والريح العاتية","Un vent violent durant sept nuits et huit jours : en vois-tu le moindre reste ?","أُهلكت عاد بريح صرصر سبع ليال وثمانية أيام، فهل ترى لهم من باقية؟"],
+    [71,15,16,"signe","Sept cieux, la lune et le soleil","السماوات السبع والقمر والشمس","Nouh fait regarder à son peuple les sept cieux, la lune comme lumière et le soleil comme lampe.","يلفت نوح نظر قومه إلى السماوات السبع والقمر نورًا والشمس سراجًا."],
+    [80,24,32,"signe","Regarder sa nourriture","نظر الإنسان إلى طعامه","De l’eau versée à la terre fendue, puis aux grains, aux fruits et aux herbages : tout le chemin de la nourriture.","من صبّ الماء وشقّ الأرض إلى الحب والفاكهة والأبّ: طريق الطعام كله."],
+    [86,5,8,"signe","Regarder de quoi l’on est créé","ممّ خُلق الإنسان","Le passage fait regarder l’origine de l’être humain, puis rappelle qu’Allah est capable de le faire revenir.","يلفت المقطع النظر إلى أصل الإنسان، ثم يذكّر بأن الله على رجعه لقادر."],
+    [88,17,20,"signe","Le chameau, le ciel, les montagnes, la terre","الإبل والسماء والجبال والأرض","Quatre choses à regarder, avec à chaque fois la même question : comment ?","أربعة أشياء يُدعى إلى النظر إليها، ومع كل منها السؤال نفسه: كيف؟"],
+    [89,6,14,"exemple","Les ʿÂd, les Thamoud et Pharaon","عاد وثمود وفرعون","Trois puissances qui ont dépassé les limites et semé le désordre. Le passage finit en rappelant que ton Seigneur veille.","ثلاث قوى طغت في البلاد وأكثرت الفساد، ويُختم المقطع بأن ربك لبالمرصاد."],
+    [96,9,14,"exemple","Celui qui interdit la prière","الذي ينهى عبدًا إذا صلى","Il empêche un serviteur de prier. La question revient trois fois, jusqu’à : ne sait-il pas qu’Allah voit ?","ينهى عبدًا إذا صلى، ويتكرر السؤال ثلاث مرات حتى: ألم يعلم بأن الله يرى؟"],
+    [107,1,3,"exemple","Celui qui dément la Rétribution","الذي يكذّب بالدين","Le texte le montre par ses actes : il repousse l’orphelin et n’encourage pas à nourrir le pauvre.","يعرّفه النص بأفعاله: يدعّ اليتيم ولا يحض على طعام المسكين."]
+  ];
+  reperesComplementaires.push(...reperesRegard);
+  const invitationsRegard=new Map([
+    ["أَلَمْ تَرَ","2:246 2:258 3:23 4:44 4:49 4:51 4:60 4:77 14:19 14:28 19:83 22:18 22:63 22:65 24:41 24:43 25:45 26:225 31:29 35:27 39:21 40:69 58:7 58:8 58:14 59:11 89:6 2:243 14:24 31:31 105:1"],
+    ["ٱنظُرْ","4:50 5:75 6:24 6:65 17:21 17:48 25:9"],
+    ["أَلَمْ يَرَوْا۟","6:6 7:148 36:31 16:79 27:86"],
+    ["ٱنظُرُوا۟","6:11 10:101"],
+    ["أَرَءَيْتُمْ · ٱنظُرْ","6:46"],
+    ["فَٱنظُرْ","7:84 10:39 10:73 27:14 28:40 30:50 37:73 43:25 7:103 27:51"],
+    ["وَٱنظُرُوا۟","7:86"],
+    ["أَوَلَمْ يَنظُرُوا۟","7:185"],
+    ["أَوَلَا يَرَوْنَ","9:126"],
+    ["أَفَلَمْ يَسِيرُوا۟ · فَيَنظُرُوا۟","12:109 40:82 47:10"],
+    ["أَوَلَمْ يَرَوْا۟","13:41 16:48 17:99 29:19 29:67 36:71 41:15 46:33 67:19 26:7 30:37"],
+    ["فَٱنظُرُوا۟","16:36 27:69 29:20 30:42 3:137"],
+    ["أَفَرَءَيْتَ","19:77 26:205 45:23 53:33"],
+    ["أَفَلَا يَرَوْنَ","20:89 21:44"],
+    ["أَوَلَمْ يَرَ","21:30 36:77"],
+    ["أَفَلَمْ يَسِيرُوا۟","22:46"],
+    ["لَعِبْرَةًۭ","24:44"],
+    ["أَفَلَمْ يَكُونُوا۟ يَرَوْنَهَا","25:40"],
+    ["أَرَءَيْتَ","25:43 96:9 96:11 96:13 107:1"],
+    ["أَرَءَيْتُمْ","28:71 67:30"],
+    ["أَرَءَيْتُمْ · أَفَلَا تُبْصِرُونَ","28:72"],
+    ["أَوَلَمْ يَسِيرُوا۟ · فَيَنظُرُوا۟","30:9 35:44 40:21"],
+    ["أَلَمْ تَرَوْا۟","31:20 71:15"],
+    ["أَوَلَمْ يَرَوْا۟ · أَفَلَا يُبْصِرُونَ","32:27"],
+    ["أَفَلَمْ يَنظُرُوٓا۟","50:6"],
+    ["أَفَرَءَيْتُم","56:58 56:63"],
+    ["أَفَرَءَيْتُمُ","56:68 56:71"],
+    ["فَٱعْتَبِرُوا۟","59:2"],
+    ["فَٱرْجِعِ ٱلْبَصَرَ","67:3"],
+    ["ٱرْجِعِ ٱلْبَصَرَ","67:4"],
+    ["فَهَلْ تَرَىٰ","69:8"],
+    ["فَلْيَنظُرِ","80:24 86:5"],
+    ["أَفَلَا يَنظُرُونَ","88:17"],
+    ["فَٱنظُرْ · وَٱنظُرْ","2:259"],
+    ["ٱنظُرُوٓا۟","6:99"],
+    ["أَفَلَمْ يَرَوْا۟","34:9"],
+    ["أَفَلَا تُبْصِرُونَ","51:21"]
+  ].flatMap(([formule,refs])=>refs.split(" ").map(ref=>[ref,formule])));
+  const OEIL="<path d='M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z'/><circle cx='12' cy='12' r='3'/>";
   for(const [s,...p] of reperesComplementaires)(passagesEtiquetes[s]??=[]).push(p);
   for(const p of Object.values(passagesEtiquetes))p.sort((a,b)=>a[0]-b[0]);
   // Les fiches de rectification et leurs connexions Atlas partagent les mêmes données éditoriales.
@@ -1302,6 +1445,7 @@
     parabole:["Parabole","مثل","<path d='M12 8v13M3 5h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5v14h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3Z'/>"],
     miracle:["Miracle","معجزة","<path d='M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3'/><path d='M12 8l1.3 2.7L16 12l-2.7 1.3L12 16l-1.3-2.7L8 12l2.7-1.3z'/>"],
     signe:["Signe","آية","<circle cx='12' cy='12' r='8'/><path d='m9 12 2 2 4-5'/>"],
+    exemple:["Exemple","عبرة","<path d='M4 5h10l6 7-6 7H4z'/><path d='M8 12h5'/>"],
     prophetie:["Prophétie","إخبار","<circle cx='12' cy='12' r='8'/><path d='M12 7v5l3 2'/>"],
     rectification:["Rectification","تصحيح","<circle cx='12' cy='12' r='9'/><path d='m15.5 8.5-2 5-5 2 2-5 5-2Z'/>"],
     consolation:["Consolation","تسلية","<path d='M20 11a8 8 0 0 1-8 8H8l-4 2V11a8 8 0 0 1 16 0Z'/><path d='M8 11h8m-6 4h4'/>"]
@@ -1320,9 +1464,9 @@
     const t=typePassage[p[2]], n=p[1]-p[0]+1, pos=Number(V)-p[0]+1;
     const autres=passages.slice(1),plus=autres.length?" · +"+autres.length:"";
     const nomsAutres=autres.length?" · "+autres.map(q=>texteRepere(...typePassage[q[2]].slice(0,2))).join(" · "):"";
-    const nom=texteRepere(t[0],t[1]), titre=texteRepere(p[3],p[4]);
+    const nom=texteRepere(t[0],t[1]), titre=texteRepere(p[3],p[4]), regard=invitationsRegard.has(S+":"+V);
     const ouvert=!!document.querySelector("#sheet.open #repere-detail");
-    return '<button type="button" id="repere-passage" class="repere-'+p[2]+'" aria-expanded="'+ouvert+'" aria-haspopup="dialog" aria-controls="sheet" aria-label="'+nom+' · '+titre+(n>1?' · '+pos+'/'+n:'')+nomsAutres+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg><span>'+nom+(!langueRepere()?'<small dir="ltr">'+t[1]+(n>1?' · '+pos+'/'+n:'')+plus+'</small>':(n>1||plus)?'<small dir="ltr">'+(n>1?pos+'/'+n:'')+plus+'</small>':'')+'</span></button>';
+    return '<button type="button" id="repere-passage" class="repere-'+p[2]+'" aria-expanded="'+ouvert+'" aria-haspopup="dialog" aria-controls="sheet" aria-label="'+nom+' · '+titre+(n>1?' · '+pos+'/'+n:'')+nomsAutres+(regard?texteRepere(" · le verset demande de regarder"," · الآية تدعو إلى النظر"):"")+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(regard?OEIL:t[2])+'</svg><span>'+nom+(!langueRepere()?'<small dir="ltr">'+t[1]+(n>1?' · '+pos+'/'+n:'')+plus+'</small>':(n>1||plus)?'<small dir="ltr">'+(n>1?pos+'/'+n:'')+plus+'</small>':'')+'</span></button>';
   }
   // Le même tiroir, le même fond et le même bouton Fermer que pour une fiche de mot.
   function fermerRepere(retour){
@@ -1370,6 +1514,8 @@
     const nb=p[1]-p[0]+1, pos=Number(V)-p[0]+1;
     ajouter("p",texteRepere("Passage · ","المقطع · ")+ref,"repere-ref");
     if(nb>1){const progress=ajouter("progress","","repere-progression");progress.max=nb;progress.value=pos;progress.setAttribute("aria-label",texteRepere("Verset "+pos+" sur "+nb+" du passage","الآية "+pos+" من "+nb+" في المقطع"))}
+    const formule=invitationsRegard.get(S+":"+V);
+    if(formule){const f=ajouter("p",texteRepere("Le verset demande de regarder","الآية تدعو إلى النظر"),"repere-regard");const a=document.createElement("span");a.lang="ar";a.dir="rtl";a.textContent=formule;f.append(a)}
     if(estReperePedagogique(p))ajouterFichePedagogique(p,b,ajouter);
     else ajouter("p",texteRepere(p[5],p[6]),"repere-sens");
     const source=estReperePedagogique(p)?null:sourcesReperes[S+":"+p[0]];
@@ -1403,6 +1549,7 @@
   repereCss.textContent=`
     :is(#page,#sheet) .repere-parabole{--repere-accent:var(--or,light-dark(#805800,#e1bc65))}
     :is(#page,#sheet) :is(.repere-miracle,.repere-signe){--repere-accent:light-dark(#17674e,#81d4b3)}
+    :is(#page,#sheet) .repere-exemple{--repere-accent:light-dark(#3a5a94,#a9c3f2)}
     :is(#page,#sheet) .repere-prophetie{--repere-accent:light-dark(#725096,#d1b7f4)}
     :is(#page,#sheet) .repere-rectification{--repere-accent:light-dark(#94435f,#f0a8c1)}
     :is(#page,#sheet) .repere-consolation{--repere-accent:light-dark(#12677a,#9be0ee)}
@@ -1430,6 +1577,9 @@
     #sheet #repere-detail h2{text-align:center;margin:0 0 6px;color:var(--ink);font-size:22px;line-height:1.4}
     #sheet #repere-detail[lang=ar] h2{font:700 28px/1.6 Amiri,serif}
     #repere-detail .repere-ref{text-align:center;margin:6px 0 18px;color:var(--mut);font-size:12px}
+    #repere-detail .repere-regard{text-align:center;margin:0 0 14px;color:var(--repere-accent);font:600 13px/1.5 Literata,serif}
+    #repere-detail .repere-regard span{display:block;font:700 26px/1.8 Amiri,serif;color:var(--ink)}
+    #repere-detail[lang=ar] .repere-regard{font:700 19px/1.5 Amiri,serif}
     #repere-detail .repere-sens{border-top:1px solid var(--line);padding-top:14px;margin:14px 0;font-size:16px;line-height:1.6}
     #repere-detail[lang=ar] .repere-sens{font:22px/1.8 Amiri,serif}
     #repere-detail .repere-progression{width:100%;height:5px;display:block;accent-color:var(--repere-accent)}
