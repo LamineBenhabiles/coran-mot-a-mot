@@ -25,7 +25,7 @@ with sync_playwright() as p:
     for largeur, hauteur, theme, langue in [(320,640,"light","fr"),(390,844,"dark","deux"),(430,932,"djohra","ar"),(1280,800,"light","deux")]:
         ctx = browser.new_context(viewport={"width":largeur,"height":hauteur},is_mobile=largeur<1000,has_touch=largeur<1000,service_workers="block")
         ctx.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
-        ctx.add_init_script("""()=>{
+        ctx.add_init_script("""(()=>{
           if(sessionStorage.getItem("directe-test"))return;
           sessionStorage.setItem("directe-test","1");
           localStorage.setItem("dernier","74:2");
@@ -36,7 +36,7 @@ with sync_playwright() as p:
           localStorage.setItem("ordre","ar");
           localStorage.setItem("theme",%r);
           localStorage.setItem("langue",%r);
-        }""" % (theme,langue))
+        })()""" % (theme,langue))
         page=ouvrir(ctx,"lecture-directe.html")
         errs=[]
         page.on("pageerror",lambda e:errs.append(str(e)))

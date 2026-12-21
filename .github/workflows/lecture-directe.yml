@@ -5,6 +5,7 @@ on:
     paths:
       - 'lecture-directe.html'
       - 'assets/lecture-directe.*'
+      - 'assets/lecteur-utilitaires.js'
       - 'assets/lecteur-moteur.js'
       - 'sw.js'
       - 'tests/lecture-directe-browser.py'
