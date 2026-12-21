@@ -413,6 +413,16 @@ html[data-accueil=sourates] body main>#lead-comprendre{margin:4px 0 12px;color:v
 html[data-ecran=comprendre] body #parts .fs{display:none!important}
 </style>
 <style>
+/* V28 : étoile-filtre des favoris (même bouton rond que le tri et la loupe) ; icône d’activité devant « Aujourd’hui ». */
+.hliste .act #favFiltre svg{width:21px;height:21px}
+.hliste .act{gap:0!important}
+@media(max-width:430px){html body .hliste h2{font-size:17px!important}html body .hliste h2 .arx{display:block;font-size:20px!important;line-height:1.3;margin-top:2px}}
+.hliste .act #favFiltre[aria-pressed=true]{color:#8a5f1a;border-color:color-mix(in srgb,#c9a14a 60%,transparent)}
+.hliste .act #favFiltre[aria-pressed=true] svg{fill:url(#gor);stroke:#8a5f1a}
+.hliste .act #favFiltre[hidden]{display:none}
+.bloc-reprise #aujourdhui .ic-act{width:18px;height:18px;flex:none;color:var(--ui-accent-vif,var(--red))}
+</style>
+<style>
 /* Version 19-1 : bilan sous « Reprendre », chiffres du jour en une ligne. */
 .bloc-reprise #aujourdhui{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;margin:8px 2px 0;padding:0;color:var(--mut);font:13px/1.3 Literata,serif;text-decoration:none}
 .bloc-reprise #aujourdhui b{color:var(--ink);font-weight:600}
@@ -424,7 +434,7 @@ html body .bloc-reprise #tableau{margin:0 2px;padding:0;border-bottom:0}
 </style>
 <div class="bloc-reprise"><button type="button" id="reprise"></button><a id="aujourdhui" href="activite.html"></a><div id="tableau"><a id="khatm" href="khatm.html"></a><div id="bilan"></div></div></div>
 
-<div class="hliste"><h2><span class="frx">Toutes les sourates</span> <span class="arx">كل السور</span></h2><span class="act"><button type="button" id="loupe" aria-label="Rechercher une sourate" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></span></div>
+<div class="hliste"><h2><span class="frx">Toutes les sourates</span> <span class="arx">كل السور</span></h2><span class="act"><button type="button" id="favFiltre" aria-pressed="false" aria-label="Afficher seulement mes sourates favorites" title="Sourates favorites · السور المفضلة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg></button><button type="button" id="loupe" aria-label="Rechercher une sourate" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></span></div>
 <div id="vues" role="group" aria-label="Parcours de lecture">
 <button type="button" data-vue="sourates" aria-pressed="true">Sourates</button>
 <button type="button" data-vue="categories" aria-pressed="false">Catégories</button>
@@ -534,7 +544,7 @@ function aujourdhui(){
    for(const [d,f] of P){if(!vv.some(x=>x>=d&&x<=f))continue;let ok=true;for(let x=d;x<=f;x++)if(!lecture.lu(s,x)){ok=false;break}if(ok)c++}}}catch{}
  const n=x=>x.toLocaleString("fr-FR"),ar=document.documentElement.dataset.langue==="ar";
  const t=ar?'<span class="j arx">اليوم</span>':'<span class="j">Aujourd’hui</span>';
- el.innerHTML=t+(v||m?`<i class="sep">·</i><span><b>${n(v)}</b> ${ar?"آية":"verset"+(v>1?"s":"")}</span><i class="sep">·</i><span><b>${n(m)}</b> ${ar?"كلمة مقروءة":"mot"+(m>1?"s":"")+" lu"+(m>1?"s":"")}</span><i class="sep">·</i><span class="cj"><i class="hc gain" aria-hidden="true"></i> <b>${n(c)}</b> ${ar?"قلب":"cœur"+(c>1?"s":"")}</span>`:`<i class="sep">·</i><span>${ar?"لا قراءة بعد":"pas encore de lecture"}</span>`)+'<span class="fl" aria-hidden="true">›</span>';
+ el.innerHTML='<svg class="ic-act" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>'+t+(v||m?`<i class="sep">·</i><span><b>${n(v)}</b> ${ar?"آية":"verset"+(v>1?"s":"")}</span><i class="sep">·</i><span><b>${n(m)}</b> ${ar?"كلمة مقروءة":"mot"+(m>1?"s":"")+" lu"+(m>1?"s":"")}</span><i class="sep">·</i><span class="cj"><i class="hc gain" aria-hidden="true"></i> <b>${n(c)}</b> ${ar?"قلب":"cœur"+(c>1?"s":"")}</span>`:`<i class="sep">·</i><span>${ar?"لا قراءة بعد":"pas encore de lecture"}</span>`)+'<span class="fl" aria-hidden="true">›</span>';
  el.setAttribute("aria-label",ar?`نشاط اليوم: ${v} آية، ${m} كلمة، ${c} قلب`:`Activité du jour : ${v} verset${v>1?"s":""}, ${m} mot${m>1?"s":""} lu${m>1?"s":""}, ${c} cœur${c>1?"s":""}`);
 }
 aujourdhui();addEventListener("pageshow",aujourdhui);
@@ -605,10 +615,15 @@ const categories=()=>
    }).join("");
    return `<h3 class="tjuz${lecture.fini(J)?" ok":""}"><span class="frx">Juz’ ${j}</span> <span class="arx" lang="ar">الجزء ${arN(j)}</span><small>${lecture.pct(J)} %</small></h3><ul>${hz}</ul>`;
  }).join("");
+ // V28 : l’étoile à côté du tri filtre la liste sur les sourates favorites (même clé « sourates-fav » que l’étoile des cartes).
+ const favB=document.getElementById("favFiltre");
+ let favOn=false;try{favOn=localStorage.getItem("filtre-favoris")==="1"}catch{}
+ if(favB)favB.onclick=()=>{favOn=!favOn;try{localStorage.setItem("filtre-favoris",favOn?"1":"0")}catch{}run()};
  function run(){
    const q=norm(input.value.trim().replace(/[٠-٩۰-۹]/g,x=>String(x.charCodeAt(0)%16)));
    clear.hidden=!input.value;
    ouvrirTri.hidden=vue!=="sourates";
+   if(favB){favB.hidden=vue!=="sourates";favB.setAttribute("aria-pressed",String(favOn&&vue==="sourates"));favB.classList.toggle("actif",favOn&&vue==="sourates")}
    ouvrirTri.classList.toggle("actif",tri!=="coran");
    options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tri===tri)));
    boutons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vue===vue)));
@@ -624,6 +639,10 @@ const categories=()=>
      root.innerHTML=liste(nums);
      meta.textContent=nums.length?nums.length+(nums.length===1?" sourate trouvée":" sourates trouvées"):"";
      empty.classList.toggle("on",!nums.length);
+   }else if(vue==="sourates"&&favOn){
+     const F=favS().map(Number),nums=range(1,114).filter(n=>F.includes(n));
+     root.innerHTML=liste(nums);
+     meta.textContent=nums.length?(nums.length===1?"1 sourate favorite":nums.length+" sourates favorites"):"Aucune sourate favorite : touche l’étoile d’une sourate pour l’ajouter.";
    }else root.innerHTML=vue==="categories"?categories():vue==="sourates"?liste(range(1,114)):juz();
    if(vue==="sourates"&&tri!=="coran"){
      meta.textContent+=(meta.textContent?" · ":"")+labelTri(options.find(b=>b.dataset.tri===tri));
