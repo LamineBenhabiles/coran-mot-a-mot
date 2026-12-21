@@ -108,3 +108,12 @@
 .s .t>small .tgi .tg.cumul{padding:3px 9px!important;border:1px solid #d4af37!important;border-radius:99px!important;background:rgba(212,175,55,.14)!important}
 /* V36 — Synthèse choisie par Lamine : halo « lue » adouci (lueur chaude et feutrée), « × N » dès 2. */
 .s.luj{border-width:1px!important;border-color:rgba(212,175,55,.45)!important;background-image:linear-gradient(135deg,rgba(212,175,55,.06),rgba(212,175,55,.03))!important;box-shadow:0 0 8px rgba(212,175,55,.15)!important}
+/* V37 (Lamine) : en bas de la cellule, sur une ligne à gauche : versets, lieu, sajda, « × N ». Cellule plus compacte. */
+.s .t>small{justify-content:flex-start!important;margin-top:2px}
+.s .t>small>.tgi{gap:8px}
+.s .t>small .ifs{margin-inline-start:auto}
+.s:is(.mk,.md,.wip){padding:6px 10px 6px 12px}
+.s .ar{font-size:26px!important}
+.s .l1 b{font-size:16.5px}
+.s .l1>.etf{width:40px;height:40px;margin:-8px -6px -8px 0}
+.s .tgi .tg.li svg{width:17px;height:17px}

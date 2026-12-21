@@ -96,8 +96,9 @@ with sync_playwright() as p:
         # 3. Cellules communes : même composant que « Toutes les sourates ».
         cel=panel.locator(".fil-step > a.s").first
         assert cel.locator(".num").count()==1 and cel.locator(".l1 b").count()==1 and cel.locator(".nom-sourate-ar").count()==1
-        assert cel.locator(".tg.ay b").count()==1 and cel.locator(".tg.avance").count()==1 and cel.locator(".etf").count()==1
-        assert panel.locator(".fil-step > a.s .tg.fo-role").count()==COUNTS[0]
+        assert cel.locator(".tg.ay b").count()==1 and cel.locator(".tg.li").count()==1 and cel.locator(".etf").count()==1
+        # V37 : plus de symbole de rôle ni de pastille de progression dans la cellule (demande de Lamine).
+        assert panel.locator(".fil-step > a.s .tg.fo-role, .legende-roles").count()==0
         # Progression : une sourate lue en entier, une à moitié.
         expected=page.evaluate("""() => {
           let off=0;const segments=[];
