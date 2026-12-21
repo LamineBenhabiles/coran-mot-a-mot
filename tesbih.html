@@ -55,6 +55,20 @@ h1 span{display:block;font-weight:400;font-family:Amiri,serif;color:var(--red);f
 #formules .ordre button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #commencer:disabled{opacity:.6;cursor:default}
 #formules .s .t>small{flex-wrap:wrap;justify-content:flex-end;gap:6px}
+/* Mise en page spécifique au tesbih : éviter le français lettre par lettre sur mobile. */
+#formules .s{display:block;min-width:0;padding:14px 12px}
+#formules .s .t{display:block;width:100%;min-width:0}
+#formules .s .l1{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;align-items:start}
+#formules .s .l1 b{display:block;min-width:0;max-width:100%;font-size:clamp(15px,4vw,17.5px);line-height:1.4;overflow-wrap:normal;word-break:normal;hyphens:auto}
+#formules .s .l1 .ar{display:block;width:100%;min-width:0;margin:0;text-align:right;direction:rtl;unicode-bidi:isolate;overflow-wrap:normal;word-break:normal;font-size:clamp(22px,6vw,28px)!important;line-height:1.65}
+#formules .s .t>small{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:10px;opacity:1}
+#formules .pas{margin-left:0}
+#formules .ordre{gap:0}
+#formules .ordre button{width:40px;min-height:44px}
+#formules .pas button{width:40px;height:40px}
+#formules .s .progres-formule{margin-right:auto}
+@media(max-width:390px){#formules .s{padding:12px 10px}#formules .s .t>small{gap:4px}#formules .ordre button{width:36px}}
+
  .prereglages{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
  .prereglages button,#reset-tesbih,#objectif-dialog button{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
  #reset-tesbih{margin:0 0 12px;color:var(--mut);font-size:13px}
@@ -107,6 +121,7 @@ const TESBIH={liste:[
  {s:71,v:10,n:33,fr:"Je demande pardon à Allah",tr:"Astaghfiru-llâh",ar:"أَسْتَغْفِرُ اللهَ"},
  {s:3,v:173,n:33,exact:1,fr:"Allah nous suffit, quel excellent Garant",tr:"Ḥasbuna-llâhu wa niʿma-l-wakîl",ar:"حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ"},
  {s:18,v:39,n:33,fr:"Il n’y a de force ni de puissance qu’en Allah",tr:"Lâ ḥawla wa lâ quwwata illâ bi-llâh",ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"},
+ {s:56,v:74,n:33,fr:"Gloire à Allah et louange à Lui ; gloire à Allah, l’Immense",sens:"Gloire à Allah et louange à Lui ; gloire à Allah, l’Immense",tr:"Subḥâna-llâhi wa bi-ḥamdih, subḥâna-llâhi-l-ʿaẓîm",ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ"},
  {s:21,v:87,n:33,exact:1,fr:"L’invocation de Yûnus",sens:"Pas de divinité sauf Toi ; gloire à Toi ; j’ai été parmi les injustes",tr:"Lâ ilâha illâ anta subḥânaka innî kuntu mina-ẓ-ẓâlimîn",ar:"لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ"},
  {s:56,v:74,n:33,fr:"Gloire à mon Seigneur, l’Immense",tr:"Subḥâna rabbiya-l-ʿaẓîm",ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ"},
  {s:87,v:1,n:33,fr:"Gloire à mon Seigneur, le Très-Haut",tr:"Subḥâna rabbiya-l-aʿlâ",ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى"},
@@ -242,11 +257,12 @@ const TESBIH={liste:[
   }
   if(TESBIH.objectif(k)>0)ouvrir(k);
  });
- // − / + : un toucher = 1 ; appui maintenu = ça défile
+ F.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-i][role=button]")){e.preventDefault();const k=+e.target.dataset.i;if(TESBIH.objectif(k)>0)ouvrir(k)}});
+ // − / + : un toucher = 1
  function regler(k,d){const o=Math.max(0,Math.min(9999,TESBIH.objectif(k)+d));TESBIH.objectif(k,o);afficher()}
  let rep,dep;
  const stop=()=>{clearTimeout(dep);clearInterval(rep)};
- F.addEventListener("pointerdown",e=>{const b=e.target.closest(".pas button[data-d]");if(!b)return;e.preventDefault();const k=+b.closest("[data-i]").dataset.i,d=+b.dataset.d;stop();regler(k,d);dep=setTimeout(()=>{rep=setInterval(()=>regler(k,d),90)},420)});
+ F.addEventListener("click",e=>{const b=e.target.closest(".pas button[data-d]");if(!b)return;e.stopPropagation();regler(+b.closest("[data-i]").dataset.i,+b.dataset.d)});
  for(const ev of["pointerup","pointercancel","pointerleave"])F.addEventListener(ev,stop);
  addEventListener("blur",stop);
  afficher();
