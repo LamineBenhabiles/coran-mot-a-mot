@@ -294,6 +294,11 @@ Consigner les contrôles réellement réalisés, leurs résultats et les limites
 
 Cette section consolide les décisions de Lamine du 2026-12-19 (PR 82 à 106). Elle remplace les notes successives qui la précédaient ; en cas de doute, elle fait foi.
 
+### Barre du bas (version 19)
+- Quatre onglets par défaut : Lire · Découvrir · Pratiquer · Moi (اقرأ · اكتشف · طبّق · أنا), puis Réglages dans le lecteur. Même sens en français et en arabe.
+- « Apprendre » devient « Mots et racines / الكلمات والجذور », rangé dans Découvrir (groupe « Chercher et relier ») ; ses retours mènent à Découvrir.
+- Code : bloc délimité en fin de assets/lecture.js (routes renommées avant l’installation de la barre ; libellés de retour traduits par `lecture.retour`).
+
 ### Accueil
 - Sous la carte « Reprendre ma lecture », une surface unique « parcours » à trois entrées : Le Coran à travers Al-Fâtiha (sens), Fil d’or global (direction), Comprendre les sourates (cohérence, choix de sourate puis lecteur d’étude existant). « Lire mot à mot » est retiré.
 - Version 18 : l’accueil a deux écrans. Écran principal = Reprendre ma lecture + le groupe parcours, dont la première ligne est « Le Coran / القرآن الكريم » (les 114 sourates), juste au-dessus de « Le Coran à travers Al-Fâtiha ». Cette ligne ouvre `index.html#sourates` : écran de la liste seule (recherche, vues, catégories) avec un retour « ‹ Lire ». `?sourate=N` ouvre aussi cet écran. Le retour depuis une sourate retrouve l’écran, la position et l’aperçu ouvert.
