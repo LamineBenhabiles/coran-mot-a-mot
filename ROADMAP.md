@@ -31,7 +31,7 @@ Objectif : qu’une personne qui découvre le site sache tout de suite où lire,
 | 0. Accueil en deux écrans | « Le Coran / القرآن الكريم » (114 sourates) en tête du groupe parcours, liste sur son propre écran | Fait, v18 (PR 148) |
 | 1. Barre du bas à 4 onglets | Lire · Découvrir · Pratiquer · Moi (اقرأ · اكتشف · طبّق · أنا) ; « Apprendre les mots » rejoint Pratiquer (v19-1 : Découvrir = je cherche ou je comprends, Pratiquer = je m’entraîne) ; même sens en français et en arabe | Fait, v19 |
 | 2. Découvrir en groupes | Chercher (Recherche, Atlas) · Comprendre les passages (Thèmes, Questions, Paraboles, Annonces) · Récits et personnages (Personnages, Sîra) ; retours « ‹ Découvrir » | Fait, v19 |
-| 3. Un seul modèle de page | Titre FR/AR, un seul retour « ‹ » en haut, puis des lignes ; même grammaire que l’accueil sur toutes les pages | À faire |
+| 3. Un seul modèle de page | Retour en pastille en haut, réglages à droite, titre FR/AR identique sur 26 pages ; écrans « Le Coran » et « Comprendre les sourates » avec les mêmes cellules ; Fil d’or, Dans ma vie, Paraboles alignés | Fait, v20 |
 | 4. Réglages en deux niveaux | Essentiel visible (thème, taille, couleurs, ordre arabe/français) ; le reste sous « Avancé » | À faire |
 | 5. Première visite guidée | 3 écrans, une seule fois : toucher un mot, toucher la carte pour le français, balayer pour changer de verset | À faire |
 | 6. Barre d’outils du lecteur | Nom sous chaque icône, outils rares dans « Plus » ; touche la carte : accord de Lamine requis avant | À proposer |

@@ -294,6 +294,11 @@ Consigner les contrôles réellement réalisés, leurs résultats et les limites
 
 Cette section consolide les décisions de Lamine du 2026-12-19 (PR 82 à 106). Elle remplace les notes successives qui la précédaient ; en cas de doute, elle fait foi.
 
+### Modèle de page unique (version 20)
+- Toutes les pages suivent le même en-tête : pastille de retour en haut à gauche (« ‹ Lire », « ‹ Découvrir »…), réglages en haut à droite, puis le titre français et arabe à 23 px, à 60 px du haut. Mesuré sur 26 pages.
+- Écrans de l’accueil : `#sourates` (titre « Le Coran / القرآن الكريم », ligne « 114 sourates ») et `#comprendre` (titre « Comprendre les sourates / فهم السور ») ; même liste et mêmes cellules ; dans « Comprendre », toucher une sourate ouvre son étude. L’ancienne fenêtre « Choisir une sourate » est supprimée.
+- Fil d’or global : retour « ‹ Lire » et enveloppe commune (bloc de fin de lecture.js). Dans ma vie : un seul retour (« ‹ Pratiquer »). Paraboles et Dans ma vie : titre aligné (fin de design-system.css). Retours internes « ‹ Les 7 parcours / versets » en pastille.
+
 ### Barre du bas (version 19)
 - Quatre onglets par défaut : Lire · Découvrir · Pratiquer · Moi (اقرأ · اكتشف · طبّق · أنا), puis Réglages dans le lecteur. Même sens en français et en arabe.
 - Règle (Lamine, version 19-1) : Découvrir = « je cherche ou je veux comprendre » ; Pratiquer = « je m’entraîne, je révise, je progresse ». « Apprendre » devient « Apprendre les mots / تعلّم الكلمات », dans Pratiquer (groupe « S’entraîner »), à côté du rappel et du quotidien.
