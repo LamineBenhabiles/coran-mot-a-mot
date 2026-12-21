@@ -555,3 +555,11 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Un seul « ? » par famille d'Al-Fâtiha et par parcours du Fil d'or, dans la barre de progression, à droite du (i). Pas de « ? » dans les cellules.
 - Un toucher déplie, sous la barre, le « pourquoi ici » de chaque sourate de la famille, dans l'ordre affiché (suit le tri), en texte seul (nom FR/AR, phrase FR + AR), sans bouton Lire. Un toucher sur le bouton ou sur le texte referme.
 - Source unique : `assets/fil-or-global.js`, même phrase dans les deux parcours. Les phrases décrivent la sourate elle-même, sans référence à la position ni à une autre sourate, puisque l'ordre diffère d'un parcours à l'autre.
+
+## Haut et bas de la carte de verset allégés (V43)
+
+- Demande de Lamine (2026-12-21). En haut, « Sourate » s'ouvre comme « Verset » : il contient Enseignements (icône « i », plus d'ampoule) et Comprendre (livre). Un seul panneau ouvert à la fois ; un toucher ailleurs ou Échap le referme.
+- La barre Précédent / N / Suivant n'est plus affichée sur les versets : on change de verset en balayant (ou avec les flèches du clavier). `#prev` et `#next` restent dans la page, hors écran, pour les lecteurs d'écran et le code existant. C'est l'exception à la règle des boutons Précédent / Suivant visibles.
+- « 30 / 135 » rejoint les outils en bas de la carte (`#outils-verset`) et ouvre toujours la grille des versets. Sur une transition, il indique la partie.
+- Au dernier verset, un bouton « Terminer » apparaît dans la carte, au-dessus des outils : le balayage ne valide jamais la fin.
+- Les cartes du Tesbih et des noms d'Allah gardent leur barre.

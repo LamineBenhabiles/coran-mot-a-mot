@@ -73,9 +73,9 @@ with sync_playwright() as p:
     }""")
     bouton.evaluate("b=>{b.focus({preventScroll:true});window.__ouvrir()}")
     carte = attendre_carte(page)
-    carte.locator("#next").wait_for(state="visible")
-    assert "Terminer" in carte.locator("#next").inner_text()
-    carte.locator("#next").click()
+    carte.locator("#terminer").wait_for(state="visible")
+    assert "Terminer" in carte.locator("#terminer").inner_text()
+    carte.locator("#terminer").click()
     ferme(page, bouton, y, initial)
     assert page.evaluate("__fermetures") == 1
     print("Terminer : retour et callback unique", flush=True)

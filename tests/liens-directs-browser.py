@@ -71,7 +71,7 @@ def scenario_en_ligne(context):
 
     # 2. Lire plus loin depuis le verset consulté : la lecture reprend son suivi normal.
     y, v = ouvrir_depuis_racine(page)
-    page.locator("#next").click()
+    page.locator("#next").evaluate("b=>b.click()")
     page.wait_for_timeout(300)
     suivant = int(v) + 1
     ok(page.url == BASE + "sourates/002-al-baqara.html", "le lien direct reste dans l'adresse : " + page.url)
