@@ -30,7 +30,7 @@ subprocess.run(["git", "diff", "--exit-code", BASE, "--", "donnees/", "assets/tr
                 "assets/lecteur-navigation.js",
                 "assets/lecteur-base.css", "sourates.js"],
                check=True, cwd=ROOT)
-# fatiha.html est une vue de catalogue : le design V24 peut changer son en-tête,
+# fatiha.html est une vue de catalogue : le design V24/V25 peut changer sa présentation,
 # mais les versets, la partition, les trois tris et les fiches restent identiques.
 old_fa=subprocess.check_output(["git","show",BASE+":fatiha.html"],cwd=ROOT).decode("utf-8")
 new_fa=(ROOT/"fatiha.html").read_text(encoding="utf-8")
@@ -44,7 +44,7 @@ for ident in ("TR","TEXTES","ROLES","PONTS","ANCRAGES_ECHOS","ECHOS_VERSET","ORI
     avant=re.findall(pattern,old_fa,re.M)
     apres=re.findall(pattern,new_fa,re.M)
     assert len(avant)==1 and avant==apres,"Al-Fâtiha : donnée modifiée "+ident
-for debut,fin in (("const gesteFamille=gesteApercuSourate();","// Phrase d’orientation"),
-                  ("const rangRole=","function afficherFamille(")):
+# V25 : l’interaction passe aux cellules communes (accordéon) ; le tri par rôle reste identique.
+for debut,fin in (("const rangRole=","function afficherFamille("),):
     assert old_fa[old_fa.index(debut):old_fa.index(fin)]==new_fa[new_fa.index(debut):new_fa.index(fin)],"Al-Fâtiha : interaction ou tri modifié"
 print("114/114 lecteurs : inversion exacte des migrations de navigation et de moteur, syntaxe valide ; données, transitions et styles identiques.")

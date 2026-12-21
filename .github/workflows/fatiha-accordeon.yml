@@ -1,4 +1,4 @@
-name: Al-Fâtiha — familles compactes
+name: Al-Fâtiha — accordéon des familles
 on:
   pull_request:
     branches: [main]
@@ -7,8 +7,11 @@ on:
       - 'assets/fil-or-global.css'
       - 'assets/progression-parcours.js'
       - 'assets/tri-sourates.css'
-      - 'tests/fatiha-compact-browser.py'
-      - '.github/workflows/fatiha-compact.yml'
+      - 'assets/carte-sourate.js'
+      - 'assets/carte-sourate.css'
+      - 'sw.js'
+      - 'tests/fatiha-accordeon-browser.py'
+      - '.github/workflows/fatiha-accordeon.yml'
 permissions:
   contents: read
 jobs:
@@ -25,10 +28,10 @@ jobs:
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
       - run: |
           python -m http.server 8765 >/tmp/coran-http.log 2>&1 &
-          python tests/fatiha-compact-browser.py --browser ${{ matrix.browser }}
+          python tests/fatiha-accordeon-browser.py --browser ${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fatiha-compact-${{ matrix.browser }}
+          name: fatiha-accordeon-${{ matrix.browser }}
           path: captures-fatiha/
           if-no-files-found: ignore
