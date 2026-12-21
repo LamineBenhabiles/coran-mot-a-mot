@@ -290,7 +290,7 @@
   css.textContent =
     "html:root{--line:light-dark(#cbb899,#5b4b3c)}" +
     "html:root{--or:light-dark(#a07418,#d9b45a)}" +
-    "/* style commun des onglets */.part .bt button,.choix button{background:linear-gradient(160deg,color-mix(in srgb,var(--or) 20%,var(--card)),color-mix(in srgb,var(--or) 7%,var(--card)))!important;border:1px solid color-mix(in srgb,var(--or) 75%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent);border-radius:12px!important;color:var(--ink)}" +
+    "/* style historique hors des pages de catalogue */html:not([data-ui-shell=page]) .part .bt button,html:not([data-ui-shell=page]) .choix button{background:linear-gradient(160deg,color-mix(in srgb,var(--or) 20%,var(--card)),color-mix(in srgb,var(--or) 7%,var(--card)))!important;border:1px solid color-mix(in srgb,var(--or) 75%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent);border-radius:12px!important;color:var(--ink)}" +
     ".part .bt button{padding:8px 12px!important;font-size:17.5px!important;font-weight:600;line-height:1.25}.part .bt button .tar{font-size:.95em;font-weight:400;margin-top:1px}" +
     ".part .bt button small{display:inline-flex;align-items:center;padding:2px 7px;border-radius:6px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 6%,transparent);color:var(--red);font:600 12.5px/1.2 Literata,serif;white-space:nowrap;margin-inline-start:auto}" +
     ".choix button{font-size:17.5px!important;font-weight:600;padding:10px 14px!important}.choix button small{display:block;font-weight:400;margin-top:3px}.choix button .ar{font-size:24px!important;font-weight:400}" +
