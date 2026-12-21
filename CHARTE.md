@@ -296,6 +296,7 @@ Cette section consolide les décisions de Lamine du 2026-12-19 (PR 82 à 106). E
 
 ### Modèle de page unique (version 20)
 - Toutes les pages suivent le même en-tête : pastille de retour en haut à gauche (« ‹ Lire », « ‹ Découvrir »…), réglages en haut à droite, puis le titre français et arabe à 23 px, à 60 px du haut. Mesuré sur 26 pages.
+- Version 20-1 (Lamine) : la ligne « Comprendre les sourates » est retirée de l’accueil ; le groupe garde Le Coran, Al-Fâtiha et le Fil d’or. L’étude d’une sourate reste dans sa fiche (liste des sourates).
 - Écrans de l’accueil : `#sourates` (titre « Le Coran / القرآن الكريم », ligne « 114 sourates ») et `#comprendre` (titre « Comprendre les sourates / فهم السور ») ; même liste et mêmes cellules ; dans « Comprendre », toucher une sourate ouvre son étude. L’ancienne fenêtre « Choisir une sourate » est supprimée.
 - Fil d’or global : retour « ‹ Lire » et enveloppe commune (bloc de fin de lecture.js). Dans ma vie : un seul retour (« ‹ Pratiquer »). Paraboles et Dans ma vie : titre aligné (fin de design-system.css). Retours internes « ‹ Les 7 parcours / versets » en pastille.
 
