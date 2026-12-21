@@ -57,7 +57,8 @@ html[data-langue=ar] body>.raccourcis-accueil{direction:rtl}
 html[data-ui-page] body>.raccourcis-accueil{max-width:var(--ui-width);padding-block-start:4px;border-top:var(--ui-divider)}
 html[data-ui-page] body>.raccourcis-accueil>:is(a,button){height:54px;border-radius:var(--ui-control-radius)}
 html[data-ui-page] body>.raccourcis-accueil>a[aria-current=page]{background:var(--ui-selected);color:var(--red);box-shadow:none}
-html[data-ui-page] body>.raccourcis-accueil .lib{font-size:13px;letter-spacing:0}
+html[data-ui-page] body>.raccourcis-accueil .lib{font-size:12px;letter-spacing:-.01em;text-overflow:clip}
+@media (max-width:359px){html[data-ui-page] body>.raccourcis-accueil .lib{font-size:10.5px;letter-spacing:-.02em}}
 html[data-ui-page] body>.raccourcis-accueil>a{position:relative}
 /* Catalogues : une surface par groupe, une ligne par destination. */
 html[data-ui-shell=page] main.univers .univers-grid{

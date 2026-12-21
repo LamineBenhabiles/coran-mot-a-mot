@@ -11,11 +11,11 @@
   "index.html",
   "lecture"
  ],
- "explorer.html": [
-  "Explorer",
-  "استكشف",
+ "comprendre.html": [
+  "Comprendre",
+  "افهم",
   null,
-  "explorer.html",
+  "comprendre.html",
   "catalogue"
  ],
  "vocabulaire.html": [
@@ -30,6 +30,13 @@
   "تدبّر",
   null,
   "pratiquer.html",
+  "catalogue"
+ ],
+ "explorer.html": [
+  "Explorer",
+  "استكشف",
+  null,
+  "explorer.html",
   "catalogue"
  ],
  "espace.html": [
@@ -70,29 +77,29 @@
  "themes.html": [
   "Thèmes",
   "المواضيع",
-  "explorer.html",
-  "explorer.html",
+  "comprendre.html",
+  "comprendre.html",
   "catalogue"
  ],
  "questions.html": [
   "Questions du Coran",
   "أسئلة القرآن",
-  "explorer.html",
-  "explorer.html",
+  "comprendre.html",
+  "comprendre.html",
   "catalogue"
  ],
  "paraboles.html": [
   "Paraboles",
   "الأمثال",
-  "explorer.html",
-  "explorer.html",
+  "comprendre.html",
+  "comprendre.html",
   "catalogue"
  ],
  "annonces.html": [
   "Annonces",
   "بشارة ونذارة",
-  "explorer.html",
-  "explorer.html",
+  "comprendre.html",
+  "comprendre.html",
   "cartes"
  ],
  "sira.html": [
@@ -1144,6 +1151,7 @@
     }
     const rubriques = [
       ["Lire", "./", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","اقرأ"],
+      ["Comprendre", "comprendre.html", "M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z","افهم"],
       ["Explorer", "explorer.html", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16 8l-2.5 5.5L8 16l2.5-5.5z","استكشف"],
       ["Apprendre", "vocabulaire.html", "M3 5h12M8 3v2M5 8q3 5 7 7M12 5q-1 7-9 11M13 20l4-10 4 10M15 16h4","تعلّم"],
       ["Pratiquer", "pratiquer.html", "M12 20S3 14 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14 12 20 12 20z","تدبّر"],
