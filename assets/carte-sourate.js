@@ -44,6 +44,9 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
   self.carteSourate=(n,d,{parMots=false,favori=false,direct=false}={})=>{
     const [num,nom,ar,v]=CHAPITRES[n-1],mk=LIEU[n-1]==="M";
     const c=lecture.coeurs(n);
+    // Lectures complètes (clé « lectures-sourates ») : « × N » dès la 1re, cellule allumée. Rien à 0.
+    let fois=0;if(!direct){try{fois=Number((lecture.lectures?.()||{})[n]?.c)||0}catch(_){}}
+    const arL=document.documentElement.dataset.langue==="ar",libF=arL?"عدد القراءات الكاملة: "+fois:fois+(fois>1?" lectures complètes":" lecture complète");
     const nombre=parMots?lecture.motsParSourate[n-1].toLocaleString("fr-CA"):v;
     const inner=`<span class="num">${num}</span><span class="t">
       <span class="l1"><b>${d?d.fr:nom}</b><span class="ar nom-sourate-ar" dir="rtl" lang="ar">${ar}</span></span>
@@ -52,9 +55,9 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
         <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
         ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}
         <span class="tg avance" ${attributsParties(n,c.k,c.t)} title="${c.k} / ${c.t} parties lues">${lecture.anneau(c.k,c.t)}<b>${c.k}/${c.t}</b></span>
-      </span>${etoile(n,favori,direct)}</small></span>`;
+      </span>${fois?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}${etoile(n,favori,direct)}</small></span>`;
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
-    return `<a class="s ${mk?"mk":"md"}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
+    return `<a class="s ${mk?"mk":"md"}${fois?" luj":""}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
   };
   // Cellules de sourate hors de l’accueil : même carte, étoile favorite partagée (clé sourates-fav).
   const favoris=()=>{try{return (JSON.parse(localStorage.getItem("sourates-fav"))||[]).map(Number)}catch(e){return[]}};
@@ -71,7 +74,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
   self.celluleSourate=n=>{
     const d=(self.SOURATES||[]).find(s=>s.n===n);
     let h=carteSourate(n,d,{favori:favoris().includes(n)}).replace(' aria-expanded="false"',"");
-    if(sourateLue(n))h=h.replace('</span><span class="etf','</span>'+marqueLue()+'<span class="etf');
+    if(sourateLue(n)){const k=h.includes('<span class="tg cumul')?'<span class="tg cumul':'<span class="etf';h=h.replace(k,marqueLue()+k)}
     return h;
   };
   self.basculerFavoriSourate=el=>{
