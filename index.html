@@ -144,7 +144,7 @@ main{padding-top:16px}
 #bilan b{display:block;color:var(--red);font-size:19px}
 #bilan small{display:block;font-size:clamp(11px,3vw,13px);color:var(--mut);padding:0 3px}
 #khatm{margin:0 0 10px;min-height:40px;font-size:13px}
-#vues{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px;gap:3px;margin-bottom:10px}
+#vues{display:none!important}#vues-ancien{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:4px;gap:3px;margin-bottom:10px}
 #vues button{flex:1;min-height:44px;background:none;border:0;border-radius:10px;color:var(--mut);font:600 14px Literata,serif;cursor:pointer}
 #vues button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
 #surahSearchMeta:empty{display:none}
@@ -562,9 +562,9 @@ const categories=()=>
  const idx=SOURATES.map((d,i)=>({n:d.n,terms:[d.fr,CHAPITRES[i][1],d.ar,nomsFr[i]||"",String(d.n)].map(norm)}));
  let vue="sourates";
  const boutons=[...document.querySelectorAll("#vues button")];
- try{const v=localStorage.getItem("accueil-vue");if(boutons.some(b=>b.dataset.vue===v))vue=v}catch{}
+ // V30 : plus de bouton Sourates / Catégories (Lamine) : l’accueil montre toujours la liste des sourates.
  const params=new URLSearchParams(location.search);
- if(params.has("sourate"))vue="categories";else if(params.has("fil"))vue="fil";
+ if(params.has("fil"))vue="fil";
  const ouvrirTri=document.getElementById("triOuvrir"),dialogue=document.getElementById("triChoix");
  const options=[...dialogue.querySelectorAll("[data-tri]")];
  const arTri=document.documentElement.dataset.langue==="ar";
@@ -661,7 +661,7 @@ const categories=()=>
  });
  const mem=lecture.reprisePage;
  lecture.memoriserPage(()=>({recherche:input.value,vue,sections:[...root.querySelectorAll("details.part")].flatMap((d,i)=>d.open?[i]:[]),fiche:root.querySelector("li.ouv")?.dataset.n}));
- if(mem){input.value=mem.recherche||"";if(!params.has("fil")&&!params.has("sourate")&&boutons.some(b=>b.dataset.vue===mem.vue))vue=mem.vue}
+ if(mem){input.value=mem.recherche||"";if(!params.has("fil")&&!params.has("sourate")&&mem.vue==="fil")vue=mem.vue}
  run();
  if(mem)queueMicrotask(()=>{
   root.querySelectorAll("details.part").forEach((d,i)=>d.open=mem.sections?.includes(i));
