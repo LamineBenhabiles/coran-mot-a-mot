@@ -63,7 +63,7 @@
 .s .tgi .tg.fo-role{display:inline-flex;align-items:center;padding:0 2px!important;margin:0;font-size:0;border:0!important;background:none!important;opacity:1;color:var(--mut)}
 .s .tgi .tg.fo-role::before{display:none!important}
 .s .tgi .tg.fo-role svg,.legende-roles .fo-role svg{width:18px;height:18px;display:block}
-.fo-role-p{color:light-dark(#b08a3e,#d9b45a)!important}.fo-role-d{color:var(--mut)!important}.fo-role-c{color:light-dark(#2f7d68,#6cc3a8)!important}
+.fo-role-p{color:light-dark(#2f5fa8,#8fb6ff)!important}.fo-role-d{color:var(--mut)!important}.fo-role-c{color:light-dark(#2f7d68,#6cc3a8)!important}
 .legende-roles{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:2px 0 8px;font-size:13px;color:var(--mut)}
 .legende-roles>span{display:inline-flex;align-items:center;gap:5px}.legende-roles .fo-role{display:inline-flex;padding:0;border:0;background:none;font-size:0}.legende-roles .fo-role::before{display:none!important}
 .legende-roles b{font-weight:500;color:inherit}
@@ -89,3 +89,20 @@
 .s .etu svg{width:22px;height:22px}
 .s .etu:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:50%}
 .s.luj{border-width:1.5px!important;border-color:#e2bd4a!important;background-image:linear-gradient(135deg,rgba(226,189,74,.24),rgba(226,189,74,.08))!important;box-shadow:0 0 0 1px #e2bd4a inset,0 0 14px 2px rgba(226,189,74,.75),0 0 40px 4px rgba(226,189,74,.45)!important}
+/* V35 — Pilier en bleu : le doré est réservé aux sourates lues. */
+/* V35 — Cellule en 2 colonnes + flèche › (Lamine). */
+.s .t{flex:1;min-width:0}
+.s .l1{display:flex;align-items:center;flex-wrap:nowrap;gap:6px}
+.s .l1 .num{flex:none;min-width:0;margin-inline-end:2px;font-size:13px;opacity:.75}
+.s .l1>b{flex:1;min-width:0;overflow-wrap:anywhere}
+.s .l1 .ar{margin-left:auto;flex:none}
+.s .t>small{display:flex!important;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+.s .t>small>.tgi{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap;min-width:0}
+.s .t>small>.tgr{margin-inline-start:auto;justify-content:flex-end}
+.s .tg.cumul,.s .tg.cumul+.etudes,.s .etudes,.s .ifs{margin-inline-start:0}
+.s .etudes,.s .ifs{margin-block:-6px;margin-inline-end:-4px}
+.s .etu{width:38px}
+.s .chev{flex:none;align-self:center;margin:0 -4px 0 2px;font:300 26px/1 Literata,serif;color:light-dark(rgba(0,0,0,.28),rgba(255,255,255,.35))}
+.s.luj .chev{color:#c9a227}
+@media(max-width:370px){.s .t>small{flex-wrap:wrap;row-gap:4px}.s .etu{width:34px}}
+.s .t>small .tgi .tg.cumul{padding:3px 9px!important;border:1px solid #d4af37!important;border-radius:99px!important;background:rgba(212,175,55,.14)!important}
