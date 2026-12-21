@@ -83,14 +83,19 @@ with sync_playwright() as p:
           const rows=[...document.querySelectorAll('#famille-1 .fo-sourate')].map(rect);
           const meta=rect(document.querySelector('#famille-1 .fa-compact-meta'));
           const tabs=rect(document.querySelector('#fa-famille-tabs'));
+          const verset=rect(document.querySelector('#famille-1 .fo-h'));
+          const traduction=document.querySelector('#famille-1 .fo-desc');
+          const tr=rect(traduction);
           return {overflow:document.documentElement.scrollWidth>innerWidth+1,
             tabs:liste.length,fit:liste.every(t=>t.left>=0&&t.right<=innerWidth+1&&t.height>=44),
             gearOverlap:r?liste.some(t=>t.left<r.right&&t.right>r.left&&t.top<r.bottom&&t.bottom>r.top):false,
             rows:rows.filter(t=>t.top>=tabs.bottom-1&&t.bottom<=barre.top+1).length,
-            meta:meta.height,top:tabs.top,barre:barre.top};
+            meta:meta.height,top:tabs.top,versetVisible:verset.top>=tabs.bottom-1&&verset.bottom<=barre.top,
+            traductionVisible:getComputedStyle(traduction).display==='none'||(tr.top>=tabs.bottom-1&&tr.bottom<=barre.top),barre:barre.top};
         }""")
         assert not geom["overflow"] and geom["tabs"]==7 and geom["fit"] and not geom["gearOverlap"],(width,theme,langue,geom)
         if height>=640:
+            assert geom["versetVisible"] and geom["traductionVisible"],(width,theme,langue,geom)
             assert geom["rows"] >= (4 if width==320 else 5),(width,theme,langue,geom)
         photo(page,f"{width}-{theme}-{langue}-famille1")
         # Le texte d'orientation est sous le bouton info, pas supprimé.

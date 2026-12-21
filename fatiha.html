@@ -10,6 +10,8 @@
 /* Al-Fâtiha — navigation et présentation compacte des familles (V24). */
 #fatiha-page #fa-famille-tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:4px 0 8px;padding-inline-end:50px;margin-bottom:4px;background:var(--bg);border-bottom:1px solid var(--line)}
 #fatiha-page #fa-famille-tabs[hidden]{display:none!important}
+/* L’ancre native ne doit pas placer le verset sous la rangée collante. */
+#fatiha-page .f-panel{scroll-margin-top:calc(88px + env(safe-area-inset-top,0px))}
 #fa-famille-tabs a{display:grid;place-items:center;min-height:44px;border-radius:8px;color:var(--mut);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;text-decoration:none;touch-action:manipulation}
 #fa-famille-tabs a[aria-current="page"]{background:color-mix(in srgb,var(--or,var(--red)) 15%,transparent);color:var(--or,var(--red));font-weight:700;box-shadow:inset 0 -2px var(--or,var(--red))}
 #fatiha-page #atlas-fil #atlas-fil-view .fo-tete{padding:2px 0 4px;margin:0;border:0;background:none}
