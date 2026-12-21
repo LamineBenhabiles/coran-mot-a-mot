@@ -12,8 +12,8 @@ self.filOrGlobal = [
     "n": 112,
     "a": 1,
     "b": 4,
-    "fr": "L’unicité d’Allah constitue le point de départ.",
-    "ar": "توحيد الله هو نقطة الانطلاق."
+    "fr": "La sourate affirme l’unicité d’Allah.",
+    "ar": "تؤكد السورة توحيد الله."
    },
    {
     "n": 109,
@@ -183,8 +183,8 @@ self.filOrGlobal = [
     "n": 1,
     "a": 5,
     "b": 7,
-    "fr": "Le parcours commence par la demande du chemin droit.",
-    "ar": "يبدأ المسار بطلب الصراط المستقيم."
+    "fr": "Ces versets formulent la demande du chemin droit.",
+    "ar": "تتضمن هذه الآيات طلب الصراط المستقيم."
    },
    {
     "n": 2,
@@ -197,8 +197,8 @@ self.filOrGlobal = [
     "n": 3,
     "a": 7,
     "b": 9,
-    "fr": "Le Livre qui guide invite aussi à demander la fermeté du cœur après avoir reçu la guidance.",
-    "ar": "يدعو الكتاب الهادي أيضًا إلى طلب ثبات القلب بعد الهداية."
+    "fr": "Le Livre qui guide invite à demander la fermeté du cœur après avoir reçu la guidance.",
+    "ar": "يدعو الكتاب الهادي إلى طلب ثبات القلب بعد الهداية."
    },
    {
     "n": 97,
@@ -218,8 +218,8 @@ self.filOrGlobal = [
     "n": 96,
     "a": 1,
     "b": 5,
-    "fr": "Recevoir le message suppose aussi d’apprendre au nom du Créateur.",
-    "ar": "يقتضي تلقي الرسالة أيضًا التعلم باسم الخالق."
+    "fr": "Recevoir le message suppose d’apprendre au nom du Créateur.",
+    "ar": "يقتضي تلقي الرسالة التعلم باسم الخالق."
    },
    {
     "n": 72,
@@ -405,8 +405,8 @@ self.filOrGlobal = [
     "n": 43,
     "a": 22,
     "b": 25,
-    "fr": "La fermeture au message se manifeste aussi lorsque l’héritage des ancêtres devient un argument suffisant.",
-    "ar": "يظهر الانغلاق على الرسالة أيضًا حين يصبح اتباع الآباء حجة كافية."
+    "fr": "La fermeture au message se manifeste lorsque l’héritage des ancêtres devient un argument suffisant.",
+    "ar": "يظهر الانغلاق على الرسالة حين يصبح اتباع الآباء حجة كافية."
    },
    {
     "n": 45,
@@ -841,7 +841,7 @@ self.filOrGlobal = [
     "n": 113,
     "a": 1,
     "b": 5,
-    "fr": "Revenir vers Allah implique aussi chercher refuge auprès de Lui contre les maux extérieurs ou cachés.",
+    "fr": "Revenir vers Allah implique de chercher refuge auprès de Lui contre les maux extérieurs ou cachés.",
     "ar": "تتصل الإنابة إلى الله بالاستعاذة به من الشرور الظاهرة والخفية."
    },
    {
@@ -890,15 +890,15 @@ self.filOrGlobal = [
     "n": 108,
     "a": 1,
     "b": 3,
-    "fr": "La sincérité retrouvée s’exprime également par la prière et le sacrifice en réponse au don.",
-    "ar": "يظهر الإخلاص كذلك في الصلاة والنحر شكرًا للعطاء."
+    "fr": "La sincérité s’exprime par la prière et le sacrifice en réponse au don.",
+    "ar": "يظهر الإخلاص في الصلاة والنحر شكرًا للعطاء."
    },
    {
     "n": 110,
     "a": 1,
     "b": 3,
-    "fr": "La gratitude ne s’arrête pas au don individuel : le succès collectif appelle aussi louange et pardon.",
-    "ar": "لا يقف الشكر عند العطاء الفردي، فالنصر يدعو أيضًا إلى التسبيح والاستغفار."
+    "fr": "Le succès collectif appelle louange et demande de pardon.",
+    "ar": "يدعو النصر الجماعي إلى التسبيح والاستغفار."
    },
    {
     "n": 103,
@@ -1008,8 +1008,8 @@ self.filOrGlobal = [
     "n": 17,
     "a": 22,
     "b": 39,
-    "fr": "La responsabilité commence par les obligations envers les proches et autrui.",
-    "ar": "تبدأ المسؤولية بالواجبات تجاه الأقربين والآخرين."
+    "fr": "La responsabilité passe par les obligations envers les proches et autrui.",
+    "ar": "تتجلى المسؤولية في الواجبات تجاه الأقربين والآخرين."
    },
    {
     "n": 31,
@@ -1078,8 +1078,8 @@ self.filOrGlobal = [
     "n": 33,
     "a": 23,
     "b": 24,
-    "fr": "La justice collective demande aussi une parole tenue quand les circonstances deviennent difficiles.",
-    "ar": "يتطلب العدل الجماعي كذلك الوفاء بالعهد حين تشتد الظروف."
+    "fr": "La justice collective demande une parole tenue quand les circonstances deviennent difficiles.",
+    "ar": "يتطلب العدل الجماعي الوفاء بالعهد حين تشتد الظروف."
    },
    {
     "n": 61,
@@ -1099,8 +1099,8 @@ self.filOrGlobal = [
     "n": 8,
     "a": 1,
     "b": 4,
-    "fr": "En situation de conflit, la fidélité se mesure également à la réconciliation et au partage.",
-    "ar": "في النزاع يظهر الوفاء كذلك في الإصلاح وتقاسم الحقوق."
+    "fr": "En situation de conflit, la fidélité se mesure à la réconciliation et au partage.",
+    "ar": "في النزاع يظهر الوفاء في الإصلاح وتقاسم الحقوق."
    },
    {
     "n": 40,
