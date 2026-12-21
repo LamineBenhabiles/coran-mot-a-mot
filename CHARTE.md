@@ -295,7 +295,8 @@ Consigner les contrôles réellement réalisés, leurs résultats et les limites
 Cette section consolide les décisions de Lamine du 2026-12-19 (PR 82 à 106). Elle remplace les notes successives qui la précédaient ; en cas de doute, elle fait foi.
 
 ### Accueil
-- Sous la carte « Reprendre ma lecture », une surface unique « parcours » à trois entrées : Le Coran à travers Al-Fâtiha (sens), Fil d’or global (direction), Comprendre les sourates (cohérence, choix de sourate puis lecteur d’étude existant). « Lire mot à mot » est retiré : le catalogue Sourates juste en dessous y suffit.
+- Sous la carte « Reprendre ma lecture », une surface unique « parcours » à trois entrées : Le Coran à travers Al-Fâtiha (sens), Fil d’or global (direction), Comprendre les sourates (cohérence, choix de sourate puis lecteur d’étude existant). « Lire mot à mot » est retiré.
+- Version 18 : l’accueil a deux écrans. Écran principal = Reprendre ma lecture + le groupe parcours, dont la première ligne est « Le Coran / القرآن الكريم » (les 114 sourates), juste au-dessus de « Le Coran à travers Al-Fâtiha ». Cette ligne ouvre `index.html#sourates` : écran de la liste seule (recherche, vues, catégories) avec un retour « ‹ Lire ». `?sourate=N` ouvre aussi cet écran. Le retour depuis une sourate retrouve l’écran, la position et l’aperçu ouvert.
 - Chaque entrée : icône en pastille d’accent, titre et sous-titre français groupés à gauche, titre arabe seul à droite (sur deux lignes équilibrées si la place manque). Le sous-titre arabe n’apparaît qu’en mode arabe seul. Phrase d’accroche (« Du sens global… ») plus petite et plus douce.
 - Le menu du catalogue ne contient que Sourates et Catégories ; le filtre Ḥizb est retiré du menu (données de repérage conservées).
 - En-tête : titre aligné sur le bord des cartes ; réglages et chapelet sur une même ligne en haut à droite (à gauche en mode arabe), à 16 px du bord.
