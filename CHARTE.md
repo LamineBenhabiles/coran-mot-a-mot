@@ -483,3 +483,8 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Sur ces deux pages, le titre est tout en haut, sur la ligne du retour (réduit à sa flèche, nom en `aria-label`) et des réglages.
 - Les cellules de parcours (`celluleSourate`) affichent un repère « Lue » (coche verte) devant l’étoile quand tous les versets de la sourate sont lus (clé `lus`).
 - Le rôle Pilier / Développement / Charnière s’affiche en symbole seul (disque plein doré, cercle, losange vert), à la taille des repères lieu et prosternation ; le nom reste en info-bulle et pour les lecteurs d’écran.
+
+### Accueil et Découvrir (V27)
+
+- L’accueil montre « Reprendre », la ligne « Aujourd’hui · versets · mots lus · cœurs » (cœurs du jour = parties terminées contenant un verset lu aujourd’hui), puis directement la liste « Toutes les sourates » (recherche, tri, Sourates/Catégories). Plus de menu « Le Coran / Al-Fâtiha / Fil d’or » ni de ligne juz’ / % / cœurs / mots. `index.html#sourates` reste valide.
+- « Le Coran à travers Al-Fâtiha » et « Fil d’or global » sont rangés dans Découvrir, groupe « Chercher et relier », sous Recherche ; leur retour et leur onglet actif sont Découvrir.

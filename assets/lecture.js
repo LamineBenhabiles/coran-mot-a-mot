@@ -2297,6 +2297,8 @@
  // Fil d’or global : même enveloppe que les autres pages (titre, retour « ‹ Lire »).
  if(!R["fil-or.html"])R["fil-or.html"]=["Fil d’or global","الخيط الناظم للقرآن","index.html","index.html","catalogue"];
  if(ui.page==="fil-or.html"&&window.top===window.self){const h=document.documentElement;h.dataset.uiShell="page";h.dataset.uiLayout="catalogue"}
+ // V27 : Al-Fâtiha et le Fil d’or sont rangés dans Découvrir (retour et onglet actif).
+ for(const p of ["fatiha.html","fil-or.html"])if(R[p]){R[p][2]="explorer.html";R[p][3]="explorer.html"}
  const ar=()=>document.documentElement.dataset.langue==="ar";
  function renommer(){
   for(const [p,[fr,a]] of Object.entries(noms)){

@@ -400,7 +400,9 @@ html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
  maj();addEventListener("hashchange",maj);addEventListener("pageshow",maj);})();
 </script>
 <style>
-html:not([data-accueil=sourates]) body :is(#retour-coran,.hliste,#vues,#surahSearch,#surahSearchMeta,#surahEmpty,#parts){display:none!important}
+/* V27 : la liste des sourates est directement sur l’accueil, sous « Reprendre » et la ligne du jour. */
+html:not([data-accueil=sourates]) body #retour-coran{display:none!important}
+html body #tableau{display:none!important}
 html[data-accueil=sourates] body :is(.bloc-reprise,.home-method,#tableau,#inst,#infos,#tesbih-haut){display:none!important}
 html:not([data-ecran=comprendre]) body #lead-comprendre{display:none!important}
 html[data-accueil=sourates] body main>#retour-coran{margin:0}
@@ -421,7 +423,7 @@ html[data-ecran=comprendre] body #parts .fs{display:none!important}
 html body .bloc-reprise #tableau{margin:0 2px;padding:0;border-bottom:0}
 </style>
 <div class="bloc-reprise"><button type="button" id="reprise"></button><a id="aujourdhui" href="activite.html"></a><div id="tableau"><a id="khatm" href="khatm.html"></a><div id="bilan"></div></div></div>
-<section class="home-method" aria-label="Parcours de lecture"><p><span class="frx">Du sens global à la compréhension de chaque mot.</span><span class="arx" lang="ar" dir="rtl">من المعنى العام إلى فهم كل كلمة.</span></p><div class="method-list"><a href="#sourates" class="method-row" id="ouvrir-sourates"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z M5 19a2 2 0 0 1 2-2h12 M9 7h6 M9 10.5h6"/></svg><span class="method-label"><b><span class="frx">Le Coran</span><span class="arx" lang="ar" dir="rtl">القرآن الكريم</span></b><small><span class="frx">Les 114 sourates</span><span class="arx" lang="ar" dir="rtl">السور المئة والأربع عشرة</span></small></span><span class="method-chevron" aria-hidden="true">›</span></a><a href="fatiha.html" class="method-row"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l4 10-4 10-4-10z M2 12h20"/></svg><span class="method-label"><b><span class="frx">Le Coran à travers Al‑Fâtiha</span><span class="arx" lang="ar" dir="rtl">القرآن من خلال الفاتحة</span></b><small><span class="frx">Découvrir le sens</span><span class="arx" lang="ar" dir="rtl">اكتشاف المعنى</span></small></span><span class="method-chevron" aria-hidden="true">›</span></a><button type="button" data-method="fil" class="method-row"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10a4 4 0 0 1 0 8H9a3 3 0 0 0 0 6h11 M17 16l3 3-3 3"/></svg><span class="method-label"><b><span class="frx">Fil d’or global</span><span class="arx" lang="ar" dir="rtl">الخيط الناظم للقرآن</span></b><small><span class="frx">Suivre la direction</span><span class="arx" lang="ar" dir="rtl">اتباع المسار</span></small></span><span class="method-chevron" aria-hidden="true">›</span></button></div></section>
+
 <div class="hliste"><h2><span class="frx">Toutes les sourates</span> <span class="arx">كل السور</span></h2><span class="act"><button type="button" id="loupe" aria-label="Rechercher une sourate" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></span></div>
 <div id="vues" role="group" aria-label="Parcours de lecture">
 <button type="button" data-vue="sourates" aria-pressed="true">Sourates</button>
@@ -522,13 +524,18 @@ accueil();
 function aujourdhui(){
  const el=document.getElementById("aujourdhui");if(!el)return;
  const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
- let v=0,m=0;
+ let v=0,m=0,c=0;
  try{const a=JSON.parse(localStorage.getItem("activite-versets")||"{}")[k]||{};for(const x of Object.values(a))if(Array.isArray(x))v+=new Set(x).size}catch{}
  try{m=+(JSON.parse(localStorage.getItem("mots-lus")||"{}").j||{})[k]||0}catch{}
+ // Cœurs du jour : parties terminées qui contiennent un verset lu aujourd’hui.
+ try{const a=JSON.parse(localStorage.getItem("activite-versets")||"{}")[k]||{};
+  for(const [ss,vv] of Object.entries(a)){const s=+ss;if(!Array.isArray(vv)||!vv.length)continue;
+   const P=(self.PARTIESV&&PARTIESV[s]&&PARTIESV[s].length)?PARTIESV[s]:[[1,self.VC?VC[s-1]:vv.length]];
+   for(const [d,f] of P){if(!vv.some(x=>x>=d&&x<=f))continue;let ok=true;for(let x=d;x<=f;x++)if(!lecture.lu(s,x)){ok=false;break}if(ok)c++}}}catch{}
  const n=x=>x.toLocaleString("fr-FR"),ar=document.documentElement.dataset.langue==="ar";
  const t=ar?'<span class="j arx">اليوم</span>':'<span class="j">Aujourd’hui</span>';
- el.innerHTML=t+(v||m?`<i class="sep">·</i><span><b>${n(v)}</b> ${ar?"آية":"verset"+(v>1?"s":"")}</span><i class="sep">·</i><span><b>${n(m)}</b> ${ar?"كلمة مقروءة":"mot"+(m>1?"s":"")+" lu"+(m>1?"s":"")}</span>`:`<i class="sep">·</i><span>${ar?"لا قراءة بعد":"pas encore de lecture"}</span>`)+'<span class="fl" aria-hidden="true">›</span>';
- el.setAttribute("aria-label",ar?`نشاط اليوم: ${v} آية، ${m} كلمة`:`Activité du jour : ${v} verset${v>1?"s":""}, ${m} mot${m>1?"s":""} lu${m>1?"s":""}`);
+ el.innerHTML=t+(v||m?`<i class="sep">·</i><span><b>${n(v)}</b> ${ar?"آية":"verset"+(v>1?"s":"")}</span><i class="sep">·</i><span><b>${n(m)}</b> ${ar?"كلمة مقروءة":"mot"+(m>1?"s":"")+" lu"+(m>1?"s":"")}</span><i class="sep">·</i><span class="cj"><i class="hc gain" aria-hidden="true"></i> <b>${n(c)}</b> ${ar?"قلب":"cœur"+(c>1?"s":"")}</span>`:`<i class="sep">·</i><span>${ar?"لا قراءة بعد":"pas encore de lecture"}</span>`)+'<span class="fl" aria-hidden="true">›</span>';
+ el.setAttribute("aria-label",ar?`نشاط اليوم: ${v} آية، ${m} كلمة، ${c} قلب`:`Activité du jour : ${v} verset${v>1?"s":""}, ${m} mot${m>1?"s":""} lu${m>1?"s":""}, ${c} cœur${c>1?"s":""}`);
 }
 aujourdhui();addEventListener("pageshow",aujourdhui);
 
@@ -947,6 +954,6 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
  document.getElementById("parts").addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.part")&&d.open&&!Q.value)document.querySelectorAll("#parts details.part[open]").forEach(x=>{if(x!==d)x.open=false})},true);
 })();
 </script>
-<script>(()=>{const m=document.querySelector(".home-method");m.addEventListener("click",e=>{const b=e.target.closest("[data-method]");if(!b)return;e.preventDefault();if(b.dataset.method==="fil"){location.href="fil-or.html";return}location.hash="comprendre"});
+<script>(()=>{const m=document.querySelector(".home-method");if(m)m.addEventListener("click",e=>{const b=e.target.closest("[data-method]");if(!b)return;e.preventDefault();if(b.dataset.method==="fil"){location.href="fil-or.html";return}location.hash="comprendre"});
 // « Comprendre les sourates » : mêmes cellules que la liste ; toucher une sourate ouvre son étude.
 document.getElementById("parts").addEventListener("click",e=>{if(document.documentElement.dataset.ecran!=="comprendre")return;if(e.target.closest("[data-fs]"))return;const a=e.target.closest("a.s");if(!a)return;e.preventDefault();e.stopPropagation();ouvrirEtude(+a.closest("li[data-n]").dataset.n,0)},true)})();</script></body></html>
