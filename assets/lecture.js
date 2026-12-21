@@ -2337,6 +2337,8 @@
 // V36 (Lamine) : Comprendre (livre) et Enseignements (ampoule) dans la page de lecture, en haut de la carte du verset.
 (()=>{
  if(!/\/sourates\/\d{3}-/.test(location.pathname))return;
+ // Tesbih (Lamine, 2026-12-21) : la carte est une formule, pas une sourate ; ni livre ni ampoule en haut.
+ if(parent!==self&&new URLSearchParams(location.search).get("tesbih")==="1")return;
  const n=+location.pathname.match(/\/sourates\/(\d{3})-/)[1];
  const src=(document.querySelector('script[src*="lecture.js"]')||{}).src||"";
  const base=src.replace(/lecture\.js.*$/,"");
