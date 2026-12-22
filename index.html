@@ -305,7 +305,7 @@ html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
 #parts .fs .study-menu button{justify-content:center;gap:7px;min-height:44px;padding:6px 8px;font:500 14px/1.2 Literata,serif;color:var(--mut);border-radius:11px}
 #parts .fs .study-menu button::after{display:none}
 #parts .fs .study-menu svg{width:18px;height:18px}
-</style><link rel="stylesheet" href="assets/tri-sourates.css?v=1"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
+</style><link rel="stylesheet" href="assets/tri-sourates.css?v=53"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
 <main>
 <a href="./" class="retour-univers" id="retour-coran">Lire</a>
 <header class="entete-accueil">
@@ -472,15 +472,14 @@ html[data-langue=ar] #aujourdhui .fl{transform:rotate(180deg)}
 <div id="surahSearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="surahQuery" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nom ou numéro de sourate" aria-label="Rechercher une sourate"><button id="surahClear" type="button" aria-label="Effacer la recherche" hidden>×</button></div>
 <dialog id="triChoix" aria-labelledby="triTitre">
 <button id="triFermer" type="button" aria-label="Fermer">×</button>
-<h2 id="triTitre">Trier les sourates</h2>
-<button data-tri="coran">Ordre du Coran</button>
-<button data-tri="messager"><span class="fa-tri-opt"><b>Messager · ordre chronologique</b><small>Début de révélation des sourates (ordre traditionnel indicatif).</small></span></button>
-<button data-tri="v-asc">Versets · ordre croissant</button>
-<button data-tri="v-desc">Versets · ordre décroissant</button>
-<button data-tri="m-asc">Mots · ordre croissant</button>
-<button data-tri="m-desc">Mots · ordre décroissant</button>
-<button data-tri="alpha">Ordre alphabétique</button>
-<button data-tri="roles"><span class="fa-tri-opt"><b>Par rôle · Pilier, Développement, Charnière</b><small class="tri-roles-leg"></small></span></button>
+<h2 id="triTitre"><span class="frx">Trier les sourates</span> <span class="arx" lang="ar">ترتيب السور</span></h2>
+<button type="button" data-tri="coran"><span class="fa-tri-opt"><b>Ordre du Coran</b></span></button>
+<div class="tri-paire" role="group" aria-label="Versets"><button type="button" data-tri-groupe="v" aria-pressed="false"><span class="fa-tri-opt"><b>Versets</b><small></small></span></button><span class="tri-sens"><button type="button" data-tri="v-asc" data-libelle="Versets · ordre croissant" aria-label="Versets · ordre croissant" title="Ordre croissant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><button type="button" data-tri="v-desc" data-libelle="Versets · ordre décroissant" aria-label="Versets · ordre décroissant" title="Ordre décroissant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button></span></div>
+<div class="tri-paire" role="group" aria-label="Mots"><button type="button" data-tri-groupe="m" aria-pressed="false"><span class="fa-tri-opt"><b>Mots</b><small></small></span></button><span class="tri-sens"><button type="button" data-tri="m-asc" data-libelle="Mots · ordre croissant" aria-label="Mots · ordre croissant" title="Ordre croissant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><button type="button" data-tri="m-desc" data-libelle="Mots · ordre décroissant" aria-label="Mots · ordre décroissant" title="Ordre décroissant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button></span></div>
+<button type="button" data-tri="alpha"><span class="fa-tri-opt"><b>Ordre alphabétique</b></span></button>
+<hr>
+<button type="button" data-tri="messager"><span class="fa-tri-opt"><b>Messager · ordre chronologique</b><small>Début de révélation des sourates (ordre traditionnel indicatif).</small></span></button>
+<button type="button" data-tri="roles"><span class="fa-tri-opt"><b>Par rôle</b><small>Pilier, Développement ou Charnière : selon la fonction thématique de chaque sourate.</small></span></button>
 </dialog>
 <p id="surahSearchMeta" aria-live="polite">114 sourates</p><p id="surahEmpty" role="status">Aucune sourate trouvée. Essayez un autre nom ou numéro.</p><div id="parts"></div>
 <section id="atlas-fil" hidden><p class="fil-notice mut"><span class="frx" lang="fr">Parcours éditoriaux de compréhension, non un ordre canonique ni un tafsir. La consultation ne valide pas la lecture personnelle.</span><span class="arx" lang="ar" dir="rtl">مسارات تعليمية للفهم، وليست ترتيبًا توقيفيًا أو تفسيرًا. الاطلاع لا يُحتسب في سجل القراءة الشخصي.</span></p><div id="atlas-fil-view"></div></section>
@@ -567,16 +566,17 @@ const categories=()=>
  const dialogue=document.getElementById("triChoix");
  const options=[...dialogue.querySelectorAll("[data-tri]")];
  const arTri=document.documentElement.dataset.langue==="ar";
- const labelTri=b=>b.querySelector("b")?.textContent||b.textContent;
+ const labelTri=b=>b.dataset.libelle||b.querySelector("b").textContent;
  if(arTri){
    dialogue.dir="rtl";
    dialogue.querySelector("#triTitre").textContent="ترتيب السور";
    dialogue.querySelector("#triFermer").setAttribute("aria-label","إغلاق");
-   const libelles={coran:"ترتيب المصحف",messager:"الرسول · ترتيب النزول","v-asc":"عدد الآيات · تصاعدي","v-desc":"عدد الآيات · تنازلي","m-asc":"عدد الكلمات · تصاعدي","m-desc":"عدد الكلمات · تنازلي",roles:"حسب الدور · محورية، تفصيلية، رابطة",alpha:"الترتيب الأبجدي"};
-   options.forEach(b=>{(b.querySelector("b")||b).textContent=libelles[b.dataset.tri]});
+   const libelles={coran:"ترتيب المصحف",messager:"الرسول · ترتيب النزول","v-asc":"عدد الآيات · تصاعدي","v-desc":"عدد الآيات · تنازلي","m-asc":"عدد الكلمات · تصاعدي","m-desc":"عدد الكلمات · تنازلي",roles:"حسب الدور",alpha:"الترتيب الأبجدي"};
+   options.forEach(b=>{const l=libelles[b.dataset.tri],t=b.querySelector("b");if(t)t.textContent=l;else{b.dataset.libelle=l;b.title=l;b.setAttribute("aria-label",l)}});
+   dialogue.querySelectorAll("[data-tri-groupe]").forEach(b=>{const l=b.dataset.triGroupe==="v"?"عدد الآيات":"عدد الكلمات";b.querySelector("b").textContent=l;b.parentElement.setAttribute("aria-label",l)});
+   dialogue.querySelector('[data-tri="roles"] small').textContent="محورية أو تفصيلية أو رابطة: بحسب وظيفة كل سورة.";
    dialogue.querySelector('[data-tri="messager"] small').textContent="ترتيب تقليدي تقريبي بحسب بداية نزول كل سورة.";
  }
- dialogue.querySelector(".tri-roles-leg").innerHTML=legendeRoles().replace(/^<p/,"<span").replace(/p>$/,"span>");
  let tri="coran";
  try{const valeur=localStorage.getItem("tri-sourates");if(options.some(b=>b.dataset.tri===valeur))tri=valeur}catch{}
  const parMots=()=>tri.startsWith("m-");
@@ -584,12 +584,16 @@ const categories=()=>
    if(vue==="sourates")nums.sort(tri==="roles"?(a,b)=>rangRoleSourate(a)-rangRoleSourate(b)||a-b:lecture.classement(tri,DISPO));
    return (vue==="sourates"&&tri==="roles"?legendeRoles():"")+"<ul>"+nums.map(n=>tile(n,vue==="sourates"&&parMots())).join("")+"</ul>";
  };
- const ouvrirTri=()=>{dialogue.showModal();options.find(b=>b.dataset.tri===tri).focus()};
+ const groupes=[...dialogue.querySelectorAll("[data-tri-groupe]")];
+ dialogue.tabIndex=-1;
+ // Au clavier, on arrive sur le tri actif ; au toucher, sur le panneau (sinon iPhone encadre l’option active).
+ const ouvrirTri=e=>{dialogue.showModal();(e?.detail===0?options.find(b=>b.dataset.tri===tri):dialogue).focus()};
  document.getElementById("triFermer").onclick=()=>dialogue.close();
  dialogue.addEventListener("click",e=>{
-   const b=e.target.closest("[data-tri]");
+   const b=e.target.closest("[data-tri],[data-tri-groupe]");
    if(b){
-     tri=b.dataset.tri;
+     const g=b.dataset.triGroupe; // nom « Versets » ou « Mots » : croissant, puis l’autre sens si déjà actif
+     tri=g?g+(tri===g+"-asc"?"-desc":"-asc"):b.dataset.tri;
      try{localStorage.setItem("tri-sourates",tri)}catch{}
      dialogue.close();run();accueil();
    }else if(e.target===dialogue){
@@ -629,6 +633,7 @@ const categories=()=>
    clear.hidden=!input.value;
    if(favB){favB.hidden=vue!=="sourates";favB.setAttribute("aria-pressed",String(favOn&&vue==="sourates"));favB.classList.toggle("actif",favOn&&vue==="sourates")}
    options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tri===tri)));
+   groupes.forEach(b=>{const on=tri.startsWith(b.dataset.triGroupe+"-");b.setAttribute("aria-pressed",String(on));b.querySelector("small").textContent=on?labelTri(options.find(o=>o.dataset.tri===tri)).split(" · ")[1]:""});
    boutons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vue===vue)));
    meta.textContent="";
    empty.classList.remove("on");

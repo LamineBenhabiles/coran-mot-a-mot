@@ -17,3 +17,24 @@
 :is(#triChoix,#faTriChoix) .fa-tri-opt b{font-weight:600;line-height:1.35}
 :is(#triChoix,#faTriChoix) .fa-tri-opt small{color:var(--mut);font-size:12px;font-weight:400;line-height:1.45;overflow-wrap:anywhere}
 :is(#triChoix,#faTriChoix) button[aria-pressed=true]::after{flex:none}
+
+/* V53 — Panneau plus calme : fond teinté et coche pour l’option active, un seul séparateur entre familles de tris, bas dégagé. */
+:is(#triChoix,#faTriChoix){padding-bottom:calc(36px + env(safe-area-inset-bottom));outline:none!important}
+:is(#triChoix,#faTriChoix) h2{margin:10px 0 12px;line-height:1.5}
+:is(#triChoix,#faTriChoix) button[data-tri],#triChoix button[data-tri-groupe]{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;margin:2px -10px;padding:8px 12px;width:calc(100% + 20px);border:0;border-radius:12px;text-align:start;font-size:15px}
+:is(#triChoix,#faTriChoix) button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 10%,transparent);font-weight:400}
+:is(#triChoix,#faTriChoix) .fa-tri-opt b{font-weight:500}
+:is(#triChoix,#faTriChoix) button[aria-pressed=true] .fa-tri-opt b{font-weight:600}
+:is(#triChoix,#faTriChoix) .fa-tri-opt small{font-size:13px}
+:is(#triChoix,#faTriChoix) .fa-tri-opt small:empty{display:none}
+#triChoix hr{height:1px;margin:8px 0;border:0;background:var(--line)}
+#triChoix .tri-paire{display:flex;align-items:center;margin:2px -10px;border-radius:12px}
+#triChoix .tri-paire:has([aria-pressed=true]){background:color-mix(in srgb,var(--red) 10%,transparent)}
+#triChoix .tri-paire button[data-tri-groupe]{flex:1;width:auto;min-width:0;margin:0;background:none}
+#triChoix .tri-sens{flex:none;display:flex;gap:4px;padding-inline-end:6px}
+#triChoix .tri-sens button[data-tri]{width:44px;min-height:44px;margin:0;padding:0;justify-content:center;border-radius:12px;color:var(--mut)}
+#triChoix .tri-sens button[aria-pressed=true]{background:var(--red);color:var(--card)}
+#triChoix .tri-sens button::after{display:none}
+#triChoix .tri-sens svg{width:20px;height:20px}
+#triChoix h2 .arx{white-space:nowrap}
+:is(#triFermer,#faTriFermer){margin-top:-6px}

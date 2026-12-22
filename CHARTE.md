@@ -608,3 +608,9 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - « Reprendre » est l’action principale : fond teinté, « sourate · 17 / 286 » et fine barre (position dans la sourate). La barre des cellules compte, elle, les versets lus.
 - Une seule commande de tri : le nom du tri avec ⌄, toujours visible sous le titre (« Ordre du Coran » par défaut). L’icône de tri est retirée ; restent l’étoile et la loupe.
 - Barre du bas presque opaque, et plus d’espace sous la liste.
+
+## Panneau « Trier les sourates » (V53)
+
+- Six entrées en deux familles séparées par un seul filet : ordre du Coran, Versets, Mots, ordre alphabétique ; puis Messager et Par rôle, chacun avec sa phrase d’aide. Titre en français et en arabe.
+- Versets et Mots tiennent sur une ligne avec ↑ (croissant) et ↓ (décroissant). Toucher le nom choisit l’ordre croissant, puis l’autre sens s’il est déjà actif. Clés de tri inchangées (`tri-sourates`).
+- Option active : fond légèrement teinté et coche, sans bordure. Le focus ne va sur l’option qu’à l’ouverture au clavier. Même style pour la feuille d’Al-Fâtiha (`#faTriChoix`).
