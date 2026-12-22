@@ -200,7 +200,7 @@ function badges(liste){
   const libelle=document.documentElement.dataset.langue==="ar"
    ? "عدد القراءات الكاملة: "+total
    : total+(total>1?" lectures complètes":" lecture complète")+" au total";
-  badge.textContent="× "+total;
+  badge.textContent=texteFois(total);
   badge.title=libelle;
   badge.setAttribute("aria-label",libelle);
  });

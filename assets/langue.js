@@ -93,6 +93,7 @@
     [/^(\d+) versets? marqués? « suite du passage ».*$/, function (m) { return m[1] + " آية معلَّمة «تتمة المقطع» لا تحتوي على أيّ من هذه الكلمات: أُلحقت بالآية السابقة من السورة نفسها (أو بالتالية إن كانت في أول السورة)، لتكون كل آية من القرآن في موضوع واحد على الأقل."; }],
     [/^(\d+) mots? connus?.*$/, function (m) { return m[1] + " كلمة معروفة"; }],
     [/^Tu as terminé la sourate .*$/, function () { var a = nomAr(numPage()); return "أتممت قراءة سورة " + a + "."; }],
+    [/^(\d+) sourates? favorites?$/, function (m) { var n = +m[1], r = n % 100; return n === 1 ? "سورة مفضلة واحدة" : n === 2 ? "سورتان مفضلتان" : n + (r >= 3 && r <= 10 ? " سور مفضلة" : " سورة مفضلة"); }],
     [/^(\d+) versets?$/, function (m) { return m[1] + " آية"; }],
     [/^(\d+) mots$/, function (m) { return m[1] + " كلمة"; }],
     [/^([\d.]+) % du Coran$/, function (m) { return m[1] + " ٪ من القرآن"; }],

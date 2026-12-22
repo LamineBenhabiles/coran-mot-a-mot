@@ -586,3 +586,10 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 - Carte à hauteur réduite : titre et icône Activité conservés, chiffres du jour compacts, sept repères hebdomadaires regroupés sur une ligne (deux rangées de repères sur les très petits écrans), phrase courte maintenue. Espacement réduit avant la liste des sourates.
 - Motif décoratif en filigrane : étoile à huit branches centrale dorée, entourée de huit étoiles plus petites, adapté aux couleurs du thème. Motif non interactif, masqué aux lecteurs d’écran et derrière le contenu ; aucune signification religieuse ou affirmation structurelle n’est attribuée au décor. Les données et la navigation restent inchangées.
+
+## Accueil : clarté des titres et des cellules (V50)
+
+- Filtre étoile actif : le titre de la liste devient « Sourates favorites — السور المفضلة » ; le nombre reste dans le sous-titre. Une recherche porte sur les 114 sourates et reprend donc « Toutes les sourates ».
+- Le titre français et le titre arabe de la liste tiennent sur la même ligne sur téléphone (repli seulement sur les écrans très étroits).
+- « Mon cheminement » : le motif est cantonné au coin supérieur (côté flèche) et s’efface en dégradé ; aucun trait derrière les chiffres ni les sept repères. Le jour actuel est en gras et doré.
+- Cellule de sourate, partout : « 7 versets » à gauche, nombre en arabe sous le nom arabe avec l’accord juste (٧ آيات, ٥٣ آية : pluriel de 3 à 10, selon les deux derniers chiffres). « × N » devient « lue N× » (accordé avec « sourate »), aussi dans Favoris. Étoile dessinée plus petite (18 px), zone de toucher inchangée (40 px).
