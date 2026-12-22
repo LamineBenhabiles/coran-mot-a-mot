@@ -199,10 +199,12 @@ Les valeurs communes sont définies dans `assets/design-system.css`. Ne pas red�
 ### Atlas coranique
 
 - Destination : Découvrir → Atlas coranique (atlas.html, assets/arbre-basmala.js, arbre/basmala.json). Depuis la version 54 (Lamine, 22 décembre 2026), la page explore la basmala : de Al-Fâtiha 1, le lecteur choisit un verset, puis un autre, jusqu’à une feuille. Les anciens réseau, recherche et recentrage ont été retirés.
-- Corpus : les 635 versets des 14 sourates rattachées au premier verset d’Al-Fâtiha (96, 74, 73, 97, 53, 42, 15, 41, 98, 25, 87, 27, 72, 80). Un verset n’a qu’une seule place. Un nœud ouvert propose au moins cinq versets, sinon c’est une feuille.
-- Place d’un verset : B va sous A si, lus à voix haute l’un après l’autre, B éclaire A sans explication (il définit son mot-clé, en montre l’effet ou le contraste, ou l’incarne dans un récit). Un récit s’ouvre par le verset qui en dit la finalité. Aucun lien généré automatiquement ; ni tafsir ni note éditoriale sur le sens.
-- Rangée fermée : nom de la sourate et numéro du verset. Un toucher montre le verset, un second le referme ; plusieurs peuvent rester ouverts. Dans le verset ouvert : « Continuer » mène à ses propres versets ; une feuille pose la question « Qu’est-ce que ce verset veut changer en moi ? ».
-- Fil d’Ariane depuis la basmala, adresse `#v27-30` par passage, retour du navigateur sur la rangée d’origine dépliée. L’étoile est le favori du site (clé `favoris`) ; « Copier ma liste » et « Reprendre une liste copiée » échangent des références, une par ligne.
+- Corpus : les 635 versets des 14 sourates rattachées au premier verset d’Al-Fâtiha (96, 74, 73, 97, 53, 42, 15, 41, 98, 25, 87, 27, 72, 80). Un verset n’a qu’une seule place dans l’arbre.
+- Quatre versets au plus à chaque pas, deux au moins (version 55). Un verset qui a peu de versets à lui propose aussi des passerelles : des versets d’autres branches qui lui font écho, signalés « passerelle · جسر », jamais un verset du chemin en cours. Un chemin s’arrête quand le lecteur le décide.
+- Place d’un verset et passerelles : B vient après A si, lus à voix haute l’un après l’autre, B éclaire A sans explication (il définit son mot-clé, en montre l’effet ou le contraste, l’incarne ou le poursuit). Un récit s’ouvre par le verset qui en dit la finalité. Aucun lien généré automatiquement ; ni tafsir ni note éditoriale sur le sens.
+- Interface : l’accordéon et les cellules de la page Al-Fâtiha. Cellule fermée : sourate, numéro du verset, étoile. Un toucher ouvre le verset sur place et propose les suivants dessous ; un second le referme avec ceux ouverts après lui. Le chemin lu reste affiché depuis la basmala. Pas de bouton vers la sourate : on lit sur place.
+- « M’arrêter ici » pose la question « Qu’est-ce que ces versets veulent changer en moi ? ».
+- Adresse `#v27-30` par passage (replaceState), chemin repris au retour (`atlas-chemin`, sessionStorage). L’étoile est le favori du site (clé `favoris`) ; la liste étoilée se copie et se reprend, une référence par ligne.
 - Anciennes adresses : `?fil=` mène à fil-or.html, `?embed=1` à versets-lies.html.
 
 ### Versets liés (tiroir du lecteur)
