@@ -7,35 +7,59 @@
 <script src="assets/juz.js"></script><script src="assets/couleurs.js"></script><link rel="stylesheet" href="assets/design-system.css?v=cartes1" data-design-system><script src="assets/lecture.js?v=fil-sourate1"></script><script src="assets/langue.js"></script>
 <link rel="stylesheet" href="assets/univers.css"><link rel="stylesheet" href="assets/fil-or-global.css?v=31"><link rel="stylesheet" href="assets/carte-sourate.css?v=v52">
 <style>
-/* Accordéon d’Al-Fâtiha (mêmes styles, même id de page) ; ici, chaque verset ouvert reçoit ses versets dessous. */
+/* Un seul verset à la fois, avec les cellules et les couleurs de la page Al-Fâtiha (même id de page). */
 .arbre [hidden]{display:none!important}
-.arbre .ab-suite{margin:10px 0 0}
-.arbre .cellules{gap:8px}
-.arbre .s{cursor:pointer}
-.arbre .s .t>small{justify-content:space-between;gap:10px;color:var(--mut);font-size:13px}
-.arbre .s .t>small .arx{margin:0;font-size:17px;line-height:1.3;color:var(--mut)}
-.arbre .s .chev{transition:transform .2s}
-.arbre .s[aria-expanded=true]{border-radius:12px 12px 0 0}
-.arbre .s[aria-expanded=true] .chev{transform:rotate(90deg)}
-.arbre .ab-verset{padding:10px 14px 14px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--card)}
+html[data-atlas-pas] .arbre>a.retour-univers{visibility:hidden}
+html:root[data-atlas-pas][data-ui-shell=page] body>main.arbre>h1.ui-title{padding-inline-start:0!important}
+.arbre button{font:inherit;color:inherit;cursor:pointer}
+.arbre .ab-chemin{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.arbre .ab-chemin>button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--red);font-size:14px;font-weight:600}
+.arbre .ab-chemin ol{display:flex;flex:1;min-width:0;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.arbre .ab-chemin ol::-webkit-scrollbar{display:none}
+.arbre .ab-chemin li{display:flex;align-items:center;flex:none;color:var(--mut)}
+.arbre .ab-chemin li+li::before{content:"›"}
+html[data-langue=ar] .arbre .ab-chemin li+li::before{content:"‹"}
+.arbre .ab-chemin li button{min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.arbre .ab-chemin [aria-current]{color:var(--ink);font-weight:700}
+.arbre .ab-ici{padding:14px 16px 16px;border:1px solid color-mix(in srgb,var(--or) 75%,transparent);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--or) 14%,var(--card)),var(--card))}
+.arbre .ab-tete{display:flex;align-items:center;gap:4px 10px;min-height:44px;margin:0 0 4px}
+.arbre .ab-tete .ab-nom{flex:1;min-width:0;font-weight:600;font-size:16px}
+.arbre .ab-tete .arx{font-size:21px;margin:0 6px 0 0}
+.arbre .ab-tete .ab-v{color:var(--mut);font-size:14px;font-weight:400;white-space:nowrap}
 .arbre .ab-ar{margin:0;font:400 calc(26px*var(--tx,1))/1.95 Amiri,serif;direction:rtl;text-align:right;color:var(--ink);overflow-wrap:anywhere}
 .arbre .ab-ar .ab-n{font-size:.75em;color:var(--mut);white-space:nowrap}
 .arbre .ab-fr{margin:8px 0 0;font-size:16px;line-height:1.6;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.arbre h2.ab-titre{margin:22px 0 10px;font:600 18px/1.4 Literata,Georgia,serif;text-align:start}
+.arbre h2.ab-titre .arx{font-size:22px}
+.arbre .cellules{grid-template-columns:minmax(0,1fr);gap:8px}
+.arbre .s{cursor:pointer}
+.arbre .s .t>small{color:var(--mut);font-size:13px;gap:8px}
+.arbre .s .t>small .arx{margin:0;font-size:17px;line-height:1.3;color:var(--mut)}
+.arbre .s .ab-debut{display:block;margin-top:3px;color:var(--ink);font-size:14.5px;line-height:1.45;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arbre .s .chev{transition:transform .2s}
+.arbre .s[aria-expanded=true]{border-radius:12px 12px 0 0}
+.arbre .s[aria-expanded=true] .chev{transform:rotate(90deg)}
+.arbre .s[aria-expanded=true] .ab-debut{display:none}
+.arbre .ab-verset{padding:10px 14px 14px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--card)}
+.arbre .ab-actions{display:flex;gap:8px;margin:14px 0 0}
+.arbre .ab-aller{flex:1;min-height:48px;padding:6px 14px;border:1px solid var(--red);border-radius:12px;background:var(--red);color:var(--card);font-weight:600;font-size:15px}
+.arbre .ab-aller .arx{display:block;margin:0;color:inherit;font-size:19px}
+.arbre .ab-etoile{display:grid;place-items:center;flex:none;width:48px;min-height:44px;padding:0;border:0;background:none;color:var(--ui-favorite)}
+.arbre .ab-etoile .ui-favorite-icon{width:23px;height:23px}
 .arbre .ab-fin{margin:14px 0 0;text-align:center}
-.arbre .ab-fin button,.arbre .ab-listes button{min-height:44px;padding:6px 16px;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;cursor:pointer}
+.arbre .ab-fin button,.arbre .ab-listes button{min-height:44px;padding:6px 16px;border:0;background:none;color:var(--mut);font-size:14px}
 .arbre .ab-listes button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:8px 8px 0 0}
-.arbre .ab-question{margin:0;padding:18px 8px 6px;font-size:18px;line-height:1.5;text-align:center}
+.arbre .ab-question{margin:0;padding:24px 8px 6px;font-size:18px;line-height:1.5;text-align:center;outline:0}
 .arbre .ab-question .arx{display:block;margin:4px 0 0;font-size:23px}
 .arbre .ab-listes{margin-top:26px}
 .arbre summary{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mut);font-size:14px;cursor:pointer}
 .arbre textarea{box-sizing:border-box;width:100%;min-height:110px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px/1.5 Literata,Georgia,serif}
 .arbre .ab-bilan{margin:8px 0 0;color:var(--mut);font-size:14px}
-</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
+</style></head><body>
 <main class="univers arbre" id="fatiha-page">
 <a class="retour-univers" href="explorer.html">‹ Découvrir</a>
 <h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Atlas coranique</b><span class="ui-title-ar arx" lang="ar" dir="rtl">أطلس القرآن</span></h1>
-<p class="fo-intro"><span class="frx">Touchez un verset pour l’ouvrir et découvrir ceux qui l’éclairent.</span><span class="arn" lang="ar" dir="rtl">المس آية لفتحها واكتشاف الآيات التي تنيرها.</span></p>
-<div id="atlas-fil"><div id="atlas-fil-view"></div></div>
+<div id="ab-vue"></div>
 <details id="ab-listes" class="ab-listes" hidden></details>
 </main>
 <script src="sourates.js"></script><script src="assets/arbre-basmala.js"></script></body></html>
