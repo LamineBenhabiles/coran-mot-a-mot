@@ -574,3 +574,10 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Auto : « ▶| » à l'arrêt, pause et « Auto » en marche, pour ne pas le confondre avec l'écoute. Le défilement est suspendu tant que « Verset » ou « Sourate » est ouvert.
 - Partager, Favori, Versets liés et Explication sont dans « Verset » en haut, avec leur nom. Une étoile sur « Verset » signale un favori, un point doré des versets liés ou une explication. Double toucher sur la carte = favori (inchangé).
 - Répéter l'audio (V46, Lamine) : dans « Verset », − / nombre / + (1 à 99) et ∞, réglage gardé sur l'appareil (`audio-repeter`). Le nombre d'écoutes restantes est une pastille sur « Écouter ». Le défilement Auto attend la dernière écoute ; changer de verset arrête l'audio.
+
+
+## Accueil : Mon cheminement (V48)
+
+- Remplace la carte « Reprendre ma lecture » et la ligne « Aujourd’hui » par une seule surface « Mon cheminement — رحلتي », lien vers Activité, avec exactement l’icône de courbe de la ligne précédente. Les trois chiffres du jour conservent leur définition et leurs clés existantes : versets distincts, mots lus et parties terminées contenant un verset lu aujourd’hui.
+- Sept repères passifs pour les sept dates locales jusqu’à aujourd’hui inclus ; une coche signale une lecture enregistrée (versets ou mots lus). Aucun objectif, classement, série obligatoire ni récompense. Une courte phrase d’encouragement non coranique accompagne l’état réel.
+- La liste des sourates vient directement sous cette surface ; une sourate reprend toujours au verset mémorisé via le mécanisme commun, sans modifier les clés, compteurs, favoris ou routes. L’écran #sourates conserve son catalogue seul. Le doré est réservé au repère d’activité et à la progression.
