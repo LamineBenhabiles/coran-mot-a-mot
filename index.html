@@ -4,9 +4,9 @@
 <title>Le Coran mot à mot</title>
 <meta name="description" content="Lire le Coran verset par verset et toucher chaque mot pour le comprendre.">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/carte-sourate.css?v=v39-1">
+<link rel="stylesheet" href="assets/carte-sourate.css?v=v50">
 <link rel="stylesheet" href="assets/fil-or-global.css?v=9">
-<script src="assets/carte-sourate.js?v=v39-1"></script>
+<script src="assets/carte-sourate.js?v=v50"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
 <link rel="stylesheet" href="assets/design-system.css?v=cartes1" data-design-system><script src="assets/lecture.js?v=fil-sourate1"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script><script src="assets/transitions.js?v=fil-or2"></script><script src="assets/fiches-etude.js?v=fil-or2"></script><script src="assets/etude.js?v=36"></script>
@@ -382,7 +382,7 @@ html:not(.sans-couleurs) #parts .part[data-pt]{border-inline-start-width:3px}
  const titre=ecran=>{const h=document.querySelector(".entete-accueil h1");if(!h)return;const fr=h.querySelector(".ui-title-fr"),ar=h.querySelector(".ui-title-ar");if(!fr||!ar)return;
   if(!origine)origine=[fr.textContent,ar.textContent];const t=titres[ecran]||origine;fr.textContent=t[0];ar.textContent=t[1];
   document.title=(titres[ecran]?t[0]+" · ":"")+"Le Coran mot à mot";
-  const h2=document.querySelector(".hliste h2");if(h2){if(!h2.dataset.origine)h2.dataset.origine=h2.innerHTML;h2.innerHTML=titres[ecran]?'<span class="frx">114 sourates</span> <span class="arx">١١٤ سورة</span>':h2.dataset.origine}};
+  const h2=document.querySelector(".hliste h2");if(h2){if(!h2.dataset.origine)h2.dataset.origine=h2.innerHTML;h2.innerHTML=titres[ecran]?'<span class="frx">114 sourates</span> <span class="arx">١١٤ سورة</span>':h2.dataset.origine;self.titreFavoris?.()}};
  const maj=()=>{const q=new URLSearchParams(location.search),comprendre=location.hash==="#comprendre",on=comprendre||location.hash==="#sourates"||q.has("sourate");
   const etait=r.dataset.accueil;r.dataset.accueil=on?"sourates":"accueil";r.dataset.ecran=comprendre?"comprendre":on?"sourates":"accueil";titre(r.dataset.ecran);
   if((etait==="accueil"||etait!==r.dataset.accueil)&&on&&avant===null)scrollTo({top:0,behavior:"instant"});avant=null};
@@ -405,7 +405,10 @@ html[data-ecran=comprendre] body #parts .fs{display:none!important}
 /* V28 : étoile-filtre des favoris (même bouton rond que le tri et la loupe) ; icône d’activité devant « Aujourd’hui ». */
 .hliste .act #favFiltre svg{width:21px;height:21px}
 .hliste .act{gap:0!important}
-@media(max-width:430px){html body .hliste h2{font-size:17px!important}html body .hliste h2 .arx{display:block;font-size:20px!important;line-height:1.3;margin-top:2px}}
+/* V50 : titre français et arabe sur la même ligne ; retour à la ligne seulement si l’écran est trop étroit. */
+.hliste .act #triOuvrir{border-color:transparent}
+.hliste h2{gap:0 7px}.hliste h2 .arx{margin-inline-start:0;white-space:nowrap}.hliste h2 .frx{white-space:nowrap}
+@media(max-width:430px){html body .hliste{gap:4px}html body .hliste h2{font-size:clamp(15px,4vw,17px)!important}html body .hliste h2 .arx{font-size:clamp(16px,4.2vw,18px)!important;line-height:1.3}html body .hliste .act{margin-inline-end:-8px}}
 .hliste .act #favFiltre[aria-pressed=true]{color:#8a5f1a;border-color:color-mix(in srgb,#c9a14a 60%,transparent)}
 .hliste .act #favFiltre[aria-pressed=true] svg{fill:url(#gor);stroke:#8a5f1a}
 .hliste .act #favFiltre[hidden]{display:none}
@@ -416,7 +419,7 @@ html[data-ecran=comprendre] body #parts .fs{display:none!important}
 .bloc-reprise{margin-bottom:12px}
 #aujourdhui{position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;min-width:0;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--ui-radius);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--ui-reflet),var(--ui-ombre-carte)}
 #aujourdhui:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-#aujourdhui .chemin-motif{position:absolute;z-index:0;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:clamp(112px,43%,180px);height:auto;max-height:calc(100% - 8px);pointer-events:none;color:var(--red);opacity:.22}
+#aujourdhui .chemin-motif{position:absolute;z-index:0;inset-inline-end:-34px;top:-62px;width:180px;height:180px;pointer-events:none;color:var(--red);opacity:.2;-webkit-mask-image:radial-gradient(circle at 60% 40%,#000 25%,transparent 62%);mask-image:radial-gradient(circle at 60% 40%,#000 25%,transparent 62%)}
 #aujourdhui .chemin-motif .centre{stroke:var(--or,var(--red))}
 #aujourdhui > :not(.chemin-motif){position:relative;z-index:1}
 #aujourdhui .chemin-titre{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 15px/1.25 var(--ui-font)}
@@ -435,8 +438,10 @@ html[data-langue=ar] #aujourdhui .fl{transform:rotate(180deg)}
 #aujourdhui .chemin-date{display:flex;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:13px;line-height:1.2}
 #aujourdhui .chemin-point{display:grid;flex:none;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);font:600 13px/1 var(--ui-font);color:var(--ink)}
 #aujourdhui .chemin-date.actif .chemin-point{background:color-mix(in srgb,var(--or,var(--red)) 20%,var(--card));border-color:var(--or,var(--red))}
-#aujourdhui .chemin-date.courant .chemin-point{outline:1px solid var(--mut);outline-offset:1px}
+#aujourdhui .chemin-date.courant{color:color-mix(in srgb,var(--or,var(--red)) 78%,var(--ink));font-weight:700}
+#aujourdhui .chemin-date.courant .chemin-point{border-color:var(--or,var(--red));outline:1.5px solid var(--or,var(--red));outline-offset:1px}
 #aujourdhui .chemin-phrase{display:block;margin:4px 0 0;text-align:center;font-size:13px;line-height:1.25;font-style:italic;color:var(--mut)}
+@media(max-width:370px){#aujourdhui .chemin-motif{inset-inline-end:-72px}}
 @media(max-width:350px){#aujourdhui .chemin-date{flex-direction:column;gap:1px}#aujourdhui{padding-inline:9px}}
 </style>
 <div class="bloc-reprise"><a id="aujourdhui" href="activite.html"></a></div>
@@ -583,6 +588,11 @@ const categories=()=>
  const favB=document.getElementById("favFiltre");
  let favOn=false;try{favOn=localStorage.getItem("filtre-favoris")==="1"}catch{}
  if(favB)favB.onclick=()=>{favOn=!favOn;try{localStorage.setItem("filtre-favoris",favOn?"1":"0")}catch{}run()};
+ // V50 : avec le filtre étoile, le titre dit ce qui est affiché (la recherche, elle, porte sur les 114 sourates).
+ self.titreFavoris=()=>{
+   if(!favOn||vue!=="sourates"||input.value.trim())return;
+   const h=document.querySelector(".hliste h2");h.querySelector(".frx").textContent="Sourates favorites";h.querySelector(".arx").textContent="السور المفضلة";
+ };
  function run(){
    const q=norm(input.value.trim().replace(/[٠-٩۰-۹]/g,x=>String(x.charCodeAt(0)%16)));
    clear.hidden=!input.value;
@@ -595,7 +605,7 @@ const categories=()=>
    empty.classList.remove("on");
    const fil=vue==="fil";
    document.getElementById("vues").hidden=fil;root.hidden=fil;document.getElementById("surahSearch").hidden=fil;document.querySelector(".hliste .act").hidden=fil;
-   const titre=document.querySelector(".hliste h2");titre.querySelector(".frx").textContent=fil?"Fil d’or global":"Toutes les sourates";titre.querySelector(".arx").textContent=fil?"الخيط الناظم للقرآن":"كل السور";
+   const titre=document.querySelector(".hliste h2");titre.querySelector(".frx").textContent=fil?"Fil d’or global":"Toutes les sourates";titre.querySelector(".arx").textContent=fil?"الخيط الناظم للقرآن":"كل السور";self.titreFavoris();
    if(fil){self.FilOrGlobalUI.ouvrir();return}
    self.FilOrGlobalUI.fermer();
    if(q){

@@ -68,22 +68,25 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
   // V34 (Lamine) : sur l’accueil, plus de fiche ; Comprendre (livre) et Enseignements (ampoule) directement dans la cellule.
   const ICO_ETUDE=["M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"];
   const etudesCellule=ar=>{const l=ar?["افهم","الدروس المستفادة"]:["Comprendre","Enseignements"];return `<span class="etudes">${ICO_ETUDE.map((d,i)=>`<span class="etu" data-study="${i}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${l[i]}" title="${l[i]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></span>`).join("")}</span>`};
+  // V50 : nombres lisibles dans les deux langues ; accord arabe (3 à 10 : pluriel, sinon singulier).
+  const compteAr=(n,parMots)=>{const r=n%100,pl=r>=3&&r<=10;return `${n.toLocaleString("ar-EG",{useGrouping:false})} ${parMots?(pl?"كلمات":"كلمة"):(pl?"آيات":"آية")}`};
+  self.texteFois=n=>document.documentElement.dataset.langue==="ar"?`قُرئت ${n.toLocaleString("ar-EG")}×`:`lue ${n}×`;
   self.carteSourate=(n,d,{parMots=false,favori=false,direct=false}={})=>{
     const [num,nom,ar,v]=CHAPITRES[n-1],mk=LIEU[n-1]==="M";
     const c=lecture.coeurs(n);
     // Lectures complètes (clé « lectures-sourates ») : « × N » dès la 1re, cellule allumée. Rien à 0.
     let fois=0;if(!direct){try{fois=Number((lecture.lectures?.()||{})[n]?.c)||0}catch(_){}}
     const arL=document.documentElement.dataset.langue==="ar",libF=arL?"عدد القراءات الكاملة: "+fois:fois+(fois>1?" lectures complètes":" lecture complète");
-    const nombre=parMots?lecture.motsParSourate[n-1].toLocaleString("fr-CA"):v;
+    const nombre=Number(parMots?lecture.motsParSourate[n-1]:v);
     // V35 : cellule en 2 colonnes (Lamine) — gauche : n° + nom français / progression, rôle, « × N » ;
     // droite : nom arabe + étoile / versets, lieu, prosternation, livre-ampoule ou (i). Flèche › à droite.
     const inner=`<span class="t">
       <span class="l1"><span class="num">${num}</span><b>${d?d.fr:nom}</b><span class="ar nom-sourate-ar" dir="rtl" lang="ar">${ar}</span>${etoile(n,favori,direct)}</span>
       <small><span class="tgi">
-        <span class="tg ay"><i>${parMots?"كلمة":"آية"}</i><b>${nombre}</b></span>
+        <span class="tg ay frx"><b>${nombre.toLocaleString("fr-CA")}</b><i>${parMots?"mots":"versets"}</i></span>
         <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
-        ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}${fois>1?`<span class="tg cumul" title="${libF}" aria-label="${libF}">× ${fois}</span>`:""}
-      </span></small></span><span class="chev" aria-hidden="true">›</span>`;
+        ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}${fois>1?`<span class="tg cumul" title="${libF}" aria-label="${libF}">${texteFois(fois)}</span>`:""}
+      </span><span class="ay-ar arx" dir="rtl" lang="ar">${compteAr(nombre,parMots)}</span></small></span><span class="chev" aria-hidden="true">›</span>`;
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
     return `<a class="s ${mk?"mk":"md"}${fois?" luj":""}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
   };

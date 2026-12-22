@@ -117,3 +117,11 @@
 .s .l1 b{font-size:16.5px}
 .s .l1>.etf{width:40px;height:40px;margin:-8px -6px -8px 0}
 .s .tgi .tg.li svg{width:17px;height:17px}
+/* V50 — « 7 versets » côté français, nombre en arabe sous le nom arabe ; étoile plus petite, même zone de toucher. */
+.s .tgi .tg.ay{gap:4px;white-space:nowrap}
+.s .tgi .tg.ay.frx i{font:400 13px/1 Literata,serif!important;color:var(--mut)}
+.s .t>small{min-height:21px}
+.s .t>small>.ay-ar{flex:none;margin:0 40px 0 auto;font:400 16px/1.2 Amiri,serif;color:var(--mut);white-space:nowrap}
+.s .l1>.etf svg{width:18px;height:18px}
+html[data-langue=ar] .s .t>small>.ay-ar{order:-1;margin:0 40px 0 0}
+html[data-langue=ar] .s .tg.cumul{direction:rtl!important}
