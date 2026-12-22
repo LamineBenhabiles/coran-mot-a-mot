@@ -4,9 +4,9 @@
 <title>Le Coran mot à mot</title>
 <meta name="description" content="Lire le Coran verset par verset et toucher chaque mot pour le comprendre.">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/carte-sourate.css?v=v50">
+<link rel="stylesheet" href="assets/carte-sourate.css?v=v51">
 <link rel="stylesheet" href="assets/fil-or-global.css?v=9">
-<script src="assets/carte-sourate.js?v=v50"></script>
+<script src="assets/carte-sourate.js?v=v51"></script>
 <script src="assets/juz.js"></script>
 <script src="assets/couleurs.js"></script>
 <link rel="stylesheet" href="assets/design-system.css?v=cartes1" data-design-system><script src="assets/lecture.js?v=fil-sourate1"></script><script src="assets/langue.js"></script><script src="assets/parties.js"></script><script src="assets/transitions.js?v=fil-or2"></script><script src="assets/fiches-etude.js?v=fil-or2"></script><script src="assets/etude.js?v=36"></script>
@@ -415,12 +415,26 @@ html[data-ecran=comprendre] body #parts .fs{display:none!important}
 
 </style>
 <style>
+/* V51 : « Reprendre » dans la carte, repères des jours en deux lettres, or doux, zéros discrets, tri touchable. */
+:root{--or-doux:light-dark(#c2953a,#d9b45a)}
+html body .bloc-reprise{position:relative}
+html body .bloc-reprise #aujourdhui{padding-bottom:52px}
+#reprendre{position:absolute;z-index:2;inset:auto 1px 1px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border:0;border-top:1px solid var(--line);border-radius:0 0 var(--ui-radius) var(--ui-radius);background:color-mix(in srgb,var(--red) 7%,transparent);color:var(--red);font:600 15px/1.25 var(--ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#reprendre[hidden]{display:none}
+#reprendre small{font:400 14px/1.25 var(--ui-font);color:var(--ink);min-width:0}
+#reprendre [lang=ar]{font-family:var(--ui-ar);font-size:18px}
+html body #aujourdhui .ic-act{color:var(--or-doux)}
+html body #aujourdhui .chemin-chiffres .zero b{color:var(--mut);font-weight:400;opacity:.75}
+.tri-puce{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-12px 0;padding:0 6px;border:0;background:none;color:var(--red);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tri-puce svg{width:14px;height:14px}
+html body .hliste .act #triOuvrir{margin-inline-end:0}
+</style>
+<style>
 /* Mon cheminement : carte compacte, motif géométrique décoratif en filigrane. */
 .bloc-reprise{margin-bottom:12px}
 #aujourdhui{position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;min-width:0;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--ui-radius);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--ui-reflet),var(--ui-ombre-carte)}
 #aujourdhui:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-#aujourdhui .chemin-motif{position:absolute;z-index:0;inset-inline-end:-34px;top:-62px;width:180px;height:180px;pointer-events:none;color:var(--red);opacity:.2;-webkit-mask-image:radial-gradient(circle at 60% 40%,#000 25%,transparent 62%);mask-image:radial-gradient(circle at 60% 40%,#000 25%,transparent 62%)}
-#aujourdhui .chemin-motif .centre{stroke:var(--or,var(--red))}
+#aujourdhui .chemin-motif{position:absolute;z-index:0;inset-inline-end:-34px;top:-62px;width:180px;height:180px;pointer-events:none;color:var(--or-doux);opacity:.24;-webkit-mask-image:radial-gradient(circle at 60% 40%,#000 25%,transparent 62%);mask-image:radial-gradient(circle at 60% 40%,#000 25%,transparent 62%)}
 #aujourdhui > :not(.chemin-motif){position:relative;z-index:1}
 #aujourdhui .chemin-titre{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 15px/1.25 var(--ui-font)}
 #aujourdhui .ic-act{width:19px;height:19px;flex:none;color:var(--or,var(--red))}
@@ -442,9 +456,10 @@ html[data-langue=ar] #aujourdhui .fl{transform:rotate(180deg)}
 #aujourdhui .chemin-date.courant .chemin-point{border-color:var(--or,var(--red));outline:1.5px solid var(--or,var(--red));outline-offset:1px}
 #aujourdhui .chemin-phrase{display:block;margin:4px 0 0;text-align:center;font-size:13px;line-height:1.25;font-style:italic;color:var(--mut)}
 @media(max-width:370px){#aujourdhui .chemin-motif{inset-inline-end:-72px}}
-@media(max-width:350px){#aujourdhui .chemin-date{flex-direction:column;gap:1px}#aujourdhui{padding-inline:9px}}
+@media(max-width:480px){#aujourdhui .chemin-date{flex-direction:column;gap:3px}}
+@media(max-width:350px){#aujourdhui{padding-inline:9px}}
 </style>
-<div class="bloc-reprise"><a id="aujourdhui" href="activite.html"></a></div>
+<div class="bloc-reprise"><a id="aujourdhui" href="activite.html"></a><button type="button" id="reprendre" hidden></button></div>
 
 <div class="hliste"><h2><span class="frx">Toutes les sourates</span> <span class="arx">كل السور</span></h2><span class="act"><button type="button" id="favFiltre" aria-pressed="false" aria-label="Afficher seulement mes sourates favorites" title="Sourates favorites · السور المفضلة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.45.85-4.72 4.5 1.2 6.4L12 17.1l-5.78 3.15 1.2-6.4L2.7 9.35l6.45-.85z"/></svg></button><button type="button" id="loupe" aria-label="Rechercher une sourate" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></span></div>
 <div id="vues" role="group" aria-label="Parcours de lecture">
@@ -506,13 +521,22 @@ function accueil(){
  const ar=document.documentElement.dataset.langue==="ar",locale=ar?"ar":"fr-CA",n=x=>x.toLocaleString(locale);
  const jours=Array.from({length:7},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i),key=dateCle(d);return {d,actif:total(hist[key])>0||Number(mots[key])>0,aujourd:i===6}});
  const nb=jours.filter(j=>j.actif).length;
- const jourNom=d=>d.toLocaleDateString(locale,{weekday:"narrow"});
+ const jourNom=d=>{if(ar)return d.toLocaleDateString(locale,{weekday:"narrow"});return ["Di","Lu","Ma","Me","Je","Ve","Sa"][d.getDay()]};
  const semaine=jours.map(j=>{const label=j.d.toLocaleDateString(locale,{weekday:"long",day:"numeric",month:"long"})+" · "+(j.actif?(ar?"قراءة مسجّلة":"lecture enregistrée"):(ar?"لا قراءة مسجّلة":"aucune lecture enregistrée"));return `<span class="chemin-date${j.actif?" actif":""}${j.aujourd?" courant":""}" title="${label}"><span class="chemin-point">${j.actif?"✓":"·"}</span><span>${jourNom(j.d)}</span></span>`}).join("");
  const phrase=!v&&!m?(ar?"تبدأ كل رحلة بآية.":"Chaque chemin commence par un verset."):nb>=3?(ar?"المداومة تعمّق الفهم.":"La constance nourrit la compréhension."):(ar?"آية بعد آية.":"Un verset à la fois.");
- const metrique=(val,label)=>`<span><b>${n(val)}</b><small>${label}</small></span>`;
+ const metrique=(val,label)=>`<span${val?"":' class="zero"'}><b>${n(val)}</b><small>${label}</small></span>`;
  el.innerHTML='<svg class="chemin-motif" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><g id="chemin-etoile"><rect x="-14" y="-14" width="28" height="28"/><path d="M0 -20 20 0 0 20 -20 0Z"/><circle r="5"/></g></defs><g><use href="#chemin-etoile" transform="translate(120 30)"/><use href="#chemin-etoile" transform="translate(184 56)"/><use href="#chemin-etoile" transform="translate(210 120)"/><use href="#chemin-etoile" transform="translate(184 184)"/><use href="#chemin-etoile" transform="translate(120 210)"/><use href="#chemin-etoile" transform="translate(56 184)"/><use href="#chemin-etoile" transform="translate(30 120)"/><use href="#chemin-etoile" transform="translate(56 56)"/></g><g class="centre"><circle cx="120" cy="120" r="40" stroke-dasharray="3 4"/><use href="#chemin-etoile" transform="translate(120 120) scale(1.8)"/></g></svg><span class="chemin-titre"><svg class="ic-act" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="frx">Mon cheminement</span><span class="arx" lang="ar">رحلتي</span><span class="fl" aria-hidden="true">›</span></span>'+
  `<span class="chemin-jour">${ar?"اليوم":"Aujourd’hui"}</span><span class="chemin-chiffres">${metrique(v,ar?"آيات مقروءة":v===1?"Verset lu":"Versets lus")}${metrique(m,ar?"كلمات مقروءة":m===1?"Mot lu":"Mots lus")}${metrique(c,ar?"قلوب":c===1?"Cœur":"Cœurs")}</span><span class="chemin-rythme"><small>${ar?"٧ أيام":"7 jours"}</small><span class="chemin-semaine" aria-hidden="true">${semaine}</span></span><span class="chemin-phrase">${phrase}</span>`;
  el.setAttribute("aria-label",ar?`رحلتي: اليوم ${n(v)} آية، ${n(m)} كلمة، ${n(c)} قلب. قراءة في ${n(nb)} من آخر ٧ أيام. افتح النشاط`:`Mon cheminement : aujourd’hui, ${n(v)} versets, ${n(m)} mots lus, ${n(c)} cœurs. Lecture enregistrée ${nb} jour${nb===1?"":"s"} sur les 7 derniers. Ouvrir Activité`);
+ // V51 : reprendre au dernier verset ouvert ; sourate terminée : la suivante ; jamais lu : Al-Fâtiha.
+ const b=document.getElementById("reprendre"),d=lecture.dernier();
+ let s=1,vr=1,debut=true;
+ if(d&&DISPO[d.s]&&d.v>=1){
+  if(d.v<DISPO[d.s].versets){s=d.s;vr=d.v;debut=false}
+  else{s=d.s<114?d.s+1:1;vr=versetReprise(s);debut=vr===1}
+ }
+ b.innerHTML=ar?`<span lang="ar">${debut?"ابدأ":"متابعة"}</span> <small lang="ar">${DISPO[s].ar} · الآية ${vr.toLocaleString("ar-EG")}</small><span aria-hidden="true">‹</span>`:`<span>${debut?"Commencer":"Reprendre"}</span> <small>${DISPO[s].fr} · verset ${vr}</small><span aria-hidden="true">›</span>`;
+ b.hidden=false;b.onclick=()=>entrer(s,vr);
 }
 accueil();
 addEventListener("storage",e=>{if(e.key===null||["activite-versets","mots-lus","lus"].includes(e.key))accueil()});
@@ -619,7 +643,13 @@ const categories=()=>
      meta.textContent=nums.length?(nums.length===1?"1 sourate favorite":nums.length+" sourates favorites"):"Aucune sourate favorite : touche l’étoile d’une sourate pour l’ajouter.";
    }else root.innerHTML=vue==="categories"?categories():vue==="sourates"?liste(range(1,114)):juz();
    if(vue==="sourates"&&tri!=="coran"){
-     meta.textContent+=(meta.textContent?" · ":"")+labelTri(options.find(b=>b.dataset.tri===tri));
+     if(meta.textContent)meta.append(" · ");
+     const puce=document.createElement("button");
+     puce.type="button";puce.className="tri-puce";puce.setAttribute("aria-haspopup","dialog");
+     puce.textContent=labelTri(options.find(b=>b.dataset.tri===tri));
+     puce.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+     puce.onclick=()=>ouvrirTri.onclick();
+     meta.append(puce);
    }
  }
  boutons.forEach(b=>b.onclick=()=>{

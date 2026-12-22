@@ -871,3 +871,5 @@ html:root[data-ui-page=salons][data-ui-shell=page] main form button:not(:disable
   column-gap:8px;padding-inline:12px!important;
  }
 }
+/* V51 : sur les écrans étroits, « Comprendre » actif (en gras) tient dans son onglet. */
+@media(max-width:370px){html body .raccourcis-accueil a .lib{letter-spacing:-.045em}}

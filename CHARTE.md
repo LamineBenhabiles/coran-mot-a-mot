@@ -593,3 +593,11 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Le titre français et le titre arabe de la liste tiennent sur la même ligne sur téléphone (repli seulement sur les écrans très étroits).
 - « Mon cheminement » : le motif est cantonné au coin supérieur (côté flèche) et s’efface en dégradé ; aucun trait derrière les chiffres ni les sept repères. Le jour actuel est en gras et doré.
 - Cellule de sourate, partout : « 7 versets » à gauche, nombre en arabe sous le nom arabe avec l’accord juste (٧ آيات, ٥٣ آية : pluriel de 3 à 10, selon les deux derniers chiffres). « × N » devient « lue N× » (accordé avec « sourate »), aussi dans Favoris. Étoile dessinée plus petite (18 px), zone de toucher inchangée (40 px).
+
+## Accueil : reprise, progression et repères (V51)
+
+- « Mon cheminement » : bouton « Reprendre · sourate, verset » en bas de la carte (dernier verset ouvert ; sourate terminée : la suivante ; jamais lu : « Commencer » à Al-Fâtiha). C’est un vrai bouton, à côté du lien vers Activité et non dedans. Icône et motif en or doux, compteurs à zéro estompés, jours en deux lettres (Lu, Ma, Me…). La ligne reste celle des 7 derniers jours : pas de semaine fixe ni d’étiquette « auj. ».
+- Cellules de sourate, partout : fine barre de progression en bas, dans la couleur d’accent, seulement si la sourate est entamée et pas encore lue en entier (le doré reste réservé aux sourates lues). Exception au retrait de la progression décidé en V37.
+- Toucher la Kaaba, la coupole ou le badge doré affiche sa légende (mecquoise, médinoise, verset de prosternation et son numéro) sans ouvrir la sourate ; un toucher la referme.
+- Barre du bas : libellés resserrés sous 370 px pour que « Comprendre » actif ne soit pas coupé.
+- Le nom du tri actif est un bouton avec ⌄ qui ouvre le panneau de tri. Étoile des cellules : zone de 44 px.

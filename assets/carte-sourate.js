@@ -6,7 +6,7 @@ const KAABA=`<svg class="lieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un verset de prosternation (signe ۩ dans le texte)
   const etoile=(n,on,direct)=>`<span class="etf${on?" on":""}" data-fs="${n}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${direct?"Retirer des sourates favorites":"Sourate favorite"}" title="Sourate favorite · سورة مفضلة">${ETF}</span>`;
   document.addEventListener("keydown",e=>{
-    if(e.target.matches?.("[data-fs],[data-parties],[data-info],[data-study]") && (e.key==="Enter" || e.key===" ")){
+    if(e.target.matches?.("[data-fs],[data-parties],[data-info],[data-study],[data-legende]") && (e.key==="Enter" || e.key===" ")){
       e.preventDefault();
       if(!e.repeat)e.target.click();
     }
@@ -24,6 +24,35 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
     const page=badge.closest("a.s")?.getAttribute("href") || SOURATES.find(s=>s.n===n).page+(n===1?"#lire":"");
     lecture.guide({sourate:n,ouvrir:v=>lecture.ouvrir(n,v,page)});
   },true);
+  // V51 : toucher la Kaaba, la coupole ou le badge de prosternation affiche sa courte légende, sans ouvrir la sourate.
+  const VERSETS_SAJDA={7:[206],13:[15],16:[50],17:[109],19:[58],22:[18,77],25:[60],27:[26],32:[15],38:[24],41:[38],53:[62],84:[21],96:[19]};
+  let bulle=null;
+  const fermerBulle=()=>{bulle?.remove();bulle=null};
+  document.addEventListener("click",e=>{
+    const ic=e.target.closest?.("[data-legende]"),meme=bulle&&ic&&bulle.source===ic;
+    if(bulle){const dedans=e.target===bulle||bulle.contains(e.target);fermerBulle();if(dedans){e.preventDefault();e.stopPropagation();return}}
+    if(!ic)return;
+    e.preventDefault();e.stopPropagation();
+    if(meme)return;
+    const [type,n]=ic.dataset.legende.split(":"),vs=VERSETS_SAJDA[n]||[];
+    const texte=type==="s"?[(vs.length>1?"Versets de prosternation : ":"Verset de prosternation : ")+vs.join(" et "),(vs.length>1?"آيتا سجدة: ":"آية سجدة: ")+vs.map(v=>v.toLocaleString("ar-EG")).join(" و")]
+      :type==="m"?["Kaaba : sourate mecquoise","سورة مكية"]:["Coupole verte : sourate médinoise","سورة مدنية"];
+    bulle=document.createElement("div");bulle.className="bulle-legende";bulle.setAttribute("role","status");bulle.source=ic;
+    bulle.innerHTML=`<span class="frx">${texte[0]}</span><span class="arx" lang="ar" dir="rtl">${texte[1]}</span>`;
+    document.body.append(bulle);
+    const r=ic.getBoundingClientRect(),w=bulle.offsetWidth,h=bulle.offsetHeight;
+    bulle.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";
+    bulle.style.top=(r.top-h-8>8?r.top-h-8:r.bottom+8)+"px";
+  },true);
+  addEventListener("scroll",fermerBulle,{passive:true});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")fermerBulle()});
+  // V51 : fine barre de progression, seulement si la sourate est entamée et pas encore lue en entier.
+  const barreProgression=n=>{
+    const nb=Number(CHAPITRES[n-1][3]);let k=0;for(let v=1;v<=nb;v++)if(lecture.lu(n,v))k++;
+    if(!k||k===nb)return "";
+    const l=document.documentElement.dataset.langue==="ar"?`${k} / ${nb} آية مقروءة`:`${k} verset${k>1?"s":""} lu${k>1?"s":""} sur ${nb}`;
+    return `<span class="prog" role="img" title="${l}" aria-label="${l}"><i style="width:${Math.max(2,100*k/nb).toFixed(1)}%"></i></span>`;
+  };
   // Interaction commune : un toucher bascule la fiche, deux touchers rapides commencent au verset 1.
   // V33 (Lamine, piste 1) : un toucher sur la cellule ouvre la lecture (là où on s’était arrêté) ;
   // seul le bouton (i) de la cellule ouvre la fiche (Comprendre, Enseignements, pourquoi ici…).
@@ -84,9 +113,9 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
       <span class="l1"><span class="num">${num}</span><b>${d?d.fr:nom}</b><span class="ar nom-sourate-ar" dir="rtl" lang="ar">${ar}</span>${etoile(n,favori,direct)}</span>
       <small><span class="tgi">
         <span class="tg ay frx"><b>${nombre.toLocaleString("fr-CA")}</b><i>${parMots?"mots":"versets"}</i></span>
-        <span class="tg li" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
-        ${SAJDA.includes(n)?`<span class="tg sjt" title="Verset de prosternation (${n===22?"2 versets":"1 verset"})"><i class="mihrab"></i></span>`:""}${fois>1?`<span class="tg cumul" title="${libF}" aria-label="${libF}">${texteFois(fois)}</span>`:""}
-      </span><span class="ay-ar arx" dir="rtl" lang="ar">${compteAr(nombre,parMots)}</span></small></span><span class="chev" aria-hidden="true">›</span>`;
+        <span class="tg li" data-legende="${mk?"m":"d"}:${n}" role="button" tabindex="0" title="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}" aria-label="${mk?"Mecquoise · مكية":"Médinoise · مدنية"}">${mk?KAABA:DOME}</span>
+        ${SAJDA.includes(n)?`<span class="tg sjt" data-legende="s:${n}" role="button" tabindex="0" title="Verset de prosternation · آية سجدة" aria-label="Verset de prosternation · آية سجدة"><i class="mihrab"></i></span>`:""}${fois>1?`<span class="tg cumul" title="${libF}" aria-label="${libF}">${texteFois(fois)}</span>`:""}
+      </span><span class="ay-ar arx" dir="rtl" lang="ar">${compteAr(nombre,parMots)}</span></small></span><span class="chev" aria-hidden="true">›</span>${barreProgression(n)}`;
     if(!d)return `<span class="s wip" aria-label="${nom}, en cours">${inner}</span>`;
     return `<a class="s ${mk?"mk":"md"}${fois?" luj":""}" href="${d.page}${n===1?"#lire":""}"${direct?"":' aria-expanded="false"'}>${inner}</a>`;
   };
