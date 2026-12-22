@@ -601,3 +601,10 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Toucher la Kaaba, la coupole ou le badge doré affiche sa légende (mecquoise, médinoise, verset de prosternation et son numéro) sans ouvrir la sourate ; un toucher la referme.
 - Barre du bas : libellés resserrés sous 370 px pour que « Comprendre » actif ne soit pas coupé.
 - Le nom du tri actif est un bouton avec ⌄ qui ouvre le panneau de tri. Étoile des cellules : zone de 44 px.
+
+## Accueil : série de jours, reprise et tri unique (V52)
+
+- « Mon cheminement » : « N jours d’affilée » dès 2 jours de lecture consécutifs (jusqu’à aujourd’hui, ou hier si rien n’est encore lu aujourd’hui) ; sinon « 7 derniers jours », sans jamais signaler une série perdue. Demande de Lamine, qui remplace la règle « pas de série de jours » de la V48 pour cette seule étiquette. Statistiques centrées en trois colonnes égales.
+- « Reprendre » est l’action principale : fond teinté, « sourate · 17 / 286 » et fine barre (position dans la sourate). La barre des cellules compte, elle, les versets lus.
+- Une seule commande de tri : le nom du tri avec ⌄, toujours visible sous le titre (« Ordre du Coran » par défaut). L’icône de tri est retirée ; restent l’étoile et la loupe.
+- Barre du bas presque opaque, et plus d’espace sous la liste.
