@@ -56,7 +56,7 @@
     var t = e.target.closest && e.target.closest("#next,#prev,#go,.maison");
     if (!t) return;
     if (t.classList.contains("maison")) { if (etat().fermer) { e.preventDefault(); e.stopImmediatePropagation(); hote.cadreFermer(); } return; }
-    if (t.id === "go") { e.preventDefault(); e.stopImmediatePropagation(); if (choix) hote.cadreFermer(); return; }
+    if (t.id === "go") { e.preventDefault(); e.stopImmediatePropagation(); if (choix) hote.cadreListe(); return; }
     var p = vnPartie();
     var k = p[0], n = p[1], suivant = t.id === "next";
     // Une formule de tesbih est une carte entière, même si son verset support est fragmenté.
