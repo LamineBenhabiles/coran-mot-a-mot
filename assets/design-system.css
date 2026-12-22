@@ -873,3 +873,5 @@ html:root[data-ui-page=salons][data-ui-shell=page] main form button:not(:disable
 }
 /* V51 : sur les écrans étroits, « Comprendre » actif (en gras) tient dans son onglet. */
 @media(max-width:370px){html[data-ui-page] body>.raccourcis-accueil a .lib{letter-spacing:-.045em}}
+/* V52 : barre de navigation presque opaque, pour que les cartes et leur lueur ne transparaissent plus. */
+html:root[data-ui-page] body>.raccourcis-accueil{background:color-mix(in srgb,var(--ui-barre) 40%,var(--card))}

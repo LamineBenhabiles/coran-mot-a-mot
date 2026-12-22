@@ -4,7 +4,7 @@
 <title>Le Coran mot à mot</title>
 <meta name="description" content="Lire le Coran verset par verset et toucher chaque mot pour le comprendre.">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/carte-sourate.css?v=v51-1">
+<link rel="stylesheet" href="assets/carte-sourate.css?v=v52">
 <link rel="stylesheet" href="assets/fil-or-global.css?v=9">
 <script src="assets/carte-sourate.js?v=v51"></script>
 <script src="assets/juz.js"></script>
@@ -175,7 +175,6 @@ main{padding-top:16px}
 .hliste .act{display:flex;gap:6px}
 .hliste .act button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--mut);cursor:pointer;padding:0}
 .hliste .act button[aria-expanded=true],.hliste .act button.actif{color:var(--red);border-color:var(--red)}
-.hliste .act #triOuvrir svg{width:20px;height:20px}
 #surahSearch.ferme{display:none}
 
 /* Finitions UX 2 (2026-12-12) */
@@ -406,7 +405,6 @@ html[data-ecran=comprendre] body #parts .fs{display:none!important}
 .hliste .act #favFiltre svg{width:21px;height:21px}
 .hliste .act{gap:0!important}
 /* V50 : titre français et arabe sur la même ligne ; retour à la ligne seulement si l’écran est trop étroit. */
-.hliste .act #triOuvrir{border-color:transparent}
 .hliste h2{gap:0 7px}.hliste h2 .arx{margin-inline-start:0;white-space:nowrap}.hliste h2 .frx{white-space:nowrap}
 @media(max-width:430px){html body .hliste{gap:4px}html body .hliste h2{font-size:clamp(15px,4vw,17px)!important}html body .hliste h2 .arx{font-size:clamp(16px,4.2vw,18px)!important;line-height:1.3}html body .hliste .act{margin-inline-end:-8px}}
 .hliste .act #favFiltre[aria-pressed=true]{color:#8a5f1a;border-color:color-mix(in srgb,#c9a14a 60%,transparent)}
@@ -418,16 +416,20 @@ html[data-ecran=comprendre] body #parts .fs{display:none!important}
 /* V51 : « Reprendre » dans la carte, repères des jours en deux lettres, or doux, zéros discrets, tri touchable. */
 :root{--or-doux:light-dark(#c2953a,#d9b45a)}
 html body .bloc-reprise{position:relative}
-html body .bloc-reprise #aujourdhui{padding-bottom:52px}
-#reprendre{position:absolute;z-index:2;inset:auto 1px 1px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border:0;border-top:1px solid var(--line);border-radius:0 0 var(--ui-radius) var(--ui-radius);background:color-mix(in srgb,var(--red) 7%,transparent);color:var(--red);font:600 15px/1.25 var(--ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body .bloc-reprise #aujourdhui{padding-bottom:58px}
+#reprendre{position:absolute;z-index:2;inset:auto 1px 1px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px 6px;border:0;border-top:1px solid color-mix(in srgb,var(--red) 45%,var(--line));border-radius:0 0 var(--ui-radius) var(--ui-radius);background:color-mix(in srgb,var(--red) 15%,var(--card));color:var(--red);font:600 16px/1.25 var(--ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #reprendre[hidden]{display:none}
 #reprendre small{font:400 14px/1.25 var(--ui-font);color:var(--ink);min-width:0}
+#reprendre .avance{position:absolute;inset:auto 14px 5px;height:3px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--red) 20%,transparent)}
+#reprendre .avance i{display:block;height:100%;min-width:6px;border-radius:inherit;background:var(--red)}
+html body #aujourdhui .chemin-chiffres{text-align:center}
+html body #aujourdhui .chemin-rythme>small{max-width:62px;line-height:1.25}
+html[data-ui-page=index] body main{padding-bottom:44px!important}
 #reprendre [lang=ar]{font-family:var(--ui-ar);font-size:18px}
 html body #aujourdhui .ic-act{color:var(--or-doux)}
 html body #aujourdhui .chemin-chiffres .zero b{color:var(--mut);font-weight:400;opacity:.75}
 .tri-puce{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-12px 0;padding:0 6px;border:0;background:none;color:var(--red);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tri-puce svg{width:14px;height:14px}
-html body .hliste .act #triOuvrir{margin-inline-end:0}
 </style>
 <style>
 /* Mon cheminement : carte compacte, motif géométrique décoratif en filigrane. */
@@ -467,7 +469,7 @@ html[data-langue=ar] #aujourdhui .fl{transform:rotate(180deg)}
 <button type="button" data-vue="categories" aria-pressed="false">Catégories</button>
 
 </div>
-<div id="surahSearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="surahQuery" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nom ou numéro de sourate" aria-label="Rechercher une sourate"><button id="surahClear" type="button" aria-label="Effacer la recherche" hidden>×</button><button id="triOuvrir" type="button" aria-label="Trier les sourates" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M3 11h9M3 17h5M18 4v16m-4-4 4 4 4-4"/></svg></button></div>
+<div id="surahSearch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="surahQuery" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nom ou numéro de sourate" aria-label="Rechercher une sourate"><button id="surahClear" type="button" aria-label="Effacer la recherche" hidden>×</button></div>
 <dialog id="triChoix" aria-labelledby="triTitre">
 <button id="triFermer" type="button" aria-label="Fermer">×</button>
 <h2 id="triTitre">Trier les sourates</h2>
@@ -521,13 +523,17 @@ function accueil(){
  const ar=document.documentElement.dataset.langue==="ar",locale=ar?"ar":"fr-CA",n=x=>x.toLocaleString(locale);
  const jours=Array.from({length:7},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i),key=dateCle(d);return {d,actif:total(hist[key])>0||Number(mots[key])>0,aujourd:i===6}});
  const nb=jours.filter(j=>j.actif).length;
+ // V52 : jours de lecture d’affilée (jusqu’à aujourd’hui, ou hier si rien n’est encore lu aujourd’hui) ; sinon « 7 derniers jours ».
+ const luLe=i=>{const x=dateCle(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i));return total(hist[x])>0||Number(mots[x])>0};
+ let serie=0;for(let i=luLe(0)?0:1;luLe(i);i++)serie++;
+ const rythme=serie<2?(ar?"آخر ٧ أيام":"7 derniers jours"):ar?(serie===2?"يومان متتاليان":serie<11?`${n(serie)} أيام متتالية`:`${n(serie)} يومًا متتاليًا`):`${n(serie)} jours d’affilée`;
  const jourNom=d=>{if(ar)return d.toLocaleDateString(locale,{weekday:"narrow"});return ["Di","Lu","Ma","Me","Je","Ve","Sa"][d.getDay()]};
  const semaine=jours.map(j=>{const label=j.d.toLocaleDateString(locale,{weekday:"long",day:"numeric",month:"long"})+" · "+(j.actif?(ar?"قراءة مسجّلة":"lecture enregistrée"):(ar?"لا قراءة مسجّلة":"aucune lecture enregistrée"));return `<span class="chemin-date${j.actif?" actif":""}${j.aujourd?" courant":""}" title="${label}"><span class="chemin-point">${j.actif?"✓":"·"}</span><span>${jourNom(j.d)}</span></span>`}).join("");
  const phrase=!v&&!m?(ar?"تبدأ كل رحلة بآية.":"Chaque chemin commence par un verset."):nb>=3?(ar?"المداومة تعمّق الفهم.":"La constance nourrit la compréhension."):(ar?"آية بعد آية.":"Un verset à la fois.");
  const metrique=(val,label)=>`<span${val?"":' class="zero"'}><b>${n(val)}</b><small>${label}</small></span>`;
  el.innerHTML='<svg class="chemin-motif" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><g id="chemin-etoile"><rect x="-14" y="-14" width="28" height="28"/><path d="M0 -20 20 0 0 20 -20 0Z"/><circle r="5"/></g></defs><g><use href="#chemin-etoile" transform="translate(120 30)"/><use href="#chemin-etoile" transform="translate(184 56)"/><use href="#chemin-etoile" transform="translate(210 120)"/><use href="#chemin-etoile" transform="translate(184 184)"/><use href="#chemin-etoile" transform="translate(120 210)"/><use href="#chemin-etoile" transform="translate(56 184)"/><use href="#chemin-etoile" transform="translate(30 120)"/><use href="#chemin-etoile" transform="translate(56 56)"/></g><g class="centre"><circle cx="120" cy="120" r="40" stroke-dasharray="3 4"/><use href="#chemin-etoile" transform="translate(120 120) scale(1.8)"/></g></svg><span class="chemin-titre"><svg class="ic-act" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="frx">Mon cheminement</span><span class="arx" lang="ar">رحلتي</span><span class="fl" aria-hidden="true">›</span></span>'+
- `<span class="chemin-jour">${ar?"اليوم":"Aujourd’hui"}</span><span class="chemin-chiffres">${metrique(v,ar?"آيات مقروءة":v===1?"Verset lu":"Versets lus")}${metrique(m,ar?"كلمات مقروءة":m===1?"Mot lu":"Mots lus")}${metrique(c,ar?"قلوب":c===1?"Cœur":"Cœurs")}</span><span class="chemin-rythme"><small>${ar?"٧ أيام":"7 jours"}</small><span class="chemin-semaine" aria-hidden="true">${semaine}</span></span><span class="chemin-phrase">${phrase}</span>`;
- el.setAttribute("aria-label",ar?`رحلتي: اليوم ${n(v)} آية، ${n(m)} كلمة، ${n(c)} قلب. قراءة في ${n(nb)} من آخر ٧ أيام. افتح النشاط`:`Mon cheminement : aujourd’hui, ${n(v)} versets, ${n(m)} mots lus, ${n(c)} cœurs. Lecture enregistrée ${nb} jour${nb===1?"":"s"} sur les 7 derniers. Ouvrir Activité`);
+ `<span class="chemin-jour">${ar?"اليوم":"Aujourd’hui"}</span><span class="chemin-chiffres">${metrique(v,ar?"آيات مقروءة":v===1?"Verset lu":"Versets lus")}${metrique(m,ar?"كلمات مقروءة":m===1?"Mot lu":"Mots lus")}${metrique(c,ar?"قلوب":c===1?"Cœur":"Cœurs")}</span><span class="chemin-rythme"><small>${rythme}</small><span class="chemin-semaine" aria-hidden="true">${semaine}</span></span><span class="chemin-phrase">${phrase}</span>`;
+ el.setAttribute("aria-label",ar?`رحلتي: اليوم ${n(v)} آية، ${n(m)} كلمة، ${n(c)} قلب. قراءة في ${n(nb)} من آخر ٧ أيام. ${serie>1?rythme+". ":""}افتح النشاط`:`Mon cheminement : aujourd’hui, ${n(v)} versets, ${n(m)} mots lus, ${n(c)} cœurs. Lecture enregistrée ${nb} jour${nb===1?"":"s"} sur les 7 derniers${serie>1?`, dont ${rythme}`:""}. Ouvrir Activité`);
  // V51 : reprendre au dernier verset ouvert ; sourate terminée : la suivante ; jamais lu : Al-Fâtiha.
  const b=document.getElementById("reprendre"),d=lecture.dernier();
  let s=1,vr=1,debut=true;
@@ -535,7 +541,9 @@ function accueil(){
   if(d.v<DISPO[d.s].versets){s=d.s;vr=d.v;debut=false}
   else{s=d.s<114?d.s+1:1;vr=versetReprise(s);debut=vr===1}
  }
- b.innerHTML=ar?`<span lang="ar">${debut?"ابدأ":"متابعة"}</span> <small lang="ar">${DISPO[s].ar} · الآية ${vr.toLocaleString("ar-EG")}</small><span aria-hidden="true">‹</span>`:`<span>${debut?"Commencer":"Reprendre"}</span> <small>${DISPO[s].fr} · verset ${vr}</small><span aria-hidden="true">›</span>`;
+ const nv=DISPO[s].versets,arN=x=>x.toLocaleString("ar-EG",{useGrouping:false});
+ b.innerHTML=(ar?`<span lang="ar">${debut?"ابدأ":"متابعة"}</span> <small lang="ar">${DISPO[s].ar} · <bdi>${debut?"الآية ١":`${arN(vr)} / ${arN(nv)}`}</bdi></small><span aria-hidden="true">‹</span>`:`<span>${debut?"Commencer":"Reprendre"}</span> <small>${DISPO[s].fr} · ${debut?"verset 1":`${vr} / ${nv}`}</small><span aria-hidden="true">›</span>`)+(debut?"":`<i class="avance" aria-hidden="true"><i style="width:${(100*vr/nv).toFixed(1)}%"></i></i>`);
+ b.setAttribute("aria-label",ar?`${debut?"ابدأ":"متابعة"} ${DISPO[s].ar}، الآية ${arN(vr)} من ${arN(nv)}`:`${debut?"Commencer":"Reprendre"} ${DISPO[s].fr}, verset ${vr} sur ${nv}`);
  b.hidden=false;b.onclick=()=>entrer(s,vr);
 }
 accueil();
@@ -556,7 +564,7 @@ const categories=()=>
  // V30 : plus de bouton Sourates / Catégories (Lamine) : l’accueil montre toujours la liste des sourates.
  const params=new URLSearchParams(location.search);
  if(params.has("fil"))vue="fil";
- const ouvrirTri=document.getElementById("triOuvrir"),dialogue=document.getElementById("triChoix");
+ const dialogue=document.getElementById("triChoix");
  const options=[...dialogue.querySelectorAll("[data-tri]")];
  const arTri=document.documentElement.dataset.langue==="ar";
  const labelTri=b=>b.querySelector("b")?.textContent||b.textContent;
@@ -564,7 +572,6 @@ const categories=()=>
    dialogue.dir="rtl";
    dialogue.querySelector("#triTitre").textContent="ترتيب السور";
    dialogue.querySelector("#triFermer").setAttribute("aria-label","إغلاق");
-   ouvrirTri.setAttribute("aria-label","ترتيب السور");
    const libelles={coran:"ترتيب المصحف",messager:"الرسول · ترتيب النزول","v-asc":"عدد الآيات · تصاعدي","v-desc":"عدد الآيات · تنازلي","m-asc":"عدد الكلمات · تصاعدي","m-desc":"عدد الكلمات · تنازلي",roles:"حسب الدور · محورية، تفصيلية، رابطة",alpha:"الترتيب الأبجدي"};
    options.forEach(b=>{(b.querySelector("b")||b).textContent=libelles[b.dataset.tri]});
    dialogue.querySelector('[data-tri="messager"] small').textContent="ترتيب تقليدي تقريبي بحسب بداية نزول كل سورة.";
@@ -577,7 +584,7 @@ const categories=()=>
    if(vue==="sourates")nums.sort(tri==="roles"?(a,b)=>rangRoleSourate(a)-rangRoleSourate(b)||a-b:lecture.classement(tri,DISPO));
    return (vue==="sourates"&&tri==="roles"?legendeRoles():"")+"<ul>"+nums.map(n=>tile(n,vue==="sourates"&&parMots())).join("")+"</ul>";
  };
- ouvrirTri.onclick=()=>{dialogue.showModal();options.find(b=>b.dataset.tri===tri).focus()};
+ const ouvrirTri=()=>{dialogue.showModal();options.find(b=>b.dataset.tri===tri).focus()};
  document.getElementById("triFermer").onclick=()=>dialogue.close();
  dialogue.addEventListener("click",e=>{
    const b=e.target.closest("[data-tri]");
@@ -620,9 +627,7 @@ const categories=()=>
  function run(){
    const q=norm(input.value.trim().replace(/[٠-٩۰-۹]/g,x=>String(x.charCodeAt(0)%16)));
    clear.hidden=!input.value;
-   ouvrirTri.hidden=vue!=="sourates";
    if(favB){favB.hidden=vue!=="sourates";favB.setAttribute("aria-pressed",String(favOn&&vue==="sourates"));favB.classList.toggle("actif",favOn&&vue==="sourates")}
-   ouvrirTri.classList.toggle("actif",tri!=="coran");
    options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tri===tri)));
    boutons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vue===vue)));
    meta.textContent="";
@@ -642,13 +647,13 @@ const categories=()=>
      root.innerHTML=liste(nums);
      meta.textContent=nums.length?(nums.length===1?"1 sourate favorite":nums.length+" sourates favorites"):"Aucune sourate favorite : touche l’étoile d’une sourate pour l’ajouter.";
    }else root.innerHTML=vue==="categories"?categories():vue==="sourates"?liste(range(1,114)):juz();
-   if(vue==="sourates"&&tri!=="coran"){
+   if(vue==="sourates"){
      if(meta.textContent)meta.append(" · ");
      const puce=document.createElement("button");
      puce.type="button";puce.className="tri-puce";puce.setAttribute("aria-haspopup","dialog");
      puce.textContent=labelTri(options.find(b=>b.dataset.tri===tri));
      puce.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
-     puce.onclick=()=>ouvrirTri.onclick();
+     puce.setAttribute("aria-label",(arTri?"ترتيب السور: ":"Trier les sourates : ")+puce.textContent);puce.onclick=ouvrirTri;
      meta.append(puce);
    }
  }
@@ -877,8 +882,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
 
 // Recherche repliée derrière la loupe ; catégories en accordéon (une seule ouverte).
 (()=>{
- const L=document.getElementById("loupe"),B=document.getElementById("surahSearch"),Q=document.getElementById("surahQuery"),T=document.getElementById("triOuvrir");
- if(T)L.parentElement.prepend(T);
+ const L=document.getElementById("loupe"),B=document.getElementById("surahSearch"),Q=document.getElementById("surahQuery");
  const ouvrir=o=>{B.classList.toggle("ferme",!o);L.setAttribute("aria-expanded",o)};
  ouvrir(!!Q.value);
  L.onclick=()=>{const o=B.classList.contains("ferme");ouvrir(o);if(o)Q.focus();else if(Q.value){Q.value="";Q.dispatchEvent(new Event("input",{bubbles:true}))}};
