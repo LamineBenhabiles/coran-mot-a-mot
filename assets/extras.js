@@ -876,7 +876,7 @@
     d.setAttribute("aria-labelledby","atlas-tiroir-titre");
     const h=document.createElement("h2");h.id="atlas-tiroir-titre";h.textContent=b.title;
     const f=document.createElement("iframe");f.id="atlas-tiroir-vue";f.title=b.title;
-    const url=new URL("atlas.html",racineEchos);url.searchParams.set("ref",S+":"+V);url.searchParams.set("embed","1");
+    const url=new URL("versets-lies.html",racineEchos);url.searchParams.set("ref",S+":"+V);url.searchParams.set("embed","1");
     if(expressionId&&indexExpressions.get(S+":"+V)?.some(m=>m.g[7].id===expressionId))url.searchParams.set("expression",expressionId);
     else if(expressionId&&(rectificationsParVerset.get(S+":"+V)?.[7].famille===expressionId||consolationsParVerset.get(S+":"+V)?.[7].famille===expressionId))url.searchParams.set("family",expressionId);
     atlasDeclencheur=declencheur||b;atlasDeclencheur.setAttribute("aria-expanded","true");
