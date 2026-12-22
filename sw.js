@@ -1,6 +1,6 @@
 // Permet au site de marcher sans internet une fois ouvert une première fois.
 // Changer ce numéro à chaque mise à jour du site.
-const VERSION = "atlas-basmala-v54";
+const VERSION = "atlas-chemins-v55";
 importScripts("sourates.js?v=" + VERSION);
 const CACHE = "mot-a-mot-" + VERSION;
 const FILES = [

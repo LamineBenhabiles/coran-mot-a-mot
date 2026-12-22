@@ -5,61 +5,37 @@
 {const q=new URLSearchParams(location.search);if(window!==top&&q.get("embed")==="1")location.replace("versets-lies.html"+location.search);else if(q.has("fil"))location.replace("fil-or.html"+(/^[1-7]$/.test(q.get("fil"))?"?fil="+q.get("fil"):""))}</script>
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/couleurs.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icons/icon-192.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <script src="assets/juz.js"></script><script src="assets/couleurs.js"></script><link rel="stylesheet" href="assets/design-system.css?v=cartes1" data-design-system><script src="assets/lecture.js?v=fil-sourate1"></script><script src="assets/langue.js"></script>
-<link rel="stylesheet" href="assets/univers.css">
+<link rel="stylesheet" href="assets/univers.css"><link rel="stylesheet" href="assets/fil-or-global.css?v=31"><link rel="stylesheet" href="assets/carte-sourate.css?v=v52">
 <style>
+/* Accordéon d’Al-Fâtiha (mêmes styles, même id de page) ; ici, chaque verset ouvert reçoit ses versets dessous. */
 .arbre [hidden]{display:none!important}
-.arbre button{font:inherit;color:inherit;cursor:pointer}
+.arbre .ab-suite{margin:10px 0 0}
+.arbre .cellules{gap:8px}
+.arbre .s{cursor:pointer}
+.arbre .s .t>small{justify-content:space-between;gap:10px;color:var(--mut);font-size:13px}
+.arbre .s .t>small .arx{margin:0;font-size:17px;line-height:1.3;color:var(--mut)}
+.arbre .s .chev{transition:transform .2s}
+.arbre .s[aria-expanded=true]{border-radius:12px 12px 0 0}
+.arbre .s[aria-expanded=true] .chev{transform:rotate(90deg)}
+.arbre .ab-verset{padding:10px 14px 14px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--card)}
 .arbre .ab-ar{margin:0;font:400 calc(26px*var(--tx,1))/1.95 Amiri,serif;direction:rtl;text-align:right;color:var(--ink);overflow-wrap:anywhere}
-.arbre .ab-ar b{font-weight:400;color:var(--or,var(--red))}
 .arbre .ab-ar .ab-n{font-size:.75em;color:var(--mut);white-space:nowrap}
 .arbre .ab-fr{margin:8px 0 0;font-size:16px;line-height:1.6;direction:ltr;text-align:left;overflow-wrap:anywhere}
-.arbre .ab-lien{margin:10px 0 0;color:var(--mut);font-size:13px}
-.arbre .ab-lien .arx{font-size:17px}
-/* Fil d’Ariane : de la basmala au verset ouvert. */
-.arbre .ab-fil ol{display:flex;gap:6px;margin:0 -16px 14px;padding:2px 16px;list-style:none;overflow-x:auto;scrollbar-width:none}
-.arbre .ab-fil ol::-webkit-scrollbar{display:none}
-.arbre .ab-fil li{display:flex;align-items:center;gap:6px;flex:none;color:var(--mut)}
-.arbre .ab-fil li+li::before{content:"›"}
-html[data-langue=ar] .arbre .ab-fil li+li::before{content:"‹"}
-.arbre .ab-fil button{min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-size:14px;white-space:nowrap}
-.arbre .ab-fil button[aria-current]{border-color:var(--or,var(--red));font-weight:600;color:var(--ink)}
-.arbre .ab-ici{padding:4px 0 16px}
-.arbre .ab-ici>.ab-nom{margin:0 0 4px;color:var(--mut);font-size:14px}
-.arbre .ab-ici>.ab-nom .arx{font-size:18px}
-.arbre h2{margin:14px 0 10px;font:600 17px/1.4 Literata,Georgia,serif;text-align:start}
-.arbre h2 .arx{font-size:20px}
-.arbre .ab-liste{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
-.arbre .ab-liste>li+li{border-top:1px solid var(--line)}
-/* Rangée fermée : la sourate et le numéro du verset, rien d’autre. */
-.arbre .ab-ligne{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;position:relative;width:100%;min-height:58px;padding:10px 42px 10px 14px;border:0;background:none;text-align:start}
-.arbre .ab-ligne .frx{font:600 16px/1.4 Literata,Georgia,serif}
-.arbre .ab-ligne .arx{margin:0;font-size:20px;line-height:1.4}
-.arbre .ab-ligne .ab-v{margin-inline-start:auto;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
-.arbre .ab-ligne .ui-favorite-icon{color:var(--ui-favorite)}
-.arbre .ab-ligne .ab-chevron{position:absolute;inset-inline-end:18px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--mut);border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
-.arbre .ab-ligne[aria-expanded=true] .ab-chevron{margin-top:-2px;transform:rotate(225deg)}
-.arbre .ab-ligne[aria-expanded=true]{background:var(--ui-selected)}
-html[data-langue=ar] .arbre .ab-ligne{padding:10px 14px 10px 42px}
-.arbre .ab-verset{padding:12px 14px 14px}
-.arbre .ab-question{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font-size:16px}
-.arbre .ab-question .arx{display:block;margin:0;font-size:20px}
-.arbre .ab-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
-.arbre :is(.ab-actions,.ab-listes) :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:46px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;text-align:center}
-.arbre .ab-actions .ab-suite{flex:1 0 100%;border-color:var(--red);background:var(--red);color:var(--card);font-weight:600}
-.arbre .ab-suite .arx{margin:0;color:inherit!important;font-size:19px}
-.arbre .ab-actions .ab-etoile{width:46px;padding:0;color:var(--ui-favorite)}
-.arbre .ab-actions .ab-etoile .ui-favorite-icon{width:22px;height:22px}
-.arbre .ab-note{margin:12px 2px 0;color:var(--mut);font-size:13px}
+.arbre .ab-fin{margin:14px 0 0;text-align:center}
+.arbre .ab-fin button,.arbre .ab-listes button{min-height:44px;padding:6px 16px;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;cursor:pointer}
+.arbre .ab-listes button{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:8px 8px 0 0}
+.arbre .ab-question{margin:0;padding:18px 8px 6px;font-size:18px;line-height:1.5;text-align:center}
+.arbre .ab-question .arx{display:block;margin:4px 0 0;font-size:23px}
 .arbre .ab-listes{margin-top:26px}
-.arbre .ab-listes>button,.arbre .ab-listes details button{margin-top:10px}
-.arbre summary{display:flex;align-items:center;min-height:44px;color:var(--red);font-size:14px;cursor:pointer}
-.arbre textarea{box-sizing:border-box;width:100%;min-height:120px;margin:4px 0 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px/1.5 Literata,Georgia,serif}
-</style></head><body>
-<main class="univers arbre">
-<a class="back" href="explorer.html">‹ Découvrir</a>
+.arbre summary{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mut);font-size:14px;cursor:pointer}
+.arbre textarea{box-sizing:border-box;width:100%;min-height:110px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px/1.5 Literata,Georgia,serif}
+.arbre .ab-bilan{margin:8px 0 0;color:var(--mut);font-size:14px}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeec1"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#9a6b14"/></linearGradient></defs></svg>
+<main class="univers arbre" id="fatiha-page">
+<a class="retour-univers" href="explorer.html">‹ Découvrir</a>
 <h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Atlas coranique</b><span class="ui-title-ar arx" lang="ar" dir="rtl">أطلس القرآن</span></h1>
-<nav id="ab-fil" class="ab-fil" hidden><ol></ol></nav>
-<div id="ab-vue"><p role="status"><span class="frx">Chargement des versets…</span><span class="arx" lang="ar">جارٍ تحميل الآيات…</span></p></div>
-<section id="ab-listes" class="ab-listes" hidden></section>
+<p class="fo-intro"><span class="frx">Touchez un verset pour l’ouvrir et découvrir ceux qui l’éclairent.</span><span class="arn" lang="ar" dir="rtl">المس آية لفتحها واكتشاف الآيات التي تنيرها.</span></p>
+<div id="atlas-fil"><div id="atlas-fil-view"></div></div>
+<details id="ab-listes" class="ab-listes" hidden></details>
 </main>
 <script src="sourates.js"></script><script src="assets/arbre-basmala.js"></script></body></html>
