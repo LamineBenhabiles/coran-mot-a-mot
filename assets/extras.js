@@ -47,18 +47,22 @@
       go(v - 1, undefined, Math.max(0, partie));
     };
   }
+  // Atlas (?choix=1) : à droite la carte est choisie, à gauche elle est passée. Toujours horizontal, sans défilement automatique.
+  var choix = new URLSearchParams(location.search).get("choix") === "1" && !!hote.cadreAnnuler;
+  self.CADRE.choix = choix;
   function etat() { return (hote.cadreEtat && hote.cadreEtat()) || {}; }
   // Précédent / Suivant (boutons, balayage, défilement) : les parties d'un long verset restent ici, le verset d'à côté vient de la page hôte
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("#next,#prev,#go,.maison");
     if (!t) return;
     if (t.classList.contains("maison")) { if (etat().fermer) { e.preventDefault(); e.stopImmediatePropagation(); hote.cadreFermer(); } return; }
-    if (t.id === "go") { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (t.id === "go") { e.preventDefault(); e.stopImmediatePropagation(); if (choix) hote.cadreFermer(); return; }
     var p = vnPartie();
     var k = p[0], n = p[1], suivant = t.id === "next";
     // Une formule de tesbih est une carte entière, même si son verset support est fragmenté.
-    if (!entiere && (suivant ? k < n : k > 1)) return;
+    if (!entiere && (suivant ? k < n : k > 1 && !choix)) { if (choix) setTimeout(entrer, 0); return; }
     e.preventDefault(); e.stopImmediatePropagation();
+    if (choix) { trancher(suivant ? 1 : -1); return; }
     hote.cadreAller && hote.cadreAller(suivant ? 1 : -1);
   }, true);
   // fin de sourate ≠ fin du parcours : « Suivant » reste actif tant que la page hôte a une carte après
@@ -77,12 +81,72 @@
     }
     if (pv && entiere) { if (pv.disabled !== !!e.premier) pv.disabled = !!e.premier; }
     else if (pv && pv.disabled && !e.premier) pv.disabled = false;
+    if (choix) aider(e);
     var go = document.getElementById("go"); if (go && e.pos && go.textContent !== e.pos) go.textContent = e.pos;
   }
   function vnPartie() { var vn = document.getElementById("vn"), p = vn && vn.textContent.match(/(?:partie|الجزء)\s+(\d+)\/(\d+)/); return p ? [+p[1], +p[2]] : [1, 1]; }
   self.CADRE.bornes = bornes;
+  // ---- choix : la carte suit le doigt, dit ce que fera le geste, puis sort de l’écran.
+  var calme = function () { return matchMedia("(prefers-reduced-motion:reduce)").matches; }, sort = false;
+  function mots(fr, ar) { return document.documentElement.dataset.langue === "ar" ? ar : fr; }
+  function aider(e) {
+    var h = document.querySelector("#fAr .hint"); if (!h) return;
+    if (h.dataset.origine == null) h.dataset.origine = h.textContent;
+    var t = e.aide || h.dataset.origine; if (h.textContent !== t && !h.querySelector("button")) h.textContent = t;
+  }
+  function entrer() {
+    var c = document.getElementById("page"); sort = false; c.style.transition = c.style.transform = c.style.opacity = "";
+    if (!calme()) c.animate([{ transform: "scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180, easing: "ease-out" });
+  }
+  function trancher(n) {
+    if (sort || etat().attente) return;
+    var c = document.getElementById("page"), suite = function () { hote.cadreAller(n); if (!etat().attente) entrer(); };
+    sort = true;
+    if (calme()) { suite(); return; }
+    c.style.transition = "transform .18s ease-in,opacity .18s"; c.style.transform = "translateX(" + n * 115 + "%) rotate(" + n * 10 + "deg)"; c.style.opacity = "0";
+    setTimeout(suite, 180);
+  }
+  function installerChoix() {
+    self.modeNavigationCarte = function () { return "horizontal"; };
+    var css = document.createElement("style");
+    css.textContent = "html.cadre,html.cadre body{overflow-x:clip}" +
+      "#avis-choix{position:fixed;top:92px;z-index:20;padding:6px 16px;border:2px solid;border-radius:12px;background:var(--card);color:var(--mut);font:700 18px/1.5 Literata,Georgia,serif;opacity:0;pointer-events:none}" +
+      "#avis-choix[data-sens='1']{left:24px;color:var(--ok);transform:rotate(-7deg)}#avis-choix[data-sens='-1']{right:24px;transform:rotate(7deg)}html[data-langue=ar] #avis-choix{font:700 23px/1.5 Amiri,serif}" +
+      "#page>#outils-verset>button#go{word-spacing:0}#annuler-choix{order:4;display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--mut);cursor:pointer;pointer-events:auto;touch-action:manipulation}#annuler-choix:disabled{opacity:.35;cursor:default}#annuler-choix svg{width:20px;height:20px}";
+    document.head.append(css);
+    var c = document.getElementById("page"), avis = document.createElement("div"), x0 = null, y0 = 0;
+    avis.id = "avis-choix"; avis.setAttribute("aria-hidden", "true"); document.body.append(avis);
+    var b = document.createElement("button"); b.type = "button"; b.id = "annuler-choix"; b.title = mots("Annuler le dernier geste", "تراجع"); b.setAttribute("aria-label", b.title); b.dataset.sansSwipe = "";
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
+    b.disabled = !!etat().premier;
+    b.onclick = function (e) { e.stopPropagation(); if (sort) return; hote.cadreAnnuler(); if (!etat().attente) { entrer(); b.disabled = !!etat().premier; } };
+    var bornes0 = self.CADRE.bornes; self.CADRE.bornes = function () { bornes0(); b.disabled = !!etat().premier; };
+    var poser = function () { var o = document.getElementById("outils-verset"); if (o && b.parentNode !== o) o.append(b); return !!o; };
+    if (!poser()) { var mo = new MutationObserver(function () { if (poser()) mo.disconnect(); }); mo.observe(c, { childList: true }); }
+    var libre = function () { return !sort && !document.querySelector("#sheet.open,#classer[open],#guide-lecture[open],#sajda,#bravo,#felic,dialog[open],#infos-verset:not([hidden]),#infos-sourate:not([hidden])"); };
+    var lacher = function () { if (x0 === null) return; x0 = null; avis.style.opacity = 0; if (!sort) { c.style.transition = "transform .18s"; c.style.transform = ""; } };
+    c.addEventListener("touchstart", function (e) { x0 = null; if (e.touches.length === 1 && libre() && !e.target.closest("#ligne,#outils-verset")) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+    c.addEventListener("touchmove", function (e) {
+      if (x0 === null || calme()) return;
+      if (e.touches.length !== 1) { lacher(); return; }
+      var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0, ici = etat(), p = vnPartie();
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.5) { avis.style.opacity = 0; return; }
+      var retenu = dx < 0 && ici.premier; if (retenu) dx /= 6;
+      c.style.transition = "none"; c.style.transform = "translateX(" + dx + "px) rotate(" + dx / 40 + "deg)";
+      avis.dataset.sens = dx > 0 ? 1 : -1;
+      avis.textContent = dx < 0 ? mots("Je passe", "أتجاوز") : p[0] < p[1] ? mots("La suite", "التتمة") : ici.premier ? mots("Je commence", "أبدأ") : mots("Je choisis", "أختار");
+      avis.style.opacity = retenu ? 0 : Math.min(1, Math.abs(dx) / 50);
+    }, { passive: true });
+    c.addEventListener("touchend", lacher, { passive: true }); c.addEventListener("touchcancel", lacher, { passive: true });
+    // Ici la flèche suit le geste : droite = choisir, gauche = passer.
+    document.addEventListener("keydown", function (e) {
+      var d = { ArrowRight: "next", ArrowLeft: "prev" }[e.key]; if (!d || e.altKey || e.ctrlKey || e.metaKey || !libre()) return;
+      e.preventDefault(); e.stopImmediatePropagation(); var n = document.getElementById(d); if (!e.repeat && !n.disabled) n.click();
+    }, true);
+  }
   document.addEventListener("DOMContentLoaded", function () {
     ["next", "prev", "go"].forEach(function (id) { var b = document.getElementById(id); if (b) new MutationObserver(bornes).observe(b, { attributes: true, childList: true, attributeFilter: ["class", "disabled"] }); });
+    if (choix) installerChoix();
     bornes();
     // L'arrivée sur le dernier fragment est effectuée après la mesure des polices, par le lecteur commun.
   });
@@ -1935,7 +1999,7 @@
     const ar = document.getElementById("ar");
     const suivant = document.getElementById("next");
     const carteLecture = document.getElementById("page");
-    if (!ar || !carteLecture || !suivant || self.dialogueRepere) return;
+    if (!ar || !carteLecture || !suivant || self.dialogueRepere || self.CADRE?.choix) return;
     const tesbih = self.tesbihLecture;
     const actif = () => { try { return Boolean(tesbih) || localStorage.getItem("defilement-adaptatif") === "oui"; } catch { return false; } };
     // Le bouton est toujours sur la carte, pour que le défilement se trouve sur chaque appareil
@@ -2339,7 +2403,7 @@
       // Le geste ne valide jamais la fin d’une sourate ni d’un parcours.
       if(!btn||btn.disabled||btn.classList.contains("fin"))return false;
       btn.click();return true;
-    },()=>!document.body.classList.contains("dec")&&!document.querySelector("#sheet.open,#classer[open],#guide-lecture[open],#sajda,#bravo,#felic,dialog[open],#infos-verset:not([hidden])"),{clavier:"document"});
+    },()=>!document.body.classList.contains("dec")&&!document.querySelector("#sheet.open,#classer[open],#guide-lecture[open],#sajda,#bravo,#felic,dialog[open],#infos-verset:not([hidden])"),{clavier:"document",animer:!self.CADRE?.choix});
 
   });
 })();

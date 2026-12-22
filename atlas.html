@@ -7,47 +7,20 @@
 <script src="assets/juz.js"></script><script src="assets/couleurs.js"></script><link rel="stylesheet" href="assets/design-system.css?v=cartes1" data-design-system><script src="assets/lecture.js?v=fil-sourate1"></script><script src="assets/langue.js"></script>
 <link rel="stylesheet" href="assets/univers.css"><link rel="stylesheet" href="assets/fil-or-global.css?v=31"><link rel="stylesheet" href="assets/carte-sourate.css?v=v52">
 <style>
-/* La zone qui défile dans la carte doit porter touch-action, sinon le glissement horizontal est perdu au doigt. */
-.arbre .ab-carte,.arbre .ab-carte *{touch-action:pan-y}
-/* Cartes à glisser : une carte à la fois, à droite pour choisir, à gauche pour passer. */
+/* Les cartes sont celles des sourates (assets/carte-cadre.js) ; cette page garde la liste des versets choisis. */
 .arbre [hidden]{display:none!important}
 .arbre button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-.arbre .ab-ou{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:24px;margin:0 2px 8px;color:var(--mut);font-size:14px}
-.arbre .ab-ou .arx{margin:0;font-size:18px;color:inherit}
-.arbre .ab-ou>:first-child{min-width:0}
-.arbre .ab-ou>:last-child:not(:first-child){flex:none;font-variant-numeric:tabular-nums}
-.arbre .ab-pile{position:relative;height:max(290px,calc(100svh - 390px));margin:0 0 14px}
-.arbre .ab-carte,.arbre .ab-dessous{position:absolute;inset:0;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--or) 75%,transparent);border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--or) 14%,var(--card)),var(--card))}
-.arbre .ab-dessous{inset:14px 12px -8px;opacity:.65}
-.arbre .ab-carte{display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
-/* Au doigt, la carte reçoit le focus à chaque glissement : pas de cadre ; il reste au clavier. */
-@media(hover:none){html:root body #ab-carte#ab-carte:focus-visible{outline:0!important}}
-html[data-ui-page=atlas] body{overflow-x:clip}
-.arbre .ab-corps.ab-reste{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
 .arbre .ab-tete{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;padding:14px 18px 6px;font-size:17px;font-weight:600}
 .arbre .ab-tete .arx{margin:0;font-size:23px}
 .arbre .ab-tete .ab-v{margin-inline-start:auto;color:var(--mut);font-size:14px;font-weight:400}
 .arbre .ab-tete .ab-v .arx{font-size:18px;color:inherit}
-.arbre .ab-corps{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 18px;display:flex;flex-direction:column}
-.arbre .ab-corps>div{margin:auto 0}
 .arbre .ab-ar{margin:0;font:400 calc(28px*var(--tx,1))/1.95 Amiri,serif;direction:rtl;text-align:right;color:var(--ink);overflow-wrap:anywhere}
 .arbre .ab-ar .ab-n{font-size:.75em;color:var(--mut);white-space:nowrap}
 .arbre .ab-fr{margin:10px 0 0;font-size:17px;line-height:1.6;direction:ltr;text-align:left;overflow-wrap:anywhere}
-.arbre .ab-avis{position:absolute;top:56px;z-index:1;padding:6px 14px;border:2px solid;border-radius:12px;background:var(--card);font-weight:700;font-size:17px;opacity:0;pointer-events:none}
-.arbre .ab-avis .arx{margin:0;color:inherit;font-size:20px}
-.arbre .ab-oui{left:16px;color:var(--ok);transform:rotate(-8deg)}
-.arbre .ab-non{right:16px;color:var(--mut);transform:rotate(8deg)}
-.arbre .ab-gestes{display:grid;grid-template-columns:1fr 48px 1fr;gap:10px;direction:ltr}
-.arbre .ab-gestes button,.arbre .ab-boutons button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 8px;min-height:52px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px;font-weight:600}
-.arbre .ab-gestes .arx,.arbre .ab-boutons .arx,.arbre .ab-parcours .arx{margin:0;color:inherit;font-size:19px;font-weight:400}
-.arbre .ab-gestes .ab-choisir{border-color:var(--red);background:var(--red);color:var(--card)}
-.arbre .ab-gestes .ab-choisir:only-child{grid-column:1/-1}
-.arbre .ab-gestes .ab-annuler{padding:0;color:var(--mut)}
-.arbre .ab-gestes svg{width:21px;height:21px}
-.arbre button:disabled{opacity:.4;cursor:default}
-.arbre .ab-parcours{display:flex;gap:10px;margin:10px 0 0}
-.arbre .ab-parcours button{display:flex;flex-direction:column;align-items:center;line-height:1.3;justify-content:center;gap:0 8px;flex:1;min-height:44px;padding:4px 10px;border:0;background:none;color:var(--red);font-size:14px;font-weight:600}
+.arbre .ab-boutons button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 8px;min-height:52px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px;font-weight:600}
+.arbre .ab-boutons .arx{margin:0;color:inherit;font-size:19px;font-weight:400}
 .arbre h2.ab-titre{margin:4px 0 12px;font:600 19px/1.4 Literata,Georgia,serif;text-align:start}
+html:root body .arbre h2.ab-titre[tabindex]:focus-visible{outline:0!important}
 .arbre h2.ab-titre .arx{font-size:23px}
 .arbre .ab-choisis{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .arbre .ab-choisis li{padding:12px 2px 16px;border-bottom:1px solid var(--line)}
@@ -68,4 +41,4 @@ html[data-ui-page=atlas] body{overflow-x:clip}
 <p id="ab-bilan" class="ab-bilan" role="status"></p>
 <textarea id="ab-texte" readonly hidden></textarea>
 </main>
-<script src="sourates.js"></script><script src="assets/arbre-basmala.js"></script></body></html>
+<script src="sourates.js"></script><script src="assets/carte-cadre.js"></script><script src="assets/arbre-basmala.js"></script></body></html>

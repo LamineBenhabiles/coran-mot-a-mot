@@ -9,6 +9,7 @@
  let actif=null,pleinActif=null;
  window.cadreEtat=()=>actif&&actif.etat();
  window.cadreAller=n=>actif&&actif.aller(n);
+ window.cadreAnnuler=()=>actif&&actif.annuler();
  window.cadreFermer=()=>actif&&actif.fermer&&actif.fermer();
  window.cadreOuvrir=(s,v)=>lecture.consulter(s,v,page(s)+(s===1?"#lire":""));
  const css=document.createElement("style");
@@ -20,7 +21,8 @@
   // iOS annulait alors le geste (touchcancel) et le balayage vers le haut ne changeait plus de carte.
   "body.carte-plein-fige{position:fixed;left:0;right:0;width:100%;overflow:hidden}";
  document.head.append(css);
- function monter(hote,{items,identifiant=x=>x.s+":"+x.v,cle,debut,fermer,query="",progression}){
+ function monter(hote,{items,identifiant=x=>x.s+":"+x.v,cle,debut,fermer,query="",progression,suivre,etat,annuler}){
+  // suivre(n) : liste construite au fil des gestes (Atlas) ; renvoie la carte suivante, null pour finir, undefined pour rester.
   // Un lecteur plein écran précédent doit être fermé, pas seulement vidé.
   if(pleinActif&&pleinActif.hote!==hote)pleinActif.fermer();
   actif?.detruire();
@@ -44,9 +46,11 @@
   }
   const moi=actif={
    fermer,
-   etat:()=>({index,premier:index===0,dernier:index===items.length-1,pos:(index+1)+" / "+items.length,fermer:!!fermer}),
+   etat:()=>({index,premier:index===0,dernier:index===items.length-1,pos:(index+1)+" / "+items.length,fermer:!!fermer,attente,...etat?.()}),
+   annuler(){const x=!attente&&annuler?.();if(x){items=[x];index=0;montrer(false)}},
    aller(n){
     if(attente)return;
+    if(suivre){const x=suivre(n);if(x===null)fermer?.();else if(x){items=[x];index=0;montrer(false)}return}
     if(index+n>=items.length){progression?.();fermer&&fermer();return}
     if(index+n<0)return;
     index+=n;montrer(n<0);
