@@ -581,3 +581,8 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Remplace la carte « Reprendre ma lecture » et la ligne « Aujourd’hui » par une seule surface « Mon cheminement — رحلتي », lien vers Activité, avec exactement l’icône de courbe de la ligne précédente. Les trois chiffres du jour conservent leur définition et leurs clés existantes : versets distincts, mots lus et parties terminées contenant un verset lu aujourd’hui.
 - Sept repères passifs pour les sept dates locales jusqu’à aujourd’hui inclus ; une coche signale une lecture enregistrée (versets ou mots lus). Aucun objectif, classement, série obligatoire ni récompense. Une courte phrase d’encouragement non coranique accompagne l’état réel.
 - La liste des sourates vient directement sous cette surface ; une sourate reprend toujours au verset mémorisé via le mécanisme commun, sans modifier les clés, compteurs, favoris ou routes. L’écran #sourates conserve son catalogue seul. Le doré est réservé au repère d’activité et à la progression.
+
+## Accueil : carte Mon cheminement compacte (V49)
+
+- Carte à hauteur réduite : titre et icône Activité conservés, chiffres du jour compacts, sept repères hebdomadaires regroupés sur une ligne (deux rangées de repères sur les très petits écrans), phrase courte maintenue. Espacement réduit avant la liste des sourates.
+- Motif décoratif en filigrane : étoile à huit branches centrale dorée, entourée de huit étoiles plus petites, adapté aux couleurs du thème. Motif non interactif, masqué aux lecteurs d’écran et derrière le contenu ; aucune signification religieuse ou affirmation structurelle n’est attribuée au décor. Les données et la navigation restent inchangées.
