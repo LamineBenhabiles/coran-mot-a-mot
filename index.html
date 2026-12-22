@@ -412,27 +412,32 @@ html[data-ecran=comprendre] body #parts .fs{display:none!important}
 
 </style>
 <style>
-/* Mon cheminement : une seule carte de suivi, avec l'icône Activité existante. */
-#aujourdhui{display:block;width:100%;min-width:0;margin:0 0 var(--ui-space-3);padding:var(--ui-space-3) var(--ui-space-4);border:1px solid var(--line);border-radius:var(--ui-radius);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--ui-reflet),var(--ui-ombre-carte)}
+/* Mon cheminement : carte compacte, motif géométrique décoratif en filigrane. */
+.bloc-reprise{margin-bottom:12px}
+#aujourdhui{position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;min-width:0;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--ui-radius);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--ui-reflet),var(--ui-ombre-carte)}
 #aujourdhui:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-#aujourdhui .chemin-titre{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 16px/1.4 var(--ui-font)}
-#aujourdhui .ic-act{width:22px;height:22px;flex:none;color:var(--or,var(--red))}
-#aujourdhui .chemin-titre .arx{font:400 21px/1.4 var(--ui-ar);color:var(--red)}
-#aujourdhui .fl{margin-inline-start:auto;color:var(--mut);font:24px/1 Georgia,serif}
+#aujourdhui .chemin-motif{position:absolute;z-index:0;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:clamp(112px,43%,180px);height:auto;max-height:calc(100% - 8px);pointer-events:none;color:var(--red);opacity:.22}
+#aujourdhui .chemin-motif .centre{stroke:var(--or,var(--red))}
+#aujourdhui > :not(.chemin-motif){position:relative;z-index:1}
+#aujourdhui .chemin-titre{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 15px/1.25 var(--ui-font)}
+#aujourdhui .ic-act{width:19px;height:19px;flex:none;color:var(--or,var(--red))}
+#aujourdhui .chemin-titre .arx{font:400 19px/1.2 var(--ui-ar);color:var(--red)}
+#aujourdhui .fl{margin-inline-start:auto;color:var(--mut);font:22px/1 Georgia,serif}
 html[data-langue=ar] #aujourdhui .fl{transform:rotate(180deg)}
-#aujourdhui .chemin-jour{display:block;margin:8px 0 4px;color:var(--mut);font-size:13px}
+#aujourdhui .chemin-jour{display:block;margin:3px 0 1px;color:var(--mut);font-size:13px;line-height:1.2}
 #aujourdhui .chemin-chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:start}
 #aujourdhui .chemin-chiffres>span{min-width:0}
-#aujourdhui .chemin-chiffres b{display:block;color:var(--ink);font:600 clamp(19px,5.5vw,26px)/1.2 var(--ui-font);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-#aujourdhui .chemin-chiffres small{display:block;font-size:13px;color:var(--mut);line-height:1.4}
-#aujourdhui .chemin-rythme{display:block;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
-#aujourdhui .chemin-rythme>small{font-size:13px;color:var(--mut)}
-#aujourdhui .chemin-semaine{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:5px;text-align:center}
-#aujourdhui .chemin-date{display:grid;justify-items:center;gap:3px;color:var(--mut);font-size:13px;line-height:1.3}
-#aujourdhui .chemin-point{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font:600 14px/1 var(--ui-font);color:var(--ink)}
+#aujourdhui .chemin-chiffres b{display:block;color:var(--ink);font:600 clamp(18px,5vw,21px)/1.15 var(--ui-font);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#aujourdhui .chemin-chiffres small{display:block;font-size:13px;color:var(--mut);line-height:1.2}
+#aujourdhui .chemin-rythme{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+#aujourdhui .chemin-rythme>small{flex:none;font-size:13px;color:var(--mut)}
+#aujourdhui .chemin-semaine{display:grid;flex:1;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+#aujourdhui .chemin-date{display:flex;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:13px;line-height:1.2}
+#aujourdhui .chemin-point{display:grid;flex:none;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);font:600 13px/1 var(--ui-font);color:var(--ink)}
 #aujourdhui .chemin-date.actif .chemin-point{background:color-mix(in srgb,var(--or,var(--red)) 20%,var(--card));border-color:var(--or,var(--red))}
-#aujourdhui .chemin-date.courant .chemin-point{outline:1px solid var(--mut);outline-offset:2px}
-#aujourdhui .chemin-phrase{display:block;margin:8px 0 0;text-align:center;font-size:13px;font-style:italic;color:var(--mut)}
+#aujourdhui .chemin-date.courant .chemin-point{outline:1px solid var(--mut);outline-offset:1px}
+#aujourdhui .chemin-phrase{display:block;margin:4px 0 0;text-align:center;font-size:13px;line-height:1.25;font-style:italic;color:var(--mut)}
+@media(max-width:350px){#aujourdhui .chemin-date{flex-direction:column;gap:1px}#aujourdhui{padding-inline:9px}}
 </style>
 <div class="bloc-reprise"><a id="aujourdhui" href="activite.html"></a></div>
 
@@ -496,12 +501,12 @@ function accueil(){
  const ar=document.documentElement.dataset.langue==="ar",locale=ar?"ar":"fr-CA",n=x=>x.toLocaleString(locale);
  const jours=Array.from({length:7},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i),key=dateCle(d);return {d,actif:total(hist[key])>0||Number(mots[key])>0,aujourd:i===6}});
  const nb=jours.filter(j=>j.actif).length;
- const jourNom=d=>d.toLocaleDateString(locale,{weekday:"short"}).replace(/\.$/,"");
+ const jourNom=d=>d.toLocaleDateString(locale,{weekday:"narrow"});
  const semaine=jours.map(j=>{const label=j.d.toLocaleDateString(locale,{weekday:"long",day:"numeric",month:"long"})+" · "+(j.actif?(ar?"قراءة مسجّلة":"lecture enregistrée"):(ar?"لا قراءة مسجّلة":"aucune lecture enregistrée"));return `<span class="chemin-date${j.actif?" actif":""}${j.aujourd?" courant":""}" title="${label}"><span class="chemin-point">${j.actif?"✓":"·"}</span><span>${jourNom(j.d)}</span></span>`}).join("");
  const phrase=!v&&!m?(ar?"تبدأ كل رحلة بآية.":"Chaque chemin commence par un verset."):nb>=3?(ar?"المداومة تعمّق الفهم.":"La constance nourrit la compréhension."):(ar?"آية بعد آية.":"Un verset à la fois.");
  const metrique=(val,label)=>`<span><b>${n(val)}</b><small>${label}</small></span>`;
- el.innerHTML='<span class="chemin-titre"><svg class="ic-act" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="frx">Mon cheminement</span><span class="arx" lang="ar">رحلتي</span><span class="fl" aria-hidden="true">›</span></span>'+
- `<span class="chemin-jour">${ar?"اليوم":"Aujourd’hui"}</span><span class="chemin-chiffres">${metrique(v,ar?"آيات مقروءة":v===1?"Verset lu":"Versets lus")}${metrique(m,ar?"كلمات مقروءة":m===1?"Mot lu":"Mots lus")}${metrique(c,ar?"قلوب":c===1?"Cœur":"Cœurs")}</span><span class="chemin-rythme"><small>${ar?"القراءة خلال آخر ٧ أيام":"Lecture · 7 derniers jours"}</small><span class="chemin-semaine" aria-hidden="true">${semaine}</span></span><span class="chemin-phrase">${phrase}</span>`;
+ el.innerHTML='<svg class="chemin-motif" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><g id="chemin-etoile"><rect x="-14" y="-14" width="28" height="28"/><path d="M0 -20 20 0 0 20 -20 0Z"/><circle r="5"/></g></defs><g><use href="#chemin-etoile" transform="translate(120 30)"/><use href="#chemin-etoile" transform="translate(184 56)"/><use href="#chemin-etoile" transform="translate(210 120)"/><use href="#chemin-etoile" transform="translate(184 184)"/><use href="#chemin-etoile" transform="translate(120 210)"/><use href="#chemin-etoile" transform="translate(56 184)"/><use href="#chemin-etoile" transform="translate(30 120)"/><use href="#chemin-etoile" transform="translate(56 56)"/></g><g class="centre"><circle cx="120" cy="120" r="40" stroke-dasharray="3 4"/><use href="#chemin-etoile" transform="translate(120 120) scale(1.8)"/></g></svg><span class="chemin-titre"><svg class="ic-act" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="frx">Mon cheminement</span><span class="arx" lang="ar">رحلتي</span><span class="fl" aria-hidden="true">›</span></span>'+
+ `<span class="chemin-jour">${ar?"اليوم":"Aujourd’hui"}</span><span class="chemin-chiffres">${metrique(v,ar?"آيات مقروءة":v===1?"Verset lu":"Versets lus")}${metrique(m,ar?"كلمات مقروءة":m===1?"Mot lu":"Mots lus")}${metrique(c,ar?"قلوب":c===1?"Cœur":"Cœurs")}</span><span class="chemin-rythme"><small>${ar?"٧ أيام":"7 jours"}</small><span class="chemin-semaine" aria-hidden="true">${semaine}</span></span><span class="chemin-phrase">${phrase}</span>`;
  el.setAttribute("aria-label",ar?`رحلتي: اليوم ${n(v)} آية، ${n(m)} كلمة، ${n(c)} قلب. قراءة في ${n(nb)} من آخر ٧ أيام. افتح النشاط`:`Mon cheminement : aujourd’hui, ${n(v)} versets, ${n(m)} mots lus, ${n(c)} cœurs. Lecture enregistrée ${nb} jour${nb===1?"":"s"} sur les 7 derniers. Ouvrir Activité`);
 }
 accueil();
