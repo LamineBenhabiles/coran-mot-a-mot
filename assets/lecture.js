@@ -3,7 +3,7 @@
  const root=document.documentElement,source=document.currentScript?.src;
  if(!source)return;
  const routes={
- "fatiha.html": ["Le Coran à travers Al-Fâtiha","القرآن من خلال الفاتحة","index.html","index.html","catalogue"],
+ "fatiha.html": ["Le Coran à travers Al-Fâtiha","القرآن من خلال الفاتحة","explorer.html","explorer.html","catalogue"],
  "index.html": [
   "Lire",
   "اقرأ",
@@ -11,18 +11,18 @@
   "index.html",
   "lecture"
  ],
- "comprendre.html": [
-  "Comprendre",
-  "افهم",
+ "explorer.html": [
+  "Explorer",
+  "استكشف",
   null,
-  "comprendre.html",
+  "explorer.html",
   "catalogue"
  ],
  "vocabulaire.html": [
-  "Apprendre",
-  "تعلّم",
-  null,
-  "vocabulaire.html",
+  "Apprendre les mots",
+  "تعلّم الكلمات",
+  "pratiquer.html",
+  "pratiquer.html",
   "catalogue"
  ],
  "pratiquer.html": [
@@ -30,13 +30,6 @@
   "تدبّر",
   null,
   "pratiquer.html",
-  "catalogue"
- ],
- "explorer.html": [
-  "Explorer",
-  "استكشف",
-  null,
-  "explorer.html",
   "catalogue"
  ],
  "espace.html": [
@@ -49,8 +42,8 @@
  "atlas.html": [
   "Atlas coranique",
   "أطلس القرآن",
-  "explorer.html",
-  "explorer.html",
+  "pratiquer.html",
+  "pratiquer.html",
   "atlas"
  ],
  "recherche.html": [
@@ -77,29 +70,29 @@
  "themes.html": [
   "Thèmes",
   "المواضيع",
-  "comprendre.html",
-  "comprendre.html",
+  "explorer.html",
+  "explorer.html",
   "catalogue"
  ],
  "questions.html": [
   "Questions du Coran",
   "أسئلة القرآن",
-  "comprendre.html",
-  "comprendre.html",
+  "pratiquer.html",
+  "pratiquer.html",
   "catalogue"
  ],
  "paraboles.html": [
   "Paraboles",
   "الأمثال",
-  "comprendre.html",
-  "comprendre.html",
+  "explorer.html",
+  "explorer.html",
   "catalogue"
  ],
  "annonces.html": [
-  "Annonces",
+  "Bonnes nouvelles et avertissements",
   "بشارة ونذارة",
-  "comprendre.html",
-  "comprendre.html",
+  "explorer.html",
+  "explorer.html",
   "cartes"
  ],
  "sira.html": [
@@ -1164,7 +1157,6 @@
     }
     const rubriques = [
       ["Lire", "./", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14","اقرأ"],
-      ["Comprendre", "comprendre.html", "M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z","افهم"],
       ["Explorer", "explorer.html", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16 8l-2.5 5.5L8 16l2.5-5.5z","استكشف"],
       ["Apprendre", "vocabulaire.html", "M3 5h12M8 3v2M5 8q3 5 7 7M12 5q-1 7-9 11M13 20l4-10 4 10M15 16h4","تعلّم"],
       ["Pratiquer", "pratiquer.html", "M12 20S3 14 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14 12 20 12 20z","تدبّر"],
@@ -1177,11 +1169,11 @@
       ["Thèmes", "themes.html", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","المواضيع"],
       ["Questions", "questions.html", "M4 4h16v13H9l-5 4zM9 8a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 2h.01","الأسئلة"],
       ["Atlas coranique", "atlas.html", "M12 3v5M12 16v5M3 12h5m8 0h5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z","أطلس القرآن"],
-      ["Paraboles", "paraboles.html", "M9 18h6M10 22h4M8 15a6 6 0 1 1 8 0l-1 3H9z","الأمثال"],
-      ["Annonces", "annonces.html", "M3 9h5l12-5v15L8 14H3zM8 9v5m-3 0 2 6h4l-2-5","بشارة ونذارة"],
+      ["Paraboles", "paraboles.html", "M10 7H4.5v6H10V7zm0 6c0 2.4-1.2 3.9-3.6 4.6M19.5 7H14v6h5.5V7zm0 6c0 2.4-1.2 3.9-3.6 4.6","الأمثال"],
+      ["Bonnes nouvelles et avertissements", "annonces.html", "M3 9h5l12-5v15L8 14H3zM8 9v5m-3 0 2 6h4l-2-5","بشارة ونذارة"],
       ["Sîra", "sira.html", "M5 6h14v12H5zM5 6a2 2 0 0 1 0-4h14a2 2 0 0 1 0 4M5 18a2 2 0 0 0 0 4h14a2 2 0 0 0 0-4M9 10h6m-6 4h4","السيرة"],
       ["Tesbih", "tesbih.html", "M12 3a2 2 0 1 0 .01 0M7.5 5.5a1.6 1.6 0 1 0 .01 0M16.5 5.5a1.6 1.6 0 1 0 .01 0M5 10a1.6 1.6 0 1 0 .01 0M19 10a1.6 1.6 0 1 0 .01 0M6 14.6a1.6 1.6 0 1 0 .01 0M18 14.6a1.6 1.6 0 1 0 .01 0M12 17v4m-2 0h4","التسبيح"],
-      ["Dans ma vie", "vie.html", "M12 21s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 6c-2.2 4.6-9.2 9-9.2 9zM9 12h6M12 9v6","في حياتي"],
+      ["Dans ma vie", "vie.html", "M12 8a4 4 0 1 0 .01 0M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4","في حياتي"],
       ["Terminer le Coran", "khatm.html", "M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z","ختم القرآن"]
     ];
     if (barre.dataset.installee) return;
@@ -1196,7 +1188,7 @@
       if (dessin) el.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + dessin + '"/></svg>';
       else if (chemin === "favoris.html") el.innerHTML = CoranUI.favoris(true);
       else el.innerHTML = '<span class="ic-allah" lang="ar" dir="rtl" aria-hidden="true">الله</span>';
-      const court = chemin==="noms-allah.html"?"Allah":chemin==="khatm.html"?"Khatm":chemin==="vie.html"?"Ma vie":nom;
+      const court = chemin==="noms-allah.html"?"Allah":chemin==="khatm.html"?"Khatm":chemin==="vie.html"?"Ma vie":chemin==="annonces.html"?"Annonces":nom;
       const lib = document.createElement("small"); lib.className = "lib"; lib.textContent = document.documentElement.dataset.langue==="ar" ? (rubriques.find(x=>x[1]===chemin)?.[3]||court) : court; el.append(lib);
       el.href = new URL(chemin, racine).href;
       if (location.pathname.replace(/index\.html$/, "") === new URL(el.href).pathname) el.setAttribute("aria-current", "page");
@@ -1251,13 +1243,13 @@
         caseMenu.disabled = !personnalise || (!caseMenu.checked && choix.length >= 5);
         caseMenu.parentElement.querySelector("small").textContent = caseMenu.checked ? choix.indexOf(id)+1 : "";
       }
-      if (info) info.textContent = personnalise ? choix.length + "/5 · " + (choix.length === 5 ? "Décoche un raccourci pour en ajouter un autre." : "Les raccourcis apparaissent dans l’ordre de sélection.") : "Les cinq univers sont affichés. Active le menu personnalisé pour retrouver tes anciens raccourcis ou les modifier.";
+      if (info) info.textContent = personnalise ? choix.length + "/5 · " + (choix.length === 5 ? "Décoche un raccourci pour en ajouter un autre." : "Les raccourcis apparaissent dans l’ordre de sélection.") : "Les quatre onglets sont affichés. Active le menu personnalisé pour retrouver tes anciens raccourcis ou les modifier.";
     }
     function chargerMenu() {
       try {
         const liste = JSON.parse(localStorage.getItem(cle));
         personnalise=localStorage.getItem(cleMode)==="oui";
-        choix = Array.isArray(liste) ? [...new Set(liste.filter(id => liens.has(id)))].slice(0,5) : defaut.slice();
+        choix = Array.isArray(liste) ? [...new Set(liste.map(id => id==="comprendre.html" ? "explorer.html" : id).filter(id => liens.has(id)))].slice(0,5) : defaut.slice();
         if(!choix.length)choix=defaut.slice();
       } catch { choix = defaut.slice(); personnalise=false; }
       afficher();
@@ -2310,18 +2302,18 @@
   return ecrire.apply(this,arguments);
  };
 })();
-// Version 19 : barre du bas à quatre onglets (Lire · Découvrir · Pratiquer · Moi).
+// Version 61 : barre du bas à quatre onglets (Lire · Explorer · Pratiquer · Moi). Explorer réunit Comprendre et Découvrir.
 // « Apprendre » devient « Apprendre les mots » dans Pratiquer (Lamine : Pratiquer = je m’entraîne) ; noms français et arabes alignés.
 (() => {
  const ui=window.CoranUI;if(!ui||!ui.routes)return;
- const R=ui.routes,noms={"explorer.html":["Découvrir","اكتشف"],"pratiquer.html":["Pratiquer","طبّق"],"espace.html":["Moi","أنا"],"vocabulaire.html":["Apprendre les mots","تعلّم الكلمات"]};
+ const R=ui.routes,noms={"pratiquer.html":["Pratiquer","طبّق"],"espace.html":["Moi","أنا"],"vocabulaire.html":["Apprendre les mots","تعلّم الكلمات"]};
  for(const [p,[fr,ar]] of Object.entries(noms))if(R[p]){R[p][0]=fr;R[p][1]=ar}
  if(R["vocabulaire.html"]){R["vocabulaire.html"][2]="pratiquer.html";R["vocabulaire.html"][3]="pratiquer.html"}
  if(R["racine.html"])R["racine.html"][3]="pratiquer.html";
  // Fil d’or global : même enveloppe que les autres pages (titre, retour « ‹ Lire »).
- if(!R["fil-or.html"])R["fil-or.html"]=["Fil d’or global","الخيط الناظم للقرآن","index.html","index.html","catalogue"];
+ if(!R["fil-or.html"])R["fil-or.html"]=["Fil d’or global","الخيط الناظم للقرآن","explorer.html","explorer.html","catalogue"];
  if(ui.page==="fil-or.html"&&window.top===window.self){const h=document.documentElement;h.dataset.uiShell="page";h.dataset.uiLayout="catalogue"}
- // V27 : Al-Fâtiha et le Fil d’or sont rangés dans Découvrir (retour et onglet actif).
+ // V27 : Al-Fâtiha et le Fil d’or sont rangés dans Explorer (retour et onglet actif).
  for(const p of ["fatiha.html","fil-or.html"])if(R[p]){R[p][2]="explorer.html";R[p][3]="explorer.html"}
  const ar=()=>document.documentElement.dataset.langue==="ar";
  function renommer(){
@@ -2334,9 +2326,8 @@
     const s=el.querySelector("span");el.firstChild.textContent=fr;if(s)s.textContent=a;
    }
   }
-  for(const el of document.querySelectorAll("a.retour-univers"))if(el.textContent.trim()==="‹ Explorer")el.textContent="‹ Découvrir";
  }
- const anciens={"Explorer":"Découvrir","Apprendre":"Apprendre les mots","Mon espace":"Moi"};
+ const anciens={"Apprendre":"Apprendre les mots","Mon espace":"Moi"};
  if(window.lecture&&typeof lecture.retour==="function"){
   const retour=lecture.retour;
   lecture.retour=function(el,fr,arabe){
