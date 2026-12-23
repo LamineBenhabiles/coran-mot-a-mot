@@ -36,6 +36,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
     if(meme)return;
     const [type,n]=ic.dataset.legende.split(":"),vs=VERSETS_SAJDA[n]||[];
     const texte=type==="s"?[(vs.length>1?"Versets de prosternation : ":"Verset de prosternation : ")+vs.join(" et "),(vs.length>1?"آيتا سجدة: ":"آية سجدة: ")+vs.map(v=>v.toLocaleString("ar-EG")).join(" و")]
+      :type==="c"?["Un cœur se gagne quand tu as lu tous les versets d’une partie de sourate.","تكسب قلبًا عندما تقرأ كل آيات مقطع من السورة."]
       :type==="m"?["Kaaba : sourate mecquoise","سورة مكية"]:["Coupole verte : sourate médinoise","سورة مدنية"];
     bulle=document.createElement("div");bulle.className="bulle-legende";bulle.setAttribute("role","status");bulle.source=ic;
     bulle.innerHTML=`<span class="frx">${texte[0]}</span><span class="arx" lang="ar" dir="rtl">${texte[1]}</span>`;

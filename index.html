@@ -460,6 +460,12 @@ html[data-langue=ar] #aujourdhui .fl{transform:rotate(180deg)}
 @media(max-width:370px){#aujourdhui .chemin-motif{inset-inline-end:-72px}}
 @media(max-width:480px){#aujourdhui .chemin-date{flex-direction:column;gap:3px}}
 @media(max-width:350px){#aujourdhui{padding-inline:9px}}
+/* V61 : flèche et jour actuel plus lisibles ; les cœurs s’expliquent au toucher. */
+html body #aujourdhui .fl{color:var(--ink);font-size:25px}
+#aujourdhui .chemin-motif{opacity:.17}
+html body #aujourdhui .chemin-date.courant{color:var(--ink);background:color-mix(in srgb,var(--or,var(--red)) 24%,transparent);border-radius:9px;padding-block:3px;margin-block:-3px}
+#aujourdhui [data-legende]{cursor:help}
+#aujourdhui [data-legende] small{text-decoration:underline dotted;text-underline-offset:3px}
 </style>
 <div class="bloc-reprise"><a id="aujourdhui" href="activite.html"></a><button type="button" id="reprendre" hidden></button></div>
 
@@ -529,9 +535,9 @@ function accueil(){
  const jourNom=d=>{if(ar)return d.toLocaleDateString(locale,{weekday:"narrow"});return ["Di","Lu","Ma","Me","Je","Ve","Sa"][d.getDay()]};
  const semaine=jours.map(j=>{const label=j.d.toLocaleDateString(locale,{weekday:"long",day:"numeric",month:"long"})+" · "+(j.actif?(ar?"قراءة مسجّلة":"lecture enregistrée"):(ar?"لا قراءة مسجّلة":"aucune lecture enregistrée"));return `<span class="chemin-date${j.actif?" actif":""}${j.aujourd?" courant":""}" title="${label}"><span class="chemin-point">${j.actif?"✓":"·"}</span><span>${jourNom(j.d)}</span></span>`}).join("");
  const phrase=!v&&!m?(ar?"تبدأ كل رحلة بآية.":"Chaque chemin commence par un verset."):nb>=3?(ar?"المداومة تعمّق الفهم.":"La constance nourrit la compréhension."):(ar?"آية بعد آية.":"Un verset à la fois.");
- const metrique=(val,label)=>`<span${val?"":' class="zero"'}><b>${n(val)}</b><small>${label}</small></span>`;
+ const metrique=(val,label,legende="")=>`<span${val?"":' class="zero"'}${legende}><b>${n(val)}</b><small>${label}</small></span>`;
  el.innerHTML='<svg class="chemin-motif" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><g id="chemin-etoile"><rect x="-14" y="-14" width="28" height="28"/><path d="M0 -20 20 0 0 20 -20 0Z"/><circle r="5"/></g></defs><g><use href="#chemin-etoile" transform="translate(120 30)"/><use href="#chemin-etoile" transform="translate(184 56)"/><use href="#chemin-etoile" transform="translate(210 120)"/><use href="#chemin-etoile" transform="translate(184 184)"/><use href="#chemin-etoile" transform="translate(120 210)"/><use href="#chemin-etoile" transform="translate(56 184)"/><use href="#chemin-etoile" transform="translate(30 120)"/><use href="#chemin-etoile" transform="translate(56 56)"/></g><g class="centre"><circle cx="120" cy="120" r="40" stroke-dasharray="3 4"/><use href="#chemin-etoile" transform="translate(120 120) scale(1.8)"/></g></svg><span class="chemin-titre"><svg class="ic-act" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="frx">Mon cheminement</span><span class="arx" lang="ar">رحلتي</span><span class="fl" aria-hidden="true">›</span></span>'+
- `<span class="chemin-jour">${ar?"اليوم":"Aujourd’hui"}</span><span class="chemin-chiffres">${metrique(v,ar?"آيات مقروءة":v===1?"Verset lu":"Versets lus")}${metrique(m,ar?"كلمات مقروءة":m===1?"Mot lu":"Mots lus")}${metrique(c,ar?"قلوب":c===1?"Cœur":"Cœurs")}</span><span class="chemin-rythme"><small>${rythme}</small><span class="chemin-semaine" aria-hidden="true">${semaine}</span></span><span class="chemin-phrase">${phrase}</span>`;
+ `<span class="chemin-jour">${ar?"اليوم":"Aujourd’hui"}</span><span class="chemin-chiffres">${metrique(v,ar?"آيات مقروءة":v===1?"Verset lu":"Versets lus")}${metrique(m,ar?"كلمات مقروءة":m===1?"Mot lu":"Mots lus")}${metrique(c,ar?"قلوب":c===1?"Cœur gagné":"Cœurs gagnés",' data-legende="c:0" role="button" tabindex="0"')}</span><span class="chemin-rythme"><small>${rythme}</small><span class="chemin-semaine" aria-hidden="true">${semaine}</span></span><span class="chemin-phrase">${phrase}</span>`;
  el.setAttribute("aria-label",ar?`رحلتي: اليوم ${n(v)} آية، ${n(m)} كلمة، ${n(c)} قلب. قراءة في ${n(nb)} من آخر ٧ أيام. ${serie>1?rythme+". ":""}افتح النشاط`:`Mon cheminement : aujourd’hui, ${n(v)} versets, ${n(m)} mots lus, ${n(c)} cœurs. Lecture enregistrée ${nb} jour${nb===1?"":"s"} sur les 7 derniers${serie>1?`, dont ${rythme}`:""}. Ouvrir Activité`);
  // V51 : reprendre au dernier verset ouvert ; sourate terminée : la suivante ; jamais lu : Al-Fâtiha.
  const b=document.getElementById("reprendre"),d=lecture.dernier();
@@ -822,7 +828,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updat
   $("etat-lecture").textContent=[actif("frd")?tr("Français d’abord","الفرنسية أولًا"):tr("Arabe d’abord","العربية أولًا"),actif("defilement")?(rythme.value==="rapide"?tr("Rapide","سريع"):tr("Adaptatif","ذكي")):tr("Manuel","يدوي"),actif("transitions-lecture")?tr("Avec transitions","مع الربط"):tr("Sans transitions","دون ربط"),sens==="vertical"?tr("Vertical","عمودي"):tr("Horizontal","أفقي")].join(sep);
   $("etat-aspect").textContent=themeNom[th]+sep+(actif("ccOn")?tr("Mots en couleur","كلمات ملوّنة"):tr("Sans couleurs","دون ألوان"));
   $("etat-langue").textContent={fr:"Français",ar:"العربية",deux:"Français et arabe"}[langueActuelle()];
-  $("etat-menu").textContent=document.documentElement.dataset.menuPersonnalise==="oui"?P.querySelectorAll('#choix-menu-bas input:not(#menu-mode-personnalise):checked').length+tr("/5 raccourcis"," من ٥ اختصارات"):tr("Cinq univers","خمسة أقسام");
+  $("etat-menu").textContent=document.documentElement.dataset.menuPersonnalise==="oui"?P.querySelectorAll('#choix-menu-bas input:not(#menu-mode-personnalise):checked').length+tr("/5 raccourcis"," من ٥ اختصارات"):tr("Quatre onglets","أربعة أقسام");
   apercu();
  }
  function afficher(id,focus=true){

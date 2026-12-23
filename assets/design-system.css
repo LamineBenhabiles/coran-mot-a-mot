@@ -875,3 +875,20 @@ html:root[data-ui-page=salons][data-ui-shell=page] main form button:not(:disable
 @media(max-width:370px){html[data-ui-page] body>.raccourcis-accueil a .lib{letter-spacing:-.045em}}
 /* V52 : barre de navigation presque opaque, pour que les cartes et leur lueur ne transparaissent plus. */
 html:root[data-ui-page] body>.raccourcis-accueil{background:color-mix(in srgb,var(--ui-barre) 40%,var(--card))}
+/* V61 — Quatre onglets : catalogues ramassés pour tenir sur un écran d’iPhone, loupe d’Explorer dans l’en-tête. */
+html:root[data-ui-shell=page]:is([data-ui-page=explorer],[data-ui-page=pratiquer],[data-ui-page=espace]) body main.univers .tile{min-height:62px;padding-block:9px}
+html:root[data-ui-page=pratiquer] body main.univers .univers-grid{margin-bottom:8px!important}
+html:root[data-ui-page=pratiquer] body main.univers .group-label{margin:12px 0 6px!important;line-height:1.3}
+@media(max-height:740px){
+ html:root[data-ui-shell=page]:is([data-ui-page=explorer],[data-ui-page=pratiquer]) body main.univers .tile{min-height:52px;padding-block:5px}
+ html:root[data-ui-page=pratiquer] body main.univers .group-label{margin:6px 0 4px!important;line-height:22px}
+ html:root[data-ui-page=pratiquer] body main.univers .group-label .arx{line-height:1}
+ html:root[data-ui-page=pratiquer] body main.univers>h1.ui-title{margin-bottom:4px!important}
+}
+#recherche-haut{
+ position:absolute;z-index:7;top:calc(env(safe-area-inset-top,0px) + 10px);
+ right:max(calc(64px + env(safe-area-inset-right,0px)),calc((100% - var(--ui-width))/2 + 64px));
+ width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mut)
+}
+html[data-langue=ar] #recherche-haut{right:auto;left:max(calc(64px + env(safe-area-inset-left,0px)),calc((100% - var(--ui-width))/2 + 64px))}
+html[data-ui-shell=page][data-ui-page=explorer] body{--ui-header-reserve:calc(2 * var(--ui-touch) + var(--ui-space-4))}

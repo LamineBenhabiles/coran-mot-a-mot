@@ -8,7 +8,7 @@ Cette charte fixe les règles communes du site. Elle s’applique à toute nouve
 
 Cette charte est normative, non une simple liste de préférences. Avant toute contribution, lire ce document et les instructions du dépôt (AGENTS.md). Les critères suivants priment sur les choix locaux d’un module :
 
-1. **Un seul site, une seule expérience.** Toute évolution s'inscrit dans l'un des cinq univers, adopte le modèle d'écran et les composants communs, conserve les repères et le comportement déjà appris. Faire évoluer le composant commun avant de multiplier les exceptions locales.
+1. **Un seul site, une seule expérience.** Toute évolution s'inscrit dans l'un des quatre univers, adopte le modèle d'écran et les composants communs, conserve les repères et le comportement déjà appris. Faire évoluer le composant commun avant de multiplier les exceptions locales.
 2. **Le Coran et son fil d’or en premier.** Le lecteur doit pouvoir suivre la progression de la sourate sans perdre sa place. La fidélité aux versets, aux références et aux nuances du texte prime sur la recherche d'une symétrie, d'un thème ou d'un effet visuel.
 3. **Une carte tient dans l'écran.** La carte plein écran, son en-tête, ses commandes et la navigation restent entièrement visibles et stables ; seul le contenu s'adapte. Pour un texte éditorial de transition, réduire la taille de police au besoin avant d'envisager un défilement interne ; respecter la lisibilité et l'agrandissement demandé. Le texte coranique arabe garde sa taille de lecture choisie et son intégrité.
 4. **Une action, un sens, un symbole.** Un cœur valide une partie lue, une étoile enregistre un favori. Un même geste a le même résultat partout. Un écran secondaire ne modifie pas implicitement la progression.
@@ -38,23 +38,24 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 
 | Univers | Destination | Contenus |
 |---|---|---|
-| Lire | index.html | Reprise, progression, sourates → catégories → Ḥizb → Fil d’or global |
-| Explorer | explorer.html | Atlas coranique, personnages et prophètes, thèmes, questions, paraboles, annonces, Sîra |
-| Apprendre | vocabulaire.html | Mots, racines, familles de sens, révision, progression |
-| Pratiquer | pratiquer.html | Tesbih, noms d’Allah, invocations, situations quotidiennes |
-| Mon espace | espace.html | Activité, favoris, Khatm, attestations, réglages, transfert |
+| Lire | index.html | Reprise, Mon cheminement, sourates et catégories |
+| Explorer | explorer.html | Parcours et récits : Al-Fâtiha, Fil d’or global, Personnages, Sîra. Clés de lecture : Thèmes, Paraboles, Bonnes nouvelles et avertissements. Recherche : loupe de l’en-tête |
+| Pratiquer | pratiquer.html | Au quotidien : Tesbih, Invocations, Noms d’Allah, Dans ma vie. Méditer : Atlas coranique, Questions du Coran. Apprendre : Les mots, Ma progression |
+| Moi | espace.html | Activité, Khatm, Favoris, Transférer mon historique |
+
+Répartition décidée par Lamine le 2026-12-23 (V61, voir la fin de ce document) ; elle prime sur les mentions plus anciennes de « Découvrir », « Comprendre » (onglet), « Apprendre » et « Mon espace ».
 
 - Le menu principal est commun à toutes les pages via assets/lecture.js. Le registre `CoranUI.routes` est la source unique des destinations, intitulés français/arabe, univers actifs et parents de retour. Ne pas réintroduire de second menu complet, ni les anciens `nav.onglets` dans les pages.
 - Un contenu a une destination principale ; les autres rubriques peuvent y renvoyer, sans le dupliquer.
 - Les racines Explorer, Apprendre, Pratiquer et Mon espace ont exactement le même modèle de catalogue que Pratiquer : titre bilingue commun, groupes de destinations, une surface par groupe, lignes avec icône, intitulé, description et chevron. Utiliser `main.univers`, `.group-label`, `.univers-grid` et `.tile` avec `assets/univers.css` et `assets/design-system.css`, sans réintroduire de bandeau de sous-onglets, de grille parallèle ou de variante décorative propre à un univers. Lire conserve son catalogue de sourates, sa reprise et ses filtres, mais partage la même enveloppe et le même traitement du titre. Les écrans de travail spécialisés conservent leurs gestes et contenus.
 - Apprendre s’ouvre sur les destinations Mots, Familles de sens, Réviser mes mots et Progression. Les liens directs `#apprendre`, `#familles`, `#familles/<id>`, `#revision`, `#progression` et les anciens liens de niveau restent fonctionnels. Un seul sous-écran s’affiche à la fois, avec un titre et un retour contextuel ; le menu principal reste apparent. Aucune modification des mots, des familles, de la progression ni des cartes de révision.
 - Accueil = lecture : pas d’empilement de raccourcis éditoriaux. L’action de reprise ou de début de lecture précède les indicateurs personnels. Ceux-ci restent consultables sans concurrencer le catalogue des sourates ; l’ordre Sourates → Catégories → Ḥizb → Fil d’or global est maintenu.
-- Deux niveaux de navigation autant que possible. Un seul retour contextuel visible, avec une flèche et le nom de sa destination ; pas de retour redondant sur les pages racines des cinq univers.
+- Deux niveaux de navigation autant que possible. Un seul retour contextuel visible, avec une flèche et le nom de sa destination ; pas de retour redondant sur les pages racines des quatre univers.
 - Revenir à la page ou à la fiche d’origine, avec son ancre et ses paramètres, lorsque le parcours interne est identifié ; préserver son état et sa position autant que possible. En accès direct, revenir au parent explicite de la rubrique, sans dépendre d’un historique externe.
 - Centraliser cette convention dans assets/lecture.js. Précédent / Suivant dans le lecteur désignent uniquement les cartes ou versets ; fermer un panneau reste une action distincte.
 - Le menu personnalisé reste optionnel. Ne jamais écraser les choix ni les historiques existants.
 
-- Accès « Le Coran à travers Al-Fâtiha » (fatiha.html) et « Fil d’or global » (fil-or.html) depuis le parcours pédagogique de l’accueil, dans Lire. Leur conception actuelle est décrite au § 10 (« Parcours Al-Fâtiha et Fil d’or »), qui remplace les anciennes variantes (cellule « Ce que disent les versets », sous-titres numérotés, cartes dorées). Classification pédagogique provisoire, non canonique ; validation exégétique distincte. Aucun changement des cinq univers ni des filtres existants.
+- Accès « Le Coran à travers Al-Fâtiha » (fatiha.html) et « Fil d’or global » (fil-or.html) depuis le parcours pédagogique de l’accueil, dans Lire. Leur conception actuelle est décrite au § 10 (« Parcours Al-Fâtiha et Fil d’or »), qui remplace les anciennes variantes (cellule « Ce que disent les versets », sous-titres numérotés, cartes dorées). Classification pédagogique provisoire, non canonique ; validation exégétique distincte. Aucun changement des quatre univers ni des filtres existants.
 - Cellule de sourate commune (`carteSourate` via `celluleSourate` dans assets/carte-sourate.js) : catalogue Sourates et Atlas. Ne pas recréer de cellule propre à une rubrique ; Al-Fâtiha et le Fil d’or utilisent la liste en fil doré commune (`.fo-*`, § 10).
 
 ## 3. Carte et gestes : convention obligatoire
@@ -114,7 +115,7 @@ Les valeurs communes sont définies dans `assets/design-system.css`. Ne pas red�
 - Quatre familles : catalogue (tuiles et listes au défilement naturel), carte de lecture/révision (hauteur stable, commandes visibles, débordement intérieur si nécessaire), fiche contextuelle (le même panneau et un retour à l’origine), tableau de bord (progression, historique, réglages). N’ajouter un style local que lorsqu’il correspond à une interaction propre : graphe, calendrier, chapelet, etc.
 - Chaque page possède un seul titre de destination, en français et en arabe suivant la langue. La marque « Le Coran mot à mot » reste le titre de l’accueil, pas celui de toutes les rubriques. Les retours et les navigations de cartes restent distincts. Les catalogues Explorer, Apprendre, Pratiquer et Mon espace partagent le même composant de présentation et regroupent les entrées selon l’intention du lecteur ; ne pas répéter les mêmes fonctionnalités dans plusieurs catalogues.
 - Une étoile signifie exclusivement un favori (verset ou sourate) : contour = non enregistré, remplissage = enregistré. Un cœur représente exclusivement une partie intégralement lue. Le repère de consolation utilise une bulle de parole, pas un cœur. Ne pas utiliser un cœur pour l’ajout aux favoris ni comme décoration. Les identifiants techniques historiques, les clés de favoris et les compteurs sont conservés. L’ampoule ouvre la compréhension, le réseau ouvre l’Atlas, le marque-page repère la reprise et l’engrenage ouvre les réglages. Ne pas ajouter un symbole sans légende accessible.
-- Le fil d’or du site est la lecture : comprendre, explorer, apprendre et pratiquer enrichissent le passage ; la consultation d’une connexion ou d’une fiche ne doit pas valider une lecture, et le retour retrouve l’origine. Les cinq univers restent accessibles ; le menu personnalisé et les raccourcis choisis restent disponibles.
+- Le fil d’or du site est la lecture : comprendre, explorer, apprendre et pratiquer enrichissent le passage ; la consultation d’une connexion ou d’une fiche ne doit pas valider une lecture, et le retour retrouve l’origine. Les quatre univers restent accessibles ; le menu personnalisé et les raccourcis choisis restent disponibles.
 - Les lecteurs intégrés plein écran utilisent `CarteCadre.plein` : une seule fenêtre active par document, nettoyage unique même en cas de remplacement ou fermeture native, restitution du défilement et du focus initial si encore présent. Les callbacks de retour propres aux modules restent prioritaires ; l’ouverture et la fermeture ne modifient pas la progression coranique de consultation.
 - Le tiroir natif commun (mot, grille, perspective, repère, Atlas, explication de Saba) se ferme par la croix, le fond extérieur, Échap ou un toucher sur son contenu (hors liens, boutons, champs, échos, contrastes et Atlas ; choix de Lamine, 2026-12-20). Fermé, il est inerte et masqué aux technologies d’assistance. Ouvert, ses commandes restent accessibles au clavier ; les flèches ne changent pas de verset (elles restent disponibles pour changer de mot dans une fiche). Le focus revient au déclencheur encore présent ou au mot sélectionné sur la carte ; les retours dédiés de l’Atlas et des repères priment.
 - L’explication spécifique de Saba conserve sa source et son bouton distinct. Quand le bouton est visible, la rangée d’actions lui réserve une position propre et adapte le pas au nombre de commandes visibles, sans chevauchement ni changement du contenu.
@@ -184,7 +185,7 @@ Les valeurs communes sont définies dans `assets/design-system.css`. Ne pas red�
 - Les 114 sourates partagent lecture.js et extras.js : modifier le composant commun plutôt que copier du code dans chaque fichier.
 - Réutiliser carte-cadre.js, parcours.js, carteRevision et les composants existants. La navigation et les interactions sont séparées des données.
 - Aucun nouveau framework ni dépendance externe sans nécessité explicite.
-- Toute nouvelle fonctionnalité doit être accessible depuis un des cinq univers et, si pertinente, ajoutée à l’index transversal de recherche.
+- Toute nouvelle fonctionnalité doit être accessible depuis un des quatre univers et, si pertinente, ajoutée à l’index transversal de recherche.
 - Ne jamais réinitialiser le localStorage, les favoris, le suivi, les réglages, les comptes tesbih ou les préférences. Maintenir les clés existantes et prévoir des migrations ciblées.
 - Les ajouts doivent fonctionner hors ligne quand leur contenu est préchargé ; mettre à jour sw.js et sa version de cache sans effacer les données personnelles.
 - Documenter dans cette charte toute évolution de convention et signaler les limitations réelles.
@@ -198,7 +199,7 @@ Les valeurs communes sont définies dans `assets/design-system.css`. Ne pas red�
 
 ### Atlas coranique
 
-- Destination : Découvrir → Atlas coranique (atlas.html, assets/arbre-basmala.js, arbre/basmala.json). Depuis la version 54 (Lamine, 22 décembre 2026), la page explore la basmala : de Al-Fâtiha 1, le lecteur choisit un verset, puis un autre, jusqu’à une feuille. Les anciens réseau, recherche et recentrage ont été retirés.
+- Destination : Pratiquer → Méditer → Atlas coranique (atlas.html, assets/arbre-basmala.js, arbre/basmala.json). Depuis la version 54 (Lamine, 22 décembre 2026), la page explore la basmala : de Al-Fâtiha 1, le lecteur choisit un verset, puis un autre, jusqu’à une feuille. Les anciens réseau, recherche et recentrage ont été retirés.
 - Corpus : les 635 versets des 14 sourates rattachées au premier verset d’Al-Fâtiha (96, 74, 73, 97, 53, 42, 15, 41, 98, 25, 87, 27, 72, 80). Un verset n’a qu’une seule place dans l’arbre.
 - Quatre versets au plus par nœud, deux au moins. Un verset qui a peu de versets à lui propose aussi des passerelles : des versets d’autres branches qui lui font écho, présentés comme les autres. Un verset déjà choisi ou passé ne revient pas dans le parcours en cours.
 - Place d’un verset et passerelles : B vient après A si, lus à voix haute l’un après l’autre, B éclaire A sans explication (il définit son mot-clé, en montre l’effet ou le contraste, l’incarne ou le poursuit). Un récit s’ouvre par le verset qui en dit la finalité. Aucun lien généré automatiquement ; ni tafsir ni note éditoriale sur le sens.
@@ -625,3 +626,12 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Six entrées en deux familles séparées par un seul filet : ordre du Coran, Versets, Mots, ordre alphabétique ; puis Messager et Par rôle, chacun avec sa phrase d’aide. Titre en français et en arabe.
 - Versets et Mots tiennent sur une ligne avec ↑ (croissant) et ↓ (décroissant). Toucher le nom choisit l’ordre croissant, puis l’autre sens s’il est déjà actif. Clés de tri inchangées (`tri-sourates`).
 - Option active : fond légèrement teinté et coche, sans bordure. Le focus ne va sur l’option qu’à l’ouverture au clavier. Même style pour la feuille d’Al-Fâtiha (`#faTriChoix`).
+
+## Quatre onglets (V61)
+
+- Lire · Explorer · Pratiquer · Moi (اقرأ · استكشف · طبّق · أنا). Règle de Lamine : dans Explorer on lit pour comprendre, dans Pratiquer on fait quelque chose soi-même. Une seule intention par onglet, une seule carte par destination (« Ma progression » est dans Pratiquer, pas dans Moi ; les réglages sont seulement dans l’engrenage).
+- comprendre.html redirige vers explorer.html#cles ; aucune adresse n’est supprimée. Un raccourci personnalisé vers « Comprendre » devient Explorer.
+- Descriptions des cartes : une ligne sur iPhone, sans mot orphelin ; dans Pratiquer, elles disent l’action (« Choisir ses versets », « S’arrêter et réfléchir »).
+- Explorer et Pratiquer tiennent sans défiler sur un iPhone de 390 px, Safari compris (hauteur utile 664 px).
+- Pas d’icône de carte identique à celle d’un onglet : Paraboles = guillemets, Dans ma vie = soleil, Invocations = mains ouvertes, Ma progression = graphique, Sîra = rouleau.
+- « Cœurs gagnés » s’explique au toucher (même bulle que la Kaaba et la coupole), sans ouvrir Activité.
