@@ -635,3 +635,10 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Explorer et Pratiquer tiennent sans défiler sur un iPhone de 390 px, Safari compris (hauteur utile 664 px).
 - Pas d’icône de carte identique à celle d’un onglet : Paraboles = guillemets, Dans ma vie = soleil, Invocations = mains ouvertes, Ma progression = graphique, Sîra = rouleau.
 - « Cœurs gagnés » s’explique au toucher (même bulle que la Kaaba et la coupole), sans ouvrir Activité.
+
+## Rapport des familles d’Al-Fâtiha (V62)
+
+- Demande de Lamine (25 décembre 2026) : un « ? » sur la page Al-Fâtiha, avec les faits saillants des sept familles et de leurs sous-familles. Exception assumée à la règle « pas de texte rédigé » de cette page : ce sont des constats sur les mots, avec références, et la note finale rappelle que ce n’est pas un tafsîr.
+- Une seule feuille `#faRapport` (assets/rapport-fatiha-vue.js, textes dans assets/rapport-fatiha.js). Le « ? » en haut de page ouvre la vue d’ensemble ; celui de la barre d’une famille ouvre cette famille. Le « Pourquoi ici » commun y est replié en bas. Le Fil d’or garde son panneau V39.
+- Titres en français et en arabe, texte dans la langue choisie (français en mode deux langues). Citations arabes copiées du corpus. Une référence ouvre le verset (`?v=N`) et le retour rouvre la feuille au même endroit.
+- Si une sourate change de famille, revoir les comptes et les phrases du rapport.
