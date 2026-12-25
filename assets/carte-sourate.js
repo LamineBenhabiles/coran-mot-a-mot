@@ -149,6 +149,7 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
         (p.fr?`<span class="frx pq-fr" lang="fr">${escPq(p.fr)}</span>`:"")+(p.ar?`<span class="arx pq-arx" lang="ar" dir="rtl">${escPq(p.ar)}</span>`:"")+"</li>";
     }).join("")+"</ol>";
   };
+  self.remplirPourquoiIci=remplirPourquoi;
   const equiperPourquoi=()=>{
     document.querySelectorAll(".fa-compact-meta:not([data-pq-ok])").forEach(bar=>{
       const info=bar.querySelector(".fa-tri-info");if(!info)return;bar.dataset.pqOk="1";
@@ -159,6 +160,9 @@ const SAJDA=[7,13,16,17,19,22,25,27,32,38,41,53,84,96]; // sourates avec un vers
       const box=document.createElement("div");box.className="fa-pq-exp";box.id=id;box.hidden=true;
       const apres=bar.nextElementSibling?.classList.contains("fa-tri-exp")?bar.nextElementSibling:bar;apres.after(box);
       const basculer=o=>{if(o){remplirPourquoi(bar,box);const aide=bar.nextElementSibling;if(aide?.classList.contains("fa-tri-exp")&&!aide.hidden){aide.hidden=true;info.setAttribute("aria-expanded","false")}}box.hidden=!o;btn.setAttribute("aria-expanded",String(o))};
+      // Al-Fâtiha : le « ? » ouvre le rapport de la famille, qui contient aussi le « pourquoi ici ».
+      const fam=/^fa-famille-(\d)$/.exec(bar.closest(".f-panel")?.id||"");
+      if(fam&&self.RAPPORT_FATIHA){const t=ar?"فهم هذه المجموعة":"Comprendre cette famille";btn.title=t;btn.setAttribute("aria-label",t);btn.removeAttribute("aria-expanded");btn.removeAttribute("aria-controls");btn.setAttribute("aria-haspopup","dialog");box.remove();btn.addEventListener("click",()=>self.ouvrirRapportFatiha(+fam[1]-1,btn));return}
       btn.addEventListener("click",()=>basculer(box.hidden));
       box.addEventListener("click",()=>basculer(false));
       info.addEventListener("click",()=>{if(!box.hidden)basculer(false)});
