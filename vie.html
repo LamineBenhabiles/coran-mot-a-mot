@@ -54,46 +54,40 @@ h2 .arx{font:400 22px Amiri,serif;color:var(--red)}
 .note{color:var(--mut);font-size:13px;margin:26px 2px 0}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
-#miroirs[hidden],#chemins[hidden],#situations[hidden]{display:none!important}
-#chemins,.mbar{display:flex;gap:6px;margin:16px 0}
-#chemins{border:1px solid var(--line);border-radius:18px;padding:4px;background:var(--card)}
-#chemins a,#miroirs button,#miroirs a{display:flex;align-items:center;justify-content:center;min-height:45px;color:inherit;text-decoration:none;font:600 14px/1.4 Literata,serif;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;padding:9px 11px;text-align:center}
-#chemins a{flex:1;border:0;padding:8px 3px}
-#chemins a[aria-current],#miroirs .mgo{background:var(--red);color:var(--card)}
-#miroirs{touch-action:pan-y pinch-zoom;direction:ltr;color:var(--ink);font-family:Literata,serif}
-#miroirs header,#miroirs footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#miroirs header{margin:4px 0 12px;color:var(--red)}
-#miroirs article{padding:clamp(14px,4vw,24px);border:1px solid var(--line);border-radius:22px;background:var(--card);background-image:linear-gradient(155deg,color-mix(in srgb,var(--red) 9%,transparent),transparent 40%);line-height:1.6}
-#miroirs h2{display:block;font-size:clamp(20px,5vw,25px);line-height:1.32;margin:10px 0}
-#miroirs p{margin:10px 0 15px}
-#miroirs .mtag,#miroirs .mread,#miroirs small{color:var(--red);font-size:14px}
-#miroirs .mread{margin-top:10px;width:100%}
-#miroirs .moptions{display:grid;gap:7px}
-#miroirs .moptions button{justify-content:flex-start;text-align:left;font-weight:500}
-#miroirs button:is(:hover,[aria-pressed=true]),#miroirs a:hover{border-color:var(--red)}
-#miroirs button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 12%,var(--card))}
-#miroirs .mbar>*{flex:1}
-#miroirs .mpair{margin:14px 0;text-align:center;font-size:18px;line-height:1.45}
-.mpair b{display:block;padding:12px 6px}
-.mpair b:last-child{color:var(--red)}
-.mpair i{display:flex;align-items:center;gap:10px;color:var(--red);font-size:14px}
-.mpair i:before,.mpair i:after{content:"";height:1px;background:var(--line);flex:1}
-#miroirs .mlist{display:grid;gap:8px}
-#miroirs .mlist a{text-align:left;justify-content:start;gap:14px;font-size:16px;padding:14px}
-#miroirs .mlist a:after{content:"›";margin-left:auto;color:var(--red)}
-#miroirs .mlist small{font-variant-numeric:tabular-nums}
-#miroirs .mprogress{display:flex;gap:4px;margin-bottom:15px}
-.mprogress i{height:3px;flex:1;background:var(--line);border-radius:4px}
-.mprogress i.on{background:var(--red)}
-#miroirs .note{margin:10px 0;text-align:center}
+#memoire[hidden],#chemins[hidden],#situations[hidden],#memoire [hidden]{display:none!important}
+#chemins{display:flex;gap:6px;margin:16px 0;border:1px solid var(--line);border-radius:18px;padding:4px;background:var(--card)}
+#chemins a{flex:1;display:flex;align-items:center;justify-content:center;min-height:45px;padding:8px 3px;border-radius:14px;color:inherit;text-decoration:none;font:600 14px/1.4 Literata,serif;text-align:center}
+#chemins a[aria-current]{background:var(--red);color:var(--card)}
+/* Mémoire « De l’écoute à l’acte » : contenu dans vie/memoire.json (scripts/memoire.js) */
+#memoire .m-tete{margin:18px 0 8px}
+#memoire .m-tete h2{display:block;margin:0;font-size:23px;line-height:1.3}
+#memoire .m-tete h2 .arx{display:block;font-size:25px;line-height:1.5}
+#memoire :is(.m-corps,.m-tete,.note){direction:ltr;text-align:left}
+#memoire p{margin:12px 0;line-height:1.65}
+.m-etape{border-bottom:1px solid var(--line)}
+.m-etape>h3{margin:0;font:inherit}
+.m-etape>h3 button{display:grid;grid-template-columns:32px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;min-height:68px;padding:10px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;touch-action:manipulation}
+.m-num{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ui-accent-doux);color:var(--red);font-weight:600}
+[aria-expanded=true]>.m-num{background:var(--red);color:var(--card)}
+.m-etape>h3 .frx{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.m-etape>h3 .arx{display:block;font:400 20px/1.5 Amiri,serif;color:var(--mut)}
+.m-chev{width:20px;height:20px;color:var(--mut)}
+[aria-expanded=true]>.m-chev{transform:rotate(180deg)}
+.m-corps{padding:0 0 18px}
+.m-corps h4{margin:24px 0 8px;font-size:16px;line-height:1.4;color:var(--red)}
+.m-corps h4 .arx{display:block;font:400 20px/1.5 Amiri,serif;direction:rtl;text-align:right}
+#memoire .verset .a{font-size:calc(22px * var(--tx,1));margin-top:0}
+#memoire .m-lecture{padding-inline-start:14px;border-inline-start:3px solid var(--line);color:var(--mut)}
+#memoire .m-question{margin:20px 0 0;padding:14px 16px;border-radius:16px;background:var(--ui-accent-doux);font-weight:600}
+#memoire .m-question small{display:block;font-size:13px;color:var(--red)}
 </style>
 </head>
 <body>
 <main>
 <section id="accueil-vie">
 <h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Dans ma vie</b><span class="ui-title-ar arx" lang="ar" dir="rtl">في حياتي</span></h1>
-<nav id="chemins" aria-label="Dans ma vie"><a href="#"><span class="frx">Ce que je traverse</span><span class="arn">ما أمرّ به</span></a><a href="#miroir"><span class="frx">Le miroir du Coran</span><span class="arn">مرآة القرآن</span></a></nav>
-<section id="miroirs" tabindex="-1" lang="fr" hidden></section>
+<nav id="chemins" aria-label="Dans ma vie"><a href="#"><span class="frx">Ce que je traverse</span><span class="arn">ما أمرّ به</span></a><a href="#memoire"><span class="frx">De l’écoute à l’acte</span><span class="arn">من السماع إلى العمل</span></a></nav>
+<section id="memoire" hidden></section>
 <div id="situations"><p class="intro"><span class="frx">Choisis ce que tu vis. Le Coran en parle : voici les versets, tels qu’ils sont écrits.</span> <span class="arx">اختر ما تعيشه، وهذه الآيات التي تتحدث عنه</span></p>
 <div id="groupes"></div>
 <p class="note">Chaque situation mène à des versets dont les mots en parlent directement (le mot est surligné). La phrase en gras redit simplement ce que dit le verset, sans commentaire. Texte arabe de quran.com, traduction de Hamidullah.</p>
@@ -147,306 +141,50 @@ h2 .arx{font:400 22px Amiri,serif;color:var(--red)}
 })();
 </script>
 <script>
-(()=>{
-const mirrors=[
- [
-  "mesure",
-  "Quand les rôles s’inversent",
-  "On te fait attendre vingt minutes sans prévenir. Le lendemain, c’est toi qui arrives en retard. Qu’est-ce qui te vient en premier ?",
-  "Je pense au temps que l’autre a perdu.",
-  "Je pense aux raisons de mon retard.",
-  [
-   83,
-   1,
-   3
-  ],
-  "Deux poids, deux mesures",
-  "Al-Moutaffifîn décrit des gens qui exigent la pleine mesure quand ils reçoivent. Quand ils mesurent ou pèsent pour les autres, ils donnent moins que prévu.",
-  "Je veux recevoir mon dû.",
-  "Je décide de ce qui suffit à l’autre.",
-  "La mesure change au moment précis où celui qui reçoit devient celui qui donne.",
-  "Quand j’explique mon retard par les circonstances, est-ce que j’accorde la même indulgence à celui qui m’a fait attendre ?",
-  "Pense à la dernière excuse que tu as donnée. La prochaine fois qu’on te la présente, écoute-la jusqu’au bout."
- ],
- [
-  "youssouf",
-  "La place de l’autre",
-  "Un proche reçoit tous les compliments. Tu aurais aimé qu’on remarque aussi tes efforts. Quel est ton premier élan ?",
-  "J’aimerais qu’on voie ce que j’ai fait.",
-  "J’aimerais qu’on parle moins de lui.",
-  [
-   12,
-   8,
-   10
-  ],
-  "Les frères de Youssouf veulent être aimés",
-  "Les frères de Youssouf estiment que leur père préfère Youssouf et son frère. Pour capter toute son attention, ils envisagent d’écarter Youssouf. Ils se promettent de devenir ensuite des gens de bien.",
-  "Je voudrais compter davantage.",
-  "Je cherche à faire compter l’autre un peu moins.",
-  "Leur désir d’être aimés devient un projet d’injustice. Et l’idée de faire le bien plus tard les aide déjà à l’envisager.",
-  "Quand la réussite de quelqu’un me serre le cœur, quelle reconnaissance est-ce que j’attends pour moi ?",
-  "Nomme ce qui t’a manqué. Essaie de le demander sans dévaloriser la personne qui l’a reçu."
- ],
- [
-  "hounayn",
-  "Quand tout semble gagné",
-  "Ton équipe est deux fois plus nombreuse que prévu. À quelques minutes du départ, comment réagis-tu ?",
-  "Je souffle enfin, on a de la marge.",
-  "Je vérifie que chacun sait quoi faire.",
-  [
-   9,
-   25,
-   26
-  ],
-  "À Hounayn, le nombre rassure",
-  "À Hounayn, les croyants sont fiers de leur nombre. Pourtant, ils fuient. La terre immense leur paraît soudain étroite, comme si la peur fermait toute issue. Allah fait alors descendre Sa quiétude sur Son Messager et les croyants.",
-  "Hier, j’avais besoin du secours d’Allah.",
-  "Aujourd’hui, mes moyens me semblent suffisants.",
-  "La sourate rappelle les secours reçus auparavant. À Hounayn, la confiance dans le nombre laisse place à la peur, puis Allah accorde la quiétude.",
-  "Quelle ressource me donne parfois l’impression que rien ne peut m’arriver ? Mon expérience, mon argent, mes appuis ?",
-  "Avant ton prochain projet, remercie Allah pour un moyen dont tu disposes. Puis vérifie un point que ta confiance te faisait négliger."
- ],
- [
-  "mer",
-  "Une fois le danger passé",
-  "Après des jours d’inquiétude, tu reçois enfin une bonne nouvelle. Dans une semaine, que restera-t-il de ce moment ?",
-  "Je pense que je tiendrai mon engagement.",
-  "Je risque de reprendre mes habitudes.",
-  [
-   10,
-   22,
-   23
-  ],
-  "La tempête et le retour à terre",
-  "En mer, les voyageurs se réjouissent du bon vent. Une tempête les encercle. Ils invoquent Allah seul et promettent leur reconnaissance. Une fois sauvés, les voilà qui commettent des injustices sur terre.",
-  "Dans la tempête, je promets de changer.",
-  "À terre, je reprends mes habitudes.",
-  "La gratitude promise en mer se vérifie à terre, dans la façon de traiter les autres.",
-  "Pendant ma dernière épreuve, qu’avais-je décidé de changer dans ma manière de vivre avec les autres ?",
-  "Retrouve une promesse faite dans un moment difficile. Fais aujourd’hui le premier geste qui lui donne vie."
- ],
- [
-  "faute",
-  "Le premier mot après une faute",
-  "Quelqu’un te signale une erreur devant les autres. Quelle phrase te vient aux lèvres ?",
-  "Je vais expliquer ce qui s’est passé.",
-  "Je vais reconnaître ma part.",
-  [
-   7,
-   11,
-   12
-  ],
-  "Iblis se compare à Adam",
-  "Allah demande à Iblis pourquoi il a refusé de se prosterner devant Adam. Iblis invoque le feu dont il est créé et l’argile dont Adam est créé pour affirmer sa supériorité.",
-  "On me demande de répondre de mon acte.",
-  "Je réponds en parlant de ma valeur.",
-  "Adam et son épouse prennent une autre voie. Après avoir mangé de l’arbre, ils reconnaissent le tort qu’ils se sont fait et implorent le pardon d’Allah.",
-  "Dans mes explications, à quel moment est-ce que je cesse d’éclairer les faits pour défendre mon image ?",
-  "Essaie de commencer par les mots « Voilà ce que j’ai fait, et voilà ce que je peux réparer. » Ajoute le contexte ensuite.",
-  [
-   7,
-   22,
-   23
-  ]
- ],
- [
-  "qaroun",
-  "Le récit de ma réussite",
-  "Tu viens de réussir après des années de travail. Un ami te demande comment tu y es arrivé. Par quoi commences-tu ?",
-  "Par tout ce que j’ai appris.",
-  "Par les portes qui se sont ouvertes.",
-  [
-   28,
-   76,
-   78
-  ],
-  "Qaroun explique sa fortune",
-  "Qaroun possède d’immenses trésors. Son peuple l’invite à faire du bien comme Allah lui en a fait. Il répond qu’il a obtenu sa fortune grâce au savoir qu’il possède.",
-  "Je vois clairement mes efforts.",
-  "Je perds de vue tout ce que j’ai reçu.",
-  "Devant le trône de la reine apporté auprès de lui, Soulayman reconnaît une grâce de son Seigneur. Il y voit une épreuve de gratitude. Son premier souci est la manière dont il va répondre au don.",
-  "Si je raconte ma réussite en détail, qui disparaît de mon récit ?",
-  "Remercie Allah pour une aide précise. Si une personne t’a ouvert une porte, dis-lui ce que son geste a rendu possible.",
-  [
-   27,
-   38,
-   40
-  ]
- ],
- [
-  "manne",
-  "Ce qui devient ordinaire",
-  "Une personne t’aide chaque jour. Aujourd’hui, elle a oublié un détail. Qu’est-ce qui retient ton attention ?",
-  "Tout ce qu’elle fait régulièrement.",
-  "Le détail qui m’a manqué.",
-  [
-   2,
-   57,
-   61
-  ],
-  "La manne et les cailles",
-  "Allah rappelle aux enfants d’Israël l’ombre des nuages, la manne et les cailles. Lassés de manger la même chose, ils demandent à Moussa des produits de la terre. Moussa leur rappelle la valeur de ce qu’ils délaissent.",
-  "J’attendais ce bien avec impatience.",
-  "Maintenant, je remarque surtout ce qui lui manque.",
-  "L’habitude peut rendre un bienfait presque invisible. On peut désirer autre chose tout en reconnaissant la valeur de ce qu’on reçoit déjà.",
-  "Quel bien quotidien redeviendrait précieux à mes yeux s’il me manquait demain ?",
-  "Au prochain repas, prends un instant pour nommer une chose dont tu profites chaque jour et remercier Allah pour elle."
- ],
- [
-  "don",
-  "Quand j’aurai davantage",
-  "Tu avais prévu de donner une partie de ta prochaine rentrée d’argent. Elle arrive, et tu vois aussi tout ce que tu pourrais acheter. Quel réflexe reconnais-tu ?",
-  "Je mets de côté la somme prévue.",
-  "Je regarde d’abord ce qui va me rester.",
-  [
-   9,
-   75,
-   77
-  ],
-  "Une promesse faite à Allah",
-  "Certains promettent à Allah de donner l’aumône s’Il leur accorde de Sa grâce. Lorsqu’ils reçoivent, ils se montrent avares. Le passage relie la promesse rompue et le mensonge à l’hypocrisie qui gagne leur cœur.",
-  "Je dis que seul l’argent me manque pour donner.",
-  "Quand l’argent arrive, je veux le garder.",
-  "Recevoir ce qu’on attendait révèle une difficulté qu’on ne voyait pas encore, celle de s’en séparer.",
-  "Quelle bonne action est-ce que je repousse toujours à une période plus confortable ?",
-  "Choisis une forme de générosité à ta portée aujourd’hui. Tu peux aussi donner de ton temps."
- ],
- [
-  "conseil",
-  "Le conseil que je donne",
-  "Un ami s’épuise à vouloir tout faire. Tu lui conseilles de demander de l’aide. Et quand ton tour arrive ?",
-  "Je demande un coup de main.",
-  "Je me dis que je devrais y arriver seul.",
-  [
-   2,
-   44,
-   44
-  ],
-  "Celui qui conseille s’oublie",
-  "Dans un passage adressé aux enfants d’Israël, Allah interpelle ceux qui récitent le Livre et recommandent le bien aux autres tout en s’oubliant eux-mêmes.",
-  "Je sais reconnaître le bien pour toi.",
-  "Je m’oublie quand vient mon tour.",
-  "Le conseil garde sa valeur. Celui qui le donne fait aussi partie des personnes qui ont besoin de l’entendre.",
-  "Quel conseil est-ce que je répète souvent à quelqu’un qui m’est proche ? Où pourrais-je l’appliquer moi aussi ?",
-  "Reprends ton dernier conseil. Remplace « tu » par « je » et choisis une occasion de le mettre en pratique."
- ],
- [
-  "delai",
-  "Demain, j’aurai le temps",
-  "Tu sais qu’une parole a blessé quelqu’un. Tu peux l’appeler aujourd’hui. Qu’est-ce qui te traverse l’esprit ?",
-  "Je cherche déjà mes premiers mots.",
-  "J’attends un moment plus facile.",
-  [
-   10,
-   90,
-   92
-  ],
-  "Pharaon au moment de la noyade",
-  "Pharaon poursuit les enfants d’Israël jusque dans la mer. Quand il se noie, il déclare croire au Dieu de ceux qu’il poursuivait. La réponse lui rappelle sa désobéissance et le mal qu’il semait auparavant.",
-  "Tant que je peux agir, je remets à demain.",
-  "Quand le temps m’échappe, je veux agir tout de suite.",
-  "Le récit souligne le moment de cette déclaration. Pour notre quotidien, il invite à réfléchir aux occasions que l’on croit toujours pouvoir retrouver.",
-  "Quelle démarche importante est-ce que je reporte en supposant que j’aurai forcément une autre occasion ?",
-  "Si une réparation est possible, commence par un message simple qui reconnaît le tort causé et laisse à l’autre la liberté de répondre."
- ],
- [
-  "aide",
-  "Quand personne ne regarde",
-  "Tu viens de rendre un service devant tout le monde. Plus tard, quelqu’un te demande discrètement un petit prêt de matériel. Que remarques-tu en toi ?",
-  "J’ai le même élan pour l’aider.",
-  "Je sens davantage le dérangement.",
-  [
-   107,
-   4,
-   7
-  ],
-  "La prière et le petit service",
-  "Al-Mâ‘oun avertit ceux qui négligent leur prière, agissent pour être vus et refusent même une aide ordinaire, comme le prêt d’un ustensile.",
-  "Je tiens à montrer ce qui compte pour moi.",
-  "Je néglige le geste que personne ne verra.",
-  "La sourate rapproche une pratique visible et un refus discret. Le petit service donne une occasion très concrète d’examiner la sincérité de son geste.",
-  "Quel bien est-ce que je ferais avec autant de soin si personne ne pouvait m’en remercier ?",
-  "Rends un petit service aujourd’hui sans chercher à le faire savoir."
- ],
- [
-  "engagement",
-  "Quand il faut passer à l’acte",
-  "Tu as proposé un projet qui te tient à cœur. On l’accepte et on te demande d’y consacrer tes samedis. Quelle est ta première réaction ?",
-  "J’ouvre mon agenda pour m’organiser.",
-  "Je découvre ce que cela va me coûter.",
-  [
-   2,
-   246,
-   246
-  ],
-  "Des notables réclament un roi",
-  "Après Moussa, des notables des enfants d’Israël demandent à leur prophète un roi pour combattre. Ils invoquent leurs foyers perdus et leurs enfants capturés. Quand le combat leur est prescrit, seuls quelques-uns tiennent leur engagement.",
-  "Je réclame les moyens d’agir.",
-  "Une fois les moyens réunis, je recule.",
-  "Le prophète les avait avertis de ce risque. Ils connaissaient très bien leurs raisons d’agir, mais avaient mal évalué ce qu’ils étaient prêts à faire.",
-  "Quand je propose une action collective, quelle part du travail suis-je prêt à prendre personnellement ?",
-  "À ta prochaine proposition, ajoute une tâche précise que tu acceptes d’assumer et le temps que tu peux y consacrer."
- ]
-];
-const box=document.querySelector('#miroirs'), home=document.querySelector('#accueil-vie'), choices=document.querySelector('#situations'), nav=document.querySelector('#chemins');
-const today=new Date(), daily=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000)%mirrors.length;
-let index=0,step=0,answer=-1,start;
-function route(){
- const [key,slug]=location.hash.slice(1).split('/');
- const active=key==='miroir';
- choices.hidden=active;box.hidden=!active;
- nav.querySelectorAll('a').forEach((a,i)=>{if(i===Number(active))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- answer=-1;step=0;
- if(!active){box.replaceChildren();return}
- home.hidden=false;document.querySelector('#situation').hidden=true;
- if(slug==='liste'){
-  box.innerHTML='<h2>Les 12 miroirs <span class="arx" lang="ar" dir="rtl">مرآة القرآن</span></h2><p>Choisis une situation. Tu découvriras le passage après avoir imaginé ta réaction.</p><div class="mlist">'+mirrors.map(([id,title],i)=>'<a href="#miroir/'+id+'"><small>'+String(i+1).padStart(2,'0')+'</small>'+title+'</a>').join('')+'</div>';
-  return;
+// Mémoire « De l’écoute à l’acte » (#memoire, #memoire/<étape>)
+(async()=>{
+ const boite=document.getElementById("memoire"),accueil=document.getElementById("accueil-vie"),situations=document.getElementById("situations"),liens=document.querySelectorAll("#chemins a");
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const bloc=b=>{
+  if(b.t==="h")return '<h4><span class="frx">'+esc(b.fr)+'</span><span class="arx" lang="ar" dir="rtl">'+esc(b.ar)+'</span></h4>';
+  if(b.t==="q")return '<p class="m-question"><small>La question à me poser</small>'+esc(b.x)+'</p>';
+  if(b.t==="l")return '<p class="m-lecture">Lecture : '+esc(b.x)+'</p>';
+  if(b.t==="p")return '<p>'+esc(b.x)+'</p>';
+  const n=SOURATES.find(x=>x.n===b.s);
+  return '<button type="button" class="verset" data-s="'+b.s+'" data-v="'+b.v+'"><span class="a" lang="ar">'+esc(b.ar)+'</span><span class="f" lang="fr">'+esc(b.fr)+'</span><span class="ref"><span>'+esc(n.fr)+' · '+b.s+':'+b.v+'</span><span class="arx">'+esc(n.ar)+'</span></span></button>';
+ };
+ let pret;
+ const charger=()=>pret||=fetch("vie/memoire.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(({etapes})=>{
+  boite.innerHTML='<header class="m-tete"><h2><span class="frx">De l’écoute à l’acte</span><span class="arx" lang="ar" dir="rtl">من السماع إلى العمل</span></h2>'+
+   '<p>Recevoir l’information ne veut pas dire la comprendre. La comprendre ne veut pas dire en prendre conscience. En prendre conscience ne veut pas dire agir. Et agir ne garantit pas d’être aligné avec ce qu’Allah attend de nous.</p>'+
+   '<p>Ce mémoire cherche dans le Coran ce qui bloque chaque passage, et ce qui le débloque.</p></header>'+
+   etapes.map((e,i)=>'<section class="m-etape" data-id="'+e.id+'"><h3><button type="button" aria-expanded="false" aria-controls="m-'+e.id+'"><span class="m-num">'+(i+1)+'</span><span><span class="frx">'+esc(e.fr)+'</span><span class="arx" lang="ar" dir="rtl">'+esc(e.ar)+'</span></span><svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="m-corps" id="m-'+e.id+'" hidden>'+e.b.map(bloc).join("")+'</div></section>').join("")+
+   '<p class="note">Le Coran ne range pas ces versets en étapes : ce classement est une lecture. Plusieurs de ces versets parlent de négateurs ou d’hypocrites. Ils servent ici à s’interroger soi-même, jamais à juger quelqu’un. Touche un extrait pour lire le verset entier. Texte arabe de quran.com, traduction de Hamidullah.</p>';
+ }).catch(()=>{pret=null;boite.innerHTML='<p>Le mémoire n’a pas pu être chargé. Vérifie ta connexion, puis rouvre cet onglet.</p>'});
+ function ouvrir(id){
+  boite.querySelectorAll(".m-etape").forEach(e=>{const oui=e.dataset.id===id;e.querySelector("h3 button").setAttribute("aria-expanded",oui);e.querySelector(".m-corps").hidden=!oui});
  }
- index=mirrors.findIndex(m=>m[0]===slug);
- if(index<0)index=daily;
- render();
-}
-function read([s,a,b]){
- return '<button class="mread" data-ref="'+[s,a,b]+'">Lire '+SOURATES[s-1].fr+' · '+s+':'+a+(a===b?'':'–'+b)+' ›</button>';
-}
-function render(){
- const [id,title,scene,a,b,ref,name,story,left,right,lesson,question,act,other]=mirrors[index];
- const options=[a,b,'Je me reconnais dans les deux.'];
- const pages=[
- '<h2>'+title+'</h2><p>'+scene+'</p><div class="moptions">'+options.map((opt,k)=>'<button data-answer="'+k+'" aria-pressed="'+(k===answer)+'">'+opt+'</button>').join('')+'</div>',
- '<h2>'+name+'</h2><p>'+story+'</p>'+read(ref),
- '<div class="mpair"><b>'+left+'</b><i>Et pourtant</i><b>'+right+'</b></div><p>'+lesson+'</p>'+read(ref)+(other?read(other):''),
- '<h2>Et dans ma vie ?</h2>'+(answer<0?'':'<small>Ma première réaction</small><p>'+options[answer]+'</p>')+'<p><strong>'+question+'</strong></p>',
- '<h2>Un geste pour aujourd’hui</h2><p>'+act+'</p>'+read(ref)+(other?read(other):'')
- ];
- const labels=['Imagine','Le passage en résumé','Le miroir · piste de réflexion','Retour sur moi','À essayer'];
- box.innerHTML='<header><strong>'+(location.hash==='#miroir'?'Miroir du jour':'Miroir '+(index+1))+'</strong><a href="#miroir/liste">Les 12 miroirs ›</a></header>'+
- '<article aria-live="polite" aria-atomic="true"><div class="mprogress" aria-hidden="true">'+labels.map((_,k)=>'<i class="'+(k<=step?'on':'')+'"></i>').join('')+'</div><strong class="mtag">'+labels[step]+' · '+(step+1)+'/5</strong>'+pages[step]+'</article>'+
- '<div class="mbar">'+(step?'<button data-move="-1">‹ Retour</button>':'')+
- (step===4?'<a class="mgo" href="#miroir/'+mirrors[(index+1)%mirrors.length][0]+'">Autre miroir ›</a>':'<button class="mgo" data-move="1">'+['Découvrir le passage','Voir le miroir','Et moi ?','Passer à l’action'][step]+' ›</button>')+'</div>'+
- (step===0?'<p class="note">Tu peux répondre ou passer. Aucun score. Aucune réponse enregistrée.</p>':'');
-}
-function move(delta){
- if(step+delta<0||step+delta>4)return;
- step+=delta;render();focusCard()
-}
-function focusCard(){
- box.focus({preventScroll:true});
- if(box.getBoundingClientRect().top<0||box.getBoundingClientRect().bottom>innerHeight-80)box.scrollIntoView({block:'start'});
-}
-box.onclick=e=>{
- const btn=e.target.closest('button');if(!btn)return;
- const d=btn.dataset;
- if(d.ref){
-  const [s,a,b]=d.ref.split(',').map(Number);
-  CarteCadre.plein({items:Array.from({length:b-a+1},(_,i)=>({s,v:a+i})),apres:()=>btn.focus({preventScroll:true})});
- }else if(d.answer!==undefined){answer=Number(d.answer);move(1)}
- else if(d.move)move(Number(d.move));
-};
-navigationCarte(box,n=>{if(step+n<0||step+n>4)return false;move(n);return true},()=>!box.hidden&&!!box.querySelector("article")&&!document.querySelector("dialog[open]"),{cible:"article",animationElement:()=>box.querySelector("article")});
-addEventListener('hashchange',()=>{route();if(!box.hidden)focusCard();else if(!location.hash)scrollTo(0,0)});
-route();
+ async function route(){
+  const [cle,etape]=location.hash.slice(1).split("/"),actif=cle==="memoire";
+  situations.hidden=actif;boite.hidden=!actif;
+  liens.forEach((a,i)=>i===+actif?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(!actif)return;
+  accueil.hidden=false;document.getElementById("situation").hidden=true;
+  await charger();
+  const cible=boite.querySelector('[data-id="'+CSS.escape(etape||"")+'"]')||boite.querySelector(".m-etape");
+  if(cible){ouvrir(cible.dataset.id);if(etape)cible.scrollIntoView({block:"start"})}
+ }
+ boite.addEventListener("click",e=>{
+  const v=e.target.closest(".verset");
+  if(v){CarteCadre.plein({items:[{s:+v.dataset.s,v:+v.dataset.v}],apres:()=>v.focus({preventScroll:true})});return}
+  const b=e.target.closest("h3 button");if(!b)return;
+  const etape=b.closest(".m-etape");
+  ouvrir(b.getAttribute("aria-expanded")==="true"?null:etape.dataset.id);
+  // L’étape précédente se replie : garder le titre touché à l’écran.
+  if(etape.getBoundingClientRect().top<0)etape.scrollIntoView({block:"start"});
+ });
+ addEventListener("hashchange",route);
+ route();
 })();
 </script>
 </body>
