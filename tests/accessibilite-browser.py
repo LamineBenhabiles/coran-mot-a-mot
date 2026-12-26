@@ -14,7 +14,7 @@ BASE = "http://localhost:8765/"
 PAGES = ["index.html", "index.html#sourates", "index.html#comprendre", "explorer.html", "vocabulaire.html", "pratiquer.html", "espace.html",
          "themes.html", "questions.html", "activite.html", "favoris.html", "khatm.html",
          "recherche.html", "personnages.html", "prophetes.html", "paraboles.html", "sira.html",
-         "vie.html", "tesbih.html", "noms-allah.html", "annonces.html", "atlas.html",
+         "vie.html", "tesbih.html", "noms-allah.html", "annonces.html", "atlas.html", "cartes-fatiha.html",
          "fatiha.html", "fatiha.html#famille-5", "fil-or.html", "racine.html?r=%D8%B1%D8%AD%D9%85",
          "sourates/002-al-baqara.html", "sourates/001-al-fatiha.html#lire"]
 MESURE = """() => {

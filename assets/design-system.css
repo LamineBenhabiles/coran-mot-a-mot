@@ -881,6 +881,7 @@ html:root[data-ui-page=pratiquer] body main.univers .univers-grid{margin-bottom:
 html:root[data-ui-page=pratiquer] body main.univers .group-label{margin:12px 0 6px!important;line-height:1.3}
 @media(max-height:740px){
  html:root[data-ui-shell=page]:is([data-ui-page=explorer],[data-ui-page=pratiquer]) body main.univers .tile{min-height:52px;padding-block:5px}
+ html:root[data-ui-shell=page][data-ui-page=pratiquer] body main.univers .tile{min-height:46px;padding-block:2px}
  html:root[data-ui-page=pratiquer] body main.univers .group-label{margin:6px 0 4px!important;line-height:22px}
  html:root[data-ui-page=pratiquer] body main.univers .group-label .arx{line-height:1}
  html:root[data-ui-page=pratiquer] body main.univers>h1.ui-title{margin-bottom:4px!important}
