@@ -1,6 +1,6 @@
 // Permet au site de marcher sans internet une fois ouvert une première fois.
 // Changer ce numéro à chaque mise à jour du site.
-const VERSION = "parcours-etapes-v65";
+const VERSION = "parcours-etapes-v66";
 importScripts("sourates.js?v=" + VERSION);
 const CACHE = "mot-a-mot-" + VERSION;
 const FILES = [
