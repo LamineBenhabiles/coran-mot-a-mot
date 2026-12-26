@@ -642,3 +642,10 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Une seule feuille `#faRapport` (assets/rapport-fatiha-vue.js, textes dans assets/rapport-fatiha.js). Le « ? » en haut de page ouvre la vue d’ensemble ; celui de la barre d’une famille ouvre cette famille. Le « Pourquoi ici » commun y est replié en bas. Le Fil d’or garde son panneau V39.
 - Titres en français et en arabe, texte dans la langue choisie (français en mode deux langues). Citations arabes copiées du corpus. Une référence ouvre le verset (`?v=N`) et le retour rouvre la feuille au même endroit.
 - Si une sourate change de famille, revoir les comptes et les phrases du rapport.
+
+## Parcours numéroté d’Al-Fâtiha (V64)
+
+- Demande de Lamine (26 décembre 2026) : dans chaque famille, les étapes forment une ligne verticale numérotée (pastille, titre français, titre arabe dessous, nombre de sourates, chevron). Toucher une étape l’ouvre sur ses sourates.
+- Ordres « Révélation » et « Échos au verset » : numéros continus dans la famille, même à travers les parties (versets 5 et 7) et les sections (verset 6). « Par rôle » reste une liste simple, sans étapes.
+- La première étape est ouverte à l’arrivée ; une seule étape ouverte à la fois ; l’étape quittée est rouverte au retour d’une sourate. Les sourates restent les cellules communes.
+- Titres et répartition viennent de `PARCOURS` et du HTML source : ne pas les recopier ailleurs.
