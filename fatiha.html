@@ -7,12 +7,9 @@
 #fatiha-page .fa-echo-mot{font:21px/1.6 Amiri,serif;color:var(--red);text-align:right;overflow-wrap:anywhere}
 #fatiha-page .fa-echo-sens{font-size:13px;color:var(--ink)}
 #fatiha-page .fa-echo-rep small{color:var(--mut);font-size:12px;line-height:1.45}
-/* Parcours numéroté (V64) : étapes reliées par un fil, chacune s’ouvre sur ses sourates. */
+/* Parcours numéroté (V64), sans ligne verticale (V66) : chaque étape s’ouvre sur ses sourates. */
+#fatiha-page .fa-etape::before{display:none!important}
 #fatiha-page .fa-etape{--fil:var(--pc,var(--or,#c9a24a));position:relative;margin:0;padding:0 0 10px;border:0;list-style:none}
-#fatiha-page .fa-etape::before{content:"";position:absolute;inset-inline-start:15px;left:auto;top:44px!important;bottom:-4px;width:2px!important;border-radius:2px;background:color-mix(in srgb,var(--fil) 60%,transparent)}
-html:not([data-langue=ar]) #fatiha-page .fa-etape::before{left:15px}
-#fatiha-page .fa-etape.fin::before{display:none}
-#fatiha-page .fa-etape.fin.ouvert::before{display:block;bottom:12px}
 #fatiha-page .fa-etape-tete{display:grid;grid-template-columns:32px minmax(0,1fr) auto 18px;align-items:center;column-gap:12px;width:100%;min-height:52px;margin:0;padding:6px 4px 6px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;touch-action:manipulation}
 #fatiha-page .fa-etape-num{align-self:start;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--fil) 16%,var(--bg));color:var(--ink);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 #fatiha-page .fa-etape.ouvert .fa-etape-num{background:var(--fil);color:var(--bg)}
@@ -198,9 +195,8 @@ function afficherFamille(p,i){
   [...ol.children].forEach(li=>{if(li.classList.contains("fo-partie")){fin();k++;compte=li.querySelector(".fo-pnb");n=0}if(k)li.dataset.p=k;n+=li.classList.contains("fil-step")?1:li.querySelectorAll(".fil-step").length});fin();}
  const etapes=[...ol.querySelectorAll(".fa-etape")];
  etapes.forEach(li=>{
-  const n=li.querySelectorAll(".fil-step").length,nb=li.querySelector(".fa-etape-nb"),suivant=li.nextElementSibling;
+  const n=li.querySelectorAll(".fil-step").length,nb=li.querySelector(".fa-etape-nb");
   nb.innerHTML=`<span aria-hidden="true">${ar?chiffres(n):n}</span>`;nb.setAttribute("role","img");nb.setAttribute("aria-label",ar?chiffres(n)+" سورة":n+" sourate"+(n>1?"s":""));
-  li.classList.toggle("fin",!suivant?.classList.contains("fa-etape"));
   li.querySelector(".fa-etape-tete").onclick=e=>{
    const avant=e.currentTarget.getBoundingClientRect().top;
    ouvrirEtape(ol,li.classList.contains("ouvert")?0:+li.dataset.etape);

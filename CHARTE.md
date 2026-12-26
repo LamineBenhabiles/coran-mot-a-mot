@@ -645,7 +645,7 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 
 ## Parcours numéroté d’Al-Fâtiha (V64)
 
-- Demande de Lamine (26 décembre 2026) : dans chaque famille, les étapes forment une ligne verticale numérotée (pastille, titre français, titre arabe dessous, nombre de sourates, chevron). Toucher une étape l’ouvre sur ses sourates.
+- Demande de Lamine (26 décembre 2026) : dans chaque famille, les étapes forment une liste numérotée, sans ligne verticale (retirée à sa demande, V66) (pastille, titre français, titre arabe dessous, nombre de sourates, chevron). Toucher une étape l’ouvre sur ses sourates.
 - Ordres « Révélation » et « Échos au verset » : numéros continus dans la famille, même à travers les parties (versets 5 et 7) et les sections (verset 6). « Par rôle » reste une liste simple, sans étapes.
 - La première étape est ouverte à l’arrivée ; une seule étape ouverte à la fois ; l’étape quittée est rouverte au retour d’une sourate. Les sourates restent les cellules communes, à pleine largeur et sans aucun changement de présentation (V65, demande de Lamine) : le parcours s’ajoute autour, il ne les modifie pas.
 - Titres et répartition viennent de `PARCOURS` et du HTML source : ne pas les recopier ailleurs.
