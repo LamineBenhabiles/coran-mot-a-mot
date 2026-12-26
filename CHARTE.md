@@ -63,7 +63,7 @@ Répartition décidée par Lamine le 2026-12-23 (V61, voir la fin de ce document
 Référence technique : fonction navigationCarte dans assets/lecture.js, lecteur de versets dans assets/extras.js, parcours dans assets/parcours.js, lecteur intégré dans assets/carte-cadre.js.
 
 - Toute série de cartes utilise navigationCarte(surface, avancer, active, options), avec +1 = suivante et -1 = précédente. Ne pas créer de gestionnaire tactile séparé. Le callback `avancer` renvoie `true` si une carte ou un fragment a effectivement changé, `false` aux bornes ou si la série est inactive ; aucune animation ne doit simuler un changement. Les séries de mots, les familles de sens et les parcours partagent ce contrat. Les cartes de niveau Mots disposent de boutons Précédent/Suivant distincts des évaluations : naviguer ne valide aucun acquis.
-- Le réglage unique « Sens des cartes » (Réglages → Lecture), mémorisé sur l’appareil par la clé navigation-cartes-v1, s’applique aux cartes de lecture, aux parcours de versets, aux révisions, aux noms d’Allah, aux annonces, aux personnages, aux paraboles, aux récits comparés et aux miroirs.
+- Le réglage unique « Sens des cartes » (Réglages → Lecture), mémorisé sur l’appareil par la clé navigation-cartes-v1, s’applique aux cartes de lecture, aux parcours de versets, aux révisions, aux noms d’Allah, aux annonces, aux personnages, aux paraboles et aux récits comparés.
 - Horizontal (par défaut, sens existant de lecture du muṣḥaf) : glisser à droite = suivante, glisser à gauche = précédente.
 - Vertical : glisser vers le haut = suivante, glisser vers le bas = précédente. Un déplacement = une seule carte, transition courte et discrète (180 ms, réduite à zéro si le système demande moins d’animations).
 - Clavier : flèche gauche/bas = suivante, droite/haut = précédente ; ne pas intercepter les champs ni le défilement d’un contenu long.
@@ -656,3 +656,10 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Un écran = un verset choisi par les chiffres 1 à 7 : verset arabe, titre de la famille, nombre de sourates et d’étapes, puis les étapes. Tout se déplie : étape → sourates → parties → repères avec leur verset (`?v=N`). Une seule étape, une seule sourate et une seule partie ouvertes à la fois ; la première étape est ouverte à l’arrivée. Pas de ligne verticale, pas de couleur propre à la page.
 - Les titres courts et les repères servent à se rappeler ; ils sont tirés de la traduction Hamidullah abrégée, sans tafsîr. Le titre arabe d’une partie apparaît quand on l’ouvre, pour garder la liste légère.
 - assets/cartes-fatiha.js est généré : `node scripts/cartes_fatiha.js` (étapes de `PARCOURS`, parties de assets/parties.js, textes de scripts/cartes-fatiha.txt). Le relancer si une sourate change d’étape ou si les parties changent.
+
+## Dans ma vie : mémoire « De l’écoute à l’acte » (V68)
+
+- Demande de Lamine (26 décembre 2026) : le second onglet de vie.html porte le mémoire « De l’écoute à l’acte / من السماع إلى العمل » ; « Le miroir du Coran » est supprimé, ne pas le remettre.
+- Six étapes en liste numérotée, une seule ouverte à la fois, la première à l’arrivée. Adresse directe : `vie.html#memoire/<étape>`. Toucher un extrait ouvre le verset entier avec `CarteCadre.plein`.
+- vie/memoire.json est généré : `node scripts/memoire.js` depuis scripts/memoire.txt. L’arabe vient de donnees/ et tout extrait français absent de la traduction arrête la génération.
+- Le classement en étapes est une lecture : la note de bas de page le dit, et toute interprétation est précédée de « Lecture : ».

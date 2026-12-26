@@ -1,0 +1,78 @@
+# Mémoire « De l’écoute à l’acte » (Dans ma vie). Généré vers vie/memoire.json par : node scripts/memoire.js
+# = étape | titre français | titre arabe      + section | français | arabe
+# v référence | mots arabes (de-à, à partir de 0) | extrait exact de la traduction      ? question      ~ lecture personnelle      autre ligne : paragraphe
+= recevoir | Recevoir n’est pas comprendre | السماع غير الفهم
+On peut avoir entendu chaque mot et ne rien pouvoir en dire. Le Coran montre des gens qui écoutent le Prophète, puis demandent en sortant ce qu’il vient de dire.
+v 47:16 | 0-15 | Et il en est parmi eux qui t’écoutent. Une fois sortis de chez toi, ils disent à ceux qui ont reçu la science : "Qu’a-t-il dit, tantôt ?"
++ Ce qui bloque : la distraction | ما يحجب: اللهو
+Le rappel arrive jusqu’aux oreilles, mais le cœur est occupé ailleurs.
+v 21:2 | 0-10 | Aucun rappel de [révélation] récente ne leur vient de leur Seigneur, sans qu’ils ne l’entendent en s’amusant,
+v 21:3 | 0-1 | leurs cœurs distraits
++ Ce qui débloque : une écoute présente | ما يفتح: حضور القلب
+Le Coran demande deux choses à celui qui l’entend : prêter l’oreille et se taire. Il ajoute que le rappel profite à celui qui a un cœur et qui est témoin de ce qu’il écoute.
+v 7:204 | 0-7 | Et quand on récite le Coran, prêtez-lui l’oreille attentivement et observez le silence, afin que vous obteniez la miséricorde (d’Allah).
+v 50:37 | 0-12 | Il y a bien là un rappel pour quiconque a un cœur, prête l’oreille tout en étant témoin.
+? Qu’est-ce que ce verset dit ? Est-ce que je peux le redire avec mes mots ?
+= conscience | Comprendre n’est pas prendre conscience | الفهم غير الوعي
+On peut expliquer un verset à quelqu’un sans voir qu’il parle aussi de soi. Le Coran le reproche à des gens qui récitent le Livre et commandent le bien aux autres.
+v 2:44 | 0-9 | Commanderez-vous aux gens de faire le bien, et vous oubliez vous- mêmes de le faire, alors que vous récitez le Livre? Êtes-vous donc dépourvus de raison?
+Ce qui manque alors n’est pas l’information. Le regard qui s’éteint est celui du cœur.
+v 22:46 | 13-22 | Car ce ne sont pas les yeux qui s’aveuglent, mais, ce sont les cœurs dans les poitrines qui s’aveuglent.
++ Ce qui bloque : le cœur couvert ou endurci | ما يحجب: الران والقسوة
+Le Coran nomme deux causes. Les actes accumulés finissent par couvrir le cœur. Le temps qui passe finit par le durcir, et ce second avertissement s’adresse à « ceux qui ont cru ».
+v 83:14 | 0-7 | Pas du tout, mais ce qu’ils ont accompli couvre leurs cœurs.
+v 57:16 | 0-12 | Le moment n’est-il pas venu pour ceux qui ont cru, que leurs cœurs s’humilient à l’évocation d’Allah et devant ce qui est descendu de la vérité [le Coran] ?
++ Ce qui débloque : le rappel d’Allah | ما يفتح: ذكر الله
+Le verset suivant parle d’une terre morte à laquelle Allah redonne la vie.
+v 57:17 | 0-6 | Sachez qu’Allah redonne la vie à la terre une fois morte.
+~ Placée juste après les cœurs endurcis, cette image donne de l’espoir : un cœur dur peut revivre.
+v 39:23 | 13-19 | puis leurs peaux et leurs cœurs s’apaisent au rappel d’Allah.
+? Qu’est-ce que ce verset dit de moi ?
+= agir | Prendre conscience n’est pas agir | الوعي غير العمل
+Voir clairement ce qu’il faudrait faire ne le fait pas à notre place. La question est posée directement aux croyants.
+v 61:2 | 0-7 | Ô vous qui avez cru ! Pourquoi dites-vous ce que vous ne faites pas ?
++ Ce qui bloque : l’immédiat et l’orgueil | ما يحجب: حبّ العاجلة والعلوّ
+Ce qui est tout de suite à portée de main passe avant ce qui compte plus tard.
+v 75:20 | 0-3 | Mais vous aimez plutôt [la vie] éphémère,
+v 75:21 | 0-1 | et vous délaissez l’au-delà.
+Parfois, la certitude est déjà là et l’orgueil refuse de la suivre. Le Coran le dit de Pharaon et de son peuple devant les signes apportés par Moussa.
+v 27:14 | 0-5 | Ils les nièrent injustement et orgueilleusement, tandis qu’en eux- mêmes ils y croyaient avec certitude.
++ Ce qui débloque : penser à demain, à sa mesure | ما يفتح: النظر لغدٍ والاستطاعة
+Le Coran invite à regarder ce que l’on a déjà envoyé devant soi. Il demande aussi de faire ce que l’on peut, et pas davantage.
+v 59:18 | 5-9 | Que chaque âme voie bien ce qu’elle a avancé pour demain.
+v 64:16 | 0-5 | Craignez Allah, donc autant que vous pouvez, écoutez, obéissez
+? Qu’est-ce que je fais aujourd’hui, même petit ?
+= aligner | Agir n’est pas être aligné | العمل غير الاستقامة
+C’est l’écart le plus difficile à voir, car on se croit déjà arrivé. Le Coran parle de gens dont l’effort s’est perdu alors qu’ils pensaient bien faire. Le verset suivant précise de qui il s’agit : ceux qui ont nié les signes de leur Seigneur et Sa rencontre.
+v 18:104 | 0-10 | Ceux dont l’effort, dans la vie présente, s’est égaré, alors qu’ils s’imaginent faire le bien.
++ Ce qui bloque : la passion, le regard des autres, l’illusion | ما يحجب: الهوى والرياء والتزيين
+La passion peut prendre la place d’Allah.
+v 45:23 | 0-4 | Vois-tu celui qui prend sa passion pour sa propre divinité ?
+Une bonne action peut être faite pour être vue. Il est question ici de personnes qui prient.
+v 107:6 | 0-2 | qui sont pleins d’ostentation,
+Et une mauvaise action peut finir par paraître belle à celui qui la commet.
+v 35:8 | 0-6 | Seront-ils donc traîtés comme celui a qui on a enjolivé sa mauvaise action au point qu'il la considère comme bonne ?
++ Ce qui débloque : une action bonne, pour Lui seul | ما يفتح: العمل الصالح والإخلاص
+La fin de la sourate Al-Kahf réunit les deux repères : ce que l’on fait, et pour qui on le fait.
+v 18:110 | 11-23 | Quiconque, donc, espère rencontrer son Seigneur, qu’il fasse de bonnes actions et qu’il n’associe dans son adoration aucun à son Seigneur.
+v 98:5 | 0-7 | Il ne leur a été commandé, cependant, que d’adorer Allah, Lui vouant un culte exclusif
+? Est-ce une bonne action ? Pour qui est-ce que je la fais ?
+= retomber | Quand je retombe | إذا زللت
+À chaque étape, on peut reculer. Le Coran nomme celui qui y pousse et dit comment il s’y prend : il embellit.
+v 15:39 | 4-9 | je leur enjoliverai la vie sur terre et les égarerai tous,
+Mais son pouvoir a une limite. Quand tout sera accompli, il le dira lui-même.
+v 14:22 | 12-22 | Je n’avais aucune autorité sur vous si ce n’est que je vous ai appelés, et que vous m’avez répondu.
++ Ce qui relève : se rappeler et demander pardon | ما يُنهض: التذكّر والاستغفار
+Ceux que le Coran donne en exemple ne sont pas à l’abri d’une suggestion ou d’une faute. Ils se rappellent Allah, demandent pardon et ne s’obstinent pas.
+v 7:201 | 0-11 | Ceux qui pratiquent la piété, lorsqu’une suggestion du Diable (Satan) les touche se rappellent [du châtiment d’Allah], et les voilà redevenus clairvoyants.
+v 3:135 | 0-10 | et pour ceux qui, s’ils ont commis quelque turpitude ou causé quelque préjudice à leurs propres âmes (en désobéissant à Allah), se souviennent d’Allah et demandent pardon pour leur péchés
+? Vers quoi est-ce que je dois revenir maintenant ?
+= promesse | La promesse | الوعد
+Un verset relie toute la chaîne : écouter, suivre le meilleur, être guidé.
+v 39:18 | 0-8 | qui prêtent l’oreille à la Parole, puis suivent ce qu’elle contient de meilleur. Ce sont ceux-là qu’Allah a guidés
+Un autre s’adresse à l’effort de celui qui n’est pas encore arrivé.
+v 29:69 | 0-4 | Et quant à ceux qui luttent pour Notre cause, Nous les guiderons certes sur Nos sentiers
+~ Aucune étape ne garantit la suivante. C’est peut-être pour cela que l’on redemande la guidance à chaque prière.
+v 1:6 | 0-2 | Guide-nous dans le droit chemin,
++ Pour commencer : un seul verset | للبداية: آية واحدة
+Choisis un verset aujourd’hui et pose-lui les quatre questions, dans l’ordre : que dit-il ? Que dit-il de moi ? Qu’est-ce que je fais aujourd’hui ? Pour qui est-ce que je le fais ?
