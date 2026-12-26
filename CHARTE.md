@@ -40,7 +40,7 @@ Cette charte est normative, non une simple liste de préférences. Avant toute c
 |---|---|---|
 | Lire | index.html | Reprise, Mon cheminement, sourates et catégories |
 | Explorer | explorer.html | Parcours et récits : Al-Fâtiha, Fil d’or global, Personnages, Sîra. Clés de lecture : Thèmes, Paraboles, Bonnes nouvelles et avertissements. Recherche : loupe de l’en-tête |
-| Pratiquer | pratiquer.html | Au quotidien : Tesbih, Invocations, Noms d’Allah, Dans ma vie. Méditer : Atlas coranique, Questions du Coran. Apprendre : Les mots, Ma progression |
+| Pratiquer | pratiquer.html | Au quotidien : Tesbih, Invocations, Noms d’Allah, Dans ma vie. Méditer : Atlas coranique, Questions du Coran. Apprendre : Comprendre, Les mots, Ma progression |
 | Moi | espace.html | Activité, Khatm, Favoris, Transférer mon historique |
 
 Répartition décidée par Lamine le 2026-12-23 (V61, voir la fin de ce document) ; elle prime sur les mentions plus anciennes de « Découvrir », « Comprendre » (onglet), « Apprendre » et « Mon espace ».
@@ -648,4 +648,11 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Demande de Lamine (26 décembre 2026) : dans chaque famille, les étapes forment une liste numérotée, sans ligne verticale (retirée à sa demande, V66) (pastille, titre français, titre arabe dessous, nombre de sourates, chevron). Toucher une étape l’ouvre sur ses sourates.
 - Ordres « Révélation » et « Échos au verset » : numéros continus dans la famille, même à travers les parties (versets 5 et 7) et les sections (verset 6). « Par rôle » reste une liste simple, sans étapes.
 - La première étape est ouverte à l’arrivée ; une seule étape ouverte à la fois ; l’étape quittée est rouverte au retour d’une sourate. Les sourates restent les cellules communes, à pleine largeur et sans aucun changement de présentation (V65, demande de Lamine) : le parcours s’ajoute autour, il ne les modifie pas.
-- Titres et répartition viennent de `PARCOURS` et du HTML source : ne pas les recopier ailleurs.
+- Titres et répartition viennent de `PARCOURS` et du HTML source : ne pas les recopier ailleurs. Seule exception : assets/cartes-fatiha.js, généré par script (V67).
+
+## Comprendre : cartes d’Al-Fâtiha (V67)
+
+- Demande de Lamine (26 décembre 2026) : dans Pratiquer → Apprendre, une carte « Comprendre / افهم » ouvre cartes-fatiha.html, version allégée des cartes mentales d’Al-Fâtiha, pour apprendre vite. À ne pas confondre avec comprendre.html (redirection vers Explorer).
+- Un écran = un verset choisi par les chiffres 1 à 7 : verset arabe, titre de la famille, nombre de sourates et d’étapes, puis les étapes. Tout se déplie : étape → sourates → parties → repères avec leur verset (`?v=N`). Une seule étape, une seule sourate et une seule partie ouvertes à la fois ; la première étape est ouverte à l’arrivée. Pas de ligne verticale, pas de couleur propre à la page.
+- Les titres courts et les repères servent à se rappeler ; ils sont tirés de la traduction Hamidullah abrégée, sans tafsîr. Le titre arabe d’une partie apparaît quand on l’ouvre, pour garder la liste légère.
+- assets/cartes-fatiha.js est généré : `node scripts/cartes_fatiha.js` (étapes de `PARCOURS`, parties de assets/parties.js, textes de scripts/cartes-fatiha.txt). Le relancer si une sourate change d’étape ou si les parties changent.
