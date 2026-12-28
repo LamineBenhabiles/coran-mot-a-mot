@@ -1612,7 +1612,10 @@
     document.getElementById("sx")?.focus({preventScroll:true});
   }
   // Versets miroirs et parallèles : données dans assets/paralleles.js, lien valable dans les deux sens.
-  const parallelesParVerset=(()=>{
+  // Chargé ici, pendant la lecture de la page, pour ne pas toucher aux 114 pages des sourates.
+  if(!self.PARALLELES&&document.readyState==="loading"&&document.currentScript)document.write('<script src="'+new URL("paralleles.js",document.currentScript.src).href+'"><\/script>');
+  let indexParalleles=null;
+  const parallelesParVerset=()=>indexParalleles||=(()=>{
     const index=new Map(),lire=ref=>{const m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(ref);return m&&{s:+m[1],a:+m[2],b:+(m[3]||m[2])}};
     const ajouter=(de,vers,p)=>{for(let v=de.a;v<=de.b;v++){const k=de.s+":"+v;if(!index.has(k))index.set(k,[]);index.get(k).push({de,vers,p})}};
     for(const [cle,liste] of Object.entries(self.PARALLELES||{}))for(const p of liste)for(const ref of [].concat(p.vers)){
@@ -1629,7 +1632,7 @@
   const DESSIN_PARALLELE="<path d='M12 3v18'/><path d='M9 7 3 17h6zM15 7l6 10h-6z'/>";
   function parallelesCourants(s=S,v=V){
     if(self.tesbihLecture||self.dialogueRepere)return [];
-    return parallelesParVerset.get(Number(s)+":"+Number(v))||[];
+    return parallelesParVerset().get(Number(s)+":"+Number(v))||[];
   }
   const nomParallele=x=>typeParallele[x.p.type]||typeParallele[x.de.s===x.vers.s?"miroir":"parallele"];
   function boutonParallele(){
