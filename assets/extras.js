@@ -451,6 +451,8 @@
       clone.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;z-index:-1;left:0;top:0;height:auto";
       clone.id = "mesure-ar"; document.body.appendChild(clone);
     }
+    var mesure = typeof D !== "undefined" && D.find(v => v.w === ws);
+    if (mesure) reserverBadges(mesure.n); // deux badges empilés : l'en-tête est plus haut
     if (ar.style.fontSize) ar.style.removeProperty("font-size"); // mesurer à la taille nominale (voir ajusterPoliceVerset)
     var cs = getComputedStyle(ar);
     clone.style.width = ar.clientWidth + "px";
@@ -1514,10 +1516,10 @@
     rectification:["Rectification","تصحيح","<circle cx='12' cy='12' r='9'/><path d='m15.5 8.5-2 5-5 2 2-5 5-2Z'/>"],
     consolation:["Consolation","تسلية","<path d='M20 11a8 8 0 0 1-8 8H8l-4 2V11a8 8 0 0 1 16 0Z'/><path d='M8 11h8m-6 4h4'/>"]
   };
-  function passagesEtiquettesCourantes(){
+  function passagesEtiquettesCourantes(s=S,v=V){
     if(self.tesbihLecture || self.dialogueRepere)return [];
-    const r=rectificationsParVerset.get(S+":"+V),c=consolationsParVerset.get(S+":"+V);
-    const anciens=(passagesEtiquetes[Number(S)]||[]).filter(p=>Number(V)>=p[0]&&Number(V)<=p[1]);
+    const r=rectificationsParVerset.get(s+":"+v),c=consolationsParVerset.get(s+":"+v);
+    const anciens=(passagesEtiquetes[Number(s)]||[]).filter(p=>Number(v)>=p[0]&&Number(v)<=p[1]);
     return r||c?[...[r,c].filter(Boolean),...anciens]:anciens.slice(0,1);
   }
   function passageEtiquette(){return passagesEtiquettesCourantes()[0]||null}
@@ -1529,7 +1531,7 @@
     const autres=passages.slice(1),plus=autres.length?" · +"+autres.length:"";
     const nomsAutres=autres.length?" · "+autres.map(q=>texteRepere(...typePassage[q[2]].slice(0,2))).join(" · "):"";
     const nom=texteRepere(t[0],t[1]), titre=texteRepere(p[3],p[4]), regard=invitationsRegard.has(S+":"+V);
-    const ouvert=!!document.querySelector("#sheet.open #repere-detail");
+    const ouvert=!!document.querySelector("#sheet.open #repere-detail:not(.repere-parallele)");
     return '<button type="button" id="repere-passage" class="repere-'+p[2]+'" aria-expanded="'+ouvert+'" aria-haspopup="dialog" aria-controls="sheet" aria-label="'+nom+' · '+titre+(n>1?' · '+pos+'/'+n:'')+nomsAutres+(regard?texteRepere(" · le verset demande de regarder"," · الآية تدعو إلى النظر"):"")+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(regard?OEIL:t[2])+'</svg><span>'+nom+(!langueRepere()?'<small dir="ltr">'+t[1]+(n>1?' · '+pos+'/'+n:'')+plus+'</small>':(n>1||plus)?'<small dir="ltr">'+(n>1?pos+'/'+n:'')+plus+'</small>':'')+'</span></button>';
   }
   // Le même tiroir, le même fond et le même bouton Fermer que pour une fiche de mot.
@@ -1540,7 +1542,7 @@
     document.getElementById("scrim")?.classList.remove("open");
     // Ne pas toucher au contenu d'une fiche de mot ou de perspective.
     detail.remove();
-    const b=document.getElementById("repere-passage");
+    const b=boutonDuRepere(detail);
     if(b){b.setAttribute("aria-expanded","false");if(retour)b.focus({preventScroll:true});}
   }
   const estReperePedagogique=p=>["rectification","consolation"].includes(p[2]);
@@ -1609,6 +1611,87 @@
     b.setAttribute("aria-expanded","true");
     document.getElementById("sx")?.focus({preventScroll:true});
   }
+  // Versets miroirs et parallèles : données dans assets/paralleles.js, lien valable dans les deux sens.
+  const parallelesParVerset=(()=>{
+    const index=new Map(),lire=ref=>{const m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(ref);return m&&{s:+m[1],a:+m[2],b:+(m[3]||m[2])}};
+    const ajouter=(de,vers,p)=>{for(let v=de.a;v<=de.b;v++){const k=de.s+":"+v;if(!index.has(k))index.set(k,[]);index.get(k).push({de,vers,p})}};
+    for(const [cle,liste] of Object.entries(self.PARALLELES||{}))for(const p of liste)for(const ref of [].concat(p.vers)){
+      const de=lire(cle),vers=lire(ref);
+      if(!de||!vers){console.warn("paralleles.js : référence illisible",cle,ref);continue}
+      ajouter(de,vers,p);ajouter(vers,de,p);
+    }
+    return index;
+  })();
+  const typeParallele={
+    miroir:["Miroir","نظير","Verset miroir","آية نظيرة"],
+    parallele:["Parallèle","موازي","Verset parallèle","آية موازية"]
+  };
+  const DESSIN_PARALLELE="<path d='M12 3v18'/><path d='M9 7 3 17h6zM15 7l6 10h-6z'/>";
+  function parallelesCourants(s=S,v=V){
+    if(self.tesbihLecture||self.dialogueRepere)return [];
+    return parallelesParVerset.get(Number(s)+":"+Number(v))||[];
+  }
+  const nomParallele=x=>typeParallele[x.p.type]||typeParallele[x.de.s===x.vers.s?"miroir":"parallele"];
+  function boutonParallele(){
+    const liste=parallelesCourants();if(!liste.length)return "";
+    const t=nomParallele(liste[0]),plus=liste.length>1?" · +"+(liste.length-1):"",nom=texteRepere(t[0],t[1]);
+    const ouvert=!!document.querySelector("#sheet.open #repere-detail.repere-parallele");
+    return '<button type="button" id="repere-parallele" class="repere-parallele" aria-expanded="'+ouvert+'" aria-haspopup="dialog" aria-controls="sheet" aria-label="'+nom+' · '+liste.map(x=>x.vers.s+":"+x.vers.a).join(" · ")+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+DESSIN_PARALLELE+'</svg><span>'+nom+(!langueRepere()?'<small dir="ltr">'+t[1]+plus+'</small>':plus?'<small dir="ltr">'+plus+'</small>':'')+'</span></button>';
+  }
+  // Deux badges sur le même verset : empilés, et la carte leur réserve la place.
+  function badgesVerset(){
+    const passage=boutonPassage(),parallele=boutonParallele();
+    return passage&&parallele?'<div id="reperes-pile">'+passage+parallele+'</div>':passage+parallele;
+  }
+  function reserverBadges(v){
+    const s=S||Number((location.pathname.match(/\/(\d{3})-[^/]*$/)||[])[1]);
+    document.getElementById("page")?.classList.toggle("deux-reperes",!!parallelesCourants(s,v).length&&!!passagesEtiquettesCourantes(s,v).length);
+  }
+  function ouvrirParallele(){
+    const liste=parallelesCourants(),b=document.getElementById("repere-parallele"),sh=document.getElementById("sheet"),sb=document.getElementById("sb"),sc=document.getElementById("scrim");
+    if(!liste.length||!b||!sh||!sb||!sc)return;
+    const d=document.createElement("section");
+    d.id="repere-detail";d.className="repere-parallele";d.dataset.sansSwipe="";d.setAttribute("aria-labelledby","repere-titre");
+    d.lang=langueRepere()?"ar":"fr";d.dir=langueRepere()?"rtl":"ltr";
+    const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n};
+    const type=nomParallele(liste[0]);
+    d.append(el("p",texteRepere(type[0]+" · "+type[1],type[1]),"repere-type"));
+    const status=el("p",null,"echos-status");status.setAttribute("role","status");status.hidden=true;
+    // Une même explication peut relier plusieurs versets : un seul texte, puis un lien par verset.
+    const groupes=new Map();for(const x of liste){if(!groupes.has(x.p))groupes.set(x.p,[]);groupes.get(x.p).push(x)}
+    let premier=true;
+    for(const [p,liens] of groupes){
+      const titre=el("h2",texteRepere(...p.titre));if(premier)titre.id="repere-titre";premier=false;
+      d.append(titre,el("p",texteRepere(...p.lien),"parallele-lien"));
+      const zone=el("div",null,"echos-liste");d.append(zone);
+      for(const x of liens){
+        const {s,a,b:fin}=x.vers,ref=s+":"+a+(fin>a?"–"+fin:""),t=nomParallele(x),nom=nomsEchos[s];
+        const lien=el("button",null,"echos-lien"),info=el("span",null,"echos-info"),no=el("b",ref,"echos-ref");lien.type="button";no.dir="ltr";
+        const numero=a+(fin>a?"–"+fin:"");
+        info.append(el("strong",x.de.s===s?texteRepere("v. "+numero+" · même sourate","الآية "+numero+" · السورة نفسها"):texteRepere(nom[0]+" · v. "+numero,nom[1]+" · الآية "+numero)));
+        lien.append(info,no,el("span",texteRepere("›","‹"),"echos-chevron"));
+        lien.addEventListener("click",async()=>{
+          // Carte déjà affichée dans un autre écran : c’est lui qui ouvre la sourate.
+          if(self.CADRE){parent.cadreOuvrir?.(s,a);return}
+          const origineS=S,origineV=V;lien.disabled=true;status.hidden=true;
+          try{
+            await chargerCadreEchos();
+            if(!lien.isConnected||!lien.closest("#sheet.open")||S!==origineS||V!==origineV)return;
+            self.lecture?.stop?.();
+            CarteCadre.plein({items:Array.from({length:fin-a+1},(_,i)=>({s,v:a+i})),query:"&echo=1",libelle:texteRepere(t[2],t[3])+" · "+ref,apres:()=>{if(lien.isConnected)lien.focus({preventScroll:true})}});
+          }catch(err){status.textContent=texteRepere("Impossible d’ouvrir ce verset. Réessaie quand la connexion est disponible.","تعذّر فتح الآية. حاول مجددًا عند توفر الاتصال.");status.hidden=false}
+          finally{lien.disabled=false}
+        });
+        zone.append(lien);
+      }
+    }
+    d.append(status);
+    sb.replaceChildren(d);
+    sh.classList.add("open");sc.classList.add("open");sh.scrollTop=0;
+    b.setAttribute("aria-expanded","true");
+    document.getElementById("sx")?.focus({preventScroll:true});
+  }
+  const boutonDuRepere=detail=>document.getElementById(detail.classList.contains("repere-parallele")?"repere-parallele":"repere-passage");
   const repereCss=document.createElement("style");
   repereCss.textContent=`
     :is(#page,#sheet) .repere-parabole{--repere-accent:var(--or,light-dark(#805800,#e1bc65))}
@@ -1617,9 +1700,16 @@
     :is(#page,#sheet) .repere-prophetie{--repere-accent:light-dark(#725096,#d1b7f4)}
     :is(#page,#sheet) .repere-rectification{--repere-accent:light-dark(#94435f,#f0a8c1)}
     :is(#page,#sheet) .repere-consolation{--repere-accent:light-dark(#12677a,#9be0ee)}
-    #ligne #repere-passage:is(.repere-rectification,.repere-consolation){font-size:11px;padding-inline:4px;max-width:116px}
-    #ligne #repere-passage:is(.repere-rectification,.repere-consolation) svg{width:13px;height:13px}
-    html[data-langue=ar] #ligne #repere-passage:is(.repere-rectification,.repere-consolation){font-size:17px}
+    :is(#page,#sheet) .repere-parallele{--repere-accent:light-dark(#97480f,#ffb27d)}
+    #reperes-pile{display:flex;flex-direction:column;align-items:stretch;gap:4px;height:50px;margin-right:auto;overflow:visible}
+    #ligne #reperes-pile :is(#repere-passage,#repere-parallele){margin:0;flex:none;align-self:stretch;max-width:none}
+    .carte.deux-reperes .page{padding-top:114px!important}
+    #repere-detail .parallele-lien{margin:10px 0 14px;font-size:16px;line-height:1.6}
+    #repere-detail[lang=ar] .parallele-lien{font:22px/1.8 Amiri,serif}
+    #repere-detail .echos-liste+h2{margin-top:22px!important}
+    #ligne :is(#repere-passage,#repere-parallele):is(.repere-rectification,.repere-consolation,.repere-parallele){font-size:11px;padding-inline:4px;max-width:116px}
+    #ligne :is(#repere-passage,#repere-parallele):is(.repere-rectification,.repere-consolation,.repere-parallele) svg{width:13px;height:13px}
+    html[data-langue=ar] #ligne :is(#repere-passage,#repere-parallele):is(.repere-rectification,.repere-consolation,.repere-parallele){font-size:17px}
     #repere-detail .rectification-mode{color:var(--repere-accent);font-size:13px;text-align:center;margin:6px 0 18px}
     #repere-detail .rectification-sous-titre{font:600 14px/1.4 Literata,serif;color:var(--repere-accent);margin:15px 0 4px}
     #repere-detail .rectification-texte{font:400 16px/1.65 Literata,serif;margin:0 0 12px;color:var(--ink)}
@@ -1627,15 +1717,15 @@
     #repere-detail .repere-secondaire{border-top:1px solid var(--line);margin:14px 0 0;padding:4px 0}
     #repere-detail .repere-secondaire summary{min-height:44px;padding:10px 0;color:var(--repere-accent);font-weight:600;cursor:pointer}
     #repere-detail .repere-secondaire p{font-size:14px;line-height:1.6}
-    @media(max-width:350px){#ligne #repere-passage:is(.repere-rectification,.repere-consolation){font-size:10px;gap:2px;max-width:98px}#ligne #repere-passage:is(.repere-rectification,.repere-consolation) svg{width:11px;height:11px}}
+    @media(max-width:350px){#ligne :is(#repere-passage,#repere-parallele):is(.repere-rectification,.repere-consolation,.repere-parallele){font-size:10px;gap:2px;max-width:98px}#ligne :is(#repere-passage,#repere-parallele):is(.repere-rectification,.repere-consolation,.repere-parallele) svg{width:11px;height:11px}}
     #repere-detail .repere-source{font-size:12px;color:var(--mut);margin:6px 0 12px}
     #repere-detail .repere-source a{color:inherit;text-underline-offset:2px}
-    #ligne:has(#repere-passage){flex-wrap:nowrap}
-    #ligne #repere-passage{order:0;margin-right:auto;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:4px;direction:ltr;min-width:44px;min-height:44px;max-width:108px;padding:3px 6px;border:1px solid color-mix(in srgb,var(--repere-accent) 65%,var(--line));border-radius:12px;color:var(--repere-accent);background:color-mix(in srgb,var(--repere-accent) 9%,var(--card));font:600 12px/1.2 Literata,serif;cursor:pointer}
-    #ligne #repere-passage svg{width:15px;height:15px;flex:none}
-    #ligne #repere-passage span{text-align:center}#ligne #repere-passage small{display:block;font-size:10px;font-weight:400;margin-top:3px}
-    html[data-langue=ar] #ligne #repere-passage{font:700 17px/1.1 Amiri,serif;direction:rtl}
-    #ligne #repere-passage[aria-expanded=true]{outline:2px solid var(--repere-accent);outline-offset:1px}
+    #ligne:has(#repere-passage,#repere-parallele){flex-wrap:nowrap}
+    #ligne :is(#repere-passage,#repere-parallele){order:0;margin-right:auto;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:4px;direction:ltr;min-width:44px;min-height:44px;max-width:108px;padding:3px 6px;border:1px solid color-mix(in srgb,var(--repere-accent) 65%,var(--line));border-radius:12px;color:var(--repere-accent);background:color-mix(in srgb,var(--repere-accent) 9%,var(--card));font:600 12px/1.2 Literata,serif;cursor:pointer}
+    #ligne :is(#repere-passage,#repere-parallele) svg{width:15px;height:15px;flex:none}
+    #ligne :is(#repere-passage,#repere-parallele) span{text-align:center}#ligne :is(#repere-passage,#repere-parallele) small{display:block;font-size:10px;font-weight:400;margin-top:3px}
+    html[data-langue=ar] #ligne :is(#repere-passage,#repere-parallele){font:700 17px/1.1 Amiri,serif;direction:rtl}
+    #ligne :is(#repere-passage,#repere-parallele)[aria-expanded=true]{outline:2px solid var(--repere-accent);outline-offset:1px}
     #sheet #repere-detail{padding:12px 0 6px;color:var(--ink);touch-action:pan-y}
     #sheet #repere-detail .repere-type{text-align:center;margin:0 36px 8px;color:var(--repere-accent);font:600 14px Literata,serif}
     #sheet #repere-detail h2{text-align:center;margin:0 0 6px;color:var(--ink);font-size:22px;line-height:1.4}
@@ -1648,7 +1738,7 @@
     #repere-detail[lang=ar] .repere-sens{font:22px/1.8 Amiri,serif}
     #repere-detail .repere-progression{width:100%;height:5px;display:block;accent-color:var(--repere-accent)}
     #repere-detail .repere-suite{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:4px 8px 0 0;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--repere-accent);font:600 13px Literata,serif;text-decoration:none;cursor:pointer}
-    @media(max-width:350px){#ligne #repere-passage{gap:3px;padding-inline:4px;font-size:11px;max-width:90px}#ligne #repere-passage svg{width:13px;height:13px}}
+    @media(max-width:350px){#ligne :is(#repere-passage,#repere-parallele){gap:3px;padding-inline:4px;font-size:11px;max-width:90px}#ligne :is(#repere-passage,#repere-parallele) svg{width:13px;height:13px}}
   `;
   document.head.append(repereCss);
   var vu0 = self.lecture && lecture.vu;
@@ -1862,6 +1952,7 @@
       repere("","Verset de prosternation.","آية سجدة.").innerHTML='<i class="mihrab"></i>';
       ajouter(d,"h3",libelle("Repères du passage","علامات المقطع"));
       repere("تصحيح","Rectification : prévention d’une erreur ou correction explicite d’un manquement. Touche le repère pour découvrir l’attitude enseignée.","التصحيح: تحذير من خطأ أو عتاب صريح على تقصير. اضغط العلامة لقراءة التوجيه.");
+      repere("نظير","Miroir ou parallèle : un autre verset fait écho à celui-ci. Touche le repère pour voir le lien et ouvrir l’autre verset.","نظير أو موازي: آية أخرى تُناظر هذه الآية. اضغط العلامة لقراءة وجه الصلة وفتح الآية الأخرى.");
       ajouter(d,"h3",libelle("Couleurs du lecteur","ألوان القراءة"));
       ajouter(d,"p",libelle("Les couleurs indiquent le thème ou la fonction de certains mots. Les signes de récitation ont leur propre couleur.","تدل الألوان على معنى بعض الكلمات أو وظيفتها، ولعلامات التلاوة لون خاص."));
       if(document.documentElement.classList.contains("sans-couleurs"))ajouter(d,"p",libelle("Les couleurs sont désactivées dans tes paramètres.","الألوان معطلة في إعداداتك."));
@@ -1903,9 +1994,10 @@
     const nomCompteur=libelle("Voir toutes les transitions. Parties lues en entier","عرض جميع المقاطع. المقاطع المكتملة");
     h+=`<button type="button" class="tg cz" aria-haspopup="dialog" aria-label="${nomCompteur} · ${cz.k} / ${cz.t}"><span>${lecture.anneau(cz.k,cz.t)}<b>${cz.k}/${cz.t}</b></span><small>${libelle("Parties","المقاطع")}</small></button>`;
     h+=`<button type="button" id="aide-lecture" class="tg" aria-haspopup="dialog">${libelle("Légende","دليل العلامات")}</button>`;
-    const focusRepere=document.activeElement?.id==="repere-passage";
-    L.innerHTML = h+"</div>"+boutonPassage();
-    if(focusRepere)L.querySelector("#repere-passage")?.focus({preventScroll:true});
+    const focusRepere=["repere-passage","repere-parallele"].find(id=>document.activeElement?.id===id);
+    reserverBadges(V);
+    L.innerHTML = h+"</div>"+badgesVerset();
+    if(focusRepere)L.querySelector("#"+focusRepere)?.focus({preventScroll:true});
   }
 
   // ---- partager le verset (image : arabe, français, référence)
@@ -2210,7 +2302,7 @@
     new MutationObserver(synchroniser).observe(sh,{attributes:true,attributeFilter:["class"]});
     document.addEventListener("click",e=>{
       if(estOuvert()){actualiserMot();return}
-      const b=e.target.closest?.("#ar .w,#fFr .fw,#go,#lampe,#repere-passage,#atlas-verset,#infoVerset,.expression-marker");
+      const b=e.target.closest?.("#ar .w,#fFr .fw,#go,#lampe,#repere-passage,#repere-parallele,#atlas-verset,#infoVerset,.expression-marker");
       if(!b){retour=null;return}
       retour=b.matches(".w,.fw")?{i:b.dataset.i,fr:b.matches(".fw")}:{id:b.id,el:b};
     },true);
@@ -2328,6 +2420,7 @@
       if(e.target.closest(".maison"))return;
       e.preventDefault();
       if(e.target.closest("#repere-passage")){afficherInfos(false);ouvrirRepere();return;}
+      if(e.target.closest("#repere-parallele")){afficherInfos(false);ouvrirParallele();return;}
       if(e.target.closest(".vs")){afficherInfos(lg.querySelector("#infos-verset").hidden);return}
       if(e.target.closest(".cz")){
         afficherInfos(false);
@@ -2358,7 +2451,7 @@
       const detail=tiroirRepere.querySelector("#repere-detail");
       if(!detail)return;
       detail.remove();
-      const b=document.getElementById("repere-passage");
+      const b=boutonDuRepere(detail);
       if(b){b.setAttribute("aria-expanded","false");b.focus({preventScroll:true});}
     }).observe(tiroirRepere,{attributes:true,attributeFilter:["class"]});
     var taille = function () {
