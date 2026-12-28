@@ -19,7 +19,7 @@ self.PARALLELES = {
     titre: ["N’assigner aucune autre divinité", "النهي عن الشرك"],
     lien: [
       "La même interdiction encadre les prescriptions morales : l’avertissement passe de l’ici-bas (« méprisé et abandonné ») à l’au-delà (« jeté dans l’Enfer, blâmé et repoussé »).",
-      "النهي نفسه يحيط بالوصايا، وينتقل التحذير من الدنيا ﴿مَذْمُومًۭا مَّخْذُولًۭا﴾ إلى الآخرة ﴿فَتُلْقَىٰ فِى جَهَنَّمَ مَلُومًۭا مَّدْحُورًا﴾."
+      "النهي نفسه يحيط بالوصايا، وينتقل التحذير من الدنيا ﴿مَذْمُومًۭا مَّخْذُولًۭا﴾ إلى الآخرة ﴿فَتُلْقَىٰ فِى جَهَنَّمَ مَلُومًۭا مَّدْحُورًا﴾."
     ]
   }]
 };
