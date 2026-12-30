@@ -3,7 +3,7 @@
 "use strict";
 const param=new URLSearchParams(location.search);
 const root=document.getElementById("ap-vue"), entry=document.getElementById("ap-entree");
-if(!root||!entry)return;
+if(!root||!entry||param.has("connaissances"))return;
 const syncEntry=()=>{entry.hidden=location.hash==="#cartes"||location.hash==="#liste"};
 if(!param.has("progression")){syncEntry();addEventListener("hashchange",syncEntry);return}
 root.hidden=false;
