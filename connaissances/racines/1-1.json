@@ -262,35 +262,109 @@
       "id": "ar-rahim",
       "fr": "Ar-Rahîm",
       "ar": "الرَّحِيم",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
+        {
+          "ref": "1:1-3",
+          "type": "racine",
+          "apport": "Ar-Rahîm est associé à Ar-Rahmân dans la Basmala et la Fâtiha.",
+          "apport_ar": "يقترن الرحيم بالرحمن في البسملة والفاتحة."
+        },
         {
           "ref": "2:37",
           "type": "application",
-          "apport": "Acceptation du repentir d’Adam."
+          "apport": "Le repentir d'Adam est accueilli ; At-Tawwâb et Ar-Rahîm sont associés.",
+          "apport_ar": "تاب الله على آدم؛ ويقترن التواب بالرحيم."
         },
         {
-          "ref": "39:53-54",
+          "ref": "39:53-55",
           "type": "precision",
-          "apport": "Espérance du pardon et retour à Allah."
+          "apport": "Ne pas désespérer du pardon ; revenir à Allah et suivre la révélation.",
+          "apport_ar": "النهي عن القنوط والإنابة واتباع الوحي."
         },
         {
           "ref": "22:65",
           "type": "precision",
-          "apport": "Compassion et miséricorde envers les humains."
+          "apport": "Les bienfaits sur terre et en mer et la retenue du ciel sont suivis de la mention de la compassion et de la miséricorde envers les humains.",
+          "apport_ar": "تسخير ما في الأرض والفلك وإمساك السماء ثم ذكر الرأفة والرحمة بالناس."
         },
         {
           "ref": "26:63-68",
           "type": "application",
-          "apport": "Le récit de Moïse se conclut par l’association puissance et miséricorde."
+          "apport": "Le salut de Moïse et la noyade des autres sont suivis du refrain du Puissant, du Miséricordieux.",
+          "apport_ar": "نجاة موسى وغرق الآخرين ثم ذكر العزيز الرحيم."
+        },
+        {
+          "ref": "26:217",
+          "type": "charniere",
+          "apport": "Le refrain du Puissant, du Miséricordieux devient un appel à la confiance.",
+          "apport_ar": "يتحول ذكر العزيز الرحيم إلى أمر بالتوكل."
+        },
+        {
+          "ref": "6:54",
+          "type": "precision",
+          "apport": "Le texte lie miséricorde, repentir et réforme après le mal commis par ignorance.",
+          "apport_ar": "يربط النص الرحمة بالتوبة والإصلاح بعد السوء بجهالة."
+        },
+        {
+          "ref": "24:22",
+          "type": "application",
+          "apport": "L'espérance du pardon d'Allah invite à pardonner aux autres.",
+          "apport_ar": "رجاء مغفرة الله يقترن بالعفو عن الآخرين."
+        },
+        {
+          "ref": "57:9",
+          "type": "charniere",
+          "apport": "Révélation, lumière et miséricorde convergent.",
+          "apport_ar": "يجمع تنزيل الآيات والنور والرأفة والرحمة."
+        },
+        {
+          "ref": "11:90",
+          "type": "precision",
+          "apport": "Ar-Rahîm et Al-Wadûd associés dans l'appel de Shuʿayb au repentir.",
+          "apport_ar": "يقترن الرحيم بالودود في دعوة شعيب إلى التوبة."
+        },
+        {
+          "ref": "52:28",
+          "type": "precision",
+          "apport": "Al-Barr et Ar-Rahîm associés dans le témoignage des gens du Paradis.",
+          "apport_ar": "يقترن البر بالرحيم في قول أهل الجنة."
+        },
+        {
+          "ref": "59:22",
+          "type": "synthese",
+          "apport": "Unicité, connaissance de l'invisible et du visible, Ar-Rahmân et Ar-Rahîm sont rassemblés.",
+          "apport_ar": "يجمع التوحيد وعلم الغيب والشهادة والرحمن الرحيم."
         }
       ],
       "liens": [
+        "ar-rahman",
+        "rahim-justice",
+        "rahim-paix",
+        "rahim-refrain",
+        "shuayb",
+        "rahim-trois",
+        "rahim-prophete",
+        "adam",
+        "moussa",
+        "yusuf"
+      ],
+      "question": "Comment la miséricorde divine se manifeste-t-elle dans le pardon, la réforme, la guidance, la justice et les récits ?",
+      "question_ar": "كيف تتجلى رحمة الله في المغفرة والإصلاح والهداية والعدل والقصص؟",
+      "branches": [
         "pardon",
         "repentir",
         "compassion",
-        "puissance"
-      ]
+        "puissance",
+        "rahim-transformation",
+        "rahim-indulgence",
+        "rahim-pardon-humain",
+        "rahim-guidance"
+      ],
+      "synthese": {
+        "fr": "Les associations récurrentes éclairent le pardon, l'accueil du repentir, la compassion et la puissance. Les passages donnent des applications concrètes : se réformer, pardonner, tenir compte des difficultés, suivre la révélation et se confier à Allah. Certains emplois concernent le Jugement ; 9:128 qualifie le Messager, non Allah. Aucune opposition absolue entre Ar-Rahmân et Ar-Rahîm n'est déduite.",
+        "ar": "تبين الاقترانات المتكررة المغفرة وقبول التوبة والرأفة والعزة، وترد معها تطبيقات الإصلاح والعفو ومراعاة الأعذار واتباع الوحي والتوكل. وترد في سياق الحساب، ويصف 9:128 الرسول لا الله. ولا يستنبط فصل قاطع بين الرحمن والرحيم."
+      }
     }
   ]
 }

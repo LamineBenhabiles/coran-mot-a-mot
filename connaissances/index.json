@@ -131,7 +131,17 @@
     "rahman-promesse": "connaissances/concepts/ar-rahman.json",
     "rahman-refus": "connaissances/concepts/ar-rahman.json",
     "marie": "connaissances/concepts/ar-rahman.json",
-    "haroun": "connaissances/concepts/ar-rahman.json"
+    "haroun": "connaissances/concepts/ar-rahman.json",
+    "rahim-transformation": "connaissances/concepts/ar-rahim.json",
+    "rahim-indulgence": "connaissances/concepts/ar-rahim.json",
+    "rahim-pardon-humain": "connaissances/concepts/ar-rahim.json",
+    "rahim-guidance": "connaissances/concepts/ar-rahim.json",
+    "rahim-justice": "connaissances/concepts/ar-rahim.json",
+    "rahim-paix": "connaissances/concepts/ar-rahim.json",
+    "rahim-refrain": "connaissances/concepts/ar-rahim.json",
+    "shuayb": "connaissances/concepts/ar-rahim.json",
+    "rahim-trois": "connaissances/concepts/ar-rahim.json",
+    "rahim-prophete": "connaissances/concepts/ar-rahim.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",
