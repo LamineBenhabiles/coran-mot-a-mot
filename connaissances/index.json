@@ -17,10 +17,8 @@
       "titre": "Louange et Seigneurie",
       "fichier": "connaissances/racines/1-2.json",
       "ids": [
-        "creation",
-        "bienfaits",
-        "gratitude",
-        "souverainete"
+        "hamd",
+        "rabb-alamin"
       ]
     },
     {
@@ -141,7 +139,18 @@
     "rahim-refrain": "connaissances/concepts/ar-rahim.json",
     "shuayb": "connaissances/concepts/ar-rahim.json",
     "rahim-trois": "connaissances/concepts/ar-rahim.json",
-    "rahim-prophete": "connaissances/concepts/ar-rahim.json"
+    "rahim-prophete": "connaissances/concepts/ar-rahim.json",
+    "hamd": "connaissances/racines/1-2.json",
+    "rabb-alamin": "connaissances/racines/1-2.json",
+    "hamd-guidance": "connaissances/concepts/louange-seigneurie.json",
+    "hamd-unicite": "connaissances/concepts/louange-seigneurie.json",
+    "hamd-justice": "connaissances/concepts/louange-seigneurie.json",
+    "hamd-recits": "connaissances/concepts/louange-seigneurie.json",
+    "rabb-ibrahim": "connaissances/concepts/louange-seigneurie.json",
+    "rabb-moussa": "connaissances/concepts/louange-seigneurie.json",
+    "rabb-messagers": "connaissances/concepts/louange-seigneurie.json",
+    "rabb-revelation": "connaissances/concepts/louange-seigneurie.json",
+    "rabb-soumission": "connaissances/concepts/louange-seigneurie.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",

@@ -30,7 +30,7 @@ function reference(ref){
  return a
 }
 function trunk(items,cls=""){const ul=el("ul",null,"ac-branches "+cls);for(const item of items){const li=el("li");li.append(item);ul.append(li)}return ul}
-function rootNode(ref,fr,ar,arabicText){const n=el("div",null,"ac-root");n.append(bilingual("h3",fr,ar),el("b",ref,"ac-root-ref"));if(arabicText){const t=el("p",arabicText,"ac-verse");t.lang="ar";t.dir="rtl";n.append(t)}return n}
+function rootNode(ref,fr,ar,arabicText){const n=el("div",null,"ac-root");n.append(bilingual("h3",fr,ar));if(ref)n.append(el("b",ref,"ac-root-ref"));if(arabicText){const t=el("p",arabicText,"ac-verse");t.lang="ar";t.dir="rtl";n.append(t)}return n}
 function conceptLink(n){const a=anchor(n.id,n.fr,n.ar,"ac-node");if(n.id==="nom")a.classList.add("ac-current");return a}
 function proof(p){
  const li=el("li",null,"ac-proof"),label=labels[p.type]||[p.type,p.type];
@@ -64,7 +64,7 @@ async function boot(){
    if(n.question)view.append(bilingual("p",n.question,n.question_ar));
    const ids=[...(n.branches||[])];
    if(ids.length){
-     view.append(rootNode("1:1",n.fr,n.ar),trunk((await Promise.all(ids.map(read))).map(conceptLink),"ac-concepts ac-deep"));
+     view.append(rootNode(n.racine||ix.racines.find(r=>r.ids.includes(id))?.ref||"",n.fr,n.ar),trunk((await Promise.all(ids.map(read))).map(conceptLink),"ac-concepts ac-deep"));
    }
    const l=el("ul",null,"ac-proof-list");n.preuves.forEach(p=>l.append(proof(p)));view.append(bilingual("h3","Versets et apports","الآيات وما تبينه"),l);
    if(n.synthese)view.append(bilingual("h3","Synthèse pédagogique","خلاصة تعليمية"),bilingual("p",n.synthese.fr,n.synthese.ar,"ac-summary"));

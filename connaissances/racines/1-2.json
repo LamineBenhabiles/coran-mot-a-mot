@@ -1,98 +1,371 @@
 {
   "racine": "1:2",
   "titre": "Louange et Seigneurie",
-  "etat": "pilote",
+  "etat": "en-revue",
   "concepts": [
+    {
+      "id": "hamd",
+      "fr": "La louange à Allah",
+      "ar": "الحَمْدُ لِلَّهِ",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "1:2",
+          "type": "racine",
+          "apport": "La louange est attribuée à Allah, Seigneur des mondes.",
+          "apport_ar": "الحمد لله رب العالمين."
+        },
+        {
+          "ref": "6:1",
+          "type": "precision",
+          "apport": "La louange est liée à la création des cieux et de la terre, des ténèbres et de la lumière.",
+          "apport_ar": "يرتبط الحمد بخلق السماوات والأرض والظلمات والنور."
+        },
+        {
+          "ref": "18:1-2",
+          "type": "precision",
+          "apport": "Le Livre sans tortuosité, avertisseur et annonciateur, est un motif de louange.",
+          "apport_ar": "الحمد على إنزال الكتاب القيم البشير النذير."
+        },
+        {
+          "ref": "34:1-2",
+          "type": "precision",
+          "apport": "La louange ici-bas et dans l'au-delà est liée à la possession universelle et à la science.",
+          "apport_ar": "يرتبط الحمد في الدنيا والآخرة بالملك والعلم."
+        },
+        {
+          "ref": "35:1-3",
+          "type": "precision",
+          "apport": "Louange au Créateur, puis rappel de Sa miséricorde, de la subsistance et de l'unicité.",
+          "apport_ar": "الحمد لفاطر السماوات والأرض ثم التذكير بالرحمة والرزق والتوحيد."
+        },
+        {
+          "ref": "6:42-45",
+          "type": "miroir",
+          "apport": "La formule de 1:2 clôt un passage sur l'oubli du rappel et la fin des injustes.",
+          "apport_ar": "تختم صيغة الحمد سياق نسيان الذكر وقطع دابر الظالمين."
+        },
+        {
+          "ref": "10:9-10",
+          "type": "miroir",
+          "apport": "La formule de 1:2 devient la conclusion de l'invocation au Paradis.",
+          "apport_ar": "ترد صيغة الحمد في ختام دعاء أهل الجنة."
+        },
+        {
+          "ref": "37:180-182",
+          "type": "synthese",
+          "apport": "Glorification, paix sur les messagers et louange au Seigneur des mondes clôturent la sourate.",
+          "apport_ar": "تختم السورة بالتسبيح والسلام على المرسلين والحمد."
+        },
+        {
+          "ref": "39:73-75",
+          "type": "synthese",
+          "apport": "La louange est prononcée à l'accomplissement de la promesse et au jugement équitable.",
+          "apport_ar": "يرد الحمد عند صدق الوعد والقضاء بالحق."
+        },
+        {
+          "ref": "40:64-66",
+          "type": "charniere",
+          "apport": "Création, subsistance, vie divine, invocation sincère, louange et soumission sont réunies.",
+          "apport_ar": "يجمع الخلق والرزق والحياة وإخلاص الدعاء والحمد والإسلام."
+        }
+      ],
+      "liens": [
+        "rabb-alamin",
+        "allah",
+        "ar-rahman",
+        "ar-rahim"
+      ],
+      "branches": [
+        "creation",
+        "bienfaits",
+        "gratitude",
+        "hamd-guidance",
+        "hamd-unicite",
+        "hamd-justice",
+        "hamd-recits"
+      ],
+      "question": "Dans quels contextes la louange à Allah est-elle prononcée, et que nous apprend-elle ?",
+      "question_ar": "في أي سياقات يرد الحمد لله وماذا يبين؟",
+      "synthese": {
+        "fr": "La louange accompagne la reconnaissance de la création, de la révélation, de la délivrance et des bienfaits, mais aussi la justice et l'accomplissement de la promesse. Elle est adressée à Allah et rejoint l'adoration sans associé. Le corpus lexical ne résume pas toutes les formes de louange ou de gratitude.",
+        "ar": "يرد الحمد مع الخلق والوحي والنجاة والنعم، ومع العدل وصدق الوعد، ويختص بالله ويرتبط بعبادته وحده. ولا يستوعب هذا الحصر اللفظي جميع صور الحمد والشكر."
+      }
+    },
+    {
+      "id": "rabb-alamin",
+      "fr": "Le Seigneur des mondes",
+      "ar": "رَبُّ العَالَمِينَ",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "1:2",
+          "type": "racine",
+          "apport": "La Seigneurie des mondes est le qualificatif d'Allah associé à la louange.",
+          "apport_ar": "يقترن الحمد لله بربوبية العالمين."
+        },
+        {
+          "ref": "7:54",
+          "type": "precision",
+          "apport": "La création et le commandement Lui appartiennent ; les astres sont soumis à Son ordre.",
+          "apport_ar": "له الخلق والأمر والشمس والقمر والنجوم مسخرات بأمره."
+        },
+        {
+          "ref": "26:23-28",
+          "type": "precision",
+          "apport": "À la question de Pharaon, Moïse répond par le Seigneur des cieux et de la terre, des ancêtres, de l'orient et de l'occident.",
+          "apport_ar": "في جواب سؤال فرعون يذكر موسى رب السماوات والأرض والآباء والمشرق والمغرب."
+        },
+        {
+          "ref": "26:77-82",
+          "type": "synthese",
+          "apport": "Abraham oppose aux idoles la Seigneurie qu'il reconnaît dans la création, la guidance, la nourriture, la guérison, la mort, la vie et le pardon espéré.",
+          "apport_ar": "يقابل إبراهيم الأصنام برب العالمين الذي خلقه ويهديه ويطعمه ويسقيه ويشفيه ويميته ويحييه ويرجو مغفرته."
+        },
+        {
+          "ref": "6:162-164",
+          "type": "application",
+          "apport": "Prière, rites, vie et mort sont consacrés à Allah ; Lui seul est Seigneur de toute chose.",
+          "apport_ar": "الصلاة والنسك والمحيا والممات لله رب كل شيء."
+        },
+        {
+          "ref": "28:30",
+          "type": "application",
+          "apport": "Dans l'appel à Moïse, Allah se nomme Seigneur des mondes.",
+          "apport_ar": "في نداء موسى يعرف الله نفسه بأنه رب العالمين."
+        },
+        {
+          "ref": "40:64-66",
+          "type": "charniere",
+          "apport": "Terre stable, ciel, forme humaine et subsistance conduisent à la louange, au culte sincère et à la soumission.",
+          "apport_ar": "قرار الأرض وبناء السماء والتصوير والرزق تقترن بالحمد والإخلاص والإسلام."
+        },
+        {
+          "ref": "45:36-37",
+          "type": "synthese",
+          "apport": "La Seigneurie des cieux et de la terre est explicitement jointe à celle des mondes ; la grandeur Lui appartient.",
+          "apport_ar": "تجمع ربوبية السماوات والأرض والعالمين وله الكبرياء."
+        },
+        {
+          "ref": "83:1-6",
+          "type": "application",
+          "apport": "La Seigneurie éclaire la responsabilité des fraudeurs devant le rassemblement final.",
+          "apport_ar": "تربط ربوبية العالمين بمسؤولية المطففين عند القيام للحساب."
+        }
+      ],
+      "liens": [
+        "hamd",
+        "allah",
+        "unicite",
+        "jugement"
+      ],
+      "branches": [
+        "creation",
+        "souverainete",
+        "rabb-ibrahim",
+        "rabb-moussa",
+        "rabb-messagers",
+        "rabb-revelation",
+        "rabb-soumission"
+      ],
+      "question": "Que signifie concrètement la Seigneurie des mondes dans les paroles des prophètes et les situations humaines ?",
+      "question_ar": "ماذا تعني ربوبية العالمين في أقوال الأنبياء وأحوال الناس؟",
+      "synthese": {
+        "fr": "Les textes relient la Seigneurie à la création, au commandement, à la subsistance, à la guidance et à la révélation. Ils en tirent des conséquences : adorer Allah seul, se soumettre, transmettre sans chercher de rétribution humaine, agir avec justice et reconnaître le retour vers Lui.",
+        "ar": "تربط الآيات ربوبية العالمين بالخلق والأمر والرزق والهداية والوحي؛ وتدعو إلى العبادة وحده والإسلام له وتبليغ الرسالة دون طلب أجر من الناس والعدل والإقرار بالرجوع إليه."
+      }
+    },
     {
       "id": "creation",
       "fr": "Création",
       "ar": "الخَلْق",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "6:1",
           "type": "precision",
-          "apport": "Louange au Créateur des cieux et de la terre."
+          "apport": "Louange au Créateur des cieux et de la terre, des ténèbres et de la lumière.",
+          "apport_ar": "الحمد لخالق السماوات والأرض والظلمات والنور."
         },
         {
           "ref": "39:62",
           "type": "precision",
-          "apport": "Allah crée toute chose et en est Garant."
+          "apport": "Allah crée toute chose et veille sur toute chose.",
+          "apport_ar": "الله خالق كل شيء وهو على كل شيء وكيل."
+        },
+        {
+          "ref": "7:54",
+          "type": "charniere",
+          "apport": "Le Créateur est aussi Celui à qui appartient le commandement.",
+          "apport_ar": "له الخلق والأمر."
+        },
+        {
+          "ref": "41:9-12",
+          "type": "precision",
+          "apport": "La création de la terre, de ses ressources et des cieux est opposée à l'attribution d'égaux au Seigneur des mondes.",
+          "apport_ar": "يقابل خلق الأرض وأقواتها والسماوات بجعل الأنداد لرب العالمين."
+        },
+        {
+          "ref": "35:1-3",
+          "type": "synthese",
+          "apport": "La louange au Créateur conduit à la reconnaissance de Sa miséricorde, de Ses dons et de l'unicité.",
+          "apport_ar": "يقود الحمد لفاطر السماوات والأرض إلى الاعتراف بالرحمة والرزق والتوحيد."
         }
       ],
       "liens": [
-        "unicite"
-      ]
+        "unicite",
+        "hamd",
+        "rabb-alamin",
+        "souverainete",
+        "ar-rahman"
+      ],
+      "racine": "1:2"
     },
     {
       "id": "bienfaits",
       "fr": "Bienfaits",
       "ar": "النِّعَم",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "16:53",
           "type": "precision",
-          "apport": "Les bienfaits proviennent d’Allah."
+          "apport": "Tout bienfait provient d'Allah ; la détresse conduit à L'implorer.",
+          "apport_ar": "كل نعمة من الله وعند الضر إليه التجأ الناس."
         },
         {
           "ref": "16:18",
           "type": "precision",
-          "apport": "Ils sont innombrables."
+          "apport": "Les bienfaits d'Allah ne peuvent être dénombrés.",
+          "apport_ar": "لا تحصى نعمة الله."
+        },
+        {
+          "ref": "14:32-34",
+          "type": "synthese",
+          "apport": "Cieux, terre, eau, fruits, navigation, astres et alternance du jour et de la nuit sont rappelés avant l'ingratitude humaine.",
+          "apport_ar": "تذكر نعم الخلق والماء والثمرات والفلك والشمس والقمر والليل والنهار ثم جحود الإنسان."
+        },
+        {
+          "ref": "40:64",
+          "type": "precision",
+          "apport": "La terre, le ciel, la forme humaine et les bonnes nourritures conduisent à la bénédiction du Seigneur des mondes.",
+          "apport_ar": "قرار الأرض وبناء السماء والتصوير والطيبات تفضي إلى التبريك لرب العالمين."
+        },
+        {
+          "ref": "26:78-82",
+          "type": "application",
+          "apport": "Abraham reconnaît les dons de création, guidance, nourriture, eau et guérison.",
+          "apport_ar": "يقر إبراهيم بنعم الخلق والهداية والطعام والسقي والشفاء."
         }
       ],
       "liens": [
         "gratitude",
-        "compassion"
-      ]
+        "compassion",
+        "hamd",
+        "rabb-ibrahim",
+        "ar-rahman"
+      ],
+      "racine": "1:2"
     },
     {
       "id": "gratitude",
       "fr": "Gratitude",
       "ar": "الشُّكْر",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "14:7",
           "type": "precision",
-          "apport": "Reconnaissance et accroissement des bienfaits."
+          "apport": "Allah annonce un accroissement pour ceux qui remercient et avertit contre l'ingratitude.",
+          "apport_ar": "يعد الله الشاكرين بالزيادة ويحذر من الكفران."
         },
         {
           "ref": "14:34",
           "type": "miroir",
-          "apport": "Innombrables bienfaits face à l’ingratitude humaine."
+          "apport": "L'innombrable bienfait contraste avec l'ingratitude humaine.",
+          "apport_ar": "كثرة النعم تقابل ظلم الإنسان وكفرانه."
+        },
+        {
+          "ref": "27:19",
+          "type": "application",
+          "apport": "Salomon demande à Allah l'aide pour remercier et accomplir une action agréée.",
+          "apport_ar": "يسأل سليمان ربه أن يوزعه الشكر والعمل الصالح."
         },
         {
           "ref": "27:40",
           "type": "application",
-          "apport": "Salomon reconnaît une grâce et une épreuve de gratitude."
+          "apport": "Salomon reconnaît la grâce comme épreuve, et précise que le bénéfice de la gratitude revient à celui qui remercie.",
+          "apport_ar": "يرى سليمان الفضل اختباراً للشكر ويبين أن نفعه للشاكر."
+        },
+        {
+          "ref": "31:12",
+          "type": "miroir",
+          "apport": "Luqmân reçoit sagesse et injonction de remercier ; Allah se suffit à Lui-même.",
+          "apport_ar": "أوتي لقمان الحكمة وأمر بالشكر، والله غني حميد."
+        },
+        {
+          "ref": "34:13",
+          "type": "application",
+          "apport": "La famille de David reçoit l'ordre d'agir en remerciement, au-delà de la reconnaissance verbale.",
+          "apport_ar": "يؤمر آل داود بالعمل شكراً."
         }
       ],
       "liens": [
-        "bienfaits"
-      ]
+        "bienfaits",
+        "hamd",
+        "hamd-recits",
+        "sincerite"
+      ],
+      "racine": "1:2"
     },
     {
       "id": "souverainete",
       "fr": "Souveraineté",
       "ar": "المُلْك",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "2:255",
           "type": "precision",
-          "apport": "À Allah appartient ce qui est dans les cieux et sur terre."
+          "apport": "À Allah appartient ce qui est dans les cieux et sur terre.",
+          "apport_ar": "له ما في السماوات وما في الأرض."
         },
         {
-          "ref": "40:65",
+          "ref": "40:64-66",
           "type": "synthese",
-          "apport": "Unicité, invocation sincère et louange."
+          "apport": "Seigneurie, création, vie, unicité, invocation sincère et louange.",
+          "apport_ar": "يجمع الربوبية والخلق والحياة والتوحيد والإخلاص والحمد."
+        },
+        {
+          "ref": "45:36-37",
+          "type": "precision",
+          "apport": "La louange va au Seigneur des cieux, de la terre et des mondes ; la grandeur Lui appartient.",
+          "apport_ar": "الحمد لرب السماوات والأرض والعالمين وله الكبرياء."
+        },
+        {
+          "ref": "64:1",
+          "type": "charniere",
+          "apport": "Le règne et la louange appartiennent à Allah, Puissant sur toute chose.",
+          "apport_ar": "له الملك وله الحمد وهو على كل شيء قدير."
+        },
+        {
+          "ref": "28:70",
+          "type": "precision",
+          "apport": "La louange dans les deux demeures, le jugement et le retour sont joints à l'unicité.",
+          "apport_ar": "يجمع التوحيد والحمد في الأولى والآخرة والحكم والرجوع."
         }
       ],
       "liens": [
         "jugement",
-        "allah"
-      ]
+        "allah",
+        "hamd",
+        "rabb-alamin",
+        "justice",
+        "allah-science"
+      ],
+      "racine": "1:2"
     }
   ]
 }

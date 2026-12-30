@@ -21,7 +21,7 @@ async function run(query,lang="fr",hash=""){
  let a=(await run("")).ids;assert(!a["ac-entree"].hidden);assert(a["ac-vue"].hidden);
  a=(await run("?progression=1")).ids;assert(a["ac-entree"].hidden);
  a=(await run("","fr","#liste")).ids;assert(a["ac-entree"].hidden);
- a=(await run("?connaissances=1")).ids;assert(a["ab-vue"].hidden);assert(a["ap-vue"].hidden);assert.equal(cls(a["ac-vue"],"ac-group").length,7);assert.equal(cls(a["ac-vue"],"ac-node").length,28);
+ a=(await run("?connaissances=1")).ids;assert(a["ab-vue"].hidden);assert(a["ap-vue"].hidden);assert.equal(cls(a["ac-vue"],"ac-group").length,7);assert.equal(cls(a["ac-vue"],"ac-node").length,26);
  a=(await run("?connaissances=nom")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,6);assert.equal(cls(a["ac-vue"],"ac-proof").length,6);
  const b=await run("?connaissances=nom-rites","ar");assert.equal(cls(b.ids["ac-vue"],"ac-proof").length,3);
  const link=cls(b.ids["ac-vue"],"ac-ref")[0];assert(link.href.endsWith("?v=27"));link.listeners.click({button:0,preventDefault(){}});assert.deepEqual(b.calls[0],[22,27,"sourates/022-al-hajj.html"]);
@@ -29,7 +29,9 @@ async function run(query,lang="fr",hash=""){
  a=(await run("?connaissances=ar-rahman","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,8);assert.equal(cls(a["ac-vue"],"ac-proof").length,12);
  a=(await run("?connaissances=ar-rahim","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,8);assert.equal(cls(a["ac-vue"],"ac-proof").length,12);
  a=(await run("?connaissances=rahim-refrain")).ids;assert.equal(cls(a["ac-vue"],"ac-proof").length,9);
- a=(await run("?connaissances=creation","ar")).ids;assert(flat(a["ac-vue"]).some(x=>x.textContent==="التعليق العربي قيد الإعداد."));
+ a=(await run("?connaissances=hamd","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,7);assert.equal(cls(a["ac-vue"],"ac-root-ref")[0].textContent,"1:2");assert.equal(cls(a["ac-vue"],"ac-proof").length,10);
+ a=(await run("?connaissances=rabb-alamin")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,7);assert.equal(cls(a["ac-vue"],"ac-root-ref")[0].textContent,"1:2");
+ a=(await run("?connaissances=jugement","ar")).ids;assert(flat(a["ac-vue"]).some(x=>x.textContent==="التعليق العربي قيد الإعداد."));
  a=(await run("?connaissances=absent")).ids;assert.equal(cls(a["ac-vue"],"ac-back").length,1);
- console.log("Simulation DOM : 7 racines, 28 branches, 6 sous-branches, liens au lecteur, arabe, mode ancien et identifiant invalide : OK");
+ console.log("Simulation DOM : 7 racines, 26 branches visibles, sous-branches récursives, liens au lecteur, arabe, mode ancien et identifiant invalide : OK");
 })().catch(e=>{console.error(e);process.exitCode=1})
