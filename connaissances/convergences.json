@@ -28,7 +28,8 @@
       "ids": [
         "adoration",
         "chemin",
-        "adoration-miroir"
+        "adoration-miroir",
+        "chemin-adoration"
       ],
       "apport": "Le verset identifie l’adoration d’Allah à un droit chemin."
     },
@@ -546,6 +547,107 @@
       ],
       "apport": "Reconnaissance du don du Seigneur et demande d'aide humaine sont réunies.",
       "apport_ar": "يجتمع الاعتراف بتمكين الله وطلب العون من الناس."
+    },
+    {
+      "ref": "42:52-53",
+      "ids": [
+        "guidance-source",
+        "revelation",
+        "guidance-messager",
+        "chemin"
+      ],
+      "apport": "Allah guide par la lumière révélée et le messager guide vers Son chemin.",
+      "apport_ar": "يهدي الله بالوحي ويهدي الرسول إلى صراط الله."
+    },
+    {
+      "ref": "4:66-69",
+      "ids": [
+        "chemin",
+        "chemin-conduite",
+        "favorises",
+        "constance"
+      ],
+      "apport": "L'obéissance, l'affermissement, la guidance et les compagnons favorisés se rejoignent.",
+      "apport_ar": "تجتمع الاستجابة والتثبيت والهداية وصحبة المنعم عليهم."
+    },
+    {
+      "ref": "7:43",
+      "ids": [
+        "guidance-source",
+        "guidance-faveur",
+        "hamd",
+        "retribution"
+      ],
+      "apport": "Louange pour la guidance et héritage du Paradis en lien avec les actes.",
+      "apport_ar": "الحمد على الهداية وإرث الجنة بما كانوا يعملون."
+    },
+    {
+      "ref": "37:114-122",
+      "ids": [
+        "chemin-prophetes",
+        "moussa",
+        "haroun",
+        "rahma-secours",
+        "revelation",
+        "bienfaits"
+      ],
+      "apport": "Le récit rassemble dons, délivrance, Livre et chemin droit.",
+      "apport_ar": "تجتمع النعمة والنجاة والكتاب والهداية."
+    },
+    {
+      "ref": "6:151-153",
+      "ids": [
+        "chemin",
+        "chemin-conduite",
+        "justice",
+        "adoration"
+      ],
+      "apport": "Les prescriptions donnent un contenu concret à la voie droite.",
+      "apport_ar": "تبين الوصايا مضمون الصراط."
+    },
+    {
+      "ref": "4:174-175",
+      "ids": [
+        "guidance-reponse",
+        "misericorde",
+        "revelation",
+        "chemin"
+      ],
+      "apport": "Lumière, attachement à Allah, miséricorde et guidance convergent.",
+      "apport_ar": "يجتمع النور والاعتصام بالله والرحمة والهداية."
+    },
+    {
+      "ref": "18:13-14",
+      "ids": [
+        "constance",
+        "rahma-caverne",
+        "guidance-coeur",
+        "sincerite"
+      ],
+      "apport": "Le récit des jeunes montre foi, guidance accrue, affermissement et unicité.",
+      "apport_ar": "تجتمع في قصة الفتية زيادة الهدى وتثبيت القلوب والتوحيد."
+    },
+    {
+      "ref": "48:1-3",
+      "ids": [
+        "guidance-faveur",
+        "secours",
+        "pardon",
+        "bienfaits"
+      ],
+      "apport": "Le passage réunit pardon, faveur, guidance et secours.",
+      "apport_ar": "يجمع المغفرة والنعمة والهداية والنصر."
+    },
+    {
+      "ref": "3:8",
+      "ids": [
+        "constance",
+        "guidance-coeur",
+        "rahma-invocation",
+        "misericorde"
+      ],
+      "apport": "Demande de constance du cœur et de miséricorde après la guidance.",
+      "apport_ar": "طلب ثبات القلب والرحمة بعد الهداية."
     }
   ]
 }

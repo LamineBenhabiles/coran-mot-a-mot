@@ -1,103 +1,255 @@
 {
   "racine": "1:6",
   "titre": "Guidance",
-  "etat": "pilote",
+  "etat": "en-revue",
   "concepts": [
     {
       "id": "guidance-source",
-      "fr": "Source de la guidance",
-      "ar": "الهِدَايَة",
-      "etat": "pilote",
+      "fr": "Guide-nous",
+      "ar": "اهْدِنَا",
+      "racine": "1:6",
+      "etat": "en-revue",
       "preuves": [
+        {
+          "ref": "1:6",
+          "type": "racine",
+          "apport": "La demande de guidance est adressée à Allah au pluriel.",
+          "apport_ar": "طلب الهداية من الله بصيغة الجمع."
+        },
         {
           "ref": "28:56",
           "type": "precision",
-          "apport": "Allah guide qui Il veut."
+          "apport": "Le messager ne peut garantir la guidance de ceux qu'il aime ; Allah guide qui Il veut.",
+          "apport_ar": "لا يملك الرسول هداية من أحب، والله يهدي من يشاء."
         },
         {
           "ref": "24:46",
           "type": "precision",
-          "apport": "Versets explicites et guidance vers un droit chemin."
-        }
-      ],
-      "liens": [
-        "revelation"
-      ]
-    },
-    {
-      "id": "revelation",
-      "fr": "Révélation comme guide",
-      "ar": "الوَحْي",
-      "etat": "pilote",
-      "preuves": [
-        {
-          "ref": "5:16",
-          "type": "precision",
-          "apport": "Guidance par le Livre, des ténèbres à la lumière."
+          "apport": "Les versets explicites et la guidance accordée par Allah sont mentionnés ensemble.",
+          "apport_ar": "يجمع النص إنزال الآيات المبينات وهداية الله من يشاء."
         },
         {
           "ref": "42:52-53",
+          "type": "charniere",
+          "apport": "Allah guide par la lumière révélée ; le messager guide vers le chemin d'Allah.",
+          "apport_ar": "يهدي الله بالنور المنزل، ويهدي الرسول إلى صراط الله."
+        },
+        {
+          "ref": "10:35",
+          "type": "miroir",
+          "apport": "Le texte oppose Celui qui guide à la vérité à ceux qui ont eux-mêmes besoin d'être guidés.",
+          "apport_ar": "يقابل من يهدي إلى الحق بمن لا يهتدي إلا أن يهدى."
+        },
+        {
+          "ref": "7:43",
+          "type": "synthese",
+          "apport": "Les gens du Paradis louent Allah pour la guidance et reconnaissent qu'elle venait de Lui ; leurs actes sont également mentionnés.",
+          "apport_ar": "يحمد أهل الجنة الله على هدايته وتذكر أعمالهم."
+        },
+        {
+          "ref": "16:93",
           "type": "precision",
-          "apport": "Le Coran est une lumière ; le chemin est celui d’Allah."
+          "apport": "La volonté divine de guider et la responsabilité des actes sont juxtaposées.",
+          "apport_ar": "يجمع النص مشيئة الله في الهداية ومسؤولية الناس عن أعمالهم."
+        }
+      ],
+      "liens": [
+        "allah",
+        "secours",
+        "hamd",
+        "chemin"
+      ],
+      "branches": [
+        "revelation",
+        "guidance-messager",
+        "guidance-reponse",
+        "guidance-coeur",
+        "constance",
+        "guidance-faveur"
+      ],
+      "synthese": {
+        "fr": "Le Coran distingue l'appel et l'enseignement du message, la guidance qu'Allah accorde, et la réponse humaine, sans réduire l'un à l'autre.",
+        "ar": "يميز القرآن بين تبليغ الرسالة والإرشاد إليها، وهداية الله، واستجابة الإنسان."
+      }
+    },
+    {
+      "id": "revelation",
+      "fr": "La révélation comme guide",
+      "ar": "الوَحْيُ هُدًى",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:2",
+          "type": "precision",
+          "apport": "Le Livre est une guidance pour les pieux.",
+          "apport_ar": "الكتاب هدى للمتقين."
+        },
+        {
+          "ref": "2:185",
+          "type": "precision",
+          "apport": "Le Coran est présenté comme guide pour les gens, preuves claires et discernement.",
+          "apport_ar": "القرآن هدى للناس وبينات من الهدى والفرقان."
+        },
+        {
+          "ref": "5:15-16",
+          "type": "application",
+          "apport": "Lumière et Livre explicite ; Allah guide ceux qui recherchent Son agrément et les fait sortir des ténèbres vers la lumière.",
+          "apport_ar": "نور وكتاب مبين، يهدي الله به من اتبع رضوانه ويخرجه من الظلمات إلى النور."
+        },
+        {
+          "ref": "42:52-53",
+          "type": "synthese",
+          "apport": "La révélation est une lumière par laquelle Allah guide ; le chemin est celui d'Allah.",
+          "apport_ar": "الوحي نور يهدي الله به إلى صراطه."
         },
         {
           "ref": "41:2-4",
           "type": "charniere",
-          "apport": "Révélation d’Ar-Rahmân Ar-Rahîm, détaillant, annonçant et avertissant."
+          "apport": "La révélation vient d'Ar-Rahmân Ar-Rahîm ; ses versets sont détaillés, annoncent et avertissent.",
+          "apport_ar": "التنزيل من الرحمن الرحيم، فصلت آياته بشيراً ونذيراً."
+        },
+        {
+          "ref": "17:9",
+          "type": "precision",
+          "apport": "Le Coran guide vers ce qui est le plus droit et annonce une récompense aux croyants qui agissent bien.",
+          "apport_ar": "يهدي القرآن للتي هي أقوم ويبشر المؤمنين العاملين الصالحات."
+        },
+        {
+          "ref": "43:43-44",
+          "type": "application",
+          "apport": "Il est demandé au messager de s'attacher fermement à la révélation ; une responsabilité est mentionnée.",
+          "apport_ar": "يؤمر الرسول بالاستمساك بالوحي ويذكر السؤال عنه."
         }
       ],
       "liens": [
         "ar-rahman",
-        "ar-rahim"
+        "ar-rahim",
+        "rahma-livre",
+        "guidance-source",
+        "chemin",
+        "constance"
       ]
     },
     {
       "id": "chemin",
-      "fr": "Droit chemin",
-      "ar": "الصِّرَاط",
-      "etat": "pilote",
+      "fr": "Le chemin droit",
+      "ar": "الصِّرَاطَ الْمُسْتَقِيمَ",
+      "racine": "1:6",
+      "etat": "en-revue",
       "preuves": [
         {
-          "ref": "36:61",
-          "type": "precision",
-          "apport": "Adorer Allah est un droit chemin."
+          "ref": "1:6",
+          "type": "racine",
+          "apport": "La demande porte sur le chemin droit.",
+          "apport_ar": "يتوجه الطلب إلى الصراط المستقيم."
         },
         {
-          "ref": "6:153",
-          "type": "miroir",
-          "apport": "Suivre le chemin droit et non les sentiers qui en écartent."
+          "ref": "42:52-53",
+          "type": "precision",
+          "apport": "Ce chemin est explicitement identifié comme le chemin d'Allah, auquel revient toute chose.",
+          "apport_ar": "يعرف الصراط بأنه صراط الله الذي تصير إليه الأمور."
+        },
+        {
+          "ref": "36:60-61",
+          "type": "precision",
+          "apport": "L'adoration d'Allah est appelée chemin droit, face à l'adoration de Satan.",
+          "apport_ar": "تسمى عبادة الله صراطاً مستقيماً في مقابل عبادة الشيطان."
+        },
+        {
+          "ref": "6:151-153",
+          "type": "application",
+          "apport": "La suite de prescriptions sur l'unicité, les parents, la vie, les biens et la justice se conclut par l'ordre de suivre Son chemin.",
+          "apport_ar": "تختم وصايا التوحيد والوالدين والنفس والأموال والعدل بالأمر باتباع صراط الله."
+        },
+        {
+          "ref": "6:161",
+          "type": "synthese",
+          "apport": "Le chemin est décrit comme une religion droite, la voie d'Abraham sans association.",
+          "apport_ar": "يصف الصراط بالدين القيم وملة إبراهيم الحنيف."
+        },
+        {
+          "ref": "10:25",
+          "type": "precision",
+          "apport": "Allah invite à la Demeure de la paix et guide vers un chemin droit.",
+          "apport_ar": "يدعو الله إلى دار السلام ويهدي إلى صراط مستقيم."
+        },
+        {
+          "ref": "4:66-69",
+          "type": "charniere",
+          "apport": "Obéir aux exhortations, guidance et compagnie des bénéficiaires des faveurs d'Allah se succèdent dans ce passage.",
+          "apport_ar": "تتتابع الاستجابة للموعظة والهداية وصحبة الذين أنعم الله عليهم."
         }
       ],
       "liens": [
         "adoration",
-        "egarement"
-      ]
+        "justice",
+        "favorises",
+        "egarement",
+        "guidance-source"
+      ],
+      "branches": [
+        "chemin-adoration",
+        "chemin-conduite",
+        "chemin-prophetes",
+        "chemin-obstacles",
+        "chemin-paraboles"
+      ],
+      "synthese": {
+        "fr": "Le droit chemin est défini dans le texte par l'adoration exclusive et la conduite juste ; les récits et les contrastes rendent ce chemin concret.",
+        "ar": "يبين النص الصراط المستقيم بالعبادة الخالصة والسلوك العادل، وتوضح القصص والمقابلات معانيه."
+      }
     },
     {
       "id": "constance",
-      "fr": "Progression et constance",
-      "ar": "الثَّبَات",
-      "etat": "pilote",
+      "fr": "Grandir dans la guidance et y rester",
+      "ar": "زِيَادَةُ الهُدَى وَالثَّبَات",
+      "racine": "1:6",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "47:17",
           "type": "precision",
-          "apport": "Guidance accrue de ceux qui se guident."
+          "apport": "La guidance de ceux qui ont suivi la voie est accrue et leur piété leur est accordée.",
+          "apport_ar": "يزاد الذين اهتدوا هدى ويؤتون تقواهم."
+        },
+        {
+          "ref": "19:76",
+          "type": "reprise",
+          "apport": "La guidance accrue est reliée aux œuvres durables et à leur récompense.",
+          "apport_ar": "تقترن زيادة الهدى بالباقيات الصالحات وحسن الثواب."
         },
         {
           "ref": "3:8",
           "type": "application",
-          "apport": "Demander de ne pas dévier après la guidance."
+          "apport": "Les croyants demandent que leurs cœurs ne dévient pas après avoir été guidés.",
+          "apport_ar": "يدعو المؤمنون ألا تزيغ قلوبهم بعد الهداية."
         },
         {
-          "ref": "20:123",
-          "type": "charniere",
-          "apport": "Suivre la guidance divine et ne pas s’égarer."
+          "ref": "20:123-124",
+          "type": "miroir",
+          "apport": "Dans le récit d'Adam, suivre la guidance est opposé au détournement du rappel.",
+          "apport_ar": "يقابل اتباع الهدى بالإعراض عن الذكر في قصة آدم."
+        },
+        {
+          "ref": "18:13-14",
+          "type": "application",
+          "apport": "Les jeunes de la caverne croient, reçoivent une guidance accrue et leurs cœurs sont affermis.",
+          "apport_ar": "آمن الفتية بربهم وزادهم هدى وربط على قلوبهم."
+        },
+        {
+          "ref": "18:24",
+          "type": "application",
+          "apport": "La demande de se rapprocher davantage de la bonne direction est formulée explicitement.",
+          "apport_ar": "يؤمر بطلب الهداية إلى ما هو أقرب رشداً."
         }
       ],
       "liens": [
         "guidance-source",
-        "adam"
+        "adam",
+        "rahma-caverne",
+        "repentir",
+        "confiance"
       ]
     }
   ]

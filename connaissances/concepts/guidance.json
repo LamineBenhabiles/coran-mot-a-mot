@@ -1,0 +1,412 @@
+{
+  "concepts": [
+    {
+      "id": "guidance-messager",
+      "fr": "Montrer le chemin et accorder la guidance",
+      "ar": "البَلَاغُ وَالهِدَايَة",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "28:56",
+          "type": "miroir",
+          "apport": "L'amour du messager pour une personne ne lui donne pas la maîtrise de sa guidance.",
+          "apport_ar": "محبة الرسول لشخص لا تعني ملكه هدايته."
+        },
+        {
+          "ref": "42:52-53",
+          "type": "precision",
+          "apport": "Le messager guide vers le chemin droit tandis qu'Allah guide par la révélation.",
+          "apport_ar": "يهدي الرسول إلى الصراط ويهدي الله بالوحي."
+        },
+        {
+          "ref": "23:73-74",
+          "type": "application",
+          "apport": "L'appel du messager au chemin est opposé à l'écart de ceux qui ne croient pas à l'au-delà.",
+          "apport_ar": "تقابل دعوة الرسول إلى الصراط نكوب من لا يؤمنون بالآخرة عنه."
+        },
+        {
+          "ref": "14:4",
+          "type": "precision",
+          "apport": "Les messagers parlent la langue de leur peuple pour expliquer ; la guidance est attribuée à Allah.",
+          "apport_ar": "يرسل الرسول بلسان قومه ليبين لهم، والله يهدي من يشاء."
+        },
+        {
+          "ref": "36:1-5",
+          "type": "charniere",
+          "apport": "La révélation du Puissant et Miséricordieux, la mission et le droit chemin sont associés.",
+          "apport_ar": "يجمع تنزيل العزيز الرحيم والرسالة والصراط المستقيم."
+        }
+      ],
+      "liens": [
+        "guidance-source",
+        "revelation",
+        "rabb-messagers",
+        "rahma-mission"
+      ]
+    },
+    {
+      "id": "guidance-reponse",
+      "fr": "Répondre à la guidance",
+      "ar": "الاسْتِجَابَةُ لِلهُدَى",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "76:3",
+          "type": "precision",
+          "apport": "Le chemin est montré à l'être humain, reconnaissant ou ingrat.",
+          "apport_ar": "يهدى الإنسان السبيل إما شاكراً وإما كفوراً."
+        },
+        {
+          "ref": "13:27",
+          "type": "precision",
+          "apport": "Allah guide vers Lui celui qui revient repentant.",
+          "apport_ar": "يهدي الله إليه من أناب."
+        },
+        {
+          "ref": "29:69",
+          "type": "application",
+          "apport": "La promesse de guidance vers Ses voies est liée à l'effort pour Sa cause.",
+          "apport_ar": "يقترن الوعد بالهداية إلى السبل بالمجاهدة في الله."
+        },
+        {
+          "ref": "39:17-18",
+          "type": "application",
+          "apport": "Écouter puis suivre ce qu'il y a de meilleur est décrit chez les guidés.",
+          "apport_ar": "يصف المهديين بالاستماع إلى القول واتباع أحسنه."
+        },
+        {
+          "ref": "3:101",
+          "type": "precision",
+          "apport": "S'attacher à Allah est associé à la guidance vers le chemin droit.",
+          "apport_ar": "يقترن الاعتصام بالله بالهداية إلى صراط مستقيم."
+        },
+        {
+          "ref": "4:174-175",
+          "type": "charniere",
+          "apport": "Foi et attachement à Allah sont liés à la miséricorde, à la grâce et au chemin droit.",
+          "apport_ar": "يقترن الإيمان والاعتصام بالله بالرحمة والفضل والهداية."
+        },
+        {
+          "ref": "22:54",
+          "type": "precision",
+          "apport": "La connaissance, la foi et l'humilité du cœur apparaissent dans un même passage sur la guidance.",
+          "apport_ar": "يجمع العلم والإيمان وإخبات القلب والهداية."
+        }
+      ],
+      "liens": [
+        "guidance-source",
+        "repentir",
+        "misericorde",
+        "sincerite",
+        "secours"
+      ]
+    },
+    {
+      "id": "guidance-coeur",
+      "fr": "La guidance du cœur",
+      "ar": "هِدَايَةُ القَلْب",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:125",
+          "type": "precision",
+          "apport": "L'ouverture de la poitrine à l'islam est opposée à son resserrement.",
+          "apport_ar": "يقابل شرح الصدر للإسلام بضيقه وحرجه."
+        },
+        {
+          "ref": "39:22",
+          "type": "miroir",
+          "apport": "Le cœur ouvert et la lumière du Seigneur sont opposés à l'endurcissement face au rappel.",
+          "apport_ar": "يقابل شرح الصدر والنور بقسوة القلب عن ذكر الله."
+        },
+        {
+          "ref": "64:11",
+          "type": "application",
+          "apport": "Dans l'épreuve, la foi est liée à la guidance du cœur.",
+          "apport_ar": "يقترن الإيمان عند المصيبة بهداية القلب."
+        },
+        {
+          "ref": "3:8",
+          "type": "application",
+          "apport": "La demande de protection contre la déviation du cœur suit la reconnaissance de la guidance reçue.",
+          "apport_ar": "يطلب عدم زيغ القلوب بعد الهداية."
+        }
+      ],
+      "liens": [
+        "guidance-source",
+        "constance",
+        "confiance",
+        "rahma-invocation"
+      ]
+    },
+    {
+      "id": "guidance-faveur",
+      "fr": "Guidance, bienfaits et reconnaissance",
+      "ar": "الهُدَى وَالنِّعْمَة",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:142",
+          "type": "application",
+          "apport": "Dans le contexte de la qibla, l'Orient et l'Occident appartiennent à Allah, qui guide vers un chemin droit.",
+          "apport_ar": "في سياق القبلة يذكر ملك الله للمشرق والمغرب وهدايته."
+        },
+        {
+          "ref": "2:213",
+          "type": "precision",
+          "apport": "Les livres sont envoyés pour trancher les divergences ; Allah guide les croyants vers la vérité disputée.",
+          "apport_ar": "تنزل الكتب للحكم في الاختلاف ويهدي الله المؤمنين للحق."
+        },
+        {
+          "ref": "48:1-3",
+          "type": "charniere",
+          "apport": "Victoire, pardon, parachèvement du bienfait, guidance et secours sont réunis.",
+          "apport_ar": "يجمع الفتح والمغفرة وإتمام النعمة والهداية والنصر."
+        },
+        {
+          "ref": "48:20",
+          "type": "application",
+          "apport": "Le don accordé est un signe pour les croyants et le passage mentionne leur guidance vers le chemin droit.",
+          "apport_ar": "تذكر العطية آية للمؤمنين وهدايتهم إلى صراط مستقيم."
+        },
+        {
+          "ref": "7:43",
+          "type": "synthese",
+          "apport": "La louange pour la guidance reçue apparaît chez les habitants du Paradis.",
+          "apport_ar": "يحمد أهل الجنة الله على هدايته."
+        }
+      ],
+      "liens": [
+        "guidance-source",
+        "bienfaits",
+        "gratitude",
+        "hamd",
+        "secours",
+        "favorises"
+      ]
+    },
+    {
+      "id": "chemin-adoration",
+      "fr": "Le chemin de l'adoration exclusive",
+      "ar": "صِرَاطُ التَّوْحِيد",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "3:51",
+          "type": "reprise",
+          "apport": "Dans le discours de Jésus, reconnaître Allah comme Seigneur et L'adorer définit le chemin droit.",
+          "apport_ar": "في خطاب عيسى تسمى عبادة الله الرب صراطاً مستقيماً."
+        },
+        {
+          "ref": "19:36",
+          "type": "reprise",
+          "apport": "La même association Seigneur, adoration et chemin droit revient dans Maryam.",
+          "apport_ar": "تتكرر الربوبية والعبادة والصراط في مريم."
+        },
+        {
+          "ref": "43:63-64",
+          "type": "precision",
+          "apport": "Le discours associe sagesse, clarification des divergences, piété et adoration d'Allah.",
+          "apport_ar": "يجمع خطاب عيسى الحكمة وبيان الاختلاف والتقوى وعبادة الله."
+        },
+        {
+          "ref": "36:60-61",
+          "type": "miroir",
+          "apport": "L'alliance faite aux enfants d'Adam oppose l'adoration de Satan et celle d'Allah.",
+          "apport_ar": "يقابل عهد بني آدم عبادة الشيطان بعبادة الله."
+        },
+        {
+          "ref": "6:161",
+          "type": "synthese",
+          "apport": "La voie droite est reliée à la religion d'Abraham, sans association.",
+          "apport_ar": "يربط الدين القيم بملة إبراهيم الحنيف."
+        }
+      ],
+      "liens": [
+        "chemin",
+        "adoration",
+        "sincerite",
+        "ibrahim",
+        "rabb-alamin"
+      ]
+    },
+    {
+      "id": "chemin-conduite",
+      "fr": "Les actes du chemin droit",
+      "ar": "العَمَلُ عَلَى الصِّرَاط",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:151-153",
+          "type": "application",
+          "apport": "L'unicité, la bienfaisance aux parents, la protection de la vie, l'équité et le respect de l'engagement précèdent la désignation du chemin.",
+          "apport_ar": "تسبق التوحيد والإحسان للوالدين وحفظ النفس والعدل والوفاء تسمية الصراط."
+        },
+        {
+          "ref": "4:66-69",
+          "type": "precision",
+          "apport": "La mise en pratique des exhortations est associée à l'affermissement, la récompense, la guidance et la compagnie des favorisés.",
+          "apport_ar": "يربط العمل بالموعظة بالتثبيت والأجر والهداية وصحبة المنعم عليهم."
+        },
+        {
+          "ref": "16:76",
+          "type": "miroir",
+          "apport": "La parabole décrit celui qui ordonne la justice et se tient sur un chemin droit.",
+          "apport_ar": "يصف المثل من يأمر بالعدل وهو على صراط مستقيم."
+        }
+      ],
+      "liens": [
+        "chemin",
+        "justice",
+        "qualites",
+        "responsabilite",
+        "favorises"
+      ]
+    },
+    {
+      "id": "chemin-prophetes",
+      "fr": "Les messagers guidés : exemples à suivre",
+      "ar": "هُدَى الأَنْبِيَاء",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:75-83",
+          "type": "application",
+          "apport": "Abraham oppose les astres qui disparaissent au Créateur et reconnaît la guidance de son Seigneur.",
+          "apport_ar": "يقابل إبراهيم الأفول بالخالق ويقر بهداية ربه."
+        },
+        {
+          "ref": "6:84-90",
+          "type": "synthese",
+          "apport": "Plusieurs prophètes et des proches choisis sont guidés ; leur guidance est donnée comme exemple à suivre.",
+          "apport_ar": "تذكر هداية الأنبياء ومن اجتباهم الله ويؤمر بالاقتداء بهداهم."
+        },
+        {
+          "ref": "16:120-122",
+          "type": "precision",
+          "apport": "Abraham est décrit comme reconnaissant, choisi et guidé vers un chemin droit.",
+          "apport_ar": "يوصف إبراهيم بالشكر والاجتباء والهداية."
+        },
+        {
+          "ref": "37:114-122",
+          "type": "application",
+          "apport": "Moïse et Aaron reçoivent les bienfaits, le secours, le Livre, la guidance puis une mention de paix.",
+          "apport_ar": "يذكر لموسى وهارون النعمة والنصر والكتاب والهداية والسلام."
+        },
+        {
+          "ref": "11:56",
+          "type": "precision",
+          "apport": "Hûd place sa confiance en Allah et déclare que son Seigneur est sur un chemin droit, affirmation distincte de la guidance des serviteurs.",
+          "apport_ar": "يعلن هود توكله وأن ربه على صراط مستقيم، وهو غير وصف هداية العباد."
+        },
+        {
+          "ref": "26:61-63",
+          "type": "application",
+          "apport": "Moïse affirme que son Seigneur le guidera face à la mer ; le récit poursuit avec l'ordre divin.",
+          "apport_ar": "يعلن موسى أن ربه سيهديه ثم يأتي الأمر عند البحر."
+        }
+      ],
+      "liens": [
+        "chemin",
+        "ibrahim",
+        "moussa",
+        "haroun",
+        "secours-moussa",
+        "rabb-messagers",
+        "favorises"
+      ]
+    },
+    {
+      "id": "chemin-obstacles",
+      "fr": "Les voies de détournement",
+      "ar": "مَوَانِعُ الهِدَايَة",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:153",
+          "type": "miroir",
+          "apport": "Le chemin à suivre est opposé aux sentiers qui dispersent et écartent de Sa voie.",
+          "apport_ar": "يقابل الصراط بالسبل التي تفرق عن سبيل الله."
+        },
+        {
+          "ref": "7:16-17",
+          "type": "application",
+          "apport": "Iblîs annonce vouloir guetter les humains sur le chemin et les détourner ; l'ingratitude est mentionnée.",
+          "apport_ar": "يتوعد إبليس بالقعود على الصراط ويذكر عدم الشكر."
+        },
+        {
+          "ref": "43:61-62",
+          "type": "precision",
+          "apport": "L'appel à suivre le chemin est suivi d'un avertissement contre le détournement par Satan.",
+          "apport_ar": "يعقب الأمر باتباع الصراط التحذير من صد الشيطان."
+        },
+        {
+          "ref": "6:39",
+          "type": "miroir",
+          "apport": "Le rejet des signes est décrit par surdité, mutisme et ténèbres, opposés au chemin droit.",
+          "apport_ar": "يوصف التكذيب بالصمم والبكم والظلمات في مقابل الصراط."
+        },
+        {
+          "ref": "23:73-74",
+          "type": "miroir",
+          "apport": "La non-croyance en l'au-delà est associée au fait de s'écarter du chemin.",
+          "apport_ar": "يربط عدم الإيمان بالآخرة بالنكوب عن الصراط."
+        },
+        {
+          "ref": "2:26",
+          "type": "precision",
+          "apport": "La même parabole suscite des réactions différentes ; le texte lie l'égarement aux pervers.",
+          "apport_ar": "يضرب المثل فتختلف الاستجابات ويذكر إضلال الفاسقين."
+        }
+      ],
+      "liens": [
+        "chemin",
+        "egarement",
+        "jugement-iblis",
+        "responsabilite",
+        "constance"
+      ]
+    },
+    {
+      "id": "chemin-paraboles",
+      "fr": "Voir le chemin : deux paraboles",
+      "ar": "أَمْثَالُ الصِّرَاط",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "16:76",
+          "type": "miroir",
+          "apport": "Deux hommes sont comparés : l'un incapable de produire du bien, l'autre ordonnant la justice sur le chemin droit.",
+          "apport_ar": "يضرب مثل رجلين أحدهما لا يأتي بخير والآخر يأمر بالعدل على صراط مستقيم."
+        },
+        {
+          "ref": "67:22",
+          "type": "miroir",
+          "apport": "Marcher face contre terre est opposé à marcher debout sur un chemin droit.",
+          "apport_ar": "يقابل المشي مكباً على الوجه بالمشي سوياً على صراط مستقيم."
+        },
+        {
+          "ref": "5:16",
+          "type": "precision",
+          "apport": "Le passage utilise aussi le contraste des ténèbres et de la lumière pour décrire la guidance.",
+          "apport_ar": "يصف الهداية أيضاً بالخروج من الظلمات إلى النور."
+        }
+      ],
+      "liens": [
+        "chemin",
+        "justice",
+        "revelation",
+        "guidance-coeur"
+      ]
+    }
+  ]
+}

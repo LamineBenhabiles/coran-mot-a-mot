@@ -1,21 +1,20 @@
 {
-  "iteration": 9,
+  "iteration": 10,
   "date": "2026-12-30",
-  "source_commit": "adb9c41fd0edf28ae91cf6f7900ba91d337e03b4",
-  "etat": "adoration-secours-en-revue",
+  "source_commit": "4904223044b106dc2f26bb15835476f3601bc561",
+  "etat": "guidance-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 71,
-  "convergences": 50,
-  "portee": "Premier approfondissement de 1:1 à 1:5 ; deux branches pour les expressions de 1:5, avec leurs récits, applications et convergences.",
+  "concepts_transversaux": 80,
+  "convergences": 59,
+  "portee": "Premier approfondissement de 1:1 à 1:6. Le verset 1:6 est exploré par deux branches, source de la guidance et chemin droit, avec la révélation, la réponse, la constance et les récits.",
   "prochaine_tache": {
-    "id": "I10",
-    "racine": "1:6",
-    "concept": "guidance",
-    "action": "Approfondir اهدنا الصراط المستقيم : source de guidance, révélation, chemin droit, moyens, constance et récits, sans dupliquer les concepts existants."
+    "id": "I11",
+    "racine": "1:7",
+    "concept": "chemins-humains",
+    "action": "Approfondir les trois expressions de 1:7 : personnes favorisées, colère et égarement ; distinguer les comportements décrits des généralisations, développer les récits et convergences."
   },
   "file_attente": [
-    "1:6",
     "1:7"
   ],
   "a_verifier": [
@@ -24,32 +23,31 @@
     "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 581,
-    "unique": 437,
+    "references": 651,
+    "unique": 482,
     "surahs": 84,
     "errors": [],
     "source_changed_surahs": [
       25
     ],
-    "concepts": 103,
+    "concepts": 112,
     "liens_introuvables": 0,
     "lexique": {
-      "refrain_occurrences": 9,
-      "refrain_contextualises": 9,
-      "assistance_versets": 6,
-      "assistance_contextualises": 6
+      "chemin_droit_occurrences": 31,
+      "chemin_droit_sourates": 20,
+      "chemin_droit_contextualisees": 31
     },
     "limitations": "Références et liens contrôlés ; recherche lexicale ciblée non exhaustive sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
   },
   "derniere_etape": {
-    "id": "I09",
-    "resultat": "9 concepts ajoutés et quatre enrichis ; 7 convergences nouvelles ; 9 occurrences du refrain prophétique et 6 versets ciblés de l'assistance contextualisés.",
-    "audit": "connaissances/recherches/adoration-secours-i09.json"
+    "id": "I10",
+    "resultat": "9 concepts ajoutés, quatre enrichis, 9 convergences nouvelles ; 31 occurrences ciblées du chemin droit contextualisées.",
+    "audit": "connaissances/recherches/guidance-i10.json"
   },
   "interface": {
     "etat": "publiee-verifiee-I03",
     "sha": "337187cb8b857b634545692e3b4ad203afc363dc",
     "suivi": "Vue globale et concept Allah vérifiés en ligne ; tests mobile et hors ligne réels à compléter."
   },
-  "branches_visibles_racines": 18
+  "branches_visibles_racines": 16
 }
