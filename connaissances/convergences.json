@@ -379,6 +379,94 @@
       ],
       "apport": "Mission de miséricorde et appel à l'unicité.",
       "apport_ar": "رسالة الرحمة والدعوة إلى التوحيد."
+    },
+    {
+      "ref": "25:26",
+      "ids": [
+        "jugement",
+        "ar-rahman",
+        "souverainete",
+        "misericorde"
+      ],
+      "apport": "La véritable royauté du Jour est attribuée à Ar-Rahmân.",
+      "apport_ar": "الملك الحق يومئذ للرحمن."
+    },
+    {
+      "ref": "40:16-17",
+      "ids": [
+        "jugement",
+        "justice",
+        "responsabilite",
+        "retribution",
+        "souverainete"
+      ],
+      "apport": "Souveraineté et rétribution sans injustice.",
+      "apport_ar": "الملك والجزاء بلا ظلم."
+    },
+    {
+      "ref": "39:68-75",
+      "ids": [
+        "jugement",
+        "jugement-registre",
+        "jugement-temoins",
+        "retribution",
+        "hamd-justice"
+      ],
+      "apport": "Comparution, registre, témoins, rétribution et louange.",
+      "apport_ar": "القيام والكتاب والشهداء والجزاء والحمد."
+    },
+    {
+      "ref": "21:47",
+      "ids": [
+        "jugement-balances",
+        "justice",
+        "responsabilite"
+      ],
+      "apport": "Balances justes et compte même infime.",
+      "apport_ar": "الموازين القسط والحساب على المثقال."
+    },
+    {
+      "ref": "53:38-41",
+      "ids": [
+        "responsabilite",
+        "justice",
+        "retribution"
+      ],
+      "apport": "Responsabilité personnelle, effort et rétribution.",
+      "apport_ar": "المسؤولية الفردية والسعي والجزاء."
+    },
+    {
+      "ref": "70:19-35",
+      "ids": [
+        "jugement-conduite",
+        "adoration",
+        "qualites",
+        "rahma-humaine"
+      ],
+      "apport": "La foi au Jour reliée à la prière, la solidarité et la vérité.",
+      "apport_ar": "التصديق بيوم الدين مع الصلاة والحقوق والصدق."
+    },
+    {
+      "ref": "20:109-112",
+      "ids": [
+        "jugement-intercession",
+        "ar-rahman",
+        "allah-science",
+        "justice"
+      ],
+      "apport": "Intercession autorisée par Ar-Rahmân et justice.",
+      "apport_ar": "الشفاعة بإذن الرحمن ونفي الظلم."
+    },
+    {
+      "ref": "26:82-89",
+      "ids": [
+        "jugement-ibrahim",
+        "pardon",
+        "sincerite",
+        "rabb-ibrahim"
+      ],
+      "apport": "Espérance du pardon, résurrection et cœur sain.",
+      "apport_ar": "رجاء المغفرة والبعث والقلب السليم."
     }
   ]
 }

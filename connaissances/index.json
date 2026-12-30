@@ -34,10 +34,7 @@
       "titre": "Jugement",
       "fichier": "connaissances/racines/1-4.json",
       "ids": [
-        "jugement",
-        "justice",
-        "responsabilite",
-        "retribution"
+        "jugement"
       ]
     },
     {
@@ -158,7 +155,17 @@
     "rahma-caverne": "connaissances/concepts/misericorde.json",
     "ayyoub": "connaissances/concepts/misericorde.json",
     "zakariyya": "connaissances/concepts/misericorde.json",
-    "rahma-mission": "connaissances/concepts/misericorde.json"
+    "rahma-mission": "connaissances/concepts/misericorde.json",
+    "jugement-resurrection": "connaissances/concepts/jugement.json",
+    "jugement-rassemblement": "connaissances/concepts/jugement.json",
+    "jugement-registre": "connaissances/concepts/jugement.json",
+    "jugement-temoins": "connaissances/concepts/jugement.json",
+    "jugement-balances": "connaissances/concepts/jugement.json",
+    "jugement-intercession": "connaissances/concepts/jugement.json",
+    "jugement-conduite": "connaissances/concepts/jugement.json",
+    "jugement-issues": "connaissances/concepts/jugement.json",
+    "jugement-ibrahim": "connaissances/concepts/jugement.json",
+    "jugement-iblis": "connaissances/concepts/jugement.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",
