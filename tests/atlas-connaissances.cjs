@@ -26,7 +26,8 @@ async function run(query,lang="fr",hash=""){
  const b=await run("?connaissances=nom-rites","ar");assert.equal(cls(b.ids["ac-vue"],"ac-proof").length,3);
  const link=cls(b.ids["ac-vue"],"ac-ref")[0];assert(link.href.endsWith("?v=27"));link.listeners.click({button:0,preventDefault(){}});assert.deepEqual(b.calls[0],[22,27,"sourates/022-al-hajj.html"]);
  a=(await run("?connaissances=allah","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,8);assert.equal(cls(a["ac-vue"],"ac-proof").length,6);
- a=(await run("?connaissances=ar-rahman","ar")).ids;assert(flat(a["ac-vue"]).some(x=>x.textContent==="التعليق العربي قيد الإعداد."));
+ a=(await run("?connaissances=ar-rahman","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,8);assert.equal(cls(a["ac-vue"],"ac-proof").length,12);
+ a=(await run("?connaissances=ar-rahim","ar")).ids;assert(flat(a["ac-vue"]).some(x=>x.textContent==="التعليق العربي قيد الإعداد."));
  a=(await run("?connaissances=absent")).ids;assert.equal(cls(a["ac-vue"],"ac-back").length,1);
  console.log("Simulation DOM : 7 racines, 28 branches, 6 sous-branches, liens au lecteur, arabe, mode ancien et identifiant invalide : OK");
 })().catch(e=>{console.error(e);process.exitCode=1})

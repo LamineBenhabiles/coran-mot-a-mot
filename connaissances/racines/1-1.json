@@ -156,29 +156,107 @@
       "id": "ar-rahman",
       "fr": "Ar-Rahmân",
       "ar": "الرَّحْمَٰن",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
-          "ref": "55:1-4",
-          "type": "precision",
-          "apport": "Enseignement du Coran, création et expression."
+          "ref": "1:1-3",
+          "type": "racine",
+          "apport": "La Basmala et l’ouverture d’Al-Fâtiha associent Ar-Rahmân et Ar-Rahîm à Allah.",
+          "apport_ar": "تجمع البسملة وفاتحة السورة اسم الله والرحمن الرحيم."
         },
         {
-          "ref": "19:96",
-          "type": "precision",
-          "apport": "Amour accordé aux croyants qui accomplissent de bonnes œuvres."
+          "ref": "2:163",
+          "type": "charniere",
+          "apport": "L’unicité divine est énoncée avec Ar-Rahmân et Ar-Rahîm.",
+          "apport_ar": "يذكر الإله الواحد مع الرحمن الرحيم."
         },
         {
-          "ref": "20:5",
+          "ref": "17:110",
           "type": "precision",
-          "apport": "Ar-Rahmân et le Trône."
+          "apport": "Allah et Ar-Rahmân sont les noms par lesquels on L’invoque ; les plus beaux noms Lui appartiennent.",
+          "apport_ar": "يدعى الله أو يدعى الرحمن وله الأسماء الحسنى."
+        },
+        {
+          "ref": "41:2-4",
+          "type": "charniere",
+          "apport": "Le Livre détaillé, annonciateur et avertisseur, descend d’Ar-Rahmân Ar-Rahîm.",
+          "apport_ar": "تنزيل من الرحمن الرحيم؛ كتاب فصلت آياته بشيراً ونذيراً."
+        },
+        {
+          "ref": "55:1-13",
+          "type": "synthese",
+          "apport": "L’enseignement du Coran, la création de l’humain, l’expression, la mesure et les bienfaits introduisent la sourate ; ne pas fausser la pesée est une application énoncée.",
+          "apport_ar": "تفتتح السورة بتعليم القرآن وخلق الإنسان والبيان والميزان والنعم، وتنهى عن إخسار الميزان."
+        },
+        {
+          "ref": "20:4-8",
+          "type": "synthese",
+          "apport": "Ar-Rahmân et le Trône s’inscrivent dans un passage sur création, souveraineté, science et unicité.",
+          "apport_ar": "يذكر الرحمن والعرش في سياق الخلق والملك والعلم والتوحيد."
+        },
+        {
+          "ref": "59:22",
+          "type": "charniere",
+          "apport": "Allah, l’unicité, la connaissance de l’invisible et du visible, Ar-Rahmân et Ar-Rahîm sont réunis.",
+          "apport_ar": "يجمع الله والتوحيد وعلم الغيب والشهادة والرحمن الرحيم."
+        },
+        {
+          "ref": "67:1-4",
+          "type": "precision",
+          "apport": "Le règne, l’épreuve et la création des cieux sans disproportion sont liés dans le passage à Ar-Rahmân.",
+          "apport_ar": "يجمع المقطع الملك والابتلاء وخلق السماوات التي لا تفاوت فيها في خلق الرحمن."
+        },
+        {
+          "ref": "67:19-21",
+          "type": "precision",
+          "apport": "Ar-Rahmân soutient les oiseaux ; le passage interroge ensuite sur l’aide et la subsistance en dehors de Lui.",
+          "apport_ar": "يمسك الرحمن الطير، ثم يسأل عمن ينصر ويرزق من دونه."
+        },
+        {
+          "ref": "67:28-30",
+          "type": "application",
+          "apport": "La foi et la confiance envers Ar-Rahmân sont explicitement affirmées, entre deux questions sur la protection et l’accès à l’eau.",
+          "apport_ar": "يصرح المقطع بالإيمان بالرحمن والتوكل عليه بين سؤال الحماية وسؤال الماء."
+        },
+        {
+          "ref": "27:29-31",
+          "type": "application",
+          "apport": "La Basmala de Salomon associe les deux noms dans un appel à la soumission.",
+          "apport_ar": "تجمع بسملة سليمان الاسمين في الدعوة إلى الإسلام."
+        },
+        {
+          "ref": "21:26-29",
+          "type": "precision",
+          "apport": "Le passage réfute l’attribution d’un enfant à Ar-Rahmân et décrit des serviteurs honorés qui obéissent à Son ordre.",
+          "apport_ar": "ينفي المقطع نسبة الولد للرحمن ويصف عباداً مكرمين يعملون بأمره."
         }
       ],
       "liens": [
-        "revelation",
+        "ar-rahim",
+        "allah",
         "compassion",
-        "souverainete"
-      ]
+        "bienfaits",
+        "marie",
+        "haroun",
+        "ibrahim",
+        "nom-discernement"
+      ],
+      "question": "Comment les versets qui nomment Ar-Rahmân éclairent-ils la révélation, les bienfaits, la conduite humaine et le retour à Allah ?",
+      "question_ar": "كيف تبين الآيات التي تذكر الرحمن الوحي والنعم وسلوك الإنسان والرجوع إلى الله؟",
+      "branches": [
+        "revelation",
+        "creation",
+        "souverainete",
+        "confiance",
+        "rahman-serviteurs",
+        "rahman-reverence",
+        "rahman-promesse",
+        "rahman-refus"
+      ],
+      "synthese": {
+        "fr": "Ces passages éclairent Ar-Rahmân à travers le don de révélation, la création et la subsistance, le recours confiant à Allah, le comportement des serviteurs et le Jugement. Le nom figure aussi dans des avertissements ; la miséricorde ne signifie donc pas, dans ces textes, absence de responsabilité. Aucune opposition rigide entre Ar-Rahmân et Ar-Rahîm n’est déduite.",
+        "ar": "تبين هذه المقاطع اسم الرحمن من خلال الوحي والخلق والرزق والتوكل عليه وسلوك عباده والحساب. ويرد الاسم أيضاً في الإنذار، فلا يُجعل معنى الرحمة انتفاء المسؤولية. ولا يستنبط منها فصل قاطع بين الرحمن والرحيم."
+      }
     },
     {
       "id": "ar-rahim",
