@@ -26,10 +26,7 @@
       "titre": "Miséricorde",
       "fichier": "connaissances/racines/1-3.json",
       "ids": [
-        "pardon",
-        "repentir",
-        "compassion",
-        "puissance"
+        "misericorde"
       ]
     },
     {
@@ -150,7 +147,18 @@
     "rabb-moussa": "connaissances/concepts/louange-seigneurie.json",
     "rabb-messagers": "connaissances/concepts/louange-seigneurie.json",
     "rabb-revelation": "connaissances/concepts/louange-seigneurie.json",
-    "rabb-soumission": "connaissances/concepts/louange-seigneurie.json"
+    "rabb-soumission": "connaissances/concepts/louange-seigneurie.json",
+    "misericorde": "connaissances/racines/1-3.json",
+    "rahma-etendue": "connaissances/concepts/misericorde.json",
+    "rahma-livre": "connaissances/concepts/misericorde.json",
+    "rahma-secours": "connaissances/concepts/misericorde.json",
+    "rahma-vivification": "connaissances/concepts/misericorde.json",
+    "rahma-humaine": "connaissances/concepts/misericorde.json",
+    "rahma-invocation": "connaissances/concepts/misericorde.json",
+    "rahma-caverne": "connaissances/concepts/misericorde.json",
+    "ayyoub": "connaissances/concepts/misericorde.json",
+    "zakariyya": "connaissances/concepts/misericorde.json",
+    "rahma-mission": "connaissances/concepts/misericorde.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",

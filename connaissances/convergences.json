@@ -15,9 +15,12 @@
       "ids": [
         "ar-rahim",
         "jugement",
-        "souverainete"
+        "souverainete",
+        "misericorde",
+        "rahma-etendue"
       ],
-      "apport": "Allah possède les cieux et la terre, S’est prescrit la miséricorde et annonce le rassemblement."
+      "apport": "Allah possède les cieux et la terre, S’est prescrit la miséricorde et annonce le rassemblement.",
+      "apport_ar": "لله ملك السماوات والأرض وكتب على نفسه الرحمة وأخبر بالجمع يوم القيامة."
     },
     {
       "ref": "36:61",
@@ -298,6 +301,84 @@
       ],
       "apport": "Glorification, règne, louange et puissance.",
       "apport_ar": "التسبيح والملك والحمد والقدرة."
+    },
+    {
+      "ref": "7:155-157",
+      "ids": [
+        "rahma-etendue",
+        "moussa",
+        "repentir",
+        "revelation"
+      ],
+      "apport": "Étendue de la miséricorde, prescription précisée et guidance.",
+      "apport_ar": "سعة الرحمة وبيان من تكتب لهم والهداية."
+    },
+    {
+      "ref": "40:7-9",
+      "ids": [
+        "rahma-etendue",
+        "allah-science",
+        "repentir",
+        "pardon",
+        "retribution"
+      ],
+      "apport": "Miséricorde, science, invocation des anges et protection.",
+      "apport_ar": "الرحمة والعلم ودعاء الملائكة والوقاية."
+    },
+    {
+      "ref": "10:57-58",
+      "ids": [
+        "rahma-livre",
+        "revelation",
+        "guidance-source",
+        "misericorde"
+      ],
+      "apport": "Exhortation, guérison intérieure, guidance et miséricorde.",
+      "apport_ar": "الموعظة وشفاء الصدور والهدى والرحمة."
+    },
+    {
+      "ref": "30:50",
+      "ids": [
+        "rahma-vivification",
+        "puissance",
+        "creation",
+        "jugement"
+      ],
+      "apport": "Effets de la miséricorde et signe de la résurrection.",
+      "apport_ar": "آثار الرحمة ودليل البعث."
+    },
+    {
+      "ref": "90:12-18",
+      "ids": [
+        "rahma-humaine",
+        "compassion",
+        "qualites",
+        "confiance"
+      ],
+      "apport": "Œuvres sociales, patience et miséricorde mutuelle.",
+      "apport_ar": "الإحسان والتواصي بالصبر والمرحمة."
+    },
+    {
+      "ref": "21:83-84",
+      "ids": [
+        "ayyoub",
+        "rahma-invocation",
+        "bienfaits",
+        "confiance"
+      ],
+      "apport": "Détresse, invocation, réponse et miséricorde.",
+      "apport_ar": "الضر والدعاء والاستجابة والرحمة."
+    },
+    {
+      "ref": "21:107-108",
+      "ids": [
+        "rahma-mission",
+        "misericorde",
+        "unicite",
+        "rabb-alamin"
+      ],
+      "apport": "Mission de miséricorde et appel à l'unicité.",
+      "apport_ar": "رسالة الرحمة والدعوة إلى التوحيد."
     }
   ]
 }

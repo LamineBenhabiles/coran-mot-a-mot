@@ -1,0 +1,518 @@
+{
+  "concepts": [
+    {
+      "id": "rahma-etendue",
+      "fr": "Étendue et prescription de la miséricorde",
+      "ar": "سَعَةُ الرَّحْمَةِ وَكِتَابَتُهَا",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:12-16",
+          "type": "racine",
+          "apport": "Allah S'est prescrit la miséricorde ; le même passage annonce le rassemblement et associe le fait d'être épargné au succès.",
+          "apport_ar": "كتب الله على نفسه الرحمة وذكر الجمع يوم القيامة وأن الصرف عن العذاب رحمة وفوز."
+        },
+        {
+          "ref": "6:54",
+          "type": "miroir",
+          "apport": "La même expression est précisée par le repentir et la réforme après un mal commis par ignorance.",
+          "apport_ar": "تتكرر كتابة الرحمة مع بيان التوبة والإصلاح بعد السوء بجهالة."
+        },
+        {
+          "ref": "7:155-157",
+          "type": "precision",
+          "apport": "En réponse à l'invocation de Moïse, l'étendue de la miséricorde à toute chose est suivie d'une prescription dont les bénéficiaires sont décrits.",
+          "apport_ar": "في جواب دعاء موسى ذكر سعة الرحمة لكل شيء ثم بيان من تكتب لهم."
+        },
+        {
+          "ref": "40:7-9",
+          "type": "miroir",
+          "apport": "Les anges reconnaissent l'étendue de la miséricorde et de la science, puis implorent pardon et protection pour les croyants repentants.",
+          "apport_ar": "يقر الملائكة بسعة الرحمة والعلم ويستغفرون للتائبين ويسألون لهم الوقاية."
+        },
+        {
+          "ref": "6:133",
+          "type": "precision",
+          "apport": "La suffisance divine et la miséricorde sont mentionnées avec le pouvoir de remplacer une communauté.",
+          "apport_ar": "يجتمع غنى الله ورحمته وقدرته على استخلاف غير الناس."
+        },
+        {
+          "ref": "35:2",
+          "type": "precision",
+          "apport": "Nul ne retient la miséricorde qu'Allah ouvre aux gens et nul ne libère ce qu'Il retient.",
+          "apport_ar": "ما يفتح الله للناس من رحمة فلا ممسك لها وما يمسك فلا مرسل له."
+        },
+        {
+          "ref": "42:8",
+          "type": "precision",
+          "apport": "Le passage distingue les bénéficiaires de Sa miséricorde et les injustes dépourvus d'allié et de secours.",
+          "apport_ar": "يميز النص بين من يدخلهم الله في رحمته والظالمين الذين لا ولي لهم ولا نصير."
+        },
+        {
+          "ref": "76:29-31",
+          "type": "miroir",
+          "apport": "Le rappel et la volonté de prendre le chemin vers Allah sont suivis de la mention de Sa volonté, de Sa science et des conséquences de l'injustice.",
+          "apport_ar": "يأتي ذكر مشيئة الله وعلمه والجزاء عقب التذكرة واتخاذ السبيل إليه."
+        }
+      ],
+      "liens": [
+        "ar-rahman",
+        "ar-rahim",
+        "repentir",
+        "jugement",
+        "souverainete",
+        "allah-science"
+      ]
+    },
+    {
+      "id": "rahma-livre",
+      "fr": "La révélation comme miséricorde",
+      "ar": "الوَحْيُ رَحْمَةٌ",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "10:57-58",
+          "type": "precision",
+          "apport": "Exhortation, guérison de ce qui est dans les cœurs, guidance et miséricorde ; cette grâce est préférable aux biens amassés.",
+          "apport_ar": "الموعظة وشفاء الصدور والهدى والرحمة خير مما يجمع الناس."
+        },
+        {
+          "ref": "17:82",
+          "type": "miroir",
+          "apport": "Le Coran est décrit comme guérison et miséricorde pour les croyants ; le texte distingue la réaction des injustes.",
+          "apport_ar": "القرآن شفاء ورحمة للمؤمنين، ويزيد الظالمين خساراً."
+        },
+        {
+          "ref": "16:64",
+          "type": "precision",
+          "apport": "Le Livre clarifie les divergences et sert de guidance et de miséricorde aux croyants.",
+          "apport_ar": "ينزل الكتاب لبيان ما اختلف فيه الناس وهدى ورحمة للمؤمنين."
+        },
+        {
+          "ref": "16:89",
+          "type": "synthese",
+          "apport": "Le Livre est décrit comme explicitation, guidance, miséricorde et bonne annonce.",
+          "apport_ar": "الكتاب تبيان وهدى ورحمة وبشرى للمسلمين."
+        },
+        {
+          "ref": "6:154-155",
+          "type": "miroir",
+          "apport": "Le Livre donné à Moïse est guidance et miséricorde ; le Livre béni révélé appelle à le suivre.",
+          "apport_ar": "كتاب موسى هدى ورحمة والكتاب المبارك مأمور باتباعه."
+        },
+        {
+          "ref": "46:12",
+          "type": "charniere",
+          "apport": "Le Livre de Moïse est guide et miséricorde, et le Livre confirmateur en arabe avertit et annonce.",
+          "apport_ar": "كتاب موسى إمام ورحمة والكتاب المصدق العربي ينذر ويبشر."
+        },
+        {
+          "ref": "12:111",
+          "type": "synthese",
+          "apport": "Les récits sont une leçon, une confirmation et une guidance miséricordieuse pour ceux qui croient.",
+          "apport_ar": "في القصص عبرة وتصديق وتفصيل وهدى ورحمة للمؤمنين."
+        },
+        {
+          "ref": "29:51",
+          "type": "precision",
+          "apport": "Le Livre récité est présenté comme une miséricorde et un rappel.",
+          "apport_ar": "الكتاب المتلو رحمة وذكرى لمن يؤمن."
+        }
+      ],
+      "liens": [
+        "revelation",
+        "rahim-guidance",
+        "rabb-revelation",
+        "hamd-guidance",
+        "guidance-source"
+      ]
+    },
+    {
+      "id": "rahma-secours",
+      "fr": "Délivrance et protection",
+      "ar": "النَّجَاةُ وَالرَّحْمَةُ",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:72",
+          "type": "application",
+          "apport": "Hûd et ceux avec lui sont sauvés par une miséricorde divine.",
+          "apport_ar": "نجى الله هوداً ومن معه برحمة منه."
+        },
+        {
+          "ref": "11:58",
+          "type": "miroir",
+          "apport": "Le salut de Hûd et des croyants est de nouveau explicitement attribué à cette miséricorde.",
+          "apport_ar": "يكرر نسبة نجاة هود والمؤمنين إلى الرحمة."
+        },
+        {
+          "ref": "11:66",
+          "type": "miroir",
+          "apport": "Le salut de Sâlih et des croyants est associé à la miséricorde et aux noms Al-Qawiyy et Al-ʿAzîz.",
+          "apport_ar": "تذكر نجاة صالح والمؤمنين بالرحمة مع القوي العزيز."
+        },
+        {
+          "ref": "11:94",
+          "type": "miroir",
+          "apport": "Shuʿayb et ceux qui croient sont sauvés par une miséricorde divine.",
+          "apport_ar": "نجاة شعيب والمؤمنين برحمة من الله."
+        },
+        {
+          "ref": "10:85-86",
+          "type": "application",
+          "apport": "Les croyants au temps de Moïse placent leur confiance en Allah et demandent la délivrance par Sa miséricorde.",
+          "apport_ar": "يتوكل المؤمنون في زمن موسى على الله ويسألونه النجاة برحمته."
+        },
+        {
+          "ref": "21:74-76",
+          "type": "precision",
+          "apport": "Lût est sauvé, doté de savoir et admis dans la miséricorde ; le récit suivant évoque le secours de Noé.",
+          "apport_ar": "تذكر نجاة لوط وإدخاله في الرحمة ثم نجاة نوح."
+        },
+        {
+          "ref": "18:10-16",
+          "type": "application",
+          "apport": "Les gens de la Caverne demandent miséricorde et rectitude ; le refuge est associé à l'allègement de leur situation.",
+          "apport_ar": "يسأل فتية الكهف الرحمة والرشد ويقترن اللجوء إلى الكهف بتيسير الأمر."
+        }
+      ],
+      "liens": [
+        "confiance",
+        "rahim-refrain",
+        "shuayb",
+        "moussa",
+        "noe",
+        "rahma-caverne",
+        "puissance"
+      ]
+    },
+    {
+      "id": "rahma-vivification",
+      "fr": "Revitalisation après le désespoir",
+      "ar": "إِحْيَاءُ الأَرْضِ وَالرَّحْمَة",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:56-57",
+          "type": "precision",
+          "apport": "La miséricorde est dite proche des bienfaisants ; les vents, la pluie et la revivification de la terre illustrent le retour des morts.",
+          "apport_ar": "رحمة الله قريبة من المحسنين ويذكر إنزال الماء وإحياء الأرض وإخراج الموتى."
+        },
+        {
+          "ref": "25:48-49",
+          "type": "miroir",
+          "apport": "Les vents annoncent Sa miséricorde ; l'eau donne vie à une terre morte et abreuve les créatures.",
+          "apport_ar": "الرياح بشرى الرحمة والماء يحيي البلدة الميتة ويسقي الخلق."
+        },
+        {
+          "ref": "30:46-50",
+          "type": "synthese",
+          "apport": "Vents, navigation, pluie et retour de la joie après le désespoir conduisent à l'image de la résurrection.",
+          "apport_ar": "الرياح والفلك والمطر والفرح بعد اليأس ثم الاستدلال بإحياء الأرض على إحياء الموتى."
+        },
+        {
+          "ref": "42:28",
+          "type": "miroir",
+          "apport": "La pluie arrive après le désespoir ; la miséricorde se répand et Allah est le Protecteur, le Digne de louange.",
+          "apport_ar": "ينزل الغيث بعد القنوط وينشر الله رحمته وهو الولي الحميد."
+        }
+      ],
+      "liens": [
+        "creation",
+        "bienfaits",
+        "puissance",
+        "jugement",
+        "hamd"
+      ]
+    },
+    {
+      "id": "rahma-humaine",
+      "fr": "Miséricorde dans les relations humaines",
+      "ar": "الرَّحْمَةُ بَيْنَ النَّاسِ",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "17:23-24",
+          "type": "application",
+          "apport": "Bonté envers les parents âgés, parole respectueuse, humilité par miséricorde et invocation en leur faveur.",
+          "apport_ar": "الإحسان للوالدين والقول الكريم وخفض جناح الذل من الرحمة والدعاء لهما."
+        },
+        {
+          "ref": "30:21",
+          "type": "precision",
+          "apport": "L'affection et la miséricorde sont placées entre les époux, en lien avec la tranquillité.",
+          "apport_ar": "جعل المودة والرحمة بين الزوجين مع السكن."
+        },
+        {
+          "ref": "49:9-10",
+          "type": "application",
+          "apport": "La conciliation fraternelle s'accompagne de justice et de crainte d'Allah, dans l'espérance de la miséricorde.",
+          "apport_ar": "يقرن إصلاح ذات البين بالعدل والتقوى رجاء الرحمة."
+        },
+        {
+          "ref": "90:12-18",
+          "type": "synthese",
+          "apport": "Affranchissement, nourriture des vulnérables, foi, encouragement mutuel à la patience et à la miséricorde appartiennent à la voie difficile.",
+          "apport_ar": "فك الرقبة والإطعام والإيمان والتواصي بالصبر والمرحمة في سياق اقتحام العقبة."
+        },
+        {
+          "ref": "48:29",
+          "type": "precision",
+          "apport": "Les croyants qui accompagnent le Messager sont notamment décrits comme miséricordieux entre eux.",
+          "apport_ar": "يوصف من مع الرسول بأنهم رحماء بينهم."
+        },
+        {
+          "ref": "57:27",
+          "type": "miroir",
+          "apport": "La compassion et la miséricorde dans les cœurs des disciples de Jésus sont distinguées du monachisme qu'ils ont instauré.",
+          "apport_ar": "يذكر جعل الرأفة والرحمة في قلوب أتباع عيسى ويميز ذلك عن الرهبانية التي ابتدعوها."
+        },
+        {
+          "ref": "9:71",
+          "type": "charniere",
+          "apport": "Entraide des croyantes et croyants, prière, aumône et obéissance sont associées à la miséricorde promise.",
+          "apport_ar": "ولاية المؤمنين والمؤمنات والأمر بالمعروف والصلاة والزكاة والطاعة تقترن بوعد الرحمة."
+        },
+        {
+          "ref": "17:28",
+          "type": "application",
+          "apport": "Même lorsque l'on ne peut donner et que l'on attend une miséricorde de son Seigneur, le texte prescrit une parole bienveillante.",
+          "apport_ar": "عند الإعراض ابتغاء رحمة من الله يؤمر بالقول الميسور."
+        }
+      ],
+      "liens": [
+        "compassion",
+        "rahim-pardon-humain",
+        "rahim-prophete",
+        "justice",
+        "qualites",
+        "adoration"
+      ]
+    },
+    {
+      "id": "rahma-invocation",
+      "fr": "Demander la miséricorde",
+      "ar": "الدُّعَاءُ بِالرَّحْمَة",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:23",
+          "type": "application",
+          "apport": "Adam et son épouse reconnaissent leur tort et demandent pardon et miséricorde.",
+          "apport_ar": "يعترف آدم وزوجه بظلم النفس ويسألان المغفرة والرحمة."
+        },
+        {
+          "ref": "7:151",
+          "type": "application",
+          "apport": "Moïse demande pardon pour lui et son frère et leur entrée dans la miséricorde.",
+          "apport_ar": "يسأل موسى المغفرة له ولأخيه وإدخالهما في الرحمة."
+        },
+        {
+          "ref": "11:47",
+          "type": "miroir",
+          "apport": "Noé demande à être préservé de demander ce dont il n'a pas connaissance, puis invoque pardon et miséricorde.",
+          "apport_ar": "يستعيذ نوح من السؤال بغير علم ويسأل المغفرة والرحمة."
+        },
+        {
+          "ref": "3:8",
+          "type": "precision",
+          "apport": "L'invocation demande que les cœurs ne dévient pas après la guidance, et sollicite une miséricorde venant d'Allah.",
+          "apport_ar": "دعاء بثبات القلوب بعد الهداية وطلب رحمة من الله."
+        },
+        {
+          "ref": "2:286",
+          "type": "synthese",
+          "apport": "La dernière invocation d'Al-Baqara associe pardon, effacement des fautes et miséricorde.",
+          "apport_ar": "تجمع خاتمة البقرة العفو والمغفرة والرحمة."
+        },
+        {
+          "ref": "12:64",
+          "type": "application",
+          "apport": "Jacob associe la meilleure garde à la miséricorde divine.",
+          "apport_ar": "يقر يعقوب بأن الله خير حافظ وهو أرحم الراحمين."
+        },
+        {
+          "ref": "12:92",
+          "type": "miroir",
+          "apport": "Joseph renonce au reproche et appelle au pardon d'Allah, le plus miséricordieux.",
+          "apport_ar": "ينفي يوسف التثريب ويدعو بالمغفرة ويذكر أرحم الراحمين."
+        },
+        {
+          "ref": "23:109-111",
+          "type": "precision",
+          "apport": "Les croyants implorant pardon et miséricorde sont tournés en dérision, mais leur endurance est récompensée.",
+          "apport_ar": "يسأل المؤمنون المغفرة والرحمة ويسخر منهم ثم يجزون بصبرهم."
+        },
+        {
+          "ref": "23:118",
+          "type": "synthese",
+          "apport": "La sourate se clôt par une instruction de demander pardon et miséricorde.",
+          "apport_ar": "تختم السورة بالأمر بالدعاء بالمغفرة والرحمة."
+        }
+      ],
+      "liens": [
+        "invocation",
+        "pardon",
+        "repentir",
+        "adam",
+        "noe",
+        "moussa",
+        "yusuf",
+        "constance"
+      ]
+    },
+    {
+      "id": "rahma-caverne",
+      "fr": "La Caverne : refuge, savoir et protection",
+      "ar": "الكَهْفُ وَالرَّحْمَة",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "18:10-16",
+          "type": "application",
+          "apport": "Les jeunes gens demandent une miséricorde et la rectitude ; la Caverne devient leur refuge dans le récit.",
+          "apport_ar": "يدعو الفتية بالرحمة والرشد ويأوون إلى الكهف."
+        },
+        {
+          "ref": "18:65-70",
+          "type": "precision",
+          "apport": "Le serviteur rencontré par Moïse reçoit une miséricorde et une science divine ; Moïse lui demande d'apprendre.",
+          "apport_ar": "يؤتى العبد رحمة وعلماً ويسأله موسى أن يتعلم منه."
+        },
+        {
+          "ref": "18:79-82",
+          "type": "precision",
+          "apport": "Les explications finales rendent compte de trois événements spécifiques ; la préservation du trésor des orphelins est qualifiée de miséricorde. Le serviteur ne les attribue pas à sa propre initiative.",
+          "apport_ar": "تفسر الخاتمة الوقائع الثلاث، ويذكر حفظ كنز اليتيمين رحمة من الرب وينفى صدورها عن أمر العبد نفسه."
+        },
+        {
+          "ref": "18:94-98",
+          "type": "miroir",
+          "apport": "Dhûl-Qarnayn qualifie la protection réalisée au moyen du remblai de miséricorde de son Seigneur, tout en rappelant la promesse divine.",
+          "apport_ar": "يسمي ذو القرنين الردم رحمة من ربه ويذكر صدق وعده."
+        }
+      ],
+      "liens": [
+        "rahma-secours",
+        "allah-science",
+        "moussa",
+        "confiance",
+        "guidance-source"
+      ]
+    },
+    {
+      "id": "ayyoub",
+      "fr": "Ayyûb : détresse et miséricorde",
+      "ar": "أَيُّوبُ وَالرَّحْمَة",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "21:83-84",
+          "type": "application",
+          "apport": "Ayyûb expose sa détresse et reconnaît Allah comme le plus miséricordieux ; le texte mentionne la réponse, la disparition du mal et le retour des siens.",
+          "apport_ar": "يذكر أيوب الضر ويقر بأرحم الراحمين ثم تذكر الاستجابة وكشف الضر ورد الأهل."
+        },
+        {
+          "ref": "38:41-44",
+          "type": "miroir",
+          "apport": "Le récit ajoute l'eau pour se laver et boire, le retour des siens et le témoignage de son endurance ; la grâce devient rappel pour les gens doués d'intelligence.",
+          "apport_ar": "يضيف السياق المغتسل والشراب ورد الأهل والثناء على صبر أيوب ويذكر الرحمة والذكرى."
+        }
+      ],
+      "liens": [
+        "rahma-invocation",
+        "confiance",
+        "bienfaits",
+        "constance"
+      ]
+    },
+    {
+      "id": "zakariyya",
+      "fr": "Zakariyyâ : miséricorde et invocation",
+      "ar": "زَكَرِيَّا وَالرَّحْمَة",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "19:2-11",
+          "type": "application",
+          "apport": "Le récit est introduit comme miséricorde : invocation secrète, vieillesse, inquiétude pour sa succession et annonce de Yahyâ.",
+          "apport_ar": "يفتتح ذكر رحمة الله بزكريا وندائه الخفي والكبر والخوف من الموالي والبشارة بيحيى."
+        },
+        {
+          "ref": "3:38-41",
+          "type": "miroir",
+          "apport": "La demande d'une bonne descendance et l'annonce de Yahyâ sont reprises ; le signe est accompagné d'un appel à beaucoup évoquer Allah.",
+          "apport_ar": "يتكرر دعاء الذرية الطيبة والبشارة بيحيى وتذكر الآية مع الأمر بكثرة الذكر."
+        },
+        {
+          "ref": "21:89-90",
+          "type": "precision",
+          "apport": "Sa demande de ne pas rester seul est exaucée ; les bénéficiaires sont décrits comme empressés à faire le bien et invoquant avec espoir et crainte.",
+          "apport_ar": "يستجاب دعاء زكريا ألا يترك فرداً، ويذكر المسارعة في الخيرات والدعاء رغباً ورهباً."
+        }
+      ],
+      "liens": [
+        "rahma-invocation",
+        "bienfaits",
+        "hamd-recits",
+        "marie"
+      ]
+    },
+    {
+      "id": "rahma-mission",
+      "fr": "Le Messager comme miséricorde",
+      "ar": "الرِّسَالَةُ رَحْمَةٌ",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "21:107-108",
+          "type": "synthese",
+          "apport": "La mission est qualifiée de miséricorde pour les mondes ; le verset suivant rappelle l'unicité et demande la soumission.",
+          "apport_ar": "الإرسال رحمة للعالمين ويليه الوحي بالتوحيد والدعوة إلى الإسلام."
+        },
+        {
+          "ref": "9:61",
+          "type": "precision",
+          "apport": "Le Messager est décrit comme une miséricorde pour ceux qui croient, au milieu de propos qui le blessent.",
+          "apport_ar": "يذكر الرسول رحمة للذين آمنوا في سياق أذى المنافقين."
+        },
+        {
+          "ref": "3:159",
+          "type": "application",
+          "apport": "La douceur du Messager est attribuée à une miséricorde d'Allah ; pardon, consultation et confiance sont prescrits.",
+          "apport_ar": "لين الرسول من رحمة الله ويؤمر بالعفو والاستغفار والشورى والتوكل."
+        },
+        {
+          "ref": "19:21",
+          "type": "miroir",
+          "apport": "Dans le récit de Maryam, Jésus est annoncé comme signe pour les gens et miséricorde venant d'Allah.",
+          "apport_ar": "في قصة مريم يذكر عيسى آية للناس ورحمة من الله."
+        },
+        {
+          "ref": "19:53",
+          "type": "miroir",
+          "apport": "Aaron est donné à Moïse comme prophète par miséricorde divine.",
+          "apport_ar": "وهب هارون لموسى نبياً من رحمة الله."
+        }
+      ],
+      "liens": [
+        "rahim-prophete",
+        "marie",
+        "haroun",
+        "revelation",
+        "compassion",
+        "rabb-alamin"
+      ]
+    }
+  ]
+}
