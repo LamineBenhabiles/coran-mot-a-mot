@@ -1,0 +1,695 @@
+{
+  "concepts": [
+    {
+      "id": "favorises-veridiques",
+      "fr": "Les véridiques",
+      "ar": "الصِّدِّيقُون",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "4:69",
+          "type": "racine",
+          "apport": "Les véridiques sont nommés parmi les personnes favorisées.",
+          "apport_ar": "يذكر الصديقون ضمن الذين أنعم الله عليهم."
+        },
+        {
+          "ref": "19:41",
+          "type": "application",
+          "apport": "Abraham est appelé véridique et prophète.",
+          "apport_ar": "يوصف إبراهيم بالصديقية والنبوة."
+        },
+        {
+          "ref": "19:56",
+          "type": "reprise",
+          "apport": "Idrîs reçoit la même qualification.",
+          "apport_ar": "يوصف إدريس بالصديقية والنبوة."
+        },
+        {
+          "ref": "12:46",
+          "type": "application",
+          "apport": "Joseph est interpellé comme véridique à propos du rêve à interpréter.",
+          "apport_ar": "ينادى يوسف بالصديق عند طلب تعبير الرؤيا."
+        },
+        {
+          "ref": "5:75",
+          "type": "application",
+          "apport": "Marie est appelée véridique ; Jésus est présenté comme messager.",
+          "apport_ar": "توصف مريم بالصديقية وعيسى بالرسالة."
+        },
+        {
+          "ref": "66:12",
+          "type": "precision",
+          "apport": "Marie est décrite confirmant les paroles et Livres de son Seigneur.",
+          "apport_ar": "تذكر مريم مصدقة بكلمات ربها وكتبه."
+        }
+      ],
+      "liens": [
+        "favorises",
+        "qualites",
+        "ibrahim",
+        "yusuf",
+        "marie"
+      ]
+    },
+    {
+      "id": "favorises-temoins",
+      "fr": "Les témoins et martyrs",
+      "ar": "الشُّهَدَاء",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "4:69",
+          "type": "racine",
+          "apport": "Les الشهداء sont nommés parmi les catégories favorisées.",
+          "apport_ar": "يذكر الشهداء ضمن الأصناف المنعم عليها."
+        },
+        {
+          "ref": "57:19",
+          "type": "precision",
+          "apport": "Le verset associe foi, véridiques, témoins, récompense et lumière ; la segmentation interprétative de la phrase peut varier.",
+          "apport_ar": "يجمع النص الإيمان والصديقين والشهداء والأجر والنور، مع اختلاف محتمل في الوقف والتفسير."
+        },
+        {
+          "ref": "2:154",
+          "type": "application",
+          "apport": "Les personnes tuées dans le chemin d'Allah ne sont pas dites mortes mais vivantes.",
+          "apport_ar": "يذكر الذين يقتلون في سبيل الله أحياء."
+        },
+        {
+          "ref": "3:169-171",
+          "type": "precision",
+          "apport": "Le passage décrit ces personnes vivantes auprès de leur Seigneur et réjouies de Sa faveur.",
+          "apport_ar": "يذكر حياتهم عند ربهم وفرحهم بفضله."
+        }
+      ],
+      "liens": [
+        "favorises",
+        "qualites",
+        "retribution",
+        "jugement-temoins"
+      ],
+      "synthese": {
+        "fr": "Le mot شهيد peut désigner un témoin selon le contexte. Les versets sur ceux qui sont tués dans le chemin d'Allah sont ici des rapprochements thématiques, pas une définition exclusive du mot.",
+        "ar": "يدل الشهيد بحسب السياق على الشاهد، وآيات الذين قتلوا في سبيل الله هنا روابط موضوعية لا حصر لجميع استعمالات اللفظ."
+      }
+    },
+    {
+      "id": "favorises-vertueux",
+      "fr": "Les vertueux",
+      "ar": "الصَّالِحُون",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "4:69",
+          "type": "racine",
+          "apport": "Les vertueux sont nommés parmi les compagnons favorisés.",
+          "apport_ar": "يذكر الصالحون ضمن الرفقة المنعم عليها."
+        },
+        {
+          "ref": "21:72-73",
+          "type": "application",
+          "apport": "Isaac et Jacob sont qualifiés de vertueux ; les bonnes œuvres, la prière et la zakât sont mentionnées.",
+          "apport_ar": "يذكر صلاح إسحاق ويعقوب وفعل الخيرات والصلاة والزكاة."
+        },
+        {
+          "ref": "21:74-75",
+          "type": "application",
+          "apport": "Loth est admis dans la miséricorde et qualifié de vertueux.",
+          "apport_ar": "يدخل لوط في الرحمة ويذكر من الصالحين."
+        },
+        {
+          "ref": "21:85-86",
+          "type": "application",
+          "apport": "Ismaël, Idrîs et Dhû al-Kifl sont associés à la patience et à la miséricorde.",
+          "apport_ar": "يذكر إسماعيل وإدريس وذو الكفل بالصبر ويدخلون في الرحمة."
+        },
+        {
+          "ref": "26:83-85",
+          "type": "application",
+          "apport": "Abraham demande la sagesse, la compagnie des vertueux et une part du Jardin.",
+          "apport_ar": "يسأل إبراهيم الحكم واللحاق بالصالحين وإرث جنة النعيم."
+        },
+        {
+          "ref": "27:19",
+          "type": "application",
+          "apport": "Salomon demande d'être admis parmi les serviteurs vertueux par la miséricorde.",
+          "apport_ar": "يسأل سليمان الدخول برحمة الله في عباده الصالحين."
+        }
+      ],
+      "liens": [
+        "favorises",
+        "qualites",
+        "misericorde",
+        "salomon",
+        "ibrahim"
+      ]
+    },
+    {
+      "id": "favorises-reponse",
+      "fr": "Bienfaits reçus et réponse humaine",
+      "ar": "النِّعْمَةُ وَشُكْرُهَا",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:40",
+          "type": "precision",
+          "apport": "Le rappel de la faveur aux enfants d'Israël est accompagné de l'engagement à respecter.",
+          "apport_ar": "يقترن تذكير بني إسرائيل بالنعمة بالوفاء بالعهد."
+        },
+        {
+          "ref": "2:47",
+          "type": "reprise",
+          "apport": "Le bienfait accordé est rappelé.",
+          "apport_ar": "يكرر تذكير بني إسرائيل بالنعمة."
+        },
+        {
+          "ref": "2:122",
+          "type": "reprise",
+          "apport": "La même exhortation au souvenir revient avant un avertissement sur le Jour dernier.",
+          "apport_ar": "يكرر ذكر النعمة قبل التحذير من يوم القيامة."
+        },
+        {
+          "ref": "8:53",
+          "type": "precision",
+          "apport": "Le changement du bienfait est relié au changement de ce qui est dans les personnes.",
+          "apport_ar": "يربط تغيير النعمة بتغيير ما بالأنفس."
+        },
+        {
+          "ref": "27:19",
+          "type": "application",
+          "apport": "Salomon demande gratitude et action agréée.",
+          "apport_ar": "يسأل سليمان شكر النعمة والعمل المرضي."
+        },
+        {
+          "ref": "28:17",
+          "type": "application",
+          "apport": "Moïse associe le bienfait reçu au refus de soutenir les criminels.",
+          "apport_ar": "يربط موسى النعمة بعدم مظاهرة المجرمين."
+        },
+        {
+          "ref": "46:15",
+          "type": "reprise",
+          "apport": "Une formule de gratitude proche de 27:19 ajoute la bonté envers les parents, la descendance et le repentir.",
+          "apport_ar": "يأتي دعاء شبيه بدعاء سليمان في سياق الإحسان للوالدين وإصلاح الذرية والتوبة."
+        },
+        {
+          "ref": "16:112-113",
+          "type": "miroir",
+          "apport": "La parabole de la cité oppose sécurité et subsistance à l'ingratitude et au rejet du messager.",
+          "apport_ar": "يقابل مثل القرية بين الأمن والرزق وكفر النعمة وتكذيب الرسول."
+        },
+        {
+          "ref": "17:83",
+          "type": "miroir",
+          "apport": "Le don est suivi d'un détournement et le mal d'un désespoir.",
+          "apport_ar": "يذكر الإعراض عند النعمة واليأس عند الضر."
+        },
+        {
+          "ref": "41:51",
+          "type": "reprise",
+          "apport": "Le même début de formule est suivi d'une longue invocation dans l'épreuve.",
+          "apport_ar": "يكرر الإعراض عند النعمة ثم الدعاء العريض عند الضر."
+        }
+      ],
+      "liens": [
+        "favorises",
+        "bienfaits",
+        "gratitude",
+        "salomon",
+        "moussa",
+        "chemins-retour"
+      ]
+    },
+    {
+      "id": "colere-rejet",
+      "fr": "Rejeter les signes et transgresser",
+      "ar": "تَكْذِيبُ الآيَاتِ وَالاعْتِدَاء",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:61",
+          "type": "precision",
+          "apport": "Le texte donne les motifs de rejet des signes, meurtre des prophètes, désobéissance et transgression.",
+          "apport_ar": "يذكر النص الكفر بالآيات وقتل النبيين والعصيان والاعتداء."
+        },
+        {
+          "ref": "3:112-115",
+          "type": "reprise",
+          "apport": "Les mêmes motifs sont repris, suivis d'une distinction explicite des gens du Livre qui agissent bien.",
+          "apport_ar": "تتكرر الأسباب ثم يميز من أهل الكتاب من يعمل الخير."
+        },
+        {
+          "ref": "2:90",
+          "type": "precision",
+          "apport": "Le ressentiment envers le partage de la grâce et le rejet de ce qui est révélé sont nommés.",
+          "apport_ar": "يذكر البغي على فضل الله والكفر بما أنزل."
+        },
+        {
+          "ref": "7:70-72",
+          "type": "application",
+          "apport": "Hûd oppose culte ancestral sans preuve, colère annoncée et délivrance des croyants par miséricorde.",
+          "apport_ar": "يقابل هود عبادة الآباء بلا سلطان بالغضب ونجاة المؤمنين بالرحمة."
+        },
+        {
+          "ref": "42:15-16",
+          "type": "miroir",
+          "apport": "L'appel à la rectitude et à l'équité précède l'avertissement relatif à la dispute après réponse à l'appel.",
+          "apport_ar": "يسبق الأمر بالاستقامة والعدل التحذير من المحاجة بعد الاستجابة."
+        }
+      ],
+      "liens": [
+        "colere",
+        "adoration-refrain",
+        "rahma-secours",
+        "justice",
+        "egarement-imitation"
+      ]
+    },
+    {
+      "id": "colere-veau",
+      "fr": "Le veau : don, transgression et repentir",
+      "ar": "العِجْلُ وَالتَّوْبَة",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:150-154",
+          "type": "application",
+          "apport": "Le récit distingue la colère de Moïse, son invocation de pardon, la colère divine liée au veau, la possibilité de repentance et la reprise des Tables.",
+          "apport_ar": "يميز السياق غضب موسى ودعاءه بالمغفرة وغضب الله بسبب العجل والتوبة وأخذ الألواح."
+        },
+        {
+          "ref": "20:80-86",
+          "type": "precision",
+          "apport": "La délivrance et les dons précèdent l'avertissement contre la transgression, le pardon du repentant et l'épreuve du Samaritain.",
+          "apport_ar": "تسبق النجاة والرزق التحذير من الطغيان والمغفرة للتائب وفتنة السامري."
+        },
+        {
+          "ref": "20:90-94",
+          "type": "application",
+          "apport": "Aaron rappelle que le veau est une épreuve et qu'Ar-Rahmân est leur Seigneur ; le passage expose sa situation face à son peuple.",
+          "apport_ar": "يذكر هارون أن العجل فتنة وأن الرب الرحمن ويبين موقفه من القوم."
+        }
+      ],
+      "liens": [
+        "colere",
+        "moussa",
+        "haroun",
+        "repentir",
+        "ar-rahman",
+        "guidance-source"
+      ]
+    },
+    {
+      "id": "colere-actes",
+      "fr": "Responsabilité et actes condamnés",
+      "ar": "المَسْؤُولِيَّةُ عَنِ الأَعْمَال",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "4:93",
+          "type": "application",
+          "apport": "La colère est citée à propos du meurtre intentionnel d'un croyant.",
+          "apport_ar": "يذكر الغضب في قتل المؤمن متعمداً."
+        },
+        {
+          "ref": "16:106",
+          "type": "precision",
+          "apport": "Le passage distingue la contrainte avec foi préservée de l'ouverture délibérée du cœur à la mécréance.",
+          "apport_ar": "يميز النص المكره المطمئن بالإيمان ممن شرح بالكفر صدراً."
+        },
+        {
+          "ref": "8:16",
+          "type": "application",
+          "apport": "L'avertissement est lié à une situation de combat et inclut des exceptions explicites ; il ne se transpose pas hors de son contexte.",
+          "apport_ar": "يتعلق التحذير بسياق القتال مع استثناءات منصوصة ولا يعمم خارج سياقه."
+        },
+        {
+          "ref": "24:6-9",
+          "type": "precision",
+          "apport": "Dans la procédure de serments entre époux, la mention de la colère est conditionnelle et ne constitue pas un verdict général.",
+          "apport_ar": "يذكر الغضب شرطياً في سياق أيمان الزوجين ولا يفيد حكماً عاماً."
+        },
+        {
+          "ref": "48:5-6",
+          "type": "miroir",
+          "apport": "Le passage oppose pardon et récompense à la rétribution des hypocrites et associateurs décrits par une mauvaise pensée envers Allah.",
+          "apport_ar": "يقابل المغفرة والثواب بجزاء المنافقين والمشركين الظانين بالله ظن السوء."
+        }
+      ],
+      "liens": [
+        "colere",
+        "justice",
+        "responsabilite",
+        "jugement"
+      ]
+    },
+    {
+      "id": "colere-alliances",
+      "fr": "Alliances, mensonge et discernement",
+      "ar": "المُوَالَاةُ وَالصِّدْق",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "58:14-16",
+          "type": "application",
+          "apport": "Le texte décrit des alliances avec des gens frappés de colère, des serments mensongers et l'obstruction du chemin d'Allah.",
+          "apport_ar": "يذكر اتخاذ قوم مغضوب عليهم أولياء والحلف على الكذب والصد عن سبيل الله."
+        },
+        {
+          "ref": "60:13",
+          "type": "precision",
+          "apport": "L'avertissement vise des gens décrits comme frappés de colère et désespérant de l'au-delà.",
+          "apport_ar": "يتوجه النهي إلى قوم غضب الله عليهم ويئسوا من الآخرة."
+        },
+        {
+          "ref": "60:8-9",
+          "type": "miroir",
+          "apport": "La même sourate distingue la bienfaisance et l'équité envers ceux qui ne combattent ni n'expulsent des alliances concernant ceux qui agressent et expulsent.",
+          "apport_ar": "يميز النص البر والقسط مع من لم يقاتل ولم يخرج عن تولي من قاتل وأخرج."
+        },
+        {
+          "ref": "5:60",
+          "type": "charniere",
+          "apport": "Colère et éloignement du chemin sont associés dans ce passage de rétribution.",
+          "apport_ar": "يجتمع الغضب والضلال عن سواء السبيل في سياق الجزاء."
+        }
+      ],
+      "liens": [
+        "colere",
+        "egarement",
+        "justice",
+        "qualites"
+      ]
+    },
+    {
+      "id": "colere-distinction",
+      "fr": "Colère divine et colère humaine",
+      "ar": "الغَضَبُ الإِلَهِيُّ وَالبَشَرِيّ",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:150-154",
+          "type": "precision",
+          "apport": "Le récit emploie le vocabulaire de la colère pour Moïse et pour la colère de son Seigneur dans des propositions distinctes.",
+          "apport_ar": "يستعمل السياق لفظ الغضب لموسى ولغضب ربه في جمل متميزة."
+        },
+        {
+          "ref": "20:86",
+          "type": "precision",
+          "apport": "Le retour de Moïse courroucé et l'avertissement concernant la colère du Seigneur sont distingués.",
+          "apport_ar": "يميز رجوع موسى غضبان من التحذير من غضب الرب."
+        },
+        {
+          "ref": "21:87-88",
+          "type": "application",
+          "apport": "Jonas part irrité, invoque Allah, reconnaît sa faute et est délivré.",
+          "apport_ar": "يذهب يونس مغاضباً ثم يدعو ويقر بظلمه وينجو."
+        },
+        {
+          "ref": "42:37",
+          "type": "application",
+          "apport": "Le pardon après avoir éprouvé une colère humaine est donné comme qualité des croyants.",
+          "apport_ar": "يذكر العفو عند الغضب من صفات المؤمنين."
+        }
+      ],
+      "liens": [
+        "colere",
+        "moussa",
+        "younous",
+        "pardon",
+        "rahim-pardon-humain"
+      ]
+    },
+    {
+      "id": "egarement-passion",
+      "fr": "Suivre la passion malgré les signes",
+      "ar": "اتِّبَاعُ الهَوَى",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:175-176",
+          "type": "application",
+          "apport": "Le récit sans nom décrit le rejet des signes reçus, l'inclination vers la terre et le suivi de la passion.",
+          "apport_ar": "يذكر انسلخ صاحب الآيات منها واتباع هواه والإخلاد إلى الأرض."
+        },
+        {
+          "ref": "45:23",
+          "type": "precision",
+          "apport": "Le passage décrit la passion prise pour divinité et la fermeture des facultés.",
+          "apport_ar": "يذكر اتخاذ الهوى إلهاً وختم السمع والقلب."
+        },
+        {
+          "ref": "3:7",
+          "type": "miroir",
+          "apport": "Rechercher la dissension par les passages équivoques est opposé à l'attitude de ceux enracinés dans la science.",
+          "apport_ar": "يقابل اتباع المتشابه طلباً للفتنة بموقف الراسخين في العلم."
+        },
+        {
+          "ref": "5:77",
+          "type": "precision",
+          "apport": "L'exagération sans vérité et le suivi des passions sont explicitement reliés à des égarements.",
+          "apport_ar": "يربط الغلو بغير الحق واتباع الأهواء بالضلال."
+        }
+      ],
+      "liens": [
+        "egarement",
+        "adoration-miroir",
+        "revelation",
+        "guidance-coeur"
+      ]
+    },
+    {
+      "id": "egarement-imitation",
+      "fr": "Suivre sans discernement",
+      "ar": "التَّقْلِيدُ بِلَا بَصِيرَة",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "37:69-71",
+          "type": "application",
+          "apport": "Le texte décrit des personnes courant sur les traces de leurs ancêtres égarés.",
+          "apport_ar": "يذكر اتباع قوم آثار آبائهم الضالين."
+        },
+        {
+          "ref": "7:70-72",
+          "type": "application",
+          "apport": "La réponse du peuple de Hûd invoque l'héritage des ancêtres plutôt qu'une preuve révélée.",
+          "apport_ar": "يحتج قوم هود بعبادة الآباء بلا سلطان منزل."
+        },
+        {
+          "ref": "25:27-29",
+          "type": "application",
+          "apport": "L'injuste regrette d'avoir choisi un ami qui l'a détourné du rappel après sa venue.",
+          "apport_ar": "يندم الظالم على خليل أضله عن الذكر بعد مجيئه."
+        },
+        {
+          "ref": "2:170",
+          "type": "precision",
+          "apport": "Le suivi des traditions ancestrales est interrogé lorsqu'elles manquent de discernement et de guidance.",
+          "apport_ar": "ينكر اتباع الآباء مع عدم العقل والهداية."
+        }
+      ],
+      "liens": [
+        "egarement",
+        "colere-rejet",
+        "chemin-obstacles",
+        "guidance-reponse"
+      ]
+    },
+    {
+      "id": "egarement-illusion",
+      "fr": "Se croire guidé en s'écartant du chemin",
+      "ar": "وَهْمُ الهِدَايَة",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "43:36-37",
+          "type": "precision",
+          "apport": "Le détournement du rappel est suivi d'un compagnon qui détourne du chemin tandis que les personnes se croient guidées.",
+          "apport_ar": "يقترن الإعراض عن الذكر بقرين يصد عن السبيل مع ظن الاهتداء."
+        },
+        {
+          "ref": "18:103-105",
+          "type": "miroir",
+          "apport": "Le texte présente des personnes dont les efforts se perdent alors qu'elles croient bien agir.",
+          "apport_ar": "يصف من ضل سعيهم وهم يحسبون أنهم يحسنون صنعاً."
+        },
+        {
+          "ref": "61:5",
+          "type": "application",
+          "apport": "Moïse reproche aux siens de le maltraiter en sachant sa mission ; leur déviation précède celle des cœurs.",
+          "apport_ar": "ينكر موسى إيذاءه مع العلم برسالته ثم يذكر زيغ القلوب."
+        },
+        {
+          "ref": "83:29-33",
+          "type": "miroir",
+          "apport": "Le mot égarés est prononcé dans le récit par ceux qui se moquent des croyants : une accusation rapportée et non une qualification divine de ces croyants.",
+          "apport_ar": "يقول المجرمون عن المؤمنين إنهم ضالون، وهو قول محكي لا وصف من الله للمؤمنين."
+        }
+      ],
+      "liens": [
+        "egarement",
+        "guidance-coeur",
+        "chemin-obstacles",
+        "responsabilite"
+      ]
+    },
+    {
+      "id": "egarement-sens",
+      "fr": "Les usages du mot et leurs contextes",
+      "ar": "سِيَاقَاتُ لَفْظِ الضَّلَال",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:75-80",
+          "type": "application",
+          "apport": "Abraham exprime la nécessité de la guidance dans la discussion sur les astres.",
+          "apport_ar": "يذكر إبراهيم حاجته للهداية في سياق محاجة النجوم."
+        },
+        {
+          "ref": "26:19-21",
+          "type": "precision",
+          "apport": "Moïse parle de son acte antérieur puis du jugement et de la mission que son Seigneur lui a accordés.",
+          "apport_ar": "يذكر موسى فعله السابق ثم ما آتاه ربه من الحكم والرسالة."
+        },
+        {
+          "ref": "26:83-86",
+          "type": "application",
+          "apport": "Abraham demande à rejoindre les vertueux puis demande pardon pour son père décrit comme égaré ; le passage exprime une invocation.",
+          "apport_ar": "يسأل إبراهيم اللحاق بالصالحين والمغفرة لأبيه الذي وصف بالضلال."
+        },
+        {
+          "ref": "68:25-32",
+          "type": "miroir",
+          "apport": "Les propriétaires du jardin disent d'abord avoir perdu leur chemin puis reconnaissent leur privation et leur injustice ; ce premier emploi a un contexte concret.",
+          "apport_ar": "يظن أصحاب الجنة أولاً أنهم ضلوا الطريق ثم يقرون بالحرمان والظلم."
+        },
+        {
+          "ref": "83:29-33",
+          "type": "miroir",
+          "apport": "L'emploi est une accusation rapportée des moqueurs envers les croyants.",
+          "apport_ar": "اللفظ قول محكي للمجرمين في المؤمنين."
+        }
+      ],
+      "liens": [
+        "egarement",
+        "ibrahim",
+        "moussa",
+        "favorises-vertueux",
+        "egarement-illusion"
+      ]
+    },
+    {
+      "id": "egarement-issue",
+      "fr": "L'égarement et ses conséquences",
+      "ar": "عَاقِبَةُ الضَّلَال",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "23:105-108",
+          "type": "application",
+          "apport": "Des personnes reconnaissent leur égarement à la suite de leur rejet des signes dans un dialogue de l'au-delà.",
+          "apport_ar": "يقر قوم بالضلال في حوار الآخرة بعد تكذيب الآيات."
+        },
+        {
+          "ref": "56:51-56",
+          "type": "precision",
+          "apport": "Le passage associe le démenti et l'égarement à une rétribution au Jour du Jugement.",
+          "apport_ar": "يقترن التكذيب والضلال بالجزاء يوم الدين."
+        },
+        {
+          "ref": "56:92-94",
+          "type": "reprise",
+          "apport": "Une autre description des démenteurs égarés revient en fin de sourate.",
+          "apport_ar": "يتكرر وصف المكذبين الضالين وجزاؤهم في ختام السورة."
+        },
+        {
+          "ref": "3:89-90",
+          "type": "miroir",
+          "apport": "Le texte distingue le repentir suivi de réforme et le cas de ceux qui persistent en accroissant leur mécréance.",
+          "apport_ar": "يميز التوبة والإصلاح ممن ازدادوا كفراً."
+        }
+      ],
+      "liens": [
+        "egarement",
+        "jugement",
+        "retribution",
+        "responsabilite",
+        "chemins-retour"
+      ]
+    },
+    {
+      "id": "chemins-retour",
+      "fr": "Le retour : de la déviation à la guidance",
+      "ar": "التَّوْبَةُ وَالرُّجُوعُ إِلَى الهُدَى",
+      "racine": "1:7",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:152-153",
+          "type": "miroir",
+          "apport": "La colère concernant le veau est immédiatement suivie de la mention du pardon et de la miséricorde pour ceux qui se repentent et croient.",
+          "apport_ar": "يعقب غضب اتخاذ العجل ذكر المغفرة والرحمة لمن تاب وآمن."
+        },
+        {
+          "ref": "20:81-82",
+          "type": "precision",
+          "apport": "Après l'avertissement, le texte énumère repentance, foi, bonne œuvre et guidance.",
+          "apport_ar": "بعد التحذير يذكر التوبة والإيمان والعمل الصالح والاهتداء."
+        },
+        {
+          "ref": "3:89-90",
+          "type": "miroir",
+          "apport": "La réforme après la faute est distinguée du maintien dans une mécréance croissante.",
+          "apport_ar": "يميز الإصلاح بعد الذنب من ازدياد الكفر."
+        },
+        {
+          "ref": "2:198",
+          "type": "application",
+          "apport": "Le rappel d'Allah dans les rites répond à la guidance reçue après un état antérieur d'égarement.",
+          "apport_ar": "يرد الذكر في المناسك على نعمة الهداية بعد الضلال."
+        },
+        {
+          "ref": "15:56",
+          "type": "precision",
+          "apport": "Abraham refuse le désespoir de la miséricorde de son Seigneur, attribué aux égarés.",
+          "apport_ar": "ينفي إبراهيم القنوط من رحمة ربه ويذكر الضالين."
+        },
+        {
+          "ref": "39:53-54",
+          "type": "synthese",
+          "apport": "Le refus de désespérer de la miséricorde est accompagné de l'ordre de revenir et de se soumettre au Seigneur.",
+          "apport_ar": "يقترن النهي عن القنوط من الرحمة بالأمر بالإنابة والإسلام لله."
+        },
+        {
+          "ref": "5:39",
+          "type": "application",
+          "apport": "Le repentir et la réforme après un tort sont suivis de l'annonce du pardon.",
+          "apport_ar": "يقترن التوبة والإصلاح بعد الظلم بقبول التوبة والمغفرة."
+        }
+      ],
+      "liens": [
+        "egarement",
+        "colere",
+        "repentir",
+        "pardon",
+        "misericorde",
+        "constance"
+      ]
+    }
+  ]
+}

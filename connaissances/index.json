@@ -61,7 +61,6 @@
       "fichier": "connaissances/racines/1-7.json",
       "ids": [
         "favorises",
-        "qualites",
         "colere",
         "egarement"
       ]
@@ -179,7 +178,22 @@
     "chemin-conduite": "connaissances/concepts/guidance.json",
     "chemin-prophetes": "connaissances/concepts/guidance.json",
     "chemin-obstacles": "connaissances/concepts/guidance.json",
-    "chemin-paraboles": "connaissances/concepts/guidance.json"
+    "chemin-paraboles": "connaissances/concepts/guidance.json",
+    "favorises-veridiques": "connaissances/concepts/chemins-humains.json",
+    "favorises-temoins": "connaissances/concepts/chemins-humains.json",
+    "favorises-vertueux": "connaissances/concepts/chemins-humains.json",
+    "favorises-reponse": "connaissances/concepts/chemins-humains.json",
+    "colere-rejet": "connaissances/concepts/chemins-humains.json",
+    "colere-veau": "connaissances/concepts/chemins-humains.json",
+    "colere-actes": "connaissances/concepts/chemins-humains.json",
+    "colere-alliances": "connaissances/concepts/chemins-humains.json",
+    "colere-distinction": "connaissances/concepts/chemins-humains.json",
+    "egarement-passion": "connaissances/concepts/chemins-humains.json",
+    "egarement-imitation": "connaissances/concepts/chemins-humains.json",
+    "egarement-illusion": "connaissances/concepts/chemins-humains.json",
+    "egarement-sens": "connaissances/concepts/chemins-humains.json",
+    "egarement-issue": "connaissances/concepts/chemins-humains.json",
+    "chemins-retour": "connaissances/concepts/chemins-humains.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",

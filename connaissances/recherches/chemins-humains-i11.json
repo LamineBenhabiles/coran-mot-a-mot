@@ -1,0 +1,126 @@
+{
+  "iteration": 11,
+  "concept": "chemins-humains",
+  "source_commit": "c8c8e3c885bd6f78f3d1a96e1b85e6e74d08ebbf",
+  "methodologie": "114 fichiers, 6236 versets du corpus local ; normalisation NFD, alif wasla, lettres seules, petits waw/ya écartés. Trois requêtes ciblées : suites exactes انعمت عليهم ou انعم الله عليهم ; mots contenant غضب ou مغضوب ; formes plurielles ضالين / ضالون avec article et préfixe éventuels. Lecture des contextes ; les emplois humains, conditionnels ou rapportés sont séparés. Les formes d'autres racines et les autres flexions de la racine ضلل ne sont pas recensées exhaustivement.",
+  "recherches": [
+    {
+      "expression": "أنعمت عليهم / أنعم الله عليهم",
+      "occurrences": 3,
+      "references": [
+        "1:7",
+        "4:69",
+        "19:58"
+      ],
+      "contextualises": [
+        "1:7",
+        "4:69",
+        "19:58"
+      ]
+    },
+    {
+      "expression": "غضب / مغضوب (formes contenant ces lettres)",
+      "occurrences": 24,
+      "versets": 21,
+      "references": [
+        "1:7",
+        "2:61",
+        "2:90",
+        "3:112",
+        "4:93",
+        "5:60",
+        "7:71",
+        "7:150",
+        "7:152",
+        "7:154",
+        "8:16",
+        "16:106",
+        "20:81",
+        "20:86",
+        "21:87",
+        "24:9",
+        "42:16",
+        "42:37",
+        "48:6",
+        "58:14",
+        "60:13"
+      ],
+      "contextualises": [
+        "1:7",
+        "2:61",
+        "2:90",
+        "3:112",
+        "4:93",
+        "5:60",
+        "7:71",
+        "7:150",
+        "7:152",
+        "7:154",
+        "8:16",
+        "16:106",
+        "20:81",
+        "20:86",
+        "21:87",
+        "24:9",
+        "42:16",
+        "42:37",
+        "48:6",
+        "58:14",
+        "60:13"
+      ]
+    },
+    {
+      "expression": "ضالين / ضالون (formes ciblées)",
+      "occurrences": 13,
+      "references": [
+        "1:7",
+        "2:198",
+        "3:90",
+        "6:77",
+        "15:56",
+        "23:106",
+        "26:20",
+        "26:86",
+        "37:69",
+        "56:51",
+        "56:92",
+        "68:26",
+        "83:32"
+      ],
+      "contextualises": [
+        "1:7",
+        "2:198",
+        "3:90",
+        "6:77",
+        "15:56",
+        "23:106",
+        "26:20",
+        "26:86",
+        "37:69",
+        "56:51",
+        "56:92",
+        "68:26",
+        "83:32"
+      ]
+    }
+  ],
+  "convergences_centrales": [
+    "3:112-115",
+    "7:152-153",
+    "20:81-82",
+    "27:19",
+    "46:15",
+    "5:60",
+    "2:198",
+    "15:56",
+    "83:29-36",
+    "60:8-9",
+    "19:41"
+  ],
+  "limites": [
+    "Pas de généralisation confessionnelle ou ethnique à partir des passages collectifs ; 3:113 et 60:8-9 explicitent des distinctions.",
+    "La qualification الشهداء dépend du contexte ; les versets 2:154 et 3:169-171 sont des rapprochements thématiques.",
+    "Ne pas confondre les expressions de colère humaine, divine et de serment conditionnel, ni la parole rapportée et la qualification du narrateur.",
+    "Recensement lexical ciblé, non exhaustif au niveau sémantique."
+  ]
+}
