@@ -1,0 +1,481 @@
+{
+  "concepts": [
+    {
+      "id": "hamd-guidance",
+      "fr": "Louange pour la guidance et le Livre",
+      "ar": "الحَمْدُ عَلَى الهِدَايَةِ والوَحْي",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:43",
+          "type": "application",
+          "apport": "Les gens du Paradis attribuent leur guidance à Allah et reconnaissent la vérité des messagers.",
+          "apport_ar": "ينسب أهل الجنة هدايتهم إلى الله ويقرون بصدق الرسل."
+        },
+        {
+          "ref": "18:1-2",
+          "type": "precision",
+          "apport": "La louange inaugure le passage sur le Livre droit et sa double fonction d'avertissement et d'annonce.",
+          "apport_ar": "يفتتح الحمد ذكر الكتاب القيم والإنذار والبشارة."
+        },
+        {
+          "ref": "27:59-64",
+          "type": "precision",
+          "apport": "Louange et paix sur les serviteurs choisis introduisent des questions sur la création, la guidance, le secours et la subsistance, réfutant les associés.",
+          "apport_ar": "يمهد الحمد والسلام على المصطفين لأسئلة الخلق والهداية والإجابة والرزق ونفي الشريك."
+        },
+        {
+          "ref": "27:93",
+          "type": "precision",
+          "apport": "Louange, reconnaissance future des signes et attention divine aux actions concluent la sourate.",
+          "apport_ar": "يختم النص بالحمد والتعرف على الآيات وعدم غفلة الله عن الأعمال."
+        },
+        {
+          "ref": "110:1-3",
+          "type": "application",
+          "apport": "Quand viennent secours et victoire, glorifier Allah avec louange et demander pardon.",
+          "apport_ar": "عند النصر والفتح يؤمر بالتسبيح بحمد الله والاستغفار."
+        }
+      ],
+      "liens": [
+        "revelation",
+        "guidance-source",
+        "chemin",
+        "rahim-guidance",
+        "pardon"
+      ]
+    },
+    {
+      "id": "hamd-unicite",
+      "fr": "Louange et unicité",
+      "ar": "الحَمْدُ والتَّوْحِيد",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "17:110-111",
+          "type": "precision",
+          "apport": "La louange est liée à l'absence d'enfant, d'associé dans le règne et de protecteur contre l'humiliation.",
+          "apport_ar": "يرتبط الحمد بنفي الولد والشريك في الملك والولي من الذل."
+        },
+        {
+          "ref": "28:70-73",
+          "type": "synthese",
+          "apport": "Unicité, louange dans les deux demeures, jugement et retour ; alternance du jour et de la nuit comme miséricorde.",
+          "apport_ar": "يجمع التوحيد والحمد في الأولى والآخرة والحكم والرجوع، وتعاقب الليل والنهار رحمة."
+        },
+        {
+          "ref": "29:63",
+          "type": "miroir",
+          "apport": "La reconnaissance d'Allah comme Celui qui fait descendre l'eau et revivifie la terre mène à la louange.",
+          "apport_ar": "الإقرار بإنزال الماء وإحياء الأرض يتبعه الحمد."
+        },
+        {
+          "ref": "31:25-26",
+          "type": "miroir",
+          "apport": "La reconnaissance du Créateur est suivie de la louange et de l'affirmation de Sa possession et de Sa suffisance.",
+          "apport_ar": "يتبع الإقرار بالخالق الحمد والملك والغنى."
+        },
+        {
+          "ref": "16:75-76",
+          "type": "application",
+          "apport": "Deux paraboles opposent l'impuissance à la capacité de dépenser et à la justice ; la première est suivie de la louange.",
+          "apport_ar": "يقابل المثلان العجز بالإنفاق والأمر بالعدل، ويتبع الأول الحمد."
+        },
+        {
+          "ref": "39:29",
+          "type": "application",
+          "apport": "La parabole des maîtres en désaccord et du maître unique est suivie de la louange.",
+          "apport_ar": "يتبع مثل الشركاء المتشاكسين والرجل السالم لرجل الحمد."
+        },
+        {
+          "ref": "30:17-19",
+          "type": "precision",
+          "apport": "Glorification et louange dans les cieux et la terre accompagnent les moments du jour et les signes du vivant.",
+          "apport_ar": "يرتبط التسبيح والحمد بالأوقات والآيات في الإحياء والإماتة."
+        },
+        {
+          "ref": "64:1",
+          "type": "synthese",
+          "apport": "Glorification universelle, souveraineté, louange et puissance réunies.",
+          "apport_ar": "يجمع تسبيح ما في الكون والملك والحمد والقدرة."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "allah-incomparabilite",
+        "souverainete",
+        "creation",
+        "adoration"
+      ]
+    },
+    {
+      "id": "hamd-justice",
+      "fr": "Louange, justice et promesse",
+      "ar": "الحَمْدُ وَالعَدْلُ وَالوَعْد",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:42-45",
+          "type": "miroir",
+          "apport": "L'abondance après l'oubli du rappel ne garantit pas l'approbation ; la formule de louange suit la fin des injustes.",
+          "apport_ar": "فتح أبواب النعم بعد نسيان الذكر ليس دليلاً على الرضا؛ ويلي قطع دابر الظالمين الحمد."
+        },
+        {
+          "ref": "10:9-10",
+          "type": "application",
+          "apport": "Au Paradis, la louange conclut l'invocation, après la guidance accordée aux croyants qui œuvrent bien.",
+          "apport_ar": "يختم الحمد دعاء المؤمنين في الجنة بعد هدايتهم."
+        },
+        {
+          "ref": "35:34-35",
+          "type": "precision",
+          "apport": "Les gens du Paradis louent Allah d'avoir écarté leur chagrin et de les avoir établis dans une demeure durable.",
+          "apport_ar": "يحمد أهل الجنة الله على إذهاب الحزن والإحلال في دار المقامة."
+        },
+        {
+          "ref": "39:74-75",
+          "type": "synthese",
+          "apport": "La louange suit l'accomplissement de la promesse et le jugement rendu en toute vérité.",
+          "apport_ar": "يأتي الحمد بعد صدق الوعد والقضاء بالحق."
+        },
+        {
+          "ref": "37:180-182",
+          "type": "synthese",
+          "apport": "La sourate se conclut par la glorification, la paix sur les messagers et la louange.",
+          "apport_ar": "ختام السورة بالتسبيح والسلام على المرسلين والحمد."
+        }
+      ],
+      "liens": [
+        "jugement",
+        "justice",
+        "retribution",
+        "rahman-promesse",
+        "rahim-paix"
+      ]
+    },
+    {
+      "id": "hamd-recits",
+      "fr": "Les prophètes et la louange",
+      "ar": "حَمْدُ الأَنْبِيَاءِ",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "14:35-41",
+          "type": "application",
+          "apport": "Abraham prie pour la sécurité, la subsistance et la prière, puis loue Allah pour Ismaël et Isaac reçus dans sa vieillesse.",
+          "apport_ar": "يدعو إبراهيم بالأمن والرزق والصلاة ويحمد الله على إسماعيل وإسحاق على الكبر."
+        },
+        {
+          "ref": "23:23-29",
+          "type": "application",
+          "apport": "Noé reçoit l'instruction de louer Allah pour le salut, puis de demander un débarquement béni.",
+          "apport_ar": "يؤمر نوح بحمد الله على النجاة ثم الدعاء بمنزل مبارك."
+        },
+        {
+          "ref": "27:15-19",
+          "type": "application",
+          "apport": "David et Salomon louent Allah pour le savoir ; Salomon demande l'aide pour remercier, agir bien et rejoindre les vertueux.",
+          "apport_ar": "يحمد داود وسليمان الله على العلم ويدعو سليمان بالشكر والعمل الصالح واللحاق بالصالحين."
+        },
+        {
+          "ref": "27:40",
+          "type": "precision",
+          "apport": "Salomon reconnaît le bienfait comme une épreuve : gratitude ou ingratitude, dont l'effet revient à la personne.",
+          "apport_ar": "يرى سليمان الفضل ابتلاء بالشكر أو الكفر، وعاقبة الشكر للشاكر."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "noe",
+        "salomon",
+        "gratitude",
+        "bienfaits"
+      ]
+    },
+    {
+      "id": "rabb-ibrahim",
+      "fr": "Abraham : les actes du Seigneur",
+      "ar": "إِبْرَاهِيمُ وَرَبُّ العَالَمِينَ",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "26:69-82",
+          "type": "precision",
+          "apport": "Abraham oppose l'incapacité des idoles à créer, guider, nourrir, guérir, donner la mort et la vie ; il espère le pardon de son Seigneur.",
+          "apport_ar": "يقابل إبراهيم عجز الأصنام بأفعال ربه: الخلق والهداية والإطعام والسقي والشفاء والإماتة والإحياء ورجاء المغفرة."
+        },
+        {
+          "ref": "26:83-89",
+          "type": "application",
+          "apport": "Sa demande vise sagesse, compagnie des vertueux, bonne mention et pardon ; le cœur sain est décisif au Jour du retour.",
+          "apport_ar": "يسأل الحكم واللحاق بالصالحين ولسان صدق والمغفرة ويذكر القلب السليم."
+        },
+        {
+          "ref": "26:90-104",
+          "type": "miroir",
+          "apport": "Le regret des égarés exprime le tort d'avoir donné au Seigneur des mondes des égaux.",
+          "apport_ar": "يقر أهل الضلال بخطئهم إذ سووا معبوداتهم برب العالمين."
+        },
+        {
+          "ref": "37:83-87",
+          "type": "miroir",
+          "apport": "Abraham questionne ses proches sur leur conception du Seigneur des mondes au milieu des idoles.",
+          "apport_ar": "يسأل إبراهيم قومه عن ظنهم برب العالمين في سياق عبادة الأصنام."
+        },
+        {
+          "ref": "2:131",
+          "type": "application",
+          "apport": "À l'ordre de se soumettre, Abraham répond qu'il se soumet au Seigneur des mondes.",
+          "apport_ar": "يجيب إبراهيم أمر الإسلام بقوله أسلمت لرب العالمين."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "unicite",
+        "creation",
+        "guidance-source",
+        "bienfaits",
+        "pardon",
+        "rabb-soumission"
+      ]
+    },
+    {
+      "id": "rabb-moussa",
+      "fr": "Moïse et Pharaon : qui est le Seigneur ?",
+      "ar": "مُوسَى وَفِرْعَوْنُ وَرَبُّ العَالَمِينَ",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "28:30",
+          "type": "racine",
+          "apport": "Allah se présente à Moïse comme Seigneur des mondes.",
+          "apport_ar": "يعرف الله نفسه لموسى بأنه رب العالمين."
+        },
+        {
+          "ref": "27:7-9",
+          "type": "miroir",
+          "apport": "L'appel au feu est accompagné de la glorification du Seigneur des mondes et des noms du Puissant, du Sage.",
+          "apport_ar": "يقترن النداء عند النار بتنزيه رب العالمين وذكر العزيز الحكيم."
+        },
+        {
+          "ref": "26:16-28",
+          "type": "precision",
+          "apport": "À la question de Pharaon répondent les cieux, la terre, les ancêtres, l'orient et l'occident.",
+          "apport_ar": "يجيب موسى سؤال فرعون بربوبية السماوات والأرض والآباء والمشرق والمغرب."
+        },
+        {
+          "ref": "7:104-105",
+          "type": "reprise",
+          "apport": "Moïse se présente comme messager du Seigneur des mondes et porteur d'une preuve.",
+          "apport_ar": "يعرف موسى نفسه رسولاً من رب العالمين جاء ببينة."
+        },
+        {
+          "ref": "43:46",
+          "type": "reprise",
+          "apport": "La mission de Moïse auprès de Pharaon et de ses notables reprend la même déclaration.",
+          "apport_ar": "يتكرر إعلان رسالة موسى من رب العالمين إلى فرعون وملئه."
+        },
+        {
+          "ref": "7:120-126",
+          "type": "application",
+          "apport": "Les magiciens reconnaissent le Seigneur des mondes, celui de Moïse et Aaron, et demandent la patience face aux menaces.",
+          "apport_ar": "يؤمن السحرة برب العالمين رب موسى وهارون ويسألون الصبر عند التهديد."
+        },
+        {
+          "ref": "26:46-51",
+          "type": "miroir",
+          "apport": "La foi des magiciens est reprise, avec leur espérance du pardon et du retour au Seigneur.",
+          "apport_ar": "يتكرر إيمان السحرة ورجاؤهم المغفرة والرجوع إلى ربهم."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "haroun",
+        "unicite",
+        "confiance",
+        "constance",
+        "rabb-messagers"
+      ]
+    },
+    {
+      "id": "rabb-messagers",
+      "fr": "Les messagers et leur récompense",
+      "ar": "الرُّسُلُ وَالأَجْرُ مِنْ رَبِّ العَالَمِينَ",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:59-64",
+          "type": "application",
+          "apport": "Noé répond à l'accusation d'égarement en se disant messager du Seigneur des mondes, chargé de transmettre et conseiller.",
+          "apport_ar": "يرد نوح تهمة الضلال بأنه رسول من رب العالمين مبلغ ناصح."
+        },
+        {
+          "ref": "7:65-68",
+          "type": "miroir",
+          "apport": "Hûd répond à l'accusation de sottise en se disant messager du même Seigneur, conseiller digne de confiance.",
+          "apport_ar": "يرد هود تهمة السفاهة بأنه رسول من رب العالمين ناصح أمين."
+        },
+        {
+          "ref": "26:105-110",
+          "type": "reprise",
+          "apport": "Noé ne demande pas de salaire à son peuple : sa rétribution relève du Seigneur des mondes.",
+          "apport_ar": "لا يسأل نوح قومه أجراً؛ أجره على رب العالمين."
+        },
+        {
+          "ref": "26:123-127",
+          "type": "reprise",
+          "apport": "Hûd reprend cette formule dans son appel.",
+          "apport_ar": "يكرر هود الصيغة ذاتها في دعوته."
+        },
+        {
+          "ref": "26:141-145",
+          "type": "reprise",
+          "apport": "Sâlih reprend la même formule.",
+          "apport_ar": "يكرر صالح الصيغة ذاتها."
+        },
+        {
+          "ref": "26:160-164",
+          "type": "reprise",
+          "apport": "Lût reprend la même formule.",
+          "apport_ar": "يكرر لوط الصيغة ذاتها."
+        },
+        {
+          "ref": "26:176-180",
+          "type": "reprise",
+          "apport": "Shuʿayb reprend la même formule avant ses prescriptions sur les mesures.",
+          "apport_ar": "يكرر شعيب الصيغة قبل أمره بالوفاء بالكيل."
+        }
+      ],
+      "liens": [
+        "noe",
+        "shuayb",
+        "rahim-refrain",
+        "sincerite",
+        "retribution"
+      ]
+    },
+    {
+      "id": "rabb-revelation",
+      "fr": "La révélation du Seigneur des mondes",
+      "ar": "تَنْزِيلٌ مِنْ رَبِّ العَالَمِينَ",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "10:37-38",
+          "type": "precision",
+          "apport": "Le Coran confirme ce qui le précède, explicite le Livre, et est attribué au Seigneur des mondes ; le texte répond à l'accusation d'invention.",
+          "apport_ar": "القرآن تصديق وتفصيل من رب العالمين ورد على دعوى الافتراء."
+        },
+        {
+          "ref": "26:192-195",
+          "type": "precision",
+          "apport": "La révélation du Seigneur des mondes descend par l'Esprit fidèle sur le cœur du Messager, en arabe clair, pour avertir.",
+          "apport_ar": "ينزل الوحي من رب العالمين بواسطة الروح الأمين على قلب الرسول للإنذار بلسان عربي مبين."
+        },
+        {
+          "ref": "32:1-3",
+          "type": "miroir",
+          "apport": "Le Livre sans doute vient du Seigneur des mondes et avertit un peuple afin qu'il se guide.",
+          "apport_ar": "الكتاب لا ريب فيه من رب العالمين لإنذار القوم لعلهم يهتدون."
+        },
+        {
+          "ref": "56:75-82",
+          "type": "precision",
+          "apport": "Le passage qualifie le Coran de noble, dans un Livre protégé, et interroge sur le rejet de ce discours.",
+          "apport_ar": "يصف المقطع القرآن بالكريم في كتاب مكنون ويسأل عن التكذيب بهذا الحديث."
+        },
+        {
+          "ref": "69:40-47",
+          "type": "precision",
+          "apport": "Le Livre est dit parole d'un noble messager, non d'un poète ni d'un devin, révélation du Seigneur des mondes ; le passage réfute l'invention de paroles.",
+          "apport_ar": "يذكر قول رسول كريم لا شاعر ولا كاهن وتنزيل من رب العالمين ونفي التقوّل."
+        }
+      ],
+      "liens": [
+        "revelation",
+        "guidance-source",
+        "nom-lecture",
+        "rahim-guidance"
+      ]
+    },
+    {
+      "id": "rabb-soumission",
+      "fr": "Se soumettre au Seigneur des mondes",
+      "ar": "الإِسْلَامُ لِرَبِّ العَالَمِينَ",
+      "racine": "1:2",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:131",
+          "type": "application",
+          "apport": "Abraham répond à l'ordre de se soumettre.",
+          "apport_ar": "يستجيب إبراهيم لأمر الإسلام."
+        },
+        {
+          "ref": "6:71-73",
+          "type": "precision",
+          "apport": "La vraie guidance est celle d'Allah ; soumission, prière, crainte et rassemblement sont associés.",
+          "apport_ar": "هدى الله هو الهدى، ويقترن الإسلام بالصلاة والتقوى والحشر."
+        },
+        {
+          "ref": "6:162-164",
+          "type": "synthese",
+          "apport": "Prière, rites, vie, mort et responsabilité appartiennent à une relation sans associé au Seigneur de toute chose.",
+          "apport_ar": "يجتمع إخلاص الصلاة والنسك والمحيا والممات مع المسؤولية لله رب كل شيء."
+        },
+        {
+          "ref": "27:44",
+          "type": "application",
+          "apport": "La reine reconnaît son tort et se soumet avec Salomon à Allah, Seigneur des mondes.",
+          "apport_ar": "تعترف الملكة بظلم نفسها وتسلم مع سليمان لله رب العالمين."
+        },
+        {
+          "ref": "40:66",
+          "type": "miroir",
+          "apport": "L'interdiction d'adorer d'autres qu'Allah est suivie de l'ordre de se soumettre au Seigneur des mondes.",
+          "apport_ar": "يتبع النهي عن عبادة غير الله الأمر بالإسلام لرب العالمين."
+        },
+        {
+          "ref": "5:27-29",
+          "type": "application",
+          "apport": "Le fils d'Adam qui refuse de répondre au meurtre invoque sa crainte d'Allah, Seigneur des mondes.",
+          "apport_ar": "يمتنع ابن آدم عن مقابلة القتل بمثله معللاً بخوفه من الله رب العالمين."
+        },
+        {
+          "ref": "59:16-17",
+          "type": "miroir",
+          "apport": "Dans la parabole, Satan prétend craindre le Seigneur des mondes après avoir incité à la mécréance ; le dénouement condamne cette conduite.",
+          "apport_ar": "في المثل يدعي الشيطان خوف رب العالمين بعد الإغراء بالكفر وتبين العاقبة سوء الفعل."
+        },
+        {
+          "ref": "81:27-29",
+          "type": "precision",
+          "apport": "Le rappel pour les mondes et le désir de suivre le droit chemin sont encadrés par la volonté du Seigneur des mondes.",
+          "apport_ar": "يؤطر مشيئة رب العالمين الذكر للعالمين وإرادة الاستقامة."
+        },
+        {
+          "ref": "83:1-6",
+          "type": "application",
+          "apport": "Le rassemblement devant le Seigneur des mondes est invoqué contre la fraude commerciale.",
+          "apport_ar": "يستحضر القيام لرب العالمين في التحذير من التطفيف."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "sincerite",
+        "chemin",
+        "responsabilite",
+        "justice",
+        "salomon"
+      ]
+    }
+  ]
+}

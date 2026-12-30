@@ -216,6 +216,88 @@
       ],
       "apport": "Réforme, confiance, pardon et amour.",
       "apport_ar": "الإصلاح والتوكل والاستغفار والود."
+    },
+    {
+      "ref": "26:77-82",
+      "ids": [
+        "rabb-alamin",
+        "rabb-ibrahim",
+        "creation",
+        "guidance-source",
+        "bienfaits",
+        "pardon"
+      ],
+      "apport": "La Seigneurie éclairée par les actes que reconnaît Abraham.",
+      "apport_ar": "ربوبية العالمين في الأفعال التي يقر بها إبراهيم."
+    },
+    {
+      "ref": "27:15-19",
+      "ids": [
+        "hamd",
+        "hamd-recits",
+        "gratitude",
+        "bienfaits",
+        "salomon"
+      ],
+      "apport": "Savoir, louange, gratitude et action bonne.",
+      "apport_ar": "العلم والحمد والشكر والعمل الصالح."
+    },
+    {
+      "ref": "6:162-164",
+      "ids": [
+        "rabb-alamin",
+        "rabb-soumission",
+        "adoration",
+        "sincerite",
+        "responsabilite"
+      ],
+      "apport": "Soumission, adoration exclusive et responsabilité.",
+      "apport_ar": "الإسلام وإخلاص العبادة والمسؤولية."
+    },
+    {
+      "ref": "39:74-75",
+      "ids": [
+        "hamd",
+        "hamd-justice",
+        "jugement",
+        "justice",
+        "retribution"
+      ],
+      "apport": "Promesse accomplie, jugement équitable et louange.",
+      "apport_ar": "صدق الوعد والقضاء بالحق والحمد."
+    },
+    {
+      "ref": "26:192-195",
+      "ids": [
+        "rabb-alamin",
+        "rabb-revelation",
+        "revelation",
+        "guidance-source"
+      ],
+      "apport": "Le Seigneur des mondes et la transmission de la révélation.",
+      "apport_ar": "رب العالمين وتنزيل الوحي."
+    },
+    {
+      "ref": "26:109",
+      "ids": [
+        "rabb-messagers",
+        "noe",
+        "sincerite",
+        "retribution"
+      ],
+      "apport": "Le messager ne demande pas de salaire à son peuple.",
+      "apport_ar": "لا يسأل الرسول قومه أجراً."
+    },
+    {
+      "ref": "64:1",
+      "ids": [
+        "hamd",
+        "rabb-alamin",
+        "souverainete",
+        "puissance"
+      ],
+      "apport": "Glorification, règne, louange et puissance.",
+      "apport_ar": "التسبيح والملك والحمد والقدرة."
     }
   ]
 }
