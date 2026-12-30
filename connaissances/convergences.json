@@ -546,6 +546,110 @@
       ],
       "apport": "Reconnaissance du don du Seigneur et demande d'aide humaine sont réunies.",
       "apport_ar": "يجتمع الاعتراف بتمكين الله وطلب العون من الناس."
+    },
+    {
+      "ref": "2:2",
+      "ids": [
+        "guidance",
+        "revelation"
+      ],
+      "apport": "La demande de guidance de 1:6 est éclairée par le Livre présenté comme guide.",
+      "apport_ar": "يُفهم طلب الهداية في الفاتحة بوصف الكتاب هدى."
+    },
+    {
+      "ref": "37:114-118",
+      "ids": [
+        "guidance-moussa",
+        "guidance",
+        "moussa",
+        "haroun",
+        "rahma-secours"
+      ],
+      "apport": "Faveur, délivrance, secours, Livre et guidance vers le droit chemin se suivent pour Moïse et Aaron.",
+      "apport_ar": "تتوالى المنة والنجاة والنصر والكتاب والهداية لموسى وهارون."
+    },
+    {
+      "ref": "3:51",
+      "ids": [
+        "chemin-jesus",
+        "chemin",
+        "adoration"
+      ],
+      "apport": "Reconnaître un même Seigneur et L'adorer : Jésus nomme cela un droit chemin.",
+      "apport_ar": "الإقرار برب واحد وعبادته هو الصراط المستقيم في قول عيسى."
+    },
+    {
+      "ref": "6:151-153",
+      "ids": [
+        "chemin-commandements",
+        "chemin",
+        "justice",
+        "chemin-sentiers"
+      ],
+      "apport": "Unicité, bonté envers les parents, justice et protection des faibles forment la suite conclue par « Mon chemin ».",
+      "apport_ar": "يجتمع التوحيد والإحسان والعدل وحفظ الضعيف في وصايا تختم بالصراط."
+    },
+    {
+      "ref": "6:161-164",
+      "ids": [
+        "chemin",
+        "guidance-ibrahim",
+        "sincerite",
+        "responsabilite"
+      ],
+      "apport": "Le chemin d'Abraham, la vie vouée à Allah et la responsabilité personnelle se suivent.",
+      "apport_ar": "تتوالى ملة إبراهيم وإخلاص الحياة لله والمسؤولية الفردية."
+    },
+    {
+      "ref": "4:174-175",
+      "ids": [
+        "guidance-dispositions",
+        "misericorde",
+        "chemin",
+        "revelation"
+      ],
+      "apport": "Lumière révélée, foi, miséricorde et chemin droit sont réunis.",
+      "apport_ar": "يجتمع النور المنزل والإيمان والرحمة والصراط."
+    },
+    {
+      "ref": "4:66-69",
+      "ids": [
+        "guidance-dispositions",
+        "chemin",
+        "favorises"
+      ],
+      "apport": "La guidance vers un droit chemin est immédiatement suivie de la compagnie de ceux qu'Allah a comblés : le passage relie les thèmes de 1:6 et 1:7.",
+      "apport_ar": "يعقب الهدايةَ إلى الصراط ذكرُ رفقة الذين أنعم الله عليهم، فيرتبط موضوعا 1:6 و1:7."
+    },
+    {
+      "ref": "3:8",
+      "ids": [
+        "constance",
+        "guidance-demande",
+        "rahma-invocation"
+      ],
+      "apport": "Demander la constance et demander la miséricorde ne font qu'une prière.",
+      "apport_ar": "يجتمع سؤال الثبات وسؤال الرحمة في دعاء واحد."
+    },
+    {
+      "ref": "42:13",
+      "ids": [
+        "guidance",
+        "repentir",
+        "rabb-messagers"
+      ],
+      "apport": "Le message commun aux messagers est relié à la guidance de celui qui revient à Allah.",
+      "apport_ar": "ترتبط وصية الرسل المشتركة بهداية من ينيب."
+    },
+    {
+      "ref": "17:15",
+      "ids": [
+        "guidance-refus",
+        "responsabilite",
+        "justice"
+      ],
+      "apport": "Guidance, responsabilité individuelle et justice sont réunies.",
+      "apport_ar": "تجتمع الهداية والمسؤولية الفردية والعدل."
     }
   ]
 }

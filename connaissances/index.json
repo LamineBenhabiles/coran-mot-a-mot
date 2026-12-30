@@ -51,10 +51,8 @@
       "titre": "Guidance",
       "fichier": "connaissances/racines/1-6.json",
       "ids": [
-        "guidance-source",
-        "revelation",
-        "chemin",
-        "constance"
+        "guidance",
+        "chemin"
       ]
     },
     {
@@ -172,7 +170,19 @@
     "secours-yaqub": "connaissances/concepts/adoration-secours.json",
     "secours-entraide": "connaissances/concepts/adoration-secours.json",
     "secours-victoire": "connaissances/concepts/adoration-secours.json",
-    "secours": "connaissances/racines/1-5.json"
+    "secours": "connaissances/racines/1-5.json",
+    "guidance-creation": "connaissances/concepts/guidance-chemin.json",
+    "guidance-demande": "connaissances/concepts/guidance-chemin.json",
+    "guidance-dispositions": "connaissances/concepts/guidance-chemin.json",
+    "guidance-refus": "connaissances/concepts/guidance-chemin.json",
+    "guidance-ibrahim": "connaissances/concepts/guidance-chemin.json",
+    "guidance-moussa": "connaissances/concepts/guidance-chemin.json",
+    "chemin-jesus": "connaissances/concepts/guidance-chemin.json",
+    "chemin-commandements": "connaissances/concepts/guidance-chemin.json",
+    "chemin-lumiere": "connaissances/concepts/guidance-chemin.json",
+    "chemin-messagers": "connaissances/concepts/guidance-chemin.json",
+    "chemin-sentiers": "connaissances/concepts/guidance-chemin.json",
+    "guidance": "connaissances/racines/1-6.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",

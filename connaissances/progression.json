@@ -1,21 +1,20 @@
 {
-  "iteration": 9,
+  "iteration": 10,
   "date": "2026-12-30",
-  "source_commit": "adb9c41fd0edf28ae91cf6f7900ba91d337e03b4",
-  "etat": "adoration-secours-en-revue",
+  "source_commit": "4904223044b106dc2f26bb15835476f3601bc561",
+  "etat": "guidance-chemin-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 71,
-  "convergences": 50,
-  "portee": "Premier approfondissement de 1:1 à 1:5 ; deux branches pour les expressions de 1:5, avec leurs récits, applications et convergences.",
+  "concepts_transversaux": 82,
+  "convergences": 60,
+  "portee": "Premier approfondissement de 1:1 à 1:6 ; deux branches pour les expressions de 1:6 (demande de guidance, droit chemin), avec leurs récits, applications et convergences.",
   "prochaine_tache": {
-    "id": "I10",
-    "racine": "1:6",
-    "concept": "guidance",
-    "action": "Approfondir اهدنا الصراط المستقيم : source de guidance, révélation, chemin droit, moyens, constance et récits, sans dupliquer les concepts existants."
+    "id": "I11",
+    "racine": "1:7",
+    "concept": "chemins-humains",
+    "action": "Approfondir صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين : personnes comblées et leurs qualités, causes citées de la colère et de l'égarement, retour possible, récits ; décrire des conduites et non désigner des communautés, sans dupliquer les concepts existants."
   },
   "file_attente": [
-    "1:6",
     "1:7"
   ],
   "a_verifier": [
@@ -24,32 +23,34 @@
     "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 581,
-    "unique": 437,
-    "surahs": 84,
+    "references": 634,
+    "unique": 524,
+    "surahs": 86,
     "errors": [],
     "source_changed_surahs": [
       25
     ],
-    "concepts": 103,
+    "concepts": 115,
     "liens_introuvables": 0,
     "lexique": {
-      "refrain_occurrences": 9,
-      "refrain_contextualises": 9,
-      "assistance_versets": 6,
-      "assistance_contextualises": 6
+      "sirat_versets": 45,
+      "sirat_contextualises": 40,
+      "sirat_mustaqim_defini": 2,
+      "ihdina_versets": 2
     },
-    "limitations": "Références et liens contrôlés ; recherche lexicale ciblée non exhaustive sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
+    "limitations": "Références et liens contrôlés ; recherche lexicale ciblée non exhaustive sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre.",
+    "navigateur_i10": "Chromium : 320, 390 et 430 px sans débordement ni erreur JavaScript ; hors ligne vérifié après ouverture de l'accueil (arbre, deux concepts, lien vers le lecteur). Appareils réels non testés.",
+    "test_echoue_preexistant": "tests/fil-or-global.cjs échouait déjà avant I10 (document.addEventListener absent de la simulation)."
   },
   "derniere_etape": {
-    "id": "I09",
-    "resultat": "9 concepts ajoutés et quatre enrichis ; 7 convergences nouvelles ; 9 occurrences du refrain prophétique et 6 versets ciblés de l'assistance contextualisés.",
-    "audit": "connaissances/recherches/adoration-secours-i09.json"
+    "id": "I10",
+    "resultat": "12 concepts ajoutés et quatre enrichis ; 10 convergences nouvelles ; 40 des 45 versets contenant صراط contextualisés.",
+    "audit": "connaissances/recherches/guidance-chemin-i10.json"
   },
   "interface": {
     "etat": "publiee-verifiee-I03",
     "sha": "337187cb8b857b634545692e3b4ad203afc363dc",
     "suivi": "Vue globale et concept Allah vérifiés en ligne ; tests mobile et hors ligne réels à compléter."
   },
-  "branches_visibles_racines": 18
+  "branches_visibles_racines": 16
 }

@@ -1,103 +1,350 @@
 {
   "racine": "1:6",
   "titre": "Guidance",
-  "etat": "pilote",
+  "etat": "en-revue",
   "concepts": [
+    {
+      "id": "guidance",
+      "fr": "Guide-nous",
+      "ar": "اهْدِنَا",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "1:6",
+          "type": "racine",
+          "apport": "Après l'adoration et la demande de secours, la première demande formulée est la guidance ; elle est dite au pluriel : « guide-nous ».",
+          "apport_ar": "بعد العبادة والاستعانة يأتي طلب الهداية، وهو بصيغة الجمع."
+        },
+        {
+          "ref": "2:2",
+          "type": "charniere",
+          "apport": "Peu après la demande d'Al-Fâtiha, Al-Baqara s'ouvre en présentant le Livre comme un guide pour les pieux.",
+          "apport_ar": "في مطلع البقرة يوصف الكتاب بأنه هدى للمتقين، بعد طلب الهداية في الفاتحة."
+        },
+        {
+          "ref": "37:118",
+          "type": "precision",
+          "apport": "Moïse et Aaron ont été guidés vers « le droit chemin » : la même expression définie qu'en 1:6, ici comme un don accordé.",
+          "apport_ar": "هُدي موسى وهارون الصراط المستقيم، بالعبارة المعرّفة نفسها، وهي هنا نعمة أُعطيت."
+        },
+        {
+          "ref": "10:35",
+          "type": "miroir",
+          "apport": "Celui qui guide vers la vérité est opposé à celui qui ne se dirige que s'il est lui-même dirigé.",
+          "apport_ar": "يقابل بين من يهدي إلى الحق ومن لا يهتدي إلا أن يُهدى."
+        },
+        {
+          "ref": "7:43",
+          "type": "synthese",
+          "apport": "Les gens du Paradis louent Allah et reconnaissent qu'ils n'auraient pas été guidés sans Lui ; ils rappellent la venue des messagers.",
+          "apport_ar": "يحمد أهل الجنة الله ويقرون أنهم ما كانوا ليهتدوا لولا هدايته، ويذكرون مجيء الرسل."
+        },
+        {
+          "ref": "42:13",
+          "type": "synthese",
+          "apport": "Une même religion est prescrite à Noé, Abraham, Moïse, Jésus et au Messager ; Allah guide vers Lui celui qui revient à Lui.",
+          "apport_ar": "يجمع ما وُصي به نوح وإبراهيم وموسى وعيسى وما أوحي إلى الرسول، ويهدي الله إليه من ينيب."
+        }
+      ],
+      "liens": [
+        "secours",
+        "chemin",
+        "hamd-guidance",
+        "rahim-guidance"
+      ],
+      "branches": [
+        "guidance-source",
+        "guidance-creation",
+        "revelation",
+        "guidance-demande",
+        "guidance-dispositions",
+        "constance",
+        "guidance-refus",
+        "guidance-ibrahim",
+        "guidance-moussa"
+      ],
+      "question": "Que demande-t-on en disant « guide-nous » ?",
+      "question_ar": "ماذا نطلب حين نقول: اهدنا؟",
+      "synthese": {
+        "fr": "La guidance vient d'Allah et passe par la révélation. Elle se demande, se reçoit avec foi et retour à Allah, peut s'accroître, et se perd de vue quand on s'en détourne. Ceux qui sont déjà guidés continuent donc à la demander (3:8).",
+        "ar": "الهداية من الله، والوحي طريقها. تُطلب وتُتلقى بالإيمان والإنابة، وتزداد، ويُحرمها من أعرض عنها. ولذلك يظل المهتدي يسألها، كما في 3:8."
+      }
+    },
     {
       "id": "guidance-source",
       "fr": "Source de la guidance",
       "ar": "الهِدَايَة",
-      "etat": "pilote",
+      "racine": "1:6",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "28:56",
           "type": "precision",
-          "apport": "Allah guide qui Il veut."
+          "apport": "Le Messager ne guide pas qui il aime : c'est Allah qui guide qui Il veut, et Il connaît le mieux les bien-guidés.",
+          "apport_ar": "لا يهدي الرسول من أحب، ولكن الله يهدي من يشاء وهو أعلم بالمهتدين."
         },
         {
           "ref": "24:46",
           "type": "precision",
-          "apport": "Versets explicites et guidance vers un droit chemin."
+          "apport": "La descente de versets explicites précède l'énoncé : Allah guide qui Il veut vers un droit chemin.",
+          "apport_ar": "يسبق ذكرُ الآيات المبينات بيانَ أن الله يهدي من يشاء إلى صراط مستقيم."
+        },
+        {
+          "ref": "42:52",
+          "type": "charniere",
+          "apport": "Le même mot s'applique à deux rôles : Allah guide par la lumière révélée, et le Messager guide vers un chemin droit. Lu avec 28:56, cela distingue accorder la guidance et la montrer.",
+          "apport_ar": "تُنسب الهداية إلى الله بنور الوحي وإلى الرسول إلى صراط مستقيم؛ وبضمها إلى 28:56 يتميز منح الهداية عن الدلالة عليها."
+        },
+        {
+          "ref": "2:272",
+          "type": "reprise",
+          "apport": "Dans un passage sur l'aumône, le Messager n'a pas la charge de guider les gens ; la dépense, elle, profite à celui qui donne.",
+          "apport_ar": "في سياق الإنفاق: ليس على الرسول هداهم، وما ينفقه الناس فلأنفسهم."
+        },
+        {
+          "ref": "10:25",
+          "type": "precision",
+          "apport": "Allah appelle à la Demeure de la paix et guide qui Il veut vers un droit chemin : l'appel et la guidance sont nommés ensemble.",
+          "apport_ar": "يجمع النص بين الدعوة إلى دار السلام وهداية من يشاء إلى صراط مستقيم."
+        },
+        {
+          "ref": "2:142",
+          "type": "application",
+          "apport": "Lors du changement de Qibla, la réponse rappelle que l'Orient et l'Occident sont à Allah, qui guide vers un droit chemin.",
+          "apport_ar": "عند تحويل القبلة يذكّر الجواب بأن المشرق والمغرب لله وأنه يهدي إلى صراط مستقيم."
+        },
+        {
+          "ref": "25:31",
+          "type": "precision",
+          "apport": "Face aux ennemis de chaque prophète, le Seigneur suffit comme guide et comme secoureur : les deux demandes de 1:5 et 1:6 se rejoignent.",
+          "apport_ar": "أمام أعداء الأنبياء يكفي الرب هادياً ونصيراً، فيلتقي طلب العون وطلب الهداية."
         }
       ],
       "liens": [
-        "revelation"
+        "revelation",
+        "guidance",
+        "guidance-refus",
+        "allah-science",
+        "secours"
       ]
     },
     {
       "id": "revelation",
       "fr": "Révélation comme guide",
       "ar": "الوَحْي",
-      "etat": "pilote",
+      "racine": "1:6",
+      "etat": "en-revue",
       "preuves": [
+        {
+          "ref": "2:185",
+          "type": "precision",
+          "apport": "Le Coran, descendu au mois de Ramadân, est un guide pour les gens, avec des preuves claires de la guidance et du discernement.",
+          "apport_ar": "القرآن المنزل في رمضان هدى للناس وبينات من الهدى والفرقان."
+        },
         {
           "ref": "5:16",
           "type": "precision",
-          "apport": "Guidance par le Livre, des ténèbres à la lumière."
+          "apport": "Par le Livre, Allah guide ceux qui cherchent Son agrément aux chemins du salut et les fait sortir des ténèbres à la lumière.",
+          "apport_ar": "يهدي الله بالكتاب من اتبع رضوانه سبل السلام ويخرجهم من الظلمات إلى النور."
         },
         {
           "ref": "42:52-53",
           "type": "precision",
-          "apport": "Le Coran est une lumière ; le chemin est celui d’Allah."
+          "apport": "Le Coran est une lumière ; le chemin est celui d'Allah, à qui tout appartient.",
+          "apport_ar": "القرآن نور، والصراط صراط الله الذي له ما في السماوات والأرض."
         },
         {
           "ref": "41:2-4",
           "type": "charniere",
-          "apport": "Révélation d’Ar-Rahmân Ar-Rahîm, détaillant, annonçant et avertissant."
+          "apport": "La révélation vient d'Ar-Rahmân Ar-Rahîm ; elle détaille, annonce et avertit.",
+          "apport_ar": "الوحي تنزيل من الرحمن الرحيم، مفصل، بشير ونذير."
+        },
+        {
+          "ref": "17:9",
+          "type": "precision",
+          "apport": "Le Coran guide vers ce qu'il y a de plus droit et annonce une grande récompense aux croyants qui font le bien.",
+          "apport_ar": "يهدي القرآن للتي هي أقوم ويبشر المؤمنين العاملين الصالحات."
+        },
+        {
+          "ref": "39:23",
+          "type": "precision",
+          "apport": "Le Livre dont les parties se ressemblent et se répètent fait frissonner puis apaise au rappel d'Allah : telle est la guidance d'Allah.",
+          "apport_ar": "كتاب متشابه مثانٍ تقشعر منه الجلود ثم تلين إلى ذكر الله، ذلك هدى الله."
+        },
+        {
+          "ref": "46:30",
+          "type": "application",
+          "apport": "Des djinns ayant écouté la récitation disent à leur peuple que ce Livre guide vers la vérité et vers un chemin droit.",
+          "apport_ar": "يخبر نفر من الجن قومهم أن الكتاب يهدي إلى الحق وإلى طريق مستقيم."
+        },
+        {
+          "ref": "72:1-2",
+          "type": "application",
+          "apport": "Le récit parallèle ajoute leur réponse : ils y ont cru et n'associeront personne à leur Seigneur.",
+          "apport_ar": "يضيف الموضع الآخر استجابتهم: آمنوا به ولن يشركوا بربهم أحداً."
+        },
+        {
+          "ref": "41:44",
+          "type": "miroir",
+          "apport": "Le même Livre est guidance et guérison pour ceux qui croient ; ceux qui refusent de croire n'en perçoivent pas le sens.",
+          "apport_ar": "الكتاب نفسه هدى وشفاء للمؤمنين، وعمى على الذين لا يؤمنون."
         }
       ],
       "liens": [
         "ar-rahman",
-        "ar-rahim"
+        "ar-rahim",
+        "rahma-livre",
+        "hamd-guidance",
+        "chemin-lumiere",
+        "guidance-source"
       ]
     },
     {
       "id": "chemin",
-      "fr": "Droit chemin",
-      "ar": "الصِّرَاط",
-      "etat": "pilote",
+      "fr": "Le droit chemin",
+      "ar": "الصِّرَاطَ الْمُسْتَقِيمَ",
+      "racine": "1:6",
+      "etat": "en-revue",
       "preuves": [
+        {
+          "ref": "1:6",
+          "type": "racine",
+          "apport": "L'objet de la demande est nommé au singulier et défini : le droit chemin.",
+          "apport_ar": "المطلوب مفرد معرّف: الصراط المستقيم."
+        },
+        {
+          "ref": "1:7",
+          "type": "charniere",
+          "apport": "Le verset suivant explique le chemin par ceux qui le suivent, puis par les voies à éviter.",
+          "apport_ar": "تبين الآية التالية الصراط بسالكيه ثم بما يخالفه."
+        },
         {
           "ref": "36:61",
           "type": "precision",
-          "apport": "Adorer Allah est un droit chemin."
+          "apport": "Adorer Allah est nommé un droit chemin.",
+          "apport_ar": "عبادة الله صراط مستقيم."
         },
         {
           "ref": "6:153",
           "type": "miroir",
-          "apport": "Suivre le chemin droit et non les sentiers qui en écartent."
+          "apport": "Un chemin à suivre est opposé aux sentiers qui en écartent.",
+          "apport_ar": "يقابل صراطاً واحداً يُتبع بسبل تفرق عنه."
+        },
+        {
+          "ref": "6:161",
+          "type": "precision",
+          "apport": "Le chemin est décrit comme une religion droite, celle d'Abraham, sans association.",
+          "apport_ar": "الصراط دين قيم، ملة إبراهيم حنيفاً."
+        },
+        {
+          "ref": "42:53",
+          "type": "precision",
+          "apport": "C'est le chemin d'Allah, vers qui tout s'achemine : le chemin a une destination.",
+          "apport_ar": "هو صراط الله الذي تصير إليه الأمور."
+        },
+        {
+          "ref": "11:56",
+          "type": "charniere",
+          "apport": "Hûd, confiant face aux menaces, affirme que son Seigneur est sur un droit chemin.",
+          "apport_ar": "يعلن هود توكله ويقول إن ربه على صراط مستقيم."
+        },
+        {
+          "ref": "16:76",
+          "type": "application",
+          "apport": "La parabole associe le droit chemin à celui qui ordonne la justice.",
+          "apport_ar": "يقرن المثل بين الأمر بالعدل والاستقامة على الصراط."
+        },
+        {
+          "ref": "67:22",
+          "type": "miroir",
+          "apport": "Marcher face contre terre est opposé à marcher redressé sur un chemin droit.",
+          "apport_ar": "يقابل من يمشي مكباً على وجهه بمن يمشي سوياً على صراط مستقيم."
         }
       ],
       "liens": [
         "adoration",
-        "egarement"
-      ]
+        "egarement",
+        "favorises",
+        "guidance",
+        "justice"
+      ],
+      "branches": [
+        "chemin-jesus",
+        "chemin-commandements",
+        "chemin-lumiere",
+        "chemin-messagers",
+        "chemin-sentiers"
+      ],
+      "question": "Qu'est-ce que le droit chemin selon le Coran ?",
+      "question_ar": "ما الصراط المستقيم في القرآن؟",
+      "synthese": {
+        "fr": "Les versets le définissent surtout par l'adoration d'Allah seul (36:61, 3:51), la religion d'Abraham (6:161), l'attachement à la révélation (43:43) et des conduites précises (6:151-153). Al-Fâtiha le précise ensuite par ceux qui l'ont suivi (1:7).",
+        "ar": "تبينه الآيات بعبادة الله وحده (36:61، 3:51)، وملة إبراهيم (6:161)، والاستمساك بالوحي (43:43)، وأعمال محددة (6:151-153)، ثم تبينه الفاتحة بسالكيه (1:7)."
+      }
     },
     {
       "id": "constance",
       "fr": "Progression et constance",
       "ar": "الثَّبَات",
-      "etat": "pilote",
+      "racine": "1:6",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "47:17",
           "type": "precision",
-          "apport": "Guidance accrue de ceux qui se guident."
+          "apport": "Ceux qui se laissent guider reçoivent davantage de guidance et de piété.",
+          "apport_ar": "يزيد الله المهتدين هدى ويؤتيهم تقواهم."
+        },
+        {
+          "ref": "19:76",
+          "type": "reprise",
+          "apport": "L'accroissement est repris et relié aux bonnes œuvres durables.",
+          "apport_ar": "يتكرر ذكر الزيادة ويقترن بالباقيات الصالحات."
         },
         {
           "ref": "3:8",
           "type": "application",
-          "apport": "Demander de ne pas dévier après la guidance."
+          "apport": "Des gens déjà guidés demandent que leurs cœurs ne dévient pas, et demandent la miséricorde.",
+          "apport_ar": "يسأل المهتدون ألا تزيغ قلوبهم بعد الهدى ويسألون الرحمة."
+        },
+        {
+          "ref": "20:82",
+          "type": "charniere",
+          "apport": "Le pardon est relié au repentir, à la foi et à la bonne œuvre, puis au fait de suivre la guidance.",
+          "apport_ar": "يقترن الغفران بالتوبة والإيمان والعمل الصالح ثم الاهتداء."
         },
         {
           "ref": "20:123",
           "type": "charniere",
-          "apport": "Suivre la guidance divine et ne pas s’égarer."
+          "apport": "Dès la descente d'Adam, celui qui suit la guidance d'Allah ne s'égare pas et n'est pas malheureux.",
+          "apport_ar": "منذ هبوط آدم: من اتبع هدى الله فلا يضل ولا يشقى."
+        },
+        {
+          "ref": "11:112",
+          "type": "precision",
+          "apport": "L'ordre d'être droit vise le Messager et ceux qui sont revenus à Allah avec lui, et interdit l'excès.",
+          "apport_ar": "الأمر بالاستقامة للرسول ومن تاب معه مع النهي عن الطغيان."
+        },
+        {
+          "ref": "41:30",
+          "type": "application",
+          "apport": "Dire « Notre Seigneur est Allah » puis rester droit : les anges rassurent et annoncent le Paradis.",
+          "apport_ar": "قالوا ربنا الله ثم استقاموا، فتبشرهم الملائكة بالجنة."
+        },
+        {
+          "ref": "46:13",
+          "type": "reprise",
+          "apport": "La même parole et la même droiture sont suivies de la promesse : ni crainte ni tristesse.",
+          "apport_ar": "القول نفسه والاستقامة، ومعهما نفي الخوف والحزن."
         }
       ],
       "liens": [
         "guidance-source",
-        "adam"
+        "adam",
+        "repentir",
+        "guidance-demande",
+        "rahim-transformation"
       ]
     }
   ]
