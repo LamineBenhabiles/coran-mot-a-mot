@@ -44,6 +44,60 @@
         "adoration"
       ],
       "apport": "Relie l’obéissance à Allah et à Son messager à la compagnie des personnes comblées."
+    },
+    {
+      "ref": "2:255",
+      "ids": [
+        "unicite",
+        "allah-vivant",
+        "allah-science",
+        "souverainete"
+      ],
+      "apport": "Al-Ḥayy Al-Qayyûm, souveraineté, science et garde des cieux et de la terre.",
+      "apport_ar": "الحي القيوم والملك والعلم وحفظ السماوات والأرض."
+    },
+    {
+      "ref": "3:18",
+      "ids": [
+        "unicite",
+        "justice",
+        "allah"
+      ],
+      "apport": "Le témoignage de l’unicité est relié au maintien de la justice, à la puissance et à la sagesse ; les détenteurs de savoir sont mentionnés comme témoins.",
+      "apport_ar": "شهادة التوحيد والقيام بالقسط والعزة والحكمة، وذكر أولي العلم في الشهادة."
+    },
+    {
+      "ref": "20:14-15",
+      "ids": [
+        "moussa",
+        "unicite",
+        "adoration",
+        "retribution"
+      ],
+      "apport": "Allah se présente à Moïse, ordonne l’adoration et la prière, puis annonce l’Heure et la rétribution.",
+      "apport_ar": "يعرف الله موسى بتوحيده ويأمره بالعبادة والصلاة، ثم يذكر الساعة والجزاء."
+    },
+    {
+      "ref": "21:87-88",
+      "ids": [
+        "younous",
+        "unicite",
+        "invocation",
+        "repentir"
+      ],
+      "apport": "L’appel de Jonas associe unicité, glorification et reconnaissance de son injustice ; le passage relate la réponse divine.",
+      "apport_ar": "يجمع دعاء يونس التوحيد والتسبيح والإقرار بالظلم، ويذكر استجابة الله."
+    },
+    {
+      "ref": "6:102-103",
+      "ids": [
+        "allah-incomparabilite",
+        "unicite",
+        "creation",
+        "adoration"
+      ],
+      "apport": "Le Créateur de tout est adoré seul ; le verset suivant énonce que les regards ne L’atteignent pas.",
+      "apport_ar": "خالق كل شيء يُعبد وحده، وتليه آية لا تدركه الأبصار."
     }
   ]
 }
