@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "source_commit": "6386a9d4b0d581c34eb1a093e782c753af19b96e",
+  "corpus": {
+    "sourates": 114,
+    "versets": 6236,
+    "comparaison_snapshot": "112 fichiers identiques au snapshot local ; 25 et 95 inspectés dans leurs versions actuelles, aucun candidat nominal supplémentaire"
+  },
+  "methode": "Filtre des mots étiquetés racine سمو et dont la glose française comporte le mot nom ou noms ; contrôle complémentaire par formes arabes اسم/بسم puis lecture du contexte. La racine inclut aussi ciel, et la glose ne garantit pas l’exhaustivité sémantique.",
+  "candidats": {
+    "occurrences": 40,
+    "versets": 37,
+    "directs": [
+      "1:1",
+      "2:114",
+      "5:4",
+      "6:118",
+      "6:119",
+      "6:121",
+      "6:138",
+      "7:180",
+      "11:41",
+      "17:110",
+      "20:8",
+      "22:28",
+      "22:34",
+      "22:36",
+      "22:40",
+      "24:36",
+      "27:30",
+      "55:78",
+      "56:74",
+      "56:96",
+      "59:24",
+      "69:52",
+      "73:8",
+      "76:25",
+      "87:1",
+      "87:15",
+      "96:1"
+    ],
+    "miroirs": [
+      "7:71",
+      "12:40",
+      "53:23",
+      "53:27"
+    ],
+    "autres_sens": [
+      "2:31",
+      "2:33",
+      "3:45",
+      "19:7",
+      "49:11",
+      "61:6"
+    ]
+  },
+  "limites": "Les emplois de ذكر الله ou de termes différents sans اسم peuvent prolonger le thème mais ne sont pas comptés comme occurrences lexicales ici. Les noms humains et les noms enseignés à Adam ne sont pas assimilés aux noms divins. Les répétitions 56:74, 56:96 et 69:52 restent identifiées comme reprises. Les prescriptions alimentaires et sacrificielles sont citées en contexte, sans déduire une règle juridique générale.",
+  "resultat": "6 sous-branches et un récit transversal, preuves bilingues I02, liens vers le registre existant."
+}

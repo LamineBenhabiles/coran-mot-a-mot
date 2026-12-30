@@ -1,18 +1,18 @@
 {
-  "iteration": 1,
+  "iteration": 2,
   "date": "2026-12-29",
-  "source_commit": "a241e82a7d4fe64f7c3e5edc61d8b07d73b252d6",
-  "etat": "socle-pilote",
+  "source_commit": "6386a9d4b0d581c34eb1a093e782c753af19b96e",
+  "etat": "nom-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 3,
+  "concepts_transversaux": 10,
   "convergences": 5,
   "portee": "Références et lectures pilotes ; ni inventaire exhaustif ni validation exégétique. La couverture des 114 sourates reste à mesurer.",
   "prochaine_tache": {
-    "id": "I02",
+    "id": "I03",
     "racine": "1:1",
-    "concept": "nom",
-    "action": "Étudier dans le corpus toutes les occurrences pertinentes du nom d’Allah/du Seigneur, vérifier contexte et contribution, intégrer les relations de l’arbre Basmala existant sans le dupliquer. Mettre en place une représentation arborescente visuelle dans l’Atlas, tester avant publication."
+    "concept": "allah",
+    "action": "Approfondir Allah et l’unicité à partir des preuves du registre (112:1-4, 17:110, 59:22-24), rechercher les passages pertinents, étudier le contexte et enrichir les branches et convergences. Reprendre la traduction progressive des notes du socle I01. Vérifier et fusionner l’interface I02 si les tests réels réussissent."
   },
   "file_attente": [
     "allah",
@@ -31,14 +31,30 @@
     "Interface de graphe et compatibilité hors ligne : non modifiées dans I01."
   ],
   "controles_techniques": {
-    "references": 88,
-    "unique": 78,
-    "surahs": 41,
+    "references": 117,
+    "unique": 101,
+    "surahs": 46,
     "errors": [],
     "source_changed_surahs": [],
-    "concepts": 31,
+    "concepts": 38,
     "liens_introuvables": 0,
-    "corpus": "112/114 fichiers de sourates identiques au snapshot local de vérification ; les deux fichiers modifiés ne sont pas cités par I01.",
-    "limitations": "Aucun changement d’interface ; aucun test UI déclaré."
+    "lexique": {
+      "occurrences": 40,
+      "versets": 37,
+      "directs": 27,
+      "miroirs": 4,
+      "autres_sens": 6
+    },
+    "limitations": "Analyse lexicale non exhaustive sémantiquement ; contenu en revue éditoriale. Interface préparée, simulation DOM réussie, vérification visuelle et intégration hors ligne non effectuées : Chromium local indisponible."
+  },
+  "derniere_etape": {
+    "id": "I02",
+    "resultat": "Recherche lexicale du Nom et examen ciblé des passages. Six sous-branches du Nom et un récit transversal Salomon ; renvois à quatre passages déjà présents dans l’arbre Basmala. Les branches I01 restent pilotes. Le nom est en revue éditoriale, pas un inventaire sémantique exhaustif.",
+    "audit": "connaissances/recherches/nom-i02.json"
+  },
+  "interface": {
+    "etat": "preparee-non-publiee",
+    "branche": "connaissances/i02-interface",
+    "suivi": "Contrôler la vue arborescente en navigateur réel, les tailles mobiles et le hors-ligne avant fusion."
   }
 }
