@@ -1,0 +1,105 @@
+{
+  "racine": "1:7",
+  "titre": "Chemins humains",
+  "etat": "pilote",
+  "concepts": [
+    {
+      "id": "favorises",
+      "fr": "Personnes comblées de faveurs",
+      "ar": "أَنْعَمْتَ عَلَيْهِم",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "4:69",
+          "type": "precision",
+          "apport": "Prophètes, véridiques, martyrs et vertueux."
+        },
+        {
+          "ref": "19:58",
+          "type": "application",
+          "apport": "Exemples prophétiques guidés et choisis, prosternés en pleurant."
+        }
+      ],
+      "liens": [
+        "qualites",
+        "adam",
+        "noe"
+      ]
+    },
+    {
+      "id": "qualites",
+      "fr": "Qualités des modèles",
+      "ar": "الصِّدْق والبِرّ",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "2:177",
+          "type": "precision",
+          "apport": "La bonté pieuse associe foi, générosité, prière, engagements et patience."
+        },
+        {
+          "ref": "49:15",
+          "type": "precision",
+          "apport": "Foi sans doute et engagement : les véridiques."
+        },
+        {
+          "ref": "9:119",
+          "type": "application",
+          "apport": "Être avec les véridiques."
+        }
+      ],
+      "liens": [
+        "favorises",
+        "adoration"
+      ]
+    },
+    {
+      "id": "colere",
+      "fr": "Causes de la colère citées",
+      "ar": "الغَضَب",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "2:61",
+          "type": "precision",
+          "apport": "Le passage mentionne rejet des signes, meurtre injuste, désobéissance et transgression."
+        },
+        {
+          "ref": "2:90",
+          "type": "precision",
+          "apport": "Le passage relie la colère au rejet de la révélation par ressentiment."
+        }
+      ],
+      "liens": [
+        "egarement"
+      ]
+    },
+    {
+      "id": "egarement",
+      "fr": "Causes de l’égarement citées",
+      "ar": "الضَّلَال",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "7:175-176",
+          "type": "application",
+          "apport": "Un homme se détourne des signes et suit sa passion."
+        },
+        {
+          "ref": "61:5",
+          "type": "precision",
+          "apport": "Un récit de déviation et de cœurs déviés."
+        },
+        {
+          "ref": "45:23",
+          "type": "miroir",
+          "apport": "Prendre sa passion pour divinité."
+        }
+      ],
+      "liens": [
+        "chemin",
+        "constance"
+      ]
+    }
+  ]
+}

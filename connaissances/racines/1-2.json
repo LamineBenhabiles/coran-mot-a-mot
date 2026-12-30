@@ -1,0 +1,98 @@
+{
+  "racine": "1:2",
+  "titre": "Louange et Seigneurie",
+  "etat": "pilote",
+  "concepts": [
+    {
+      "id": "creation",
+      "fr": "Création",
+      "ar": "الخَلْق",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "6:1",
+          "type": "precision",
+          "apport": "Louange au Créateur des cieux et de la terre."
+        },
+        {
+          "ref": "39:62",
+          "type": "precision",
+          "apport": "Allah crée toute chose et en est Garant."
+        }
+      ],
+      "liens": [
+        "unicite"
+      ]
+    },
+    {
+      "id": "bienfaits",
+      "fr": "Bienfaits",
+      "ar": "النِّعَم",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "16:53",
+          "type": "precision",
+          "apport": "Les bienfaits proviennent d’Allah."
+        },
+        {
+          "ref": "16:18",
+          "type": "precision",
+          "apport": "Ils sont innombrables."
+        }
+      ],
+      "liens": [
+        "gratitude",
+        "compassion"
+      ]
+    },
+    {
+      "id": "gratitude",
+      "fr": "Gratitude",
+      "ar": "الشُّكْر",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "14:7",
+          "type": "precision",
+          "apport": "Reconnaissance et accroissement des bienfaits."
+        },
+        {
+          "ref": "14:34",
+          "type": "miroir",
+          "apport": "Innombrables bienfaits face à l’ingratitude humaine."
+        },
+        {
+          "ref": "27:40",
+          "type": "application",
+          "apport": "Salomon reconnaît une grâce et une épreuve de gratitude."
+        }
+      ],
+      "liens": [
+        "bienfaits"
+      ]
+    },
+    {
+      "id": "souverainete",
+      "fr": "Souveraineté",
+      "ar": "المُلْك",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "2:255",
+          "type": "precision",
+          "apport": "À Allah appartient ce qui est dans les cieux et sur terre."
+        },
+        {
+          "ref": "40:65",
+          "type": "synthese",
+          "apport": "Unicité, invocation sincère et louange."
+        }
+      ],
+      "liens": [
+        "jugement",
+        "allah"
+      ]
+    }
+  ]
+}

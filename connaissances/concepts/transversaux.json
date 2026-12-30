@@ -1,0 +1,71 @@
+{
+  "concepts": [
+    {
+      "id": "unicite",
+      "fr": "Unicité",
+      "ar": "التَّوْحِيد",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "112:1-4",
+          "type": "precision",
+          "apport": "Allah est unique et rien ne Lui est égal."
+        },
+        {
+          "ref": "2:163",
+          "type": "synthese",
+          "apport": "Divinité unique, Ar-Rahmân Ar-Rahîm."
+        }
+      ],
+      "liens": [
+        "allah",
+        "adoration"
+      ]
+    },
+    {
+      "id": "adam",
+      "fr": "Adam",
+      "ar": "آدَم",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "7:19-27",
+          "type": "application",
+          "apport": "Tentation, faute, reconnaissance et avertissement."
+        },
+        {
+          "ref": "20:115-123",
+          "type": "precision",
+          "apport": "Oubli, faute, repentir et promesse de guidance."
+        },
+        {
+          "ref": "2:30-39",
+          "type": "precision",
+          "apport": "Responsabilité terrestre, connaissance, repentir et guidance."
+        }
+      ],
+      "liens": [
+        "repentir",
+        "constance"
+      ]
+    },
+    {
+      "id": "noe",
+      "fr": "Noé",
+      "ar": "نُوح",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "11:41-44",
+          "type": "application",
+          "apport": "Nom d’Allah, confiance, salut par miséricorde et devenir de l’arche."
+        }
+      ],
+      "liens": [
+        "nom",
+        "confiance",
+        "compassion"
+      ]
+    }
+  ]
+}

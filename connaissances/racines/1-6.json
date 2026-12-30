@@ -1,0 +1,104 @@
+{
+  "racine": "1:6",
+  "titre": "Guidance",
+  "etat": "pilote",
+  "concepts": [
+    {
+      "id": "guidance-source",
+      "fr": "Source de la guidance",
+      "ar": "الهِدَايَة",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "28:56",
+          "type": "precision",
+          "apport": "Allah guide qui Il veut."
+        },
+        {
+          "ref": "24:46",
+          "type": "precision",
+          "apport": "Versets explicites et guidance vers un droit chemin."
+        }
+      ],
+      "liens": [
+        "revelation"
+      ]
+    },
+    {
+      "id": "revelation",
+      "fr": "Révélation comme guide",
+      "ar": "الوَحْي",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "5:16",
+          "type": "precision",
+          "apport": "Guidance par le Livre, des ténèbres à la lumière."
+        },
+        {
+          "ref": "42:52-53",
+          "type": "precision",
+          "apport": "Le Coran est une lumière ; le chemin est celui d’Allah."
+        },
+        {
+          "ref": "41:2-4",
+          "type": "charniere",
+          "apport": "Révélation d’Ar-Rahmân Ar-Rahîm, détaillant, annonçant et avertissant."
+        }
+      ],
+      "liens": [
+        "ar-rahman",
+        "ar-rahim"
+      ]
+    },
+    {
+      "id": "chemin",
+      "fr": "Droit chemin",
+      "ar": "الصِّرَاط",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "36:61",
+          "type": "precision",
+          "apport": "Adorer Allah est un droit chemin."
+        },
+        {
+          "ref": "6:153",
+          "type": "miroir",
+          "apport": "Suivre le chemin droit et non les sentiers qui en écartent."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "egarement"
+      ]
+    },
+    {
+      "id": "constance",
+      "fr": "Progression et constance",
+      "ar": "الثَّبَات",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "47:17",
+          "type": "precision",
+          "apport": "Guidance accrue de ceux qui se guident."
+        },
+        {
+          "ref": "3:8",
+          "type": "application",
+          "apport": "Demander de ne pas dévier après la guidance."
+        },
+        {
+          "ref": "20:123",
+          "type": "charniere",
+          "apport": "Suivre la guidance divine et ne pas s’égarer."
+        }
+      ],
+      "liens": [
+        "guidance-source",
+        "adam"
+      ]
+    }
+  ]
+}
