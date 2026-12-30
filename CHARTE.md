@@ -670,3 +670,10 @@ Décision ergonomique (V25, remplace la navigation par onglets de la V24) : « L
 - Données dans assets/paralleles.js, indexées par `sourate:verset`, choisies à la main et jamais générées automatiquement. Chaque lien est écrit une seule fois et vaut dans les deux sens ; ajouter un lien ne demande aucune autre modification.
 - Le badge ouvre le tiroir commun (#sheet) : titre, explication d’une à deux lignes, puis les versets liés. L’autre verset s’ouvre avec `CarteCadre.plein` ; le retour ramène au verset de départ sans déplacer la position de lecture.
 - Avec un autre repère sur le même verset, les deux badges sont empilés et la carte réserve leur hauteur (`deux-reperes`). C’est la seule exception à la règle « une seule étiquette visible ».
+
+
+## Atlas — progression des thèmes (proposition V71)
+
+- Depuis le sommaire de l’Atlas existant, un lien discret « Progression des thèmes » ouvre une vue en liste sur la même route `atlas.html?progression=1`. Le lien profond `?progression=<id de thème>` affiche un parcours. Ne pas changer le parcours Basmala, ses gestes, ses données, le tiroir Versets liés ni les clés personnelles.
+- `themes/progression.json` est une couche pédagogique exploratoire séparée des échos du lecteur : chaque étape comporte une référence, une fonction (fondement, reprise, enrichissement, approfondissement, application, synthèse ou convergence) et une annotation bilingue. Les références ouvrent uniquement le lecteur existant via `lecture.consulter` au premier verset du passage. Les parcours ne prétendent pas à un ordre de révélation ni à une validation exégétique exhaustive. Les lettres isolées sont de simples correspondances textuelles, sans attribution de sens. Les regroupements des personnages respectent les limites des passages.
+- Les versets carrefours sont des liens entre thèmes explicitement justifiés, distincts des associations de mots-clés ; ne pas forcer de relation ou déduire une chronologie. Précharger la couche dans le service worker. La liste est filtrable, sans progression personnelle ni gestes spécifiques. La fusion et la publication sont distinctes de la préparation d’une branche de test.

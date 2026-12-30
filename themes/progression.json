@@ -1,0 +1,2604 @@
+{
+  "version": 1,
+  "status": "exploratoire",
+  "paths": {
+    "priere": [
+      {
+        "ref": "20:14",
+        "type": "f",
+        "fr": "Le rappel d’Allah",
+        "ar": "ذكر الله"
+      },
+      {
+        "ref": "29:45",
+        "type": "a",
+        "fr": "La prière préserve du blâmable",
+        "ar": "الصلاة تنهى عن المنكر"
+      },
+      {
+        "ref": "2:153",
+        "type": "a",
+        "fr": "Chercher secours par la patience et la prière",
+        "ar": "الاستعانة بالصبر والصلاة"
+      }
+    ],
+    "inclinaison": [
+      {
+        "ref": "96:19",
+        "type": "f",
+        "fr": "Prosternation et proximité",
+        "ar": "السجود والقرب"
+      },
+      {
+        "ref": "22:77",
+        "type": "e",
+        "fr": "Inclinaison, prosternation et bien",
+        "ar": "الركوع والسجود وفعل الخير"
+      },
+      {
+        "ref": "48:29",
+        "type": "a",
+        "fr": "Recherche de la grâce et de l’agrément",
+        "ar": "ابتغاء الفضل والرضوان"
+      }
+    ],
+    "jeune": [
+      {
+        "ref": "2:183",
+        "type": "f",
+        "fr": "Finalité : la piété",
+        "ar": "الغاية: التقوى"
+      },
+      {
+        "ref": "2:184-185",
+        "type": "e",
+        "fr": "Adaptations et mois de Ramadan",
+        "ar": "الرخص وشهر رمضان"
+      },
+      {
+        "ref": "2:187",
+        "type": "a",
+        "fr": "Modalités du jeûne",
+        "ar": "أحكام الصيام"
+      }
+    ],
+    "aumone": [
+      {
+        "ref": "30:39",
+        "type": "f",
+        "fr": "Don recherchant la Face d’Allah",
+        "ar": "العطاء ابتغاء وجه الله"
+      },
+      {
+        "ref": "2:110",
+        "type": "a",
+        "fr": "Prière et zakat",
+        "ar": "الصلاة والزكاة"
+      },
+      {
+        "ref": "9:60",
+        "type": "e",
+        "fr": "Destinataires des aumônes",
+        "ar": "مصارف الصدقات"
+      }
+    ],
+    "depenser": [
+      {
+        "ref": "2:261",
+        "type": "f",
+        "fr": "La récompense du don",
+        "ar": "ثواب الإنفاق"
+      },
+      {
+        "ref": "2:262-264",
+        "type": "p",
+        "fr": "Ne pas nuire ni rechercher l’ostentation",
+        "ar": "ترك المن والأذى والرياء"
+      },
+      {
+        "ref": "2:267",
+        "type": "a",
+        "fr": "Donner des biens de qualité",
+        "ar": "الإنفاق من الطيبات"
+      }
+    ],
+    "pelerinage": [
+      {
+        "ref": "22:27",
+        "type": "f",
+        "fr": "Appel au pèlerinage",
+        "ar": "الأذان بالحج"
+      },
+      {
+        "ref": "2:196",
+        "type": "a",
+        "fr": "Accomplissement et adaptations",
+        "ar": "إتمام الحج والرخص"
+      },
+      {
+        "ref": "2:197",
+        "type": "p",
+        "fr": "La piété comme provision",
+        "ar": "التقوى خير الزاد"
+      }
+    ],
+    "invocation": [
+      {
+        "ref": "40:60",
+        "type": "f",
+        "fr": "L’appel et la réponse",
+        "ar": "الدعاء والاستجابة"
+      },
+      {
+        "ref": "2:186",
+        "type": "p",
+        "fr": "La proximité d’Allah",
+        "ar": "قرب الله"
+      },
+      {
+        "ref": "7:55-56",
+        "type": "a",
+        "fr": "Humilité, crainte et espoir",
+        "ar": "التضرع والخوف والطمع"
+      }
+    ],
+    "douaa": [
+      {
+        "ref": "7:23",
+        "type": "f",
+        "fr": "Demande de pardon",
+        "ar": "طلب المغفرة"
+      },
+      {
+        "ref": "3:8",
+        "type": "e",
+        "fr": "Demande de stabilité du cœur",
+        "ar": "طلب ثبات القلب"
+      },
+      {
+        "ref": "20:114",
+        "type": "e",
+        "fr": "Demande de savoir",
+        "ar": "طلب العلم"
+      },
+      {
+        "ref": "2:286",
+        "type": "s",
+        "fr": "Plusieurs demandes réunies",
+        "ar": "أدعية متعددة"
+      }
+    ],
+    "glorification": [
+      {
+        "ref": "87:1",
+        "type": "f",
+        "fr": "Glorifier le nom du Seigneur",
+        "ar": "تسبيح اسم الرب"
+      },
+      {
+        "ref": "50:39",
+        "type": "a",
+        "fr": "Glorification et endurance",
+        "ar": "التسبيح والصبر"
+      },
+      {
+        "ref": "110:3",
+        "type": "c",
+        "fr": "Louange, glorification et pardon",
+        "ar": "الحمد والتسبيح والاستغفار"
+      }
+    ],
+    "louange": [
+      {
+        "ref": "1:2",
+        "type": "f",
+        "fr": "Louange au Seigneur des mondes",
+        "ar": "الحمد لرب العالمين"
+      },
+      {
+        "ref": "6:1",
+        "type": "e",
+        "fr": "Louange au Créateur",
+        "ar": "الحمد للخالق"
+      },
+      {
+        "ref": "110:3",
+        "type": "a",
+        "fr": "Louange lors du secours",
+        "ar": "الحمد عند النصر"
+      }
+    ],
+    "patience": [
+      {
+        "ref": "2:153",
+        "type": "f",
+        "fr": "Chercher secours par la patience",
+        "ar": "الاستعانة بالصبر"
+      },
+      {
+        "ref": "2:155-157",
+        "type": "a",
+        "fr": "Attitude devant l’épreuve",
+        "ar": "الصبر عند البلاء"
+      },
+      {
+        "ref": "3:200",
+        "type": "e",
+        "fr": "Endurance mutuelle",
+        "ar": "المصابرة"
+      },
+      {
+        "ref": "103:3",
+        "type": "s",
+        "fr": "Foi, œuvres, vérité et patience",
+        "ar": "الإيمان والعمل والحق والصبر"
+      }
+    ],
+    "gratitude": [
+      {
+        "ref": "14:7",
+        "type": "f",
+        "fr": "Promesse liée à la gratitude",
+        "ar": "الوعد بالزيادة مع الشكر"
+      },
+      {
+        "ref": "31:12",
+        "type": "p",
+        "fr": "Le bénéfice revient au reconnaissant",
+        "ar": "نفع الشكر للشاكر"
+      },
+      {
+        "ref": "2:152",
+        "type": "c",
+        "fr": "Rappel et reconnaissance",
+        "ar": "الذكر والشكر"
+      },
+      {
+        "ref": "16:114",
+        "type": "a",
+        "fr": "Reconnaissance des bienfaits",
+        "ar": "شكر النعم"
+      }
+    ],
+    "repentir": [
+      {
+        "ref": "20:121-122",
+        "type": "f",
+        "fr": "Le repentir d’Adam accepté",
+        "ar": "توبة آدم"
+      },
+      {
+        "ref": "2:37",
+        "type": "e",
+        "fr": "Les paroles reçues par Adam",
+        "ar": "الكلمات التي تلقاها آدم"
+      },
+      {
+        "ref": "39:54",
+        "type": "a",
+        "fr": "Revenir au Seigneur",
+        "ar": "الإنابة إلى الله"
+      },
+      {
+        "ref": "4:17-18",
+        "type": "e",
+        "fr": "Le moment du repentir",
+        "ar": "وقت التوبة"
+      }
+    ],
+    "pardon": [
+      {
+        "ref": "7:23",
+        "type": "f",
+        "fr": "Reconnaissance de la faute et demande",
+        "ar": "الاعتراف بالظلم وطلب المغفرة"
+      },
+      {
+        "ref": "39:53-54",
+        "type": "p",
+        "fr": "Espérance et retour vers Allah",
+        "ar": "عدم القنوط والإنابة"
+      },
+      {
+        "ref": "4:110",
+        "type": "a",
+        "fr": "Demander pardon après une faute",
+        "ar": "الاستغفار بعد الذنب"
+      },
+      {
+        "ref": "110:3",
+        "type": "c",
+        "fr": "Pardon associé à la louange",
+        "ar": "الاستغفار مع الحمد"
+      }
+    ],
+    "confiance": [
+      {
+        "ref": "8:2",
+        "type": "f",
+        "fr": "Une qualité des croyants",
+        "ar": "التوكل من صفات المؤمنين"
+      },
+      {
+        "ref": "14:12",
+        "type": "a",
+        "fr": "Confiance dans l’épreuve",
+        "ar": "التوكل مع الصبر"
+      },
+      {
+        "ref": "3:159",
+        "type": "a",
+        "fr": "Consultation, décision et confiance",
+        "ar": "الشورى والعزم والتوكل"
+      },
+      {
+        "ref": "65:3",
+        "type": "p",
+        "fr": "Allah suffit à qui se confie à Lui",
+        "ar": "الله حسب المتوكل عليه"
+      }
+    ],
+    "piete": [
+      {
+        "ref": "2:183",
+        "type": "f",
+        "fr": "La piété comme finalité du jeûne",
+        "ar": "التقوى غاية الصيام"
+      },
+      {
+        "ref": "2:197",
+        "type": "e",
+        "fr": "La meilleure provision",
+        "ar": "التقوى خير الزاد"
+      },
+      {
+        "ref": "2:177",
+        "type": "s",
+        "fr": "Foi, solidarité, rites et engagements",
+        "ar": "الإيمان والإحسان والعبادة والوفاء"
+      },
+      {
+        "ref": "49:13",
+        "type": "p",
+        "fr": "Critère de noblesse",
+        "ar": "التقوى معيار الكرامة"
+      }
+    ],
+    "sincerite": [
+      {
+        "ref": "39:2",
+        "type": "f",
+        "fr": "Le culte exclusif",
+        "ar": "إخلاص الدين لله"
+      },
+      {
+        "ref": "98:5",
+        "type": "c",
+        "fr": "Sincérité, prière et zakat",
+        "ar": "الإخلاص والصلاة والزكاة"
+      },
+      {
+        "ref": "76:8-9",
+        "type": "a",
+        "fr": "Don sans attendre de retour",
+        "ar": "الإطعام دون طلب الجزاء"
+      },
+      {
+        "ref": "2:264",
+        "type": "p",
+        "fr": "Le contraste de l’ostentation",
+        "ar": "مقابلة الإخلاص بالرياء"
+      }
+    ],
+    "justice": [
+      {
+        "ref": "16:90",
+        "type": "f",
+        "fr": "L’équité et la bienfaisance",
+        "ar": "العدل والإحسان"
+      },
+      {
+        "ref": "4:135",
+        "type": "p",
+        "fr": "Impartialité envers soi et les proches",
+        "ar": "العدل ولو على النفس والأقربين"
+      },
+      {
+        "ref": "5:8",
+        "type": "e",
+        "fr": "Impartialité malgré l’hostilité",
+        "ar": "العدل مع الخصومة"
+      },
+      {
+        "ref": "49:9",
+        "type": "a",
+        "fr": "Réconciliation équitable",
+        "ar": "الإصلاح بالعدل"
+      }
+    ],
+    "parents": [
+      {
+        "ref": "17:23-24",
+        "type": "f",
+        "fr": "Bienfaisance, humilité et invocation",
+        "ar": "الإحسان والتواضع والدعاء"
+      },
+      {
+        "ref": "31:14-15",
+        "type": "e",
+        "fr": "Gratitude et limites de l’obéissance",
+        "ar": "الشكر وحدود الطاعة"
+      }
+    ],
+    "orphelins": [
+      {
+        "ref": "93:9",
+        "type": "f",
+        "fr": "Ne pas maltraiter l’orphelin",
+        "ar": "النهي عن قهر اليتيم"
+      },
+      {
+        "ref": "4:2",
+        "type": "e",
+        "fr": "Respect de ses biens",
+        "ar": "حفظ مال اليتيم"
+      },
+      {
+        "ref": "4:6",
+        "type": "a",
+        "fr": "Gestion et restitution des biens",
+        "ar": "رعاية المال وتسليمه"
+      },
+      {
+        "ref": "4:10",
+        "type": "p",
+        "fr": "Conséquence de l’usurpation",
+        "ar": "عاقبة أكل ماله ظلماً"
+      }
+    ],
+    "mariage": [
+      {
+        "ref": "30:21",
+        "type": "f",
+        "fr": "Tranquillité, affection et bonté",
+        "ar": "السكن والمودة والرحمة"
+      },
+      {
+        "ref": "2:187",
+        "type": "p",
+        "fr": "Image du vêtement mutuel",
+        "ar": "اللباس المتبادل"
+      },
+      {
+        "ref": "4:19",
+        "type": "a",
+        "fr": "Vivre ensemble convenablement",
+        "ar": "المعاشرة بالمعروف"
+      }
+    ],
+    "divorce": [
+      {
+        "ref": "2:229",
+        "type": "f",
+        "fr": "Séparation avec bienveillance",
+        "ar": "التسريح بإحسان"
+      },
+      {
+        "ref": "2:231",
+        "type": "p",
+        "fr": "Ne pas retenir pour nuire",
+        "ar": "النهي عن الإمساك ضراراً"
+      },
+      {
+        "ref": "65:1",
+        "type": "a",
+        "fr": "Période d’attente",
+        "ar": "العدة"
+      },
+      {
+        "ref": "65:6",
+        "type": "e",
+        "fr": "Logement, soutien et concertation",
+        "ar": "السكن والنفقة والتشاور"
+      }
+    ],
+    "heritage": [
+      {
+        "ref": "4:7",
+        "type": "f",
+        "fr": "Droits successoraux",
+        "ar": "حق الإرث"
+      },
+      {
+        "ref": "4:11-12",
+        "type": "a",
+        "fr": "Parts et conditions",
+        "ar": "الأنصبة والشروط"
+      },
+      {
+        "ref": "4:13",
+        "type": "p",
+        "fr": "Responsabilité liée aux prescriptions",
+        "ar": "عاقبة طاعة حدود الله"
+      }
+    ],
+    "licite": [
+      {
+        "ref": "2:168",
+        "type": "f",
+        "fr": "Le licite et le bon",
+        "ar": "الحلال الطيب"
+      },
+      {
+        "ref": "5:87",
+        "type": "p",
+        "fr": "Ne pas interdire le licite",
+        "ar": "عدم تحريم الطيبات"
+      },
+      {
+        "ref": "16:114",
+        "type": "a",
+        "fr": "Consommer avec gratitude",
+        "ar": "الأكل مع الشكر"
+      },
+      {
+        "ref": "16:116",
+        "type": "e",
+        "fr": "Ne pas inventer de prescriptions",
+        "ar": "النهي عن الافتراء في التحليل والتحريم"
+      }
+    ],
+    "usure": [
+      {
+        "ref": "30:39",
+        "type": "f",
+        "fr": "Contraste entre usure et don",
+        "ar": "مقارنة الربا والزكاة"
+      },
+      {
+        "ref": "2:275",
+        "type": "e",
+        "fr": "Distinction du commerce et de l’usure",
+        "ar": "التمييز بين البيع والربا"
+      },
+      {
+        "ref": "2:278-279",
+        "type": "a",
+        "fr": "Renoncement et restitution du capital",
+        "ar": "ترك الربا ورأس المال"
+      },
+      {
+        "ref": "2:280",
+        "type": "e",
+        "fr": "Sursis au débiteur en difficulté",
+        "ar": "إنظار المعسر"
+      }
+    ],
+    "mort": [
+      {
+        "ref": "67:2",
+        "type": "f",
+        "fr": "La vie et la mort comme épreuve",
+        "ar": "الموت والحياة ابتلاء"
+      },
+      {
+        "ref": "62:8",
+        "type": "p",
+        "fr": "La mort inéluctable",
+        "ar": "حتمية الموت"
+      },
+      {
+        "ref": "63:10-11",
+        "type": "a",
+        "fr": "Agir avant le terme",
+        "ar": "العمل قبل الأجل"
+      },
+      {
+        "ref": "3:185",
+        "type": "s",
+        "fr": "Mort, rétribution et réussite",
+        "ar": "الموت والجزاء والفوز"
+      }
+    ],
+    "resurrection": [
+      {
+        "ref": "36:78-79",
+        "type": "f",
+        "fr": "La première création comme réponse",
+        "ar": "الخلق الأول دليل البعث"
+      },
+      {
+        "ref": "22:5-7",
+        "type": "e",
+        "fr": "Création humaine et terre revivifiée",
+        "ar": "خلق الإنسان وإحياء الأرض"
+      }
+    ],
+    "jour": [
+      {
+        "ref": "1:4",
+        "type": "f",
+        "fr": "Souveraineté au Jour du jugement",
+        "ar": "ملك يوم الدين"
+      },
+      {
+        "ref": "82:17-19",
+        "type": "e",
+        "fr": "Responsabilité individuelle",
+        "ar": "لا تملك نفس لنفس شيئاً"
+      },
+      {
+        "ref": "99:7-8",
+        "type": "p",
+        "fr": "Chaque acte sera vu",
+        "ar": "رؤية كل عمل"
+      }
+    ],
+    "paradis": [
+      {
+        "ref": "18:107-108",
+        "type": "f",
+        "fr": "La promesse aux croyants qui agissent bien",
+        "ar": "وعد المؤمنين العاملين"
+      },
+      {
+        "ref": "50:31-34",
+        "type": "e",
+        "fr": "Qualités des bénéficiaires",
+        "ar": "صفات أهل الجنة"
+      },
+      {
+        "ref": "98:7-8",
+        "type": "s",
+        "fr": "Récompense et agrément",
+        "ar": "الجزاء والرضوان"
+      }
+    ],
+    "enfer": [
+      {
+        "ref": "4:56",
+        "type": "f",
+        "fr": "Avertissement du châtiment",
+        "ar": "الإنذار بالعذاب"
+      },
+      {
+        "ref": "67:6-10",
+        "type": "p",
+        "fr": "Reconnaissance du rejet des avertisseurs",
+        "ar": "الإقرار بتكذيب النذر"
+      },
+      {
+        "ref": "39:71-72",
+        "type": "r",
+        "fr": "Rappel du jugement et des avertissements",
+        "ar": "تذكير بالحساب والإنذار"
+      }
+    ],
+    "foi": [
+      {
+        "ref": "103:1-3",
+        "type": "f",
+        "fr": "Foi et bonnes œuvres",
+        "ar": "الإيمان والعمل الصالح"
+      },
+      {
+        "ref": "2:2-5",
+        "type": "e",
+        "fr": "Qualités des guidés",
+        "ar": "صفات المهتدين"
+      },
+      {
+        "ref": "49:14-15",
+        "type": "p",
+        "fr": "Foi du cœur et véracité",
+        "ar": "الإيمان في القلب والصدق"
+      },
+      {
+        "ref": "2:177",
+        "type": "s",
+        "fr": "Synthèse de la bonté pieuse",
+        "ar": "جامع البر"
+      }
+    ],
+    "adorer": [
+      {
+        "ref": "51:56",
+        "type": "f",
+        "fr": "Finalité de la création",
+        "ar": "غاية الخلق"
+      },
+      {
+        "ref": "20:14",
+        "type": "a",
+        "fr": "Adoration et prière",
+        "ar": "العبادة والصلاة"
+      },
+      {
+        "ref": "4:36",
+        "type": "e",
+        "fr": "Unicité et bienfaisance sociale",
+        "ar": "التوحيد والإحسان"
+      },
+      {
+        "ref": "98:5",
+        "type": "s",
+        "fr": "Culte exclusif, prière et zakat",
+        "ar": "الإخلاص والصلاة والزكاة"
+      }
+    ],
+    "guidance": [
+      {
+        "ref": "87:2-3",
+        "type": "f",
+        "fr": "Créer et guider",
+        "ar": "الخلق والهداية"
+      },
+      {
+        "ref": "92:12",
+        "type": "p",
+        "fr": "La guidance appartient à Allah",
+        "ar": "الهداية لله"
+      },
+      {
+        "ref": "1:6-7",
+        "type": "a",
+        "fr": "Demande du droit chemin",
+        "ar": "طلب الصراط المستقيم"
+      },
+      {
+        "ref": "2:2-5",
+        "type": "e",
+        "fr": "Le Livre comme guide",
+        "ar": "الكتاب هدى"
+      },
+      {
+        "ref": "20:123-124",
+        "type": "p",
+        "fr": "Suivre ou se détourner du rappel",
+        "ar": "اتباع الهدى والإعراض عن الذكر"
+      }
+    ],
+    "egarement": [
+      {
+        "ref": "1:7",
+        "type": "f",
+        "fr": "Demande d’être préservé de l’égarement",
+        "ar": "طلب النجاة من الضلال"
+      },
+      {
+        "ref": "7:175-176",
+        "type": "e",
+        "fr": "Le rejet des signes et la passion",
+        "ar": "الانسلاخ من الآيات واتباع الهوى"
+      },
+      {
+        "ref": "20:123-124",
+        "type": "p",
+        "fr": "Conséquences du rejet du rappel",
+        "ar": "عاقبة الإعراض عن الذكر"
+      }
+    ],
+    "mecreance": [
+      {
+        "ref": "2:6-7",
+        "type": "f",
+        "fr": "Refus de croire malgré l’avertissement",
+        "ar": "رفض الإيمان مع الإنذار"
+      },
+      {
+        "ref": "14:28-29",
+        "type": "e",
+        "fr": "Ingratitude envers les bienfaits",
+        "ar": "كفران النعم"
+      },
+      {
+        "ref": "67:6",
+        "type": "r",
+        "fr": "Rappel de la conséquence",
+        "ar": "تذكير بالعاقبة"
+      }
+    ],
+    "association": [
+      {
+        "ref": "31:13",
+        "type": "f",
+        "fr": "L’association comme injustice",
+        "ar": "الشرك ظلم عظيم"
+      },
+      {
+        "ref": "39:65",
+        "type": "e",
+        "fr": "Conséquence pour les œuvres",
+        "ar": "حبوط العمل"
+      },
+      {
+        "ref": "4:48",
+        "type": "p",
+        "fr": "Gravité de l’association",
+        "ar": "خطورة الشرك"
+      },
+      {
+        "ref": "4:36",
+        "type": "a",
+        "fr": "Adorer sans associé",
+        "ar": "عبادة الله بلا شرك"
+      }
+    ],
+    "dementi": [
+      {
+        "ref": "77:15",
+        "type": "f",
+        "fr": "Avertissement aux négateurs",
+        "ar": "الويل للمكذبين"
+      },
+      {
+        "ref": "54:9-10",
+        "type": "a",
+        "fr": "Exemple du peuple de Noé",
+        "ar": "تكذيب قوم نوح"
+      },
+      {
+        "ref": "67:8-10",
+        "type": "p",
+        "fr": "Reconnaissance du démenti",
+        "ar": "الإقرار بالتكذيب"
+      }
+    ],
+    "injustice": [
+      {
+        "ref": "31:13",
+        "type": "f",
+        "fr": "L’association comme injustice",
+        "ar": "الشرك ظلم"
+      },
+      {
+        "ref": "10:44",
+        "type": "p",
+        "fr": "L’homme peut se léser lui-même",
+        "ar": "ظلم الإنسان لنفسه"
+      },
+      {
+        "ref": "4:135",
+        "type": "a",
+        "fr": "Justice malgré les intérêts",
+        "ar": "العدل رغم المصالح"
+      },
+      {
+        "ref": "16:90",
+        "type": "s",
+        "fr": "Commandement général d’équité",
+        "ar": "الأمر بالعدل"
+      }
+    ],
+    "hypocrites": [
+      {
+        "ref": "2:8-10",
+        "type": "f",
+        "fr": "Foi proclamée et refus intérieur",
+        "ar": "ادعاء الإيمان ومرض القلوب"
+      },
+      {
+        "ref": "4:142-143",
+        "type": "e",
+        "fr": "Ostentation et indécision",
+        "ar": "الرياء والتذبذب"
+      },
+      {
+        "ref": "63:1-2",
+        "type": "p",
+        "fr": "Serments comme bouclier",
+        "ar": "اتخاذ الأيمان جنة"
+      }
+    ],
+    "signes": [
+      {
+        "ref": "30:20-22",
+        "type": "f",
+        "fr": "Signes dans la création et la diversité",
+        "ar": "آيات الخلق والتنوع"
+      },
+      {
+        "ref": "2:164",
+        "type": "e",
+        "fr": "Signes du monde naturel",
+        "ar": "آيات الكون"
+      },
+      {
+        "ref": "41:53",
+        "type": "p",
+        "fr": "Signes dans les horizons et les âmes",
+        "ar": "الآيات في الآفاق والأنفس"
+      }
+    ],
+    "livre": [
+      {
+        "ref": "96:1-5",
+        "type": "f",
+        "fr": "Lire et apprendre",
+        "ar": "القراءة والتعلم"
+      },
+      {
+        "ref": "73:4",
+        "type": "a",
+        "fr": "Réciter avec mesure",
+        "ar": "ترتيل القرآن"
+      },
+      {
+        "ref": "2:2-4",
+        "type": "e",
+        "fr": "Le Livre comme guide",
+        "ar": "الكتاب هدى"
+      },
+      {
+        "ref": "16:89",
+        "type": "s",
+        "fr": "Exposé, guidance et miséricorde",
+        "ar": "التبيان والهدى والرحمة"
+      }
+    ],
+    "messagers": [
+      {
+        "ref": "21:25",
+        "type": "f",
+        "fr": "Unicité du message",
+        "ar": "وحدة رسالة التوحيد"
+      },
+      {
+        "ref": "16:36",
+        "type": "e",
+        "fr": "Un messager pour chaque communauté",
+        "ar": "رسول في كل أمة"
+      },
+      {
+        "ref": "4:165",
+        "type": "p",
+        "fr": "Annoncer et avertir",
+        "ar": "التبشير والإنذار"
+      },
+      {
+        "ref": "5:99",
+        "type": "s",
+        "fr": "La responsabilité de transmettre",
+        "ar": "مسؤولية البلاغ"
+      }
+    ],
+    "avertissement": [
+      {
+        "ref": "74:1-2",
+        "type": "f",
+        "fr": "Mission d’avertir",
+        "ar": "الأمر بالإنذار"
+      },
+      {
+        "ref": "26:214",
+        "type": "a",
+        "fr": "Avertir les proches",
+        "ar": "إنذار العشيرة"
+      },
+      {
+        "ref": "67:8-10",
+        "type": "p",
+        "fr": "Conséquence du rejet",
+        "ar": "عاقبة التكذيب بالنذير"
+      }
+    ],
+    "bonnenouvelle": [
+      {
+        "ref": "2:25",
+        "type": "f",
+        "fr": "Promesse aux croyants vertueux",
+        "ar": "البشارة للمؤمنين العاملين"
+      },
+      {
+        "ref": "10:62-64",
+        "type": "e",
+        "fr": "Bonne nouvelle ici-bas et au-delà",
+        "ar": "البشرى في الدنيا والآخرة"
+      },
+      {
+        "ref": "16:97",
+        "type": "r",
+        "fr": "Bonne vie et récompense",
+        "ar": "الحياة الطيبة والجزاء"
+      }
+    ],
+    "verite": [
+      {
+        "ref": "10:32",
+        "type": "f",
+        "fr": "Allah, le vrai Seigneur",
+        "ar": "الله الرب الحق"
+      },
+      {
+        "ref": "17:81",
+        "type": "p",
+        "fr": "Vérité face à l’erreur",
+        "ar": "الحق وزهوق الباطل"
+      },
+      {
+        "ref": "39:33",
+        "type": "a",
+        "fr": "Apporter et confirmer la vérité",
+        "ar": "المجيء بالصدق والتصديق به"
+      },
+      {
+        "ref": "103:3",
+        "type": "a",
+        "fr": "S’enjoindre la vérité",
+        "ar": "التواصي بالحق"
+      }
+    ],
+    "paraboles": [
+      {
+        "ref": "14:24-26",
+        "type": "f",
+        "fr": "Paraboles de la bonne et mauvaise parole",
+        "ar": "مثل الكلمة الطيبة والخبيثة"
+      },
+      {
+        "ref": "29:41-43",
+        "type": "e",
+        "fr": "Fragilité des faux protecteurs et réflexion",
+        "ar": "وهن الأولياء وفهم الأمثال"
+      },
+      {
+        "ref": "2:261-264",
+        "type": "a",
+        "fr": "Paraboles du don et de l’ostentation",
+        "ar": "أمثال الإنفاق والرياء"
+      }
+    ],
+    "creation": [
+      {
+        "ref": "96:1-5",
+        "type": "f",
+        "fr": "Le Créateur et l’enseignement",
+        "ar": "الخالق والمعلم"
+      },
+      {
+        "ref": "87:2-3",
+        "type": "e",
+        "fr": "Création, harmonie et guidance",
+        "ar": "الخلق والتسوية والهداية"
+      },
+      {
+        "ref": "23:12-14",
+        "type": "e",
+        "fr": "Étapes de la création humaine",
+        "ar": "أطوار خلق الإنسان"
+      },
+      {
+        "ref": "67:3-4",
+        "type": "a",
+        "fr": "Observer la création",
+        "ar": "النظر في الخلق"
+      }
+    ],
+    "cieux": [
+      {
+        "ref": "21:30",
+        "type": "f",
+        "fr": "Création des cieux et de la terre",
+        "ar": "خلق السماوات والأرض"
+      },
+      {
+        "ref": "67:3-4",
+        "type": "a",
+        "fr": "Observer leur harmonie",
+        "ar": "النظر في اتساق الخلق"
+      },
+      {
+        "ref": "3:190-191",
+        "type": "p",
+        "fr": "Méditer sur leur création",
+        "ar": "التفكر في خلق السماوات والأرض"
+      }
+    ],
+    "nuitjour": [
+      {
+        "ref": "25:47",
+        "type": "f",
+        "fr": "Nuit, repos et activité",
+        "ar": "الليل والراحة والنشور"
+      },
+      {
+        "ref": "28:73",
+        "type": "e",
+        "fr": "Miséricorde et reconnaissance",
+        "ar": "الرحمة والشكر"
+      },
+      {
+        "ref": "3:190",
+        "type": "p",
+        "fr": "L’alternance comme signe",
+        "ar": "اختلاف الليل والنهار آية"
+      }
+    ],
+    "eau": [
+      {
+        "ref": "21:30",
+        "type": "f",
+        "fr": "L’eau et la vie",
+        "ar": "الماء والحياة"
+      },
+      {
+        "ref": "16:10-11",
+        "type": "a",
+        "fr": "Boisson, cultures et fruits",
+        "ar": "الشراب والزرع والثمار"
+      },
+      {
+        "ref": "25:48",
+        "type": "e",
+        "fr": "Eau purificatrice",
+        "ar": "الماء الطهور"
+      },
+      {
+        "ref": "22:5",
+        "type": "c",
+        "fr": "Terre revivifiée et résurrection",
+        "ar": "إحياء الأرض والبعث"
+      }
+    ],
+    "animaux": [
+      {
+        "ref": "24:45",
+        "type": "f",
+        "fr": "Création et diversité",
+        "ar": "الخلق والتنوع"
+      },
+      {
+        "ref": "6:38",
+        "type": "e",
+        "fr": "Communautés animales",
+        "ar": "أمم الحيوانات"
+      },
+      {
+        "ref": "16:5-8",
+        "type": "a",
+        "fr": "Bienfaits des animaux",
+        "ar": "منافع الأنعام"
+      }
+    ],
+    "humain": [
+      {
+        "ref": "95:4",
+        "type": "f",
+        "fr": "Création en belle forme",
+        "ar": "أحسن تقويم"
+      },
+      {
+        "ref": "17:70",
+        "type": "e",
+        "fr": "Dignité des enfants d’Adam",
+        "ar": "تكريم بني آدم"
+      },
+      {
+        "ref": "76:2",
+        "type": "p",
+        "fr": "L’épreuve et les facultés",
+        "ar": "الابتلاء والسمع والبصر"
+      },
+      {
+        "ref": "49:13",
+        "type": "a",
+        "fr": "Diversité et connaissance mutuelle",
+        "ar": "التعارف بين الشعوب"
+      }
+    ],
+    "anges": [
+      {
+        "ref": "35:1",
+        "type": "f",
+        "fr": "Anges comme messagers",
+        "ar": "الملائكة رسل"
+      },
+      {
+        "ref": "2:30-32",
+        "type": "e",
+        "fr": "Limites du savoir",
+        "ar": "حدود العلم"
+      },
+      {
+        "ref": "82:10-12",
+        "type": "e",
+        "fr": "Consignation des actes",
+        "ar": "حفظ الأعمال وكتابتها"
+      }
+    ],
+    "satan": [
+      {
+        "ref": "7:16-17",
+        "type": "f",
+        "fr": "Projet d’égarement",
+        "ar": "السعي للإغواء"
+      },
+      {
+        "ref": "17:53",
+        "type": "a",
+        "fr": "Prévenir la discorde",
+        "ar": "منع النزغ والفرقة"
+      },
+      {
+        "ref": "16:98-100",
+        "type": "p",
+        "fr": "Protection et confiance",
+        "ar": "الاستعاذة والتوكل"
+      }
+    ],
+    "savoir": [
+      {
+        "ref": "96:4-5",
+        "type": "f",
+        "fr": "Allah enseigne",
+        "ar": "الله يعلم الإنسان"
+      },
+      {
+        "ref": "2:31-33",
+        "type": "e",
+        "fr": "Adam et les limites du savoir",
+        "ar": "تعليم آدم وحدود العلم"
+      },
+      {
+        "ref": "20:114",
+        "type": "a",
+        "fr": "Demande de savoir",
+        "ar": "طلب زيادة العلم"
+      },
+      {
+        "ref": "16:43",
+        "type": "a",
+        "fr": "Interroger les gens du rappel",
+        "ar": "سؤال أهل الذكر"
+      }
+    ],
+    "reflexion": [
+      {
+        "ref": "16:11",
+        "type": "f",
+        "fr": "Réfléchir aux signes",
+        "ar": "التفكر في الآيات"
+      },
+      {
+        "ref": "3:190-191",
+        "type": "p",
+        "fr": "Méditer sur la création",
+        "ar": "التفكر في الخلق"
+      },
+      {
+        "ref": "29:43",
+        "type": "e",
+        "fr": "Compréhension des paraboles",
+        "ar": "عقل الأمثال"
+      },
+      {
+        "ref": "47:24",
+        "type": "a",
+        "fr": "Méditer le Coran",
+        "ar": "تدبر القرآن"
+      }
+    ],
+    "sens": [
+      {
+        "ref": "16:78",
+        "type": "f",
+        "fr": "Don des facultés",
+        "ar": "نعمة السمع والبصر والأفئدة"
+      },
+      {
+        "ref": "17:36",
+        "type": "p",
+        "fr": "Responsabilité de la connaissance",
+        "ar": "مسؤولية السمع والبصر والفؤاد"
+      },
+      {
+        "ref": "7:179",
+        "type": "e",
+        "fr": "Négligence des facultés",
+        "ar": "الغفلة عن الانتفاع بالحواس"
+      },
+      {
+        "ref": "67:10",
+        "type": "p",
+        "fr": "Regret de n’avoir pas écouté ou raisonné",
+        "ar": "ندم من لم يسمع أو يعقل"
+      }
+    ],
+    "histoire": [
+      {
+        "ref": "12:3",
+        "type": "f",
+        "fr": "Le récit révélé",
+        "ar": "القصص بالوحي"
+      },
+      {
+        "ref": "11:120",
+        "type": "p",
+        "fr": "Raffermissement du cœur",
+        "ar": "تثبيت الفؤاد"
+      },
+      {
+        "ref": "12:111",
+        "type": "s",
+        "fr": "Enseignement et guidance",
+        "ar": "العبرة والهدى"
+      }
+    ],
+    "peuples": [
+      {
+        "ref": "16:36",
+        "type": "f",
+        "fr": "Message adressé aux communautés",
+        "ar": "الرسالة إلى الأمم"
+      },
+      {
+        "ref": "7:34",
+        "type": "e",
+        "fr": "Un terme pour chaque communauté",
+        "ar": "أجل كل أمة"
+      },
+      {
+        "ref": "30:9",
+        "type": "a",
+        "fr": "Observer le sort des anciens",
+        "ar": "النظر في عاقبة السابقين"
+      }
+    ],
+    "pharaon": [
+      {
+        "ref": "28:4",
+        "type": "f",
+        "fr": "Tyrannie et division",
+        "ar": "الاستعلاء والتفريق"
+      },
+      {
+        "ref": "20:43-44",
+        "type": "e",
+        "fr": "Appel par une parole douce",
+        "ar": "الدعوة بالقول اللين"
+      },
+      {
+        "ref": "10:90-92",
+        "type": "p",
+        "fr": "Fin et signe pour la postérité",
+        "ar": "العاقبة والعبرة"
+      }
+    ],
+    "israel": [
+      {
+        "ref": "2:40-47",
+        "type": "f",
+        "fr": "Rappel des bienfaits et de l’engagement",
+        "ar": "ذكر النعم والعهد"
+      },
+      {
+        "ref": "5:12",
+        "type": "e",
+        "fr": "Contenu de l’engagement",
+        "ar": "مضمون الميثاق"
+      },
+      {
+        "ref": "5:13",
+        "type": "p",
+        "fr": "Rupture et invitation au pardon",
+        "ar": "نقض الميثاق والدعوة للعفو"
+      }
+    ],
+    "paroles": [
+      {
+        "ref": "14:24-26",
+        "type": "f",
+        "fr": "Paraboles des paroles bonnes et mauvaises",
+        "ar": "مثل الكلمة الطيبة والخبيثة"
+      },
+      {
+        "ref": "17:53",
+        "type": "a",
+        "fr": "Prévenir la discorde par la parole",
+        "ar": "دفع النزغ بحسن القول"
+      },
+      {
+        "ref": "33:70-71",
+        "type": "e",
+        "fr": "Parole droite et actions améliorées",
+        "ar": "القول السديد وصلاح العمل"
+      }
+    ],
+    "combat": [
+      {
+        "ref": "22:39-40",
+        "type": "f",
+        "fr": "Autorisation de se défendre",
+        "ar": "الإذن بالدفاع"
+      },
+      {
+        "ref": "2:190",
+        "type": "p",
+        "fr": "Interdiction de transgresser",
+        "ar": "النهي عن الاعتداء"
+      },
+      {
+        "ref": "8:61",
+        "type": "e",
+        "fr": "Inclination vers la paix",
+        "ar": "الجنوح للسلم"
+      }
+    ],
+    "biens": [
+      {
+        "ref": "18:46",
+        "type": "f",
+        "fr": "Ornements de la vie",
+        "ar": "زينة الحياة"
+      },
+      {
+        "ref": "8:28",
+        "type": "p",
+        "fr": "Biens comme épreuve",
+        "ar": "الأموال فتنة"
+      },
+      {
+        "ref": "2:261",
+        "type": "a",
+        "fr": "Dépenser dans le bien",
+        "ar": "الإنفاق في سبيل الله"
+      }
+    ],
+    "oeuvres": [
+      {
+        "ref": "103:1-3",
+        "type": "f",
+        "fr": "Foi et bonnes œuvres",
+        "ar": "الإيمان والعمل الصالح"
+      },
+      {
+        "ref": "67:2",
+        "type": "p",
+        "fr": "La vie comme épreuve des œuvres",
+        "ar": "الابتلاء بحسن العمل"
+      },
+      {
+        "ref": "2:177",
+        "type": "a",
+        "fr": "Exemples de bonté concrète",
+        "ar": "أمثلة البر"
+      },
+      {
+        "ref": "4:124",
+        "type": "e",
+        "fr": "Récompense sans injustice",
+        "ar": "الجزاء بلا ظلم"
+      }
+    ],
+    "retribution": [
+      {
+        "ref": "53:39-41",
+        "type": "f",
+        "fr": "Effort et récompense",
+        "ar": "السعي والجزاء"
+      },
+      {
+        "ref": "99:7-8",
+        "type": "p",
+        "fr": "Chaque acte sera vu",
+        "ar": "رؤية كل عمل"
+      },
+      {
+        "ref": "6:160",
+        "type": "e",
+        "fr": "Multiplication du bien et équité",
+        "ar": "مضاعفة الحسنات والعدل"
+      }
+    ],
+    "bienmal": [
+      {
+        "ref": "91:7-10",
+        "type": "f",
+        "fr": "Purification et corruption de l’âme",
+        "ar": "تزكية النفس وتدسيتها"
+      },
+      {
+        "ref": "16:90",
+        "type": "a",
+        "fr": "Équité et prévention du mal",
+        "ar": "العدل والنهي عن المنكر"
+      },
+      {
+        "ref": "41:34",
+        "type": "e",
+        "fr": "Repousser le mal par le meilleur",
+        "ar": "دفع السيئة بالتي هي أحسن"
+      }
+    ],
+    "temoignage": [
+      {
+        "ref": "4:135",
+        "type": "f",
+        "fr": "Témoigner avec justice",
+        "ar": "الشهادة بالقسط"
+      },
+      {
+        "ref": "5:8",
+        "type": "p",
+        "fr": "Équité malgré l’hostilité",
+        "ar": "العدل مع الخصومة"
+      },
+      {
+        "ref": "2:282",
+        "type": "a",
+        "fr": "Témoins lors des dettes",
+        "ar": "الإشهاد في الدين"
+      }
+    ],
+    "secours": [
+      {
+        "ref": "2:153",
+        "type": "f",
+        "fr": "Secours par patience et prière",
+        "ar": "الاستعانة بالصبر والصلاة"
+      },
+      {
+        "ref": "3:123",
+        "type": "a",
+        "fr": "Exemple de Badr et gratitude",
+        "ar": "نصر بدر والشكر"
+      },
+      {
+        "ref": "8:10",
+        "type": "p",
+        "fr": "La victoire vient d’Allah",
+        "ar": "النصر من عند الله"
+      },
+      {
+        "ref": "110:1-3",
+        "type": "s",
+        "fr": "Secours, louange et pardon",
+        "ar": "النصر والحمد والاستغفار"
+      }
+    ],
+    "destruction": [
+      {
+        "ref": "17:16",
+        "type": "f",
+        "fr": "Perversité et conséquence",
+        "ar": "الفسق وعاقبته"
+      },
+      {
+        "ref": "28:59",
+        "type": "e",
+        "fr": "Avertissement préalable",
+        "ar": "الإنذار قبل الإهلاك"
+      },
+      {
+        "ref": "11:117",
+        "type": "p",
+        "fr": "Réformation et absence d’injustice",
+        "ar": "الإصلاح ونفي الظلم"
+      }
+    ],
+    "engagements": [
+      {
+        "ref": "17:34",
+        "type": "f",
+        "fr": "Responsabilité de l’engagement",
+        "ar": "مسؤولية العهد"
+      },
+      {
+        "ref": "16:91",
+        "type": "e",
+        "fr": "Fidélité au pacte",
+        "ar": "الوفاء بالعهد"
+      },
+      {
+        "ref": "5:1",
+        "type": "r",
+        "fr": "Rappel de l’obligation",
+        "ar": "تذكير بالوفاء بالعقود"
+      }
+    ],
+    "obeissance": [
+      {
+        "ref": "4:59",
+        "type": "f",
+        "fr": "Obéissance et traitement du désaccord",
+        "ar": "الطاعة ورد النزاع"
+      },
+      {
+        "ref": "4:80",
+        "type": "p",
+        "fr": "Obéir au messager",
+        "ar": "طاعة الرسول"
+      },
+      {
+        "ref": "24:51-52",
+        "type": "a",
+        "fr": "Écouter et obéir",
+        "ar": "السمع والطاعة"
+      }
+    ],
+    "serments": [
+      {
+        "ref": "103:1",
+        "type": "f",
+        "fr": "Serment divin par le temps",
+        "ar": "قسم الله بالعصر"
+      },
+      {
+        "ref": "91:1-10",
+        "type": "r",
+        "fr": "Autres serments divins et leçon",
+        "ar": "أقسام أخرى وعبرة"
+      },
+      {
+        "ref": "5:89",
+        "type": "e",
+        "fr": "Autre catégorie : serments humains",
+        "ar": "نوع آخر: أيمان الناس"
+      }
+    ],
+    "questions": [
+      {
+        "ref": "2:186",
+        "type": "f",
+        "fr": "Question sur Allah et réponse de proximité",
+        "ar": "السؤال عن الله والجواب بالقرب"
+      },
+      {
+        "ref": "2:219",
+        "type": "e",
+        "fr": "Questions pratiques et réponses",
+        "ar": "أسئلة عملية وأجوبتها"
+      },
+      {
+        "ref": "17:85",
+        "type": "e",
+        "fr": "Question sur l’âme et limite du savoir",
+        "ar": "السؤال عن الروح وحد العلم"
+      }
+    ],
+    "moquerie": [
+      {
+        "ref": "6:10",
+        "type": "f",
+        "fr": "Moquerie des messagers",
+        "ar": "الاستهزاء بالرسل"
+      },
+      {
+        "ref": "49:11",
+        "type": "a",
+        "fr": "Interdiction de la raillerie",
+        "ar": "النهي عن السخرية"
+      },
+      {
+        "ref": "83:29-34",
+        "type": "p",
+        "fr": "Renversement dans l’au-delà",
+        "ar": "انقلاب الحال في الآخرة"
+      }
+    ],
+    "promesse": [
+      {
+        "ref": "10:55",
+        "type": "f",
+        "fr": "Vérité de la promesse",
+        "ar": "صدق وعد الله"
+      },
+      {
+        "ref": "30:6",
+        "type": "r",
+        "fr": "Allah ne manque pas à Sa promesse",
+        "ar": "الله لا يخلف وعده"
+      },
+      {
+        "ref": "24:55",
+        "type": "e",
+        "fr": "Une promesse assortie de conditions",
+        "ar": "وعد مشروط بالإيمان والعمل"
+      }
+    ],
+    "ruse": [
+      {
+        "ref": "8:30",
+        "type": "f",
+        "fr": "Complot déjoué",
+        "ar": "إبطال المكر"
+      },
+      {
+        "ref": "3:54",
+        "type": "r",
+        "fr": "Autre récit de complot déjoué",
+        "ar": "إبطال مكر آخر"
+      },
+      {
+        "ref": "35:43",
+        "type": "p",
+        "fr": "Conséquence de la manœuvre perfide",
+        "ar": "عاقبة المكر السيئ"
+      }
+    ],
+    "nourriture": [
+      {
+        "ref": "2:168",
+        "type": "f",
+        "fr": "Le licite et le pur",
+        "ar": "الحلال الطيب"
+      },
+      {
+        "ref": "7:31",
+        "type": "a",
+        "fr": "Éviter les excès",
+        "ar": "النهي عن الإسراف"
+      },
+      {
+        "ref": "16:114",
+        "type": "c",
+        "fr": "Nourriture et gratitude",
+        "ar": "الطعام والشكر"
+      }
+    ],
+    "plantes": [
+      {
+        "ref": "16:11",
+        "type": "f",
+        "fr": "Cultures et fruits",
+        "ar": "الزرع والثمار"
+      },
+      {
+        "ref": "56:63-64",
+        "type": "p",
+        "fr": "Question sur leur croissance",
+        "ar": "السؤال عن الإنبات"
+      },
+      {
+        "ref": "22:5",
+        "type": "c",
+        "fr": "Végétation et résurrection",
+        "ar": "النبات والبعث"
+      }
+    ],
+    "richesse": [
+      {
+        "ref": "102:1-2",
+        "type": "f",
+        "fr": "La course aux richesses distrait",
+        "ar": "التكاثر الملهي"
+      },
+      {
+        "ref": "18:46",
+        "type": "p",
+        "fr": "Relativiser les biens",
+        "ar": "الباقيات الصالحات خير"
+      },
+      {
+        "ref": "63:9",
+        "type": "a",
+        "fr": "Ne pas délaisser le rappel",
+        "ar": "عدم الانشغال عن الذكر"
+      }
+    ],
+    "famille": [
+      {
+        "ref": "30:21",
+        "type": "f",
+        "fr": "Affection et tranquillité",
+        "ar": "المودة والسكن"
+      },
+      {
+        "ref": "25:74",
+        "type": "a",
+        "fr": "Invocation pour la famille",
+        "ar": "الدعاء للأهل"
+      },
+      {
+        "ref": "66:6",
+        "type": "p",
+        "fr": "Responsabilité familiale",
+        "ar": "مسؤولية الأهل"
+      }
+    ],
+    "facilite": [
+      {
+        "ref": "94:5-6",
+        "type": "f",
+        "fr": "Facilité avec la difficulté",
+        "ar": "مع العسر يسراً"
+      },
+      {
+        "ref": "2:185",
+        "type": "a",
+        "fr": "Facilité dans la prescription du jeûne",
+        "ar": "اليسر في الصيام"
+      },
+      {
+        "ref": "22:78",
+        "type": "p",
+        "fr": "Absence de gêne imposée dans la religion",
+        "ar": "رفع الحرج في الدين"
+      }
+    ],
+    "vie": [
+      {
+        "ref": "67:2",
+        "type": "f",
+        "fr": "Finalité de l’épreuve",
+        "ar": "غاية الابتلاء"
+      },
+      {
+        "ref": "57:20",
+        "type": "p",
+        "fr": "Caractère éphémère de la vie",
+        "ar": "زوال الحياة الدنيا"
+      },
+      {
+        "ref": "29:64",
+        "type": "p",
+        "fr": "La vie de l’au-delà",
+        "ar": "حقيقة الحياة الآخرة"
+      }
+    ],
+    "lettres": [
+      {
+        "ref": "2:1",
+        "type": "f",
+        "fr": "Occurrences de الم",
+        "ar": "ورود الم"
+      },
+      {
+        "ref": "3:1",
+        "type": "r",
+        "fr": "Reprise de الم",
+        "ar": "تكرار الم"
+      },
+      {
+        "ref": "40:1",
+        "type": "e",
+        "fr": "Autre forme : حم",
+        "ar": "صيغة أخرى: حم"
+      },
+      {
+        "ref": "41:1",
+        "type": "r",
+        "fr": "Reprise de حم",
+        "ar": "تكرار حم"
+      },
+      {
+        "ref": "42:1-2",
+        "type": "e",
+        "fr": "حم suivies de عسق",
+        "ar": "حم ثم عسق"
+      }
+    ],
+    "noms": [
+      {
+        "ref": "59:22-24",
+        "type": "f",
+        "fr": "Plusieurs noms et attributs",
+        "ar": "أسماء وصفات"
+      },
+      {
+        "ref": "7:180",
+        "type": "a",
+        "fr": "Invoquer par les plus beaux noms",
+        "ar": "الدعاء بالأسماء الحسنى"
+      },
+      {
+        "ref": "17:110",
+        "type": "e",
+        "fr": "Allah et le Tout Miséricordieux",
+        "ar": "الله والرحمن"
+      }
+    ],
+    "ordres": [
+      {
+        "ref": "16:90",
+        "type": "f",
+        "fr": "Ordres et interdits généraux",
+        "ar": "أوامر ونواه عامة"
+      },
+      {
+        "ref": "17:23",
+        "type": "a",
+        "fr": "Adoration et bienfaisance envers les parents",
+        "ar": "العبادة والإحسان للوالدين"
+      },
+      {
+        "ref": "5:1",
+        "type": "e",
+        "fr": "Fidélité aux engagements",
+        "ar": "الوفاء بالعقود"
+      },
+      {
+        "ref": "2:286",
+        "type": "p",
+        "fr": "Capacité et responsabilité",
+        "ar": "الوسع والتكليف"
+      }
+    ],
+    "adam": [
+      {
+        "ref": "38:71-85",
+        "type": "f",
+        "fr": "Création et refus d’Iblis",
+        "ar": "الخلق ورفض إبليس"
+      },
+      {
+        "ref": "7:11-27",
+        "type": "e",
+        "fr": "Tentation et demande de pardon",
+        "ar": "الوسوسة وطلب المغفرة"
+      },
+      {
+        "ref": "20:115-124",
+        "type": "p",
+        "fr": "Oubli, repentir et guidance",
+        "ar": "النسيان والتوبة والهدى"
+      },
+      {
+        "ref": "15:26-44",
+        "type": "e",
+        "fr": "Création des djinns et limites d’Iblis",
+        "ar": "خلق الجن وحدود سلطان إبليس"
+      },
+      {
+        "ref": "2:30-39",
+        "type": "s",
+        "fr": "Responsabilité, noms et paroles",
+        "ar": "الخلافة والأسماء والكلمات"
+      }
+    ],
+    "idris": [
+      {
+        "ref": "19:56-57",
+        "type": "f",
+        "fr": "Véracité et rang élevé",
+        "ar": "الصدق والمكان العلي"
+      },
+      {
+        "ref": "21:85-86",
+        "type": "e",
+        "fr": "Endurance et miséricorde",
+        "ar": "الصبر والرحمة"
+      }
+    ],
+    "noe": [
+      {
+        "ref": "71:1-4",
+        "type": "f",
+        "fr": "Appel du peuple",
+        "ar": "دعوة القوم"
+      },
+      {
+        "ref": "54:9-17",
+        "type": "e",
+        "fr": "Rejet et délivrance",
+        "ar": "التكذيب والنجاة"
+      },
+      {
+        "ref": "11:36-49",
+        "type": "p",
+        "fr": "Arche et liens familiaux",
+        "ar": "السفينة وروابط الأسرة"
+      }
+    ],
+    "hud": [
+      {
+        "ref": "7:65-72",
+        "type": "f",
+        "fr": "Adorer Allah sans associé",
+        "ar": "دعوة التوحيد"
+      },
+      {
+        "ref": "11:50-60",
+        "type": "e",
+        "fr": "Appel au repentir",
+        "ar": "دعوة التوبة"
+      },
+      {
+        "ref": "26:123-140",
+        "type": "p",
+        "fr": "Critique de l’orgueil",
+        "ar": "إنكار الاستعلاء"
+      }
+    ],
+    "salih": [
+      {
+        "ref": "7:73-79",
+        "type": "f",
+        "fr": "Le signe de la chamelle",
+        "ar": "آية الناقة"
+      },
+      {
+        "ref": "11:61-68",
+        "type": "e",
+        "fr": "Dialogue et repentir",
+        "ar": "الحوار والاستغفار"
+      },
+      {
+        "ref": "26:141-159",
+        "type": "p",
+        "fr": "Avertissement et rejet",
+        "ar": "الإنذار والتكذيب"
+      }
+    ],
+    "abraham": [
+      {
+        "ref": "6:74-79",
+        "type": "f",
+        "fr": "Conviction et unicité",
+        "ar": "اليقين والتوحيد"
+      },
+      {
+        "ref": "21:51-70",
+        "type": "e",
+        "fr": "Confrontation avec les idoles",
+        "ar": "مواجهة الأصنام"
+      },
+      {
+        "ref": "2:124-129",
+        "type": "p",
+        "fr": "Transmission et Maison sacrée",
+        "ar": "الإمامة والبيت"
+      }
+    ],
+    "ismael": [
+      {
+        "ref": "19:54-55",
+        "type": "f",
+        "fr": "Fidélité, prière et zakat",
+        "ar": "صدق الوعد والصلاة والزكاة"
+      },
+      {
+        "ref": "2:125-129",
+        "type": "a",
+        "fr": "Construction et purification de la Maison",
+        "ar": "رفع قواعد البيت وتطهيره"
+      },
+      {
+        "ref": "21:85-86",
+        "type": "e",
+        "fr": "Endurance et miséricorde",
+        "ar": "الصبر والرحمة"
+      }
+    ],
+    "isaac": [
+      {
+        "ref": "11:71-73",
+        "type": "f",
+        "fr": "Annonce de naissance",
+        "ar": "بشارة الميلاد"
+      },
+      {
+        "ref": "37:112-113",
+        "type": "e",
+        "fr": "Annonce de la prophétie",
+        "ar": "بشارة النبوة"
+      },
+      {
+        "ref": "21:72-73",
+        "type": "p",
+        "fr": "Guidance et bonnes œuvres",
+        "ar": "الهداية وفعل الخيرات"
+      }
+    ],
+    "lot": [
+      {
+        "ref": "7:80-84",
+        "type": "f",
+        "fr": "Avertissement et réponse du peuple",
+        "ar": "الإنذار وجواب القوم"
+      },
+      {
+        "ref": "11:77-83",
+        "type": "e",
+        "fr": "Accueil des émissaires",
+        "ar": "استقبال الرسل"
+      },
+      {
+        "ref": "29:28-35",
+        "type": "p",
+        "fr": "Demande de secours et délivrance",
+        "ar": "طلب النصر والنجاة"
+      }
+    ],
+    "jacob": [
+      {
+        "ref": "12:18",
+        "type": "f",
+        "fr": "Belle patience",
+        "ar": "الصبر الجميل"
+      },
+      {
+        "ref": "12:83-87",
+        "type": "e",
+        "fr": "Chagrin et espérance",
+        "ar": "الحزن والرجاء"
+      },
+      {
+        "ref": "2:132-133",
+        "type": "p",
+        "fr": "Transmission de la foi",
+        "ar": "الوصية بالتوحيد"
+      }
+    ],
+    "joseph": [
+      {
+        "ref": "12:4-6",
+        "type": "f",
+        "fr": "Vision et annonce",
+        "ar": "الرؤيا والبشارة"
+      },
+      {
+        "ref": "12:23-24",
+        "type": "e",
+        "fr": "Épreuve de la tentation",
+        "ar": "ابتلاء المراودة"
+      },
+      {
+        "ref": "12:90-92",
+        "type": "p",
+        "fr": "Patience et pardon",
+        "ar": "الصبر والعفو"
+      },
+      {
+        "ref": "12:100-101",
+        "type": "s",
+        "fr": "Accomplissement et invocation",
+        "ar": "تحقق الرؤيا والدعاء"
+      }
+    ],
+    "chuayb": [
+      {
+        "ref": "7:85-93",
+        "type": "f",
+        "fr": "Justice commerciale",
+        "ar": "العدل في الكيل والميزان"
+      },
+      {
+        "ref": "11:84-95",
+        "type": "p",
+        "fr": "Intention de réforme",
+        "ar": "إرادة الإصلاح"
+      },
+      {
+        "ref": "26:176-191",
+        "type": "r",
+        "fr": "Rappel de l’équité et avertissement",
+        "ar": "التذكير بالعدل والإنذار"
+      }
+    ],
+    "job": [
+      {
+        "ref": "21:83-84",
+        "type": "f",
+        "fr": "Invocation et miséricorde",
+        "ar": "الدعاء والرحمة"
+      },
+      {
+        "ref": "38:41-44",
+        "type": "e",
+        "fr": "Détails de l’épreuve et endurance",
+        "ar": "تفصيل الابتلاء والصبر"
+      }
+    ],
+    "moise": [
+      {
+        "ref": "28:7-14",
+        "type": "f",
+        "fr": "Enfance et protection",
+        "ar": "الطفولة والحفظ"
+      },
+      {
+        "ref": "20:9-36",
+        "type": "e",
+        "fr": "Mission et demande de soutien",
+        "ar": "الرسالة وطلب العون"
+      },
+      {
+        "ref": "26:60-68",
+        "type": "p",
+        "fr": "Délivrance du peuple",
+        "ar": "نجاة القوم"
+      },
+      {
+        "ref": "7:142-145",
+        "type": "e",
+        "fr": "Rendez-vous et Tables",
+        "ar": "الميقات والألواح"
+      }
+    ],
+    "aaron": [
+      {
+        "ref": "20:29-36",
+        "type": "f",
+        "fr": "Demande d’un assistant",
+        "ar": "طلب الوزير"
+      },
+      {
+        "ref": "7:142",
+        "type": "a",
+        "fr": "Délégation",
+        "ar": "الاستخلاف"
+      },
+      {
+        "ref": "20:90-94",
+        "type": "e",
+        "fr": "Responsabilité lors de l’épreuve du veau",
+        "ar": "المسؤولية عند فتنة العجل"
+      }
+    ],
+    "david": [
+      {
+        "ref": "2:251",
+        "type": "f",
+        "fr": "Royauté et sagesse",
+        "ar": "الملك والحكمة"
+      },
+      {
+        "ref": "21:78-80",
+        "type": "e",
+        "fr": "Jugement et protection",
+        "ar": "الحكم وصنعة اللبوس"
+      },
+      {
+        "ref": "38:17-26",
+        "type": "p",
+        "fr": "Justice et repentir",
+        "ar": "العدل والإنابة"
+      }
+    ],
+    "salomon": [
+      {
+        "ref": "21:78-82",
+        "type": "f",
+        "fr": "Jugement et savoir",
+        "ar": "الحكم والعلم"
+      },
+      {
+        "ref": "27:15-19",
+        "type": "p",
+        "fr": "Gratitude",
+        "ar": "الشكر"
+      },
+      {
+        "ref": "34:12-14",
+        "type": "e",
+        "fr": "Pouvoirs accordés et limites du savoir",
+        "ar": "النعم وحدود العلم"
+      },
+      {
+        "ref": "38:30-40",
+        "type": "e",
+        "fr": "Épreuve et retour vers Allah",
+        "ar": "الابتلاء والإنابة"
+      }
+    ],
+    "elie": [
+      {
+        "ref": "6:85",
+        "type": "f",
+        "fr": "Mention parmi les vertueux",
+        "ar": "ذكره في الصالحين"
+      },
+      {
+        "ref": "37:123-132",
+        "type": "e",
+        "fr": "Mission contre l’idolâtrie",
+        "ar": "الدعوة لترك عبادة بعل"
+      }
+    ],
+    "elisee": [
+      {
+        "ref": "6:86",
+        "type": "f",
+        "fr": "Mention honorifique",
+        "ar": "ذكر بالتفضيل"
+      },
+      {
+        "ref": "38:48",
+        "type": "r",
+        "fr": "Autre mention honorifique",
+        "ar": "ذكر في الأخيار"
+      }
+    ],
+    "kifl": [
+      {
+        "ref": "21:85-86",
+        "type": "f",
+        "fr": "Endurance et miséricorde",
+        "ar": "الصبر والرحمة"
+      },
+      {
+        "ref": "38:48",
+        "type": "r",
+        "fr": "Mention parmi les meilleurs",
+        "ar": "ذكر في الأخيار"
+      }
+    ],
+    "jonas": [
+      {
+        "ref": "37:139-148",
+        "type": "f",
+        "fr": "Épreuve et délivrance",
+        "ar": "الابتلاء والنجاة"
+      },
+      {
+        "ref": "21:87-88",
+        "type": "e",
+        "fr": "Invocation dans les ténèbres",
+        "ar": "الدعاء في الظلمات"
+      },
+      {
+        "ref": "68:48-50",
+        "type": "p",
+        "fr": "Leçon de patience",
+        "ar": "العبرة بالصبر"
+      }
+    ],
+    "zacharie": [
+      {
+        "ref": "3:37-41",
+        "type": "f",
+        "fr": "Invocation et annonce",
+        "ar": "الدعاء والبشارة"
+      },
+      {
+        "ref": "19:2-11",
+        "type": "e",
+        "fr": "Invocation secrète et détails",
+        "ar": "الدعاء الخفي وتفصيل البشارة"
+      },
+      {
+        "ref": "21:89-90",
+        "type": "s",
+        "fr": "Exaucement et qualités des adorateurs",
+        "ar": "الاستجابة وصفات العباد"
+      }
+    ],
+    "jean": [
+      {
+        "ref": "3:39",
+        "type": "f",
+        "fr": "Annonce de Jean",
+        "ar": "بشارة يحيى"
+      },
+      {
+        "ref": "19:12-15",
+        "type": "e",
+        "fr": "Sagesse, pureté et respect des parents",
+        "ar": "الحكمة والزكاة وبر الوالدين"
+      }
+    ],
+    "marie": [
+      {
+        "ref": "3:35-37",
+        "type": "f",
+        "fr": "Consécration et prise en charge",
+        "ar": "النذر والكفالة"
+      },
+      {
+        "ref": "19:16-34",
+        "type": "e",
+        "fr": "Épreuve de la naissance",
+        "ar": "ابتلاء الميلاد"
+      },
+      {
+        "ref": "66:12",
+        "type": "p",
+        "fr": "Exemple de foi",
+        "ar": "مثل الإيمان"
+      }
+    ],
+    "jesus": [
+      {
+        "ref": "3:45-51",
+        "type": "f",
+        "fr": "Annonce et mission",
+        "ar": "البشارة والرسالة"
+      },
+      {
+        "ref": "19:30-33",
+        "type": "e",
+        "fr": "Témoignage au berceau",
+        "ar": "الكلام في المهد"
+      },
+      {
+        "ref": "5:110",
+        "type": "r",
+        "fr": "Rappel des signes par permission divine",
+        "ar": "ذكر الآيات بإذن الله"
+      },
+      {
+        "ref": "61:6",
+        "type": "e",
+        "fr": "Confirmation et annonce",
+        "ar": "التصديق والبشارة"
+      }
+    ],
+    "muhammad": [
+      {
+        "ref": "96:1-5",
+        "type": "f",
+        "fr": "Lire au nom du Seigneur",
+        "ar": "القراءة باسم الرب"
+      },
+      {
+        "ref": "74:1-7",
+        "type": "e",
+        "fr": "Mission d’avertir",
+        "ar": "القيام بالإنذار"
+      },
+      {
+        "ref": "33:40",
+        "type": "p",
+        "fr": "Statut de messager et dernier prophète",
+        "ar": "رسول الله وخاتم النبيين"
+      },
+      {
+        "ref": "48:29",
+        "type": "e",
+        "fr": "Le messager et sa communauté",
+        "ar": "الرسول والذين معه"
+      },
+      {
+        "ref": "110:1-3",
+        "type": "s",
+        "fr": "Secours, louange et repentir",
+        "ar": "النصر والحمد والاستغفار"
+      }
+    ]
+  },
+  "bridges": [
+    {
+      "ref": "2:185",
+      "themes": [
+        "jeune",
+        "guidance",
+        "livre",
+        "gratitude",
+        "facilite"
+      ],
+      "fr": "Le jeûne du Ramadan est relié à la révélation, à la guidance, à la facilité et à la gratitude.",
+      "ar": "يربط رمضان بين الصيام ونزول القرآن والهداية واليسر والشكر."
+    },
+    {
+      "ref": "2:177",
+      "themes": [
+        "piete",
+        "foi",
+        "priere",
+        "aumone",
+        "oeuvres",
+        "patience",
+        "engagements"
+      ],
+      "fr": "La bonté pieuse réunit la foi, les actes, la prière, l’aumône, la fidélité et l’endurance.",
+      "ar": "يجمع البر الإيمان والعمل والصلاة والزكاة والوفاء والصبر."
+    },
+    {
+      "ref": "5:8",
+      "themes": [
+        "justice",
+        "piete",
+        "temoignage"
+      ],
+      "fr": "Le témoignage équitable est présenté comme plus proche de la piété.",
+      "ar": "الشهادة بالعدل أقرب إلى التقوى."
+    },
+    {
+      "ref": "17:36",
+      "themes": [
+        "sens",
+        "savoir"
+      ],
+      "fr": "La connaissance est liée à la responsabilité de l’ouïe, de la vue et du cœur.",
+      "ar": "يرتبط العلم بمسؤولية السمع والبصر والفؤاد."
+    },
+    {
+      "ref": "2:153",
+      "themes": [
+        "priere",
+        "patience",
+        "secours"
+      ],
+      "fr": "La prière et la patience sont des moyens de rechercher secours.",
+      "ar": "الصبر والصلاة وسيلتان للاستعانة."
+    },
+    {
+      "ref": "110:3",
+      "themes": [
+        "pardon",
+        "repentir",
+        "louange",
+        "glorification"
+      ],
+      "fr": "La louange et la glorification accompagnent la demande de pardon ; Allah accueille le repentir.",
+      "ar": "يجتمع الحمد والتسبيح والاستغفار، والله تواب."
+    },
+    {
+      "ref": "22:5-7",
+      "themes": [
+        "eau",
+        "plantes",
+        "creation",
+        "resurrection"
+      ],
+      "fr": "La création humaine et la terre revivifiée sont évoquées pour répondre au doute sur la résurrection.",
+      "ar": "يُذكر خلق الإنسان وإحياء الأرض جواباً على الشك في البعث."
+    },
+    {
+      "ref": "3:190-191",
+      "themes": [
+        "cieux",
+        "nuitjour",
+        "reflexion",
+        "invocation",
+        "glorification"
+      ],
+      "fr": "La méditation sur la création et l’alternance de la nuit et du jour conduit au rappel et à l’invocation.",
+      "ar": "يجتمع التفكر في الخلق واختلاف الليل والنهار مع الذكر والدعاء."
+    },
+    {
+      "ref": "31:13",
+      "themes": [
+        "association",
+        "injustice"
+      ],
+      "fr": "L’association est explicitement qualifiée de grande injustice.",
+      "ar": "الشرك موصوف بأنه ظلم عظيم."
+    },
+    {
+      "ref": "30:21",
+      "themes": [
+        "mariage",
+        "famille",
+        "signes",
+        "reflexion"
+      ],
+      "fr": "L’affection et la miséricorde dans le couple sont présentées comme des signes à méditer.",
+      "ar": "المودة والرحمة بين الزوجين من الآيات للتفكر."
+    },
+    {
+      "ref": "11:120",
+      "themes": [
+        "histoire",
+        "messagers",
+        "verite",
+        "foi"
+      ],
+      "fr": "Les récits des messagers raffermissent le cœur et apportent vérité, exhortation et rappel aux croyants.",
+      "ar": "قصص الرسل تثبت الفؤاد وتأتي بالحق والموعظة والذكرى للمؤمنين."
+    },
+    {
+      "ref": "20:122-123",
+      "themes": [
+        "adam",
+        "repentir",
+        "guidance",
+        "egarement"
+      ],
+      "fr": "Le repentir d’Adam est accepté et la guidance est annoncée.",
+      "ar": "قبول توبة آدم وبيان الهدى وعاقبة اتباعه."
+    },
+    {
+      "ref": "2:30-33",
+      "themes": [
+        "adam",
+        "anges",
+        "savoir",
+        "humain"
+      ],
+      "fr": "La responsabilité sur terre et l’enseignement des noms réunissent le récit d’Adam et le savoir.",
+      "ar": "الخلافة في الأرض وتعليم الأسماء يجمعان قصة آدم والعلم."
+    },
+    {
+      "ref": "49:13",
+      "themes": [
+        "humain",
+        "peuples",
+        "piete"
+      ],
+      "fr": "La diversité des peuples est associée à la connaissance mutuelle ; la piété est le critère de noblesse.",
+      "ar": "تنوع الشعوب للتعارف والتقوى معيار الكرامة."
+    }
+  ]
+}
