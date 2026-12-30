@@ -6,7 +6,8 @@
         "allah",
         "gratitude",
         "adoration",
-        "sincerite"
+        "sincerite",
+        "invocation"
       ],
       "apport": "Unicité, culte sincère et louange à Allah Seigneur des mondes."
     },
@@ -26,7 +27,8 @@
       "ref": "36:61",
       "ids": [
         "adoration",
-        "chemin"
+        "chemin",
+        "adoration-miroir"
       ],
       "apport": "Le verset identifie l’adoration d’Allah à un droit chemin."
     },
@@ -86,7 +88,8 @@
         "younous",
         "unicite",
         "invocation",
-        "repentir"
+        "repentir",
+        "secours"
       ],
       "apport": "L’appel de Jonas associe unicité, glorification et reconnaissance de son injustice ; le passage relate la réponse divine.",
       "apport_ar": "يجمع دعاء يونس التوحيد والتسبيح والإقرار بالظلم، ويذكر استجابة الله."
@@ -116,7 +119,8 @@
       "ref": "67:29",
       "ids": [
         "ar-rahman",
-        "confiance"
+        "confiance",
+        "secours"
       ],
       "apport": "La foi en Ar-Rahmân et la confiance placée en Lui sont explicitement associées.",
       "apport_ar": "اقتران الإيمان بالرحمن والتوكل عليه."
@@ -252,7 +256,8 @@
         "rabb-soumission",
         "adoration",
         "sincerite",
-        "responsabilite"
+        "responsabilite",
+        "adoration-vie"
       ],
       "apport": "Soumission, adoration exclusive et responsabilité.",
       "apport_ar": "الإسلام وإخلاص العبادة والمسؤولية."
@@ -467,6 +472,80 @@
       ],
       "apport": "Espérance du pardon, résurrection et cœur sain.",
       "apport_ar": "رجاء المغفرة والبعث والقلب السليم."
+    },
+    {
+      "ref": "11:123",
+      "ids": [
+        "adoration",
+        "secours",
+        "confiance",
+        "souverainete"
+      ],
+      "apport": "L'adoration et la confiance convergent avec le retour de tout à Allah.",
+      "apport_ar": "تجتمع العبادة والتوكل ورجوع الأمر كله إلى الله."
+    },
+    {
+      "ref": "21:112",
+      "ids": [
+        "secours",
+        "ar-rahman",
+        "jugement",
+        "justice"
+      ],
+      "apport": "L'appel au jugement juste et à l'assistance d'Ar-Rahmân réunit 1:3, 1:4 et 1:5.",
+      "apport_ar": "يجمع طلب الحكم بالحق والاستعانة بالرحمن معاني الآيات 1:3 و1:4 و1:5."
+    },
+    {
+      "ref": "7:128",
+      "ids": [
+        "secours",
+        "confiance",
+        "moussa",
+        "secours-priere",
+        "secours-moussa"
+      ],
+      "apport": "La patience et l'assistance apparaissent dans le récit de Moïse.",
+      "apport_ar": "تظهر الاستعانة والصبر في قصة موسى."
+    },
+    {
+      "ref": "2:153",
+      "ids": [
+        "secours",
+        "confiance",
+        "secours-priere"
+      ],
+      "apport": "La prière et la patience sont les moyens d'assistance nommés.",
+      "apport_ar": "الصبر والصلاة وسيلتا الاستعانة المذكورتان."
+    },
+    {
+      "ref": "40:60",
+      "ids": [
+        "invocation",
+        "adoration",
+        "secours"
+      ],
+      "apport": "Le passage lie invocation et adoration.",
+      "apport_ar": "يربط النص الدعاء بالعبادة."
+    },
+    {
+      "ref": "12:67",
+      "ids": [
+        "secours-yaqub",
+        "confiance",
+        "secours-entraide"
+      ],
+      "apport": "Jacob articule précaution et confiance.",
+      "apport_ar": "يجمع يعقوب الأخذ بالسبب والتوكل."
+    },
+    {
+      "ref": "18:95",
+      "ids": [
+        "secours-entraide",
+        "secours",
+        "bienfaits"
+      ],
+      "apport": "Reconnaissance du don du Seigneur et demande d'aide humaine sont réunies.",
+      "apport_ar": "يجتمع الاعتراف بتمكين الله وطلب العون من الناس."
     }
   ]
 }

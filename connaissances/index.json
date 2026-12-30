@@ -43,9 +43,7 @@
       "fichier": "connaissances/racines/1-5.json",
       "ids": [
         "adoration",
-        "sincerite",
-        "invocation",
-        "confiance"
+        "secours"
       ]
     },
     {
@@ -165,7 +163,16 @@
     "jugement-conduite": "connaissances/concepts/jugement.json",
     "jugement-issues": "connaissances/concepts/jugement.json",
     "jugement-ibrahim": "connaissances/concepts/jugement.json",
-    "jugement-iblis": "connaissances/concepts/jugement.json"
+    "jugement-iblis": "connaissances/concepts/jugement.json",
+    "adoration-refrain": "connaissances/concepts/adoration-secours.json",
+    "adoration-vie": "connaissances/concepts/adoration-secours.json",
+    "adoration-miroir": "connaissances/concepts/adoration-secours.json",
+    "secours-priere": "connaissances/concepts/adoration-secours.json",
+    "secours-moussa": "connaissances/concepts/adoration-secours.json",
+    "secours-yaqub": "connaissances/concepts/adoration-secours.json",
+    "secours-entraide": "connaissances/concepts/adoration-secours.json",
+    "secours-victoire": "connaissances/concepts/adoration-secours.json",
+    "secours": "connaissances/racines/1-5.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",

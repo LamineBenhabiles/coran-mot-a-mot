@@ -1,21 +1,20 @@
 {
-  "iteration": 8,
+  "iteration": 9,
   "date": "2026-12-30",
-  "source_commit": "1ea985e0c96bf3f35d6c3f214c38fd9b9caf11e3",
-  "etat": "jugement-en-revue",
+  "source_commit": "adb9c41fd0edf28ae91cf6f7900ba91d337e03b4",
+  "etat": "adoration-secours-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 63,
-  "convergences": 43,
-  "portee": "Premier approfondissement de 1:1 à 1:4. La souveraineté, la justice, la responsabilité et la rétribution sont reliées sous le concept 1:4 sans remplacer les identifiants existants.",
+  "concepts_transversaux": 71,
+  "convergences": 50,
+  "portee": "Premier approfondissement de 1:1 à 1:5 ; deux branches pour les expressions de 1:5, avec leurs récits, applications et convergences.",
   "prochaine_tache": {
-    "id": "I09",
-    "racine": "1:5",
-    "concept": "adoration-secours",
-    "action": "Approfondir إياك نعبد وإياك نستعين par les deux expressions : exclusivité de l'adoration et demande d'aide ; relier invocation, sincérité, patience, confiance et récits."
+    "id": "I10",
+    "racine": "1:6",
+    "concept": "guidance",
+    "action": "Approfondir اهدنا الصراط المستقيم : source de guidance, révélation, chemin droit, moyens, constance et récits, sans dupliquer les concepts existants."
   },
   "file_attente": [
-    "1:5",
     "1:6",
     "1:7"
   ],
@@ -25,31 +24,32 @@
     "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 516,
-    "unique": 401,
-    "surahs": 82,
+    "references": 581,
+    "unique": 437,
+    "surahs": 84,
     "errors": [],
     "source_changed_surahs": [
       25
     ],
-    "concepts": 94,
+    "concepts": 103,
     "liens_introuvables": 0,
     "lexique": {
-      "yawm_al_din_occurrences": 13,
-      "yawm_al_din_sourates": 11,
-      "yawm_al_din_contextualises": 13
+      "refrain_occurrences": 9,
+      "refrain_contextualises": 9,
+      "assistance_versets": 6,
+      "assistance_contextualises": 6
     },
-    "limitations": "Références et liens contrôlés ; étude lexicale ciblée et étude contextuelle non exhaustive sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
+    "limitations": "Références et liens contrôlés ; recherche lexicale ciblée non exhaustive sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
   },
   "derniere_etape": {
-    "id": "I08",
-    "resultat": "Dix concepts ajoutés, quatre enrichis, huit convergences nouvelles ; treize occurrences de l'expression exacte يوم الدين contextualisées.",
-    "audit": "connaissances/recherches/jugement-i08.json"
+    "id": "I09",
+    "resultat": "9 concepts ajoutés et quatre enrichis ; 7 convergences nouvelles ; 9 occurrences du refrain prophétique et 6 versets ciblés de l'assistance contextualisés.",
+    "audit": "connaissances/recherches/adoration-secours-i09.json"
   },
   "interface": {
     "etat": "publiee-verifiee-I03",
     "sha": "337187cb8b857b634545692e3b4ad203afc363dc",
     "suivi": "Vue globale et concept Allah vérifiés en ligne ; tests mobile et hors ligne réels à compléter."
   },
-  "branches_visibles_racines": 20
+  "branches_visibles_racines": 18
 }
