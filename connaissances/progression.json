@@ -1,21 +1,20 @@
 {
-  "iteration": 7,
+  "iteration": 8,
   "date": "2026-12-30",
-  "source_commit": "b0a7f02645ce6acad61393fff2f204f97478b38b",
-  "etat": "misericorde-en-revue",
+  "source_commit": "1ea985e0c96bf3f35d6c3f214c38fd9b9caf11e3",
+  "etat": "jugement-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 53,
-  "convergences": 35,
-  "portee": "Premier approfondissement de 1:1, 1:2 et 1:3 ; la miséricorde renvoie aux deux noms déjà étudiés sans les dupliquer. Les quatre branches initiales de 1:3 demeurent accessibles sous le concept de manifestations.",
+  "concepts_transversaux": 63,
+  "convergences": 43,
+  "portee": "Premier approfondissement de 1:1 à 1:4. La souveraineté, la justice, la responsabilité et la rétribution sont reliées sous le concept 1:4 sans remplacer les identifiants existants.",
   "prochaine_tache": {
-    "id": "I08",
-    "racine": "1:4",
-    "concept": "jugement",
-    "action": "Étudier Mālik/Malik du Jour de la rétribution dans les textes, distinguer souveraineté, responsabilité individuelle, justice et rétribution ; relier les récits et les scènes du Jugement aux concepts existants."
+    "id": "I09",
+    "racine": "1:5",
+    "concept": "adoration-secours",
+    "action": "Approfondir إياك نعبد وإياك نستعين par les deux expressions : exclusivité de l'adoration et demande d'aide ; relier invocation, sincérité, patience, confiance et récits."
   },
   "file_attente": [
-    "1:4",
     "1:5",
     "1:6",
     "1:7"
@@ -26,34 +25,31 @@
     "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 437,
-    "unique": 344,
-    "surahs": 74,
+    "references": 516,
+    "unique": 401,
+    "surahs": 82,
     "errors": [],
     "source_changed_surahs": [
       25
     ],
-    "concepts": 84,
+    "concepts": 94,
     "liens_introuvables": 0,
     "lexique": {
-      "racine_rahm_annotee_occurrences": 339,
-      "versets": 313,
-      "sourates": 62,
-      "formes_rahma_occurrences": 116,
-      "formes_rahma_versets": 114,
-      "formes_rahma_contextualisees_I07": 51
+      "yawm_al_din_occurrences": 13,
+      "yawm_al_din_sourates": 11,
+      "yawm_al_din_contextualises": 13
     },
-    "limitations": "Références et liens contrôlés ; annotation lexicale et étude contextuelle non exhaustives sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
+    "limitations": "Références et liens contrôlés ; étude lexicale ciblée et étude contextuelle non exhaustive sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
   },
   "derniere_etape": {
-    "id": "I07",
-    "resultat": "Onze concepts ajoutés, quatre enrichis ; sept convergences nouvelles et une convergence existante complétée. Récits de la Caverne, Ayyûb, Zakariyyâ ; rapprochements 6:12, 6:54, 7:156, 40:7.",
-    "audit": "connaissances/recherches/misericorde-i07.json"
+    "id": "I08",
+    "resultat": "Dix concepts ajoutés, quatre enrichis, huit convergences nouvelles ; treize occurrences de l'expression exacte يوم الدين contextualisées.",
+    "audit": "connaissances/recherches/jugement-i08.json"
   },
   "interface": {
     "etat": "publiee-verifiee-I03",
     "sha": "337187cb8b857b634545692e3b4ad203afc363dc",
     "suivi": "Vue globale et concept Allah vérifiés en ligne ; tests mobile et hors ligne réels à compléter."
   },
-  "branches_visibles_racines": 23
+  "branches_visibles_racines": 20
 }

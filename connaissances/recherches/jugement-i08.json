@@ -1,0 +1,46 @@
+{
+  "iteration": 8,
+  "concept": "jugement",
+  "source_commit": "1ea985e0c96bf3f35d6c3f214c38fd9b9caf11e3",
+  "methodologie": "114 fichiers, 6236 versets ; normalisation NFD, lettres seules, alif wasla et tatweel normalisés, petits waw/ya écartés ; recherche de deux mots consécutifs يوم avec éventuels préfixes wa/fa/bi/li, puis الدين. Lecture du texte de référence du dépôt, non étude des variantes de lecture.",
+  "occurrences": 13,
+  "versets": 13,
+  "sourates": 11,
+  "references": [
+    "1:4",
+    "15:35",
+    "26:82",
+    "37:20",
+    "38:78",
+    "51:12",
+    "56:56",
+    "70:26",
+    "74:46",
+    "82:15",
+    "82:17",
+    "82:18",
+    "83:11"
+  ],
+  "contextualises": [
+    "1:4",
+    "15:35",
+    "26:82",
+    "37:20",
+    "38:78",
+    "51:12",
+    "56:56",
+    "70:26",
+    "74:46",
+    "82:15",
+    "82:17",
+    "82:18",
+    "83:11"
+  ],
+  "non_contextualises": [],
+  "convergences_centrales": [
+    "25:26",
+    "40:16-17",
+    "39:68-75"
+  ],
+  "limites": "La formule exacte يوم الدين ne recouvre pas l'ensemble du champ du Jugement. Les autres expressions et scènes sont étudiées par sélection contextuelle, sans prétention à l'exhaustivité. Revue éditoriale à poursuivre."
+}

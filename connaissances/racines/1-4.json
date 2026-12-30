@@ -1,88 +1,257 @@
 {
   "racine": "1:4",
   "titre": "Jugement",
-  "etat": "pilote",
+  "etat": "en-revue",
   "concepts": [
     {
       "id": "jugement",
-      "fr": "Souveraineté au Jugement",
-      "ar": "يَوْم الدِّين",
-      "etat": "pilote",
+      "fr": "Maître du Jour de la rétribution",
+      "ar": "مَالِكِ يَوْمِ الدِّينِ",
+      "etat": "en-revue",
       "preuves": [
+        {
+          "ref": "1:4",
+          "type": "racine",
+          "apport": "Allah est nommé Maître du Jour de la rétribution dans le texte de référence.",
+          "apport_ar": "الله مالك يوم الدين في نص الفاتحة."
+        },
         {
           "ref": "82:17-19",
           "type": "precision",
-          "apport": "Ce jour-là, le commandement appartient à Allah."
+          "apport": "Ce jour-là le commandement appartient à Allah ; aucune âme ne possède pour une autre quoi que ce soit.",
+          "apport_ar": "الأمر يومئذ لله ولا تملك نفس لنفس شيئاً."
+        },
+        {
+          "ref": "25:25-26",
+          "type": "charniere",
+          "apport": "La vraie royauté en ce Jour appartient à Ar-Rahmân.",
+          "apport_ar": "الملك الحق يومئذ للرحمن."
+        },
+        {
+          "ref": "40:16-17",
+          "type": "synthese",
+          "apport": "La souveraineté appartient à Allah, l'Unique, le Dominateur ; chaque âme est rétribuée sans injustice.",
+          "apport_ar": "الملك لله الواحد القهار وتجزى كل نفس بما كسبت بلا ظلم."
+        },
+        {
+          "ref": "22:56-57",
+          "type": "precision",
+          "apport": "La souveraineté du Jour et le jugement entre les personnes appartiennent à Allah.",
+          "apport_ar": "الملك يومئذ لله يحكم بينهم."
+        },
+        {
+          "ref": "21:47",
+          "type": "precision",
+          "apport": "Les balances justes excluent l'injustice même infime.",
+          "apport_ar": "توضع الموازين القسط فلا تظلم نفس شيئاً."
+        },
+        {
+          "ref": "39:68-75",
+          "type": "synthese",
+          "apport": "Souffle, comparution, registre, témoins, jugement, rétribution et louange finale se rejoignent dans ce passage.",
+          "apport_ar": "يجمع المقطع النفخ والقيام والكتاب والشهداء والقضاء والجزاء والحمد."
+        },
+        {
+          "ref": "6:12",
+          "type": "charniere",
+          "apport": "Allah S'est prescrit la miséricorde et annonce le rassemblement au Jour de la Résurrection.",
+          "apport_ar": "كتب الله على نفسه الرحمة وأخبر بالجمع يوم القيامة."
+        },
+        {
+          "ref": "2:281",
+          "type": "application",
+          "apport": "Le retour vers Allah est lié à une rétribution complète sans injustice.",
+          "apport_ar": "الرجوع إلى الله وتوفية كل نفس ما كسبت دون ظلم."
         }
       ],
       "liens": [
-        "souverainete"
-      ]
+        "souverainete",
+        "ar-rahman",
+        "ar-rahim",
+        "misericorde",
+        "hamd-justice",
+        "rabb-alamin",
+        "jugement-ibrahim",
+        "jugement-iblis",
+        "jugement-intercession"
+      ],
+      "racine": "1:4",
+      "branches": [
+        "justice",
+        "responsabilite",
+        "retribution",
+        "jugement-resurrection",
+        "jugement-rassemblement",
+        "jugement-registre",
+        "jugement-temoins",
+        "jugement-balances",
+        "jugement-conduite",
+        "jugement-issues"
+      ],
+      "question": "Comment les passages sur le Jour de la rétribution éclairent-ils la souveraineté, la justice et la responsabilité ?",
+      "question_ar": "كيف تبين مقاطع يوم الدين الملك والعدل والمسؤولية؟",
+      "synthese": {
+        "fr": "La souveraineté d'Allah au Jour de la rétribution est liée à la comparution, à la manifestation des œuvres, au jugement sans injustice et à la rétribution. La croyance au Jour se traduit dans les textes par la prière, la solidarité, la vérité et la maîtrise de soi. Le nom Ar-Rahmân est explicitement associé à cette souveraineté ; le texte ne permet pas de déduire que la responsabilité serait supprimée.",
+        "ar": "يرتبط ملك الله يوم الدين بالعرض وظهور الأعمال والقضاء بلا ظلم والجزاء. ويقترن التصديق باليوم في النصوص بالصلاة والإحسان والصدق وضبط النفس. وذكر الرحمن مقرون بالملك يومئذ دون أن ينتفي التكليف والجزاء."
+      }
     },
     {
       "id": "justice",
       "fr": "Justice du Jugement",
       "ar": "العَدْل",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "21:47",
           "type": "precision",
-          "apport": "Balances justes ; aucune âme lésée."
+          "apport": "Balances justes ; aucune âme lésée.",
+          "apport_ar": "الموازين القسط فلا تظلم نفس شيئاً."
         },
         {
           "ref": "18:49",
           "type": "precision",
-          "apport": "Registre des actes et absence d’injustice."
+          "apport": "Registre des actes et absence d'injustice.",
+          "apport_ar": "إحصاء الأعمال ونفي الظلم."
+        },
+        {
+          "ref": "40:17",
+          "type": "miroir",
+          "apport": "Chaque âme est rétribuée selon ses acquisitions ; aucune injustice ce jour-là.",
+          "apport_ar": "تجزى كل نفس بما كسبت لا ظلم اليوم."
+        },
+        {
+          "ref": "45:21-22",
+          "type": "precision",
+          "apport": "Le texte distingue les œuvres mauvaises et les bonnes, et lie création en vérité et rétribution sans injustice.",
+          "apport_ar": "يميز النص السيئات والصالحات ويربط الخلق بالحق والجزاء دون ظلم."
+        },
+        {
+          "ref": "4:40",
+          "type": "precision",
+          "apport": "Même le poids d'un atome n'est pas lésé ; la bonne action est multipliée.",
+          "apport_ar": "لا ظلم مثقال ذرة وتضاعف الحسنة."
+        },
+        {
+          "ref": "20:112",
+          "type": "miroir",
+          "apport": "Celui qui agit bien en croyant ne craint ni injustice ni diminution.",
+          "apport_ar": "المؤمن العامل بالصالحات لا يخاف ظلماً ولا هضماً."
         }
       ],
       "liens": [
-        "responsabilite"
-      ]
+        "responsabilite",
+        "jugement-balances",
+        "jugement-registre",
+        "jugement-temoins",
+        "rahim-justice"
+      ],
+      "racine": "1:4"
     },
     {
       "id": "responsabilite",
       "fr": "Responsabilité",
       "ar": "المَسْؤُولِيَّة",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
-          "ref": "99:7-8",
+          "ref": "99:6-8",
           "type": "precision",
-          "apport": "Chacun verra même le bien ou le mal d’un poids infime."
+          "apport": "Chacun verra même le bien ou le mal d'un poids infime.",
+          "apport_ar": "يرى الإنسان مثقال ذرة من خير أو شر."
         },
         {
           "ref": "18:49",
           "type": "precision",
-          "apport": "Les actes sont retrouvés dans le registre."
+          "apport": "Les actes sont retrouvés dans le registre.",
+          "apport_ar": "توجد الأعمال حاضرة في الكتاب."
+        },
+        {
+          "ref": "17:13-15",
+          "type": "application",
+          "apport": "Le livre personnel est lu et le fardeau d'autrui n'est pas porté.",
+          "apport_ar": "قراءة الكتاب الشخصي ونفي حمل وزر الغير."
+        },
+        {
+          "ref": "6:164",
+          "type": "miroir",
+          "apport": "Chacun acquiert à son propre détriment et nul ne porte le fardeau d'autrui.",
+          "apport_ar": "لا تكسب نفس إلا عليها ولا تزر وازرة وزر أخرى."
+        },
+        {
+          "ref": "53:38-41",
+          "type": "synthese",
+          "apport": "Nul ne porte le fardeau d'autrui ; l'effort humain sera présenté et pleinement rétribué.",
+          "apport_ar": "لا تزر وازرة وزر أخرى وللإنسان ما سعى ويرى سعيه ويجزاه."
+        },
+        {
+          "ref": "39:7",
+          "type": "miroir",
+          "apport": "Nul ne porte le fardeau d'autrui ; le retour est vers Allah qui informe des actes.",
+          "apport_ar": "لا تحمل نفس وزر أخرى والمرجع إلى الله الذي ينبئ بالأعمال."
         }
       ],
       "liens": [
         "justice",
-        "retribution"
-      ]
+        "retribution",
+        "jugement-registre",
+        "jugement-temoins",
+        "jugement-conduite",
+        "jugement-iblis"
+      ],
+      "racine": "1:4"
     },
     {
       "id": "retribution",
       "fr": "Rétribution",
       "ar": "الجَزَاء",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "3:185",
           "type": "precision",
-          "apport": "Rétribution complète au Jour de la Résurrection."
+          "apport": "La rétribution complète est au Jour de la Résurrection.",
+          "apport_ar": "توفى الأجور يوم القيامة."
         },
         {
           "ref": "39:75",
           "type": "synthese",
-          "apport": "Jugement équitable et louange finale."
+          "apport": "Jugement en vérité et louange finale.",
+          "apport_ar": "القضاء بالحق والحمد في الختام."
+        },
+        {
+          "ref": "6:160",
+          "type": "precision",
+          "apport": "Le bien reçoit dix fois son équivalent ; le mal n'est rétribué que par son équivalent.",
+          "apport_ar": "الحسنة بعشر أمثالها والسيئة بمثلها."
+        },
+        {
+          "ref": "28:84",
+          "type": "miroir",
+          "apport": "Celui qui vient avec le bien reçoit mieux ; les mauvaises actions sont rétribuées selon ce qui a été accompli.",
+          "apport_ar": "من جاء بالحسنة فله خير منها ومن جاء بالسيئة يجزى بما عمل."
+        },
+        {
+          "ref": "2:281",
+          "type": "precision",
+          "apport": "Retour vers Allah et rétribution intégrale sans injustice.",
+          "apport_ar": "الرجوع إلى الله والتوفية دون ظلم."
+        },
+        {
+          "ref": "40:40",
+          "type": "precision",
+          "apport": "Le texte oppose le mal rétribué par son équivalent à l'entrée au Paradis de ceux qui agissent bien en croyant.",
+          "apport_ar": "السيئة بمثلها والمؤمن العامل صالحاً يدخل الجنة."
         }
       ],
       "liens": [
         "gratitude",
-        "justice"
-      ]
+        "justice",
+        "jugement-issues",
+        "jugement-balances",
+        "rahim-paix",
+        "hamd-justice"
+      ],
+      "racine": "1:4"
     }
   ]
 }

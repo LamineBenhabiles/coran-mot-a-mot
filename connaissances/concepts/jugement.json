@@ -1,0 +1,465 @@
+{
+  "concepts": [
+    {
+      "id": "jugement-resurrection",
+      "fr": "La résurrection",
+      "ar": "البَعْث",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "75:3-4",
+          "type": "precision",
+          "apport": "La réponse au doute sur le rassemblement des os affirme même le pouvoir de reformer les extrémités des doigts.",
+          "apport_ar": "يرد النص على استبعاد جمع العظام بالقدرة على تسوية البنان."
+        },
+        {
+          "ref": "36:77-83",
+          "type": "precision",
+          "apport": "À celui qui interroge sur les os désagrégés, le texte répond par la première création et la puissance du Créateur.",
+          "apport_ar": "يرد على استبعاد إحياء العظام بالخلق الأول وقدرة الخالق."
+        },
+        {
+          "ref": "30:50",
+          "type": "miroir",
+          "apport": "La revivification de la terre après sa mort est rapprochée de la résurrection des morts.",
+          "apport_ar": "يقارن إحياء الأرض بعد موتها بإحياء الموتى."
+        },
+        {
+          "ref": "22:5-7",
+          "type": "synthese",
+          "apport": "La formation humaine et la terre revivifiée sont présentées comme signes de la vérité de la résurrection et de l'Heure.",
+          "apport_ar": "يذكر خلق الإنسان وإحياء الأرض دليلاً على البعث والساعة."
+        },
+        {
+          "ref": "39:68",
+          "type": "application",
+          "apport": "Le passage distingue les deux souffles dans la Trompe et décrit les gens debout après le second.",
+          "apport_ar": "يذكر النفختين في الصور وقيام الناس بعد الثانية."
+        }
+      ],
+      "liens": [
+        "creation",
+        "rahma-vivification",
+        "puissance",
+        "jugement-rassemblement"
+      ]
+    },
+    {
+      "id": "jugement-rassemblement",
+      "fr": "Le rassemblement et la comparution",
+      "ar": "الحَشْرُ وَالعَرْض",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "18:47-48",
+          "type": "precision",
+          "apport": "Les humains sont rassemblés sans omission et présentés devant leur Seigneur.",
+          "apport_ar": "يحشر الناس دون إغفال أحد ويعرضون على الرب."
+        },
+        {
+          "ref": "56:47-56",
+          "type": "precision",
+          "apport": "À la négation de la résurrection répond l'annonce du rassemblement des premiers et des derniers au rendez-vous d'un jour connu.",
+          "apport_ar": "يرد على إنكار البعث بجمع الأولين والآخرين لميقات يوم معلوم."
+        },
+        {
+          "ref": "37:19-24",
+          "type": "miroir",
+          "apport": "Les négateurs reconnaissent le Jour de la rétribution ; le passage le nomme aussi Jour de la séparation et évoque leur interrogation.",
+          "apport_ar": "يقر المكذبون بيوم الدين ويسمى يوم الفصل ويذكر سؤالهم."
+        },
+        {
+          "ref": "40:16-17",
+          "type": "synthese",
+          "apport": "La comparution sans secret ouvre sur l'affirmation de la souveraineté et de la rétribution sans injustice.",
+          "apport_ar": "البروز دون خفاء يتبعه إثبات الملك والجزاء بلا ظلم."
+        },
+        {
+          "ref": "83:4-6",
+          "type": "application",
+          "apport": "La perspective de la comparution devant le Seigneur des mondes sert d'avertissement contre la fraude.",
+          "apport_ar": "يستحضر القيام لرب العالمين في التحذير من التطفيف."
+        }
+      ],
+      "liens": [
+        "jugement",
+        "rabb-alamin",
+        "responsabilite",
+        "jugement-registre"
+      ]
+    },
+    {
+      "id": "jugement-registre",
+      "fr": "Le registre des œuvres",
+      "ar": "كِتَابُ الأَعْمَال",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "82:9-12",
+          "type": "precision",
+          "apport": "Le refus du Jour de la rétribution est suivi du rappel des gardiens, nobles scribes qui savent les actes.",
+          "apport_ar": "يتبع التكذيب بالدين ذكر الحافظين الكرام الكاتبين الذين يعلمون الأعمال."
+        },
+        {
+          "ref": "17:13-15",
+          "type": "application",
+          "apport": "Chacun reçoit son écrit et est appelé à le lire ; il ne porte pas le fardeau d'autrui.",
+          "apport_ar": "يعرض على الإنسان كتابه ويؤمر بقراءته ولا يحمل وزر غيره."
+        },
+        {
+          "ref": "18:49",
+          "type": "precision",
+          "apport": "Les actes petits et grands sont retrouvés dans le registre, sans injustice.",
+          "apport_ar": "يجد الناس أعمالهم محصاة في الكتاب بلا ظلم."
+        },
+        {
+          "ref": "45:28-29",
+          "type": "miroir",
+          "apport": "Chaque communauté est appelée vers son livre qui parle avec vérité des actes enregistrés.",
+          "apport_ar": "تدعى كل أمة إلى كتابها الناطق بالحق فيما سجل من الأعمال."
+        },
+        {
+          "ref": "69:19-29",
+          "type": "miroir",
+          "apport": "Deux réactions à la remise du livre sont opposées : joie de celui qui attendait ses comptes et regret de l'autre.",
+          "apport_ar": "يقابل فرح من توقع الحساب ندم من أوتي كتابه بشماله."
+        },
+        {
+          "ref": "84:7-15",
+          "type": "precision",
+          "apport": "Réception du livre à droite et compte facile sont opposés à la réception derrière le dos et au regret.",
+          "apport_ar": "يقابل إيتاء الكتاب باليمين والحساب اليسير إيتاءه وراء الظهر والندم."
+        }
+      ],
+      "liens": [
+        "responsabilite",
+        "justice",
+        "retribution",
+        "jugement-temoins"
+      ]
+    },
+    {
+      "id": "jugement-temoins",
+      "fr": "Les témoignages",
+      "ar": "الشَّهَادَات",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "36:65",
+          "type": "precision",
+          "apport": "Les bouches sont scellées ; les mains parlent et les pieds témoignent des actes.",
+          "apport_ar": "تختم الأفواه وتتكلم الأيدي وتشهد الأرجل بما كسبوا."
+        },
+        {
+          "ref": "24:24-25",
+          "type": "miroir",
+          "apport": "Langues, mains et pieds témoignent ; la rétribution véritable s'ensuit.",
+          "apport_ar": "تشهد الألسن والأيدي والأرجل ويلي ذلك توفية الدين الحق."
+        },
+        {
+          "ref": "41:19-23",
+          "type": "precision",
+          "apport": "Ouïe, yeux et peaux témoignent ; le passage réfute l'idée que les actes seraient cachés à Allah.",
+          "apport_ar": "يشهد السمع والأبصار والجلود ويرد النص على ظن خفاء الأعمال عن الله."
+        },
+        {
+          "ref": "75:13-15",
+          "type": "miroir",
+          "apport": "L'être humain est informé de ce qu'il a avancé et différé et demeure perspicace contre lui-même malgré ses excuses.",
+          "apport_ar": "ينبأ الإنسان بما قدم وأخر وهو على نفسه بصيرة ولو ألقى معاذيره."
+        },
+        {
+          "ref": "39:69-70",
+          "type": "synthese",
+          "apport": "Livre, prophètes et témoins sont présents lors du jugement rendu en toute vérité.",
+          "apport_ar": "يوضع الكتاب ويجاء بالنبيين والشهداء ويقضى بالحق."
+        }
+      ],
+      "liens": [
+        "jugement-registre",
+        "allah-science",
+        "responsabilite",
+        "justice"
+      ]
+    },
+    {
+      "id": "jugement-balances",
+      "fr": "Les balances et la mesure",
+      "ar": "المَوَازِينُ وَالمِقْدَار",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "21:47",
+          "type": "racine",
+          "apport": "Les balances justes sont posées ; même le poids d'un grain de moutarde est pris en compte.",
+          "apport_ar": "توضع الموازين القسط ويؤتى بمثقال حبة من خردل."
+        },
+        {
+          "ref": "99:6-8",
+          "type": "miroir",
+          "apport": "Les œuvres sont montrées, y compris le bien et le mal d'un poids infime.",
+          "apport_ar": "يرى الناس أعمالهم ولو مثقال ذرة من خير أو شر."
+        },
+        {
+          "ref": "101:6-11",
+          "type": "precision",
+          "apport": "La lourdeur et la légèreté des balances sont associées à des issues différentes.",
+          "apport_ar": "يرتبط ثقل الموازين وخفتها باختلاف المصير."
+        },
+        {
+          "ref": "23:102-103",
+          "type": "miroir",
+          "apport": "La lourdeur des balances est liée au succès, leur légèreté à la perte de soi.",
+          "apport_ar": "ثقل الموازين فلاح وخفتها خسران النفس."
+        },
+        {
+          "ref": "4:40",
+          "type": "charniere",
+          "apport": "Aucun tort même infime ; la bonne action est multipliée et reçoit une récompense divine.",
+          "apport_ar": "لا يظلم الله مثقال ذرة ويضاعف الحسنة ويؤتي أجراً عظيماً."
+        }
+      ],
+      "liens": [
+        "justice",
+        "responsabilite",
+        "retribution",
+        "pardon"
+      ]
+    },
+    {
+      "id": "jugement-intercession",
+      "fr": "L'intercession et sa permission",
+      "ar": "الشَّفَاعَةُ وَالإِذْن",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:48",
+          "type": "precision",
+          "apport": "L'avertissement exclut une aide autonome, une compensation et une intercession acceptée de l'âme visée.",
+          "apport_ar": "يحذر النص من يوم لا تجزي فيه نفس عن نفس ولا تقبل منها شفاعة ولا عدل."
+        },
+        {
+          "ref": "82:17-19",
+          "type": "miroir",
+          "apport": "Nulle âme ne possède pour une autre quoi que ce soit ; le commandement appartient à Allah.",
+          "apport_ar": "لا تملك نفس لنفس شيئاً والأمر يومئذ لله."
+        },
+        {
+          "ref": "2:255",
+          "type": "precision",
+          "apport": "L'intercession auprès d'Allah est subordonnée à Sa permission.",
+          "apport_ar": "لا يشفع عند الله أحد إلا بإذنه."
+        },
+        {
+          "ref": "20:109-112",
+          "type": "precision",
+          "apport": "L'intercession ne profite qu'avec la permission d'Ar-Rahmân et Sa satisfaction quant à la parole ; les croyants qui agissent bien ne craignent pas d'injustice.",
+          "apport_ar": "تتوقف الشفاعة على إذن الرحمن ورضاه القول ولا يخاف المؤمن المحسن ظلماً ولا هضماً."
+        },
+        {
+          "ref": "19:87",
+          "type": "miroir",
+          "apport": "Le passage mentionne l'engagement pris auprès d'Ar-Rahmân dans le contexte de l'intercession.",
+          "apport_ar": "يذكر النص اتخاذ عهد عند الرحمن في سياق الشفاعة."
+        },
+        {
+          "ref": "34:23",
+          "type": "miroir",
+          "apport": "L'intercession ne profite qu'à celui à qui Allah donne permission.",
+          "apport_ar": "لا تنفع الشفاعة عنده إلا لمن أذن له."
+        },
+        {
+          "ref": "74:38-48",
+          "type": "application",
+          "apport": "Les manquements avoués et la négation du Jugement sont suivis du constat que l'intercession ne leur profite pas.",
+          "apport_ar": "يذكر الإقرار بالتقصير والتكذيب بيوم الدين ثم عدم نفع شفاعة الشافعين."
+        }
+      ],
+      "liens": [
+        "ar-rahman",
+        "rahman-promesse",
+        "allah",
+        "souverainete",
+        "responsabilite"
+      ]
+    },
+    {
+      "id": "jugement-conduite",
+      "fr": "Croire au Jugement et agir",
+      "ar": "الإِيمَانُ بِالدِّينِ وَالعَمَل",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "70:19-35",
+          "type": "application",
+          "apport": "La reconnaissance du Jour de la rétribution est associée à la prière, au droit des nécessiteux, à la maîtrise de soi, aux engagements et au témoignage véridique.",
+          "apport_ar": "يقترن التصديق بيوم الدين بالصلاة وحق المحتاجين والعفة وحفظ الأمانات والعهد والشهادة."
+        },
+        {
+          "ref": "74:38-48",
+          "type": "miroir",
+          "apport": "Les manquements avoués concernent prière, nourriture des pauvres, paroles vaines et négation du Jour de la rétribution.",
+          "apport_ar": "يشمل الإقرار ترك الصلاة وإطعام المسكين والخوض والتكذيب بيوم الدين."
+        },
+        {
+          "ref": "83:1-14",
+          "type": "application",
+          "apport": "La fraude commerciale conduit à une mise en garde contre la négation du Jour et l'effet des actes sur le cœur.",
+          "apport_ar": "يقترن التحذير من التطفيف بالتكذيب بيوم الدين وأثر الأعمال على القلب."
+        },
+        {
+          "ref": "107:1-7",
+          "type": "miroir",
+          "apport": "La négation du Dîn est rapprochée du rejet de l'orphelin, du manque d'encouragement à nourrir le pauvre, de l'ostentation et du refus d'aide.",
+          "apport_ar": "يقترن التكذيب بالدين بدع اليتيم وعدم الحض على إطعام المسكين والرياء ومنع الماعون."
+        },
+        {
+          "ref": "79:34-41",
+          "type": "precision",
+          "apport": "Le passage oppose le dépassement des limites et la préférence pour ici-bas à la crainte de comparaître et à la maîtrise des passions.",
+          "apport_ar": "يقابل الطغيان وإيثار الدنيا خوف مقام الرب ونهي النفس عن الهوى."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "sincerite",
+        "rahma-humaine",
+        "qualites",
+        "justice",
+        "responsabilite"
+      ]
+    },
+    {
+      "id": "jugement-issues",
+      "fr": "Les issues de la rétribution",
+      "ar": "مَآلَاتُ الجَزَاء",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "56:7-11",
+          "type": "precision",
+          "apport": "Le passage distingue trois groupes : les gens de droite, ceux de gauche et les devanciers rapprochés.",
+          "apport_ar": "يقسم الناس ثلاثة أزواج: أصحاب الميمنة والمشأمة والسابقون المقربون."
+        },
+        {
+          "ref": "56:41-56",
+          "type": "precision",
+          "apport": "Le texte associe la négation du rassemblement et la persistance dans le péché à la rétribution annoncée.",
+          "apport_ar": "يربط إنكار الجمع والإصرار على الحنث بما يلقاه أهله يوم الدين."
+        },
+        {
+          "ref": "82:13-19",
+          "type": "miroir",
+          "apport": "Le texte distingue bienfaisants et pervers, rappelle le Jour et affirme la souveraineté divine.",
+          "apport_ar": "يميز الأبرار والفجار ويذكر يوم الدين والأمر لله."
+        },
+        {
+          "ref": "22:56-57",
+          "type": "miroir",
+          "apport": "Le jugement d'Allah distingue ceux qui ont cru et bien agi et ceux qui ont rejeté Ses signes.",
+          "apport_ar": "يحكم الله بين المؤمنين العاملين الصالحات والمكذبين بالآيات."
+        },
+        {
+          "ref": "51:12-14",
+          "type": "precision",
+          "apport": "La question dérisoire du moment du Jour reçoit une réponse rappelant la rétribution annoncée.",
+          "apport_ar": "يأتي جواب سؤالهم عن يوم الدين بذكر ما يذوقونه من الجزاء."
+        },
+        {
+          "ref": "39:71-75",
+          "type": "synthese",
+          "apport": "Deux destinations sont décrites, avec reconnaissance de l'avertissement ou de la promesse et louange finale.",
+          "apport_ar": "يذكر مصير الفريقين والإقرار بالإنذار أو بصدق الوعد والحمد في الخاتمة."
+        }
+      ],
+      "liens": [
+        "retribution",
+        "rahman-promesse",
+        "rahim-paix",
+        "hamd-justice",
+        "jugement-rassemblement"
+      ]
+    },
+    {
+      "id": "jugement-ibrahim",
+      "fr": "Abraham : le cœur au Jour du retour",
+      "ar": "إِبْرَاهِيمُ وَالقَلْبُ السَّلِيم",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "26:77-89",
+          "type": "application",
+          "apport": "Après avoir reconnu les actes de son Seigneur, Abraham espère le pardon au Jour de la rétribution et évoque le cœur sain plutôt que les biens et enfants.",
+          "apport_ar": "بعد الإقرار بأفعال ربه يرجو إبراهيم المغفرة يوم الدين ويذكر القلب السليم دون المال والبنين."
+        },
+        {
+          "ref": "14:41",
+          "type": "miroir",
+          "apport": "Abraham demande pardon pour lui, ses parents et les croyants au Jour des comptes.",
+          "apport_ar": "يدعو إبراهيم بالمغفرة له ولوالديه وللمؤمنين يوم يقوم الحساب."
+        },
+        {
+          "ref": "37:83-87",
+          "type": "precision",
+          "apport": "Le récit présente Abraham venant à son Seigneur avec un cœur sain et questionnant l'adoration des siens.",
+          "apport_ar": "يذكر مجيء إبراهيم ربه بقلب سليم وسؤاله قومه عما يعبدون."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "rabb-ibrahim",
+        "pardon",
+        "rahma-invocation",
+        "sincerite"
+      ]
+    },
+    {
+      "id": "jugement-iblis",
+      "fr": "Iblîs : le délai et la responsabilité",
+      "ar": "إِبْلِيسُ وَالإِمْهَال",
+      "racine": "1:4",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "15:34-36",
+          "type": "racine",
+          "apport": "Le bannissement d'Iblîs est associé au Jour de la rétribution ; il demande un délai jusqu'à la résurrection.",
+          "apport_ar": "يقترن طرد إبليس بيوم الدين ويطلب الإنظار إلى يوم يبعثون."
+        },
+        {
+          "ref": "38:77-83",
+          "type": "miroir",
+          "apport": "Le récit reprend le délai demandé et accordé jusqu'au temps connu, puis mentionne sa déclaration d'égarement des humains.",
+          "apport_ar": "يتكرر طلب الإنظار والإمهال إلى الوقت المعلوم ثم إعلان إبليس الإغواء."
+        },
+        {
+          "ref": "14:21-22",
+          "type": "precision",
+          "apport": "Après le jugement, Satan déclare avoir appelé sans avoir de pouvoir contraignant sur ses partisans ; ceux-ci sont renvoyés à leur responsabilité.",
+          "apport_ar": "بعد قضاء الأمر يذكر الشيطان أنه دعاهم ولم يكن له سلطان عليهم ويردهم إلى مسؤوليتهم."
+        },
+        {
+          "ref": "17:15",
+          "type": "charniere",
+          "apport": "La guidance et l'égarement ont leurs conséquences pour la personne ; nul ne porte le fardeau d'autrui.",
+          "apport_ar": "الهداية والضلال عائدان على صاحبهما ولا تزر وازرة وزر أخرى."
+        }
+      ],
+      "liens": [
+        "responsabilite",
+        "egarement",
+        "jugement-conduite",
+        "unicite"
+      ]
+    }
+  ]
+}
