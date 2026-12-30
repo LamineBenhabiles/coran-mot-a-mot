@@ -1,0 +1,99 @@
+{
+  "racine": "1:5",
+  "titre": "Adoration et secours",
+  "etat": "pilote",
+  "concepts": [
+    {
+      "id": "adoration",
+      "fr": "Adoration exclusive",
+      "ar": "العِبَادَة",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "51:56",
+          "type": "precision",
+          "apport": "Finalité énoncée de la création des djinns et humains."
+        },
+        {
+          "ref": "21:25",
+          "type": "precision",
+          "apport": "Message commun : adorer Allah seul."
+        },
+        {
+          "ref": "16:36",
+          "type": "precision",
+          "apport": "Message d’adoration et rejet du Tâghût."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "chemin"
+      ]
+    },
+    {
+      "id": "sincerite",
+      "fr": "Sincérité",
+      "ar": "الإِخْلَاص",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "6:162-163",
+          "type": "precision",
+          "apport": "Prière, dévotion, vie et mort vouées à Allah."
+        },
+        {
+          "ref": "40:65",
+          "type": "synthese",
+          "apport": "Invocation en vouant un culte exclusif."
+        }
+      ],
+      "liens": [
+        "adoration"
+      ]
+    },
+    {
+      "id": "invocation",
+      "fr": "Invocation et proximité",
+      "ar": "الدُّعَاء",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "2:186",
+          "type": "precision",
+          "apport": "Allah répond à l’appel de celui qui L’invoque."
+        }
+      ],
+      "liens": [
+        "nom",
+        "guidance-source"
+      ]
+    },
+    {
+      "id": "confiance",
+      "fr": "Patience et confiance",
+      "ar": "الصَّبْر والتَّوَكُّل",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "2:153",
+          "type": "precision",
+          "apport": "Chercher assistance dans la patience et la prière."
+        },
+        {
+          "ref": "3:159",
+          "type": "application",
+          "apport": "Consulter, décider et se confier à Allah."
+        },
+        {
+          "ref": "65:3",
+          "type": "precision",
+          "apport": "Allah suffit à celui qui place sa confiance en Lui."
+        }
+      ],
+      "liens": [
+        "noe",
+        "adoration"
+      ]
+    }
+  ]
+}

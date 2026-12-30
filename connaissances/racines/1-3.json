@@ -1,0 +1,102 @@
+{
+  "racine": "1:3",
+  "titre": "Miséricorde",
+  "etat": "pilote",
+  "concepts": [
+    {
+      "id": "pardon",
+      "fr": "Pardon",
+      "ar": "المَغْفِرَة",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "39:53-54",
+          "type": "precision",
+          "apport": "Ne pas désespérer ; revenir à Allah."
+        },
+        {
+          "ref": "6:54",
+          "type": "precision",
+          "apport": "Pardon après repentir et réforme."
+        }
+      ],
+      "liens": [
+        "repentir"
+      ]
+    },
+    {
+      "id": "repentir",
+      "fr": "Repentir",
+      "ar": "التَّوْبَة",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "7:23",
+          "type": "application",
+          "apport": "Adam et son épouse reconnaissent leur faute et implorent pardon."
+        },
+        {
+          "ref": "2:37",
+          "type": "application",
+          "apport": "Adam reçoit des paroles et son repentir est accepté."
+        },
+        {
+          "ref": "3:135",
+          "type": "precision",
+          "apport": "Demander pardon et ne pas persister dans le mal."
+        },
+        {
+          "ref": "20:122",
+          "type": "charniere",
+          "apport": "Repentir accepté, élection et guidance."
+        }
+      ],
+      "liens": [
+        "adam",
+        "guidance-source"
+      ]
+    },
+    {
+      "id": "compassion",
+      "fr": "Compassion",
+      "ar": "الرَّأْفَة",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "22:65",
+          "type": "precision",
+          "apport": "Bienfaits et compassion envers les humains."
+        },
+        {
+          "ref": "9:117",
+          "type": "application",
+          "apport": "Repentir accueilli au moment de difficulté."
+        }
+      ],
+      "liens": [
+        "bienfaits"
+      ]
+    },
+    {
+      "id": "puissance",
+      "fr": "Puissance et miséricorde",
+      "ar": "العِزَّة والرَّحْمَة",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "26:63-68",
+          "type": "application",
+          "apport": "Sauvetage de Moïse et les siens, puis rappel d’Al-ʿAzîz Ar-Rahîm."
+        },
+        {
+          "ref": "30:50",
+          "type": "charniere",
+          "apport": "Revitalisation de la terre et pouvoir de ressusciter les morts."
+        }
+      ],
+      "liens": [
+        "jugement"
+      ]
+    }
+  ]
+}

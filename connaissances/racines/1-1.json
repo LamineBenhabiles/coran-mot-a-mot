@@ -1,0 +1,135 @@
+{
+  "racine": "1:1",
+  "titre": "Basmala",
+  "etat": "pilote",
+  "concepts": [
+    {
+      "id": "nom",
+      "fr": "Le Nom",
+      "ar": "بِسْمِ",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "96:1-5",
+          "type": "application",
+          "apport": "Lire et apprendre au nom du Créateur."
+        },
+        {
+          "ref": "27:29-31",
+          "type": "application",
+          "apport": "Salomon introduit sa lettre par la Basmala et appelle à la soumission."
+        },
+        {
+          "ref": "11:41",
+          "type": "application",
+          "apport": "Noé place le trajet et l'arrêt de l'arche au nom d’Allah."
+        },
+        {
+          "ref": "87:1",
+          "type": "precision",
+          "apport": "Glorifier le nom du Seigneur."
+        },
+        {
+          "ref": "73:8",
+          "type": "precision",
+          "apport": "Se rappeler Son nom et se consacrer à Lui."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "invocation",
+        "noe"
+      ]
+    },
+    {
+      "id": "allah",
+      "fr": "Allah",
+      "ar": "اللَّه",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "112:1-4",
+          "type": "precision",
+          "apport": "Unicité et incomparabilité."
+        },
+        {
+          "ref": "17:110",
+          "type": "charniere",
+          "apport": "Allah et Ar-Rahmân : noms par lesquels L’invoquer."
+        },
+        {
+          "ref": "59:22-24",
+          "type": "precision",
+          "apport": "Unicité, connaissance et autres noms divins."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "souverainete",
+        "ar-rahman"
+      ]
+    },
+    {
+      "id": "ar-rahman",
+      "fr": "Ar-Rahmân",
+      "ar": "الرَّحْمَٰن",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "55:1-4",
+          "type": "precision",
+          "apport": "Enseignement du Coran, création et expression."
+        },
+        {
+          "ref": "19:96",
+          "type": "precision",
+          "apport": "Amour accordé aux croyants qui accomplissent de bonnes œuvres."
+        },
+        {
+          "ref": "20:5",
+          "type": "precision",
+          "apport": "Ar-Rahmân et le Trône."
+        }
+      ],
+      "liens": [
+        "revelation",
+        "compassion",
+        "souverainete"
+      ]
+    },
+    {
+      "id": "ar-rahim",
+      "fr": "Ar-Rahîm",
+      "ar": "الرَّحِيم",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "2:37",
+          "type": "application",
+          "apport": "Acceptation du repentir d’Adam."
+        },
+        {
+          "ref": "39:53-54",
+          "type": "precision",
+          "apport": "Espérance du pardon et retour à Allah."
+        },
+        {
+          "ref": "22:65",
+          "type": "precision",
+          "apport": "Compassion et miséricorde envers les humains."
+        },
+        {
+          "ref": "26:63-68",
+          "type": "application",
+          "apport": "Le récit de Moïse se conclut par l’association puissance et miséricorde."
+        }
+      ],
+      "liens": [
+        "pardon",
+        "repentir",
+        "compassion",
+        "puissance"
+      ]
+    }
+  ]
+}

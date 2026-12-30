@@ -1,0 +1,88 @@
+{
+  "racine": "1:4",
+  "titre": "Jugement",
+  "etat": "pilote",
+  "concepts": [
+    {
+      "id": "jugement",
+      "fr": "Souveraineté au Jugement",
+      "ar": "يَوْم الدِّين",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "82:17-19",
+          "type": "precision",
+          "apport": "Ce jour-là, le commandement appartient à Allah."
+        }
+      ],
+      "liens": [
+        "souverainete"
+      ]
+    },
+    {
+      "id": "justice",
+      "fr": "Justice du Jugement",
+      "ar": "العَدْل",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "21:47",
+          "type": "precision",
+          "apport": "Balances justes ; aucune âme lésée."
+        },
+        {
+          "ref": "18:49",
+          "type": "precision",
+          "apport": "Registre des actes et absence d’injustice."
+        }
+      ],
+      "liens": [
+        "responsabilite"
+      ]
+    },
+    {
+      "id": "responsabilite",
+      "fr": "Responsabilité",
+      "ar": "المَسْؤُولِيَّة",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "99:7-8",
+          "type": "precision",
+          "apport": "Chacun verra même le bien ou le mal d’un poids infime."
+        },
+        {
+          "ref": "18:49",
+          "type": "precision",
+          "apport": "Les actes sont retrouvés dans le registre."
+        }
+      ],
+      "liens": [
+        "justice",
+        "retribution"
+      ]
+    },
+    {
+      "id": "retribution",
+      "fr": "Rétribution",
+      "ar": "الجَزَاء",
+      "etat": "pilote",
+      "preuves": [
+        {
+          "ref": "3:185",
+          "type": "precision",
+          "apport": "Rétribution complète au Jour de la Résurrection."
+        },
+        {
+          "ref": "39:75",
+          "type": "synthese",
+          "apport": "Jugement équitable et louange finale."
+        }
+      ],
+      "liens": [
+        "gratitude",
+        "justice"
+      ]
+    }
+  ]
+}

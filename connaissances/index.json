@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "racines": [
+    {
+      "ref": "1:1",
+      "titre": "Basmala",
+      "fichier": "connaissances/racines/1-1.json",
+      "ids": [
+        "nom",
+        "allah",
+        "ar-rahman",
+        "ar-rahim"
+      ]
+    },
+    {
+      "ref": "1:2",
+      "titre": "Louange et Seigneurie",
+      "fichier": "connaissances/racines/1-2.json",
+      "ids": [
+        "creation",
+        "bienfaits",
+        "gratitude",
+        "souverainete"
+      ]
+    },
+    {
+      "ref": "1:3",
+      "titre": "Miséricorde",
+      "fichier": "connaissances/racines/1-3.json",
+      "ids": [
+        "pardon",
+        "repentir",
+        "compassion",
+        "puissance"
+      ]
+    },
+    {
+      "ref": "1:4",
+      "titre": "Jugement",
+      "fichier": "connaissances/racines/1-4.json",
+      "ids": [
+        "jugement",
+        "justice",
+        "responsabilite",
+        "retribution"
+      ]
+    },
+    {
+      "ref": "1:5",
+      "titre": "Adoration et secours",
+      "fichier": "connaissances/racines/1-5.json",
+      "ids": [
+        "adoration",
+        "sincerite",
+        "invocation",
+        "confiance"
+      ]
+    },
+    {
+      "ref": "1:6",
+      "titre": "Guidance",
+      "fichier": "connaissances/racines/1-6.json",
+      "ids": [
+        "guidance-source",
+        "revelation",
+        "chemin",
+        "constance"
+      ]
+    },
+    {
+      "ref": "1:7",
+      "titre": "Chemins humains",
+      "fichier": "connaissances/racines/1-7.json",
+      "ids": [
+        "favorises",
+        "qualites",
+        "colere",
+        "egarement"
+      ]
+    }
+  ],
+  "concepts": {
+    "nom": "connaissances/racines/1-1.json",
+    "allah": "connaissances/racines/1-1.json",
+    "ar-rahman": "connaissances/racines/1-1.json",
+    "ar-rahim": "connaissances/racines/1-1.json",
+    "creation": "connaissances/racines/1-2.json",
+    "bienfaits": "connaissances/racines/1-2.json",
+    "gratitude": "connaissances/racines/1-2.json",
+    "souverainete": "connaissances/racines/1-2.json",
+    "pardon": "connaissances/racines/1-3.json",
+    "repentir": "connaissances/racines/1-3.json",
+    "compassion": "connaissances/racines/1-3.json",
+    "puissance": "connaissances/racines/1-3.json",
+    "jugement": "connaissances/racines/1-4.json",
+    "justice": "connaissances/racines/1-4.json",
+    "responsabilite": "connaissances/racines/1-4.json",
+    "retribution": "connaissances/racines/1-4.json",
+    "adoration": "connaissances/racines/1-5.json",
+    "sincerite": "connaissances/racines/1-5.json",
+    "invocation": "connaissances/racines/1-5.json",
+    "confiance": "connaissances/racines/1-5.json",
+    "guidance-source": "connaissances/racines/1-6.json",
+    "revelation": "connaissances/racines/1-6.json",
+    "chemin": "connaissances/racines/1-6.json",
+    "constance": "connaissances/racines/1-6.json",
+    "favorises": "connaissances/racines/1-7.json",
+    "qualites": "connaissances/racines/1-7.json",
+    "colere": "connaissances/racines/1-7.json",
+    "egarement": "connaissances/racines/1-7.json",
+    "unicite": "connaissances/concepts/transversaux.json",
+    "adam": "connaissances/concepts/transversaux.json",
+    "noe": "connaissances/concepts/transversaux.json"
+  },
+  "convergences": "connaissances/convergences.json",
+  "progression": "connaissances/progression.json",
+  "ressources_existantes": [
+    "arbre/basmala.json",
+    "themes/progression.json"
+  ]
+}
