@@ -213,7 +213,16 @@
     "moussa-peuple": "connaissances/concepts/moussa.json",
     "moussa-apprentissage": "connaissances/concepts/moussa.json",
     "moussa-qaroun": "connaissances/concepts/moussa.json",
-    "moussa-livre": "connaissances/concepts/moussa.json"
+    "moussa-livre": "connaissances/concepts/moussa.json",
+    "noe-appel": "connaissances/concepts/noe.json",
+    "noe-patience": "connaissances/concepts/noe.json",
+    "noe-pardon-creation": "connaissances/concepts/noe.json",
+    "noe-objections": "connaissances/concepts/noe.json",
+    "noe-confiance": "connaissances/concepts/noe.json",
+    "noe-arche": "connaissances/concepts/noe.json",
+    "noe-famille": "connaissances/concepts/noe.json",
+    "noe-heritage": "connaissances/concepts/noe.json",
+    "noe-rappel": "connaissances/concepts/noe.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",

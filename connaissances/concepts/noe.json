@@ -1,0 +1,474 @@
+{
+  "concepts": [
+    {
+      "id": "noe-appel",
+      "fr": "Appel : unicité, avertissement et miséricorde",
+      "ar": "الدعوة والتوحيد والإنذار والرحمة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "71:1-4",
+          "type": "racine",
+          "apport": "La mission est formulée par l’avertissement, l’adoration, la vigilance envers Allah, l’obéissance au messager, le pardon et le terme fixé.",
+          "apport_ar": "تُبيّن الرسالة بالإنذار والعبادة والتقوى وطاعة الرسول والمغفرة والأجل المسمى."
+        },
+        {
+          "ref": "7:59-64",
+          "type": "precision",
+          "apport": "Le Seigneur des mondes envoie un messager humain qui transmet, conseille et appelle à la vigilance afin que la miséricorde soit accordée ; le démenti est opposé au salut.",
+          "apport_ar": "يرسل رب العالمين رسولًا يبلغ وينصح ويدعو إلى التقوى رجاء الرحمة، ويقابل التكذيب بالنجاة."
+        },
+        {
+          "ref": "11:25-26",
+          "type": "reprise",
+          "apport": "L’appel est condensé en avertissement explicite, adoration exclusive et crainte du châtiment.",
+          "apport_ar": "يختصر النداء في الإنذار المبين وعبادة الله وحده والخوف من عذاب اليوم الأليم."
+        },
+        {
+          "ref": "23:23-26",
+          "type": "precision",
+          "apport": "L’invitation à adorer Allah est confrontée aux objections sur l’humanité du messager, ses intentions, la tradition des ancêtres et l’accusation de folie.",
+          "apport_ar": "تقابل الدعوة إلى عبادة الله باعتراضات على بشرية الرسول ومقصده وبحجة الآباء وتهمة الجنون."
+        },
+        {
+          "ref": "26:105-110",
+          "type": "reprise",
+          "apport": "Le messager se présente comme digne de confiance, répète la vigilance et l’obéissance, et ne demande aucun salaire.",
+          "apport_ar": "يصف نفسه بالأمانة ويكرر التقوى والطاعة وينفي طلب الأجر."
+        }
+      ],
+      "liens": [
+        "noe",
+        "unicite",
+        "adoration",
+        "misericorde",
+        "jugement",
+        "rabb-messagers",
+        "sincerite"
+      ]
+    },
+    {
+      "id": "noe-patience",
+      "fr": "Patience : persévérance et diversité des moyens",
+      "ar": "الصبر وتنويع أساليب الدعوة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "71:5-9",
+          "type": "precision",
+          "apport": "Noé décrit ses efforts de nuit et de jour, en public et en privé ; la fuite, la fermeture des oreilles et l’orgueil contrastent avec la diversité de son approche.",
+          "apport_ar": "يصف نوح دعوته ليلًا ونهارًا وجهارًا وإسرارًا، ويقابل تنوعها فرار القوم وإعراضهم واستكبارهم."
+        },
+        {
+          "ref": "29:14-15",
+          "type": "precision",
+          "apport": "Le texte indique un séjour parmi son peuple de mille ans moins cinquante ; il ne précise pas ici son âge total. Le sauvetage devient un signe.",
+          "apport_ar": "يذكر لبثه في قومه ألف سنة إلا خمسين عامًا، ولا يحدد هنا عمره الكلي؛ وتصبح النجاة آية."
+        },
+        {
+          "ref": "11:32-34",
+          "type": "reprise",
+          "apport": "L’accusation de multiplier les discussions est opposée à la limite du conseil du messager : Allah est le Seigneur et le retour est vers Lui.",
+          "apport_ar": "تقابل تهمة كثرة الجدال ببيان حد النصح وربوبية الله والرجوع إليه."
+        },
+        {
+          "ref": "11:49",
+          "type": "synthese",
+          "apport": "Après le récit, l’ordre de patienter et l’annonce de l’issue pour les pieux orientent la lecture vers les destinataires du Coran.",
+          "apport_ar": "بعد القصة يأتي الأمر بالصبر وبيان أن العاقبة للمتقين."
+        }
+      ],
+      "liens": [
+        "noe",
+        "constance",
+        "guidance-messager",
+        "guidance-reponse",
+        "egarement-sens"
+      ]
+    },
+    {
+      "id": "noe-pardon-creation",
+      "fr": "Pardon, dons et signes de la création",
+      "ar": "الاستغفار والنعم وآيات الخلق",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "71:10-12",
+          "type": "precision",
+          "apport": "L’appel au pardon est associé dans ce discours à la pluie, aux biens, aux enfants, aux jardins et aux rivières : une invitation adressée au peuple de Noé, non une garantie individuelle de richesse.",
+          "apport_ar": "يرتبط الاستغفار في خطاب نوح بالمطر والأموال والبنين والجنات والأنهار؛ وهو خطاب لقومه لا ضمان للغنى لكل فرد."
+        },
+        {
+          "ref": "71:13-20",
+          "type": "precision",
+          "apport": "La réflexion passe de la création par étapes aux cieux, au soleil et à la lune, puis à la terre, au retour en elle, à la résurrection et aux chemins.",
+          "apport_ar": "ينتقل الاستدلال من الخلق أطوارًا إلى السماوات والشمس والقمر ثم الأرض والإعادة والإخراج والسبل."
+        },
+        {
+          "ref": "71:3-4",
+          "type": "synthese",
+          "apport": "Pardon et délai sont rattachés à l’adoration, la vigilance et l’obéissance, tandis que le terme fixé ne peut être différé lorsqu’il arrive.",
+          "apport_ar": "ترتبط المغفرة والإمهال بالعبادة والتقوى والطاعة، ولا يؤخر الأجل إذا جاء."
+        }
+      ],
+      "liens": [
+        "noe",
+        "pardon",
+        "repentir",
+        "creation",
+        "bienfaits",
+        "jugement-resurrection",
+        "hamd"
+      ]
+    },
+    {
+      "id": "noe-objections",
+      "fr": "Objections : statut social, imitation et idoles",
+      "ar": "اعتراضات القوم والتمييز والتقليد والأصنام",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "11:27-34",
+          "type": "precision",
+          "apport": "Les notables méprisent les croyants et contestent la condition humaine du messager ; il refuse de les repousser, nie posséder les trésors ou connaître l’invisible et rappelle qu’Allah connaît les âmes.",
+          "apport_ar": "يحتقر الملأ المؤمنين ويعترضون على بشرية الرسول؛ فيرفض طردهم وينفي امتلاك الخزائن وعلم الغيب ويذكر علم الله بما في النفوس."
+        },
+        {
+          "ref": "26:111-116",
+          "type": "precision",
+          "apport": "Le mépris social est opposé à la responsabilité du compte auprès du Seigneur et au refus d’expulser les croyants ; les menaces manifestent le rejet.",
+          "apport_ar": "يقابل احتقار الأتباع بحسابهم على الرب ورفض طرد المؤمنين، ثم تظهر التهديدات."
+        },
+        {
+          "ref": "23:24-25",
+          "type": "reprise",
+          "apport": "Le recours à la tradition des ancêtres et à l’hypothèse d’anges accompagne l’accusation de folie.",
+          "apport_ar": "ترد حجة الآباء وافتراض نزول الملائكة وتهمة الجنون."
+        },
+        {
+          "ref": "71:21-24",
+          "type": "precision",
+          "apport": "Le discours nomme des idoles, la désobéissance et le rôle de personnes dont biens et enfants ne font qu’accroître la perte ; les stratégies qui égarent sont dénoncées.",
+          "apport_ar": "يذكر العصيان واتباع من زاده ماله وولده خسارًا والمكر وأسماء الأصنام وإضلال الكثير."
+        }
+      ],
+      "liens": [
+        "noe",
+        "allah-association",
+        "egarement-imitation",
+        "justice",
+        "sincerite",
+        "responsabilite",
+        "ibrahim-idoles"
+      ]
+    },
+    {
+      "id": "noe-confiance",
+      "fr": "Confiance, sincérité et invocation du secours",
+      "ar": "التوكل والإخلاص ودعاء النصرة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "10:71-74",
+          "type": "precision",
+          "apport": "Devant le rejet, Noé annonce sa confiance exclusive en Allah, ne demande pas de salaire et se dit soumis ; la délivrance et la succession suivent.",
+          "apport_ar": "يعلن نوح توكله على الله ولا يسأل أجرًا ويذكر الإسلام، ثم النجاة والاستخلاف."
+        },
+        {
+          "ref": "23:26-30",
+          "type": "application",
+          "apport": "La demande de secours reçoit la révélation concernant l’arche ; la louange après le salut et l’invocation du débarquement béni sont enseignées.",
+          "apport_ar": "يعقب دعاء النصرة الوحي بصنع الفلك وتعليم الحمد بعد النجاة ودعاء المنزل المبارك."
+        },
+        {
+          "ref": "26:117-122",
+          "type": "precision",
+          "apport": "Noé demande qu’Allah tranche et le sauve avec les croyants ; la conclusion associe le salut à la puissance et à la miséricorde du Seigneur.",
+          "apport_ar": "يدعو نوح بالفتح والنجاة مع المؤمنين، ويختم السياق بالعزة والرحمة."
+        },
+        {
+          "ref": "54:9-17",
+          "type": "reprise",
+          "apport": "Devant le démenti et la violence du rejet, l’invocation de secours est suivie du déluge et du rappel de la leçon.",
+          "apport_ar": "بعد التكذيب والزجر يأتي دعاء الانتصار ثم الطوفان وترك الآية للاتعاظ."
+        },
+        {
+          "ref": "71:25-28",
+          "type": "precision",
+          "apport": "Le texte présente la conséquence des fautes et les invocations de Noé concernant son peuple, puis le pardon pour lui, ses parents et les croyants. À lire dans ce contexte prophétique particulier.",
+          "apport_ar": "يذكر عاقبة الخطايا ودعاء نوح على قومه ثم المغفرة له ولوالديه والمؤمنين، في سياق رسالته الخاص."
+        }
+      ],
+      "liens": [
+        "noe",
+        "confiance",
+        "sincerite",
+        "secours",
+        "invocation",
+        "jugement",
+        "moussa-mer"
+      ]
+    },
+    {
+      "id": "noe-arche",
+      "fr": "Arche : révélation, salut et reconnaissance",
+      "ar": "الفلك والوحي والنجاة والشكر",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "11:36-44",
+          "type": "precision",
+          "apport": "Après l’annonce qu’aucun autre croyant ne viendra, l’arche est construite selon la révélation ; sa course et son arrêt sont au nom d’Allah, le Pardonneur et le Miséricordieux, puis elle s’établit sur le Jûdî.",
+          "apport_ar": "بعد الإخبار بعدم إيمان غير من آمن يصنع الفلك بالوحي، ومجراه ومرساه باسم الله الغفور الرحيم، ثم يستوي على الجودي."
+        },
+        {
+          "ref": "11:48-49",
+          "type": "precision",
+          "apport": "Le débarquement est associé à la paix, aux bénédictions et à la distinction des réponses de communautés à venir.",
+          "apport_ar": "يرتبط الهبوط بالسلام والبركات واختلاف عواقب أمم تأتي بعده."
+        },
+        {
+          "ref": "23:27-30",
+          "type": "precision",
+          "apport": "Le chargement et les exceptions annoncées sont suivis de la louange prescrite pour le sauvetage et de la demande d’un lieu béni.",
+          "apport_ar": "يتبع حمل الأزواج والأهل مع الاستثناء حمد الله على النجاة ودعاء المنزل المبارك."
+        },
+        {
+          "ref": "54:11-17",
+          "type": "precision",
+          "apport": "Le récit décrit les eaux du ciel et de la terre, les planches et les clous, la protection divine et le signe laissé pour le rappel.",
+          "apport_ar": "يصف ماء السماء وعيون الأرض والألواح والدسر والحفظ وترك الآية للذكر."
+        },
+        {
+          "ref": "21:76-77",
+          "type": "synthese",
+          "apport": "L’appel exaucé, la délivrance de la grande angoisse et le secours contre le démenti sont condensés.",
+          "apport_ar": "يلخص إجابة النداء والنجاة من الكرب العظيم والنصر على المكذبين."
+        },
+        {
+          "ref": "69:11-12",
+          "type": "reprise",
+          "apport": "Sans nommer Noé ici, le passage fait du transport dans l’arche une mémoire à conserver.",
+          "apport_ar": "لا يذكر نوحًا بالاسم هنا، ويجعل الحمل في الجارية تذكرة تعيها أذن واعية."
+        }
+      ],
+      "liens": [
+        "noe",
+        "nom",
+        "ar-rahim",
+        "rahma-secours",
+        "hamd",
+        "gratitude",
+        "secours"
+      ]
+    },
+    {
+      "id": "noe-famille",
+      "fr": "Famille, foi et limites de la connaissance",
+      "ar": "الأهل والإيمان وحدود العلم",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "11:40-44",
+          "type": "application",
+          "apport": "L’ordre d’embarquer comporte une exception ; le fils compte sur le refuge d’une montagne, tandis que Noé rappelle que seule la miséricorde protège de l’ordre d’Allah.",
+          "apport_ar": "يستثني الأمر بالحمل من سبق عليه القول؛ ويلجأ الابن في ظنه إلى الجبل ويذكر نوح أنه لا عاصم إلا من رحم الله."
+        },
+        {
+          "ref": "11:45-47",
+          "type": "precision",
+          "apport": "Noé invoque la promesse à propos de son fils ; il reçoit une correction relative à la famille et à ce qu’il ne connaît pas, puis demande protection, pardon et miséricorde. Le passage ne justifie pas de spéculer sur sa filiation biologique.",
+          "apport_ar": "ينادي نوح ربه مستندًا إلى الوعد في شأن ابنه، فيأتيه التصحيح في الأهل وحدود العلم ثم يستعيذ ويطلب المغفرة والرحمة؛ لا مسوغ للتكهن بالنسب البيولوجي."
+        },
+        {
+          "ref": "66:10",
+          "type": "miroir",
+          "apport": "La femme de Noé et celle de Lot constituent un exemple où le lien conjugal avec des serviteurs vertueux ne suffit pas à échapper à la rétribution. Le texte ne détaille pas ici la nature de la trahison.",
+          "apport_ar": "امرأتا نوح ولوط مثل في أن الزواج من عبد صالح لا يغني عن الجزاء؛ ولا يفصل النص هنا نوع الخيانة."
+        },
+        {
+          "ref": "71:28",
+          "type": "precision",
+          "apport": "La prière finale distingue les parents et l’entrée croyante dans sa demeure, et s’étend aux croyants et croyantes.",
+          "apport_ar": "يدعو لوالديه ولمن دخل بيته مؤمنًا وللمؤمنين والمؤمنات."
+        }
+      ],
+      "liens": [
+        "noe",
+        "responsabilite",
+        "justice",
+        "pardon",
+        "misericorde",
+        "allah-science",
+        "confiance",
+        "ibrahim-pere"
+      ]
+    },
+    {
+      "id": "noe-heritage",
+      "fr": "Descendance, mémoire et continuité prophétique",
+      "ar": "الذرية والذكر واستمرار الرسالات",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "37:75-82",
+          "type": "synthese",
+          "apport": "L’invocation exaucée, le salut, la continuité de sa descendance, le souvenir, la paix et la récompense des bienfaisants sont réunis.",
+          "apport_ar": "تجتمع إجابة الدعاء والنجاة وبقاء الذرية والذكر والسلام وجزاء المحسنين."
+        },
+        {
+          "ref": "17:3",
+          "type": "precision",
+          "apport": "Noé est qualifié de serviteur très reconnaissant dans l’adresse aux descendants de ceux qui furent transportés avec lui.",
+          "apport_ar": "يوصف نوح بأنه عبد شكور في خطاب ذرية من حمل الله معه."
+        },
+        {
+          "ref": "19:58",
+          "type": "synthese",
+          "apport": "Les prophètes favorisés comprennent ceux issus des personnes transportées avec Noé ; guidance, élection et prosternation devant les signes du Tout-Miséricordieux sont réunies.",
+          "apport_ar": "يذكر من النبيين المنعم عليهم من حمل الله مع نوح، مع الهداية والاجتباء والسجود عند تلاوة آيات الرحمن."
+        },
+        {
+          "ref": "57:26",
+          "type": "precision",
+          "apport": "La prophétie et le Livre sont établis dans la descendance de Noé et Abraham, mais les réponses de leurs descendants diffèrent.",
+          "apport_ar": "جعلت النبوة والكتاب في ذرية نوح وإبراهيم مع تفاوت الاستجابة بين الهداية والفسق."
+        },
+        {
+          "ref": "3:33",
+          "type": "reprise",
+          "apport": "Noé figure parmi ceux qu’Allah a élus.",
+          "apport_ar": "نوح من الذين اصطفاهم الله."
+        },
+        {
+          "ref": "6:84-90",
+          "type": "reprise",
+          "apport": "Noé est cité comme guidé antérieurement dans une série de prophètes dont la guidance est donnée en exemple.",
+          "apport_ar": "يذكر نوح ممن هداهم الله من قبل في سياق الأنبياء الذين يقتدى بهداهم."
+        },
+        {
+          "ref": "4:163",
+          "type": "reprise",
+          "apport": "La révélation à Noé apparaît dans le rappel de la continuité de l’inspiration prophétique.",
+          "apport_ar": "يذكر الوحي إلى نوح في سياق استمرار الوحي إلى الأنبياء."
+        },
+        {
+          "ref": "33:7",
+          "type": "reprise",
+          "apport": "Noé est nommé parmi les prophètes liés par un engagement solennel.",
+          "apport_ar": "يذكر نوح في النبيين الذين أخذ منهم ميثاق غليظ."
+        },
+        {
+          "ref": "42:13",
+          "type": "synthese",
+          "apport": "La religion prescrite à Noé est rapprochée de celle des autres messagers ; l’ordre est d’établir la religion sans division.",
+          "apport_ar": "يربط ما وصى به نوحًا بما أوصى به الرسل من إقامة الدين وعدم التفرق فيه."
+        }
+      ],
+      "liens": [
+        "noe",
+        "gratitude",
+        "favorises",
+        "chemin-prophetes",
+        "revelation",
+        "ibrahim-descendance",
+        "moussa-livre"
+      ]
+    },
+    {
+      "id": "noe-rappel",
+      "fr": "Le récit comme miroir pour les peuples suivants",
+      "ar": "القصة عبرة للأقوام اللاحقة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:69",
+          "type": "application",
+          "apport": "Dans le discours de Hûd, la succession après le peuple de Noé et les bienfaits appellent à la reconnaissance.",
+          "apport_ar": "في خطاب هود يذكّر بالاستخلاف بعد قوم نوح وآلاء الله."
+        },
+        {
+          "ref": "9:70",
+          "type": "reprise",
+          "apport": "Le peuple de Noé figure parmi les peuples auxquels les messagers ont apporté des preuves ; l’injustice est attribuée à leurs propres actes.",
+          "apport_ar": "قوم نوح من الأقوام الذين جاءتهم رسلهم بالبينات، والظلم من أنفسهم."
+        },
+        {
+          "ref": "11:89",
+          "type": "application",
+          "apport": "Shuayb avertit son peuple en invoquant notamment le sort du peuple de Noé.",
+          "apport_ar": "يحذر شعيب قومه من مصير كالمصير الذي أصاب قوم نوح."
+        },
+        {
+          "ref": "14:9",
+          "type": "reprise",
+          "apport": "Le souvenir du peuple de Noé ouvre une série de peuples auxquels sont venus des messagers avec des preuves.",
+          "apport_ar": "يذكر قوم نوح أولًا في سياق الأقوام الذين جاءتهم رسلهم بالبينات."
+        },
+        {
+          "ref": "17:17",
+          "type": "reprise",
+          "apport": "La mention des générations après Noé accompagne l’affirmation de la connaissance divine des fautes.",
+          "apport_ar": "يذكر هلاك القرون من بعد نوح مع خبرة الله وبصره بذنوب عباده."
+        },
+        {
+          "ref": "22:42-44",
+          "type": "reprise",
+          "apport": "Le démenti par le peuple de Noé est rappelé parmi les oppositions aux messagers.",
+          "apport_ar": "يذكر تكذيب قوم نوح في سياق تكذيب الرسل."
+        },
+        {
+          "ref": "25:37",
+          "type": "precision",
+          "apport": "La noyade du peuple ayant démenti les messagers devient un signe pour les hommes.",
+          "apport_ar": "يجعل إغراق قوم نوح المكذبين للرسل آية للناس."
+        },
+        {
+          "ref": "38:12-14",
+          "type": "reprise",
+          "apport": "Le peuple de Noé figure dans la série des dénégateurs des messagers.",
+          "apport_ar": "يرد قوم نوح ضمن الأحزاب المكذبين للرسل."
+        },
+        {
+          "ref": "40:5-6",
+          "type": "precision",
+          "apport": "Le rappel rapproche le démenti de Noé et les coalitions suivantes : tentative contre les messagers, réfutation par le faux et sanction.",
+          "apport_ar": "يربط تكذيب قوم نوح ومن بعدهم بالهم بالرسول والجدال بالباطل والعقاب."
+        },
+        {
+          "ref": "40:30-34",
+          "type": "application",
+          "apport": "Le croyant de la famille de Pharaon rappelle aux siens le sort du peuple de Noé et la justice divine ; le récit ancien devient un avertissement dans le récit de Moïse.",
+          "apport_ar": "يذكر مؤمن آل فرعون قومه بمصير قوم نوح وينفي إرادة الظلم للعباد، فتعود القصة عبرة في قصة موسى."
+        },
+        {
+          "ref": "50:12-14",
+          "type": "reprise",
+          "apport": "Le peuple de Noé est cité parmi les peuples qui ont démenti les messagers.",
+          "apport_ar": "يذكر قوم نوح ضمن الأقوام المكذبين للرسل."
+        },
+        {
+          "ref": "51:46",
+          "type": "reprise",
+          "apport": "Le peuple de Noé est évoqué comme peuple transgresseur dans un rappel des peuples antérieurs.",
+          "apport_ar": "يذكر قوم نوح قبلهم بوصفهم قومًا فاسقين."
+        },
+        {
+          "ref": "53:52",
+          "type": "precision",
+          "apport": "Le peuple de Noé est qualifié de particulièrement injuste et transgresseur dans la série évoquée.",
+          "apport_ar": "يوصف قوم نوح في سياق الأقوام بأنهم كانوا أظلم وأطغى."
+        }
+      ],
+      "liens": [
+        "noe",
+        "responsabilite",
+        "jugement",
+        "colere-rejet",
+        "egarement-imitation",
+        "moussa-croyant-pharaon",
+        "shuayb"
+      ]
+    }
+  ]
+}
