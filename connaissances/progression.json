@@ -1,21 +1,20 @@
 {
-  "iteration": 2,
+  "iteration": 3,
   "date": "2026-12-29",
-  "source_commit": "6386a9d4b0d581c34eb1a093e782c753af19b96e",
-  "etat": "nom-en-revue",
+  "source_commit": "db6ed02afb6bea47561f619462e589c8ec7cfe3d",
+  "etat": "allah-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 10,
-  "convergences": 5,
+  "concepts_transversaux": 18,
+  "convergences": 10,
   "portee": "Références et lectures pilotes ; ni inventaire exhaustif ni validation exégétique. La couverture des 114 sourates reste à mesurer.",
   "prochaine_tache": {
-    "id": "I03",
+    "id": "I04",
     "racine": "1:1",
-    "concept": "allah",
-    "action": "Approfondir Allah et l’unicité à partir des preuves du registre (112:1-4, 17:110, 59:22-24), rechercher les passages pertinents, étudier le contexte et enrichir les branches et convergences. Reprendre la traduction progressive des notes du socle I01. Vérifier et fusionner l’interface I02 si les tests réels réussissent."
+    "concept": "ar-rahman",
+    "action": "Examiner les emplois d’Ar-Rahmân : révélation, création, souveraineté, invocation et comportement. Distinguer les manifestations directement attestées et les rapprochements avec Ar-Rahîm ; ne pas imposer de distinction absolue. Maintenir le contrôle de l’interface I02."
   },
   "file_attente": [
-    "allah",
     "ar-rahman",
     "ar-rahim",
     "1:2",
@@ -31,26 +30,30 @@
     "Interface de graphe et compatibilité hors ligne : non modifiées dans I01."
   ],
   "controles_techniques": {
-    "references": 117,
-    "unique": 101,
-    "surahs": 46,
+    "references": 159,
+    "unique": 133,
+    "surahs": 53,
     "errors": [],
-    "source_changed_surahs": [],
-    "concepts": 38,
+    "source_changed_surahs": [
+      25
+    ],
+    "concepts": 46,
     "liens_introuvables": 0,
     "lexique": {
-      "occurrences": 40,
-      "versets": 37,
-      "directs": 27,
-      "miroirs": 4,
-      "autres_sens": 6
+      "nom_occurrences": 2701,
+      "nom_versets": 1824,
+      "nom_sourates": 85,
+      "formule_versets": 36,
+      "formule_occurrences": 37,
+      "formule_contextualises_I03": 18
     },
-    "limitations": "Analyse lexicale non exhaustive sémantiquement ; contenu en revue éditoriale. Interface préparée, simulation DOM réussie, vérification visuelle et intégration hors ligne non effectuées : Chromium local indisponible."
+    "corpus": "Les deux fichiers différents du snapshot ont été vérifiés dans la version actuelle ; le passage 25:58 et ses bornes sont confirmés.",
+    "limitations": "Recherche lexicale et sélection contextuelle, non exhaustive sémantiquement. Aucun nouveau contrôle visuel réel de l’interface ; Chromium local toujours indisponible."
   },
   "derniere_etape": {
-    "id": "I02",
-    "resultat": "Recherche lexicale du Nom et examen ciblé des passages. Six sous-branches du Nom et un récit transversal Salomon ; renvois à quatre passages déjà présents dans l’arbre Basmala. Les branches I01 restent pilotes. Le nom est en revue éditoriale, pas un inventaire sémantique exhaustif.",
-    "audit": "connaissances/recherches/nom-i02.json"
+    "id": "I03",
+    "resultat": "Allah et unicité approfondis ; huit concepts ajoutés (quatre dimensions et quatre récits). Cinq convergences supplémentaires. 36 versets de la formule la ilaha illa repérés, dont 18 contextualisés par les preuves I03 ; les autres conservés à reprendre.",
+    "audit": "connaissances/recherches/allah-i03.json"
   },
   "interface": {
     "etat": "preparee-non-publiee",

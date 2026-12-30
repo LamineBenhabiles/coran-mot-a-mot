@@ -117,7 +117,15 @@
     "nom-rites": "connaissances/concepts/nom.json",
     "nom-lieux": "connaissances/concepts/nom.json",
     "nom-discernement": "connaissances/concepts/nom.json",
-    "salomon": "connaissances/concepts/nom.json"
+    "salomon": "connaissances/concepts/nom.json",
+    "allah-incomparabilite": "connaissances/concepts/allah.json",
+    "allah-vivant": "connaissances/concepts/allah.json",
+    "allah-science": "connaissances/concepts/allah.json",
+    "allah-association": "connaissances/concepts/allah.json",
+    "ibrahim": "connaissances/concepts/allah.json",
+    "moussa": "connaissances/concepts/allah.json",
+    "younous": "connaissances/concepts/allah.json",
+    "yusuf": "connaissances/concepts/allah.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",
