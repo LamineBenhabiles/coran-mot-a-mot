@@ -1,0 +1,639 @@
+{
+  "concepts": [
+    {
+      "id": "guidance-creation",
+      "fr": "La guidance donnée à toute création",
+      "ar": "هِدَايَةُ الخَلْق",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "20:50",
+          "type": "precision",
+          "apport": "Moïse décrit à Pharaon le Seigneur qui a donné à chaque chose sa création, puis l'a guidée.",
+          "apport_ar": "يصف موسى ربه لفرعون بأنه أعطى كل شيء خلقه ثم هدى."
+        },
+        {
+          "ref": "87:2-3",
+          "type": "reprise",
+          "apport": "Créer, façonner, déterminer et guider sont énoncés à la suite.",
+          "apport_ar": "يتوالى الخلق والتسوية والتقدير والهداية."
+        },
+        {
+          "ref": "76:3",
+          "type": "precision",
+          "apport": "L'être humain a été guidé au chemin, qu'il soit reconnaissant ou ingrat : la voie lui est montrée et sa réponse diffère.",
+          "apport_ar": "هُدي الإنسان السبيل إما شاكراً وإما كفوراً، فالسبيل مبين والاستجابة تختلف."
+        },
+        {
+          "ref": "90:8-11",
+          "type": "precision",
+          "apport": "Après les yeux, la langue et les lèvres, les deux voies sont montrées ; puis vient le reproche de ne pas s'engager dans la voie difficile.",
+          "apport_ar": "بعد العينين واللسان والشفتين ذُكرت هداية النجدين، ثم اللوم على ترك اقتحام العقبة."
+        },
+        {
+          "ref": "91:7-10",
+          "type": "miroir",
+          "apport": "L'âme a reçu l'inspiration de son immoralité et de sa piété ; réussir est la purifier, échouer est la corrompre.",
+          "apport_ar": "أُلهمت النفس فجورها وتقواها؛ أفلح من زكاها وخاب من دساها."
+        },
+        {
+          "ref": "26:78",
+          "type": "charniere",
+          "apport": "Abraham unit les deux : Celui qui m'a créé, c'est Lui qui me guide.",
+          "apport_ar": "يجمع إبراهيم بين الخلق والهداية."
+        }
+      ],
+      "liens": [
+        "creation",
+        "guidance",
+        "rabb-alamin",
+        "responsabilite"
+      ],
+      "question": "La guidance concerne-t-elle seulement les croyants ?",
+      "question_ar": "هل الهداية خاصة بالمؤمنين؟",
+      "synthese": {
+        "fr": "Le Coran emploie aussi ce mot pour ce qui est donné à chaque créature (20:50) et pour la voie montrée à tout être humain (76:3). La demande de 1:6 est à lire avec ces emplois, sans les confondre : ici, on demande d'être conduit sur le droit chemin.",
+        "ar": "يستعمل القرآن الهداية أيضاً لما أُعطيه كل مخلوق (20:50) وللسبيل المبين لكل إنسان (76:3)، وطلب الفاتحة هو الهداية إلى الصراط المستقيم."
+      }
+    },
+    {
+      "id": "guidance-demande",
+      "fr": "Demander la guidance : les prières du Coran",
+      "ar": "سُؤَالُ الهِدَايَة",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "3:8",
+          "type": "application",
+          "apport": "Demande de ne pas dévier après avoir été guidé, jointe à une demande de miséricorde.",
+          "apport_ar": "سؤال الثبات بعد الهدى مع سؤال الرحمة."
+        },
+        {
+          "ref": "18:10",
+          "type": "application",
+          "apport": "Les jeunes de la Caverne demandent la miséricorde et la droiture dans leur affaire, au moment de se réfugier.",
+          "apport_ar": "يسأل الفتية الرحمة والرشد في أمرهم حين أووا إلى الكهف."
+        },
+        {
+          "ref": "18:13-14",
+          "type": "precision",
+          "apport": "La suite du récit dit qu'ils croyaient, que leur guidance fut accrue et leurs cœurs affermis.",
+          "apport_ar": "يذكر السياق إيمانهم وزيادة هداهم والربط على قلوبهم."
+        },
+        {
+          "ref": "18:24",
+          "type": "application",
+          "apport": "Après un oubli, il est enseigné de se rappeler le Seigneur et d'espérer être guidé plus près de ce qui est juste.",
+          "apport_ar": "عند النسيان يُذكر الرب ويُرجى أن يهدي إلى أقرب رشداً."
+        },
+        {
+          "ref": "28:22",
+          "type": "application",
+          "apport": "Fuyant vers Madyan, Moïse espère que son Seigneur le guide sur la voie droite.",
+          "apport_ar": "يرجو موسى متوجهاً إلى مدين أن يهديه ربه سواء السبيل."
+        },
+        {
+          "ref": "38:22",
+          "type": "miroir",
+          "apport": "Deux plaideurs disent à David « guide-nous » vers le droit chemin : ici la demande vise un jugement équitable rendu par un homme.",
+          "apport_ar": "يقول الخصمان لداود: اهدنا إلى سواء الصراط، والمطلوب هنا حكم عادل من بشر."
+        }
+      ],
+      "liens": [
+        "guidance",
+        "invocation",
+        "constance",
+        "rahma-caverne",
+        "moussa"
+      ]
+    },
+    {
+      "id": "guidance-dispositions",
+      "fr": "Ce qui accompagne la guidance",
+      "ar": "أَسْبَابُ الهِدَايَة",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "64:11",
+          "type": "precision",
+          "apport": "Celui qui croit en Allah, Allah guide son cœur ; le verset parle du malheur qui atteint l'être humain.",
+          "apport_ar": "من يؤمن بالله يهد قلبه، والسياق ذكر المصيبة."
+        },
+        {
+          "ref": "13:27-28",
+          "type": "precision",
+          "apport": "Allah guide vers Lui celui qui revient ; ce sont ceux dont les cœurs s'apaisent par Son rappel.",
+          "apport_ar": "يهدي الله إليه من أناب، الذين تطمئن قلوبهم بذكره."
+        },
+        {
+          "ref": "29:69",
+          "type": "precision",
+          "apport": "L'effort pour Allah est suivi d'une promesse de guidance sur Ses sentiers.",
+          "apport_ar": "الجهاد في الله يعقبه وعد بالهداية إلى سبله."
+        },
+        {
+          "ref": "3:101",
+          "type": "precision",
+          "apport": "S'attacher fermement à Allah est lié à la guidance ; les versets récités et la présence du Messager y sont rappelés.",
+          "apport_ar": "الاعتصام بالله هداية إلى صراط مستقيم، مع تلاوة الآيات ووجود الرسول."
+        },
+        {
+          "ref": "4:174-175",
+          "type": "synthese",
+          "apport": "Lumière descendue, foi et attachement à Allah mènent à la miséricorde, à la grâce et au chemin droit.",
+          "apport_ar": "يجمع النور المنزل والإيمان والاعتصام ثم الرحمة والفضل والصراط."
+        },
+        {
+          "ref": "4:66-68",
+          "type": "precision",
+          "apport": "Mettre en pratique l'exhortation aurait apporté affermissement, récompense et guidance vers un droit chemin.",
+          "apport_ar": "لو فعلوا ما يوعظون به لكان تثبيتاً وأجراً وهداية إلى صراط مستقيم."
+        },
+        {
+          "ref": "39:17-18",
+          "type": "application",
+          "apport": "Sont dits guidés ceux qui écoutent la Parole et en suivent le meilleur.",
+          "apport_ar": "الذين يستمعون القول فيتبعون أحسنه هم الذين هداهم الله."
+        },
+        {
+          "ref": "22:54",
+          "type": "precision",
+          "apport": "Le savoir conduit à reconnaître la vérité, à croire et à l'humilité du cœur ; Allah guide ceux qui croient.",
+          "apport_ar": "العلم يقود إلى معرفة الحق فالإيمان فإخبات القلب، والله هادي المؤمنين."
+        }
+      ],
+      "liens": [
+        "guidance",
+        "repentir",
+        "confiance",
+        "qualites",
+        "responsabilite"
+      ],
+      "question": "Que peut faire celui qui cherche la guidance ?",
+      "question_ar": "ماذا يفعل من يطلب الهداية؟",
+      "synthese": {
+        "fr": "Croire, revenir à Allah, s'attacher à Lui, écouter, mettre en pratique et faire effort : ces versets relient ces actes à la guidance, sans la présenter comme acquise par l'homme seul (7:43).",
+        "ar": "الإيمان والإنابة والاعتصام والاستماع والعمل والمجاهدة أمور تقرنها الآيات بالهداية، دون أن يستقل بها الإنسان (7:43)."
+      }
+    },
+    {
+      "id": "guidance-refus",
+      "fr": "Quand la guidance est refusée",
+      "ar": "الإِعْرَاضُ عَنِ الهُدَى",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "41:17",
+          "type": "miroir",
+          "apport": "Thamûd a été guidé, mais a préféré l'aveuglement à la guidance.",
+          "apport_ar": "هُديت ثمود فاستحبوا العمى على الهدى."
+        },
+        {
+          "ref": "9:115",
+          "type": "precision",
+          "apport": "Allah n'égare pas un peuple après l'avoir guidé sans lui avoir montré ce dont il doit se préserver.",
+          "apport_ar": "ما كان الله ليضل قوماً بعد إذ هداهم حتى يبين لهم ما يتقون."
+        },
+        {
+          "ref": "61:5",
+          "type": "charniere",
+          "apport": "Dans le récit de Moïse, la déviation du peuple précède la déviation des cœurs.",
+          "apport_ar": "في قصة موسى سبق زيغُ القوم إزاغةَ القلوب."
+        },
+        {
+          "ref": "2:26",
+          "type": "precision",
+          "apport": "Par une même parabole, Allah en égare beaucoup et en guide beaucoup ; Il n'égare par elle que les pervers.",
+          "apport_ar": "بالمثل الواحد يضل كثيراً ويهدي كثيراً، وما يضل به إلا الفاسقين."
+        },
+        {
+          "ref": "28:50",
+          "type": "miroir",
+          "apport": "Suivre sa passion sans guidance d'Allah est l'égarement le plus grand ; le verset nomme les injustes.",
+          "apport_ar": "أضل الناس من اتبع هواه بغير هدى من الله، ويذكر الظالمين."
+        },
+        {
+          "ref": "16:104",
+          "type": "precision",
+          "apport": "Ceux qui ne croient pas aux versets d'Allah ne sont pas guidés par Lui.",
+          "apport_ar": "الذين لا يؤمنون بآيات الله لا يهديهم الله."
+        },
+        {
+          "ref": "17:15",
+          "type": "charniere",
+          "apport": "Être guidé profite à soi-même, s'égarer nuit à soi-même ; nul ne porte la charge d'autrui et un messager précède le châtiment.",
+          "apport_ar": "من اهتدى فلنفسه ومن ضل فعليها، ولا تزر وازرة وزر أخرى، ولا عذاب قبل بعث رسول."
+        },
+        {
+          "ref": "20:124",
+          "type": "miroir",
+          "apport": "En face de la promesse de 20:123, se détourner du Rappel mène à une vie de gêne.",
+          "apport_ar": "في مقابل وعد 20:123: من أعرض عن الذكر فله معيشة ضنك."
+        }
+      ],
+      "liens": [
+        "egarement",
+        "responsabilite",
+        "justice",
+        "guidance-source"
+      ],
+      "question": "Si Allah guide qui Il veut, l'être humain est-il responsable ?",
+      "question_ar": "إذا كان الله يهدي من يشاء فهل الإنسان مسؤول؟",
+      "synthese": {
+        "fr": "Le Coran affirme les deux : la guidance dépend de la volonté d'Allah (28:56) et chacun répond de sa réponse (17:15). Plusieurs passages nomment ce qui précède l'égarement : refus, déviation, passion, injustice. Leur articulation théologique dépasse le cadre de cette fiche.",
+        "ar": "يثبت القرآن الأمرين: الهداية بمشيئة الله (28:56)، وكل إنسان مسؤول عن استجابته (17:15). وتذكر آيات ما يسبق الضلال من إعراض وزيغ وهوى وظلم. وتفصيل المسألة العقدية خارج عن هذه البطاقة."
+      }
+    },
+    {
+      "id": "guidance-ibrahim",
+      "fr": "Abraham : chercher, être guidé, guider",
+      "ar": "إِبْرَاهِيمُ وَالهِدَايَة",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:77",
+          "type": "application",
+          "apport": "Lorsque la lune disparaît, il dit que sans la guidance de son Seigneur il serait parmi les égarés.",
+          "apport_ar": "لما أفل القمر قال إن لم يهده ربه ليكونن من الضالين."
+        },
+        {
+          "ref": "26:77-78",
+          "type": "precision",
+          "apport": "Devant son peuple, il nomme le Seigneur des mondes : Celui qui l'a créé et qui le guide.",
+          "apport_ar": "يعرف رب العالمين لقومه بأنه الذي خلقه فهو يهديه."
+        },
+        {
+          "ref": "19:43",
+          "type": "application",
+          "apport": "Ayant reçu un savoir, il propose à son père de le suivre vers une voie droite.",
+          "apport_ar": "جاءه من العلم فدعا أباه إلى اتباعه ليهديه صراطاً سوياً."
+        },
+        {
+          "ref": "37:97-99",
+          "type": "application",
+          "apport": "Après l'épreuve du bûcher, il part vers son Seigneur avec la certitude d'être guidé.",
+          "apport_ar": "بعد محاولة إحراقه يذهب إلى ربه واثقاً بهدايته."
+        },
+        {
+          "ref": "16:120-121",
+          "type": "precision",
+          "apport": "Sa gratitude, son choix par Allah et sa guidance vers un droit chemin sont réunis.",
+          "apport_ar": "يجتمع شكره واجتباؤه وهدايته إلى صراط مستقيم."
+        },
+        {
+          "ref": "6:161",
+          "type": "synthese",
+          "apport": "Le Messager présente le chemin où il a été guidé comme la religion d'Abraham.",
+          "apport_ar": "يصف الرسول الصراط الذي هُدي إليه بأنه ملة إبراهيم."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "guidance",
+        "gratitude",
+        "rabb-ibrahim",
+        "unicite"
+      ]
+    },
+    {
+      "id": "guidance-moussa",
+      "fr": "Moïse : guidé à chaque étape",
+      "ar": "مُوسَى وَالهِدَايَة",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "28:21-22",
+          "type": "application",
+          "apport": "Craintif et en fuite, il demande à être sauvé puis espère être guidé sur la voie droite.",
+          "apport_ar": "خرج خائفاً فسأل النجاة ثم رجا أن يهديه ربه سواء السبيل."
+        },
+        {
+          "ref": "20:10",
+          "type": "charniere",
+          "apport": "Il s'approche du feu en espérant y trouver un guide ; le passage se poursuit par l'appel d'Allah et la révélation.",
+          "apport_ar": "يرجو أن يجد على النار هدى، ثم يأتي نداء الله والوحي."
+        },
+        {
+          "ref": "26:61-62",
+          "type": "application",
+          "apport": "Quand ses compagnons se croient rejoints, il affirme que son Seigneur est avec lui et le guidera.",
+          "apport_ar": "لما ظن أصحابه أنهم مدركون قال إن معه ربه سيهديه."
+        },
+        {
+          "ref": "37:117-118",
+          "type": "synthese",
+          "apport": "Le Livre explicite et la guidance vers le droit chemin sont donnés à Moïse et à Aaron.",
+          "apport_ar": "أوتي موسى وهارون الكتاب المستبين وهُديا الصراط المستقيم."
+        },
+        {
+          "ref": "32:24",
+          "type": "precision",
+          "apport": "Parmi les Enfants d'Israël, des dirigeants guidaient par l'ordre d'Allah, avec endurance et certitude.",
+          "apport_ar": "من بني إسرائيل أئمة يهدون بأمر الله لما صبروا وكانوا يوقنون."
+        },
+        {
+          "ref": "40:29",
+          "type": "miroir",
+          "apport": "Pharaon prétend lui aussi guider vers la droiture : la prétention ne suffit pas.",
+          "apport_ar": "يدعي فرعون أنه يهدي إلى سبيل الرشاد، والدعوى وحدها لا تكفي."
+        },
+        {
+          "ref": "40:38",
+          "type": "miroir",
+          "apport": "Le croyant de la famille de Pharaon reprend les mêmes mots et appelle à le suivre vers la droiture.",
+          "apport_ar": "يعيد مؤمن آل فرعون العبارة نفسها داعياً قومه إلى سبيل الرشاد."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "haroun",
+        "secours-moussa",
+        "guidance",
+        "rabb-moussa"
+      ]
+    },
+    {
+      "id": "chemin-jesus",
+      "fr": "Jésus : « Voilà un droit chemin »",
+      "ar": "عِيسَى وَالصِّرَاطُ المُسْتَقِيم",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "3:50-51",
+          "type": "application",
+          "apport": "Jésus confirme la Thora, apporte un signe et conclut : Allah est mon Seigneur et le vôtre, adorez-Le, voilà un droit chemin.",
+          "apport_ar": "يصدق عيسى التوراة ويأتي بآية ويختم: إن الله ربي وربكم فاعبدوه هذا صراط مستقيم."
+        },
+        {
+          "ref": "19:36",
+          "type": "reprise",
+          "apport": "La même parole vient après l'affirmation qu'il ne convient pas à Allah de S'attribuer un fils.",
+          "apport_ar": "ترد العبارة بعد نفي اتخاذ الله ولداً."
+        },
+        {
+          "ref": "43:63-64",
+          "type": "precision",
+          "apport": "La parole est reprise après l'annonce de la sagesse et de l'explication d'une partie des désaccords.",
+          "apport_ar": "ترد العبارة بعد ذكر الحكمة وبيان بعض ما يختلفون فيه."
+        },
+        {
+          "ref": "43:65",
+          "type": "miroir",
+          "apport": "Les groupes divergent ensuite, alors que l'appel portait sur une seule adoration ; 19:37 fait suivre la même parole du même constat.",
+          "apport_ar": "اختلف الأحزاب بعد الدعوة إلى عبادة واحدة، وكذلك في 19:37."
+        },
+        {
+          "ref": "36:60-61",
+          "type": "synthese",
+          "apport": "L'engagement adressé aux enfants d'Adam reprend le même lien : adorer Allah est un droit chemin.",
+          "apport_ar": "يعمم الخطاب لبني آدم الرابط نفسه: عبادة الله صراط مستقيم."
+        }
+      ],
+      "liens": [
+        "marie",
+        "adoration",
+        "unicite",
+        "rabb-messagers",
+        "chemin"
+      ]
+    },
+    {
+      "id": "chemin-commandements",
+      "fr": "Le chemin dans la conduite",
+      "ar": "الصِّرَاطُ فِي العَمَل",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:151",
+          "type": "precision",
+          "apport": "Ne rien associer à Allah, être bon envers ses parents, ne pas tuer ses enfants par pauvreté, éviter les turpitudes, respecter la vie.",
+          "apport_ar": "ترك الشرك والإحسان بالوالدين وتحريم قتل الأولاد والفواحش وقتل النفس."
+        },
+        {
+          "ref": "6:152",
+          "type": "precision",
+          "apport": "Protéger les biens de l'orphelin, donner la juste mesure, être équitable même envers un proche, tenir l'engagement envers Allah.",
+          "apport_ar": "حفظ مال اليتيم والوفاء بالكيل والعدل ولو مع القريب والوفاء بعهد الله."
+        },
+        {
+          "ref": "6:153",
+          "type": "synthese",
+          "apport": "Cette suite se conclut par : voilà Mon chemin dans sa rectitude, suivez-le.",
+          "apport_ar": "تختم هذه الوصايا بقوله: وأن هذا صراطي مستقيماً فاتبعوه."
+        },
+        {
+          "ref": "16:76",
+          "type": "application",
+          "apport": "La parabole donne pour trait de celui qui est sur le droit chemin d'ordonner la justice.",
+          "apport_ar": "يجعل المثل الأمر بالعدل صفة من هو على صراط مستقيم."
+        },
+        {
+          "ref": "42:15",
+          "type": "application",
+          "apport": "Rester droit va avec ne pas suivre les passions et être équitable, y compris envers ceux qui divergent.",
+          "apport_ar": "الاستقامة مع ترك اتباع الأهواء والعدل بين الناس."
+        },
+        {
+          "ref": "22:24",
+          "type": "precision",
+          "apport": "La bonne parole et le chemin du Digne de louange sont cités ensemble.",
+          "apport_ar": "يقترن الطيب من القول بصراط الحميد."
+        }
+      ],
+      "liens": [
+        "chemin",
+        "justice",
+        "qualites",
+        "adoration-vie",
+        "jugement-conduite"
+      ]
+    },
+    {
+      "id": "chemin-lumiere",
+      "fr": "Des ténèbres à la lumière",
+      "ar": "مِنَ الظُّلُمَاتِ إِلَى النُّور",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "14:1",
+          "type": "precision",
+          "apport": "Le Livre est descendu pour faire sortir les gens des ténèbres vers la lumière, vers le chemin du Tout-Puissant, du Digne de louange.",
+          "apport_ar": "أُنزل الكتاب لإخراج الناس من الظلمات إلى النور إلى صراط العزيز الحميد."
+        },
+        {
+          "ref": "5:15-16",
+          "type": "synthese",
+          "apport": "Lumière, Livre, chemins du salut et droit chemin sont réunis.",
+          "apport_ar": "يجتمع النور والكتاب وسبل السلام والصراط المستقيم."
+        },
+        {
+          "ref": "2:257",
+          "type": "miroir",
+          "apport": "Allah fait sortir les croyants vers la lumière ; les Tâghût entraînent en sens inverse.",
+          "apport_ar": "يخرج الله المؤمنين إلى النور، والطاغوت يخرجون أولياءهم إلى الظلمات."
+        },
+        {
+          "ref": "24:35",
+          "type": "precision",
+          "apport": "Allah guide vers Sa lumière qui Il veut ; une parabole de lampe et de cristal l'éclaire.",
+          "apport_ar": "يهدي الله لنوره من يشاء، بمثل المشكاة والمصباح."
+        },
+        {
+          "ref": "24:40",
+          "type": "miroir",
+          "apport": "En face, les vagues, les nuages et les ténèbres superposées : sans lumière donnée par Allah, pas de lumière.",
+          "apport_ar": "في المقابل ظلمات بعضها فوق بعض، ومن لم يجعل الله له نوراً فما له من نور."
+        },
+        {
+          "ref": "6:39",
+          "type": "miroir",
+          "apport": "Ceux qui démentent les versets sont décrits sourds, muets et dans les ténèbres, en face du droit chemin.",
+          "apport_ar": "المكذبون بالآيات صم وبكم في الظلمات، في مقابل الصراط المستقيم."
+        },
+        {
+          "ref": "57:28",
+          "type": "application",
+          "apport": "Foi et piété sont suivies d'une lumière pour marcher.",
+          "apport_ar": "التقوى والإيمان يعقبهما نور يمشون به."
+        }
+      ],
+      "liens": [
+        "revelation",
+        "rahim-guidance",
+        "chemin",
+        "rahma-livre"
+      ]
+    },
+    {
+      "id": "chemin-messagers",
+      "fr": "Les messagers et le chemin",
+      "ar": "الرُّسُلُ وَالصِّرَاط",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "36:3-5",
+          "type": "precision",
+          "apport": "Le Messager est sur un chemin droit, celui d'une révélation du Tout-Puissant, du Très Miséricordieux.",
+          "apport_ar": "الرسول على صراط مستقيم، تنزيل العزيز الرحيم."
+        },
+        {
+          "ref": "43:43",
+          "type": "precision",
+          "apport": "Tenir fermement à ce qui est révélé est lié au fait d'être sur un droit chemin.",
+          "apport_ar": "الاستمساك بالوحي مقترن بكونه على صراط مستقيم."
+        },
+        {
+          "ref": "48:2",
+          "type": "application",
+          "apport": "Au Messager lui-même, la guidance sur une voie droite est annoncée avec le pardon et le bienfait parachevé.",
+          "apport_ar": "يُبشر الرسول نفسه بالهداية إلى صراط مستقيم مع المغفرة وإتمام النعمة."
+        },
+        {
+          "ref": "48:20",
+          "type": "reprise",
+          "apport": "L'annonce est étendue aux croyants, dans le contexte des biens promis et des mains repoussées.",
+          "apport_ar": "تشمل البشارة المؤمنين في سياق المغانم وكف أيدي الناس."
+        },
+        {
+          "ref": "6:84-90",
+          "type": "synthese",
+          "apport": "Une longue suite de prophètes guidés se conclut par l'ordre de suivre leur guidance.",
+          "apport_ar": "بعد ذكر الأنبياء المهديين يأتي الأمر بالاقتداء بهداهم."
+        },
+        {
+          "ref": "23:73-74",
+          "type": "miroir",
+          "apport": "Le Messager appelle au droit chemin ; ceux qui ne croient pas à l'au-delà s'en écartent.",
+          "apport_ar": "يدعو الرسول إلى الصراط، والذين لا يؤمنون بالآخرة عنه ناكبون."
+        },
+        {
+          "ref": "36:20-21",
+          "type": "application",
+          "apport": "Un homme accourt et invite à suivre les messagers, qui ne demandent pas de salaire et sont bien guidés.",
+          "apport_ar": "يدعو رجل إلى اتباع المرسلين الذين لا يسألون أجراً وهم مهتدون."
+        },
+        {
+          "ref": "12:108",
+          "type": "precision",
+          "apport": "La voie du Messager est d'appeler à Allah avec clairvoyance, lui et ceux qui le suivent.",
+          "apport_ar": "سبيل الرسول الدعوة إلى الله على بصيرة هو ومن اتبعه."
+        }
+      ],
+      "liens": [
+        "favorises",
+        "rabb-messagers",
+        "revelation",
+        "chemin",
+        "adoration-refrain"
+      ]
+    },
+    {
+      "id": "chemin-sentiers",
+      "fr": "Ce qui détourne du chemin",
+      "ar": "مَا يَصُدُّ عَنِ الصِّرَاط",
+      "racine": "1:6",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:16-17",
+          "type": "miroir",
+          "apport": "Iblis déclare qu'il se postera sur le droit chemin et assaillira les humains de tous côtés.",
+          "apport_ar": "يتوعد إبليس بالقعود على الصراط المستقيم وإتيان الناس من كل جهة."
+        },
+        {
+          "ref": "15:39-42",
+          "type": "precision",
+          "apport": "L'annonce d'Iblis exclut les serviteurs élus ; la réponse mentionne une voie droite et l'absence d'autorité sur les serviteurs d'Allah.",
+          "apport_ar": "يستثني إبليس العباد المخلصين، ويأتي الجواب بصراط مستقيم ونفي سلطانه على عباد الله."
+        },
+        {
+          "ref": "43:61-62",
+          "type": "precision",
+          "apport": "Suivre le droit chemin est aussitôt accompagné de l'avertissement : que le Diable ne vous en détourne pas.",
+          "apport_ar": "يقترن الأمر باتباع الصراط بالتحذير من صد الشيطان."
+        },
+        {
+          "ref": "6:153",
+          "type": "miroir",
+          "apport": "Les sentiers multiples écartent de la voie d'Allah.",
+          "apport_ar": "السبل المتفرقة تصرف عن سبيل الله."
+        },
+        {
+          "ref": "7:86",
+          "type": "application",
+          "apport": "Shuʿayb interdit de se poster sur les chemins pour menacer et détourner les croyants.",
+          "apport_ar": "ينهى شعيب عن القعود بكل صراط للتوعد والصد عن سبيل الله."
+        },
+        {
+          "ref": "6:71",
+          "type": "miroir",
+          "apport": "Un homme séduit par les diables erre, alors que des compagnons l'appellent à la guidance.",
+          "apport_ar": "رجل استهوته الشياطين حيران وأصحابه يدعونه إلى الهدى."
+        },
+        {
+          "ref": "37:22-23",
+          "type": "miroir",
+          "apport": "Le même mot « chemin » désigne au Jour du Jugement la voie de la Fournaise pour les injustes.",
+          "apport_ar": "ترد كلمة الصراط لطريق الجحيم للظالمين يوم الدين."
+        }
+      ],
+      "liens": [
+        "egarement",
+        "jugement-iblis",
+        "chemin",
+        "shuayb",
+        "adoration-miroir"
+      ]
+    }
+  ]
+}
