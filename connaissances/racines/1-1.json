@@ -7,38 +7,77 @@
       "id": "nom",
       "fr": "Le Nom",
       "ar": "بِسْمِ",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "96:1-5",
           "type": "application",
-          "apport": "Lire et apprendre au nom du Créateur."
+          "apport": "Lire et apprendre au nom du Créateur.",
+          "apport_ar": "القراءة والتعلم باسم الخالق."
         },
         {
           "ref": "27:29-31",
           "type": "application",
-          "apport": "Salomon introduit sa lettre par la Basmala et appelle à la soumission."
+          "apport": "Salomon introduit sa lettre par la Basmala et appelle à la soumission.",
+          "apport_ar": "افتتح سليمان رسالته بالبسملة ودعا إلى الإسلام."
         },
         {
           "ref": "11:41",
           "type": "application",
-          "apport": "Noé place le trajet et l'arrêt de l'arche au nom d’Allah."
+          "apport": "Noé place le trajet et l'arrêt de l'arche au nom d’Allah.",
+          "apport_ar": "جعل نوح مجرى السفينة ومرساها باسم الله."
         },
         {
           "ref": "87:1",
           "type": "precision",
-          "apport": "Glorifier le nom du Seigneur."
+          "apport": "Glorifier le nom du Seigneur.",
+          "apport_ar": "تسبيح اسم الرب الأعلى."
         },
         {
           "ref": "73:8",
           "type": "precision",
-          "apport": "Se rappeler Son nom et se consacrer à Lui."
+          "apport": "Se rappeler Son nom et se consacrer à Lui.",
+          "apport_ar": "ذكر اسم الرب والتبتل إليه."
+        },
+        {
+          "ref": "7:180",
+          "type": "charniere",
+          "apport": "Le Nom ouvre l’exploration des plus beaux noms et de l’invocation.",
+          "apport_ar": "يفتح ذكر الاسم باب الأسماء الحسنى والدعاء بها."
         }
       ],
       "liens": [
+        "allah",
         "unicite",
         "invocation",
-        "noe"
+        "noe",
+        "salomon"
+      ],
+      "question": "Qu’éclaire le Coran sur le fait de prononcer, rappeler et invoquer le nom d’Allah ?",
+      "question_ar": "ماذا يبين القرآن عن ذكر اسم الله والدعاء به؟",
+      "branches": [
+        "nom-lecture",
+        "nom-rappel",
+        "nom-aliments",
+        "nom-rites",
+        "nom-lieux",
+        "nom-discernement"
+      ],
+      "synthese": {
+        "fr": "Le texte associe le Nom à la lecture, au rappel, à l’invocation, aux actes rituels et au discernement de ce qui est voué à Allah. Les contextes sont distincts : il ne s’agit pas d’en déduire une règle juridique universelle.",
+        "ar": "يربط القرآن اسم الله بالقراءة والذكر والدعاء والمناسك والتمييز فيما يخلص لله. وتختلف السياقات، فلا يستنبط منها حكم فقهي عام."
+      },
+      "ressources": [
+        {
+          "fichier": "arbre/basmala.json",
+          "refs": [
+            "27:30",
+            "96:1",
+            "87:1",
+            "73:8"
+          ],
+          "note": "Passages déjà présents dans l’arbre historique ; renvoi sans copie du texte."
+        }
       ]
     },
     {

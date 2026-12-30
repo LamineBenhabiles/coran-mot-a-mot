@@ -1,0 +1,258 @@
+{
+  "concepts": [
+    {
+      "id": "nom-lecture",
+      "fr": "Lire au nom du Seigneur",
+      "ar": "القراءة باسم الرب",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "96:1-5",
+          "type": "precision",
+          "apport": "L’ordre de lire s’accompagne de la création et de l’enseignement à l’humain.",
+          "apport_ar": "يقترن الأمر بالقراءة بخلق الإنسان وتعليمه."
+        }
+      ],
+      "liens": [
+        "creation",
+        "revelation"
+      ]
+    },
+    {
+      "id": "nom-rappel",
+      "fr": "Se souvenir et glorifier",
+      "ar": "ذكر الاسم وتسبيحه",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "87:1-5",
+          "type": "precision",
+          "apport": "Glorifier le nom du Très-Haut : le passage évoque création, mesure et guidance.",
+          "apport_ar": "تسبيح اسم الرب الأعلى، مع ذكر الخلق والتقدير والهداية."
+        },
+        {
+          "ref": "73:7-9",
+          "type": "precision",
+          "apport": "Le rappel du Nom et la consécration à Allah sont liés à la confiance en Lui.",
+          "apport_ar": "يرتبط ذكر اسم الرب والتبتل إليه باتخاذه وكيلاً."
+        },
+        {
+          "ref": "76:23-26",
+          "type": "application",
+          "apport": "Rappeler le Nom matin et soir, dans un passage associant patience et prosternation.",
+          "apport_ar": "ذكر اسم الرب بكرة وأصيلاً في سياق الصبر والسجود."
+        },
+        {
+          "ref": "87:14-17",
+          "type": "charniere",
+          "apport": "La réussite est associée à la purification, au rappel du Nom et à la prière.",
+          "apport_ar": "يرتبط الفلاح بالتزكي وذكر اسم الرب والصلاة."
+        },
+        {
+          "ref": "55:78",
+          "type": "precision",
+          "apport": "La sourate se conclut en bénissant le nom du Seigneur, de majesté et de générosité.",
+          "apport_ar": "تختتم السورة بتبارك اسم الرب ذي الجلال والإكرام."
+        },
+        {
+          "ref": "56:74",
+          "type": "reprise",
+          "apport": "Glorification du nom du Seigneur, le Très Grand.",
+          "apport_ar": "تسبيح اسم الرب العظيم."
+        },
+        {
+          "ref": "56:96",
+          "type": "reprise",
+          "apport": "Même formule à la fin de la sourate.",
+          "apport_ar": "تتكرر الصيغة نفسها في خاتمة السورة."
+        },
+        {
+          "ref": "69:48-52",
+          "type": "reprise",
+          "apport": "La formule de glorification clôt un passage sur le rappel et la certitude.",
+          "apport_ar": "تختتم صيغة التسبيح مقطعاً عن التذكرة واليقين."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "confiance"
+      ]
+    },
+    {
+      "id": "nom-aliments",
+      "fr": "Nourriture et mention du Nom",
+      "ar": "ذكر الاسم والطعام",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "5:3-5",
+          "type": "application",
+          "apport": "La mention du nom d’Allah accompagne les prescriptions alimentaires, dont les exceptions et la question de la chasse.",
+          "apport_ar": "يرد ذكر اسم الله في أحكام الطعام، ومنها الاستثناءات والصيد."
+        },
+        {
+          "ref": "6:118-121",
+          "type": "precision",
+          "apport": "Le passage oppose la mention et l’absence de mention du Nom, rappelle les interdits et le cas de nécessité.",
+          "apport_ar": "يقابل المقطع ذكر اسم الله وترك ذكره، ويذكر المحرمات وحال الاضطرار."
+        },
+        {
+          "ref": "6:136-139",
+          "type": "miroir",
+          "apport": "Critique de prescriptions inventées sur les récoltes et les bêtes, et de l’omission du Nom.",
+          "apport_ar": "نقد الأحكام المختلقة في الحرث والأنعام وترك ذكر اسم الله."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "bienfaits"
+      ]
+    },
+    {
+      "id": "nom-rites",
+      "fr": "Rites, partage et piété",
+      "ar": "المناسك والإطعام والتقوى",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "22:27-29",
+          "type": "application",
+          "apport": "Le pèlerinage associe la mention du Nom sur le bétail au fait d’en manger et de nourrir les nécessiteux.",
+          "apport_ar": "يرتبط ذكر اسم الله على الأنعام في الحج بالأكل منها وإطعام المحتاجين."
+        },
+        {
+          "ref": "22:34-35",
+          "type": "precision",
+          "apport": "Le rite est relié à l’unicité, la soumission, l’humilité, la patience et la prière.",
+          "apport_ar": "يرتبط النسك بالتوحيد والإسلام والإخبات والصبر والصلاة."
+        },
+        {
+          "ref": "22:36-37",
+          "type": "synthese",
+          "apport": "Sacrifice, partage et gratitude ; le passage précise que la piété, non la chair ni le sang, atteint Allah.",
+          "apport_ar": "جمع بين النسك والإطعام والشكر، وبيّن أن الذي ينال الله هو التقوى لا اللحوم ولا الدماء."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "gratitude",
+        "qualites"
+      ]
+    },
+    {
+      "id": "nom-lieux",
+      "fr": "Lieux de rappel et de culte",
+      "ar": "مواضع ذكر الله",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:114",
+          "type": "miroir",
+          "apport": "Le verset condamne l’empêchement de mentionner le Nom dans les mosquées d’Allah.",
+          "apport_ar": "يندد بالمنع من ذكر اسم الله في مساجده."
+        },
+        {
+          "ref": "22:39-41",
+          "type": "precision",
+          "apport": "Le passage cite ermitages, églises, synagogues et mosquées menacés de destruction, puis les devoirs des secourus.",
+          "apport_ar": "يذكر المقطع الصوامع والبيع والصلوات والمساجد المهددة بالهدم، ثم واجبات من مُكّنوا."
+        },
+        {
+          "ref": "24:36-38",
+          "type": "application",
+          "apport": "Des lieux où le Nom est rappelé ; le commerce ne détourne pas de l’évocation, de la prière et de l’aumône.",
+          "apport_ar": "بيوت يذكر فيها اسمه، ورجال لا تلهيهم التجارة عن الذكر والصلاة والزكاة."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "qualites"
+      ]
+    },
+    {
+      "id": "nom-discernement",
+      "fr": "Noms divins et noms inventés",
+      "ar": "الأسماء الحسنى والأسماء المختلقة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:180",
+          "type": "racine",
+          "apport": "Les plus beaux noms appartiennent à Allah ; les employer pour L’invoquer et ne pas les dénaturer.",
+          "apport_ar": "لله الأسماء الحسنى، فادعوه بها واتركوا من يلحد فيها."
+        },
+        {
+          "ref": "17:110",
+          "type": "precision",
+          "apport": "Allah ou Ar-Rahmân : quel que soit le nom par lequel on L’invoque, les plus beaux noms Lui appartiennent.",
+          "apport_ar": "الدعاء باسم الله أو الرحمن، وله الأسماء الحسنى."
+        },
+        {
+          "ref": "20:4-8",
+          "type": "synthese",
+          "apport": "Création, souveraineté, connaissance des secrets, unicité et plus beaux noms.",
+          "apport_ar": "جمع الخلق والملك وعلم السر والتوحيد والأسماء الحسنى."
+        },
+        {
+          "ref": "59:22-24",
+          "type": "precision",
+          "apport": "Les noms sont accompagnés d’attributs et d’expressions de glorification.",
+          "apport_ar": "ترد الأسماء مع صفات الله وتسبيحه."
+        },
+        {
+          "ref": "7:65-72",
+          "type": "miroir",
+          "apport": "Hûd oppose l’adoration d’Allah à des noms sans preuve donnés par son peuple et ses ancêtres.",
+          "apport_ar": "يقابل هود عبادة الله بأسماء سماها قومه وآباؤهم بلا سلطان."
+        },
+        {
+          "ref": "12:38-40",
+          "type": "miroir",
+          "apport": "Joseph oppose des seigneurs multiples et des noms inventés à l’unicité d’Allah et au culte exclusif.",
+          "apport_ar": "يقابل يوسف الأرباب المتفرقين والأسماء المختلقة بتوحيد الله وإفراده بالعبادة."
+        },
+        {
+          "ref": "53:19-23",
+          "type": "miroir",
+          "apport": "Les noms des divinités cités sont dénoncés comme inventions sans preuve.",
+          "apport_ar": "يندد المقطع بالأسماء المذكورة للآلهة على أنها أسماء سميت بلا سلطان."
+        },
+        {
+          "ref": "53:27-28",
+          "type": "miroir",
+          "apport": "Les appellations féminines attribuées aux anges relèvent, selon le passage, de conjectures sans connaissance.",
+          "apport_ar": "يندد المقطع بتسمية الملائكة تسمية الأنثى بغير علم واتباع الظن."
+        }
+      ],
+      "liens": [
+        "allah",
+        "unicite",
+        "invocation"
+      ]
+    },
+    {
+      "id": "salomon",
+      "fr": "Salomon et sa lettre",
+      "ar": "سليمان ورسالته",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "27:29-31",
+          "type": "application",
+          "apport": "La reine lit une lettre de Salomon commençant au nom d’Allah et appelant à la soumission.",
+          "apport_ar": "تقرأ الملكة رسالة سليمان المفتتحة بالبسملة والداعية إلى الإسلام."
+        },
+        {
+          "ref": "27:40",
+          "type": "charniere",
+          "apport": "Salomon reconnaît la grâce reçue comme une épreuve de gratitude.",
+          "apport_ar": "يعترف سليمان بفضل ربه ابتلاءً للشكر."
+        }
+      ],
+      "liens": [
+        "nom",
+        "gratitude"
+      ]
+    }
+  ]
+}

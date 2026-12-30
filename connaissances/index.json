@@ -110,7 +110,14 @@
     "egarement": "connaissances/racines/1-7.json",
     "unicite": "connaissances/concepts/transversaux.json",
     "adam": "connaissances/concepts/transversaux.json",
-    "noe": "connaissances/concepts/transversaux.json"
+    "noe": "connaissances/concepts/transversaux.json",
+    "nom-lecture": "connaissances/concepts/nom.json",
+    "nom-rappel": "connaissances/concepts/nom.json",
+    "nom-aliments": "connaissances/concepts/nom.json",
+    "nom-rites": "connaissances/concepts/nom.json",
+    "nom-lieux": "connaissances/concepts/nom.json",
+    "nom-discernement": "connaissances/concepts/nom.json",
+    "salomon": "connaissances/concepts/nom.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",
