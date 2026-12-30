@@ -1,0 +1,29 @@
+/* Atlas — parcours du sens ; complément de la basmala, sans lecteur parallèle. */
+.ap-entry{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 0;margin:8px 0 14px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.ap-entry .arx{margin-inline-start:auto}.ap-entry>span:last-child{color:var(--mut);margin-inline-start:auto}
+#ap-vue{font-size:15px;line-height:1.55}#ap-vue [hidden],.ap-entry[hidden]{display:none!important}
+#ap-vue .ap-note{color:var(--ink);font-size:14px;margin:10px 0 18px}
+#ap-vue .ap-note .arx{display:block;color:inherit}
+#ap-vue .ap-search{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px 12px;font:inherit}
+#ap-vue .ap-list,#ap-vue .ap-steps,#ap-vue .ap-bridges{list-style:none;padding:0;margin:0}
+#ap-vue .ap-group{margin-top:20px}
+#ap-vue .ap-group h2{font-size:16px;font-weight:600;margin:0 0 4px}
+#ap-vue .ap-heading{font-size:23px;font-weight:600;margin:6px 0 12px}
+#ap-vue .ap-pair{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#ap-vue .ap-pair .arx{font-family:Amiri,serif;font-size:1.25em;font-weight:400;margin-inline-start:auto;direction:rtl;text-align:right}
+#ap-vue .ap-link{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);min-height:48px;color:var(--ink);text-decoration:none;padding:8px 0}
+#ap-vue .ap-link .ap-pair{flex:1;min-width:0}
+#ap-vue .ap-link .ap-chevron{color:var(--mut)}
+#ap-vue .ap-steps{border-inline-start:1px solid var(--or,var(--line));margin-inline-start:8px;padding-inline-start:16px}
+#ap-vue .ap-step{position:relative;padding:10px 0 16px;border-bottom:1px solid var(--line)}
+#ap-vue .ap-step::before{content:"";width:9px;height:9px;border:1px solid var(--or,var(--line));border-radius:50%;position:absolute;inset-inline-start:-21px;top:18px;background:var(--bg)}
+#ap-vue .ap-type{font-size:14px;color:var(--ink);font-weight:600}
+#ap-vue .ap-step p,#ap-vue .ap-bridge p{margin:5px 0}
+#ap-vue .ap-reference{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-variant-numeric:tabular-nums;gap:7px}
+#ap-vue .ap-back{display:inline-flex;min-height:44px;align-items:center;gap:7px;color:var(--ink);text-decoration:none}
+#ap-vue .ap-bridges-title{font-size:18px;margin:25px 0 8px}
+#ap-vue .ap-bridge{border-top:1px solid var(--line);padding:10px 0}
+#ap-vue .ap-bridge-links{display:flex;flex-wrap:wrap;gap:0 12px}
+#ap-vue .ap-bridge-links a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;color:var(--ink)}
+#ap-vue :is(a,input):focus-visible,.ap-entry:focus-visible{outline:2px solid var(--or,var(--red));outline-offset:3px}
+html[data-langue=ar] #ap-vue,html[data-langue=ar] .ap-entry{direction:rtl}

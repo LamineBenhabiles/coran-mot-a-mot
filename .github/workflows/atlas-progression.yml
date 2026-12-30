@@ -1,0 +1,26 @@
+name: Atlas progression du sens
+on:
+  pull_request:
+    paths:
+      - 'atlas.html'
+      - 'assets/atlas-progression.*'
+      - 'themes/progression.json'
+      - 'tests/atlas-progression*'
+      - 'sw.js'
+      - '.github/workflows/atlas-progression.yml'
+  push:
+    branches: [atlas-progression-sens-v71]
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Références et simulation DOM
+        run: |
+          node tests/atlas-progression.cjs
+          node tests/atlas-progression-ui.cjs
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m http.server 8765 > /tmp/atlas-http.log 2>&1 &
+      - run: python tests/atlas-progression-browser.py
