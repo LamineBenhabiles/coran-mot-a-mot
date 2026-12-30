@@ -1,99 +1,306 @@
 {
   "racine": "1:5",
   "titre": "Adoration et secours",
-  "etat": "pilote",
+  "etat": "en-revue",
   "concepts": [
     {
       "id": "adoration",
-      "fr": "Adoration exclusive",
-      "ar": "العِبَادَة",
-      "etat": "pilote",
+      "fr": "C'est Toi seul que nous adorons",
+      "ar": "إِيَّاكَ نَعْبُدُ",
+      "racine": "1:5",
+      "etat": "en-revue",
       "preuves": [
+        {
+          "ref": "1:5",
+          "type": "racine",
+          "apport": "L'objet إياك est placé avant le verbe نعبد, exprimant ici l'exclusivité de l'adoration.",
+          "apport_ar": "تقديم إياك على نعبد يفيد اختصاص العبادة بالله هنا."
+        },
         {
           "ref": "51:56",
           "type": "precision",
-          "apport": "Finalité énoncée de la création des djinns et humains."
+          "apport": "La finalité énoncée de la création des djinns et des humains est d'adorer Allah.",
+          "apport_ar": "يذكر النص عبادة الله غاية لخلق الجن والإنس."
         },
         {
           "ref": "21:25",
-          "type": "precision",
-          "apport": "Message commun : adorer Allah seul."
+          "type": "synthese",
+          "apport": "Tous les messagers reçoivent le même principe : aucune divinité en dehors d'Allah, adorez-Le.",
+          "apport_ar": "يجمع النص رسالة الرسل في توحيد الله وعبادته."
         },
         {
           "ref": "16:36",
           "type": "precision",
-          "apport": "Message d’adoration et rejet du Tâghût."
-        }
-      ],
-      "liens": [
-        "unicite",
-        "chemin"
-      ]
-    },
-    {
-      "id": "sincerite",
-      "fr": "Sincérité",
-      "ar": "الإِخْلَاص",
-      "etat": "pilote",
-      "preuves": [
+          "apport": "Le message commun associe l'adoration d'Allah au rejet du Tâghût.",
+          "apport_ar": "يجمع بين عبادة الله واجتناب الطاغوت."
+        },
         {
-          "ref": "6:162-163",
-          "type": "precision",
-          "apport": "Prière, dévotion, vie et mort vouées à Allah."
+          "ref": "36:60-61",
+          "type": "charniere",
+          "apport": "L'adoration d'Allah, opposée à celle de Satan, est nommée chemin droit.",
+          "apport_ar": "يقابل عبادة الشيطان بعبادة الله ويسميها صراطاً مستقيماً."
+        },
+        {
+          "ref": "11:123",
+          "type": "synthese",
+          "apport": "L'adoration et la confiance sont réunies dans un ordre unique à la fin de Hûd.",
+          "apport_ar": "يجمع ختام هود بين العبادة والتوكل."
         },
         {
           "ref": "40:65",
           "type": "synthese",
-          "apport": "Invocation en vouant un culte exclusif."
+          "apport": "L'unicité, l'invocation sincère et la louange sont réunies.",
+          "apport_ar": "يجمع التوحيد والدعاء بإخلاص والحمد."
         }
       ],
       "liens": [
-        "adoration"
+        "unicite",
+        "chemin",
+        "secours",
+        "rabb-soumission"
+      ],
+      "branches": [
+        "adoration-refrain",
+        "sincerite",
+        "adoration-vie",
+        "adoration-miroir"
+      ],
+      "question": "Que signifie adorer Allah seul ?",
+      "question_ar": "ما معنى إفراد الله بالعبادة؟",
+      "synthese": {
+        "fr": "L'adoration exclusive est le message commun des messagers ; elle concerne la prière, les actes de dévotion et toute la vie, et se distingue de l'association.",
+        "ar": "إفراد الله بالعبادة أصل رسالة الرسل، ويشمل الصلاة والنسك والحياة، ويقابل الشرك."
+      }
+    },
+    {
+      "id": "sincerite",
+      "fr": "Sincérité du culte",
+      "ar": "الإِخْلَاص",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:162-163",
+          "type": "precision",
+          "apport": "La prière, les rites, la vie et la mort sont voués à Allah sans associé.",
+          "apport_ar": "يخلص الصلاة والنسك والمحيا والممات لله دون شريك."
+        },
+        {
+          "ref": "40:65",
+          "type": "synthese",
+          "apport": "L'invocation est associée au culte exclusif et à la louange.",
+          "apport_ar": "يجمع الدعاء بإخلاص الدين والحمد."
+        },
+        {
+          "ref": "39:2-3",
+          "type": "miroir",
+          "apport": "Le culte exclusivement voué à Allah est opposé à l'adoration de protecteurs censés rapprocher de Lui.",
+          "apport_ar": "يقابل إخلاص الدين لله بعبادة أولياء بدعوى التقريب إليه."
+        },
+        {
+          "ref": "39:11-14",
+          "type": "reprise",
+          "apport": "Le messager affirme qu'il lui est ordonné d'adorer Allah en Lui vouant exclusivement le culte.",
+          "apport_ar": "يعلن الرسول أنه مأمور بعبادة الله مخلصاً له الدين."
+        },
+        {
+          "ref": "98:5",
+          "type": "application",
+          "apport": "La sincérité est liée à la prière et à la zakât.",
+          "apport_ar": "يقترن إخلاص الدين بإقامة الصلاة وإيتاء الزكاة."
+        },
+        {
+          "ref": "29:65",
+          "type": "miroir",
+          "apport": "Le récit de la traversée maritime oppose la sincérité dans le danger au retour à l'association une fois sauvé.",
+          "apport_ar": "يقابل إخلاص الدعاء عند الخطر بالعودة إلى الشرك بعد النجاة."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "invocation",
+        "unicite",
+        "allah-association"
       ]
     },
     {
       "id": "invocation",
       "fr": "Invocation et proximité",
-      "ar": "الدُّعَاء",
-      "etat": "pilote",
+      "ar": "الدُّعَاء وَالقُرْب",
+      "racine": "1:5",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "2:186",
           "type": "precision",
-          "apport": "Allah répond à l’appel de celui qui L’invoque."
+          "apport": "Allah affirme Sa proximité et Sa réponse à l'appel, et appelle en retour à la foi et à la réponse à Son appel.",
+          "apport_ar": "يذكر قرب الله وإجابة دعاء الداعي ويدعو إلى الإيمان والاستجابة له."
+        },
+        {
+          "ref": "40:60",
+          "type": "charniere",
+          "apport": "L'ordre d'invoquer Allah est suivi d'un avertissement contre l'orgueil qui détourne de Son adoration.",
+          "apport_ar": "يعقب الأمر بالدعاء التحذير من الاستكبار عن عبادته."
+        },
+        {
+          "ref": "13:14",
+          "type": "miroir",
+          "apport": "L'appel véritable est opposé à une demande sans réponse, illustrée par la parabole de l'eau.",
+          "apport_ar": "يقابل دعوة الحق بدعاء لا يستجاب له، بمثل بسط الكفين إلى الماء."
+        },
+        {
+          "ref": "21:83-84",
+          "type": "application",
+          "apport": "Ayyûb expose sa détresse et invoque la miséricorde de son Seigneur ; le récit mentionne son exaucement.",
+          "apport_ar": "يذكر أيوب ضره ورحمة ربه ثم تذكر إجابته."
+        },
+        {
+          "ref": "21:87-88",
+          "type": "application",
+          "apport": "Jonas associe unicité, glorification et reconnaissance de sa faute ; le récit mentionne sa délivrance.",
+          "apport_ar": "يجمع دعاء يونس التوحيد والتسبيح والإقرار بالظلم، ثم يذكر نجاته."
+        },
+        {
+          "ref": "28:24",
+          "type": "application",
+          "apport": "Après avoir abreuvé les bêtes pour les deux femmes, Moïse exprime à Allah son besoin de bien.",
+          "apport_ar": "بعد سقي موسى للمرأتين يعبر عن افتقاره إلى الخير من ربه."
         }
       ],
       "liens": [
         "nom",
-        "guidance-source"
+        "guidance-source",
+        "secours",
+        "rahma-invocation",
+        "ayyoub",
+        "younous",
+        "moussa"
       ]
     },
     {
       "id": "confiance",
-      "fr": "Patience et confiance",
-      "ar": "الصَّبْر والتَّوَكُّل",
-      "etat": "pilote",
+      "fr": "Patience et confiance en Allah",
+      "ar": "الصَّبْر وَالتَّوَكُّل",
+      "racine": "1:5",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "2:153",
           "type": "precision",
-          "apport": "Chercher assistance dans la patience et la prière."
+          "apport": "Chercher assistance par patience et prière.",
+          "apport_ar": "يأمر بالاستعانة بالصبر والصلاة."
         },
         {
           "ref": "3:159",
           "type": "application",
-          "apport": "Consulter, décider et se confier à Allah."
+          "apport": "La consultation et la décision précèdent l'ordre de placer sa confiance en Allah.",
+          "apport_ar": "تسبق المشاورة والعزم الأمر بالتوكل على الله."
         },
         {
-          "ref": "65:3",
+          "ref": "65:2-3",
           "type": "precision",
-          "apport": "Allah suffit à celui qui place sa confiance en Lui."
+          "apport": "Dans le contexte des règles de séparation, le texte associe piété, issue, subsistance inattendue et confiance en Allah.",
+          "apport_ar": "في سياق أحكام الطلاق يربط التقوى بالمخرج والرزق والتوكل."
+        },
+        {
+          "ref": "67:29",
+          "type": "charniere",
+          "apport": "La foi en Ar-Rahmân est jointe à la confiance placée en Lui.",
+          "apport_ar": "يجمع الإيمان بالرحمن والتوكل عليه."
+        },
+        {
+          "ref": "11:123",
+          "type": "synthese",
+          "apport": "Adorer Allah et se confier en Lui sont deux actes réunis.",
+          "apport_ar": "يجمع عبادة الله والتوكل عليه."
+        },
+        {
+          "ref": "12:67",
+          "type": "application",
+          "apport": "Jacob conseille à ses fils une précaution et reconnaît néanmoins que la décision appartient à Allah.",
+          "apport_ar": "ينصح يعقوب أبناءه باتخاذ سبب مع الإقرار بأن الحكم لله."
         }
       ],
       "liens": [
         "noe",
-        "adoration"
+        "adoration",
+        "secours",
+        "ar-rahman",
+        "secours-yaqub",
+        "secours-entraide"
       ]
+    },
+    {
+      "id": "secours",
+      "fr": "C'est de Toi seul que nous demandons secours",
+      "ar": "وَإِيَّاكَ نَسْتَعِينُ",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "1:5",
+          "type": "racine",
+          "apport": "La seconde expression reprend إياك et adresse la demande de secours à Allah.",
+          "apport_ar": "تكرر إياك في العبارة الثانية فتوجه الاستعانة إلى الله."
+        },
+        {
+          "ref": "2:45",
+          "type": "precision",
+          "apport": "La patience et la prière sont indiquées comme moyens d'assistance, avec mention de l'humilité.",
+          "apport_ar": "يذكر الصبر والصلاة وسيلتين للاستعانة، مع ذكر الخشوع."
+        },
+        {
+          "ref": "2:153",
+          "type": "reprise",
+          "apport": "L'ordre est repris pour les croyants, avec l'assurance qu'Allah est avec les patients.",
+          "apport_ar": "يعاد الأمر للمؤمنين مع بيان معية الله للصابرين."
+        },
+        {
+          "ref": "7:128",
+          "type": "application",
+          "apport": "Moïse appelle son peuple à demander secours à Allah et à patienter.",
+          "apport_ar": "يأمر موسى قومه بالاستعانة بالله والصبر."
+        },
+        {
+          "ref": "12:18",
+          "type": "application",
+          "apport": "Jacob recourt à une belle patience et appelle Allah au secours face au récit de ses fils.",
+          "apport_ar": "يلجأ يعقوب إلى الصبر الجميل والاستعانة بالله على ما يصف أبناؤه."
+        },
+        {
+          "ref": "21:112",
+          "type": "charniere",
+          "apport": "Ar-Rahmân est nommé Celui dont l'assistance est demandée, avec l'appel au jugement juste.",
+          "apport_ar": "يذكر الرحمن المستعان مع طلب الحكم بالحق."
+        },
+        {
+          "ref": "11:123",
+          "type": "synthese",
+          "apport": "Adoration et confiance en Allah sont réunies après l'affirmation que tout revient à Lui.",
+          "apport_ar": "يجمع العبادة والتوكل بعد بيان رجوع الأمر كله إليه."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "ar-rahman",
+        "rahma-secours",
+        "jugement"
+      ],
+      "branches": [
+        "invocation",
+        "confiance",
+        "secours-priere",
+        "secours-moussa",
+        "secours-yaqub",
+        "secours-entraide",
+        "secours-victoire"
+      ],
+      "question": "Comment demander secours à Allah tout en agissant ?",
+      "question_ar": "كيف يستعين الإنسان بالله مع الأخذ بالأسباب؟",
+      "synthese": {
+        "fr": "Le Coran relie l'appel à Allah à la patience, à la prière, à la confiance et à l'action. L'entraide humaine est aussi explicitement prescrite (5:2).",
+        "ar": "يربط القرآن الاستعانة بالله بالصبر والصلاة والتوكل والعمل، ويأمر أيضاً بالتعاون على البر والتقوى."
+      }
     }
   ]
 }

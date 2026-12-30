@@ -1,0 +1,344 @@
+{
+  "concepts": [
+    {
+      "id": "adoration-refrain",
+      "fr": "Le message répété des messagers",
+      "ar": "دَعْوَةُ الرُّسُل",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:59",
+          "type": "application",
+          "apport": "Noé appelle son peuple à l'adoration exclusive et avertit du châtiment.",
+          "apport_ar": "يدعو نوح إلى عبادة الله وحده ويحذر من العذاب."
+        },
+        {
+          "ref": "7:65",
+          "type": "reprise",
+          "apport": "Hûd reprend la même formule et appelle à la piété.",
+          "apport_ar": "يكرر هود العبارة ويدعو إلى التقوى."
+        },
+        {
+          "ref": "7:73",
+          "type": "precision",
+          "apport": "Sâlih ajoute le signe de la chamelle et l'interdiction de lui nuire.",
+          "apport_ar": "يضيف صالح آية الناقة والنهي عن إيذائها."
+        },
+        {
+          "ref": "7:85",
+          "type": "precision",
+          "apport": "Shuʿayb ajoute l'exigence de justice dans les mesures et le poids.",
+          "apport_ar": "يضيف شعيب الأمر بالعدل في الكيل والميزان."
+        },
+        {
+          "ref": "11:50",
+          "type": "reprise",
+          "apport": "Le discours de Hûd qualifie les affirmations adverses de fabrications.",
+          "apport_ar": "يصف هود قول قومه بالافتراء."
+        },
+        {
+          "ref": "11:61",
+          "type": "precision",
+          "apport": "Sâlih rappelle la création à partir de la terre, l'établissement sur elle et le repentir.",
+          "apport_ar": "يذكر صالح الإنشاء من الأرض واستعمارها والاستغفار والتوبة."
+        },
+        {
+          "ref": "11:84",
+          "type": "reprise",
+          "apport": "Shuʿayb reprend l'ordre et avertit contre la diminution des mesures.",
+          "apport_ar": "يكرر شعيب الدعوة ويحذر من نقص المكيال والميزان."
+        },
+        {
+          "ref": "23:23",
+          "type": "reprise",
+          "apport": "Noé formule le même message avec l'appel à la piété.",
+          "apport_ar": "يكرر نوح الدعوة مع الحث على التقوى."
+        },
+        {
+          "ref": "23:32",
+          "type": "reprise",
+          "apport": "Un messager envoyé à une génération suivante reprend cette formule ; il n'est pas nommé dans le passage.",
+          "apport_ar": "يكرر رسول لم يسم في هذا الموضع الدعوة في قرن آخر."
+        },
+        {
+          "ref": "16:36",
+          "type": "synthese",
+          "apport": "Le texte généralise l'adoration exclusive et le rejet du Tâghût à chaque communauté.",
+          "apport_ar": "يعمم عبادة الله واجتناب الطاغوت في كل أمة."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "noe",
+        "shuayb",
+        "unicite",
+        "rabb-messagers"
+      ]
+    },
+    {
+      "id": "adoration-vie",
+      "fr": "Adoration : rites, vie et comportement",
+      "ar": "العِبَادَةُ فِي الحَيَاة",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "20:14",
+          "type": "precision",
+          "apport": "L'adoration de l'Unique est suivie de l'ordre de la prière pour Son rappel.",
+          "apport_ar": "يتبع الأمر بالعبادة إقامة الصلاة لذكر الله."
+        },
+        {
+          "ref": "6:162-164",
+          "type": "synthese",
+          "apport": "La dévotion et la vie entière sont vouées à Allah ; le passage rappelle la responsabilité personnelle.",
+          "apport_ar": "يجمع إخلاص النسك والحياة لله والمسؤولية الفردية."
+        },
+        {
+          "ref": "98:5",
+          "type": "application",
+          "apport": "Le culte sincère est accompagné des obligations concrètes de prière et de zakât.",
+          "apport_ar": "يقترن إخلاص الدين بإقامة الصلاة وإيتاء الزكاة."
+        },
+        {
+          "ref": "29:17",
+          "type": "precision",
+          "apport": "Ibrahim lie recherche de subsistance auprès d'Allah, adoration et reconnaissance.",
+          "apport_ar": "يربط إبراهيم طلب الرزق من الله بالعبادة والشكر."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "sincerite",
+        "gratitude",
+        "rabb-soumission",
+        "ibrahim"
+      ]
+    },
+    {
+      "id": "adoration-miroir",
+      "fr": "Ce qui détourne de l'adoration exclusive",
+      "ar": "مَا يُنَاقِضُ إِخْلَاصَ العِبَادَة",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "36:60-61",
+          "type": "miroir",
+          "apport": "L'adoration de Satan est opposée à celle d'Allah, le chemin droit.",
+          "apport_ar": "تقابل عبادة الشيطان بعبادة الله وهي الصراط المستقيم."
+        },
+        {
+          "ref": "39:3",
+          "type": "miroir",
+          "apport": "Le texte rapporte et rejette la prétention d'adorer des protecteurs pour se rapprocher d'Allah.",
+          "apport_ar": "يذكر دعوى عبادة الأولياء للتقريب إلى الله ويردها."
+        },
+        {
+          "ref": "29:17",
+          "type": "precision",
+          "apport": "Le discours d'Ibrahim oppose impuissance des idoles et subsistance à rechercher auprès d'Allah.",
+          "apport_ar": "يقابل عجز الأوثان عن الرزق بطلبه من الله."
+        },
+        {
+          "ref": "29:65",
+          "type": "application",
+          "apport": "Le retour à l'association après le danger révèle une rupture avec la sincérité manifestée en mer.",
+          "apport_ar": "يبين الرجوع إلى الشرك بعد النجاة من خطر البحر."
+        }
+      ],
+      "liens": [
+        "adoration",
+        "allah-association",
+        "sincerite",
+        "chemin"
+      ]
+    },
+    {
+      "id": "secours-priere",
+      "fr": "Demander secours par la patience et la prière",
+      "ar": "الاسْتِعَانَةُ بِالصَّبْرِ وَالصَّلَاة",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:45-46",
+          "type": "precision",
+          "apport": "La même recommandation est assortie de l'humilité et de l'attente de la rencontre avec le Seigneur.",
+          "apport_ar": "تقترن الاستعانة بالصبر والصلاة بالخشوع وتوقع لقاء الرب."
+        },
+        {
+          "ref": "2:153",
+          "type": "reprise",
+          "apport": "La reprise s'adresse aux croyants et ajoute qu'Allah est avec les patients.",
+          "apport_ar": "يتوجه الخطاب للمؤمنين ويؤكد معية الله للصابرين."
+        },
+        {
+          "ref": "2:155-157",
+          "type": "application",
+          "apport": "Le passage précise les épreuves, la parole des patients et les bénédictions, la miséricorde et la guidance qui leur sont accordées.",
+          "apport_ar": "يفصل الابتلاء وقول الصابرين وما لهم من صلوات ورحمة وهداية."
+        },
+        {
+          "ref": "7:128",
+          "type": "application",
+          "apport": "Moïse applique l'association secours-patience face à la menace.",
+          "apport_ar": "يطبق موسى الاستعانة والصبر في مواجهة التهديد."
+        }
+      ],
+      "liens": [
+        "secours",
+        "confiance",
+        "misericorde",
+        "moussa"
+      ]
+    },
+    {
+      "id": "secours-moussa",
+      "fr": "Moïse : secours, confiance et action",
+      "ar": "مُوسَى وَالاسْتِعَانَة",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:127-129",
+          "type": "application",
+          "apport": "Face aux menaces, Moïse appelle à l'aide d'Allah, à la patience et rappelle que le devenir de la terre est entre Ses mains ; son peuple évoque ses souffrances persistantes.",
+          "apport_ar": "عند التهديد يدعو موسى إلى الاستعانة والصبر ويذكر أن الأرض لله، ويذكر قومه استمرار الأذى."
+        },
+        {
+          "ref": "26:61-63",
+          "type": "application",
+          "apport": "Face à la mer, Moïse affirme que son Seigneur le guidera ; l'ordre de frapper la mer suit.",
+          "apport_ar": "أمام البحر يعلن موسى ثقة في هداية ربه ثم يؤمر بضرب البحر."
+        },
+        {
+          "ref": "28:23-24",
+          "type": "application",
+          "apport": "Il aide les deux femmes avant d'exprimer son propre besoin à Allah.",
+          "apport_ar": "يساعد المرأتين ثم يذكر افتقاره إلى خير ربه."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "secours",
+        "invocation",
+        "confiance",
+        "secours-entraide"
+      ]
+    },
+    {
+      "id": "secours-yaqub",
+      "fr": "Jacob : patience et précaution",
+      "ar": "يَعْقُوبُ وَالصَّبْرُ الجَمِيل",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "12:18",
+          "type": "application",
+          "apport": "Devant le faux sang, Jacob répond par une belle patience et demande le secours d'Allah contre les assertions.",
+          "apport_ar": "عند الدم الكذب يذكر يعقوب الصبر الجميل والاستعانة بالله على ما يصفون."
+        },
+        {
+          "ref": "12:67",
+          "type": "precision",
+          "apport": "Il conseille des portes différentes et reconnaît les limites de cette précaution face au décret d'Allah.",
+          "apport_ar": "ينصح بدخول أبواب متفرقة ويقر بحدود السبب أمام حكم الله."
+        },
+        {
+          "ref": "12:83-87",
+          "type": "application",
+          "apport": "Il exprime son chagrin à Allah, puis ordonne à ses fils de rechercher Joseph et son frère et de ne pas désespérer.",
+          "apport_ar": "يشكو حزنه إلى الله ثم يأمر بالبحث عن يوسف وأخيه وعدم اليأس."
+        }
+      ],
+      "liens": [
+        "yusuf",
+        "confiance",
+        "secours",
+        "invocation",
+        "secours-entraide"
+      ]
+    },
+    {
+      "id": "secours-entraide",
+      "fr": "Confiance en Allah et entraide humaine",
+      "ar": "التَّوَكُّلُ وَالتَّعَاوُن",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "5:2",
+          "type": "precision",
+          "apport": "Allah commande l'entraide dans la bonté et la piété, interdit celle dans le péché et l'agression.",
+          "apport_ar": "يأمر بالتعاون على البر والتقوى وينهى عن التعاون على الإثم والعدوان."
+        },
+        {
+          "ref": "18:95",
+          "type": "application",
+          "apport": "Dhû al-Qarnayn reconnaît ce que son Seigneur lui a accordé et demande aux gens de l'aider par leur force.",
+          "apport_ar": "يذكر ذو القرنين ما مكنه فيه ربه ويطلب من الناس إعانته بقوة."
+        },
+        {
+          "ref": "3:159",
+          "type": "application",
+          "apport": "Le messager doit consulter, prendre sa décision puis se confier à Allah.",
+          "apport_ar": "يؤمر الرسول بالمشاورة والعزم ثم التوكل على الله."
+        },
+        {
+          "ref": "12:67",
+          "type": "application",
+          "apport": "Jacob articule explicitement mesure pratique et confiance en Allah.",
+          "apport_ar": "يجمع يعقوب بين الأخذ بسبب والتوكل على الله."
+        }
+      ],
+      "liens": [
+        "secours",
+        "confiance",
+        "secours-yaqub",
+        "qualites"
+      ],
+      "question": "L'exclusivité en 1:5 interdit-elle toute aide humaine ?",
+      "question_ar": "هل ينافي طلب العون من الناس الاستعانة بالله؟",
+      "synthese": {
+        "fr": "Non : 5:2 et 18:95 établissent explicitement la coopération humaine, à distinguer de l'adoration et de l'appel à Allah.",
+        "ar": "يذكر النص صراحة التعاون والاستعانة بالناس في 5:2 و18:95، وهو متميز عن العبادة ودعاء الله."
+      }
+    },
+    {
+      "id": "secours-victoire",
+      "fr": "Le secours et les limites des moyens",
+      "ar": "النَّصْرُ وَحُدُودُ الأَسْبَاب",
+      "racine": "1:5",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "3:160",
+          "type": "precision",
+          "apport": "Le secours décisif est attribué à Allah, et le passage appelle à la confiance.",
+          "apport_ar": "ينسب النصر إلى الله ويدعو المؤمنين إلى التوكل."
+        },
+        {
+          "ref": "8:9-10",
+          "type": "application",
+          "apport": "Le secours est imploré, la réponse est décrite, et la victoire est attribuée à Allah.",
+          "apport_ar": "يذكر الاستغاثة والإجابة وينسب النصر إلى الله."
+        },
+        {
+          "ref": "9:25-26",
+          "type": "miroir",
+          "apport": "À Hunayn, la confiance excessive dans le nombre est mise en contraste avec la quiétude et le secours accordés.",
+          "apport_ar": "يقابل الإعجاب بالكثرة يوم حنين بالسكينة والنصر من الله."
+        }
+      ],
+      "liens": [
+        "secours",
+        "confiance",
+        "rahma-secours",
+        "puissance"
+      ]
+    }
+  ]
+}

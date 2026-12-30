@@ -1,0 +1,66 @@
+{
+  "iteration": 9,
+  "concept": "adoration-secours",
+  "source_commit": "adb9c41fd0edf28ae91cf6f7900ba91d337e03b4",
+  "methodologie": "Recherche ciblée dans les 114 fichiers du corpus local (6236 versets) : lettres normalisées, alif wasla, diacritiques supprimés. Formule exacte اعبدوا الله ما لكم من اله غيره et formes نستعين، استعينوا، المستعان (préfixes éventuels compris). Lecture des passages et comparaison des apports. Ne compte pas les synonymes, ni toutes les formes de la racine عون ou عبد.",
+  "recherches": [
+    {
+      "expression": "اعبدوا الله ما لكم من إله غيره",
+      "references": [
+        "7:59",
+        "7:65",
+        "7:73",
+        "7:85",
+        "11:50",
+        "11:61",
+        "11:84",
+        "23:23",
+        "23:32"
+      ],
+      "contextualises": [
+        "7:59",
+        "7:65",
+        "7:73",
+        "7:85",
+        "11:50",
+        "11:61",
+        "11:84",
+        "23:23",
+        "23:32"
+      ]
+    },
+    {
+      "expression": "نستعين / استعينوا / المستعان",
+      "references": [
+        "1:5",
+        "2:45",
+        "2:153",
+        "7:128",
+        "12:18",
+        "21:112"
+      ],
+      "contextualises": [
+        "1:5",
+        "2:45",
+        "2:153",
+        "7:128",
+        "12:18",
+        "21:112"
+      ]
+    }
+  ],
+  "convergences_centrales": [
+    "11:123",
+    "21:112",
+    "2:153",
+    "7:128",
+    "40:60",
+    "12:67",
+    "18:95"
+  ],
+  "limites": [
+    "Les catégories sont pédagogiques et non une démonstration de structure formelle.",
+    "L'entraide humaine n'est pas confondue avec l'adoration ni avec l'appel à Allah.",
+    "Revue sémantique ciblée, non exhaustive. Le messager de 23:32 n'est pas nommé dans le passage."
+  ]
+}
