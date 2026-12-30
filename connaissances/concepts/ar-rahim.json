@@ -1,0 +1,453 @@
+{
+  "concepts": [
+    {
+      "id": "rahim-transformation",
+      "fr": "Du tort à la réparation",
+      "ar": "مِنَ الذَّنْبِ إِلَى الإِصْلَاح",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:159-160",
+          "type": "precision",
+          "apport": "Le repentir après avoir dissimulé des preuves implique de se corriger et de les rendre manifestes.",
+          "apport_ar": "التوبة من كتمان البينات تقترن بالإصلاح والبيان."
+        },
+        {
+          "ref": "6:54",
+          "type": "precision",
+          "apport": "Allah s'est prescrit la miséricorde ; après un mal commis par ignorance, le repentir s'accompagne de réforme.",
+          "apport_ar": "كتب الله على نفسه الرحمة، وقرن التوبة من السوء بجهالة بالإصلاح."
+        },
+        {
+          "ref": "5:39",
+          "type": "miroir",
+          "apport": "Après le tort, le repentir et la réforme sont explicitement associés.",
+          "apport_ar": "تأتي التوبة والإصلاح بعد الظلم."
+        },
+        {
+          "ref": "25:68-71",
+          "type": "precision",
+          "apport": "Avec le repentir, la foi et l'action bonne, le texte annonce la transformation des mauvaises actions en bonnes.",
+          "apport_ar": "يذكر تبديل السيئات حسنات لمن تاب وآمن وعمل صالحاً."
+        },
+        {
+          "ref": "27:10-11",
+          "type": "miroir",
+          "apport": "Dans le récit de Moïse, le remplacement du mal par le bien est associé au pardon.",
+          "apport_ar": "في قصة موسى يقرن تبديل السوء حسناً بالمغفرة."
+        },
+        {
+          "ref": "28:15-17",
+          "type": "application",
+          "apport": "Moïse reconnaît son tort, demande pardon, puis s'engage à ne plus soutenir les criminels.",
+          "apport_ar": "يعترف موسى بظلمه نفسه ويستغفر ثم يعزم ألا يكون ظهيراً للمجرمين."
+        },
+        {
+          "ref": "16:119",
+          "type": "miroir",
+          "apport": "Le lien entre ignorance, repentir et réforme est repris.",
+          "apport_ar": "يتكرر الربط بين عمل السوء بجهالة والتوبة والإصلاح."
+        },
+        {
+          "ref": "39:53-55",
+          "type": "synthese",
+          "apport": "Ne pas désespérer ; revenir à Allah, se soumettre et suivre la révélation.",
+          "apport_ar": "النهي عن القنوط والإنابة والإسلام واتباع الوحي."
+        }
+      ],
+      "liens": [
+        "repentir",
+        "pardon",
+        "moussa",
+        "rahman-serviteurs"
+      ]
+    },
+    {
+      "id": "rahim-indulgence",
+      "fr": "Prise en compte des difficultés",
+      "ar": "رَفْعُ الحَرَج",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:172-173",
+          "type": "application",
+          "apport": "L'interdit alimentaire est accompagné d'une exception explicite en cas de nécessité, sans abus ni transgression.",
+          "apport_ar": "يستثنى المضطر من تحريم الطعام بشرط ألا يبغي ولا يعدو."
+        },
+        {
+          "ref": "5:3",
+          "type": "miroir",
+          "apport": "L'exception de nécessité est reprise en précisant l'absence d'inclination au péché.",
+          "apport_ar": "يتكرر استثناء المضطر في مخمصة غير متجانف لإثم."
+        },
+        {
+          "ref": "6:145",
+          "type": "miroir",
+          "apport": "La même exception est énoncée dans le contexte des aliments révélés comme interdits.",
+          "apport_ar": "يذكر الاستثناء نفسه في سياق المحرمات الموحى بها."
+        },
+        {
+          "ref": "16:114-115",
+          "type": "miroir",
+          "apport": "Licite, gratitude et exception de nécessité sont rapprochés.",
+          "apport_ar": "يجمع السياق الحلال والشكر واستثناء الاضطرار."
+        },
+        {
+          "ref": "9:91-92",
+          "type": "precision",
+          "apport": "Les faibles, malades et personnes sans ressources ne sont pas blâmés sous les conditions précisées.",
+          "apport_ar": "لا حرج على الضعفاء والمرضى ومن لا يجدون ما ينفقون مع النصح."
+        },
+        {
+          "ref": "73:20",
+          "type": "application",
+          "apport": "La prière nocturne tient compte de la maladie, du voyage et d'autres situations ; le texte prescrit de réciter ce qui est possible.",
+          "apport_ar": "يراعي المقطع المرض والسفر وأحوالاً أخرى ويأمر بقراءة ما تيسر."
+        },
+        {
+          "ref": "58:12-13",
+          "type": "application",
+          "apport": "Dans le contexte de l'entretien avec le Messager, l'absence de moyens est prise en compte.",
+          "apport_ar": "يراعى عدم القدرة على الصدقة في سياق مناجاة الرسول."
+        }
+      ],
+      "liens": [
+        "nom-aliments",
+        "compassion",
+        "adoration",
+        "justice"
+      ]
+    },
+    {
+      "id": "rahim-pardon-humain",
+      "fr": "Pardonner à autrui",
+      "ar": "العَفْوُ عَنِ النَّاس",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "24:21-22",
+          "type": "application",
+          "apport": "L'espérance du pardon divin est mise en relation avec la décision humaine de pardonner et de continuer à aider.",
+          "apport_ar": "يربط رجاء مغفرة الله بالعفو والصفح واستمرار الإحسان."
+        },
+        {
+          "ref": "64:14",
+          "type": "miroir",
+          "apport": "Face aux difficultés familiales, le texte appelle à l'excuse, au pardon et à l'indulgence.",
+          "apport_ar": "يدعو النص إلى العفو والصفح والمغفرة في سياق الأسرة."
+        },
+        {
+          "ref": "59:10",
+          "type": "precision",
+          "apport": "L'invocation associe le pardon des croyants à l'absence de rancœur dans les cœurs.",
+          "apport_ar": "يجمع الدعاء المغفرة للمؤمنين ونزع الغل من القلوب."
+        },
+        {
+          "ref": "60:7",
+          "type": "precision",
+          "apport": "Une inimitié peut devenir affection ; puissance et pardon divins sont associés.",
+          "apport_ar": "يذكر إمكان تحول العداوة إلى مودة مع القدرة والمغفرة."
+        },
+        {
+          "ref": "12:91-98",
+          "type": "application",
+          "apport": "Joseph renonce au reproche ; ses frères reconnaissent leur faute et demandent à leur père d'implorer le pardon.",
+          "apport_ar": "يعفو يوسف عن التثريب ويقر إخوته بالخطيئة ويطلبون الاستغفار من أبيهم."
+        }
+      ],
+      "liens": [
+        "pardon",
+        "compassion",
+        "yusuf",
+        "rahim-prophete"
+      ]
+    },
+    {
+      "id": "rahim-guidance",
+      "fr": "Miséricorde et lumière",
+      "ar": "الرَّحْمَةُ وَالنُّور",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "41:2-4",
+          "type": "racine",
+          "apport": "Le Livre annoncé et avertisseur descend d'Ar-Rahmân Ar-Rahîm.",
+          "apport_ar": "تنزيل من الرحمن الرحيم، كتاب بشير ونذير."
+        },
+        {
+          "ref": "36:1-6",
+          "type": "miroir",
+          "apport": "La révélation du Puissant, du Miséricordieux est liée à la mission d'avertir.",
+          "apport_ar": "يرتبط تنزيل العزيز الرحيم بمهمة الإنذار."
+        },
+        {
+          "ref": "57:9",
+          "type": "precision",
+          "apport": "Les signes clairs sont révélés pour faire sortir des ténèbres à la lumière.",
+          "apport_ar": "تنزيل الآيات البينات لإخراج الناس من الظلمات إلى النور."
+        },
+        {
+          "ref": "33:41-43",
+          "type": "miroir",
+          "apport": "Rappel d'Allah et sortie des ténèbres à la lumière ; la miséricorde envers les croyants est explicite.",
+          "apport_ar": "ذكر الله والإخراج من الظلمات إلى النور مع التصريح بالرحمة بالمؤمنين."
+        },
+        {
+          "ref": "57:28-29",
+          "type": "application",
+          "apport": "Foi, crainte d'Allah, lumière pour marcher et pardon sont réunis.",
+          "apport_ar": "يجمع الإيمان والتقوى والنور الذي يمشى به والمغفرة."
+        },
+        {
+          "ref": "25:6",
+          "type": "precision",
+          "apport": "La révélation est attribuée à Celui qui connaît les secrets et qui est Pardonneur, Miséricordieux.",
+          "apport_ar": "ينسب التنزيل إلى عالم السر الغفور الرحيم."
+        }
+      ],
+      "liens": [
+        "revelation",
+        "guidance-source",
+        "ar-rahman",
+        "chemin"
+      ]
+    },
+    {
+      "id": "rahim-justice",
+      "fr": "Miséricorde et responsabilité",
+      "ar": "الرَّحْمَةُ وَالمَسْؤُولِيَّة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "5:98",
+          "type": "miroir",
+          "apport": "La sévérité du châtiment et le pardon miséricordieux sont mentionnés ensemble.",
+          "apport_ar": "يجمع النص شدة العقاب والمغفرة والرحمة."
+        },
+        {
+          "ref": "6:165",
+          "type": "precision",
+          "apport": "L'épreuve par ce qui est donné s'accompagne de la mention du châtiment et du pardon.",
+          "apport_ar": "يربط الابتلاء بما أعطى الله بسرعة العقاب والمغفرة."
+        },
+        {
+          "ref": "4:105-112",
+          "type": "application",
+          "apport": "La justice interdit de défendre la trahison ou d'accuser un innocent ; le pardon reste ouvert à celui qui demande pardon.",
+          "apport_ar": "ينهى السياق عن الدفاع عن الخائن ورمي البريء ويذكر باب الاستغفار."
+        },
+        {
+          "ref": "48:14",
+          "type": "miroir",
+          "apport": "La souveraineté des cieux et de la terre est liée à la liberté divine de pardonner ou de châtier.",
+          "apport_ar": "يربط ملك السماوات والأرض بالمغفرة والعذاب بحسب المشيئة."
+        },
+        {
+          "ref": "9:102-104",
+          "type": "precision",
+          "apport": "Reconnaissance des fautes, aumône purificatrice et réception du repentir sont articulées.",
+          "apport_ar": "يجمع المقطع الاعتراف بالذنوب والصدقة المطهرة وقبول التوبة."
+        }
+      ],
+      "liens": [
+        "jugement",
+        "justice",
+        "responsabilite",
+        "souverainete",
+        "repentir"
+      ]
+    },
+    {
+      "id": "rahim-paix",
+      "fr": "Accueil, paix et bonté",
+      "ar": "السَّلَامُ وَالبِرّ",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "36:55-58",
+          "type": "precision",
+          "apport": "Les gens du Paradis reçoivent une parole de paix d'un Seigneur miséricordieux.",
+          "apport_ar": "يتلقى أصحاب الجنة سلاماً قولاً من رب رحيم."
+        },
+        {
+          "ref": "41:30-32",
+          "type": "miroir",
+          "apport": "Aux personnes qui proclament Allah comme Seigneur puis restent constantes, le passage annonce un accueil venant d'un Pardonneur, Miséricordieux.",
+          "apport_ar": "يبشر المستقيمين بعد قول ربنا الله بنزل من غفور رحيم."
+        },
+        {
+          "ref": "52:25-28",
+          "type": "application",
+          "apport": "Les gens du Paradis se rappellent leur ancienne crainte et leurs invocations ; ils reconnaissent Allah comme Al-Barr, Ar-Rahîm.",
+          "apport_ar": "يتذكر أهل الجنة خوفهم ودعاءهم ويقرون بأن الله هو البر الرحيم."
+        },
+        {
+          "ref": "11:88-90",
+          "type": "precision",
+          "apport": "Shuʿayb associe réforme, confiance et retour à son Seigneur, Miséricordieux et Plein d'amour.",
+          "apport_ar": "يجمع شعيب الإصلاح والتوكل والإنابة إلى ربه الرحيم الودود."
+        }
+      ],
+      "liens": [
+        "confiance",
+        "constance",
+        "retribution",
+        "shuayb"
+      ]
+    },
+    {
+      "id": "rahim-refrain",
+      "fr": "Le refrain d’Ash-Shuʿarâʾ",
+      "ar": "تَكْرَارُ العَزِيزِ الرَّحِيمِ",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "26:1-9",
+          "type": "racine",
+          "apport": "Le rappel refusé et les signes de la création précèdent la première formule.",
+          "apport_ar": "يسبق الصيغة الأولى ذكر الإعراض عن التذكير وآيات الخلق."
+        },
+        {
+          "ref": "26:10-68",
+          "type": "application",
+          "apport": "Moïse : confrontation, signes, délivrance et noyade des poursuivants ; même formule finale.",
+          "apport_ar": "قصة موسى والآيات والنجاة وغرق الآخرين ثم الصيغة."
+        },
+        {
+          "ref": "26:69-104",
+          "type": "miroir",
+          "apport": "Abraham : rejet des idoles, invocation et perspective du Jugement ; même formule finale.",
+          "apport_ar": "قصة إبراهيم ورفض الأصنام والدعاء ومشهد الحساب ثم الصيغة."
+        },
+        {
+          "ref": "26:105-122",
+          "type": "miroir",
+          "apport": "Noé : appel, rejet puis salut dans l'arche ; même formule finale.",
+          "apport_ar": "قصة نوح والدعوة والتكذيب والنجاة في الفلك ثم الصيغة."
+        },
+        {
+          "ref": "26:123-140",
+          "type": "miroir",
+          "apport": "Hûd : critique de l'orgueil et de l'abus de force ; même formule finale.",
+          "apport_ar": "قصة هود وإنكار البطش ثم الصيغة."
+        },
+        {
+          "ref": "26:141-159",
+          "type": "miroir",
+          "apport": "Sâlih : bienfaits, signe de la chamelle et transgression ; même formule finale.",
+          "apport_ar": "قصة صالح والنعم وآية الناقة والتعدي ثم الصيغة."
+        },
+        {
+          "ref": "26:160-175",
+          "type": "miroir",
+          "apport": "Lût : avertissement, rejet et délivrance des siens à l'exception indiquée ; même formule finale.",
+          "apport_ar": "قصة لوط والإنذار والتكذيب ونجاة أهله إلا المستثناة ثم الصيغة."
+        },
+        {
+          "ref": "26:176-191",
+          "type": "miroir",
+          "apport": "Shuʿayb : justice des mesures et refus des fraudes ; même formule finale.",
+          "apport_ar": "قصة شعيب والوفاء بالكيل والميزان والنهي عن البخس ثم الصيغة."
+        },
+        {
+          "ref": "26:213-220",
+          "type": "application",
+          "apport": "La formule devient une instruction explicite de confiance, avec l'avertissement et la bienveillance envers les croyants.",
+          "apport_ar": "تصير الصيغة أمراً بالتوكل في سياق الإنذار وخفض الجناح للمؤمنين."
+        }
+      ],
+      "liens": [
+        "puissance",
+        "confiance",
+        "moussa",
+        "ibrahim",
+        "noe",
+        "shuayb",
+        "rahim-justice"
+      ]
+    },
+    {
+      "id": "shuayb",
+      "fr": "Shuʿayb : réforme et miséricorde",
+      "ar": "شُعَيْبٌ والإِصْلَاح",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "11:84-90",
+          "type": "application",
+          "apport": "Justice des mesures, recherche de la réforme, confiance et appel à revenir au Seigneur Miséricordieux et Plein d'amour.",
+          "apport_ar": "الوفاء بالكيل والميزان وطلب الإصلاح والتوكل والدعوة للرجوع إلى الرب الرحيم الودود."
+        },
+        {
+          "ref": "26:176-191",
+          "type": "miroir",
+          "apport": "L'appel à la justice économique est repris ; le récit se clôt par le Puissant, le Miséricordieux.",
+          "apport_ar": "يتكرر الأمر بالعدل في المعاملة ويختم بذكر العزيز الرحيم."
+        }
+      ],
+      "liens": [
+        "rahim-paix",
+        "rahim-refrain",
+        "justice",
+        "repentir"
+      ]
+    },
+    {
+      "id": "rahim-trois",
+      "fr": "Les trois restés à l’arrière",
+      "ar": "الثَّلَاثَةُ الَّذِينَ خُلِّفُوا",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "9:117-119",
+          "type": "application",
+          "apport": "Le repentir du Prophète et de ses compagnons est suivi du récit des trois en détresse qui reconnaissent n'avoir de refuge qu'auprès d'Allah ; puis vient l'appel à être avec les véridiques.",
+          "apport_ar": "يتبع ذكر التوبة على النبي وأصحابه خبر الثلاثة وضيقهم وإقرارهم ألا ملجأ من الله إلا إليه ثم الأمر بالكون مع الصادقين."
+        },
+        {
+          "ref": "2:37",
+          "type": "miroir",
+          "apport": "Le même couple At-Tawwâb Ar-Rahîm conclut le récit du retour d'Adam.",
+          "apport_ar": "يختم رجوع آدم بالاسمين التواب الرحيم."
+        }
+      ],
+      "liens": [
+        "repentir",
+        "confiance",
+        "adam",
+        "qualites"
+      ]
+    },
+    {
+      "id": "rahim-prophete",
+      "fr": "La compassion du Messager",
+      "ar": "رَأْفَةُ الرَّسُولِ وَرَحْمَتُه",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "9:128",
+          "type": "precision",
+          "apport": "Raʾûf et rahîm qualifient ici le Messager à l'égard des croyants ; ne pas compter ce verset comme un emploi du nom divin.",
+          "apport_ar": "الرؤوف والرحيم هنا وصف للرسول بالمؤمنين؛ فلا يعد الموضع من إطلاق الاسم على الله."
+        },
+        {
+          "ref": "3:159",
+          "type": "miroir",
+          "apport": "La miséricorde d'Allah est liée à la douceur du Messager, au pardon et à la consultation.",
+          "apport_ar": "ترتبط رحمة الله بلين الرسول والعفو والاستغفار والشورى."
+        },
+        {
+          "ref": "26:215-217",
+          "type": "application",
+          "apport": "Bienveillance envers les croyants et confiance en Allah, le Puissant, le Miséricordieux.",
+          "apport_ar": "خفض الجناح للمؤمنين والتوكل على العزيز الرحيم."
+        }
+      ],
+      "liens": [
+        "compassion",
+        "rahim-pardon-humain",
+        "confiance"
+      ]
+    }
+  ]
+}
