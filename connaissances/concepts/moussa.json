@@ -1,0 +1,651 @@
+{
+  "concepts": [
+    {
+      "id": "moussa-enfance",
+      "fr": "Enfance : promesse et protection",
+      "ar": "الطفولة والوعد والحفظ",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "28:3-14",
+          "type": "racine",
+          "apport": "L’oppression de Pharaon encadre la promesse du retour de Moïse à sa mère et de sa mission future ; la sœur, l’épouse de Pharaon et le refus des nourrices interviennent dans le récit.",
+          "apport_ar": "يحيط طغيان فرعون بوعد رد موسى إلى أمه وجعله من المرسلين، وترد أخته وامرأة فرعون وتحريم المراضع عليه."
+        },
+        {
+          "ref": "20:37-41",
+          "type": "precision",
+          "apport": "Lors de l’appel, Allah rappelle la protection antérieure, l’affection accordée, le retour à la mère, les épreuves et les années à Madyan.",
+          "apport_ar": "يذكر الله عند النداء المنّة السابقة والمحبة والرد إلى الأم والفتون والسنين في مدين."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "misericorde",
+        "guidance-coeur",
+        "bienfaits",
+        "secours"
+      ]
+    },
+    {
+      "id": "moussa-madyan",
+      "fr": "Faute, pardon, exil et entraide",
+      "ar": "الخطأ والمغفرة والخروج إلى مدين",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "28:15-21",
+          "type": "application",
+          "apport": "Moïse reconnaît sa faute, demande pardon, promet de ne pas soutenir les criminels puis implore le secours après l’avertissement d’un homme.",
+          "apport_ar": "يعترف موسى بظلم نفسه ويستغفر ويتعهد ألا يكون ظهيرًا للمجرمين ثم يطلب النجاة بعد نصح رجل له."
+        },
+        {
+          "ref": "28:22-28",
+          "type": "precision",
+          "apport": "Demande de guidance, aide aux deux femmes, invocation de son besoin, sécurité et accord de travail et de mariage. Le père n’est pas nommé dans le passage.",
+          "apport_ar": "طلب الهداية وسقي المرأتين ودعاء الافتقار والأمان واتفاق العمل والزواج؛ لا يسمّي المقطع أباهما."
+        },
+        {
+          "ref": "20:40",
+          "type": "reprise",
+          "apport": "Le rappel divin rassemble l’homicide, le secours, les épreuves et le séjour à Madyan.",
+          "apport_ar": "يجمع التذكير الإلهي قتل النفس والنجاة والفتون واللبث في مدين."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "pardon",
+        "repentir",
+        "secours-moussa",
+        "guidance-source",
+        "secours-entraide"
+      ]
+    },
+    {
+      "id": "moussa-appel",
+      "fr": "L’appel : révélation, culte et mission",
+      "ar": "النداء والوحي والعبادة والرسالة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "20:9-48",
+          "type": "synthese",
+          "apport": "L’appel développe unicité, prière, Heure, signes, demande d’un auxiliaire, rappel des faveurs, parole douce et présence divine ; le salut est lié à la guidance.",
+          "apport_ar": "يجمع النداء التوحيد والصلاة والساعة والآيات وطلب الوزير وتذكير النعم والقول اللين والمعية والسلام لمن اتبع الهدى."
+        },
+        {
+          "ref": "28:29-35",
+          "type": "precision",
+          "apport": "Le retour de Madyan fournit le cadre, le lieu béni, la crainte et la demande de soutien d’Aaron pour confirmer sa parole.",
+          "apport_ar": "يبين الرجوع من مدين والمكان المبارك والخوف وطلب دعم هارون ليصدقه."
+        },
+        {
+          "ref": "27:7-12",
+          "type": "precision",
+          "apport": "L’appel mentionne la bénédiction, la puissance et la sagesse, l’assurance des messagers et le pardon après le mal remplacé par le bien.",
+          "apport_ar": "يذكر النداء البركة والعزة والحكمة وأمن المرسلين والمغفرة لمن بدل حسنًا بعد سوء."
+        },
+        {
+          "ref": "19:51-53",
+          "type": "precision",
+          "apport": "Le statut de messager et prophète, la proximité dans le dialogue et le don d’Aaron comme miséricorde sont explicités.",
+          "apport_ar": "يبين منزلة موسى رسولًا نبيًا وتقريبه نجيًا وهبة هارون نبيًا من الرحمة."
+        },
+        {
+          "ref": "79:15-26",
+          "type": "synthese",
+          "apport": "Le récit concis associe l’appel, l’invitation à se purifier, la guidance vers le Seigneur, le démenti et la conséquence pour l’exemple.",
+          "apport_ar": "يجمع المقطع النداء والدعوة إلى التزكي والهداية إلى الرب والتكذيب والعاقبة للعبرة."
+        },
+        {
+          "ref": "4:164-165",
+          "type": "reprise",
+          "apport": "La parole adressée à Moïse est distinguée dans le contexte des messagers annonciateurs et avertisseurs.",
+          "apport_ar": "يذكر تكليم الله موسى في سياق الرسل المبشرين والمنذرين."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "rabb-moussa",
+        "haroun",
+        "revelation",
+        "adoration",
+        "jugement",
+        "secours-moussa",
+        "ar-rahim"
+      ]
+    },
+    {
+      "id": "moussa-pharaon",
+      "fr": "Dialogue avec Pharaon : le Seigneur",
+      "ar": "محاورة فرعون ومعرفة الرب",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "20:49-61",
+          "type": "precision",
+          "apport": "La réponse à la question du Seigneur porte sur création et guidance, générations antérieures, terre et résurrection ; l’accusation de magie apparaît ensuite.",
+          "apport_ar": "يجيب عن سؤال الرب بالخلق والهداية وعلم القرون والأرض والإخراج منها، ثم تظهر تهمة السحر."
+        },
+        {
+          "ref": "26:10-37",
+          "type": "precision",
+          "apport": "Les objections concernent le passé de Moïse et la définition du Seigneur des mondes ; ses réponses évoquent les cieux, la terre et les générations.",
+          "apport_ar": "ترد اعتراضات على ماضي موسى وسؤال عن رب العالمين، ويجيب بربوبية السماوات والأرض والآباء والمشرق والمغرب."
+        },
+        {
+          "ref": "7:103-112",
+          "type": "reprise",
+          "apport": "Les signes sont présentés avec l’annonce de la mission et la demande de libérer les enfants d’Israël.",
+          "apport_ar": "تعرض الآيات مع إعلان الرسالة وطلب إرسال بني إسرائيل."
+        },
+        {
+          "ref": "10:75-79",
+          "type": "precision",
+          "apport": "Les notables accusent les deux messagers de vouloir détourner des traditions et obtenir la domination terrestre.",
+          "apport_ar": "يتهم الملأ الرسولين بالصرف عن ملة الآباء وطلب الكبرياء في الأرض."
+        },
+        {
+          "ref": "28:36-42",
+          "type": "miroir",
+          "apport": "Le rejet des signes, l’orgueil, la prétention divine et le déni du retour aboutissent à une double conséquence, terrestre et dernière.",
+          "apport_ar": "يقابل رفض الآيات والاستكبار ودعوى الألوهية وإنكار الرجوع بعاقبة في الدنيا والآخرة."
+        },
+        {
+          "ref": "17:101-104",
+          "type": "precision",
+          "apport": "Le passage mentionne neuf signes manifestes, l’accusation de sorcellerie et le rassemblement final.",
+          "apport_ar": "يذكر تسع آيات بينات وتهمة السحر والحشر في وعد الآخرة."
+        },
+        {
+          "ref": "43:46-56",
+          "type": "precision",
+          "apport": "Les notables tournent les signes en dérision ; Pharaon se prévaut du royaume et dénigre Moïse.",
+          "apport_ar": "يضحك الملأ من الآيات ويحتج فرعون بملك مصر وينتقص موسى."
+        },
+        {
+          "ref": "23:45-49",
+          "type": "synthese",
+          "apport": "La mission à Pharaon et ses notables est résumée par les signes, l’orgueil et le don du Livre après la perte des dénégateurs.",
+          "apport_ar": "تلخص الرسالة بالآيات والاستكبار وإيتاء الكتاب بعد هلاك المكذبين."
+        },
+        {
+          "ref": "11:96-99",
+          "type": "miroir",
+          "apport": "Le commandement de Pharaon est qualifié de non droit ; il conduira son peuple vers le Feu.",
+          "apport_ar": "يوصف أمر فرعون بأنه غير رشيد ويورد قومه النار."
+        },
+        {
+          "ref": "51:38-40",
+          "type": "reprise",
+          "apport": "Le récit est condensé en preuve manifeste, rejet puis noyade.",
+          "apport_ar": "يختصر السياق السلطان المبين والإعراض ثم الأخذ والنبذ في اليم."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "rabb-moussa",
+        "unicite",
+        "allah-association",
+        "egarement-passion",
+        "jugement"
+      ]
+    },
+    {
+      "id": "moussa-magiciens",
+      "fr": "Les magiciens : vérité, foi et fermeté",
+      "ar": "السحرة والحق والإيمان والثبات",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:113-126",
+          "type": "application",
+          "apport": "Les magiciens passent de la demande de récompense à la prosternation, la foi au Seigneur de Moïse et Aaron et la demande de patience.",
+          "apport_ar": "ينتقل السحرة من طلب الأجر إلى السجود والإيمان برب موسى وهارون والدعاء بالصبر."
+        },
+        {
+          "ref": "20:62-76",
+          "type": "precision",
+          "apport": "Le récit donne la peur de Moïse, l’assurance divine, le refus des menaces par les croyants et leur mise en perspective de l’éternité.",
+          "apport_ar": "يبين خوف موسى وتطمين الله ورفض المؤمنين للتهديد ومقابلته ببقاء الآخرة."
+        },
+        {
+          "ref": "26:38-51",
+          "type": "precision",
+          "apport": "Le passage met en contraste la récompense promise par Pharaon et l’espérance du pardon pour avoir cru les premiers.",
+          "apport_ar": "يقابل أجر فرعون برجاء مغفرة الخطايا لأنهم أول المؤمنين."
+        },
+        {
+          "ref": "10:80-82",
+          "type": "synthese",
+          "apport": "La parole de Moïse résume l’annulation de la magie et l’établissement de la vérité par les paroles d’Allah.",
+          "apport_ar": "تلخص كلمة موسى إبطال السحر وإحقاق الحق بكلمات الله."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "guidance-reponse",
+        "constance",
+        "rabb-moussa",
+        "retribution"
+      ]
+    },
+    {
+      "id": "moussa-croyant-pharaon",
+      "fr": "Le croyant de la famille de Pharaon",
+      "ar": "مؤمن آل فرعون",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "40:23-46",
+          "type": "application",
+          "apport": "Moïse se réfugie en son Seigneur ; un croyant non nommé défend sa mission, rappelle les peuples antérieurs et Joseph, distingue la vie présente de la demeure durable et remet son affaire à Allah.",
+          "apport_ar": "يستعيذ موسى بربه ويدافع مؤمن لم يسمه النص عن رسالته، ويذكر الأقوام السابقة ويوسف والدار الآخرة ويفوض أمره إلى الله."
+        },
+        {
+          "ref": "10:83-89",
+          "type": "miroir",
+          "apport": "Dans un contexte de crainte, le récit présente la confiance du groupe croyant, son invocation du secours par la miséricorde et la prière.",
+          "apport_ar": "في سياق الخوف يبين توكل المؤمنين ودعاء النجاة بالرحمة وإقامة الصلاة."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "confiance",
+        "jugement",
+        "pardon",
+        "guidance-source",
+        "egarement-passion",
+        "yusuf",
+        "noe"
+      ]
+    },
+    {
+      "id": "moussa-mer",
+      "fr": "Délivrance, traversée et gratitude",
+      "ar": "النجاة وعبور البحر والشكر",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "7:127-137",
+          "type": "precision",
+          "apport": "Face à la menace, Moïse appelle à chercher l’aide d’Allah et à patienter ; les signes, les engagements rompus et le renversement de l’oppression sont développés.",
+          "apport_ar": "يدعو موسى إلى الاستعانة بالله والصبر، وترد الآيات ونقض العهود وزوال الاستضعاف."
+        },
+        {
+          "ref": "26:52-68",
+          "type": "application",
+          "apport": "La crainte des compagnons est opposée à la certitude de Moïse : son Seigneur est avec lui et le guidera ; le passage décrit la délivrance et la noyade.",
+          "apport_ar": "يقابل خوف أصحاب موسى يقينه بمعية ربه وهدايته، ثم تذكر النجاة والغرق."
+        },
+        {
+          "ref": "20:77-82",
+          "type": "precision",
+          "apport": "La voie sèche et la délivrance sont suivies du rappel des dons et de l’avertissement contre la transgression ; le pardon est lié au repentir, à la foi, à l’action et à la guidance.",
+          "apport_ar": "يعقب الطريق اليابس والنجاة تذكير بالنعم والتحذير من الطغيان، والمغفرة لمن تاب وآمن وعمل صالحًا ثم اهتدى."
+        },
+        {
+          "ref": "10:90-92",
+          "type": "precision",
+          "apport": "La profession de foi de Pharaon au moment de se noyer reçoit une réponse ; son corps est présenté comme signe pour ceux qui suivent.",
+          "apport_ar": "يرد السياق على إقرار فرعون عند الغرق ويجعل بدنه آية لمن خلفه."
+        },
+        {
+          "ref": "14:5-8",
+          "type": "synthese",
+          "apport": "La mission de faire sortir des ténèbres vers la lumière rappelle la délivrance, la patience, la gratitude et Allah digne de louange, indépendant des hommes.",
+          "apport_ar": "تجمع مهمة الإخراج من الظلمات إلى النور النجاة والصبر والشكر وغنى الله وحمده."
+        },
+        {
+          "ref": "2:49-50",
+          "type": "reprise",
+          "apport": "Le rappel de l’oppression et du passage de la mer est adressé aux enfants d’Israël.",
+          "apport_ar": "يذكّر بني إسرائيل بالعذاب وفرق البحر ونجاتهم."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "secours-moussa",
+        "confiance",
+        "gratitude",
+        "hamd",
+        "rahma-secours",
+        "jugement"
+      ]
+    },
+    {
+      "id": "moussa-veau",
+      "fr": "Le veau : épreuve, égarement et retour",
+      "ar": "فتنة العجل والضلال والرجوع",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "20:83-98",
+          "type": "precision",
+          "apport": "Le rôle du Samiri, la tentative d’Aaron, la dispute entre frères et l’incapacité du veau à répondre sont développés ; le passage conclut sur l’unicité et la science d’Allah.",
+          "apport_ar": "يفصل دور السامري ونصح هارون وحوار الأخوين وعجز العجل عن الجواب، ويختم بالتوحيد وعلم الله."
+        },
+        {
+          "ref": "7:138-154",
+          "type": "precision",
+          "apport": "La demande d’une divinité, le rendez-vous, la demande de voir le Seigneur, les tables, le veau, le regret, le retour de Moïse et sa prière pour son frère sont rapprochés.",
+          "apport_ar": "يذكر طلب إله والميقات وطلب الرؤية والألواح والعجل والندم ورجوع موسى ودعاءه لأخيه."
+        },
+        {
+          "ref": "2:51-56",
+          "type": "precision",
+          "apport": "Le rappel de l’épisode met en avant le pardon, le discernement, le repentir et la demande de vision manifeste.",
+          "apport_ar": "يبرز التذكير العفو والفرقان والتوبة وطلب الرؤية جهرة."
+        },
+        {
+          "ref": "2:92-93",
+          "type": "reprise",
+          "apport": "Le veau est rapproché de l’engagement et de la désobéissance.",
+          "apport_ar": "يربط اتخاذ العجل بالميثاق والعصيان."
+        },
+        {
+          "ref": "4:153-154",
+          "type": "synthese",
+          "apport": "Le rappel adressé à un autre auditoire associe demande de vision, veau, pardon, autorité et engagement.",
+          "apport_ar": "يربط التذكير لجمهور آخر طلب الرؤية والعجل والعفو والسلطان والميثاق."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "colere-veau",
+        "haroun",
+        "allah-association",
+        "repentir",
+        "ar-rahman",
+        "ar-rahim"
+      ]
+    },
+    {
+      "id": "moussa-peuple",
+      "fr": "Les dons et la réponse du peuple",
+      "ar": "النعم واستجابة القوم",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:57-61",
+          "type": "application",
+          "apport": "Les vivres, l’eau et l’entrée dans la cité sont des dons et des consignes ; les réponses contrastent reconnaissance, substitution et transgression.",
+          "apport_ar": "الطعام والماء ودخول القرية نعم وتكاليف، وتتباين الاستجابة بين الشكر والتبديل والتعدي."
+        },
+        {
+          "ref": "2:67-74",
+          "type": "precision",
+          "apport": "L’histoire de la vache détaille les questions successives, la révélation d’un meurtre caché, le signe de la résurrection et l’endurcissement des cœurs.",
+          "apport_ar": "تفصل قصة البقرة تتابع الأسئلة وكشف القتل المستور وآية الإحياء وقسوة القلوب."
+        },
+        {
+          "ref": "5:20-26",
+          "type": "application",
+          "apport": "Moïse rappelle les faveurs, appelle à entrer en terre sainte ; deux hommes encouragent la confiance et le refus collectif entraîne l’errance.",
+          "apport_ar": "يذكر موسى النعم ويدعو لدخول الأرض المقدسة، ويحث رجلان على التوكل، ويعقب الرفض التيه."
+        },
+        {
+          "ref": "7:155-160",
+          "type": "precision",
+          "apport": "Le choix de soixante-dix hommes, la demande de pardon et de miséricorde, les conditions évoquées et la communauté qui guide avec justice distinguent les réponses ; les douze sources sont rappelées.",
+          "apport_ar": "يذكر اختيار سبعين رجلًا وطلب المغفرة والرحمة وشروطها المذكورة وأمة تهدي بالحق وتعدل، وتذكير العيون الاثنتي عشرة."
+        },
+        {
+          "ref": "61:5",
+          "type": "miroir",
+          "apport": "Le texte met en relation l’offense au messager connu comme tel, la déviation et ses conséquences sur les cœurs.",
+          "apport_ar": "يربط أذى الرسول مع العلم برسالته بالزيغ وعاقبته في القلوب."
+        },
+        {
+          "ref": "33:69",
+          "type": "miroir",
+          "apport": "Le rappel de l’offense faite à Moïse et de son innocence sert d’avertissement aux croyants, sans préciser ici la nature de l’offense.",
+          "apport_ar": "يأتي ذكر أذى موسى وتبرئته تحذيرًا للمؤمنين دون بيان نوع الأذى هنا."
+        },
+        {
+          "ref": "2:108",
+          "type": "miroir",
+          "apport": "La question adressée au messager est comparée aux questions antérieures adressées à Moïse ; l’échange de la foi contre le déni est nommé égarement.",
+          "apport_ar": "تقارن مساءلة الرسول بمساءلة موسى من قبل، ويذكر استبدال الكفر بالإيمان ضلالًا عن سواء السبيل."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "bienfaits",
+        "gratitude",
+        "colere",
+        "favorises",
+        "chemin-conduite",
+        "justice"
+      ]
+    },
+    {
+      "id": "moussa-apprentissage",
+      "fr": "Le voyage de l’apprentissage",
+      "ar": "رحلة التعلم وحدود المعرفة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "18:60-65",
+          "type": "racine",
+          "apport": "Moïse entreprend le voyage et rencontre un serviteur auquel Allah a accordé une miséricorde et une science ; le texte ne donne pas son nom.",
+          "apport_ar": "يرتحل موسى ويلقى عبدًا آتاه الله رحمة وعلمًا؛ لا يذكر النص اسمه."
+        },
+        {
+          "ref": "18:66-82",
+          "type": "precision",
+          "apport": "La demande d’apprendre, la condition de patience, trois événements et leur explication distinguent apparence et connaissance du contexte ; le serviteur nie avoir agi de sa propre initiative.",
+          "apport_ar": "يبين طلب التعلم وشرط الصبر وثلاث وقائع وتأويلها والفرق بين الظاهر والإحاطة، وينفي العبد أن يكون فعل ذلك عن أمره."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "allah-science",
+        "constance",
+        "misericorde",
+        "guidance-coeur"
+      ]
+    },
+    {
+      "id": "moussa-qaroun",
+      "fr": "Qaroun : richesse et responsabilité",
+      "ar": "قارون والمال والمسؤولية",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "28:76-83",
+          "type": "application",
+          "apport": "Qaroun appartient au peuple de Moïse ; les conseils sur la richesse, le refus de corruption, la prétention de savoir, l’admiration puis le retournement des témoins développent l’épreuve du pouvoir économique.",
+          "apport_ar": "قارون من قوم موسى؛ ترد نصائح المال والنهي عن الفساد ودعوى العلم وإعجاب الناظرين ثم رجوعهم، فيبرز ابتلاء الثروة."
+        },
+        {
+          "ref": "29:39-40",
+          "type": "synthese",
+          "apport": "Qaroun, Pharaon et Haman sont rapprochés du rejet des preuves de Moïse et de la responsabilité de chacun.",
+          "apport_ar": "يجمع السياق قارون وفرعون وهامان واستكبارهم بعد بينات موسى وأخذ كل بذنبه."
+        },
+        {
+          "ref": "40:23-24",
+          "type": "reprise",
+          "apport": "Les trois personnages sont cités comme destinataires des signes et de la preuve manifeste.",
+          "apport_ar": "يذكر الثلاثة في سياق إرسال موسى بالآيات والسلطان المبين."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "gratitude",
+        "responsabilite",
+        "justice",
+        "jugement",
+        "egarement-illusion"
+      ]
+    },
+    {
+      "id": "moussa-livre",
+      "fr": "Le Livre : lumière, héritage et continuité",
+      "ar": "الكتاب والنور والميراث واستمرار الرسالات",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:91",
+          "type": "precision",
+          "apport": "Le Livre de Moïse est présenté comme lumière et guidance face à la négation de la révélation ; le passage critique la dissimulation.",
+          "apport_ar": "يذكر كتاب موسى نورًا وهدى في مواجهة إنكار الوحي ويذم إخفاء الكثير."
+        },
+        {
+          "ref": "6:154",
+          "type": "synthese",
+          "apport": "Le Livre associe accomplissement, détail, guidance, miséricorde et espoir de foi en la rencontre du Seigneur.",
+          "apport_ar": "يجمع الكتاب التمام والتفصيل والهدى والرحمة والإيمان بلقاء الرب."
+        },
+        {
+          "ref": "28:43-49",
+          "type": "precision",
+          "apport": "Le Livre est clarté, guidance et miséricorde ; le récit est relié à la mission du messager qui n’était pas témoin de ces scènes.",
+          "apport_ar": "الكتاب بصائر وهدى ورحمة، ويربط الخبر برسالة من لم يشهد هذه الوقائع."
+        },
+        {
+          "ref": "2:53",
+          "type": "reprise",
+          "apport": "Le Livre et le discernement sont donnés en vue de la guidance.",
+          "apport_ar": "يؤتى الكتاب والفرقان لعلهم يهتدون."
+        },
+        {
+          "ref": "2:87",
+          "type": "precision",
+          "apport": "La succession des messagers après Moïse est rappelée avec le rejet opposé à certains d’entre eux.",
+          "apport_ar": "يذكر تتابع الرسل من بعد موسى وموقف التكذيب من بعضهم."
+        },
+        {
+          "ref": "17:2",
+          "type": "precision",
+          "apport": "Le Livre est guidance pour les enfants d’Israël, avec l’interdiction de prendre un protecteur en dehors d’Allah.",
+          "apport_ar": "كتاب موسى هدى لبني إسرائيل مع النهي عن اتخاذ وكيل من دون الله."
+        },
+        {
+          "ref": "21:48-49",
+          "type": "precision",
+          "apport": "Le discernement, la lumière et le rappel à Moïse et Aaron sont reliés aux pieux qui craignent leur Seigneur et l’Heure.",
+          "apport_ar": "يرتبط الفرقان والضياء والذكر لموسى وهارون بالمتقين الذين يخشون ربهم والساعة."
+        },
+        {
+          "ref": "25:35-36",
+          "type": "reprise",
+          "apport": "Le don du Livre et l’assistance d’Aaron précèdent l’ordre d’aller vers le peuple qui dément les signes.",
+          "apport_ar": "يذكر إيتاء الكتاب وجعل هارون وزيرًا ثم الذهاب إلى القوم المكذبين."
+        },
+        {
+          "ref": "32:23-24",
+          "type": "precision",
+          "apport": "Le Livre, la guidance et les guides sont liés à la patience et à la certitude des signes.",
+          "apport_ar": "يربط الكتاب والهدى والأئمة بالصبر واليقين بالآيات."
+        },
+        {
+          "ref": "40:53-54",
+          "type": "reprise",
+          "apport": "La guidance donnée à Moïse et l’héritage du Livre sont rappel pour les doués d’intelligence.",
+          "apport_ar": "هدى موسى وإيراث الكتاب هدى وذكرى لأولي الألباب."
+        },
+        {
+          "ref": "37:114-122",
+          "type": "synthese",
+          "apport": "Faveur, délivrance, victoire, Livre éclairant, droit chemin et paix sur Moïse et Aaron se réunissent.",
+          "apport_ar": "تجمع المنّة والنجاة والنصر والكتاب المستبين والصراط المستقيم والسلام على موسى وهارون."
+        },
+        {
+          "ref": "11:17",
+          "type": "reprise",
+          "apport": "Le Livre de Moïse est décrit comme guide et miséricorde dans un passage sur la preuve et le témoignage.",
+          "apport_ar": "يوصف كتاب موسى بأنه إمام ورحمة في سياق البينة والشاهد."
+        },
+        {
+          "ref": "11:110",
+          "type": "precision",
+          "apport": "Le don du Livre et le désaccord à son sujet sont évoqués.",
+          "apport_ar": "يذكر إيتاء الكتاب والاختلاف فيه."
+        },
+        {
+          "ref": "41:45",
+          "type": "reprise",
+          "apport": "Le désaccord concernant le Livre est rappelé avec la notion de décret préalable.",
+          "apport_ar": "يذكر الاختلاف في الكتاب مع الكلمة السابقة."
+        },
+        {
+          "ref": "46:12",
+          "type": "precision",
+          "apport": "Le Livre de Moïse est guide et miséricorde ; le Livre en langue arabe est présenté comme confirmateur.",
+          "apport_ar": "كتاب موسى إمام ورحمة والكتاب العربي مصدق."
+        },
+        {
+          "ref": "46:29-32",
+          "type": "application",
+          "apport": "Les djinns reconnaissent un Livre descendu après Moïse, confirmant ce qui précède et guidant vers la vérité et un chemin droit.",
+          "apport_ar": "يقر الجن بكتاب أنزل من بعد موسى مصدقًا لما بين يديه يهدي إلى الحق وإلى طريق مستقيم."
+        },
+        {
+          "ref": "2:136",
+          "type": "reprise",
+          "apport": "Moïse est cité parmi les bénéficiaires de révélation dans la confession commune de foi.",
+          "apport_ar": "يذكر موسى ممن أوتوا الوحي في إعلان الإيمان المشترك."
+        },
+        {
+          "ref": "3:84",
+          "type": "reprise",
+          "apport": "La foi dans les révélations des messagers est affirmée sans les distinguer.",
+          "apport_ar": "يؤكد الإيمان بما أوتي الأنبياء دون التفريق بينهم."
+        },
+        {
+          "ref": "6:84-90",
+          "type": "precision",
+          "apport": "Moïse apparaît dans l’ensemble des prophètes guidés et choisis dont la guidance sert d’exemple.",
+          "apport_ar": "يرد موسى في جملة الأنبياء المهديين المجتبين الذين يقتدى بهداهم."
+        },
+        {
+          "ref": "33:7",
+          "type": "reprise",
+          "apport": "Moïse figure parmi les prophètes liés par le pacte solennel.",
+          "apport_ar": "يذكر موسى في النبيين الذين أخذ منهم ميثاق غليظ."
+        },
+        {
+          "ref": "42:13",
+          "type": "synthese",
+          "apport": "Le rappel de la religion prescrite aux messagers appelle à établir la religion sans division.",
+          "apport_ar": "يذكر ما شرع للرسل من إقامة الدين وعدم التفرق فيه."
+        },
+        {
+          "ref": "53:36-42",
+          "type": "precision",
+          "apport": "Les feuillets de Moïse et Abraham sont associés à la responsabilité individuelle, à l’effort et au retour vers le Seigneur.",
+          "apport_ar": "ترتبط صحف موسى وإبراهيم بالمسؤولية الفردية والسعي والمنتهى إلى الرب."
+        },
+        {
+          "ref": "87:14-19",
+          "type": "synthese",
+          "apport": "Purification, rappel du nom du Seigneur, prière et préférence de l’au-delà sont rapportés aux premiers feuillets.",
+          "apport_ar": "يربط التزكي وذكر اسم الرب والصلاة والآخرة بالصحف الأولى."
+        },
+        {
+          "ref": "2:246-248",
+          "type": "precision",
+          "apport": "L’épisode est explicitement postérieur à Moïse : le coffre contient des vestiges laissés par les familles de Moïse et Aaron.",
+          "apport_ar": "القصة من بعد موسى صراحة؛ وفي التابوت بقية مما ترك آل موسى وآل هارون."
+        },
+        {
+          "ref": "22:42-44",
+          "type": "miroir",
+          "apport": "Le démenti de Moïse est cité dans une série de rappels du démenti des messagers et du délai accordé aux dénégateurs.",
+          "apport_ar": "يذكر تكذيب موسى ضمن تكذيب الرسل وإملاء الله للمكذبين."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "revelation",
+        "rahma-livre",
+        "rabb-revelation",
+        "chemin-prophetes",
+        "ibrahim-heritage",
+        "favorises"
+      ]
+    }
+  ]
+}

@@ -594,7 +594,10 @@
         "haroun",
         "rahma-secours",
         "revelation",
-        "bienfaits"
+        "bienfaits",
+        "moussa-livre",
+        "moussa-mer",
+        "favorises"
       ],
       "apport": "Le récit rassemble dons, délivrance, Livre et chemin droit.",
       "apport_ar": "تجتمع النعمة والنجاة والكتاب والهداية."
@@ -850,6 +853,94 @@
       ],
       "apport": "L’annonce aux hôtes associe l’espérance en la miséricorde et la mission auprès des coupables.",
       "apport_ar": "تجمع البشرى الرجاء في الرحمة ومهمة المرسلين إلى القوم المجرمين."
+    },
+    {
+      "ref": "20:9-48",
+      "ids": [
+        "moussa-appel",
+        "rabb-alamin",
+        "adoration",
+        "jugement",
+        "secours",
+        "guidance-source",
+        "bienfaits"
+      ],
+      "apport": "L’appel associe Seigneurie, culte, rétribution, assistance, guidance et rappel des faveurs.",
+      "apport_ar": "يجمع النداء الربوبية والعبادة والجزاء والعون والهداية وتذكير النعم."
+    },
+    {
+      "ref": "28:15-28",
+      "ids": [
+        "moussa-madyan",
+        "pardon",
+        "ar-rahim",
+        "guidance-source",
+        "secours-entraide",
+        "invocation"
+      ],
+      "apport": "Reconnaissance de la faute, pardon, recherche de guidance et entraide concrète.",
+      "apport_ar": "اعتراف بالخطأ ومغفرة وطلب الهداية وإعانة عملية."
+    },
+    {
+      "ref": "14:5-8",
+      "ids": [
+        "moussa-mer",
+        "hamd",
+        "gratitude",
+        "bienfaits",
+        "constance",
+        "revelation"
+      ],
+      "apport": "Le rappel de la délivrance conduit à la patience et à la gratitude, puis à la louange d’Allah indépendant des créatures.",
+      "apport_ar": "يؤدي تذكير النجاة إلى الصبر والشكر ثم حمد الله الغني عن خلقه."
+    },
+    {
+      "ref": "40:28-45",
+      "ids": [
+        "moussa-croyant-pharaon",
+        "guidance-source",
+        "pardon",
+        "jugement",
+        "confiance",
+        "unicite"
+      ],
+      "apport": "Le croyant relie guidance, au-delà, rétribution, unicité, pardon et remise de son affaire à Allah.",
+      "apport_ar": "يربط المؤمن الهداية والآخرة والجزاء والتوحيد والمغفرة وتفويض أمره إلى الله."
+    },
+    {
+      "ref": "20:83-98",
+      "ids": [
+        "moussa-veau",
+        "haroun",
+        "colere-veau",
+        "ar-rahman",
+        "unicite",
+        "allah-science"
+      ],
+      "apport": "Le récit confronte la tentation du veau à la Seigneurie du Tout-Miséricordieux et à l’unicité d’Allah.",
+      "apport_ar": "يقابل السياق فتنة العجل بربوبية الرحمن وتوحيد الله وعلمه."
+    },
+    {
+      "ref": "6:154",
+      "ids": [
+        "moussa-livre",
+        "rahma-livre",
+        "guidance-source",
+        "jugement"
+      ],
+      "apport": "Le Livre associe guidance, miséricorde et foi espérée en la rencontre du Seigneur.",
+      "apport_ar": "يجمع الكتاب الهدى والرحمة ورجاء الإيمان بلقاء الرب."
+    },
+    {
+      "ref": "18:65-82",
+      "ids": [
+        "moussa-apprentissage",
+        "misericorde",
+        "allah-science",
+        "constance"
+      ],
+      "apport": "Miséricorde et science accordées, patience et limites de la connaissance.",
+      "apport_ar": "الرحمة والعلم الموهوبان والصبر وحدود الإحاطة."
     }
   ]
 }

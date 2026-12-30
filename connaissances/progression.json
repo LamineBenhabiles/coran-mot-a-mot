@@ -1,18 +1,18 @@
 {
-  "iteration": 12,
+  "iteration": 13,
   "date": "2026-12-30",
-  "source_commit": "432fa8567ac90769e632fc19ee01462827792bf0",
+  "source_commit": "6341b34323eeba4b44c614ff5cb146e3b227cbcb",
   "etat": "recits-transversaux-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 103,
-  "convergences": 76,
-  "portee": "Phase II : récit d’Abraham, huit branches récursives, six convergences. Les sept racines restent le point de départ, sans imposer sept liens à chaque passage.",
+  "concepts_transversaux": 115,
+  "convergences": 83,
+  "portee": "Phase II : Moïse, douze scènes et ensembles thématiques ; les reprises enrichissent la compréhension du récit sans imposer une chronologie de révélation aux passages.",
   "prochaine_tache": {
-    "id": "I13",
+    "id": "I14",
     "racine": "1:1–1:7",
-    "concept": "moussa",
-    "action": "Rassembler les scènes de Moïse et leurs apports distincts à la compréhension des concepts ; établir les relations avec les sept racines et les récits déjà développés."
+    "concept": "noe",
+    "action": "Rassembler les passages sur Noé, comparer appel, dialogue, patience, déluge, sauvetage et questions de parenté ; relier aux concepts et récits déjà développés."
   },
   "file_attente": [],
   "a_verifier": [
@@ -21,27 +21,28 @@
     "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 802,
-    "unique": 586,
+    "references": 887,
+    "unique": 655,
     "surahs": 85,
     "errors": [],
     "source_changed_surahs": [
       25,
       95
     ],
-    "concepts": 135,
+    "concepts": 147,
     "liens_introuvables": 0,
     "lexique": {
-      "ibrahim_occurrences": 69,
-      "ibrahim_versets": 63,
+      "moussa_occurrences": 136,
+      "moussa_versets": 131,
+      "moussa_sourates": 34,
       "non_contextualises": []
     },
-    "limitations": "Recherche lexicale du nom et contrôle des références ; non exhaustif pour les allusions sans nom. Validation éditoriale et tests mobiles/hors ligne réels à poursuivre."
+    "limitations": "Recherche lexicale du nom et contrôle des références ; allusions sans nom non exhaustives. Validation éditoriale et tests mobiles/hors ligne réels à poursuivre."
   },
   "derniere_etape": {
-    "id": "I12",
-    "resultat": "8 concepts ajoutés, 6 convergences nouvelles ; 63 versets contenant le nom Abraham contextualisés.",
-    "audit": "connaissances/recherches/ibrahim-i12.json"
+    "id": "I13",
+    "resultat": "12 concepts ajoutés, 7 convergences nouvelles ; 131 versets contenant le nom Moïse contextualisés.",
+    "audit": "connaissances/recherches/moussa-i13.json"
   },
   "interface": {
     "etat": "publiee-verifiee-I03",

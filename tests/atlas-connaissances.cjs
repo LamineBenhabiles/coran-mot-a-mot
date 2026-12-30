@@ -44,6 +44,8 @@ async function run(query,lang="fr",hash=""){
  a=(await run("?connaissances=egarement","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,6);assert.equal(cls(a["ac-vue"],"ac-proof").length,7);
  a=(await run("?connaissances=ibrahim","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,14);assert.equal(cls(a["ac-vue"],"ac-proof").length,4);
  a=(await run("?connaissances=ibrahim-pere","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-proof").length,6);
+ a=(await run("?connaissances=moussa","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-deep")[0].children.length,20);assert.equal(cls(a["ac-vue"],"ac-proof").length,5);
+ a=(await run("?connaissances=moussa-appel","ar")).ids;assert.equal(cls(a["ac-vue"],"ac-proof").length,6);
  a=(await run("?connaissances=absent")).ids;assert.equal(cls(a["ac-vue"],"ac-back").length,1);
  console.log("Simulation DOM : 7 racines, 15 branches visibles, sous-branches récursives, liens au lecteur, arabe, mode ancien et identifiant invalide : OK");
 })().catch(e=>{console.error(e);process.exitCode=1})
