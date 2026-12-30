@@ -231,7 +231,7 @@
     },
     {
       "id": "moussa",
-      "fr": "Moïse : révélation et adoration",
+      "fr": "Moïse : guidance, épreuves et délivrance",
       "ar": "مُوسَى",
       "etat": "en-revue",
       "preuves": [
@@ -246,13 +246,47 @@
           "type": "miroir",
           "apport": "Après l’épisode du veau, Moïse oppose l’objet adoré, destiné à être dispersé, à Allah, seul Dieu dont la science embrasse tout.",
           "apport_ar": "بعد قصة العجل يقابل موسى المعبود الذي سينسف بإلهكم الله وحده الذي وسع كل شيء علماً."
+        },
+        {
+          "ref": "28:3-46",
+          "type": "synthese",
+          "apport": "Le récit développe l’enfance, l’exil, l’appel, la mission, le rejet et le don du Livre comme guidance et miséricorde.",
+          "apport_ar": "يفصل الطفولة والخروج والنداء والرسالة والتكذيب وإيتاء الكتاب هدى ورحمة."
+        },
+        {
+          "ref": "37:114-122",
+          "type": "synthese",
+          "apport": "Le rappel condense la faveur divine, le secours, le Livre, la guidance vers le droit chemin et la paix sur les deux frères.",
+          "apport_ar": "يجمع التذكير المنّة والنجاة والكتاب والهداية إلى الصراط المستقيم والسلام على الأخوين."
+        },
+        {
+          "ref": "14:5-8",
+          "type": "synthese",
+          "apport": "Mission de sortie des ténèbres vers la lumière, délivrance, gratitude et louange.",
+          "apport_ar": "مهمة الإخراج من الظلمات إلى النور والنجاة والشكر والحمد."
         }
       ],
       "liens": [
         "unicite",
         "allah-science",
         "adoration",
-        "jugement"
+        "jugement",
+        "rabb-moussa",
+        "secours-moussa",
+        "haroun",
+        "colere-veau",
+        "moussa-enfance",
+        "moussa-madyan",
+        "moussa-appel",
+        "moussa-pharaon",
+        "moussa-magiciens",
+        "moussa-croyant-pharaon",
+        "moussa-mer",
+        "moussa-veau",
+        "moussa-peuple",
+        "moussa-apprentissage",
+        "moussa-qaroun",
+        "moussa-livre"
       ]
     },
     {
