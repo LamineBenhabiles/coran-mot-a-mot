@@ -1,0 +1,375 @@
+{
+  "concepts": [
+    {
+      "id": "ibrahim-pere",
+      "fr": "Dialogue avec le père",
+      "ar": "الحوار مع الأب",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:74",
+          "type": "racine",
+          "apport": "Abraham conteste à son père Azar l’adoration des idoles.",
+          "apport_ar": "ينكر إبراهيم على أبيه آزر اتخاذ الأصنام آلهة."
+        },
+        {
+          "ref": "19:41-50",
+          "type": "precision",
+          "apport": "Le véridique appelle son père avec douceur, évoque le Tout-Miséricordieux, le chemin droit, puis s’écarte et reçoit des dons.",
+          "apport_ar": "يدعو الصديق أباه بلطف، ويذكر الرحمن وصراطًا سويًا، ثم يعتزلهم ويهب الله له."
+        },
+        {
+          "ref": "26:86",
+          "type": "reprise",
+          "apport": "Il demande le pardon pour son père.",
+          "apport_ar": "يدعو لأبيه بالمغفرة."
+        },
+        {
+          "ref": "9:113-114",
+          "type": "precision",
+          "apport": "Le texte précise la promesse et le désaveu lorsque l’hostilité envers Allah devient claire.",
+          "apport_ar": "يبين النص سبب الاستغفار ثم التبرؤ لما تبين أنه عدو لله."
+        },
+        {
+          "ref": "60:4-6",
+          "type": "charniere",
+          "apport": "L’exemple d’Abraham et de ses compagnons comporte une exception explicite concernant la promesse de pardon à son père.",
+          "apport_ar": "يذكر النص الأسوة بإبراهيم والذين معه مع استثناء وعده بالاستغفار لأبيه."
+        },
+        {
+          "ref": "43:26-28",
+          "type": "synthese",
+          "apport": "Le désaveu des idoles et l’attachement au Créateur deviennent une parole durable dans sa descendance.",
+          "apport_ar": "يتبرأ مما يعبدون إلا الذي فطره ويجعلها كلمة باقية في عقبه."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "allah-association",
+        "ar-rahman",
+        "chemin",
+        "pardon"
+      ]
+    },
+    {
+      "id": "ibrahim-idoles",
+      "fr": "Idoles, épreuve et délivrance",
+      "ar": "الأصنام والابتلاء والنجاة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "21:51-73",
+          "type": "application",
+          "apport": "Les statues ne répondent pas ; la tentative de mise à mort échoue, puis le récit évoque l’établissement de guides et la révélation de bonnes œuvres.",
+          "apport_ar": "لا تنطق التماثيل وينجي الله إبراهيم من النار، ثم يذكر الأئمة والهداية وفعل الخيرات."
+        },
+        {
+          "ref": "37:83-99",
+          "type": "precision",
+          "apport": "Le cœur sain, le dialogue avec les idoles et le départ vers son Seigneur enrichissent la scène.",
+          "apport_ar": "يضيف السياق القلب السليم ومحاورة الأصنام والذهاب إلى الرب."
+        },
+        {
+          "ref": "29:16-27",
+          "type": "precision",
+          "apport": "Le passage ajoute la recherche de subsistance auprès d’Allah, la gratitude, les liens sociaux des idoles, la foi de Lot et l’émigration.",
+          "apport_ar": "يضيف ابتغاء الرزق عند الله وشكره، ومودة الأوثان في الدنيا، وإيمان لوط والهجرة."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "allah-association",
+        "rahma-secours",
+        "rabb-soumission"
+      ]
+    },
+    {
+      "id": "ibrahim-vie-mort",
+      "fr": "Vie, mort et certitude",
+      "ar": "الحياة والموت واليقين",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:258",
+          "type": "application",
+          "apport": "La prétention d’un interlocuteur est confrontée à la maîtrise divine de la vie, de la mort et du soleil.",
+          "apport_ar": "يحاج إبراهيم من ادعى الإحياء والإماتة بحجة إتيان الله بالشمس من المشرق."
+        },
+        {
+          "ref": "2:260",
+          "type": "precision",
+          "apport": "Abraham affirme sa foi et demande à voir comment Allah fait revivre les morts, afin que son cœur soit rassuré.",
+          "apport_ar": "يصرح إبراهيم بالإيمان ويسأل عن كيفية إحياء الموتى ليطمئن قلبه."
+        },
+        {
+          "ref": "26:81-82",
+          "type": "synthese",
+          "apport": "Vie, mort, résurrection et espérance de pardon sont réunies dans sa parole.",
+          "apport_ar": "تجتمع الإماتة والإحياء ورجاء المغفرة في كلامه."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "puissance",
+        "jugement-resurrection",
+        "guidance-coeur",
+        "rabb-ibrahim"
+      ]
+    },
+    {
+      "id": "ibrahim-maison",
+      "fr": "La Maison sacrée et ses prières",
+      "ar": "البيت الحرام والدعاء",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:124-129",
+          "type": "precision",
+          "apport": "Épreuve, alliance sans injustice, sanctuaire, fondations avec Ismaël, acceptation, soumission et demande d’un messager.",
+          "apport_ar": "الابتلاء والعهد الذي لا ينال الظالمين والبيت ورفع القواعد مع إسماعيل ودعاء القبول والإسلام والرسول."
+        },
+        {
+          "ref": "22:26-29",
+          "type": "application",
+          "apport": "La purification de la Maison et l’appel au pèlerinage développent sa fonction cultuelle.",
+          "apport_ar": "يبيّن تطهير البيت والأذان بالحج وظيفته التعبدية."
+        },
+        {
+          "ref": "3:95-97",
+          "type": "precision",
+          "apport": "Le passage relie la voie d’Abraham, le premier sanctuaire, sa station et le pèlerinage pour qui en a les moyens.",
+          "apport_ar": "يربط السياق ملة إبراهيم وأول بيت ومقام إبراهيم وحج البيت لمن استطاع."
+        },
+        {
+          "ref": "14:35-41",
+          "type": "synthese",
+          "apport": "Sécurité, rejet des idoles, établissement de la prière, louange pour les fils, pardon au Jour du compte.",
+          "apport_ar": "الأمن واجتناب الأصنام وإقامة الصلاة والحمد على هبة الولدين والاستغفار يوم الحساب."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "nom-rites",
+        "adoration",
+        "invocation",
+        "gratitude",
+        "rabb-soumission"
+      ]
+    },
+    {
+      "id": "ibrahim-hotes",
+      "fr": "Les hôtes et la bonne nouvelle",
+      "ar": "الضيوف والبشرى",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "11:69-76",
+          "type": "precision",
+          "apport": "Hospitalité, annonce d’Isaac et Jacob, surprise de l’épouse, miséricorde et bénédictions ; Abraham plaide au sujet du peuple de Lot.",
+          "apport_ar": "الضيافة والبشرى بإسحاق ويعقوب وتعجب الزوجة والرحمة والبركات ومجادلة إبراهيم في قوم لوط."
+        },
+        {
+          "ref": "15:51-60",
+          "type": "precision",
+          "apport": "La peur fait place à l’annonce ; Abraham refuse de désespérer de la miséricorde de son Seigneur. Les messagers annoncent leur mission.",
+          "apport_ar": "يتحول الخوف إلى البشرى وينفي إبراهيم القنوط من رحمة ربه، ويبين المرسلون مهمتهم."
+        },
+        {
+          "ref": "51:24-37",
+          "type": "reprise",
+          "apport": "L’hospitalité, la peur des hôtes qui ne mangent pas, la bonne nouvelle et la mission auprès du peuple coupable réapparaissent.",
+          "apport_ar": "تتكرر الضيافة والخوف حين لم يأكل الضيوف والبشرى ومهمة المرسلين إلى القوم المجرمين."
+        },
+        {
+          "ref": "29:31-35",
+          "type": "precision",
+          "apport": "Le dialogue distingue Lot des gens menacés et précise sa délivrance, sauf son épouse.",
+          "apport_ar": "يميز الحوار لوطًا ممن توعدوا بالعذاب ويبين نجاته إلا امرأته."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "misericorde",
+        "compassion",
+        "rahma-secours"
+      ]
+    },
+    {
+      "id": "ibrahim-sacrifice",
+      "fr": "Épreuve du sacrifice et soumission",
+      "ar": "ابتلاء الذبح والتسليم",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "37:100-113",
+          "type": "application",
+          "apport": "Prière pour un enfant vertueux, annonce d’un garçon longanime, consultation sur le songe, soumission des deux, rançon, puis annonce d’Isaac. Le nom de l’enfant de l’épreuve n’est pas donné explicitement dans ce passage.",
+          "apport_ar": "دعاء بالذرية الصالحة وبشرى بغلام حليم ومشاورة في الرؤيا وتسليمهما والفداء ثم البشرى بإسحاق؛ لا يصرح المقطع باسم الغلام في مشهد الذبح."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "rabb-soumission",
+        "adoration-vie",
+        "secours"
+      ]
+    },
+    {
+      "id": "ibrahim-descendance",
+      "fr": "Descendance et transmission",
+      "ar": "الذرية وتوارث الهداية",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:130-141",
+          "type": "precision",
+          "apport": "Soumission personnelle, transmission aux fils et à Jacob, puis distinction entre héritage revendiqué et responsabilité individuelle.",
+          "apport_ar": "الإسلام للرب ووصية البنين ويعقوب ثم التمييز بين الانتساب والمسؤولية الفردية."
+        },
+        {
+          "ref": "3:33",
+          "type": "reprise",
+          "apport": "La famille d’Abraham est citée parmi les familles élues.",
+          "apport_ar": "تذكر الآية آل إبراهيم في المصطفين."
+        },
+        {
+          "ref": "4:54",
+          "type": "precision",
+          "apport": "Le Livre, la sagesse et un grand royaume sont associés à la famille d’Abraham.",
+          "apport_ar": "يذكر الكتاب والحكمة والملك العظيم لآل إبراهيم."
+        },
+        {
+          "ref": "12:6",
+          "type": "application",
+          "apport": "Jacob relie la faveur attendue pour Joseph à celle accordée à Abraham et Isaac.",
+          "apport_ar": "يربط يعقوب تمام النعمة على يوسف بما أتمه الله على إبراهيم وإسحاق."
+        },
+        {
+          "ref": "12:38",
+          "type": "application",
+          "apport": "Joseph affirme suivre la religion d’Abraham, Isaac et Jacob sans association.",
+          "apport_ar": "يعلن يوسف اتباع ملة إبراهيم وإسحاق ويعقوب دون الشرك."
+        },
+        {
+          "ref": "19:58",
+          "type": "synthese",
+          "apport": "Les prophètes favorisés comprennent des descendants d’Abraham et d’Israël.",
+          "apport_ar": "من النبيين الذين أنعم الله عليهم ذرية إبراهيم وإسرائيل."
+        },
+        {
+          "ref": "38:45-47",
+          "type": "precision",
+          "apport": "Abraham, Isaac et Jacob sont distingués par force, clairvoyance et rappel de la demeure dernière.",
+          "apport_ar": "يذكر إبراهيم وإسحاق ويعقوب أولي الأيدي والأبصار وذكرى الدار."
+        },
+        {
+          "ref": "57:26",
+          "type": "miroir",
+          "apport": "La prophétie et le Livre sont établis dans la descendance de Noé et Abraham ; le texte distingue guidés et désobéissants.",
+          "apport_ar": "جعلت النبوة والكتاب في ذريتهما مع التمييز بين المهتدي والفاسق."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "favorises",
+        "chemin-prophetes",
+        "yusuf",
+        "rabb-soumission"
+      ]
+    },
+    {
+      "id": "ibrahim-heritage",
+      "fr": "La voie d’Abraham et les révélations",
+      "ar": "ملة إبراهيم ووحدة الرسالات",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "3:65-68",
+          "type": "precision",
+          "apport": "La proximité d’Abraham se fonde sur le fait de le suivre, et non sur la revendication d’une identité postérieure.",
+          "apport_ar": "الأولى بإبراهيم من اتبعه، لا مجرد دعوى انتساب لاحقة."
+        },
+        {
+          "ref": "3:84",
+          "type": "reprise",
+          "apport": "La foi reconnaît la révélation accordée aux différents prophètes sans les distinguer.",
+          "apport_ar": "الإيمان بما أنزل على الأنبياء دون التفريق بينهم."
+        },
+        {
+          "ref": "4:125",
+          "type": "precision",
+          "apport": "Le texte associe soumission à Allah, bienfaisance, voie d’Abraham et amitié divine.",
+          "apport_ar": "يجمع الإسلام لله والإحسان واتباع ملة إبراهيم واتخاذه خليلا."
+        },
+        {
+          "ref": "4:163",
+          "type": "reprise",
+          "apport": "Abraham figure dans la continuité de la révélation.",
+          "apport_ar": "إبراهيم في سياق الوحي إلى الأنبياء."
+        },
+        {
+          "ref": "6:161",
+          "type": "synthese",
+          "apport": "Le droit chemin est associé à une religion droite, la voie d’Abraham.",
+          "apport_ar": "يقترن الصراط المستقيم بالدين القيم ملة إبراهيم."
+        },
+        {
+          "ref": "16:120-123",
+          "type": "synthese",
+          "apport": "Obéissance, monothéisme, gratitude, élection, guidance et ordre de suivre sa voie.",
+          "apport_ar": "القنوت والتوحيد والشكر والاجتباء والهداية والأمر باتباع ملته."
+        },
+        {
+          "ref": "22:78",
+          "type": "application",
+          "apport": "La voie d’Abraham apparaît avec l’effort pour Allah, la prière, l’aumône et l’attachement à Allah.",
+          "apport_ar": "ترد ملة إبراهيم مع الجهاد في الله والصلاة والزكاة والاعتصام بالله."
+        },
+        {
+          "ref": "33:7",
+          "type": "precision",
+          "apport": "Abraham est cité parmi les prophètes liés par un engagement solennel.",
+          "apport_ar": "يذكر إبراهيم من النبيين الذين أخذ منهم ميثاق غليظ."
+        },
+        {
+          "ref": "42:13",
+          "type": "synthese",
+          "apport": "La religion prescrite aux messagers appelle à l’établir sans division.",
+          "apport_ar": "الدين الذي شرع للرسل يقتضي إقامته وعدم التفرق فيه."
+        },
+        {
+          "ref": "53:36-42",
+          "type": "precision",
+          "apport": "Les feuillets de Moïse et d’Abraham sont associés à la responsabilité, à l’effort et au retour vers le Seigneur.",
+          "apport_ar": "ترتبط صحف موسى وإبراهيم بالمسؤولية والسعي والمنتهى إلى الرب."
+        },
+        {
+          "ref": "87:14-19",
+          "type": "synthese",
+          "apport": "Purification, rappel du nom du Seigneur, prière et préférence de l’au-delà sont reliés aux premiers feuillets.",
+          "apport_ar": "يربط الفلاح بالتزكي وذكر اسم الرب والصلاة والآخرة والصحف الأولى."
+        },
+        {
+          "ref": "9:70",
+          "type": "miroir",
+          "apport": "Le peuple d’Abraham figure parmi les peuples auxquels les messagers sont venus avec des preuves.",
+          "apport_ar": "يذكر قوم إبراهيم بين الأقوام الذين جاءتهم رسلهم بالبينات."
+        },
+        {
+          "ref": "22:43",
+          "type": "reprise",
+          "apport": "Le peuple d’Abraham apparaît dans le rappel des peuples ayant démenti.",
+          "apport_ar": "يذكر قوم إبراهيم في سياق الأقوام المكذبة."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "unicite",
+        "revelation",
+        "chemin-prophetes",
+        "responsabilite",
+        "favorises-vertueux"
+      ]
+    }
+  ]
+}

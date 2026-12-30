@@ -193,7 +193,15 @@
     "egarement-illusion": "connaissances/concepts/chemins-humains.json",
     "egarement-sens": "connaissances/concepts/chemins-humains.json",
     "egarement-issue": "connaissances/concepts/chemins-humains.json",
-    "chemins-retour": "connaissances/concepts/chemins-humains.json"
+    "chemins-retour": "connaissances/concepts/chemins-humains.json",
+    "ibrahim-pere": "connaissances/concepts/ibrahim.json",
+    "ibrahim-idoles": "connaissances/concepts/ibrahim.json",
+    "ibrahim-vie-mort": "connaissances/concepts/ibrahim.json",
+    "ibrahim-maison": "connaissances/concepts/ibrahim.json",
+    "ibrahim-hotes": "connaissances/concepts/ibrahim.json",
+    "ibrahim-sacrifice": "connaissances/concepts/ibrahim.json",
+    "ibrahim-descendance": "connaissances/concepts/ibrahim.json",
+    "ibrahim-heritage": "connaissances/concepts/ibrahim.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",

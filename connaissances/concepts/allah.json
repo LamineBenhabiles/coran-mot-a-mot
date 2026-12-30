@@ -183,7 +183,7 @@
     },
     {
       "id": "ibrahim",
-      "fr": "Abraham et la recherche de certitude",
+      "fr": "Abraham : foi, épreuves et transmission",
       "ar": "إِبْرَاهِيم",
       "etat": "en-revue",
       "preuves": [
@@ -198,13 +198,35 @@
           "type": "application",
           "apport": "Abraham interroge son peuple sur les statues, oppose leur incapacité à parler à l’adoration d’Allah.",
           "apport_ar": "يسأل إبراهيم قومه عن التماثيل ويقابل عجزها عن النطق بعبادة الله."
+        },
+        {
+          "ref": "26:69-89",
+          "type": "synthese",
+          "apport": "Abraham relie rejet des idoles, Seigneur des mondes, création, guidance, dons, guérison, résurrection, pardon et souhait de rejoindre les vertueux.",
+          "apport_ar": "يجمع إبراهيم البراءة من الأصنام ورب العالمين والخلق والهداية والرزق والشفاء والإحياء والمغفرة واللحوق بالصالحين."
+        },
+        {
+          "ref": "14:35-41",
+          "type": "synthese",
+          "apport": "Ses invocations relient lieu, descendance, prière, gratitude et Jour du compte.",
+          "apport_ar": "تجمع دعواته المكان والذرية والصلاة والحمد ويوم الحساب."
         }
       ],
       "liens": [
         "unicite",
         "creation",
         "allah-association",
-        "guidance-source"
+        "guidance-source",
+        "rabb-ibrahim",
+        "jugement-ibrahim",
+        "ibrahim-pere",
+        "ibrahim-idoles",
+        "ibrahim-vie-mort",
+        "ibrahim-maison",
+        "ibrahim-hotes",
+        "ibrahim-sacrifice",
+        "ibrahim-descendance",
+        "ibrahim-heritage"
       ]
     },
     {
