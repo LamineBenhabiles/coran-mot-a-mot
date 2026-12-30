@@ -1,18 +1,18 @@
 {
-  "iteration": 11,
+  "iteration": 12,
   "date": "2026-12-30",
-  "source_commit": "c8c8e3c885bd6f78f3d1a96e1b85e6e74d08ebbf",
-  "etat": "premier-parcours-fatiha-en-revue",
+  "source_commit": "432fa8567ac90769e632fc19ee01462827792bf0",
+  "etat": "recits-transversaux-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 95,
-  "convergences": 70,
-  "portee": "Premier approfondissement des sept versets d'Al-Fâtiha terminé en tant que carte pédagogique en revue. Les trois expressions de 1:7 sont développées sans réduire les personnes à une identité collective.",
+  "concepts_transversaux": 103,
+  "convergences": 76,
+  "portee": "Phase II : récit d’Abraham, huit branches récursives, six convergences. Les sept racines restent le point de départ, sans imposer sept liens à chaque passage.",
   "prochaine_tache": {
-    "id": "I12",
+    "id": "I13",
     "racine": "1:1–1:7",
-    "concept": "convergences-transversales",
-    "action": "Relire les sept racines ensemble : identifier les convergences textuelles qui réunissent plusieurs versets, cartographier les histoires déjà citées, rechercher les apports manquants, puis approfondir les récits à travers les sourates."
+    "concept": "moussa",
+    "action": "Rassembler les scènes de Moïse et leurs apports distincts à la compréhension des concepts ; établir les relations avec les sept racines et les récits déjà développés."
   },
   "file_attente": [],
   "a_verifier": [
@@ -21,29 +21,27 @@
     "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 752,
-    "unique": 546,
+    "references": 802,
+    "unique": 586,
     "surahs": 85,
     "errors": [],
     "source_changed_surahs": [
-      25
+      25,
+      95
     ],
-    "concepts": 127,
+    "concepts": 135,
     "liens_introuvables": 0,
     "lexique": {
-      "favorises_expressions": 3,
-      "colere_occurrences": 24,
-      "colere_versets": 21,
-      "egares_formes_plurielles": 13,
-      "versets_distincts_contextualises": 35,
+      "ibrahim_occurrences": 69,
+      "ibrahim_versets": 63,
       "non_contextualises": []
     },
-    "limitations": "Références et liens contrôlés ; recherche lexicale ciblée, non exhaustive sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
+    "limitations": "Recherche lexicale du nom et contrôle des références ; non exhaustif pour les allusions sans nom. Validation éditoriale et tests mobiles/hors ligne réels à poursuivre."
   },
   "derniere_etape": {
-    "id": "I11",
-    "resultat": "15 concepts ajoutés, quatre enrichis, 11 convergences nouvelles ; les trois recherches lexicales ciblées sont contextualisées.",
-    "audit": "connaissances/recherches/chemins-humains-i11.json"
+    "id": "I12",
+    "resultat": "8 concepts ajoutés, 6 convergences nouvelles ; 63 versets contenant le nom Abraham contextualisés.",
+    "audit": "connaissances/recherches/ibrahim-i12.json"
   },
   "interface": {
     "etat": "publiee-verifiee-I03",
