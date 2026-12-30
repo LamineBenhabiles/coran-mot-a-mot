@@ -105,20 +105,52 @@
     },
     {
       "id": "noe",
-      "fr": "Noé",
+      "fr": "Noé : appel, patience et salut",
       "ar": "نُوح",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "11:41-44",
           "type": "application",
-          "apport": "Nom d’Allah, confiance, salut par miséricorde et devenir de l’arche."
+          "apport": "Nom d’Allah, confiance, salut par miséricorde et devenir de l’arche.",
+          "apport_ar": "اسم الله والتوكل والنجاة بالرحمة ومآل الفلك."
+        },
+        {
+          "ref": "71:1-28",
+          "type": "synthese",
+          "apport": "La sourate rassemble appel, pardon, méthodes de transmission, signes de la création, opposition et invocations finales.",
+          "apport_ar": "تجمع السورة الدعوة والاستغفار وأساليب البلاغ وآيات الخلق والمعارضة والدعاء الأخير."
+        },
+        {
+          "ref": "11:25-49",
+          "type": "synthese",
+          "apport": "Dialogue, construction de l’arche, sauvetage et dialogue concernant le fils ; le récit donne une leçon explicite de patience.",
+          "apport_ar": "الحوار وصنع الفلك والنجاة والحوار في شأن الابن، ويختم السياق بالأمر بالصبر."
+        },
+        {
+          "ref": "37:75-82",
+          "type": "synthese",
+          "apport": "L’invocation exaucée et le salut sont mis en relation avec la mémoire, la descendance, la bienfaisance et la foi.",
+          "apport_ar": "ترتبط إجابة الدعاء والنجاة بالذكر والذرية والإحسان والإيمان."
         }
       ],
       "liens": [
         "nom",
         "confiance",
-        "compassion"
+        "compassion",
+        "chemin-prophetes",
+        "rabb-messagers",
+        "rahma-secours",
+        "constance",
+        "noe-appel",
+        "noe-patience",
+        "noe-pardon-creation",
+        "noe-objections",
+        "noe-confiance",
+        "noe-arche",
+        "noe-famille",
+        "noe-heritage",
+        "noe-rappel"
       ]
     }
   ]

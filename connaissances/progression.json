@@ -1,18 +1,18 @@
 {
-  "iteration": 13,
+  "iteration": 14,
   "date": "2026-12-30",
-  "source_commit": "6341b34323eeba4b44c614ff5cb146e3b227cbcb",
+  "source_commit": "1ab5fb33a2731d0a94caf87684f483aad6a1214d",
   "etat": "recits-transversaux-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 115,
-  "convergences": 83,
-  "portee": "Phase II : Moïse, douze scènes et ensembles thématiques ; les reprises enrichissent la compréhension du récit sans imposer une chronologie de révélation aux passages.",
+  "concepts_transversaux": 124,
+  "convergences": 92,
+  "portee": "Phase II : neuf branches du récit de Noé ; comparaison des reprises et des réemplois explicites dans les récits de Hûd, Shuayb et Moïse.",
   "prochaine_tache": {
-    "id": "I14",
+    "id": "I15",
     "racine": "1:1–1:7",
-    "concept": "noe",
-    "action": "Rassembler les passages sur Noé, comparer appel, dialogue, patience, déluge, sauvetage et questions de parenté ; relier aux concepts et récits déjà développés."
+    "concept": "yusuf",
+    "action": "Relire le récit de Joseph et ses autres reprises, approfondir les concepts de patience, épreuve, confiance, pardon, savoir et reconnaissance, puis relier aux récits déjà développés."
   },
   "file_attente": [],
   "a_verifier": [
@@ -21,28 +21,29 @@
     "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 887,
-    "unique": 655,
-    "surahs": 85,
+    "references": 952,
+    "unique": 701,
+    "surahs": 87,
     "errors": [],
     "source_changed_surahs": [
       25,
       95
     ],
-    "concepts": 147,
+    "concepts": 156,
     "liens_introuvables": 0,
     "lexique": {
-      "moussa_occurrences": 136,
-      "moussa_versets": 131,
-      "moussa_sourates": 34,
+      "noe_occurrences": 43,
+      "noe_versets": 43,
+      "noe_sourates": 28,
+      "formes_verbales_exclues": 7,
       "non_contextualises": []
     },
-    "limitations": "Recherche lexicale du nom et contrôle des références ; allusions sans nom non exhaustives. Validation éditoriale et tests mobiles/hors ligne réels à poursuivre."
+    "limitations": "Recherche lexicale du nom et contrôle des références ; allusions sans nom non recensées exhaustivement. Validation éditoriale et tests mobiles/hors ligne réels à poursuivre."
   },
   "derniere_etape": {
-    "id": "I13",
-    "resultat": "12 concepts ajoutés, 7 convergences nouvelles ; 131 versets contenant le nom Moïse contextualisés.",
-    "audit": "connaissances/recherches/moussa-i13.json"
+    "id": "I14",
+    "resultat": "9 concepts ajoutés, 9 convergences nouvelles, deux enrichies ; 43 versets contenant le nom Noé contextualisés.",
+    "audit": "connaissances/recherches/noe-i14.json"
   },
   "interface": {
     "etat": "publiee-verifiee-I03",

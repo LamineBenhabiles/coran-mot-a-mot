@@ -137,7 +137,8 @@
         "favorises",
         "repentir",
         "rahman-promesse",
-        "chemin-prophetes"
+        "chemin-prophetes",
+        "noe-heritage"
       ],
       "apport": "Les modèles prophétiques, leur prosternation, le contraste avec la génération suivante et l'ouverture au repentir se rejoignent dans la promesse des jardins.",
       "apport_ar": "الأنبياء المختارون وسجودهم ثم الخلف الذي أضاع الصلاة، والتوبة ووعد جنات عدن."
@@ -297,7 +298,9 @@
         "rabb-messagers",
         "noe",
         "sincerite",
-        "retribution"
+        "retribution",
+        "noe-appel",
+        "noe-confiance"
       ],
       "apport": "Le messager ne demande pas de salaire à son peuple.",
       "apport_ar": "لا يسأل الرسول قومه أجراً."
@@ -941,6 +944,117 @@
       ],
       "apport": "Miséricorde et science accordées, patience et limites de la connaissance.",
       "apport_ar": "الرحمة والعلم الموهوبان والصبر وحدود الإحاطة."
+    },
+    {
+      "ref": "7:59-64",
+      "ids": [
+        "noe-appel",
+        "rabb-alamin",
+        "adoration",
+        "misericorde",
+        "jugement",
+        "secours"
+      ],
+      "apport": "L’appel de Noé associe adoration exclusive, Seigneur des mondes, avertissement et espoir de miséricorde.",
+      "apport_ar": "تجمع دعوة نوح عبادة الله وحده وربوبية العالمين والإنذار ورجاء الرحمة."
+    },
+    {
+      "ref": "11:41-47",
+      "ids": [
+        "noe-arche",
+        "noe-famille",
+        "nom",
+        "ar-rahim",
+        "pardon",
+        "justice",
+        "allah-science"
+      ],
+      "apport": "Nom d’Allah, pardon, miséricorde, confiance, justice et limite de la connaissance convergent dans le récit de l’arche et du fils.",
+      "apport_ar": "يجتمع اسم الله والمغفرة والرحمة والتوكل والعدل وحد العلم في قصة الفلك والابن."
+    },
+    {
+      "ref": "23:26-30",
+      "ids": [
+        "noe-arche",
+        "noe-confiance",
+        "secours",
+        "hamd",
+        "invocation"
+      ],
+      "apport": "Le secours demandé devient louange et prière après la délivrance.",
+      "apport_ar": "يتحول دعاء النصرة إلى الحمد والدعاء بعد النجاة."
+    },
+    {
+      "ref": "26:105-122",
+      "ids": [
+        "noe-appel",
+        "noe-objections",
+        "noe-confiance",
+        "rabb-messagers",
+        "sincerite",
+        "retribution",
+        "ar-rahim"
+      ],
+      "apport": "Amanah du messager, refus du salaire et de l’exclusion sociale, compte, invocation, secours et miséricorde.",
+      "apport_ar": "الأمانة ونفي طلب الأجر ورفض طرد المؤمنين والحساب والدعاء والنصرة والرحمة."
+    },
+    {
+      "ref": "71:10-20",
+      "ids": [
+        "noe-pardon-creation",
+        "pardon",
+        "creation",
+        "bienfaits",
+        "jugement-resurrection"
+      ],
+      "apport": "L’invitation au pardon introduit les dons et les signes de la création et de la résurrection.",
+      "apport_ar": "تفتح الدعوة إلى الاستغفار باب ذكر النعم وآيات الخلق والبعث."
+    },
+    {
+      "ref": "37:75-82",
+      "ids": [
+        "noe-heritage",
+        "noe-confiance",
+        "favorises-vertueux",
+        "rahma-secours",
+        "invocation"
+      ],
+      "apport": "Exaucement, salut, continuité du souvenir et récompense des bienfaisants.",
+      "apport_ar": "إجابة الدعاء والنجاة وبقاء الذكر وجزاء المحسنين."
+    },
+    {
+      "ref": "57:26",
+      "ids": [
+        "noe-heritage",
+        "ibrahim-descendance",
+        "revelation",
+        "guidance-reponse"
+      ],
+      "apport": "Les descendances de Noé et Abraham reçoivent prophétie et Livre, sans que la guidance soit uniforme.",
+      "apport_ar": "جعلت النبوة والكتاب في ذرية نوح وإبراهيم مع اختلاف الهداية والفسق."
+    },
+    {
+      "ref": "40:30-34",
+      "ids": [
+        "noe-rappel",
+        "moussa-croyant-pharaon",
+        "justice",
+        "jugement",
+        "guidance-source"
+      ],
+      "apport": "Le récit de Noé est explicitement réinvesti par le croyant de la famille de Pharaon dans son avertissement.",
+      "apport_ar": "يستشهد مؤمن آل فرعون بقصة قوم نوح في إنذاره لقومه."
+    },
+    {
+      "ref": "66:10",
+      "ids": [
+        "noe-famille",
+        "responsabilite",
+        "jugement",
+        "favorises-vertueux"
+      ],
+      "apport": "Le lien conjugal avec un serviteur vertueux ne remplace pas la responsabilité personnelle.",
+      "apport_ar": "لا يغني الزواج من عبد صالح عن المسؤولية الشخصية."
     }
   ]
 }

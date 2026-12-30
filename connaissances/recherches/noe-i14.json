@@ -1,0 +1,98 @@
+{
+  "iteration": 14,
+  "concept": "noe",
+  "source_commit": "1ab5fb33a2731d0a94caf87684f483aad6a1214d",
+  "methodologie": "Recherche du nom arabe normalisé dans les 114 fichiers, formes nominales et vocatives ; exclusion des formes verbales de révélation contenant les mêmes lettres. Comparaison des apports des passages, sans imposer de chronologie de révélation.",
+  "corpus_versets": 6236,
+  "occurrences": 43,
+  "versets": 43,
+  "sourates": 28,
+  "references": [
+    "3:33",
+    "4:163",
+    "6:84",
+    "7:59",
+    "7:69",
+    "9:70",
+    "10:71",
+    "11:25",
+    "11:32",
+    "11:36",
+    "11:42",
+    "11:45",
+    "11:46",
+    "11:48",
+    "11:89",
+    "14:9",
+    "17:3",
+    "17:17",
+    "19:58",
+    "21:76",
+    "22:42",
+    "23:23",
+    "25:37",
+    "26:105",
+    "26:106",
+    "26:116",
+    "29:14",
+    "33:7",
+    "37:75",
+    "37:79",
+    "38:12",
+    "40:5",
+    "40:31",
+    "42:13",
+    "50:12",
+    "51:46",
+    "53:52",
+    "54:9",
+    "57:26",
+    "66:10",
+    "71:1",
+    "71:21",
+    "71:26"
+  ],
+  "formes_verbales_exclues": [
+    {
+      "ref": "3:44",
+      "forme": "نُوحِيهِ"
+    },
+    {
+      "ref": "11:49",
+      "forme": "نُوحِيهَآ"
+    },
+    {
+      "ref": "12:102",
+      "forme": "نُوحِيهِ"
+    },
+    {
+      "ref": "12:109",
+      "forme": "نُّوحِىٓ"
+    },
+    {
+      "ref": "16:43",
+      "forme": "نُّوحِىٓ"
+    },
+    {
+      "ref": "21:7",
+      "forme": "نُّوحِىٓ"
+    },
+    {
+      "ref": "21:25",
+      "forme": "نُوحِىٓ"
+    }
+  ],
+  "non_contextualises": [],
+  "branches": [
+    "noe-appel",
+    "noe-patience",
+    "noe-pardon-creation",
+    "noe-objections",
+    "noe-confiance",
+    "noe-arche",
+    "noe-famille",
+    "noe-heritage",
+    "noe-rappel"
+  ],
+  "limites": "Recherche lexicale du nom et contrôle des références ; allusions sans nom non recensées exhaustivement. Validation éditoriale et tests mobiles/hors ligne réels à poursuivre."
+}
