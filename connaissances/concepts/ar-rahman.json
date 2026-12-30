@@ -1,0 +1,260 @@
+{
+  "concepts": [
+    {
+      "id": "rahman-serviteurs",
+      "fr": "Les serviteurs d’Ar-Rahmân",
+      "ar": "عِبَادُ الرَّحْمَٰن",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "25:63-67",
+          "type": "precision",
+          "apport": "Humilité, parole de paix face à l’ignorance, prière nocturne, demande de protection et modération des dépenses.",
+          "apport_ar": "التواضع وقول السلام للجاهلين وقيام الليل وسؤال الوقاية من العذاب والاعتدال في الإنفاق."
+        },
+        {
+          "ref": "25:68-71",
+          "type": "precision",
+          "apport": "Refus de l’association, du meurtre injuste et de la fornication ; ouverture au repentir, à la foi et à l’action bonne.",
+          "apport_ar": "ترك الشرك والقتل بغير حق والزنا، وفتح باب التوبة والإيمان والعمل الصالح."
+        },
+        {
+          "ref": "25:72-76",
+          "type": "precision",
+          "apport": "Évitement du faux et de la frivolité, écoute des signes, invocation pour la famille et récompense de la patience.",
+          "apport_ar": "اجتناب الزور واللغو والاستجابة للآيات والدعاء للأهل وجزاء الصبر."
+        },
+        {
+          "ref": "19:58-63",
+          "type": "miroir",
+          "apport": "Prosternation et larmes des prophètes choisis ; générations qui négligent la prière, puis ouverture au repentir et promesse du Paradis.",
+          "apport_ar": "سجود الأنبياء المختارين وبكاؤهم، ثم خلف أضاعوا الصلاة، وفتح التوبة ووعد الجنة."
+        },
+        {
+          "ref": "19:96",
+          "type": "precision",
+          "apport": "Ar-Rahmân promet d’accorder de l’amour à ceux qui croient et accomplissent de bonnes œuvres.",
+          "apport_ar": "يعد الرحمن الذين آمنوا وعملوا الصالحات بالود."
+        }
+      ],
+      "liens": [
+        "qualites",
+        "favorises",
+        "repentir",
+        "adoration",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "rahman-reverence",
+      "fr": "Crainte respectueuse et espérance",
+      "ar": "خَشْيَةُ الرَّحْمَٰن والرَّجَاء",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "36:11-12",
+          "type": "charniere",
+          "apport": "Celui qui suit le Rappel et redoute Ar-Rahmân sans Le voir reçoit l’annonce du pardon et d’une noble récompense ; les actes et leurs traces sont inscrits.",
+          "apport_ar": "من اتبع الذكر وخشي الرحمن بالغيب يبشر بالمغفرة والأجر الكريم، وتكتب الأعمال وآثارها."
+        },
+        {
+          "ref": "50:31-35",
+          "type": "precision",
+          "apport": "Le Paradis est rapproché des pieux ; retour vers Allah, crainte d’Ar-Rahmân dans l’invisible et cœur repentant conduisent à l’accueil en sécurité.",
+          "apport_ar": "تقرب الجنة للمتقين، ويذكر الأواب الحفيظ الذي خشي الرحمن بالغيب وجاء بقلب منيب والدخول بسلام."
+        },
+        {
+          "ref": "19:41-48",
+          "type": "application",
+          "apport": "Abraham exhorte son père, redoute pour lui un châtiment d’Ar-Rahmân et lui adresse une parole de paix.",
+          "apport_ar": "ينصح إبراهيم أباه ويخاف عليه عذاباً من الرحمن ويقول له سلام عليك."
+        },
+        {
+          "ref": "21:112",
+          "type": "charniere",
+          "apport": "La demande de jugement juste est accompagnée d’une imploration de l’aide d’Ar-Rahmân.",
+          "apport_ar": "يقترن طلب الحكم بالحق بالاستعانة بالرحمن."
+        }
+      ],
+      "liens": [
+        "ibrahim",
+        "pardon",
+        "justice",
+        "confiance",
+        "invocation"
+      ]
+    },
+    {
+      "id": "rahman-promesse",
+      "fr": "Promesse, Jugement et intercession",
+      "ar": "الوَعْد والحِسَاب والشَّفَاعَة",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "19:58-69",
+          "type": "precision",
+          "apport": "Promesse des jardins aux serviteurs pieux et rappel de la résurrection et du rassemblement des obstinés.",
+          "apport_ar": "وعد جنات عدن للمتقين مع ذكر البعث والحشر وعتو بعض الناس."
+        },
+        {
+          "ref": "19:73-80",
+          "type": "miroir",
+          "apport": "Le confort et la richesse ne prouvent pas la rectitude ; délai, prétention à des biens futurs et responsabilité sont distingués.",
+          "apport_ar": "لا يدل حسن المقام والمال على الهدى؛ ويميز المقطع الإمهال ودعوى المال والمحاسبة."
+        },
+        {
+          "ref": "19:85-95",
+          "type": "precision",
+          "apport": "Rassemblement des pieux et des criminels, intercession liée à un engagement, refus de la filiation et retour individuel.",
+          "apport_ar": "حشر المتقين وسوق المجرمين، والشفاعة لمن اتخذ عهداً، ونفي الولد وإتيان كل فرد وحده."
+        },
+        {
+          "ref": "20:105-110",
+          "type": "precision",
+          "apport": "Les voix s’abaissent ; l’intercession dépend de la permission d’Ar-Rahmân et de Sa satisfaction quant à la parole.",
+          "apport_ar": "تخشع الأصوات ولا تنفع الشفاعة إلا بإذن الرحمن ورضا القول."
+        },
+        {
+          "ref": "25:26",
+          "type": "precision",
+          "apport": "La véritable royauté au Jour du Jugement appartient à Ar-Rahmân.",
+          "apport_ar": "الملك الحق يومئذ للرحمن."
+        },
+        {
+          "ref": "36:51-54",
+          "type": "application",
+          "apport": "La résurrection réalise la promesse d’Ar-Rahmân ; aucune âme n’est lésée.",
+          "apport_ar": "يحقق البعث وعد الرحمن، ولا تظلم نفس شيئاً."
+        },
+        {
+          "ref": "78:35-40",
+          "type": "synthese",
+          "apport": "Récompense, Seigneurie d’Ar-Rahmân, permission de parler et avertissement du Jour certain.",
+          "apport_ar": "يجمع الجزاء وربوبية الرحمن والإذن بالكلام والإنذار باليوم الحق."
+        }
+      ],
+      "liens": [
+        "jugement",
+        "justice",
+        "responsabilite",
+        "retribution",
+        "souverainete"
+      ]
+    },
+    {
+      "id": "rahman-refus",
+      "fr": "Reconnaissance et refus du Rappel",
+      "ar": "الإِقْرَار والإِعْرَاض عَن الذِّكْر",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "13:30",
+          "type": "miroir",
+          "apport": "Face au refus d’Ar-Rahmân, le verset ordonne d’affirmer qu’Il est le Seigneur unique, la confiance et le retour vers Lui.",
+          "apport_ar": "في مقابلة الكفر بالرحمن يأتي الإقرار بأنه الرب الوحيد والتوكل عليه والرجوع إليه."
+        },
+        {
+          "ref": "21:36-43",
+          "type": "miroir",
+          "apport": "Dérision et refus du rappel d’Ar-Rahmân ; le passage interroge l’existence d’une protection contre Lui.",
+          "apport_ar": "الاستهزاء والكفر بذكر الرحمن، والسؤال عمن يكلؤهم من الرحمن."
+        },
+        {
+          "ref": "25:59-60",
+          "type": "miroir",
+          "apport": "Le Créateur est nommé Ar-Rahmân, puis l’appel à se prosterner devant Lui rencontre la répulsion.",
+          "apport_ar": "يذكر الخلق والرحمن ثم الإعراض عن أمر السجود له."
+        },
+        {
+          "ref": "26:2-6",
+          "type": "miroir",
+          "apport": "Le nouveau rappel venant d’Ar-Rahmân rencontre le détournement et le démenti.",
+          "apport_ar": "يقابل الذكر المحدث من الرحمن بالإعراض والتكذيب."
+        },
+        {
+          "ref": "36:13-25",
+          "type": "application",
+          "apport": "Dans le récit de la cité, certains nient la révélation d’Ar-Rahmân ; un homme appelle à suivre les envoyés et refuse toute divinité qui ne pourrait le sauver.",
+          "apport_ar": "في قصة القرية ينكر قوم تنزيل الرحمن، ويدعو رجل لاتباع المرسلين ويرفض آلهة لا تنقذه."
+        },
+        {
+          "ref": "43:15-20",
+          "type": "miroir",
+          "apport": "Le passage critique les attributions de filiation et les conjectures sur les anges, serviteurs d’Ar-Rahmân.",
+          "apport_ar": "ينقد المقطع نسبة الولد والظنون بشأن الملائكة عباد الرحمن."
+        },
+        {
+          "ref": "43:32-39",
+          "type": "miroir",
+          "apport": "Les biens matériels ne sont pas une preuve de faveur ultime ; se détourner du rappel d’Ar-Rahmân conduit au mauvais compagnon décrit.",
+          "apport_ar": "ليست الزينة الدنيوية دليلاً على الفضل الأخروي، ويذكر المقطع قرين من يعش عن ذكر الرحمن."
+        },
+        {
+          "ref": "43:45",
+          "type": "precision",
+          "apport": "Le verset demande si des divinités adorées en dehors d’Ar-Rahmân ont été instituées dans les messages antérieurs.",
+          "apport_ar": "يسأل عن جعل آلهة تعبد من دون الرحمن في رسالات من سبق."
+        },
+        {
+          "ref": "43:81-85",
+          "type": "charniere",
+          "apport": "Le passage évoque la prétention de filiation, glorifie le Seigneur au-dessus de leurs descriptions et affirme Son adoration, Sa souveraineté et le retour vers Lui.",
+          "apport_ar": "يذكر دعوى الولد وينزه رب السماوات والأرض عما يصفون ويثبت عبادته وملكه والرجوع إليه."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "allah-association",
+        "allah-incomparabilite",
+        "egarement",
+        "revelation"
+      ]
+    },
+    {
+      "id": "marie",
+      "fr": "Marie : refuge et confiance",
+      "ar": "مَرْيَم",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "19:16-21",
+          "type": "application",
+          "apport": "Marie cherche refuge auprès d’Ar-Rahmân ; le récit annonce son fils comme signe et miséricorde.",
+          "apport_ar": "تستعيذ مريم بالرحمن، ويعلن عن ولدها آية للناس ورحمة من الله."
+        },
+        {
+          "ref": "19:22-26",
+          "type": "application",
+          "apport": "Au milieu de l’épreuve, le récit mentionne consolation, eau, dattes et le vœu de jeûne adressé à Ar-Rahmân.",
+          "apport_ar": "في الشدة يذكر المقطع التسلية والماء والرطب ونذر الصوم للرحمن."
+        }
+      ],
+      "liens": [
+        "confiance",
+        "compassion",
+        "invocation",
+        "ar-rahman"
+      ]
+    },
+    {
+      "id": "haroun",
+      "fr": "Aaron : Ar-Rahmân est votre Seigneur",
+      "ar": "هَارُون",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "20:88-94",
+          "type": "application",
+          "apport": "Face au veau incapable de répondre ou d’agir, Aaron affirme qu’Ar-Rahmân est le véritable Seigneur du peuple et l’appelle à le suivre.",
+          "apport_ar": "في مقابل العجل الذي لا يرد قولاً ولا يملك ضراً ولا نفعاً، يذكر هارون أن رب قومه الرحمن ويدعوهم لاتباعه."
+        }
+      ],
+      "liens": [
+        "moussa",
+        "unicite",
+        "allah-association",
+        "ar-rahman"
+      ]
+    }
+  ]
+}

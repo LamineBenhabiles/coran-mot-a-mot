@@ -98,6 +98,58 @@
       ],
       "apport": "Le Créateur de tout est adoré seul ; le verset suivant énonce que les regards ne L’atteignent pas.",
       "apport_ar": "خالق كل شيء يُعبد وحده، وتليه آية لا تدركه الأبصار."
+    },
+    {
+      "ref": "55:1-9",
+      "ids": [
+        "ar-rahman",
+        "revelation",
+        "creation"
+      ],
+      "apport": "Ar-Rahmân, enseignement du Coran, création de l'humain, expression et balance ; le passage ordonne de ne pas fausser la pesée.",
+      "apport_ar": "الرحمن وتعليم القرآن وخلق الإنسان والبيان والميزان، والنهي عن إخسار الميزان."
+    },
+    {
+      "ref": "67:29",
+      "ids": [
+        "ar-rahman",
+        "confiance"
+      ],
+      "apport": "La foi en Ar-Rahmân et la confiance placée en Lui sont explicitement associées.",
+      "apport_ar": "اقتران الإيمان بالرحمن والتوكل عليه."
+    },
+    {
+      "ref": "19:58-61",
+      "ids": [
+        "rahman-serviteurs",
+        "favorises",
+        "repentir",
+        "rahman-promesse"
+      ],
+      "apport": "Les modèles prophétiques, leur prosternation, le contraste avec la génération suivante et l'ouverture au repentir se rejoignent dans la promesse des jardins.",
+      "apport_ar": "الأنبياء المختارون وسجودهم ثم الخلف الذي أضاع الصلاة، والتوبة ووعد جنات عدن."
+    },
+    {
+      "ref": "36:11-12",
+      "ids": [
+        "rahman-reverence",
+        "pardon",
+        "responsabilite"
+      ],
+      "apport": "Crainte et suivi du rappel, annonce du pardon et enregistrement des actes et de leurs traces.",
+      "apport_ar": "خشية الرحمن واتباع الذكر والبشارة بالمغفرة وكتابة الأعمال والآثار."
+    },
+    {
+      "ref": "25:63-76",
+      "ids": [
+        "rahman-serviteurs",
+        "qualites",
+        "adoration",
+        "repentir",
+        "retribution"
+      ],
+      "apport": "Portrait des serviteurs d'Ar-Rahmân, conduites, repentir, invocation et récompense.",
+      "apport_ar": "صفات عباد الرحمن وأعمالهم والتوبة والدعاء والجزاء."
     }
   ]
 }

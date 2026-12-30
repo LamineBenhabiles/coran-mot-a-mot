@@ -125,7 +125,13 @@
     "ibrahim": "connaissances/concepts/allah.json",
     "moussa": "connaissances/concepts/allah.json",
     "younous": "connaissances/concepts/allah.json",
-    "yusuf": "connaissances/concepts/allah.json"
+    "yusuf": "connaissances/concepts/allah.json",
+    "rahman-serviteurs": "connaissances/concepts/ar-rahman.json",
+    "rahman-reverence": "connaissances/concepts/ar-rahman.json",
+    "rahman-promesse": "connaissances/concepts/ar-rahman.json",
+    "rahman-refus": "connaissances/concepts/ar-rahman.json",
+    "marie": "connaissances/concepts/ar-rahman.json",
+    "haroun": "connaissances/concepts/ar-rahman.json"
   },
   "convergences": "connaissances/convergences.json",
   "progression": "connaissances/progression.json",

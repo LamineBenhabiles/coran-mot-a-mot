@@ -1,21 +1,20 @@
 {
-  "iteration": 3,
+  "iteration": 4,
   "date": "2026-12-29",
-  "source_commit": "db6ed02afb6bea47561f619462e589c8ec7cfe3d",
-  "etat": "allah-en-revue",
+  "source_commit": "337187cb8b857b634545692e3b4ad203afc363dc",
+  "etat": "ar-rahman-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 18,
-  "convergences": 10,
-  "portee": "Références et lectures pilotes ; ni inventaire exhaustif ni validation exégétique. La couverture des 114 sourates reste à mesurer.",
+  "concepts_transversaux": 24,
+  "convergences": 15,
+  "portee": "Analyse lexicale des 114 sourates pour le nom Ar-Rahmân ; étude contextuelle des occurrences repérées. La couverture sémantique globale et la validation exégétique restent à réaliser.",
   "prochaine_tache": {
-    "id": "I04",
+    "id": "I05",
     "racine": "1:1",
-    "concept": "ar-rahman",
-    "action": "Examiner les emplois d’Ar-Rahmân : révélation, création, souveraineté, invocation et comportement. Distinguer les manifestations directement attestées et les rapprochements avec Ar-Rahîm ; ne pas imposer de distinction absolue. Maintenir le contrôle de l’interface I02."
+    "concept": "ar-rahim",
+    "action": "Étudier les associations d’Ar-Rahîm avec le pardon, le repentir, la compassion et la puissance, dans leurs contextes et récits, sans opposition rigide à Ar-Rahmân."
   },
   "file_attente": [
-    "ar-rahman",
     "ar-rahim",
     "1:2",
     "1:3",
@@ -27,37 +26,34 @@
   "a_verifier": [
     "Validation éditoriale approfondie et contextualisée de chaque relation.",
     "Couverture sémantique par concept, distincte des occurrences lexicales.",
-    "Interface de graphe et compatibilité hors ligne : non modifiées dans I01."
+    "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 159,
-    "unique": 133,
-    "surahs": 53,
+    "references": 194,
+    "unique": 163,
+    "surahs": 57,
     "errors": [],
     "source_changed_surahs": [
       25
     ],
-    "concepts": 46,
+    "concepts": 52,
     "liens_introuvables": 0,
     "lexique": {
-      "nom_occurrences": 2701,
-      "nom_versets": 1824,
-      "nom_sourates": 85,
-      "formule_versets": 36,
-      "formule_occurrences": 37,
-      "formule_contextualises_I03": 18
+      "ar_rahman_occurrences": 57,
+      "ar_rahman_versets": 56,
+      "ar_rahman_sourates": 18,
+      "ar_rahman_contextualises": 56
     },
-    "corpus": "Les deux fichiers différents du snapshot ont été vérifiés dans la version actuelle ; le passage 25:58 et ses bornes sont confirmés.",
-    "limitations": "Recherche lexicale et sélection contextuelle, non exhaustive sémantiquement. Aucun nouveau contrôle visuel réel de l’interface ; Chromium local toujours indisponible."
+    "limitations": "Recherche lexicale et sélection contextuelle, non exhaustives sémantiquement. Arbre I03 vérifié dans un navigateur réel ; tests mobile et hors ligne réels à compléter."
   },
   "derniere_etape": {
-    "id": "I03",
-    "resultat": "Allah et unicité approfondis ; huit concepts ajoutés (quatre dimensions et quatre récits). Cinq convergences supplémentaires. 36 versets de la formule la ilaha illa repérés, dont 18 contextualisés par les preuves I03 ; les autres conservés à reprendre.",
-    "audit": "connaissances/recherches/allah-i03.json"
+    "id": "I04",
+    "resultat": "Ar-Rahmân approfondi : huit branches, six nouveaux concepts dont deux récits, cinq convergences.",
+    "audit": "connaissances/recherches/ar-rahman-i04.json"
   },
   "interface": {
-    "etat": "preparee-non-publiee",
-    "branche": "connaissances/i02-interface",
-    "suivi": "Contrôler la vue arborescente en navigateur réel, les tailles mobiles et le hors-ligne avant fusion."
+    "etat": "publiee-verifiee-I03",
+    "sha": "337187cb8b857b634545692e3b4ad203afc363dc",
+    "suivi": "Vue globale et concept Allah vérifiés en ligne ; tests mobile et hors ligne réels à compléter."
   }
 }
