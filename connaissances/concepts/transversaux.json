@@ -4,23 +4,77 @@
       "id": "unicite",
       "fr": "Unicité",
       "ar": "التَّوْحِيد",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "112:1-4",
-          "type": "precision",
-          "apport": "Allah est unique et rien ne Lui est égal."
+          "type": "racine",
+          "apport": "Allah est unique et sans égal.",
+          "apport_ar": "الله أحد، وليس له كفواً أحد."
         },
         {
-          "ref": "2:163",
+          "ref": "2:163-164",
+          "type": "precision",
+          "apport": "L’affirmation de l’unicité précède l’énumération des signes de la création appelant à raisonner.",
+          "apport_ar": "يتلو إعلان الإله الواحد تعداد آيات الخلق لقوم يعقلون."
+        },
+        {
+          "ref": "3:18",
+          "type": "charniere",
+          "apport": "Allah, les anges et les détenteurs du savoir attestent l’unicité ; le verset associe justice, puissance et sagesse.",
+          "apport_ar": "شهادة الله والملائكة وأولي العلم بالتوحيد مع القيام بالقسط والعزة والحكمة."
+        },
+        {
+          "ref": "16:51-53",
+          "type": "precision",
+          "apport": "Unicité, crainte d’Allah, souveraineté et origine des bienfaits sont associées.",
+          "apport_ar": "يرتبط الإله الواحد بإفراده بالرهبة وبملكه وكون النعم منه."
+        },
+        {
+          "ref": "21:21-25",
+          "type": "precision",
+          "apport": "Le passage interroge les prétendues divinités, évoque le désordre si elles existaient, demande une preuve et présente l’adoration d’Allah comme message des messagers.",
+          "apport_ar": "يسأل عن الآلهة المزعومة ويذكر فساد السماوات والأرض لو وجدت، ويطلب البرهان، ويثبت عبادة الله رسالة للرسل."
+        },
+        {
+          "ref": "23:91-92",
+          "type": "precision",
+          "apport": "Le passage réfute la pluralité de dieux par la séparation des créations et la domination des uns sur les autres.",
+          "apport_ar": "ينفي تعدد الآلهة بذكر ذهاب كل إله بما خلق وعلو بعضهم على بعض."
+        },
+        {
+          "ref": "6:102",
+          "type": "charniere",
+          "apport": "L’énoncé du Créateur unique est suivi de l’ordre de L’adorer.",
+          "apport_ar": "يتلو وصف الخالق الواحد الأمر بعبادته."
+        },
+        {
+          "ref": "20:14",
+          "type": "application",
+          "apport": "Allah se présente à Moïse comme seul Dieu et lui ordonne l’adoration et la prière pour Son rappel.",
+          "apport_ar": "يعرف الله موسى بتوحيده ويأمره بالعبادة والصلاة لذكره."
+        },
+        {
+          "ref": "40:65",
           "type": "synthese",
-          "apport": "Divinité unique, Ar-Rahmân Ar-Rahîm."
+          "apport": "Le Vivant, l’unicité, l’invocation sincère et la louange sont réunis.",
+          "apport_ar": "يجتمع اسم الحي والتوحيد والدعاء بإخلاص الدين والحمد."
         }
       ],
       "liens": [
         "allah",
-        "adoration"
-      ]
+        "adoration",
+        "justice",
+        "creation",
+        "allah-incomparabilite",
+        "allah-association",
+        "ibrahim",
+        "moussa",
+        "younous",
+        "yusuf"
+      ],
+      "question": "Comment le Coran relie-t-il l’unicité d’Allah aux signes de la création, à la justice et à l’adoration ?",
+      "question_ar": "كيف يربط القرآن توحيد الله بآيات الخلق والعدل والعبادة؟"
     },
     {
       "id": "adam",

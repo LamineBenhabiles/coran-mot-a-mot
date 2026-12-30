@@ -84,29 +84,73 @@
       "id": "allah",
       "fr": "Allah",
       "ar": "اللَّه",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "112:1-4",
-          "type": "precision",
-          "apport": "Unicité et incomparabilité."
+          "type": "racine",
+          "apport": "Unicité, aṣ-Ṣamad, absence de filiation et d’égal.",
+          "apport_ar": "الأحدية والصمدية ونفي الولد والوالد والكفء."
         },
         {
           "ref": "17:110",
           "type": "charniere",
-          "apport": "Allah et Ar-Rahmân : noms par lesquels L’invoquer."
+          "apport": "Allah et Ar-Rahmân : noms par lesquels L’invoquer.",
+          "apport_ar": "الدعاء باسم الله أو الرحمن وله الأسماء الحسنى."
         },
         {
           "ref": "59:22-24",
-          "type": "precision",
-          "apport": "Unicité, connaissance et autres noms divins."
+          "type": "synthese",
+          "apport": "Unicité, connaissance, miséricorde, souveraineté, création et autres noms divins sont rassemblés.",
+          "apport_ar": "يجمع التوحيد والعلم والرحمة والملك والخلق والأسماء الحسنى."
+        },
+        {
+          "ref": "2:255",
+          "type": "synthese",
+          "apport": "Al-Ḥayy Al-Qayyûm, souveraineté, connaissance et garde des cieux et de la terre.",
+          "apport_ar": "الحي القيوم والملك والعلم وحفظ السماوات والأرض."
+        },
+        {
+          "ref": "6:102-103",
+          "type": "charniere",
+          "apport": "Le Créateur de tout est adoré seul ; le passage énonce aussi que les regards ne L’atteignent pas.",
+          "apport_ar": "خالق كل شيء يُعبد وحده ولا تدركه الأبصار."
+        },
+        {
+          "ref": "40:62-66",
+          "type": "synthese",
+          "apport": "Création, bienfaits, vie, unicité, culte sincère et louange convergent ; le passage interdit d’adorer ceux invoqués en dehors de Lui.",
+          "apport_ar": "يجمع الخلق والنعم والحياة والتوحيد وإخلاص الدين والحمد، وينهى عن عبادة من دون الله."
         }
       ],
       "liens": [
+        "ar-rahman",
+        "ar-rahim",
+        "adoration",
+        "justice",
+        "invocation",
+        "confiance",
+        "ibrahim",
+        "moussa",
+        "younous",
+        "yusuf"
+      ],
+      "question": "Que nous apprend le Coran sur Allah, et quelles conséquences en tire-t-il pour la relation humaine avec Lui ?",
+      "question_ar": "ماذا يبين القرآن عن الله، وكيف يربط ذلك بعلاقة الإنسان بربه؟",
+      "branches": [
         "unicite",
+        "allah-incomparabilite",
+        "allah-vivant",
+        "allah-science",
         "souverainete",
-        "ar-rahman"
-      ]
+        "creation",
+        "nom-discernement",
+        "allah-association"
+      ],
+      "synthese": {
+        "fr": "Dans ces passages, connaître Allah n’est pas seulement connaître Ses noms : Son unicité est liée à la création, la connaissance et la souveraineté, et les versets en tirent explicitement des appels à l’adoration, la confiance, la gratitude ou la responsabilité. Il ne s’agit pas d’un inventaire exhaustif des attributs.",
+        "ar": "في هذه المقاطع لا تقتصر معرفة الله على أسمائه؛ بل يرتبط توحيده بالخلق والعلم والملك، وترد معها الدعوة إلى العبادة والتوكل والشكر والمسؤولية. وليس هذا حصراً للصفات."
+      }
     },
     {
       "id": "ar-rahman",

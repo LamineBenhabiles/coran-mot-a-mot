@@ -1,0 +1,277 @@
+{
+  "concepts": [
+    {
+      "id": "allah-incomparabilite",
+      "fr": "Incomparabilité",
+      "ar": "تَنَزُّه الله عن المِثْل",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "112:1-4",
+          "type": "racine",
+          "apport": "La sourate rassemble unicité, aṣ-Ṣamad, absence de filiation et absence d’égal.",
+          "apport_ar": "تجمع السورة الأحدية والصمدية ونفي الولد والوالد والكفء."
+        },
+        {
+          "ref": "42:11-12",
+          "type": "precision",
+          "apport": "Rien ne Lui ressemble, et le même passage affirme qu’Il entend, voit, possède et connaît.",
+          "apport_ar": "ليس كمثله شيء وهو السميع البصير، وله مقاليد السماوات والأرض، وهو عليم."
+        },
+        {
+          "ref": "6:101-103",
+          "type": "precision",
+          "apport": "Le Créateur de toute chose n’a pas de compagne ; les regards ne L’atteignent pas alors qu’Il saisit tous les regards.",
+          "apport_ar": "بديع السماوات والأرض ليس له صاحبة، وهو خالق كل شيء؛ لا تدركه الأبصار وهو يدرك الأبصار."
+        },
+        {
+          "ref": "16:74",
+          "type": "precision",
+          "apport": "Le passage interdit d’attribuer des semblables à Allah et rappelle la différence de connaissance.",
+          "apport_ar": "ينهى عن ضرب الأمثال لله ويذكر أنه يعلم وأن الناس لا يعلمون."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "creation",
+        "allah-science"
+      ]
+    },
+    {
+      "id": "allah-vivant",
+      "fr": "Le Vivant, Al-Qayyûm",
+      "ar": "الحَيّ القَيُّوم",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "2:255",
+          "type": "synthese",
+          "apport": "Vie, Al-Qayyûm, absence de sommeil, souveraineté, connaissance et garde des cieux et de la terre.",
+          "apport_ar": "يجمع الآية الحياة والقيومية ونفي السنة والنوم والملك والعلم وحفظ السماوات والأرض."
+        },
+        {
+          "ref": "3:2-3",
+          "type": "charniere",
+          "apport": "Les noms Al-Ḥayy et Al-Qayyûm précèdent immédiatement l’annonce de la révélation du Livre.",
+          "apport_ar": "يسبق اسما الحي القيوم ذكر تنزيل الكتاب بالحق."
+        },
+        {
+          "ref": "25:58",
+          "type": "application",
+          "apport": "Mettre sa confiance dans le Vivant qui ne meurt jamais ; la louange et la glorification accompagnent cet ordre.",
+          "apport_ar": "الأمر بالتوكل على الحي الذي لا يموت والتسبيح بحمده."
+        },
+        {
+          "ref": "57:1-6",
+          "type": "precision",
+          "apport": "Celui à qui appartient la souveraineté donne la vie et la mort ; le passage associe aussi connaissance, création et retour à Allah.",
+          "apport_ar": "له الملك يحيي ويميت، ويجمع المقطع العلم والخلق ورجوع الأمور إلى الله."
+        },
+        {
+          "ref": "28:88",
+          "type": "miroir",
+          "apport": "Le passage oppose la disparition de toute chose à la permanence énoncée de Sa Face et affirme Son jugement.",
+          "apport_ar": "يقابل هلاك كل شيء إلا وجهه، ويثبت له الحكم."
+        }
+      ],
+      "liens": [
+        "confiance",
+        "souverainete",
+        "revelation",
+        "jugement"
+      ]
+    },
+    {
+      "id": "allah-science",
+      "fr": "Science et connaissance",
+      "ar": "العِلْم الإِلَهِيّ",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "3:5-6",
+          "type": "precision",
+          "apport": "Rien sur terre ni au ciel ne Lui est caché ; Il donne forme dans les matrices comme Il veut.",
+          "apport_ar": "لا يخفى على الله شيء في الأرض ولا في السماء، ويصور في الأرحام كيف يشاء."
+        },
+        {
+          "ref": "6:59-62",
+          "type": "precision",
+          "apport": "La connaissance de l’invisible couvre aussi la terre, la mer et la moindre feuille ; le passage se prolonge vers les actes et le retour pour le jugement.",
+          "apport_ar": "له مفاتح الغيب ويعلم ما في البر والبحر وسقوط الورقة، ثم يذكر أعمال الناس ورجوعهم للحكم."
+        },
+        {
+          "ref": "20:4-8",
+          "type": "synthese",
+          "apport": "Le passage relie création, souveraineté, connaissance des secrets, unicité et plus beaux noms.",
+          "apport_ar": "يربط المقطع الخلق والملك وعلم السر والأخفى والتوحيد والأسماء الحسنى."
+        },
+        {
+          "ref": "31:16",
+          "type": "application",
+          "apport": "Dans le discours de Luqmân, même une chose du poids d’un grain cachée sera amenée par Allah, le Subtil, le Parfaitement Informé.",
+          "apport_ar": "في وصية لقمان: مثقال الحبة المخفية يأتي بها الله اللطيف الخبير."
+        },
+        {
+          "ref": "50:16-18",
+          "type": "charniere",
+          "apport": "Connaissance des suggestions de l’âme, proximité énoncée et inscription des paroles.",
+          "apport_ar": "علم وسوسة النفس وذكر القرب وتسجيل الأقوال."
+        },
+        {
+          "ref": "57:4-6",
+          "type": "precision",
+          "apport": "Il connaît ce qui pénètre et sort de la terre, ce qui descend et monte au ciel, et le contenu des poitrines.",
+          "apport_ar": "يعلم ما يلج في الأرض وما يخرج منها وما ينزل من السماء وما يعرج فيها، وهو عليم بذات الصدور."
+        }
+      ],
+      "liens": [
+        "responsabilite",
+        "jugement",
+        "unicite"
+      ]
+    },
+    {
+      "id": "allah-association",
+      "fr": "Unicité et association",
+      "ar": "التَّوحيد ونَفْي الشِّرْك",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "16:17-22",
+          "type": "miroir",
+          "apport": "Celui qui crée est opposé à ce qui ne crée rien et est lui-même créé.",
+          "apport_ar": "يقابل من يخلق بمن لا يخلق وهم يخلقون."
+        },
+        {
+          "ref": "6:63-64",
+          "type": "miroir",
+          "apport": "Les humains invoquent Allah dans la détresse et Lui donnent ensuite des associés, malgré le secours mentionné.",
+          "apport_ar": "يدعون الله في الظلمات ثم يشركون به مع ذكر نجاتهم."
+        },
+        {
+          "ref": "31:13-15",
+          "type": "application",
+          "apport": "Luqmân qualifie l’association de grande injustice ; le passage exige de ne pas y obéir même sous pression parentale, tout en demeurant bienveillant envers ses parents.",
+          "apport_ar": "يصف لقمان الشرك بالظلم العظيم، ويأمر المقطع بعدم طاعة الوالدين في الشرك مع مصاحبتهما بالمعروف."
+        },
+        {
+          "ref": "37:35-36",
+          "type": "miroir",
+          "apport": "La formule d’unicité rencontre le refus orgueilleux d’abandonner d’autres divinités.",
+          "apport_ar": "يقابل قول لا إله إلا الله استكبار الرافضين لترك آلهتهم."
+        },
+        {
+          "ref": "39:64-66",
+          "type": "precision",
+          "apport": "Les versets rappellent les conséquences de l’association et l’ordre d’adorer Allah et d’être reconnaissant.",
+          "apport_ar": "يذكر أثر الشرك والأمر بعبادة الله والشكر."
+        },
+        {
+          "ref": "10:90-92",
+          "type": "miroir",
+          "apport": "La déclaration de Pharaon lors de la noyade est confrontée à son refus et à sa corruption antérieurs ; le passage ne présente pas cette déclaration comme un modèle.",
+          "apport_ar": "يواجه إقرار فرعون عند الغرق بعصيانه وإفساده السابقين؛ ولا يساق إقراره مثالاً للاقتداء."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "adoration",
+        "gratitude",
+        "repentir",
+        "moussa"
+      ]
+    },
+    {
+      "id": "ibrahim",
+      "fr": "Abraham et la recherche de certitude",
+      "ar": "إِبْرَاهِيم",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "6:75-83",
+          "type": "application",
+          "apport": "Dans le récit, les astres qui disparaissent sont écartés ; Abraham se tourne vers le Créateur et invoque Sa guidance. Le texte qualifie l’argument de don divin.",
+          "apport_ar": "في القصة يستبعد إبراهيم الآفل من الأجرام، ويتوجه إلى فاطر السماوات والأرض ويذكر هداية ربه؛ ويسمي النص الحجة عطاءً من الله."
+        },
+        {
+          "ref": "21:51-67",
+          "type": "application",
+          "apport": "Abraham interroge son peuple sur les statues, oppose leur incapacité à parler à l’adoration d’Allah.",
+          "apport_ar": "يسأل إبراهيم قومه عن التماثيل ويقابل عجزها عن النطق بعبادة الله."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "creation",
+        "allah-association",
+        "guidance-source"
+      ]
+    },
+    {
+      "id": "moussa",
+      "fr": "Moïse : révélation et adoration",
+      "ar": "مُوسَى",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "20:9-16",
+          "type": "application",
+          "apport": "L’appel à Moïse enchaîne reconnaissance du Seigneur, révélation, unicité, adoration, prière et Heure de la rétribution.",
+          "apport_ar": "يجمع نداء موسى معرفة الرب والوحي والتوحيد والعبادة والصلاة والجزاء."
+        },
+        {
+          "ref": "20:97-98",
+          "type": "miroir",
+          "apport": "Après l’épisode du veau, Moïse oppose l’objet adoré, destiné à être dispersé, à Allah, seul Dieu dont la science embrasse tout.",
+          "apport_ar": "بعد قصة العجل يقابل موسى المعبود الذي سينسف بإلهكم الله وحده الذي وسع كل شيء علماً."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "allah-science",
+        "adoration",
+        "jugement"
+      ]
+    },
+    {
+      "id": "younous",
+      "fr": "Jonas : invocation dans la détresse",
+      "ar": "يُونُس",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "21:87-88",
+          "type": "application",
+          "apport": "Dans les ténèbres, Jonas unit affirmation de l’unicité, glorification et reconnaissance de son injustice ; Allah répond et le sauve de son angoisse.",
+          "apport_ar": "في الظلمات جمع يونس التوحيد والتسبيح والإقرار بالظلم فاستجاب الله له ونجاه من الغم."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "invocation",
+        "repentir",
+        "confiance"
+      ]
+    },
+    {
+      "id": "yusuf",
+      "fr": "Joseph : l’unicité enseignée",
+      "ar": "يُوسُف",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "12:38-40",
+          "type": "application",
+          "apport": "Joseph oppose les seigneurs multiples à Allah l’Unique, rejette les noms inventés sans preuve et relie culte exclusif et religion droite.",
+          "apport_ar": "يقابل يوسف الأرباب المتفرقين بالله الواحد، ويرفض الأسماء التي لا سلطان عليها، ويربط إفراد الله بالعبادة بالدين القيم."
+        }
+      ],
+      "liens": [
+        "unicite",
+        "nom-discernement",
+        "adoration",
+        "chemin"
+      ]
+    }
+  ]
+}
