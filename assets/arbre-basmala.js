@@ -3,7 +3,7 @@
    Les cartes sont celles des sourates (CarteCadre). Chaque passage n’a qu’une place dans l’arbre (p) ;
    e = passerelles, choisies à la main, vers des passages d’autres branches.
    À droite : choisi, ses versets suivent. À gauche : passé. */
-if(!new URLSearchParams(location.search).has("progression")){
+if(!new URLSearchParams(location.search).has("progression")&&!new URLSearchParams(location.search).has("connaissances")){
 const $=i=>document.getElementById(i),AR=document.documentElement.dataset.langue==="ar",CLE="atlas-parcours";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const deux=(f,a)=>`<span class="frx" lang="fr">${f}</span> <span class="arx" lang="ar">${a}</span>`;

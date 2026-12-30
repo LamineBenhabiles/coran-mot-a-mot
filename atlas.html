@@ -35,14 +35,16 @@ html:root body .arbre h2.ab-titre[tabindex]:focus-visible{outline:0!important}
 .arbre .ab-fini .arx{display:block;margin:4px 0 0;font-size:21px}
 .arbre .ab-bilan{min-height:22px;margin:8px 0 0;color:var(--mut);font-size:14px;text-align:center}
 .arbre textarea{box-sizing:border-box;width:100%;min-height:130px;margin:8px 0 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px/1.5 Literata,Georgia,serif}
-</style><link rel="stylesheet" href="assets/atlas-progression.css"></head><body>
+</style><link rel="stylesheet" href="assets/atlas-progression.css"><link rel="stylesheet" href="assets/atlas-connaissances.css"></head><body>
 <main class="univers arbre" id="fatiha-page">
 <a class="retour-univers" href="pratiquer.html">‹ Pratiquer</a>
 <h1 class="compact ui-title"><b class="ui-title-fr frx" lang="fr">Atlas coranique</b><span class="ui-title-ar arx" lang="ar" dir="rtl">أطلس القرآن</span></h1>
 <a id="ap-entree" class="ap-entry" href="atlas.html?progression=1" hidden><span class="frx" lang="fr">Progression des thèmes</span><span class="arx" lang="ar" dir="rtl">تدرّج المعاني</span><span aria-hidden="true">›</span></a>
+<a id="ac-entree" class="ap-entry" href="atlas.html?connaissances=1" hidden><span class="frx" lang="fr">Arbre de compréhension</span><span class="arx" lang="ar" dir="rtl">شجرة الفهم</span><span aria-hidden="true">›</span></a>
 <div id="ab-vue"></div>
+<section id="ac-vue" aria-label="Arbre de compréhension" hidden></section>
 <section id="ap-vue" aria-label="Progression des thèmes" hidden></section>
 <p id="ab-bilan" class="ab-bilan" role="status"></p>
 <textarea id="ab-texte" readonly hidden></textarea>
 </main>
-<script src="sourates.js"></script><script src="assets/carte-cadre.js"></script><script src="assets/arbre-basmala.js"></script><script src="assets/atlas-progression.js"></script></body></html>
+<script src="sourates.js"></script><script src="assets/carte-cadre.js"></script><script src="assets/arbre-basmala.js"></script><script src="assets/atlas-progression.js"></script><script src="assets/atlas-connaissances.js"></script></body></html>
