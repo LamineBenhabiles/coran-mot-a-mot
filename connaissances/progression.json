@@ -1,53 +1,54 @@
 {
-  "iteration": 10,
+  "iteration": 11,
   "date": "2026-12-30",
-  "source_commit": "4904223044b106dc2f26bb15835476f3601bc561",
-  "etat": "guidance-en-revue",
+  "source_commit": "c8c8e3c885bd6f78f3d1a96e1b85e6e74d08ebbf",
+  "etat": "premier-parcours-fatiha-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 80,
-  "convergences": 59,
-  "portee": "Premier approfondissement de 1:1 à 1:6. Le verset 1:6 est exploré par deux branches, source de la guidance et chemin droit, avec la révélation, la réponse, la constance et les récits.",
+  "concepts_transversaux": 95,
+  "convergences": 70,
+  "portee": "Premier approfondissement des sept versets d'Al-Fâtiha terminé en tant que carte pédagogique en revue. Les trois expressions de 1:7 sont développées sans réduire les personnes à une identité collective.",
   "prochaine_tache": {
-    "id": "I11",
-    "racine": "1:7",
-    "concept": "chemins-humains",
-    "action": "Approfondir les trois expressions de 1:7 : personnes favorisées, colère et égarement ; distinguer les comportements décrits des généralisations, développer les récits et convergences."
+    "id": "I12",
+    "racine": "1:1–1:7",
+    "concept": "convergences-transversales",
+    "action": "Relire les sept racines ensemble : identifier les convergences textuelles qui réunissent plusieurs versets, cartographier les histoires déjà citées, rechercher les apports manquants, puis approfondir les récits à travers les sourates."
   },
-  "file_attente": [
-    "1:7"
-  ],
+  "file_attente": [],
   "a_verifier": [
     "Validation éditoriale approfondie et contextualisée de chaque relation.",
     "Couverture sémantique par concept, distincte des occurrences lexicales.",
     "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 651,
-    "unique": 482,
-    "surahs": 84,
+    "references": 752,
+    "unique": 546,
+    "surahs": 85,
     "errors": [],
     "source_changed_surahs": [
       25
     ],
-    "concepts": 112,
+    "concepts": 127,
     "liens_introuvables": 0,
     "lexique": {
-      "chemin_droit_occurrences": 31,
-      "chemin_droit_sourates": 20,
-      "chemin_droit_contextualisees": 31
+      "favorises_expressions": 3,
+      "colere_occurrences": 24,
+      "colere_versets": 21,
+      "egares_formes_plurielles": 13,
+      "versets_distincts_contextualises": 35,
+      "non_contextualises": []
     },
-    "limitations": "Références et liens contrôlés ; recherche lexicale ciblée non exhaustive sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
+    "limitations": "Références et liens contrôlés ; recherche lexicale ciblée, non exhaustive sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
   },
   "derniere_etape": {
-    "id": "I10",
-    "resultat": "9 concepts ajoutés, quatre enrichis, 9 convergences nouvelles ; 31 occurrences ciblées du chemin droit contextualisées.",
-    "audit": "connaissances/recherches/guidance-i10.json"
+    "id": "I11",
+    "resultat": "15 concepts ajoutés, quatre enrichis, 11 convergences nouvelles ; les trois recherches lexicales ciblées sont contextualisées.",
+    "audit": "connaissances/recherches/chemins-humains-i11.json"
   },
   "interface": {
     "etat": "publiee-verifiee-I03",
     "sha": "337187cb8b857b634545692e3b4ad203afc363dc",
     "suivi": "Vue globale et concept Allah vérifiés en ligne ; tests mobile et hors ligne réels à compléter."
   },
-  "branches_visibles_racines": 16
+  "branches_visibles_racines": 15
 }

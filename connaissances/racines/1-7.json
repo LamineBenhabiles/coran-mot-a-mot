@@ -1,105 +1,256 @@
 {
   "racine": "1:7",
   "titre": "Chemins humains",
-  "etat": "pilote",
+  "etat": "en-revue",
   "concepts": [
     {
       "id": "favorises",
-      "fr": "Personnes comblées de faveurs",
-      "ar": "أَنْعَمْتَ عَلَيْهِم",
-      "etat": "pilote",
+      "fr": "Ceux que Tu as comblés de faveurs",
+      "ar": "الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+      "racine": "1:7",
+      "etat": "en-revue",
       "preuves": [
         {
-          "ref": "4:69",
+          "ref": "1:7",
+          "type": "racine",
+          "apport": "La demande du chemin droit se précise par une référence aux personnes favorisées.",
+          "apport_ar": "يتحدد طلب الصراط بذكر الذين أنعم الله عليهم."
+        },
+        {
+          "ref": "4:66-69",
           "type": "precision",
-          "apport": "Prophètes, véridiques, martyrs et vertueux."
+          "apport": "L'obéissance est liée à l'affermissement, la guidance et la compagnie de quatre catégories nommées : prophètes, véridiques, témoins ou martyrs, vertueux.",
+          "apport_ar": "تربط الطاعة بالتثبيت والهداية وصحبة النبيين والصديقين والشهداء والصالحين."
         },
         {
           "ref": "19:58",
           "type": "application",
-          "apport": "Exemples prophétiques guidés et choisis, prosternés en pleurant."
+          "apport": "Les prophètes choisis et guidés sont décrits se prosternant en pleurant à la récitation des signes d'Ar-Rahmân.",
+          "apport_ar": "يذكر النبيون المهديون المجتبون وخرورهم سجداً وبكياً عند تلاوة آيات الرحمن."
+        },
+        {
+          "ref": "27:19",
+          "type": "application",
+          "apport": "Salomon demande de remercier pour les bienfaits, d'agir de façon agréée et d'être admis parmi les vertueux.",
+          "apport_ar": "يسأل سليمان شكر النعمة والعمل الصالح والدخول في الصالحين."
+        },
+        {
+          "ref": "3:113-115",
+          "type": "precision",
+          "apport": "Le texte distingue, parmi les gens du Livre, une communauté droite dont les bonnes œuvres ne seront pas déniées.",
+          "apport_ar": "يميز النص من أهل الكتاب أمة قائمة لا يكفر ما تعمل من خير."
+        },
+        {
+          "ref": "43:59",
+          "type": "application",
+          "apport": "Jésus est présenté comme un serviteur favorisé et un exemple pour les enfants d'Israël.",
+          "apport_ar": "يذكر عيسى عبداً أنعم الله عليه وجعله مثلاً لبني إسرائيل."
         }
       ],
       "liens": [
         "qualites",
         "adam",
-        "noe"
-      ]
+        "noe",
+        "chemin",
+        "bienfaits",
+        "gratitude"
+      ],
+      "branches": [
+        "chemin-prophetes",
+        "favorises-veridiques",
+        "favorises-temoins",
+        "favorises-vertueux",
+        "qualites",
+        "favorises-reponse"
+      ],
+      "synthese": {
+        "fr": "4:69 explicite les catégories et 19:58 montre des modèles dans les récits. Les bienfaits reçus appellent reconnaissance et conduite juste, plutôt qu'une garantie attachée à une identité.",
+        "ar": "تفصل الآية 4:69 الأصناف وتضرب 19:58 أمثلة من النبيين. وتدعو النعمة إلى الشكر والعمل الصالح."
+      }
     },
     {
       "id": "qualites",
       "fr": "Qualités des modèles",
-      "ar": "الصِّدْق والبِرّ",
-      "etat": "pilote",
+      "ar": "الصِّدْقُ وَالبِرُّ",
+      "racine": "1:7",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "2:177",
-          "type": "precision",
-          "apport": "La bonté pieuse associe foi, générosité, prière, engagements et patience."
+          "type": "synthese",
+          "apport": "La bonté pieuse associe foi, générosité, prière, zakât, respect des engagements et patience.",
+          "apport_ar": "يجمع البر الإيمان والإنفاق والصلاة والزكاة والوفاء والصبر."
         },
         {
           "ref": "49:15",
           "type": "precision",
-          "apport": "Foi sans doute et engagement : les véridiques."
+          "apport": "La véracité des croyants est reliée à leur foi sans doute et à leur engagement.",
+          "apport_ar": "يقترن صدق المؤمنين بالإيمان بلا ريب وبالبذل."
         },
         {
           "ref": "9:119",
           "type": "application",
-          "apport": "Être avec les véridiques."
+          "apport": "Les croyants sont appelés à craindre Allah et à être avec les véridiques.",
+          "apport_ar": "يؤمر المؤمنون بالتقوى والكون مع الصادقين."
+        },
+        {
+          "ref": "25:63-76",
+          "type": "application",
+          "apport": "Les serviteurs d'Ar-Rahmân sont décrits par humilité, prière, modération, refus de graves fautes, repentir et autres qualités.",
+          "apport_ar": "يصف عباد الرحمن بالتواضع والعبادة والاعتدال واجتناب الكبائر والتوبة وغيرها."
+        },
+        {
+          "ref": "3:113-115",
+          "type": "precision",
+          "apport": "La foi, la récitation, la prosternation et l'empressement dans les bonnes œuvres caractérisent les personnes droites mentionnées.",
+          "apport_ar": "توصف الجماعة القائمة بالإيمان والتلاوة والسجود والمسارعة في الخيرات."
         }
       ],
       "liens": [
         "favorises",
-        "adoration"
+        "adoration",
+        "rahman-serviteurs",
+        "justice",
+        "confiance"
       ]
     },
     {
       "id": "colere",
-      "fr": "Causes de la colère citées",
-      "ar": "الغَضَب",
-      "etat": "pilote",
+      "fr": "Non pas ceux qui ont encouru la colère",
+      "ar": "غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ",
+      "racine": "1:7",
+      "etat": "en-revue",
       "preuves": [
+        {
+          "ref": "1:7",
+          "type": "racine",
+          "apport": "La demande inclut le refus du chemin de ceux qui ont encouru la colère.",
+          "apport_ar": "يتضمن الدعاء طلب اجتناب طريق المغضوب عليهم."
+        },
         {
           "ref": "2:61",
           "type": "precision",
-          "apport": "Le passage mentionne rejet des signes, meurtre injuste, désobéissance et transgression."
+          "apport": "Le passage donne des motifs explicites : rejet des signes, meurtre injuste de prophètes, désobéissance et transgression.",
+          "apport_ar": "يصرح النص بأسباب من الكفر بالآيات وقتل النبيين بغير الحق والعصيان والاعتداء."
         },
         {
           "ref": "2:90",
           "type": "precision",
-          "apport": "Le passage relie la colère au rejet de la révélation par ressentiment."
+          "apport": "Le rejet de la révélation par ressentiment envers la faveur accordée à d'autres est associé à la colère répétée.",
+          "apport_ar": "يقترن الكفر بالوحي بغياً على فضل الله بغضب على غضب."
+        },
+        {
+          "ref": "3:112-115",
+          "type": "miroir",
+          "apport": "Après les motifs de colère, le texte distingue expressément les gens du Livre en disant qu'ils ne sont pas tous semblables.",
+          "apport_ar": "بعد ذكر أسباب الغضب يصرح النص بأن أهل الكتاب ليسوا سواء."
+        },
+        {
+          "ref": "5:60",
+          "type": "charniere",
+          "apport": "Le passage rapproche colère, rétribution, culte du Tâghût et éloignement du chemin.",
+          "apport_ar": "يجمع النص الغضب والمثوبة وعبادة الطاغوت والضلال عن سواء السبيل."
+        },
+        {
+          "ref": "7:152-153",
+          "type": "miroir",
+          "apport": "Après la colère liée au veau, le pardon et la miséricorde sont annoncés aux personnes qui se repentent et croient.",
+          "apport_ar": "بعد غضب اتخاذ العجل يذكر المغفرة والرحمة لمن تاب وآمن."
+        },
+        {
+          "ref": "20:81-82",
+          "type": "miroir",
+          "apport": "La transgression dans les dons est suivie d'un avertissement et d'une ouverture au repentir, à la foi, aux bonnes œuvres et à la guidance.",
+          "apport_ar": "يقابل الطغيان في الرزق بالتوبة والإيمان والعمل الصالح والاهتداء."
         }
       ],
       "liens": [
-        "egarement"
-      ]
+        "egarement",
+        "justice",
+        "jugement",
+        "repentir"
+      ],
+      "branches": [
+        "colere-rejet",
+        "colere-veau",
+        "colere-actes",
+        "colere-alliances",
+        "colere-distinction",
+        "chemins-retour"
+      ],
+      "synthese": {
+        "fr": "Les passages citent des actes et des contextes déterminés. Ils ne permettent pas de déduire automatiquement le statut d'une personne à partir de son appartenance collective ; la repentance y est également présente.",
+        "ar": "تذكر الآيات أعمالاً وسياقات محددة، ولا تسوغ الحكم على كل فرد بمجرد انتمائه، كما تذكر باب التوبة."
+      }
     },
     {
       "id": "egarement",
-      "fr": "Causes de l’égarement citées",
-      "ar": "الضَّلَال",
-      "etat": "pilote",
+      "fr": "Ni les égarés",
+      "ar": "وَلَا الضَّالِّينَ",
+      "racine": "1:7",
+      "etat": "en-revue",
       "preuves": [
+        {
+          "ref": "1:7",
+          "type": "racine",
+          "apport": "L'égarement est la troisième expression de la demande.",
+          "apport_ar": "الضلال هو العبارة الثالثة في الدعاء."
+        },
         {
           "ref": "7:175-176",
           "type": "application",
-          "apport": "Un homme se détourne des signes et suit sa passion."
+          "apport": "Un personnage non nommé s'écarte des signes qui lui avaient été donnés et suit sa passion.",
+          "apport_ar": "يذكر شخص لم يسم انسلخ من الآيات واتبع هواه."
         },
         {
           "ref": "61:5",
           "type": "precision",
-          "apport": "Un récit de déviation et de cœurs déviés."
+          "apport": "Dans le discours de Moïse, une déviation des personnes est suivie de la déviation de leurs cœurs.",
+          "apport_ar": "في خطاب موسى يذكر زيغ القوم ثم إزاغة قلوبهم."
         },
         {
           "ref": "45:23",
           "type": "miroir",
-          "apport": "Prendre sa passion pour divinité."
+          "apport": "La passion prise pour divinité est associée à l'égarement et à l'obstruction des facultés.",
+          "apport_ar": "يقترن اتخاذ الهوى إلهاً بالضلال وختم السمع والقلب."
+        },
+        {
+          "ref": "43:36-37",
+          "type": "precision",
+          "apport": "Le détournement du rappel s'accompagne d'une fausse impression d'être guidé.",
+          "apport_ar": "يقترن الإعراض عن ذكر الرحمن بحساب المرء أنه مهتد."
+        },
+        {
+          "ref": "2:198",
+          "type": "miroir",
+          "apport": "L'invitation au rappel reconnaît que les destinataires étaient auparavant égarés puis guidés.",
+          "apport_ar": "يدعى المخاطبون إلى الذكر شكرًا لله على الهداية بعد الضلال."
+        },
+        {
+          "ref": "6:77",
+          "type": "application",
+          "apport": "Abraham exprime son besoin de la guidance de son Seigneur pour ne pas être du nombre des égarés.",
+          "apport_ar": "يذكر إبراهيم افتقاره لهداية ربه كي لا يكون من الضالين."
         }
       ],
       "liens": [
         "chemin",
-        "constance"
-      ]
+        "constance",
+        "guidance-source",
+        "colere"
+      ],
+      "branches": [
+        "egarement-passion",
+        "egarement-imitation",
+        "egarement-illusion",
+        "egarement-sens",
+        "egarement-issue",
+        "chemins-retour"
+      ],
+      "synthese": {
+        "fr": "L'égarement est décrit sous plusieurs formes : suivre la passion, imiter sans discernement, se détourner du rappel, ou mal juger son propre chemin. Les usages du mot ne sont pas tous équivalents.",
+        "ar": "للضلال صور متعددة منها اتباع الهوى والتقليد والإعراض عن الذكر وسوء تقدير المرء طريقه، وليست جميع استعمالات اللفظ سواء."
+      }
     }
   ]
 }

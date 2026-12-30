@@ -47,7 +47,11 @@
       "ids": [
         "favorises",
         "qualites",
-        "adoration"
+        "adoration",
+        "favorises-veridiques",
+        "favorises-temoins",
+        "favorises-vertueux",
+        "chemin"
       ],
       "apport": "Relie l’obéissance à Allah et à Son messager à la compagnie des personnes comblées."
     },
@@ -132,7 +136,8 @@
         "rahman-serviteurs",
         "favorises",
         "repentir",
-        "rahman-promesse"
+        "rahman-promesse",
+        "chemin-prophetes"
       ],
       "apport": "Les modèles prophétiques, leur prosternation, le contraste avec la génération suivante et l'ouverture au repentir se rejoignent dans la promesse des jardins.",
       "apport_ar": "الأنبياء المختارون وسجودهم ثم الخلف الذي أضاع الصلاة، والتوبة ووعد جنات عدن."
@@ -648,6 +653,129 @@
       ],
       "apport": "Demande de constance du cœur et de miséricorde après la guidance.",
       "apport_ar": "طلب ثبات القلب والرحمة بعد الهداية."
+    },
+    {
+      "ref": "3:112-115",
+      "ids": [
+        "colere",
+        "colere-rejet",
+        "favorises",
+        "qualites"
+      ],
+      "apport": "Les motifs de colère sont suivis d'une distinction explicite et positive des personnes droites.",
+      "apport_ar": "يعقب ذكر أسباب الغضب تمييز الجماعة القائمة."
+    },
+    {
+      "ref": "7:152-153",
+      "ids": [
+        "colere-veau",
+        "colere",
+        "chemins-retour",
+        "repentir",
+        "misericorde"
+      ],
+      "apport": "Colère liée à l'acte et ouverture à la repentance.",
+      "apport_ar": "يجتمع التحذير من اتخاذ العجل وذكر التوبة والرحمة."
+    },
+    {
+      "ref": "20:81-82",
+      "ids": [
+        "colere",
+        "chemins-retour",
+        "favorises-reponse",
+        "guidance-source",
+        "pardon"
+      ],
+      "apport": "Avertissement sur la transgression puis repentir, foi, action et guidance.",
+      "apport_ar": "التحذير من الطغيان ثم التوبة والإيمان والعمل والاهتداء."
+    },
+    {
+      "ref": "27:19",
+      "ids": [
+        "favorises-reponse",
+        "favorises-vertueux",
+        "salomon",
+        "gratitude",
+        "misericorde"
+      ],
+      "apport": "Salomon relie faveur, gratitude, œuvre agréée et compagnie des vertueux.",
+      "apport_ar": "يجمع دعاء سليمان النعمة والشكر والعمل الصالح والصالحين."
+    },
+    {
+      "ref": "46:15",
+      "ids": [
+        "favorises-reponse",
+        "gratitude",
+        "repentir",
+        "qualites"
+      ],
+      "apport": "La formule de gratitude est enrichie par la prière pour la descendance.",
+      "apport_ar": "يقترن شكر النعمة بدعاء إصلاح الذرية والتوبة."
+    },
+    {
+      "ref": "5:60",
+      "ids": [
+        "colere",
+        "egarement",
+        "jugement",
+        "adoration-miroir"
+      ],
+      "apport": "Colère, éloignement du chemin et rétribution sont nommés dans un même passage.",
+      "apport_ar": "يجتمع الغضب والضلال عن السبيل والجزاء."
+    },
+    {
+      "ref": "2:198",
+      "ids": [
+        "egarement",
+        "chemins-retour",
+        "guidance-source",
+        "gratitude",
+        "nom-rites"
+      ],
+      "apport": "Le rappel dans les rites est lié à la guidance après l'égarement.",
+      "apport_ar": "يقترن الذكر في المناسك بالهداية بعد الضلال."
+    },
+    {
+      "ref": "15:56",
+      "ids": [
+        "egarement",
+        "chemins-retour",
+        "misericorde",
+        "ibrahim"
+      ],
+      "apport": "Abraham associe le désespoir de la miséricorde à l'égarement.",
+      "apport_ar": "يربط إبراهيم القنوط من الرحمة بالضلال."
+    },
+    {
+      "ref": "83:29-36",
+      "ids": [
+        "egarement-illusion",
+        "egarement-sens",
+        "justice",
+        "retribution"
+      ],
+      "apport": "L'accusation d'égarement rapportée des moqueurs est suivie de leur rétribution.",
+      "apport_ar": "يعقب قول المجرمين في المؤمنين ذكر الجزاء."
+    },
+    {
+      "ref": "60:8-9",
+      "ids": [
+        "colere-alliances",
+        "justice",
+        "qualites"
+      ],
+      "apport": "Le texte distingue explicitement bienfaisance et équité des alliances liées à l'agression.",
+      "apport_ar": "يميز النص البر والقسط من التولي المتعلق بالاعتداء."
+    },
+    {
+      "ref": "19:41",
+      "ids": [
+        "favorises-veridiques",
+        "ibrahim",
+        "chemin-prophetes"
+      ],
+      "apport": "Abraham réunit véracité et prophétie.",
+      "apport_ar": "يجمع إبراهيم الصديقية والنبوة."
     }
   ]
 }
