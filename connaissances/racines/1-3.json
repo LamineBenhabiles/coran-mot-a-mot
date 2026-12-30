@@ -1,102 +1,287 @@
 {
   "racine": "1:3",
   "titre": "Miséricorde",
-  "etat": "pilote",
+  "etat": "en-revue",
   "concepts": [
+    {
+      "id": "misericorde",
+      "fr": "Les manifestations de la miséricorde",
+      "ar": "مَظَاهِرُ الرَّحْمَةِ",
+      "racine": "1:3",
+      "etat": "en-revue",
+      "preuves": [
+        {
+          "ref": "1:1-3",
+          "type": "racine",
+          "apport": "Les deux noms déjà étudiés introduisent et reprennent la miséricorde dans Al-Fâtiha.",
+          "apport_ar": "يتكرر الاسمان اللذان سبق بحثهما في الفاتحة."
+        },
+        {
+          "ref": "6:12",
+          "type": "precision",
+          "apport": "Allah S'est prescrit la miséricorde dans un passage affirmant Sa possession universelle et le rassemblement.",
+          "apport_ar": "كتب الله على نفسه الرحمة مع إثبات الملك والجمع."
+        },
+        {
+          "ref": "6:54",
+          "type": "miroir",
+          "apport": "La même prescription est associée à l'accueil de ceux qui se repentent et se réforment.",
+          "apport_ar": "تتكرر كتابة الرحمة مع التوبة والإصلاح."
+        },
+        {
+          "ref": "7:156-157",
+          "type": "precision",
+          "apport": "La miséricorde embrasse toute chose ; le texte précise aussi une prescription à des personnes caractérisées par la foi et leurs actes.",
+          "apport_ar": "الرحمة وسعت كل شيء ويذكر النص من تكتب لهم بأوصاف الإيمان والعمل."
+        },
+        {
+          "ref": "40:7-9",
+          "type": "charniere",
+          "apport": "Les anges reconnaissent l'étendue de la miséricorde et de la science et demandent pardon et protection pour les croyants.",
+          "apport_ar": "يقر الملائكة بسعة الرحمة والعلم ويطلبون المغفرة والوقاية للمؤمنين."
+        },
+        {
+          "ref": "10:57-58",
+          "type": "application",
+          "apport": "Exhortation, guérison intérieure, guidance et miséricorde se rejoignent dans le Livre.",
+          "apport_ar": "تجتمع الموعظة وشفاء الصدور والهدى والرحمة."
+        },
+        {
+          "ref": "21:107",
+          "type": "precision",
+          "apport": "La mission du Messager est décrite comme miséricorde pour les mondes.",
+          "apport_ar": "إرسال الرسول رحمة للعالمين."
+        },
+        {
+          "ref": "90:12-18",
+          "type": "application",
+          "apport": "Les œuvres sociales et la foi sont associées à l'encouragement mutuel à la patience et à la miséricorde.",
+          "apport_ar": "تقترن أعمال الإحسان والإيمان بالتواصي بالصبر والمرحمة."
+        },
+        {
+          "ref": "30:50",
+          "type": "charniere",
+          "apport": "L'effet de la miséricorde sur la terre morte renvoie à la puissance de ressusciter.",
+          "apport_ar": "آثار الرحمة في إحياء الأرض دليل على إحياء الموتى."
+        }
+      ],
+      "liens": [
+        "ar-rahman",
+        "ar-rahim",
+        "rahma-caverne",
+        "ayyoub",
+        "zakariyya",
+        "rahma-invocation",
+        "rahma-mission"
+      ],
+      "branches": [
+        "pardon",
+        "repentir",
+        "compassion",
+        "puissance",
+        "rahma-etendue",
+        "rahma-livre",
+        "rahma-secours",
+        "rahma-humaine",
+        "rahma-vivification"
+      ],
+      "question": "Comment les récits, les signes, la révélation et les comportements humains rendent-ils la miséricorde intelligible ?",
+      "question_ar": "كيف تبين القصص والآيات والوحي والسلوك الإنساني معاني الرحمة؟",
+      "synthese": {
+        "fr": "Les passages relient la miséricorde au pardon, à la guidance, à la protection, à la revivification et à la bonté entre les personnes. Ils affirment son étendue tout en décrivant des conséquences et des conditions dans certains contextes. Les deux noms de 1:1 restent des branches déjà étudiées, sans opposition rigide ni assimilation des différents emplois.",
+        "ar": "تربط المقاطع الرحمة بالمغفرة والهداية والنجاة والإحياء والإحسان بين الناس، وتبين سعتها مع ذكر الشروط والجزاء في سياقات معينة. والاسمان في البسملة قد سبق بحثهما دون فصل قاطع أو تسوية جميع الاستعمالات."
+      }
+    },
     {
       "id": "pardon",
       "fr": "Pardon",
       "ar": "المَغْفِرَة",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
-          "ref": "39:53-54",
+          "ref": "39:53-55",
           "type": "precision",
-          "apport": "Ne pas désespérer ; revenir à Allah."
+          "apport": "Ne pas désespérer de la miséricorde ; revenir et se soumettre à Allah avant le châtiment.",
+          "apport_ar": "النهي عن القنوط والإنابة والإسلام قبل العذاب."
         },
         {
           "ref": "6:54",
           "type": "precision",
-          "apport": "Pardon après repentir et réforme."
+          "apport": "La miséricorde prescrite est associée au repentir et à la réforme.",
+          "apport_ar": "تقرن كتابة الرحمة بالتوبة والإصلاح."
+        },
+        {
+          "ref": "4:110",
+          "type": "application",
+          "apport": "Celui qui fait du mal ou se fait du tort puis demande pardon trouve Allah Pardonneur et Miséricordieux.",
+          "apport_ar": "من يعمل سوءاً أو يظلم نفسه ثم يستغفر الله يجده غفوراً رحيماً."
+        },
+        {
+          "ref": "24:22",
+          "type": "application",
+          "apport": "Espérer le pardon divin et pardonner à autrui sont mis en relation.",
+          "apport_ar": "يربط النص رجاء المغفرة بالعفو والصفح."
+        },
+        {
+          "ref": "42:5",
+          "type": "precision",
+          "apport": "Les anges glorifient Allah et demandent pardon pour ceux sur terre.",
+          "apport_ar": "يسبح الملائكة بحمد ربهم ويستغفرون لمن في الأرض."
         }
       ],
       "liens": [
-        "repentir"
-      ]
+        "repentir",
+        "ar-rahim",
+        "rahma-etendue",
+        "rahim-transformation",
+        "rahma-invocation",
+        "rahim-pardon-humain"
+      ],
+      "racine": "1:3"
     },
     {
       "id": "repentir",
       "fr": "Repentir",
       "ar": "التَّوْبَة",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "7:23",
           "type": "application",
-          "apport": "Adam et son épouse reconnaissent leur faute et implorent pardon."
+          "apport": "Adam et son épouse reconnaissent leur faute et implorent le pardon et la miséricorde.",
+          "apport_ar": "يعترف آدم وزوجه بالظلم ويسألان المغفرة والرحمة."
         },
         {
           "ref": "2:37",
           "type": "application",
-          "apport": "Adam reçoit des paroles et son repentir est accepté."
+          "apport": "Adam reçoit des paroles et son repentir est accepté.",
+          "apport_ar": "يتلقى آدم كلمات ويتوب الله عليه."
         },
         {
-          "ref": "3:135",
+          "ref": "3:135-136",
           "type": "precision",
-          "apport": "Demander pardon et ne pas persister dans le mal."
+          "apport": "Reconnaître les fautes, demander pardon et ne pas persister sciemment.",
+          "apport_ar": "ذكر الله والاستغفار وعدم الإصرار على الذنب عن علم."
         },
         {
-          "ref": "20:122",
+          "ref": "20:122-123",
           "type": "charniere",
-          "apport": "Repentir accepté, élection et guidance."
+          "apport": "Repentir accueilli, élection et guidance.",
+          "apport_ar": "التوبة على آدم واجتباؤه وهدايته."
+        },
+        {
+          "ref": "4:17-18",
+          "type": "precision",
+          "apport": "Le passage distingue le repentir prompt après le mal et celui repoussé jusqu'à l'arrivée de la mort.",
+          "apport_ar": "يميز المقطع التوبة من قريب عن تأخيرها إلى حضور الموت."
+        },
+        {
+          "ref": "66:8",
+          "type": "application",
+          "apport": "Appel à un repentir sincère, avec effacement espéré des fautes et lumière.",
+          "apport_ar": "الدعوة إلى توبة نصوح ورجاء تكفير السيئات والنور."
         }
       ],
       "liens": [
         "adam",
-        "guidance-source"
-      ]
+        "guidance-source",
+        "ar-rahim",
+        "rahim-transformation",
+        "rahma-invocation",
+        "rahim-trois"
+      ],
+      "racine": "1:3"
     },
     {
       "id": "compassion",
       "fr": "Compassion",
       "ar": "الرَّأْفَة",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "22:65",
           "type": "precision",
-          "apport": "Bienfaits et compassion envers les humains."
+          "apport": "Les bienfaits et la retenue du ciel sont associés à la compassion envers les humains.",
+          "apport_ar": "التسخير وإمساك السماء مع الرأفة بالناس."
         },
         {
           "ref": "9:117",
           "type": "application",
-          "apport": "Repentir accueilli au moment de difficulté."
+          "apport": "Le repentir du Prophète et de ceux qui l'ont suivi au moment difficile est associé à la compassion.",
+          "apport_ar": "التوبة على النبي ومن اتبعه في ساعة العسرة مع الرأفة."
+        },
+        {
+          "ref": "16:7",
+          "type": "precision",
+          "apport": "Les animaux transportent les fardeaux vers des lieux difficiles à atteindre ; la compassion et la miséricorde sont mentionnées.",
+          "apport_ar": "تحمل الأنعام الأثقال إلى بلد يشق بلوغه ويذكر الرؤوف الرحيم."
+        },
+        {
+          "ref": "2:143",
+          "type": "precision",
+          "apport": "Le changement de direction de prière éprouve les croyants ; Allah ne laisse pas perdre leur foi.",
+          "apport_ar": "تحويل القبلة ابتلاء، ولا يضيع الله إيمان المؤمنين."
+        },
+        {
+          "ref": "57:27",
+          "type": "miroir",
+          "apport": "Compassion et miséricorde sont placées dans les cœurs des disciples de Jésus.",
+          "apport_ar": "تجعل الرأفة والرحمة في قلوب أتباع عيسى."
         }
       ],
       "liens": [
-        "bienfaits"
-      ]
+        "bienfaits",
+        "rahma-humaine",
+        "rahma-mission",
+        "rahim-prophete"
+      ],
+      "racine": "1:3"
     },
     {
       "id": "puissance",
       "fr": "Puissance et miséricorde",
       "ar": "العِزَّة والرَّحْمَة",
-      "etat": "pilote",
+      "etat": "en-revue",
       "preuves": [
         {
           "ref": "26:63-68",
           "type": "application",
-          "apport": "Sauvetage de Moïse et les siens, puis rappel d’Al-ʿAzîz Ar-Rahîm."
+          "apport": "Délivrance de Moïse puis rappel du Puissant, du Miséricordieux.",
+          "apport_ar": "نجاة موسى ثم ذكر العزيز الرحيم."
         },
         {
           "ref": "30:50",
           "type": "charniere",
-          "apport": "Revitalisation de la terre et pouvoir de ressusciter les morts."
+          "apport": "La revivification de la terre est signe de la puissance de ressusciter les morts.",
+          "apport_ar": "إحياء الأرض دليل على إحياء الموتى."
+        },
+        {
+          "ref": "11:66",
+          "type": "miroir",
+          "apport": "Le salut de Sâlih et des croyants par miséricorde est suivi du Fort, du Puissant.",
+          "apport_ar": "نجاة صالح والمؤمنين برحمة ثم ذكر القوي العزيز."
+        },
+        {
+          "ref": "30:4-5",
+          "type": "precision",
+          "apport": "La victoire accordée par Allah est associée au Puissant, au Miséricordieux.",
+          "apport_ar": "يرتبط نصر الله بذكر العزيز الرحيم."
+        },
+        {
+          "ref": "32:5-9",
+          "type": "precision",
+          "apport": "Le Puissant, le Miséricordieux est nommé dans le passage sur le commandement, la science et la création humaine.",
+          "apport_ar": "ذكر العزيز الرحيم في سياق تدبير الأمر والعلم وخلق الإنسان."
         }
       ],
       "liens": [
-        "jugement"
-      ]
+        "jugement",
+        "rahim-refrain",
+        "rahma-vivification",
+        "rahma-secours",
+        "souverainete"
+      ],
+      "racine": "1:3"
     }
   ]
 }

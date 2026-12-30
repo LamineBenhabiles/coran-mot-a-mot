@@ -1,21 +1,20 @@
 {
-  "iteration": 6,
+  "iteration": 7,
   "date": "2026-12-30",
-  "source_commit": "cb31415a3992b2befe893593aefceeb1358d5f7a",
-  "etat": "louange-seigneurie-en-revue",
+  "source_commit": "b0a7f02645ce6acad61393fff2f204f97478b38b",
+  "etat": "misericorde-en-revue",
   "racines_initialisees": 7,
   "branches_initiales": 28,
-  "concepts_transversaux": 43,
-  "convergences": 28,
-  "portee": "Premier approfondissement de la Basmala et de 1:2 ; les deux expressions الحمد لله et رب العالمين organisent les quatre branches initiales de 1:2 sans les supprimer.",
+  "concepts_transversaux": 53,
+  "convergences": 35,
+  "portee": "Premier approfondissement de 1:1, 1:2 et 1:3 ; la miséricorde renvoie aux deux noms déjà étudiés sans les dupliquer. Les quatre branches initiales de 1:3 demeurent accessibles sous le concept de manifestations.",
   "prochaine_tache": {
-    "id": "I07",
-    "racine": "1:3",
-    "concept": "misericorde",
-    "action": "Relier les deux noms déjà approfondis aux formes de la miséricorde dans les récits, aux limites des rapprochements et aux applications, sans répéter I04-I05."
+    "id": "I08",
+    "racine": "1:4",
+    "concept": "jugement",
+    "action": "Étudier Mālik/Malik du Jour de la rétribution dans les textes, distinguer souveraineté, responsabilité individuelle, justice et rétribution ; relier les récits et les scènes du Jugement aux concepts existants."
   },
   "file_attente": [
-    "1:3",
     "1:4",
     "1:5",
     "1:6",
@@ -27,33 +26,34 @@
     "Contrôle mobile réel et hors ligne réel."
   ],
   "controles_techniques": {
-    "references": 352,
-    "unique": 283,
-    "surahs": 70,
+    "references": 437,
+    "unique": 344,
+    "surahs": 74,
     "errors": [],
     "source_changed_surahs": [
       25
     ],
-    "concepts": 73,
+    "concepts": 84,
     "liens_introuvables": 0,
     "lexique": {
-      "hamd_occurrences": 28,
-      "hamd_versets": 27,
-      "hamd_contextualises": 27,
-      "rabb_alamin_occurrences": 42,
-      "rabb_alamin_contextualises": 42
+      "racine_rahm_annotee_occurrences": 339,
+      "versets": 313,
+      "sourates": 62,
+      "formes_rahma_occurrences": 116,
+      "formes_rahma_versets": 114,
+      "formes_rahma_contextualisees_I07": 51
     },
-    "limitations": "Références et liens contrôlés ; couverture lexicale distincte de l'exhaustivité sémantique. Validation éditoriale et tests réels sur mobile/hors ligne à poursuivre."
+    "limitations": "Références et liens contrôlés ; annotation lexicale et étude contextuelle non exhaustives sémantiquement. Validation éditoriale et tests réels mobile/hors ligne à poursuivre."
   },
   "derniere_etape": {
-    "id": "I06",
-    "resultat": "Onze concepts ajoutés, quatre enrichis, sept convergences ; 1:2 organisé en deux expressions et correction de l'étiquette de racine des arbres détaillés.",
-    "audit": "connaissances/recherches/louange-seigneurie-i06.json"
+    "id": "I07",
+    "resultat": "Onze concepts ajoutés, quatre enrichis ; sept convergences nouvelles et une convergence existante complétée. Récits de la Caverne, Ayyûb, Zakariyyâ ; rapprochements 6:12, 6:54, 7:156, 40:7.",
+    "audit": "connaissances/recherches/misericorde-i07.json"
   },
   "interface": {
     "etat": "publiee-verifiee-I03",
     "sha": "337187cb8b857b634545692e3b4ad203afc363dc",
     "suivi": "Vue globale et concept Allah vérifiés en ligne ; tests mobile et hors ligne réels à compléter."
   },
-  "branches_visibles_racines": 26
+  "branches_visibles_racines": 23
 }
